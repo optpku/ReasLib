@@ -1,0 +1,121 @@
+{
+  "baseline_commit": "a06d67288f89c66d3fccaeed110672a5e6040288",
+  "repository": "wl-ma/ReasLib",
+  "branch": "experiment/three-books-20261013",
+  "target_root": "/root/workspace/wlm/reaslib-multibook-20261012/algorithm_C_target_clean",
+  "target_version": "v4.30.0",
+  "mathlib_commit": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "source_commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+  "item_count": 300,
+  "per_book": 100,
+  "worker_count": 3,
+  "per_book_workers": 1,
+  "model": "deepseek-v4-pro",
+  "provider": "configured-provider",
+  "existing_accepted_items_preserved": 4,
+  "candidate_counts": {
+    "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025": 934,
+    "FirstOrderMethodsOptimization_Beck_2017": 5538,
+    "Analysis2_Tao_2022": 2058
+  },
+  "chapter_counts": {
+    "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025": {
+      "Chap00": 13,
+      "Chap01": 13,
+      "Chap02": 13,
+      "Chap03": 13,
+      "Chap04": 12,
+      "Chap05": 12,
+      "Chap06": 12,
+      "Chap07": 12
+    },
+    "FirstOrderMethodsOptimization_Beck_2017": {
+      "Chap01": 7,
+      "Chap02": 7,
+      "Chap03": 7,
+      "Chap04": 7,
+      "Chap05": 7,
+      "Chap06": 7,
+      "Chap07": 7,
+      "Chap08": 7,
+      "Chap09": 7,
+      "Chap10": 7,
+      "Chap11": 6,
+      "Chap12": 6,
+      "Chap13": 6,
+      "Chap14": 6,
+      "Chap15": 6
+    },
+    "Analysis2_Tao_2022": {
+      "Chap01": 13,
+      "Chap02": 13,
+      "Chap03": 13,
+      "Chap04": 13,
+      "Chap05": 12,
+      "Chap06": 12,
+      "Chap07": 12,
+      "Chap08": 12
+    }
+  },
+  "input_sha256": "3504d344b2cdbb684c3b710464b54032002f8fdaec6328bd203675682f49f05c",
+  "modified_source_modules_retained_in_coverage_backlog": [
+    {
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "source_file": "Chap00/section03_part1.lean",
+      "named_proofs": 17,
+      "item_keys": [
+        "C-e8427125c44519f01da9975d",
+        "C-d03c277c00a6c1e3fbc901db",
+        "C-7dc5d8ac3cd89d634f09ca81",
+        "C-1f9d9aece8a727183c6ee6be",
+        "C-15abb5158f474b9b25116f0c",
+        "C-22f0be7a06f8566ee190b1f4",
+        "C-b602db3b6bd9c3c3e9a50da9",
+        "C-d0653b6a05fcd91842ab275e",
+        "C-9e3ead7b866460206a7b8c80",
+        "C-c4ef7f1aa647e54cd5dd3f9f",
+        "C-32d4e148e6380b5e48057598",
+        "C-fbf783a99149b560a3ef915a",
+        "C-caab15bab763c0615645e129",
+        "C-b1c53e5f96863809a96b59c7",
+        "C-d14234c6565cd3ce50749f55",
+        "C-f2d06bd0ff031264ce79af09",
+        "C-d896c9e7b61877f99466aefb"
+      ],
+      "previously_accepted": [
+        "C-d03c277c00a6c1e3fbc901db",
+        "C-e8427125c44519f01da9975d"
+      ],
+      "status": "modified_target_requires_declaration_review"
+    },
+    {
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "source_file": "Chap01/Definition_1_11.lean",
+      "named_proofs": 1,
+      "item_keys": [
+        "C-69e711aa910243ffaa2ae3ce"
+      ],
+      "previously_accepted": [
+        "C-69e711aa910243ffaa2ae3ce"
+      ],
+      "status": "modified_target_requires_declaration_review"
+    },
+    {
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "source_file": "Chap01/Definition_1_12.lean",
+      "named_proofs": 4,
+      "item_keys": [
+        "C-4554bc104d7d6f0359a208ad",
+        "C-274bf04c149c671df1d47879",
+        "C-0927577eff3e010d0053162d",
+        "C-6d4bd866291489fa68730652"
+      ],
+      "previously_accepted": [
+        "C-4554bc104d7d6f0359a208ad"
+      ],
+      "status": "modified_target_requires_declaration_review"
+    }
+  ],
+  "imports_outside_batch": "Existing formal baseline; dependency closure must compile",
+  "full_textbook_acceptance": false
+}

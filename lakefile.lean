@@ -18,3 +18,6 @@ lean_lib ReasLib where
 @[default_target]
 lean_lib ReasLibExperiment where
   roots := #[`ReasLib]
+
+lean_lib Analysis2_Tao_2022 where
+  srcDir := "Books"
