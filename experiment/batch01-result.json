@@ -1,0 +1,16 @@
+{
+  "phase": "blocked_pilot_acceptance",
+  "ended_at": "2026-10-12T06:54:38.042015+00:00",
+  "exit_code": 1,
+  "workers": 2,
+  "per_book_workers": 1,
+  "model": "deepseek-v4-pro",
+  "items": 4,
+  "strict_accepted": null,
+  "strict_errors": [],
+  "consumer_compile_passed": 0,
+  "batch_gates_passed": false,
+  "full_textbook_acceptance": false,
+  "semantic_substitution": "not_checked",
+  "full_repository_regression": "not_checked"
+}
