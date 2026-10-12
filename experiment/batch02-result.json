@@ -1,0 +1,17 @@
+{
+  "phase": "blocked_batch_source_preflight",
+  "ended_at": "2026-10-12T18:18:22.943817+00:00",
+  "items": 300,
+  "strict_accepted": 3,
+  "consumer_compile_passed": 0,
+  "previous_strict_accepted": 4,
+  "previous_consumer_compile_passed": 4,
+  "batch_gates_passed": false,
+  "full_textbook_acceptance": false,
+  "semantic_substitution": "not_checked",
+  "full_repository_regression": "not_checked",
+  "source_commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+  "input_sha256": "3504d344b2cdbb684c3b710464b54032002f8fdaec6328bd203675682f49f05c",
+  "model": "deepseek-v4-pro",
+  "repository": "wl-ma/ReasLib"
+}
