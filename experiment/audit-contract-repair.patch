@@ -1,0 +1,253 @@
+diff --git a/orchestrator/pipelines/item_library_integration_pipeline.py b/orchestrator/pipelines/item_library_integration_pipeline.py
+index 5ae6a9a..89601b7 100644
+--- a/orchestrator/pipelines/item_library_integration_pipeline.py
++++ b/orchestrator/pipelines/item_library_integration_pipeline.py
+@@ -7420,6 +7420,23 @@ def _run_library_integration_item_locked(
+                         )
+                     except ContractError as exc:
+                         pending_failure = budget.next_model_call_failure()
++                        if (
++                            pending_failure is None
++                            and planner_contract_attempt + 1 < planner_contract_attempts
++                        ):
++                            audit_call_context = {
++                                **audit_context,
++                                "planner_contract_error": str(exc),
++                                "required_planner_response": (
++                                    "Return a corrected strict JSON audit. Preserve "
++                                    "all mathematical findings and required changes; "
++                                    "use only the schema's blocking_findings code enum. "
++                                    "Quality-gate diagnostic codes belong in evidence, "
++                                    "not in the finding code. Do not clear findings "
++                                    "or change the verdict merely to pass parsing."
++                                ),
++                            }
++                            continue
+                         return _failure_result(
+                             root=resolved_root,
+                             item_key=item_key,
+diff --git a/orchestrator/tests/test_library_integration_audit_retry.py b/orchestrator/tests/test_library_integration_audit_retry.py
+new file mode 100644
+index 0000000..779401d
+--- /dev/null
++++ b/orchestrator/tests/test_library_integration_audit_retry.py
+@@ -0,0 +1,202 @@
++"""Regression for malformed post-change findings preserving hard-gate repair."""
++
++import json
++import tempfile
++import unittest
++from collections import deque
++from pathlib import Path
++from unittest import mock
++
++from orchestrator.tests.library_integration_test_support import (
++    require_module,
++    write_text,
++)
++from orchestrator.tests.test_library_integration_local_e2e import (
++    _planner_payload,
++    _ScriptedAgentRunner,
++)
++
++
++class AuditContractRetryTest(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.item_pipeline = require_module(
++            "orchestrator.pipelines.item_library_integration_pipeline"
++        )
++
++    def test_invalid_finding_code_retries_without_dropping_gate_failure(
++        self,
++    ) -> None:
++        with tempfile.TemporaryDirectory(prefix="m2f-li-audit-retry-") as tmp:
++            root = Path(tmp)
++            original = "def sourceIdentity (n : Nat) : Nat := n\n"
++            write_text(root, "Book/Item.lean", original)
++            initial = _planner_payload(
++                item_key="item",
++                source_target="Book/Item.lean",
++                source_name="sourceIdentity",
++                action="promote",
++                write_set=[
++                    {
++                        "path": "Book/Item.lean",
++                        "operation": "edit",
++                        "reason": "replace source with bridge",
++                    },
++                    {
++                        "path": "Domain/Identity.lean",
++                        "operation": "create",
++                        "reason": "create owner",
++                    },
++                ],
++                mode="initial_plan",
++                verdict="PLAN",
++            )
++            bad_approval = json.loads(json.dumps(initial))
++            bad_approval["mode"] = "post_change_audit"
++            bad_approval["verdict"] = "APPROVED"
++            bad_approval["agent_a_instructions"] = ""
++            bad_approval["blocking_findings"] = [
++                {
++                    "code": "missing_module_header",
++                    "path": "Domain/Identity.lean",
++                    "line": 1,
++                    "evidence": "gate rejects the current module layout",
++                    "required_change": "repair the rejected layout",
++                }
++            ]
++
++            revised = json.loads(json.dumps(initial))
++            revised["mode"] = "post_change_audit"
++            revised["verdict"] = "REVISE"
++            revised["plan_version"] = 2
++            # The write set describes the cumulative transaction relative to
++            # the pre-item baseline. The owner remains `create` after Agent A
++            # materializes it in round one.
++            revised["write_set"][1]["operation"] = "create"
++            revised["blocking_findings"] = [
++                {
++                    "code": "representation",
++                    "path": "Domain/Identity.lean",
++                    "line": 1,
++                    "evidence": "the current hard gate rejects a companion instance",
++                    "required_change": "remove the instance and keep explicit data",
++                }
++            ]
++            revised["agent_a_instructions"] = "Remove the rejected instance."
++            approved = json.loads(json.dumps(revised))
++            approved["verdict"] = "APPROVED"
++            approved["blocking_findings"] = []
++            approved["agent_a_instructions"] = ""
++
++            def implement_first() -> str:
++                write_text(
++                    root,
++                    "Domain/Identity.lean",
++                    "namespace Domain\n\ndef identity (n : Nat) : Nat := n\n\nend Domain\n",
++                )
++                write_text(
++                    root,
++                    "Book/Item.lean",
++                    "import Domain.Identity\n\n#check (Domain.identity : Nat → Nat)\n",
++                )
++                return json.dumps(
++                    {
++                        "status": "IMPLEMENTED",
++                        "plan_version": 1,
++                        "implemented_actions": ["create owner and bridge"],
++                        "deviations": [],
++                        "needs_replan_reason": None,
++                    }
++                )
++
++            runner = _ScriptedAgentRunner(
++                root=root,
++                responses=[
++                    ("P", "initial_plan", json.dumps(initial)),
++                    ("A", "implement", implement_first),
++                    ("P", "post_change_audit", json.dumps(bad_approval)),
++                    ("P", "post_change_audit", json.dumps(revised)),
++                    (
++                        "A",
++                        "implement",
++                        json.dumps(
++                            {
++                                "status": "IMPLEMENTED",
++                                "plan_version": 2,
++                                "implemented_actions": ["remove rejected instance"],
++                                "deviations": [],
++                                "needs_replan_reason": None,
++                            }
++                        ),
++                    ),
++                    ("P", "post_change_audit", json.dumps(approved)),
++                ],
++            )
++            baseline = self.item_pipeline.capture_repository_snapshot(root)
++            dirty = self.item_pipeline.GateReport.from_diagnostics(
++                (
++                    self.item_pipeline.GateDiagnostic(
++                        code="forbidden_structure_companion_instance",
++                        message="hard gate rejects companion instance",
++                        path="Domain/Identity.lean",
++                    ),
++                )
++            )
++            gate_reports = deque(
++                [
++                    dirty,
++                    self.item_pipeline.GateReport.from_diagnostics(()),
++                    self.item_pipeline.GateReport.from_diagnostics(()),
++                ]
++            )
++
++            def scripted_gate(**_kwargs: object) -> object:
++                return self.item_pipeline._GateEvidence(
++                    report=gate_reports.popleft(),
++                    proof_scan=self.item_pipeline.ProofScanResult(
++                        units=(),
++                        errors=(),
++                    ),
++                    compile_targets=(
++                        "Domain/Identity.lean",
++                        "Book/Item.lean",
++                    ),
++                    changes=baseline.diff(root),
++                    elapsed_seconds=0.0,
++                )
++
++            with mock.patch.object(
++                self.item_pipeline,
++                "_gate_candidate_with_budget",
++                side_effect=scripted_gate,
++            ):
++                result = self.item_pipeline.run_library_integration_item(
++                    root=root,
++                    item={
++                        "item_key": "item",
++                        "target_file": "Book/Item.lean",
++                    },
++                    run_agent=runner,
++                    max_design_rounds=2,
++                )
++
++            runner.assert_exhausted()
++            self.assertEqual(result.status, "success", result.message)
++            self.assertEqual(
++                runner.calls,
++                [
++                    ("P", "initial_plan"),
++                    ("A", "implement"),
++                    ("P", "post_change_audit"),
++                    ("P", "post_change_audit"),
++                    ("A", "implement"),
++                    ("P", "post_change_audit"),
++                ],
++            )
++            retry_context = runner.contexts[3]
++            self.assertIn("planner_contract_error", retry_context)
++            self.assertIn("code is invalid", retry_context["planner_contract_error"])
++            self.assertIn(
++                "Do not clear findings", retry_context["required_planner_response"]
++            )
++            self.assertFalse(gate_reports)
+diff --git a/prompts/library_integration/roles/agent_p_planner.core.txt b/prompts/library_integration/roles/agent_p_planner.core.txt
+index be086b6..47a3ac6 100644
+--- a/prompts/library_integration/roles/agent_p_planner.core.txt
++++ b/prompts/library_integration/roles/agent_p_planner.core.txt
+@@ -84,6 +84,12 @@ in either case.
+ 
+ Contract details that must not be inferred from the field names:
+ 
++- `blocking_findings[].code` must use the schema enum. In particular,
++  `missing_module_header` and `library_owner_module_header` are gate diagnostic
++  names, not finding codes: report them under `module-layout` and retain the
++  exact diagnostic in `evidence`. Never remove an unresolved finding to satisfy
++  the output format.
++
+ - `plan_version` is an integer and `source_summary` is one string. In
+   `initial_plan` mode, use
+   `AUTHORITATIVE INVOCATION METADATA.plan_version_contract.initial_plan_version`
