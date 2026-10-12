@@ -1,0 +1,33 @@
+{
+  "books": [
+    {
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+      "excluded": {
+        "no_named_proof_declaration": 12,
+        "outside_fixed_batch_size": 45
+      },
+      "scanned_files": 57,
+      "selected": 2,
+      "version": "v4.30.0"
+    },
+    {
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+      "excluded": {
+        "no_named_proof_declaration": 137,
+        "outside_fixed_batch_size": 737
+      },
+      "scanned_files": 875,
+      "selected": 2,
+      "version": "v4.30.0"
+    }
+  ],
+  "migration_required_books": [],
+  "per_book": 2,
+  "per_book_limits": {
+    "FirstOrderMethodsOptimization_Beck_2017": 2,
+    "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025": 2
+  },
+  "target_version": "v4.30.0"
+}

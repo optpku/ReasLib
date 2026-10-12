@@ -1,0 +1,11 @@
+.lake/
+.m2f*/
+__pycache__/
+*.olean
+*.ilean
+*.ir
+*.server
+*.private
+auth.json
+config.local.toml
+runtime/
