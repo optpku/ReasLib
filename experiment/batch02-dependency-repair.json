@@ -1,0 +1,27 @@
+{
+  "source_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_26.lean",
+  "synthInstance_maxHeartbeats": 200000,
+  "proof_change": "Direct application of inclusionInDoubleDualLi.norm_map instead of simp-normalized coercions",
+  "verification": {
+    "total": 300,
+    "passed": 300,
+    "failed": 0,
+    "declaration_signatures_unchanged": true,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "inventory_sha256_unchanged": true,
+    "previous_four_strict_passed": 4,
+    "pilot_strict_passed": 3
+  },
+  "dependency_warmup": {
+    "modules_checked": 248,
+    "compiled_count": 16,
+    "source_mutations": false,
+    "model_calls": 0
+  },
+  "original_inventory_sha256": "3504d344b2cdbb684c3b710464b54032002f8fdaec6328bd203675682f49f05c",
+  "independent_lebl_environment_modified": false
+}
