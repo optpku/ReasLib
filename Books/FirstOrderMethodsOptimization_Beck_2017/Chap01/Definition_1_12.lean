@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+import ReasLib.Analysis.Convex.Segment
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -13,19 +15,8 @@ canonical mathlib set `segment ℝ x y`; the companion declarations below record
 one-parameter formulas for the closed and open line segments. -/
 #check (segment ℝ)
 
--- Proof sketch: use `segment_eq_image`; then unpack membership in the image of `Icc (0 : ℝ) 1`
--- and rewrite the affine combination to match the textbook coefficient convention.
-/-- Companion characterization of membership in the closed line segment `segment ℝ x y` by the
-textbook one-parameter formula. -/
-theorem mem_segment_iff_exists_real {x y z : E} :
-    z ∈ segment ℝ x y ↔
-      ∃ α : ℝ, α ∈ Set.Icc (0 : ℝ) 1 ∧ α • x + (1 - α) • y = z := by
-  rw [segment_symm ℝ x y, segment_eq_image ℝ y x, Set.mem_image]
-  constructor
-  · rintro ⟨α, hα, hz⟩
-    exact ⟨α, hα, by simpa [add_comm] using hz⟩
-  · rintro ⟨α, hα, hz⟩
-    exact ⟨α, hα, by simpa [add_comm] using hz⟩
+/- Definition 1.12: companion characterization of membership in the closed line segment `segment ℝ x y` by the textbook one-parameter formula. -/
+#check (mem_segment_iff_exists_real : ∀ {x y z : E}, z ∈ segment ℝ x y ↔ ∃ α : ℝ, α ∈ Set.Icc (0 : ℝ) 1 ∧ α • x + (1 - α) • y = z)
 
 /-- The textbook open line segment in a real vector space: it is obtained from the canonical
 mathlib `openSegment ℝ x y` by removing the left endpoint, which changes only the diagonal case

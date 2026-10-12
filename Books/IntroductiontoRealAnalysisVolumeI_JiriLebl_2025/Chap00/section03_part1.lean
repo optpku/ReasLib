@@ -1,7 +1,10 @@
-import Mathlib
+module
 
-open scoped BigOperators
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Set.Disjoint
+public import Mathlib.Order.BooleanAlgebra.Set
 
+public section
 section Chap00
 section Section03
 
@@ -179,3 +182,5 @@ theorem deMorgan_sets {A B C : Set α} :
 
 end Section03
 end Chap00
+
+end
