@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-10-14T07:40:33.878182+00:00",
+  "title": "三书并行构建同一个 ReasLib",
+  "accepted_items": 300,
+  "input_sha256": "3504d344b2cdbb684c3b710464b54032002f8fdaec6328bd203675682f49f05c",
+  "accepted_commit": "f123035ea71ea5ff48f1706cb0b69831fa8078cd",
+  "m2f_commit": "96e20bd662787b8bb83776cc502fd44e8c3044cf",
+  "source_commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+  "lean_version": "4.30.0",
+  "mathlib_commit": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+  "workers_limit": 24,
+  "per_book_workers_limit": 8,
+  "library_modules": 22,
+  "item_action_counts": {
+    "keep_source": 261,
+    "reuse_existing": 23,
+    "promote": 11,
+    "keep_item_local": 33,
+    "remove": 3
+  },
+  "books": [
+    {
+      "id": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "name": "Lebl · 实分析 I",
+      "selected": 100,
+      "accepted": 100,
+      "usage": {
+        "input_tokens": 406846541,
+        "cached_input_tokens": 383002624,
+        "output_tokens": 7996385,
+        "reasoning_output_tokens": 5639174,
+        "total_tokens": 414842926,
+        "responses": 7614,
+        "estimated_usd": 39.99588524800001
+      }
+    },
+    {
+      "id": "FirstOrderMethodsOptimization_Beck_2017",
+      "name": "Beck · 一阶优化方法",
+      "selected": 100,
+      "accepted": 100,
+      "usage": {
+        "input_tokens": 424984244,
+        "cached_input_tokens": 397554176,
+        "output_tokens": 9837233,
+        "reasoning_output_tokens": 6988552,
+        "total_tokens": 434821477,
+        "responses": 8243,
+        "estimated_usd": 46.32775809200004
+      }
+    },
+    {
+      "id": "Analysis2_Tao_2022",
+      "name": "Tao · 分析 II",
+      "selected": 100,
+      "accepted": 100,
+      "usage": {
+        "input_tokens": 621329051,
+        "cached_input_tokens": 587595264,
+        "output_tokens": 11843160,
+        "reasoning_output_tokens": 8141876,
+        "total_tokens": 633172211,
+        "responses": 10814,
+        "estimated_usd": 58.64085202799994
+      }
+    }
+  ],
+  "billing": {
+    "batch300": {
+      "responses": 26671,
+      "usage": {
+        "input_tokens": 1453159836,
+        "cached_input_tokens": 1368152064,
+        "output_tokens": 29676778,
+        "reasoning_output_tokens": 20769602,
+        "total_tokens": 1482836614
+      },
+      "models": {
+        "deepseek-v4-pro": 26671
+      },
+      "bases": {
+        "native_response": 26671
+      },
+      "known_usd": 144.9644953679996,
+      "unpriced_responses": 0,
+      "sessions": 1787,
+      "missing_usage_sessions": 307
+    },
+    "other": {
+      "responses": 599,
+      "usage": {
+        "input_tokens": 28385796,
+        "cached_input_tokens": 26656768,
+        "output_tokens": 689412,
+        "reasoning_output_tokens": 493339,
+        "total_tokens": 29075208
+      },
+      "models": {
+        "deepseek-v4-pro": 599
+      },
+      "bases": {
+        "native_response": 599
+      },
+      "known_usd": 3.0926431359999986,
+      "unpriced_responses": 0,
+      "sessions": 34,
+      "missing_usage_sessions": 0
+    },
+    "unattributed_relay": {
+      "responses": 0,
+      "usage": {},
+      "models": {},
+      "bases": {},
+      "known_usd": 0.0,
+      "unpriced_responses": 0,
+      "sessions": 0,
+      "missing_usage_sessions": 0
+    }
+  },
+  "model_verification": {
+    "requested_model": {
+      "input_tokens": 80906241,
+      "cached_input_tokens": 75825152,
+      "output_tokens": 1604812,
+      "reasoning_output_tokens": 1116712,
+      "total_tokens": 82511053,
+      "responses": 1687,
+      "estimated_usd": 8.199199843999988
+    },
+    "provider_unique_usage_and_time": {
+      "input_tokens": 80255921,
+      "cached_input_tokens": 76528640,
+      "output_tokens": 1477633,
+      "reasoning_output_tokens": 996381,
+      "total_tokens": 81733554,
+      "responses": 1364,
+      "estimated_usd": 7.069348879999995
+    },
+    "upstream_response_id": {
+      "input_tokens": 1291997674,
+      "cached_input_tokens": 1215798272,
+      "output_tokens": 26594333,
+      "reasoning_output_tokens": 18656509,
+      "total_tokens": 1318592007,
+      "responses": 23620,
+      "estimated_usd": 129.69594664400014
+    }
+  },
+  "pricing": {
+    "source": "[redacted-endpoint]",
+    "api_source": "[redacted-endpoint]",
+    "checked_at": "2026-10-14",
+    "currency": "USD",
+    "rates_per_million": {
+      "deepseek-v4-pro": [
+        0.66,
+        0.022,
+        1.98
+      ],
+      "deepseek-v4-flash": [
+        0.22,
+        0.007,
+        0.66
+      ]
+    },
+    "group_multiplier": 1,
+    "formula": "(input-cached)*input_rate + cached*cache_rate + output*output_rate; divide by 1e6"
+  },
+  "coverage": {
+    "missing_usage_sessions": 307,
+    "missing_usage_session_dates_utc": {
+      "2026-10-13": 307
+    },
+    "error_markers_nonexclusive": {
+      "transport": 188,
+      "text.format": 119,
+      "401": 13
+    },
+    "fee_label": "已知用量标准价估算，非完整账单",
+    "reasoning_tokens_are_output_subset": true,
+    "cached_tokens_are_input_subset": true,
+    "independent_lebl_task_included": false,
+    "coordinator_cost_included": false
+  },
+  "audit": {
+    "snapshot_utc": "20261014T070454Z",
+    "success_items": 300,
+    "selected_files": 236,
+    "closure_modules": 400,
+    "closure_unfinished_count": 0,
+    "manifest_pending_units": 0,
+    "complete": true,
+    "all_compiles_passed": true,
+    "axiom_probe_exit": 0,
+    "declarations_checked": 6175,
+    "theorems_checked": 4826,
+    "nonstandard_axioms": [],
+    "selected_unfinished_units": [],
+    "selected_scan_errors": [],
+    "closure_scan_errors": [],
+    "lexical_debt_or_axioms": []
+  },
+  "limits": [
+    "每书抽取100项已形式化内容；300项通过不等于三本教材全部内容独立验收。",
+    "成功包括复用Mathlib、保留教材局部声明与提升到ReasLib，不等于新增300个公共定理。",
+    "本次审计覆盖236个选中源文件及400个依赖模块，不代表仓库所有文件均已回归。",
+    "证明通过Lean检查；与教材自然语言逐项语义对照、独立语义替换审计尚未完成。",
+    "费用包含该批次已记录的失败、重试与返修；不含协调本实验的外部助手费用。"
+  ]
+}

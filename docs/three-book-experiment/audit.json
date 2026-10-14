@@ -1,0 +1,1858 @@
+{
+  "snapshot_utc": "20261014T070454Z",
+  "success_items": 300,
+  "selected_files": 236,
+  "closure_modules": 400,
+  "closure_unfinished_count": 0,
+  "manifest_pending_units": 0,
+  "complete": true,
+  "all_compiles_passed": true,
+  "axiom_probe_exit": 0,
+  "declarations_checked": 6175,
+  "theorems_checked": 4826,
+  "nonstandard_axioms": [],
+  "selected_unfinished_units": [],
+  "selected_scan_errors": [],
+  "closure_scan_errors": [],
+  "lexical_debt_or_axioms": [],
+  "compile": [
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section01_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section01_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section04_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section04_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap01.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap02.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap02.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap02.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap02.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Topology.Cocountable",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap02.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section06",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section07_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section07_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap03.section08",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section02_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section02_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section02_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section02_part4",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section05_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section05_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section06",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section07_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section07_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap04.section07_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section02_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section02_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section04_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section04_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap05.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section03_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section03_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section03_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section03_part4",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section04_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section04_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section04_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Calculus.Clairaut",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.MetricSpace.Contraction",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section06_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap06.section06_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.Vitali",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.MeasureTheory.Lebesgue",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section02_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section02_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section02_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section02_part4",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section03_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section03_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.MeasureTheory.MeasurableFunction",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section05_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section05_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap07.section05_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section01_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section01_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section02_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section02_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "Analysis2_Tao_2022.Chap08.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.InnerProductSpace.Halfspace",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Matrix.PosDef",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_18",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Normed.Lp.PiLp",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_19",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Order.NonnegativeOrthant",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_21",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Order.PositiveOrthant",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Corollary_2_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_10",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Convex.Cone",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Corollary_3_29",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Lemma_3_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Lemma_3_2_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.LinearMapFiniteDimensionalNorm",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_9",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_15",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_16",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_18",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_31",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Corollary_3_32",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_34",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Corollary_3_33",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Lemma_3_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_24",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_11",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Order.Median",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_13",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Convex.Conjugate",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_2",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Matrix.QuadraticAffine",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Lemma_4_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.ConjugateFunctionStrongDual",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_21",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Corollary_5_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_20",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_22",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Convex.IntrinsicInterior",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_23",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_29",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_40",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_56",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_64",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_11",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Matrix.Spectahedron",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_14",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Matrix.Diag",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_17",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_14",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_15",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_22",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_15",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_17",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_24",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Theorem_9_12.Objective",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Theorem_9_12.Linearized",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Theorem_9_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_14",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_15",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_25",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_67",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_21",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_14",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_59",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_59",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_14",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_12.Spaces",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.proposition_2_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_18",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_13.Comparison",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_4_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_31",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_18",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_16",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_17",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_7",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8.PairBridge",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.AlternatingMinimizationCompositeModel",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.CompositeObjectiveDomain",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_4",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Definition_15_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Definition_15_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_34",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_45",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Definition_15_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_5",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_12",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_11",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_13",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+      "exit_code": 0
+    },
+    {
+      "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_14",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part4",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part5",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Order.LiminfLimsup",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section06",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section06",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.Calculus.IteratedDeriv",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "ReasLib.Analysis.OneVariable.Darboux",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part4",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part5",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part6",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section01",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section02",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section03",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section04",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section05",
+      "exit_code": 0
+    },
+    {
+      "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section06",
+      "exit_code": 0
+    }
+  ],
+  "source_sha256": {
+    "Books/Analysis2_Tao_2022/Chap03/section06.lean": "8d150dc1fd8643d5bb80b277a49448e5e41d3ff556da4c121c6da7ba8b21d75e",
+    "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean": "cf4725a0ddf66bfe2546ed395869670f95b96ba40dd007017620542ca6cc6917",
+    "Books/Analysis2_Tao_2022/Chap06/section03_part4.lean": "28195358a55d309a4ab2efa2a6f5295034cbf564d07594104db79c5c6559b42a",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Corollary_3_29.lean": "59098260d0f11add60e77300ec6d75c53ae1b5096c4c4777737a7bad73692881",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean": "1b39dd48beb49bbbf43c4aa9b7d555dd3845fcff4cce3b06ca156a508e35b1ee",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section04.lean": "033bf07b3aaccd678986e10df5e14459b9aa764e930a5c86c278bbbdbb77f5eb",
+    "Books/Analysis2_Tao_2022/Chap07/section05_part3.lean": "24279e787d486379281e6a27600a44eb88a3103c86dde813d61066340c477eab",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean": "71dab1f490d3bad293e5097cb6652dcd1d8644bd371b96c2a9c4d7dc89758673",
+    "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean": "57cab1a650fda2d844e6adf46aebb3043158ed1b48a86e15424d016e5ddba3e7",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12.lean": "c1112dffe4b9f96c4ccd4d45da48813de362d48e8b6cf08237fc9c193725236c",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_1.lean": "85da7f32d8e7fa11ddf8d34493fed95139c75074a41cc8bcd978d477dd0149ac",
+    "Books/Analysis2_Tao_2022/Chap03/section03.lean": "3dcec1fa4a8bf6e2594c4bc33410c6c5068c21c401c9597f5e08c0624a95fe36",
+    "Books/Analysis2_Tao_2022/Chap07/Vitali.lean": "2f50743d1ec0ad4da5a7f49194ee06cac17a8ef2b933c83eacff76bfbf8fb001",
+    "Books/Analysis2_Tao_2022/Chap07/section02_part2.lean": "718ebd82d86e4a4ed0051159ebc9085b26814cd0bde26bda4e3c129ad6db0f92",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_13/Comparison.lean": "8505ca8e2b16b471b5bc86d9cb0cb1b532d06eb5056fedb4ddf0e596915d0f24",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_1.lean": "848b219212adbae901330b783598de85d17dae5f74efda0f9e59046fb710f96f",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean": "b80d04dcf28eff6d3d14606e93acf0ecad3d6fe6ac24f71afbc9f21be27e3817",
+    "Books/Analysis2_Tao_2022/Chap07/section03_part2.lean": "242b21a7a7ac4269fe78691c147e59a4c01f65f5b2806db3679c614f8576670f",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+    "Books/Analysis2_Tao_2022/Chap04/section06.lean": "3cfa3b4d0a6e9d882c73f74388be291e98a78df20f6742a00fb22e9ae204a714",
+    "Books/Analysis2_Tao_2022/Chap04/section02_part2.lean": "e61dd6339086b85512adc6c62444456bf6dd44d72eaebcb082bf58cc2fdfe112",
+    "Books/Analysis2_Tao_2022/Chap08/section03.lean": "7cd8fdcf2b4dc4f4c193c5bac6135be11a9f6e05212c1dd59fff6ab61b97263d",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section06.lean": "7c7b9603db946f9cd0a874c3ca8c101ac9df0907e12792cb365020df27b3e175",
+    "Books/Analysis2_Tao_2022/Chap04/section04.lean": "b8e3c6e53d59fd4fbe1969668daf0facb24d51c1529f163cfe516cb755507251",
+    "ReasLib/MeasureTheory/MeasurableFunction.lean": "196abd3ef239b9589dc69a1fa702f2f7859d11860b669057aae54b73431007a4",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section03.lean": "2bfb520627862601ce1a1e0c151efd8b148b0cecd39946c0f2654f9cd58ce465",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean": "cf617e42b326cd2ae0888a4ff5543a81b0b88263fbf600daa3c096270c58a5a0",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean": "bda80843d05eea0b406224daa46f50ca31ad51faa7742b9f8fd8e1751ed64a97",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_1.lean": "4a3763c077bcf137f19dd25682b137a9f73609636a335d9060bbaf5be41d01d7",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean": "0a2c409e2f9534feaa1c89cddbb8de49529a97b6bd9c760c6b2aa40b8aad0898",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_8.lean": "1d928fc08028271e26babd3eb49d584ac238dfbe4a0d0904722e373d14800703",
+    "Books/Analysis2_Tao_2022/Chap03/section02.lean": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c",
+    "Books/Analysis2_Tao_2022/Chap02/section05.lean": "5943260995bcaa0322589e1757078c280d12a82c1f143031fdd420e50098c002",
+    "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean": "81c2a525892050c711d88522a307540d9037a9f2977ed4103f9cb806697994f7",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_11.lean": "a28b5f9bba95b40c22af0fb2fcff0f6d004e1f47076644daacb9a16ee783d092",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section02.lean": "1dd778f0828a6167caf899b8d6c80585b2c3c5079d42ff13cab705247c5a1a38",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean": "2563ce198c38c9f41db8792463ac8677725d714c3d74bef090e75b235e4da6bf",
+    "Books/Analysis2_Tao_2022/Chap04/section01.lean": "f0c9f779fb90ed273b9dd34d44eb2e21ff8296f13e480f3bb9179591f55404cc",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+    "Books/Analysis2_Tao_2022/Chap08/section01_part2.lean": "03a380f7de2e0fe5fc6b91c70ae394c8738cbd1fdda5988b9cbb584056af22a3",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_10.lean": "a69417d62afb9d3cc06a0136f1d4eb1921a8f152d005bdeab4d83cb5f7fb9c38",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean": "f78628c64cc8f860dc8c189d75f0791db31e3d76bd4f1e0c7c563ed1019a101e",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_23.lean": "36f79df373b2dfdb3c5933ff6794cb8957e188483581cbaa567599b5d17a9242",
+    "Books/Analysis2_Tao_2022/Chap01/section03.lean": "4e711116ac126eea970d3ec91649b069de137261cf6010f6bf339b0271a66ad3",
+    "Books/Analysis2_Tao_2022/Chap05/section04_part2.lean": "6c244e196e06a630b99b9eb58277d92fd882afca0e178126965df9433c6afb38",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_1.lean": "4e6c7ea82775b71a6a5024adae334ec59d9b2304f306eb4e789283094bd0fd83",
+    "Books/Analysis2_Tao_2022/Chap07/section01.lean": "2ec63cd09d86729fc3ead201666c624074840d73511546d067bf71898de0a252",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Corollary_3_32.lean": "427875cff0559e264a53de68c9b02f43223d83326c9c0252e79a18cd68eb4c3a",
+    "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean": "3daf33ab1b04e0be5f820e0ce22e20df3f58f577e58474950fc68a6675b571af",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_6.lean": "05e9528978b7e5f9627e08af4bf6dd18a8f69fef08276a107dd98506ec6ef8db",
+    "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean": "4d441c476b9661af60fc1bea709b74deb2dd2f95596da2f660cd98046f71dc22",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean": "44649b9d21be0f3dad5297f137dc92eb46dd40f3fadcef8ed1eea31210d54552",
+    "Books/Analysis2_Tao_2022/Chap06/section04_part2.lean": "0c335455f9ec6df9decd8c0edd685c16d0060db3b77649efc3b80bc2df2eccb0",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_12.lean": "03666bd54e797f62cb477cca74f60e9f2559f4ec36b4dcb14a566d5b4abef68e",
+    "Books/Analysis2_Tao_2022/Chap03/section08.lean": "f25cced6c31d2ec2eaca5803179e144d41145c5f55f8cc20c284617eca665059",
+    "Books/Analysis2_Tao_2022/Chap06/section02.lean": "d8b76ed481cbebcb0ff970becf218b9f465c9892e4258e28bc973f96fcec78f6",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean": "b420d9eb86dcaa729a287ea1e5e3a9896ed86db63c4a341f53cc3a72f4935aa4",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean": "e0e826ae743d210343d2b8c4fd7627096d634178636d9adeadb3b001173c76c5",
+    "ReasLib/Analysis/Normed/Lp/PiLp.lean": "15b9284f5f83301befc5c1a5ea8b440c20d91c121f3c005cee796074b91432a0",
+    "Books/Analysis2_Tao_2022/Chap04/section07_part3.lean": "912d747f25034b96ae42b3c8d649c08198c24d5cf31c5314ca6f207fe28e8972",
+    "ReasLib/Analysis/Convex/Cone.lean": "284b5c44a4e1cc2119205de19142ebf901c6c0bc48b974e613db0211f8718bb2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean": "909ca382c7714d181668ca556d4007d467316da86c7c688c58f27619805d1a6b",
+    "Books/Analysis2_Tao_2022/Chap06/section03_part3.lean": "61e64ad86bd7b5336afcefbd43c18691b713dd414b527508341875124bf94cc7",
+    "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean": "4fb8400d3f8fce7c6c44eb148d2232d3359f1bdde1a8e932514c9a2a3a87fbb5",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean": "feaff81d92c16307a98bb207faba44bc6b3f29a31781e167fbfcc012255aa9be",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_1.lean": "2feb6fa8323c930e1538822bc034bf7ad65b6f6ebe968f3a4c3b533448cdc5a1",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_14.lean": "f7071563f5ce5ed762d6d5e2fee7bdcf6cf162205836f9d23424884f00f3b0a5",
+    "Books/Analysis2_Tao_2022/Chap05/section04_part1.lean": "8c80c63c026b8a1b7827feb4ead6f7db95c5d42ff76e485f5f3d14788c544d0c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean": "47e5d035002ad815ebe1ad8cb8b3786bf63dfe07ef877ce9eff6c648abc799cc",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean": "32b1b3159676d5987aea1b212acbf7433d48271f49c6937dc127610224b0f6f3",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/CompositeObjectiveDomain.lean": "2ff31b58973f799e62d4c03945474836f67ff1441b5d8c434295e25e58bf23ca",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean": "db1b2ccde1b0148b407ebc8cf6c60a35193f960fe448cd9ad3c044233f3ab799",
+    "Books/Analysis2_Tao_2022/Chap04/section07_part1.lean": "97025d47f74bd78ba5c543369652d48e485661e6b56679ebd5be2cf22052822f",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_11.lean": "9a6af765a7c87545cea49e9f98b624d526302b756bfdc4295cfdcce379998909",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean": "2e43b6168aff674e1c864050657df405a21a6848088a382cd94b8b993683cb89",
+    "Books/Analysis2_Tao_2022/Chap07/section03_part1.lean": "5b52a08ff87f75e1928436efec346223568db0e102bcb776e45c430a1fb2ea77",
+    "Books/Analysis2_Tao_2022/Chap04/section07_part2.lean": "77a05fba7722de75954632ae406d414b6b28a08b2293fb03378660945d861c2b",
+    "Books/Analysis2_Tao_2022/Chap08/section04.lean": "5f4b006659e0e22b7e0332a784b4b150159db6ea79cd97af973d5a250425d229",
+    "Books/Analysis2_Tao_2022/Chap07/section05_part1.lean": "b8cbee6ae7b330bc72e9e3828a7e39883ba6bcac448a26d427a2f91f34cf547b",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean": "a5307c7f81fd9629d6d09d6171ce79226c2a985739fb5a70c388e5a69adf56b9",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part4.lean": "b6715b097555c7098980cc59b64f105724c0dc2ae85ad2137ece3e0428d32349",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Corollary_5_13.lean": "a96c013e4b9842807944c5096363d01537ddf79f3c354868abef764d02ce445d",
+    "Books/Analysis2_Tao_2022/Chap06/section01.lean": "85f4136a480780c9c874780b45cf03e4a4725865e8c8d0069f372b8c8dd52ed3",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean": "79356c98d16f896a5cc92df5204182667505a5fc9570a1fe06d65ea3b8e2c065",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+    "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean": "15818676e6b3108cf2a0191ac1bf795d64beafc9706c42193e4e6948f97e940e",
+    "Books/Analysis2_Tao_2022/Chap01/section04_part2.lean": "7fe9bf6571ccaf809a85a080c192feb1f36f2181dae6803b6bfebd1d19eb2b27",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section02.lean": "6cf5f40c43ee9e68e0801ca4ce5aae974881cb1f9704a9992dd6a91bf6671d75",
+    "ReasLib/Order/Median.lean": "5b37c26e7fc8a25cd369c4cabdeb012797886329e353d42734a29f48a2b84386",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_59.lean": "8f25707c9bc305c129bf5a2bdc47af3f36c50b4f86be5d32138380eb1b3a57c1",
+    "Books/Analysis2_Tao_2022/Chap08/section02_part1.lean": "d7a13e210eb87218af179a7f813d95ce857a62c9642f7c375d5e2abe512bdc5e",
+    "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean": "cb6fe3cb2525ed3e649d24efa6e4ac87b4ee2122db5ccebfb7fbd172e4ac0ed7",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_11.lean": "47de9a5e46a91b95aa9aabc67de7c1a84a996fcbc9a475301ea951830ea722d2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_2.lean": "b9c100a1484ff8d2338cbe8e1c862d6c634aa63e4a96dfcc85f87edcd8740f35",
+    "ReasLib/Analysis/Matrix/QuadraticAffine.lean": "0ffa85624e452f1e3cbcd2e9bdc90e3ea1bd96de20a5c5ff417dbd0bc1023f85",
+    "ReasLib/MeasureTheory/Lebesgue.lean": "54909baa933aba7cfa396ad0d38453db0502de70aa9cffd7707a1ef26e3fc203",
+    "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean": "3f6755e9ea21f285801171224ba3cc6464381701c137d3e6ea86f826d8136b52",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_10.lean": "61a17fed2fd05ac1d41cf13e9e9ad05d13334a078a3495a1f7fede8a67990722",
+    "Books/Analysis2_Tao_2022/Chap07/section04.lean": "bcbef659b3e96fb6c5b4a6a77845f04c6ee3c3bb7a26f2b5b9e2fa40ac381345",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean": "e47bbf286c0e3565da5e0aeb7ae53a2d1fe77cdca4b409e769f15e1ad896d6d2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_8.lean": "f06edcff8439a55901323d81bcf4879a433c02d73d72e7b2f6052e091ed9360c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean": "c20ef3d99f318802b6a36c19adc9bb7ef31229aaa26c4e614aaf8fb136a123f3",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_13.lean": "7eb3673602bb9d2b98dcd745e21cb785168374cb12c62238103fa771714a498b",
+    "Books/Analysis2_Tao_2022/Chap03/section01.lean": "8888b422e479a5a2c044c89c7da51633ef181504215540a5a1c7e0edcbbe0085",
+    "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean": "2ec4c04563b5af211307b0414a23c8c547d64f85defd9395883f64861961626a",
+    "Books/Analysis2_Tao_2022/Chap04/section05_part1.lean": "24830efa8ea96612111e28807a3f06ba72eb4d91ee4b52eb7c73b948ed72007c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean": "b289af6a9233a071d50cc58eaf38ff5e6b9836d0ff6fee4cdbf899fe648eab30",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_13.lean": "aa0fd6ce6e24b22b0a260de5c792432091bde6eebf948412808bd3e5ec175e85",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_11.lean": "4561218aac7a7f49ab28e8a05e85d991cae6318b83da8ad9c03c6a32f244f93c",
+    "ReasLib/Analysis/Convex/IntrinsicInterior.lean": "cf56af3918798c421fd3b347d9765242086ed26753187665b4c4603774cbde28",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_13.lean": "7f8d1c6e6f24b7eb22dbb7ed706853601827bc624547810cb1ccb016e2555941",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_1.lean": "a25f0a788b7ce957cab7b83371b54b7e0e4964b60ccc1aa3c64a40f3c2a2c12d",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Corollary_2_1.lean": "3cf5eef31a46084acb70b92a454c9e8fa95a468442ffe660de634eee01c3b60d",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_15.lean": "64c199895b679b6e479676ff6eceaeb6615728fb2caaaa173eb96985b516b026",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_7.lean": "48eaafa6137a10d15218ffe2e0d4c7725e3eb774c9b6359b582abef6c039ccb9",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part5.lean": "5080caa342d2b7100a3135895c7492163d3cfbb8907aa66176d22873c7633e91",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean": "4b9c8e093d6ba548005b90fe750e9f6196dd2da7e24581be39ac184f28d9acc2",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean": "4a345c5fb5c15fd21cda41c3cd23154527627a38a9956c6dd6f850c49a240a2b",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean": "78fa0683bd451124738bd08de78e74256438ed4e1e60dff63aa06964cb7cb090",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_10.lean": "54c78890698d1d26be88b0e5cd0684bd560da6cb216a55038cd0d28f6f94080c",
+    "ReasLib/Analysis/Calculus/Clairaut.lean": "f76624fa56c3d61fd87d4eaa43697c94cf4cb2078cd8ffc9bd8c593abbca8604",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean": "7f4704980287b3cf947bbf8e568c17ebcb58f25071070454aad16c1fa249355e",
+    "Books/Analysis2_Tao_2022/Chap06/section03_part2.lean": "06722dbcd9eaf0b5d9796183342c4c999e08143f2ea641317c9ae36e30b363d2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_25.lean": "4d81ce952cd82e3df6306cfdfb86e0b86c4e52e6da7764ccf942abcbeb47e183",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean": "df505c3d5d90951392872b379a7739dca4058be76d3d6ca5532e99ece2446b65",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean": "2037da629daee559c100a137adc1cb4ac959476b111a298af0948e34d76e5767",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_5.lean": "8fdb4318638b291fd9da24f4f22a1b375306e440f70e87602fe748645a4ede9b",
+    "Books/Analysis2_Tao_2022/Chap02/section02.lean": "e81b6fd332874938946be030e082635c7364d77df8add902da91e0e1ec1ab6a1",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part6.lean": "90d43bb9c467b99e7b950528c9e9d00085fe443d1128b909e9c3b588d519e917",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_14.lean": "1e48109a7850a1e7f3f4ef7bb1d32d1f5f5f76d6c84d770da1ba7ea48f9d464d",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean": "fb1f9cd2db8dfe8ec0ea8ed20057a4563aad736ab2b17e3b32a58f98aea8e0e0",
+    "ReasLib/Topology/Cocountable.lean": "6ffc895810f19541c7c5ae342e425c25e520a8f3fc2f5ca81c10758392c1de5c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section03.lean": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d",
+    "Books/Analysis2_Tao_2022/Chap04/section05_part2.lean": "86fa91c6367f8fa8955448b82f87f416d0bed28708a8df0cdc15aed22c09e91a",
+    "ReasLib/Analysis/Matrix/PosDef.lean": "568dbcc5f84eb51283463921e1617d7737fc25a7fc7a35cf0ed38ce31d89017c",
+    "ReasLib/Analysis/OneVariable/Darboux.lean": "de613b3114935e878362a428d9ae6fdd803205b720da519cf5b186dcd10d528f",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_2.lean": "3cf3b56511b1109b1e752936a88d816588d5093e04aa01647282d8845655ca7c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part5.lean": "184204ab0fa03701b1663afefd8965c5eae4a664e8d8390a3a5df20032bb3341",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/AlternatingMinimizationCompositeModel.lean": "f81d2240196bc89dece95fe78b4dafbf9a719d99bae886f8f71a519b9a8a9984",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_1.lean": "b5caf7b814cdbb1b77f438c53fed389ab1d5727c65dadd643eb01ba6e66f89d6",
+    "ReasLib/Analysis/Order/PositiveOrthant.lean": "98d7880f0e235c5a92a9ed8aaa15732765ab820fb1792bcd2da6d9b7437b6026",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_4.lean": "5a61b83d1ce7e0108b9bdf174a17fb6626295932207a968d669d78cb64da0409",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Lemma_4_1.lean": "236d3dbcbfa28bfcfadd21e75a40576affdbebdb3de6e6bc44ff3344f5568184",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_2.lean": "eb8db075315c6d35d0a1c41194b1fbcd380f060b8b98712e0d6fb48324ae61ed",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_12.lean": "20db4f6aa961148a57b2394ccb61ca07412f2bb3596976b84ae61570f288fed6",
+    "Books/Analysis2_Tao_2022/Chap03/section04.lean": "899e231d27e67bb3d01cb51eafdf5c34d82c0862243b604d333f75f64c979432",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean": "210847e36ffd8478a8f856dd8c99679bc1ec1bf113597ee9dbb1db265823ca40",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean": "0be49b17e953e03ed0d93a2253d2a9bb1abf1c2013976e528caf04e69826af19",
+    "Books/Analysis2_Tao_2022/Chap01/section02.lean": "f6ba059d6f92a47a922ff217b699292b9ecf2bf0f290d02a3c066a42dbe334e1",
+    "Books/Analysis2_Tao_2022/Chap05/section01.lean": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79",
+    "Books/Analysis2_Tao_2022/Chap07/section02_part4.lean": "7f6d0ef61ac434824e22b125be011c347e2143934261d1f883c661ba29c901c5",
+    "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean": "f8d059fe190658b95b980dc103306077adbbc80e534f85e422cf224ae81e7813",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_10.lean": "0780604641d7a6f6d136ea7611b4ec0b05e906930a628f7093e369927b8636b3",
+    "ReasLib/Analysis/Order/NonnegativeOrthant.lean": "dbe8a26b038804d8c4cf1eb15e1c012fa4d5b66dfb7e6b405221abed64bd906a",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.lean": "cfa1a614ce5cc94795faeff9e156b5179c42f49f5c318732c4f8ef868c040408",
+    "Books/Analysis2_Tao_2022/Chap06/section05.lean": "a314680ca448f2ec094e5aaae42e6678188610d91ce5469c15f2b4672e0e5995",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_1.lean": "8101b706900148a7c03a02f7c1b545789542cdac2acd9a127f5f4737e8b974d2",
+    "ReasLib/Analysis/Order/LiminfLimsup.lean": "364f2d0980d11f0abdb61adbf862bbb2e4ec4240191cd7bd7d10e184bbdee465",
+    "Books/Analysis2_Tao_2022/Chap04/section03.lean": "c5d93b75d914f823b6c3ebc5e13cc8bb5506802fa75f1bd24338408acd954374",
+    "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean": "e0ce917921375e1ffdaa7761d31637029907a4450bf1271d5a9842139c96e8f2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_3.lean": "fb1388fb832447ca99e02873e7cbffbb3d2e61aaf5855501bedcf89bf4d687bd",
+    "Books/Analysis2_Tao_2022/Chap05/section03.lean": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_3.lean": "5e1e71124497dd73d0e5256c838a11e22c3cfe3f276c0f1ec4f7e05649036aec",
+    "Books/Analysis2_Tao_2022/Chap04/section02_part3.lean": "3cf09464fcd18ff1d2b9401701846df6acebfbfbba14759e08087541ac31cb75",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_16.lean": "2988f1b38bc3106cc055518d44fdfe7e24e57e83a07c67592215b38a85d1844f",
+    "Books/Analysis2_Tao_2022/Chap02/section01.lean": "a22c22ca78a35866d0b8aabccd1b3b36ae2489fa60d2131f7afb68634e4fc876",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part3.lean": "2961a9426b3b65e29e4b4d638f7bd205f9b66cf1a0fdcb7cb2b94d7b54ed27bd",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean": "89da167120a6aa7fb8aa8252f1e27168bc77f58f32d9f174dc28ec549fa3d64e",
+    "Books/Analysis2_Tao_2022/Chap02/section04.lean": "e89070217a56d79b95dc53dc7f552f18dc7f08f153ae8f335d28f4cf3eee7b36",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean": "0aadd5135b77e77c45acf26d98675cc1e0344ef1a5d388e9201614117ad0ae8c",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean": "f4778433a0c58160029a2b8e1ca48ad1058a168af9016b5593620b1f35f66f02",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_13.lean": "d16eb2869f5fe944c3a3848c6af539c8375629e7a13b8bc39b4f817f12c0950b",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_40.lean": "fcdc0a70689625dc43a09f11bf68cc06ea48d9ac68a45e222e14912b92013027",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_15.lean": "7fa0f302e150547aa4fed287cdcda41ab5808742d06cc831520b1c7ff7af810f",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_11.lean": "cd2ea87e7b80e7df8c38912e4509a74a257d6aaea0c2709eee086e2a6e0cdc31",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section01.lean": "95a7d65344983d55b10f9dc5c9ef9f4220a9781126d973fe1eba9cce7cb03c31",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_1.lean": "4c9f490ef788c2f3ab5a4302989269e1ee14a5a89eb61b069f1c273f18cc6824",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Corollary_3_33.lean": "fc28ae681c9203ee7155cf3f5b3166a7300366a986cf84294de5774de9b6e46c",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_22.lean": "1eedeb6af6e10d29b0ef8cd8c86f8dd0e7ca0895c524909d90dea07496dc23a3",
+    "ReasLib/Analysis/Matrix/Diag.lean": "c269d402f1fd68d881aeba440d24b5c9e3cc1d8a952ff0eca80a9d841cb76e37",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section02.lean": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_13.lean": "dc3c2a3ccf416a43735d9349498a56a1232a81fa93533f199f5c5fc1eb0a6eb8",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean": "e316ff9f053a4b228fe4e3f84c3fa11c32bcd11f29d74ef48d68fbf1d4d268c5",
+    "Books/Analysis2_Tao_2022/Chap08/section01_part1.lean": "f069a598eee02369116852c6c0c1ec964c6a0fb735f39e1ad203d69d17c885f2",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f",
+    "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean": "37c098e301f559cb48b6feb4adce7fdf16da71a1874951bdcbc0b2518ce42bac",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean": "da945a03ebdcc8a36199ef835f55ac1a251a6725e7a81835137288a67a37f09e",
+    "ReasLib/Analysis/Matrix/Spectahedron.lean": "c1facdea4b2115e869ba17e530d4230f2f7ea86b2d743a44541b084995b65c77",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section06.lean": "855e68d41c050526e1af81417404bb9c3ccff48635116a149cc21fd066e66aa7",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_10.lean": "373f75e5d9dd55c902a833b0a4c5dc9fe55a80c2a93ac3b7b202b1f50d6ffbde",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section01.lean": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section06.lean": "333f4bd831c8214206d018bc54ced17871cb781420170678eb262f4f5a04b951",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_8/PairBridge.lean": "6ad8c8df032dc3a8734b3db1a6af9d3e298afda436fd2c2150be7fd51b16e6b4",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_10.lean": "393b560d36d905d9e18530523863a35a28c0f69e63735ffd4465152c6614985c",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_6.lean": "b074258056c0b362406c21cea47d421a41dffaabd5af408a8735e2ce9e103792",
+    "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean": "e8dd357d3c9d7cb0bb86cfdb7df49a0068f66f2758d90369f8562a7b9a10541f",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_22.lean": "5828e14640a15b5ea70069d0f7c0d902d53775d0a8982aae5b8759014c1aaec6",
+    "Books/Analysis2_Tao_2022/Chap06/section06_part2.lean": "bdf277b6197b37fb19dd2d87a58d5a9ec5ea8abf70b34e3b2f8a63a7e244031e",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_11.lean": "b919043bb5f64f1ada6f897ac5e4facea8868c6f1e874ebf996624ec411a554c",
+    "Books/Analysis2_Tao_2022/Chap05/section02_part1.lean": "244e91061511c82f51c476af7040bce5a10999c301059a84cfe11e21f2c2536d",
+    "ReasLib/Analysis/Convex/Conjugate.lean": "e52fd94f9efa01ce558a7dd28eb2aed0a676c69ab23d61c8d337174767c7127e",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+    "Books/Analysis2_Tao_2022/Chap01/section05.lean": "507c7e16a2ad581b375abf879466c1b906566f9a938298eac54bac7a1fd1956b",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean": "3d7216668656ced0f007d25cacc0d78a4fd0cf4602f8b5c31ba79e05ad102dda",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_10.lean": "f5fe356f711d851d7c859d9c585b963512215cc227ed028af09212f00315a030",
+    "Books/Analysis2_Tao_2022/Chap01/section01_part1.lean": "12120a83d5ab000115811a55b7aac5f97860e4edb40b6f5ea949c208e14687a4",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section02.lean": "d9052abe9a7387f1416e02fc17f60e4ceabe9c73d9d7e2d27496a8a5b2dc82a1",
+    "ReasLib/Analysis/Calculus/IteratedDeriv.lean": "797603046ee2ac5dca9958e6b13918a44c33293d3b87d496ecb191c2bccc1fae",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part1.lean": "421be30faa5cc8478c8525b1aa19b48cba049e3874930cf9ee0066f4965870e5",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean": "69c374d4cca8d0e854c6f9486ad4356d76945a1e18997ff218a3b5997db84185",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean": "182bdb27286c32ec23e8099db83c80614719e0a06ff8743a7e1bd19a76f86067",
+    "Books/Analysis2_Tao_2022/Chap03/section05.lean": "b25df87cc90ea10824f60d1a293b50c18b341c1ff47f1dc34a2490217447f826",
+    "ReasLib/Analysis/MetricSpace/Contraction.lean": "bf90809ecef96ef72b88efd791d4645dba9873f6c97abc8d2f3f1e939c164433",
+    "Books/Analysis2_Tao_2022/Chap08/section05.lean": "10b0aba7ac5f68fd0ddcc1924c97241c4baf1c932f549d553a9eed06fe7641f9",
+    "Books/Analysis2_Tao_2022/Chap06/section03_part1.lean": "590886ea16d852e78cbcfbb698c9190f823afee438e4fe73d46ce9fd2a116d52",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_19.lean": "cf7d7a8eaf3069a66f781a7caa2f36f13a4957dd8442844bfac2dd82880d4691",
+    "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean": "cbd65276146ae762471caf3f2980b90d28d50629afa2c49e813e242f3084e4ed",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_12.lean": "adb89778d23fcf11b12ac32e914c4d56f81e9064b5f15ef1fd423d11999a448a",
+    "Books/Analysis2_Tao_2022/Chap05/section05.lean": "4d236cc7a47b936b2bb4387ad6e414a95dc7bf7131e78a526bd2ccde22e09617",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_14.lean": "ba16dc1f80e20dace8c3d024a140327a47f6f49bd68ec1e21ab8c61020349d84",
+    "ReasLib/Analysis/InnerProductSpace/Halfspace.lean": "e0a6cd84cbfbe68cae35faeb1ecbc4e4166e79b3f066e92b7eacba9fee9bc81c",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_16.lean": "67e69d4e8d687a7c847562e67662bafad42f663365668cd4f0c32822cfc0643d",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_4.lean": "7cc72d690dfb742fbda28b248605232ded41ab08e10209272cddcdacf9290114",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+    "Books/Analysis2_Tao_2022/Chap02/section03.lean": "79f57cd48e74d1dd568699266941b35bcf2fc3a0e5525d9269a7609c6a03d23d"
+  }
+}
