@@ -1,0 +1,1331 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+  "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+  "units": [
+    {
+      "item_key": "C-d16b7768c21baf566ecb08fa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "IsSubsequenceFrom",
+      "kind": "def",
+      "line": 12,
+      "original_header": "def IsSubsequenceFrom {X : Type*} [MetricSpace X] (x : Nat -> X) (m : Nat) (y : Nat -> X) : Prop",
+      "natural_language_context": "Definition 1.16 (Subsequences): Let `(X,d)` be a metric space, let `(x^(n))_{n=m}^infty` be a\nsequence in `X`, and let `(n_j)` be a strictly increasing sequence of integers with `n_j >= m`\n(equivalently, `m <= n_1 < n_2 < n_3 < ...`). The sequence `(x^(n_j))_{j=1}^infty` is called a\nsubsequence of `(x^(n))_{n=m}^infty`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2077d0c1d1314496e2c89730",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "tendsto_subseq_of_tendsto",
+      "kind": "lemma",
+      "line": 20,
+      "original_header": "lemma tendsto_subseq_of_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 : X}\n    (hx : Tendsto x atTop (nhds x0)) {n : ℕ → ℕ} (hn : StrictMono n) :\n    Tendsto (fun j => x (n j)) atTop (nhds x0)",
+      "natural_language_context": "Lemma 1.2: Let `(X,d)` be a metric space, `(x^{(n)})` a sequence in `X`, and `x0 ∈ X`. If\n`x^{(n)} → x0` as `n → ∞`, then for every strictly increasing sequence of indices `(n_j)`, the\nsubsequence `(x^{(n_j)})` converges to `x0`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "tendsto_subseq_of_tendsto"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36494921c0e1c62d86f32f8b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "IsLimitPointSeqFrom",
+      "kind": "def",
+      "line": 29,
+      "original_header": "def IsLimitPointSeqFrom {X : Type*} [MetricSpace X] (x : Nat → X) (m : Nat) (L : X) : Prop",
+      "natural_language_context": "Definition 1.17 (Limit point of a sequence): Let `(X,d)` be a metric space, let `m` be a\nstarting index, and let `(x^(n))_{n=m}^infty` be a sequence in `X`. A point `L ∈ X` is called a\nlimit point of `(x^(n))_{n=m}^infty` if for every `N ≥ m` and every `ε > 0` there exists an integer\n`n ≥ N` such that `d(x^(n), L) ≤ ε`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c20d0dc05cacbf3159cc71e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "isLimitPointSeqFrom_iff",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma isLimitPointSeqFrom_iff {X : Type*} [MetricSpace X] (x : Nat → X) (m : Nat) (L : X) :\n    IsLimitPointSeqFrom x m L ↔ ∀ N ≥ m, ∀ ε > 0, ∃ n ≥ N, dist (x n) L ≤ ε",
+      "natural_language_context": "A point is a limit point of a sequence from index `m` if every tail gets within any `ε > 0`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "isLimitPointSeqFrom_iff",
+          "owner_file": null,
+          "source_name": "isLimitPointSeqFrom_iff"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-82589f17e73a591cdd7717a4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "IsCauchySeqFrom",
+      "kind": "def",
+      "line": 40,
+      "original_header": "def IsCauchySeqFrom {X : Type*} [MetricSpace X] (x : Nat → X) (m : Nat) : Prop",
+      "natural_language_context": "Definition 1.18 (Cauchy sequence): Let `(X,d)` be a metric space, let `m ∈ ℕ`, and let\n`(x^(n))_{n=m}^∞` be a sequence in `X`. The sequence is called a Cauchy sequence if for every\n`ε > 0` there exists an integer `N ≥ m` such that `d(x^(j), x^(k)) < ε` for all `j, k ≥ N`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-59bfe97292995115144d3bb0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "isCauchySeqFrom_imp_cauchySeq_tail",
+      "kind": "lemma",
+      "line": 44,
+      "original_header": "lemma isCauchySeqFrom_imp_cauchySeq_tail {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) :\n    IsCauchySeqFrom x m → CauchySeq (fun n => x (n + m))",
+      "natural_language_context": "A Cauchy sequence from index `m` gives a `CauchySeq` for the shifted tail.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1b5d0ef55f0f663a4b1aa30a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "cauchySeq_tail_imp_isCauchySeqFrom",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "lemma cauchySeq_tail_imp_isCauchySeqFrom {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) :\n    CauchySeq (fun n => x (n + m)) → IsCauchySeqFrom x m",
+      "natural_language_context": "A `CauchySeq` of the shifted tail yields a Cauchy sequence from index `m`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b33ab665399729adeb2a98a0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "isCauchySeqFrom_iff_cauchySeq_tail",
+      "kind": "lemma",
+      "line": 77,
+      "original_header": "lemma isCauchySeqFrom_iff_cauchySeq_tail {X : Type*} [MetricSpace X] (x : Nat → X) (m : Nat) :\n    IsCauchySeqFrom x m ↔ CauchySeq (fun n => x (n + m))",
+      "natural_language_context": "A sequence is Cauchy from index `m` iff its shifted tail is a `CauchySeq`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-27ec956ece7a15e6e29e92de",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_19_one_div_pos",
+      "kind": "lemma",
+      "line": 86,
+      "original_header": "lemma helperForProposition_1_19_one_div_pos (k : ℕ) : 0 < (1 : ℝ) / ((k : ℝ) + 1)",
+      "natural_language_context": "Helper for Proposition 1.19: the bound `1/(k+1)` is always positive.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-13c7929630c18c5aa60946bc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_19_extend_tail",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma helperForProposition_1_19_extend_tail {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ)\n    (L : X) (h : ∀ ε > 0, ∀ N ≥ m, ∃ n ≥ N, dist (x n) L < ε) :\n    ∀ ε > 0, ∀ N, ∃ n ≥ N, dist (x n) L < ε",
+      "natural_language_context": "Helper for Proposition 1.19: extend the tail condition to any starting index.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d22faf7abd330e01a913fc85",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_19_tendsto_of_one_div_bound",
+      "kind": "lemma",
+      "line": 104,
+      "original_header": "lemma helperForProposition_1_19_tendsto_of_one_div_bound (f : ℕ → ℝ) (hf0 : ∀ k, 0 ≤ f k)\n    (hf : ∀ k, f k ≤ (1 : ℝ) / ((k : ℝ) + 1)) : Tendsto f atTop (nhds 0)",
+      "natural_language_context": "Helper for Proposition 1.19: a squeeze argument for the bound `1/(k+1)`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aeb7de230e15d5f2c2d2062c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "limitPointSeqFrom_iff_subseq_tendsto",
+      "kind": "lemma",
+      "line": 117,
+      "original_header": "lemma limitPointSeqFrom_iff_subseq_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ)\n    (L : X) :\n    (∀ ε > 0, ∀ N ≥ m, ∃ n ≥ N, dist (x n) L < ε) ↔\n      ∃ n : ℕ → ℕ, StrictMono n ∧ m ≤ n 0 ∧\n        Tendsto (fun j => dist (x (n j)) L) atTop (nhds 0)",
+      "natural_language_context": "Proposition 1.19: Let `(X,d)` be a metric space, let `(x^(n))_{n=m}^infty` be a sequence in\n`X`, and let `L ∈ X`. The following statements are equivalent: (i) for every `ε > 0` and every\n`N ≥ m`, there exists `n ≥ N` such that `d(x^(n), L) < ε`; (ii) there exists a strictly increasing\nsequence of integers `(n_j)_{j=1}^∞` with `n_1 ≥ m` such that `d(x^(n_j), L) → 0` as `j → ∞`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b21a12bb286366fea7e26f6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForLemma_1_3_dist_lt_of_tail_dist_lt",
+      "kind": "lemma",
+      "line": 196,
+      "original_header": "lemma helperForLemma_1_3_dist_lt_of_tail_dist_lt {X : Type*} [MetricSpace X] (x : ℕ → X)\n    (m : ℕ) (x0 : X) {N0 j : ℕ} {r : ℝ}\n    (h : ∀ n ≥ N0, dist (x (n + m)) x0 < r) (hj : N0 + m ≤ j) :\n    dist (x j) x0 < r",
+      "natural_language_context": "Helper for Lemma 1.3: extend a tail distance bound to any index beyond `N0 + m`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a4bec16d1521f2617df170a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "convergentSeqFrom_isCauchy",
+      "kind": "lemma",
+      "line": 211,
+      "original_header": "lemma convergentSeqFrom_isCauchy {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) {x0 : X}\n    (hx : Tendsto (fun n => x (n + m)) atTop (nhds x0)) : IsCauchySeqFrom x m",
+      "natural_language_context": "Lemma 1.3 (Convergent sequences are Cauchy): Let `(X,d)` be a metric space and let\n`(x^(n))_{n=m}^∞` be a sequence in `X` such that `x^(n) → x0 ∈ X` as `n → ∞`. Then\n`(x^(n))_{n=m}^∞` is a Cauchy sequence, i.e., for every `ε > 0` there exists `N ≥ m` such that for\nall `n, n' ≥ N` one has `d(x^(n), x^(n')) < ε`.\nA convergent tail of a sequence is Cauchy from its starting index.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0b812261e6d52d092844da23",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForLemma_1_4_eventually_ge_subseqIndex",
+      "kind": "lemma",
+      "line": 236,
+      "original_header": "lemma helperForLemma_1_4_eventually_ge_subseqIndex {n : ℕ → ℕ} (hn : StrictMono n) (N : ℕ) :\n    ∃ J, ∀ j ≥ J, N ≤ n j",
+      "natural_language_context": "Helper for Lemma 1.4: a strictly increasing subsequence is eventually beyond any index.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c12ea643238e77e2f198324a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForLemma_1_4_choose_subseqIndex_close",
+      "kind": "lemma",
+      "line": 245,
+      "original_header": "lemma helperForLemma_1_4_choose_subseqIndex_close {X : Type*} [MetricSpace X] (x : ℕ → X)\n    {x0 : X} {n : ℕ → ℕ} (hn : StrictMono n)\n    (hsub : Tendsto (fun j => x (n j)) atTop (nhds x0)) {N : ℕ} {ε : ℝ} (hε : 0 < ε) :\n    ∃ j, N ≤ n j ∧ dist (x (n j)) x0 < ε",
+      "natural_language_context": "Helper for Lemma 1.4: pick a subsequence index beyond `N` that is `ε`-close to `x0`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40a3275e57894bc129295f38",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "tendsto_of_cauchySeqFrom_of_subseq_tendsto",
+      "kind": "lemma",
+      "line": 263,
+      "original_header": "lemma tendsto_of_cauchySeqFrom_of_subseq_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X)\n    (m : ℕ) {x0 : X} (hx : IsCauchySeqFrom x m) {n : ℕ → ℕ} (hn : StrictMono n)\n    (hnm : ∀ j, m ≤ n j) (hsub : Tendsto (fun j => x (n j)) atTop (nhds x0)) :\n    Tendsto (fun k => x (k + m)) atTop (nhds x0)",
+      "natural_language_context": "Lemma 1.4: Let `(X,d)` be a metric space and let `(x^{(n)})_{n=m}^∞` be a Cauchy sequence in\n`X`. Suppose there exists a subsequence `(x^{(n_j)})` and a point `x0 ∈ X` such that\n`x^{(n_j)} → x0` as `j → ∞`. Then `x^{(n)} → x0` as `n → ∞`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e70050cf65ce00802a826a3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForLemma_1_5_le_apply_of_le",
+      "kind": "lemma",
+      "line": 291,
+      "original_header": "lemma helperForLemma_1_5_le_apply_of_le {n : ℕ → ℕ} (hn : StrictMono n) {N j : ℕ}\n    (hNj : N ≤ j) : N ≤ n j",
+      "natural_language_context": "Helper for Lemma 1.5: a strictly increasing index map dominates any lower bound.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5803b160fda0f379b02ad9b6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "cauchySeqFrom_subseq",
+      "kind": "lemma",
+      "line": 300,
+      "original_header": "lemma cauchySeqFrom_subseq {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) (y : ℕ → X)\n    (hx : IsCauchySeqFrom x m) (hsub : IsSubsequenceFrom x m y) :\n    IsCauchySeqFrom y 0",
+      "natural_language_context": "Lemma 1.5 (Subsequence of Cauchy sequence is Cauchy): Let `(X,d)` be a metric space and let\n`(x^(n))_{n=m}^∞` be a Cauchy sequence in `X`. Then every subsequence `(x^(n_j))_{j=1}^∞` of\n`(x^(n))_{n=m}^∞` is also a Cauchy sequence.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1528663af720c7a0a4222f05",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "IsCompleteMetricSpace",
+      "kind": "def",
+      "line": 317,
+      "original_header": "def IsCompleteMetricSpace (X : Type*) [MetricSpace X] : Prop",
+      "natural_language_context": "Definition 1.19 (Complete metric space): A metric space `(X,d)` is complete if every Cauchy\nsequence converges to a point of `X`, i.e., for every Cauchy sequence there exists `x ∈ X` such\nthat `d(x_n, x) → 0` as `n → ∞`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-88b70d449e71e6aec93e25dd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "isCompleteMetricSpace_iff_completeSpace",
+      "kind": "theorem",
+      "line": 321,
+      "original_header": "theorem isCompleteMetricSpace_iff_completeSpace (X : Type*) [MetricSpace X] :\n    IsCompleteMetricSpace X ↔ CompleteSpace X",
+      "natural_language_context": "The book's Cauchy-sequence definition of completeness is equivalent to `CompleteSpace`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-14058b0d7b1cc08d3e80830e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completeSpace_subtype_closed",
+      "kind": "theorem",
+      "line": 336,
+      "original_header": "theorem completeSpace_subtype_closed {X : Type*} [MetricSpace X] {Y : Set X} :\n    (CompleteSpace Y → IsClosed Y) ∧ (CompleteSpace X → IsClosed Y → CompleteSpace Y)",
+      "natural_language_context": "Proposition 1.20: Let `(X,d)` be a metric space and let `Y ⊆ X` be equipped with the\nsubspace metric `d|_{Y×Y}`. (a) If `(Y, d|_{Y×Y})` is complete, then `Y` is closed in `X`. (b) If\n`(X,d)` is complete and `Y` is closed in `X`, then `(Y, d|_{Y×Y})` is complete.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5475071e4d38136433c4eb16",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_21_exists_index_ge_m",
+      "kind": "lemma",
+      "line": 348,
+      "original_header": "lemma helperForProposition_1_21_exists_index_ge_m {X : Type*} [MetricSpace X] (x : ℕ → X)\n    (m : ℕ) (L : X) (hL : ∀ ε > 0, ∀ N ≥ m, ∃ n ≥ N, dist (x n) L < ε) :\n    ∀ ε > 0, ∃ n ≥ m, dist (x n) L < ε",
+      "natural_language_context": "Helper for Proposition 1.21: specialize the limit-point hypothesis at `N = m`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed1cb5081b83457a84f3ad5e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_21_mem_tail_set",
+      "kind": "lemma",
+      "line": 356,
+      "original_header": "lemma helperForProposition_1_21_mem_tail_set {X : Type*} (x : ℕ → X) (m n : ℕ) (hn : n ≥ m) :\n    x n ∈ {a | ∃ n ≥ m, a = x n}",
+      "natural_language_context": "Helper for Proposition 1.21: an index `n ≥ m` gives membership in the tail set.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-53d4f1ba03225d28dd879e10",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "limitPointSeqFrom_adherent_point",
+      "kind": "lemma",
+      "line": 366,
+      "original_header": "lemma limitPointSeqFrom_adherent_point {X : Type*} [MetricSpace X] (x : ℕ → X) (m : ℕ) (L : X)\n    (hL : ∀ ε > 0, ∀ N ≥ m, ∃ n ≥ N, dist (x n) L < ε) :\n    ∀ ε > 0, ∃ a ∈ {a | ∃ n ≥ m, a = x n}, dist a L < ε",
+      "natural_language_context": "Proposition 1.21: Let `(X,d)` be a metric space, let `m ∈ ℕ`, and let `(x^(n))_{n=m}^∞` be a\nsequence in `X`. Let `L ∈ X`. Assume that `L` is a limit point of the sequence, i.e., for every\n`ε > 0` and every `N ≥ m` there exists `n ≥ N` such that `d(x^(n), L) < ε`. Then `L` is an\nadherent point of the set `A := {x^(n) : n ≥ m}`, i.e., for every `ε > 0` there exists `a ∈ A`\nsuch that `d(a, L) < ε`.\nA limit point of a tail of a sequence is an adherent point of the tail set.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-77498343016add8b694e1228",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "cauchySeq_limit_unique",
+      "kind": "theorem",
+      "line": 376,
+      "original_header": "theorem cauchySeq_limit_unique {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 y0 : X}\n    (hx : CauchySeq x) (hx' : Tendsto x atTop (nhds x0))\n    (hy' : Tendsto x atTop (nhds y0)) :\n    x0 = y0",
+      "natural_language_context": "Proposition 1.22: Let `(X,d)` be a metric space, and let `(x_n)_{n∈ℕ}` be a Cauchy sequence\nin `X`. If `x_n → x` and `x_n → y` for some `x,y ∈ X`, then `x = y`. Equivalently, a Cauchy\nsequence in a metric space has at most one limit.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-acef62408e5233772f6e5478",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "cauchySeq_limit_unique'",
+      "kind": "lemma",
+      "line": 383,
+      "original_header": "lemma cauchySeq_limit_unique' {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 y0 : X}\n    (hx : CauchySeq x) (hx' : Tendsto x atTop (nhds x0))\n    (hy' : Tendsto x atTop (nhds y0)) :\n    x0 = y0",
+      "natural_language_context": "A Cauchy sequence in a metric space has at most one limit.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f36bf689f192ecc4a56104b6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "FormalLimit",
+      "kind": "def",
+      "line": 397,
+      "original_header": "def FormalLimit (X : Type u) [MetricSpace X] : Type u",
+      "natural_language_context": "Definition 1.20 (Completion via formal limits): Let `(X,d)` be a metric space. (1) For every\nCauchy sequence `(x_n)_{n=1}^∞` in `X`, introduce a formal symbol `LIM_{n→∞} x_n`. (2) Define an\nequivalence relation `~` on such formal symbols by `LIM x_n ~ LIM y_n` iff\n`lim_{n→∞} d(x_n,y_n) = 0`. (3) Define `X̄` to be the set of equivalence classes modulo `~`. (4)\nDefine `d_{X̄} : X̄ × X̄ → [0,∞)` by `d_{X̄}(LIM x_n, LIM y_n) := lim_{n→∞} d(x_n,y_n)`, where\nrepresentatives are chosen from the corresponding equivalence classes.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4667f509726acf0878ff21e4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "FormalLimitRel",
+      "kind": "def",
+      "line": 401,
+      "original_header": "def FormalLimitRel (X : Type u) [MetricSpace X] (x y : FormalLimit X) : Prop",
+      "natural_language_context": "The relation identifying two formal limits when their pointwise distance tends to `0`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5906e2c8ee5c4e8201dd89fa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_23_refl",
+      "kind": "lemma",
+      "line": 405,
+      "original_header": "lemma helperForProposition_1_23_refl (X : Type u) [MetricSpace X] (x : FormalLimit X) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.23: reflexivity of the formal-limit relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3ac9f89672187420494677fb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_23_symm",
+      "kind": "lemma",
+      "line": 411,
+      "original_header": "lemma helperForProposition_1_23_symm (X : Type u) [MetricSpace X] (x y : FormalLimit X) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.23: symmetry of the formal-limit relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4c1edbb22bc32e4a36742493",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_23_trans",
+      "kind": "lemma",
+      "line": 417,
+      "original_header": "lemma helperForProposition_1_23_trans (X : Type u) [MetricSpace X]\n    (x y z : FormalLimit X) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.23: transitivity of the formal-limit relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc8a231bd6e701d7797fea40",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "formalLimitRel_equivalence",
+      "kind": "lemma",
+      "line": 439,
+      "original_header": "lemma formalLimitRel_equivalence (X : Type u) [MetricSpace X] :\n    Equivalence (FormalLimitRel (X",
+      "natural_language_context": "Proposition 1.23: Let `(X,d)` be a metric space, and let `C` be the set of all Cauchy\nsequences in `X`. For Cauchy sequences `(x_n)` and `(y_n)` define a relation `~` on the set of\nformal limits `{LIM_{n→∞} x_n : (x_n) ∈ C}` by `LIM x_n ~ LIM y_n` iff\n`lim_{n→∞} d(x_n,y_n) = 0`. Then `~` is an equivalence relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6cee7235aaedf0d0fb8ffd9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "FormalLimitSetoid",
+      "kind": "def",
+      "line": 450,
+      "original_header": "def FormalLimitSetoid (X : Type u) [MetricSpace X] : Setoid (FormalLimit X)",
+      "natural_language_context": "Helper for Proposition 1.24: the setoid induced by the formal-limit relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-87fca9660cba04dc4f065e73",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "CompletionViaFormalLimits",
+      "kind": "def",
+      "line": 454,
+      "original_header": "def CompletionViaFormalLimits (X : Type u) [MetricSpace X] : Type u",
+      "natural_language_context": "Helper for Proposition 1.24: the completion via formal limits as a quotient of formal symbols.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-724017ca92062e9fc3cde2ca",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_distSeq_cauchy",
+      "kind": "lemma",
+      "line": 459,
+      "original_header": "lemma helperForProposition_1_24_distSeq_cauchy (X : Type u) [MetricSpace X] (x y : FormalLimit X) :\n    CauchySeq (fun n : ℕ => dist (x.1 n) (y.1 n))",
+      "natural_language_context": "Helper for Proposition 1.24: the pointwise distance between two Cauchy representatives is\nitself a Cauchy sequence.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f7d575b3bf19ab2460712f8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimitDist",
+      "kind": "def",
+      "line": 486,
+      "original_header": "noncomputable def helperForProposition_1_24_formalLimitDist (X : Type u) [MetricSpace X]\n    (x y : FormalLimit X) : ℝ",
+      "natural_language_context": "Helper for Proposition 1.24: define the representative-level distance via `limUnder`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b41e2afde3c46ab21fbf8b8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimitDist_tendsto",
+      "kind": "lemma",
+      "line": 492,
+      "original_header": "lemma helperForProposition_1_24_formalLimitDist_tendsto (X : Type u) [MetricSpace X]\n    (x y : FormalLimit X) :\n    Tendsto (fun n : ℕ => dist (x.1 n) (y.1 n)) atTop\n      (nhds (helperForProposition_1_24_formalLimitDist (X",
+      "natural_language_context": "Helper for Proposition 1.24: the representative-level distance is the limit of pointwise\ndistances.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-166f4947c9fa27a43887b86d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimitDist_congr",
+      "kind": "lemma",
+      "line": 502,
+      "original_header": "lemma helperForProposition_1_24_formalLimitDist_congr (X : Type u) [MetricSpace X]\n    (x y x' y' : FormalLimit X) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.24: the representative-level distance respects the formal-limit\nequivalence relation.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0e0e6fa573d9c669554684eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completionViaFormalLimitsDist",
+      "kind": "def",
+      "line": 546,
+      "original_header": "noncomputable def completionViaFormalLimitsDist (X : Type u) [MetricSpace X] :\n    CompletionViaFormalLimits X → CompletionViaFormalLimits X → ℝ",
+      "natural_language_context": "Helper for Proposition 1.24: the distance on the formal completion, defined by limits of distances.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-10dc67c44e7e83ea75025d01",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimit_coe_cauchy",
+      "kind": "lemma",
+      "line": 554,
+      "original_header": "lemma helperForProposition_1_24_formalLimit_coe_cauchy (X : Type u) [MetricSpace X]\n    (x : FormalLimit X) :\n    CauchySeq (fun n => (x.1 n : UniformSpace.Completion X))",
+      "natural_language_context": "Helper for Proposition 1.24: the coerced sequence of a formal limit is Cauchy in the completion.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-01f4cd9e78a0f7acfaf6374a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion",
+      "kind": "def",
+      "line": 562,
+      "original_header": "noncomputable def helperForProposition_1_24_formalLimit_to_uniformCompletion (X : Type u)\n    [MetricSpace X] (x : FormalLimit X) : UniformSpace.Completion X",
+      "natural_language_context": "Helper for Proposition 1.24: send a formal limit to the limit of its coerced sequence.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b7c089b790cf223a912db800",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_tendsto",
+      "kind": "lemma",
+      "line": 571,
+      "original_header": "lemma helperForProposition_1_24_formalLimit_to_uniformCompletion_tendsto (X : Type u)\n    [MetricSpace X] (x : FormalLimit X) :\n    Tendsto (fun n => (x.1 n : UniformSpace.Completion X)) atTop\n      (nhds (helperForProposition_1_24_formalLimit_to_uniformCompletion (X",
+      "natural_language_context": "Helper for Proposition 1.24: the coerced sequence converges to its chosen completion point.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2b12c142ff252ffef7aaef8e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_congr",
+      "kind": "lemma",
+      "line": 586,
+      "original_header": "lemma helperForProposition_1_24_formalLimit_to_uniformCompletion_congr (X : Type u)\n    [MetricSpace X] (x y : FormalLimit X) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.24: equivalent formal limits map to the same completion point.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7582c90b2b8936e3abf398aa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completion_to_uniformCompletion",
+      "kind": "def",
+      "line": 611,
+      "original_header": "noncomputable def helperForProposition_1_24_completion_to_uniformCompletion (X : Type u)\n    [MetricSpace X] :\n    CompletionViaFormalLimits X → UniformSpace.Completion X",
+      "natural_language_context": "Helper for Proposition 1.24: the map from the formal completion to the uniform completion.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f96c966897f88b74b8246b0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_tendsto_pow_one_half",
+      "kind": "lemma",
+      "line": 618,
+      "original_header": "lemma helperForProposition_1_24_tendsto_pow_one_half :\n    Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n) atTop (nhds (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 1.24: powers of `1/2` tend to `0`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d924291b3364184cfed71193",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_pow_eventually_lt",
+      "kind": "lemma",
+      "line": 623,
+      "original_header": "lemma helperForProposition_1_24_pow_eventually_lt (ε : ℝ) (hε : 0 < ε) :\n    ∃ N, ∀ n ≥ N, (1 / 2 : ℝ) ^ n < ε",
+      "natural_language_context": "Helper for Proposition 1.24: powers of `1/2` are eventually below any positive threshold.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8a7cbcb30e6729aa0287c35e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_surjective",
+      "kind": "lemma",
+      "line": 638,
+      "original_header": "lemma helperForProposition_1_24_completion_to_uniformCompletion_surjective (X : Type u)\n    [MetricSpace X] :\n    Function.Surjective (helperForProposition_1_24_completion_to_uniformCompletion (X",
+      "natural_language_context": "Helper for Proposition 1.24: the map to the uniform completion is surjective.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-950c4bce25b5231f291e829d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_injective",
+      "kind": "lemma",
+      "line": 710,
+      "original_header": "lemma helperForProposition_1_24_completion_to_uniformCompletion_injective (X : Type u)\n    [MetricSpace X] :\n    Function.Injective (helperForProposition_1_24_completion_to_uniformCompletion (X",
+      "natural_language_context": "Helper for Proposition 1.24: the map to the uniform completion is injective.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7fe27632f0452313935fb3cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completionViaFormalLimits_equiv_uniformCompletion",
+      "kind": "theorem",
+      "line": 789,
+      "original_header": "theorem completionViaFormalLimits_equiv_uniformCompletion (X : Type u) [MetricSpace X] :\n    Nonempty (CompletionViaFormalLimits X ≃ UniformSpace.Completion X)",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit completion is (noncanonically) equivalent to the\nuniform completion.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-903e982d7d2d74f4d473b090",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionDist_self",
+      "kind": "lemma",
+      "line": 796,
+      "original_header": "lemma helperForProposition_1_24_completionDist_self (X : Type u) [MetricSpace X] :\n    ∀ q : CompletionViaFormalLimits X, completionViaFormalLimitsDist X q q = 0",
+      "natural_language_context": "Helper for Proposition 1.24: `dist` vanishes on identical classes.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-20c6a4883071961be2affee8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionDist_comm",
+      "kind": "lemma",
+      "line": 814,
+      "original_header": "lemma helperForProposition_1_24_completionDist_comm (X : Type u) [MetricSpace X] :\n    ∀ qx qy : CompletionViaFormalLimits X,\n      completionViaFormalLimitsDist X qx qy = completionViaFormalLimitsDist X qy qx",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit distance is symmetric.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fcd3074e68d5fcb25a4eeedd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionDist_triangle",
+      "kind": "lemma",
+      "line": 836,
+      "original_header": "lemma helperForProposition_1_24_completionDist_triangle (X : Type u) [MetricSpace X] :\n    ∀ qx qy qz : CompletionViaFormalLimits X,\n      completionViaFormalLimitsDist X qx qz ≤\n        completionViaFormalLimitsDist X qx qy + completionViaFormalLimitsDist X qy qz",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit distance satisfies the triangle inequality.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae6176cc8ea6e754a45d846c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionDist_eq_zero",
+      "kind": "lemma",
+      "line": 869,
+      "original_header": "lemma helperForProposition_1_24_completionDist_eq_zero (X : Type u) [MetricSpace X] :\n    ∀ {qx qy : CompletionViaFormalLimits X},\n      completionViaFormalLimitsDist X qx qy = 0 → qx = qy",
+      "natural_language_context": "Helper for Proposition 1.24: distance zero gives equality in the quotient.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d6498df0e7b0f85b46d3a47",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completion_edist_dist",
+      "kind": "lemma",
+      "line": 887,
+      "original_header": "lemma helperForProposition_1_24_completion_edist_dist (X : Type u) [MetricSpace X] :\n    ∀ x y : CompletionViaFormalLimits X,\n      (fun a b => ENNReal.ofReal (completionViaFormalLimitsDist X a b)) x y =\n        ENNReal.ofReal (completionViaFormalLimitsDist X x y)",
+      "natural_language_context": "Helper for Proposition 1.24: the `edist` field is `ENNReal.ofReal` of the distance.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5e36e95b6a50796041883fcb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionPseudoMetricSpace",
+      "kind": "def",
+      "line": 895,
+      "original_header": "noncomputable def helperForProposition_1_24_completionPseudoMetricSpace (X : Type u)\n    [MetricSpace X] : PseudoMetricSpace (CompletionViaFormalLimits X)",
+      "natural_language_context": "Helper for Proposition 1.24: the pseudo-metric structure on the formal completion.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-afcd5ed5d060893265b6ed3a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_24_completionMetricSpace",
+      "kind": "def",
+      "line": 914,
+      "original_header": "noncomputable def helperForProposition_1_24_completionMetricSpace (X : Type u) [MetricSpace X] :\n    MetricSpace (CompletionViaFormalLimits X)",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit completion carries a metric-space structure.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ef74310490d6f84e8a32f175",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completionViaFormalLimitsDist_wellDefined_and_metricSpace",
+      "kind": "theorem",
+      "line": 925,
+      "original_header": "theorem completionViaFormalLimitsDist_wellDefined_and_metricSpace (X : Type u) [MetricSpace X] :\n    (∀ x y x' y' : FormalLimit X,\n      FormalLimitRel (X",
+      "natural_language_context": "Proposition 1.24: Let `(X,d)` be a metric space. Define `X̄` as the set of equivalence classes\nof Cauchy sequences in `X`, where two Cauchy sequences `(x_n)` and `(y_n)` are equivalent if\n`d(x_n,y_n) → 0` as `n → ∞`. For classes `[(x_n)], [(y_n)] ∈ X̄`, define\n`d_{X̄}([(x_n)],[(y_n)]) := lim_{n→∞} d(x_n,y_n)`. Then `d_{X̄}` is well-defined and\n`(X̄, d_{X̄})` is a metric space.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c32df9bc5e03d2b60afd70b9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completionViaFormalLimitsDist_wellDefined",
+      "kind": "lemma",
+      "line": 943,
+      "original_header": "lemma completionViaFormalLimitsDist_wellDefined (X : Type u) [MetricSpace X] :\n    ∀ x y x' y' : FormalLimit X,\n      FormalLimitRel (X",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit distance does not depend on the chosen Cauchy\nrepresentatives.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8cbce223ef8624bdd8d8b251",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "completionViaFormalLimitsMetricSpace",
+      "kind": "instance",
+      "line": 958,
+      "original_header": "noncomputable instance completionViaFormalLimitsMetricSpace (X : Type u) [MetricSpace X] :\n    MetricSpace (CompletionViaFormalLimits X)",
+      "natural_language_context": "Helper for Proposition 1.24: the formal-limit completion carries a metric-space structure via\nthe formal-limit distance.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d240dfe8784038bd355b150",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_chooseRepresentatives",
+      "kind": "lemma",
+      "line": 963,
+      "original_header": "lemma helperForTheorem_1_4_chooseRepresentatives (X : Type u) [MetricSpace X]\n    (u : ℕ → CompletionViaFormalLimits X) :\n    ∃ x : ℕ → FormalLimit X,\n      ∀ n, u n = Quotient.mk (FormalLimitSetoid (X",
+      "natural_language_context": "Helper for Theorem 1.4: choose representatives for a sequence in the quotient.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-13f890524231f7d7cc301d1e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_reindex_cauchy",
+      "kind": "lemma",
+      "line": 973,
+      "original_header": "lemma helperForTheorem_1_4_reindex_cauchy (X : Type u) [MetricSpace X]\n    (z : FormalLimit X) {m : ℕ → ℕ} (hm : StrictMono m) :\n    CauchySeq (fun n => z.1 (m n))",
+      "natural_language_context": "Helper for Theorem 1.4: reindexing a Cauchy representative stays Cauchy.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-994e0589e02d77fc7dd87686",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_equiv_reindex",
+      "kind": "lemma",
+      "line": 979,
+      "original_header": "lemma helperForTheorem_1_4_equiv_reindex (X : Type u) [MetricSpace X]\n    (z : FormalLimit X) {m : ℕ → ℕ} (hm : StrictMono m) :\n    FormalLimitRel (X",
+      "natural_language_context": "Helper for Theorem 1.4: a formal limit is equivalent to any strictly monotone reindexing.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c310b4cb90599fdc01e58d4a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_eventually_dist_lt",
+      "kind": "lemma",
+      "line": 999,
+      "original_header": "lemma helperForTheorem_1_4_eventually_dist_lt (X : Type u) [MetricSpace X]\n    {x y : FormalLimit X} {r : ℝ}\n    (h : helperForProposition_1_24_formalLimitDist (X",
+      "natural_language_context": "Helper for Theorem 1.4: if the formal-limit distance is below `r`, then pointwise distances are eventually below `r`.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-533e6e3ff663aa512b108801",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_pow_eventually_lt",
+      "kind": "lemma",
+      "line": 1030,
+      "original_header": "lemma helperForTheorem_1_4_pow_eventually_lt (ε : ℝ) (hε : 0 < ε) :\n    ∃ N, ∀ n ≥ N, (1 / 2 : ℝ) ^ (n + 2) < ε",
+      "natural_language_context": "Helper for Theorem 1.4: powers of `1/2` are eventually below any positive threshold.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3eec7a78fb6219c0569bd2ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_cauchySeq_subseq_geometric",
+      "kind": "lemma",
+      "line": 1050,
+      "original_header": "lemma helperForTheorem_1_4_cauchySeq_subseq_geometric (X : Type u) [MetricSpace X]\n    (u : ℕ → CompletionViaFormalLimits X) (hu : CauchySeq u) :\n    ∃ m : ℕ → ℕ, StrictMono m ∧\n      ∀ n, dist (u (m n)) (u (m (n + 1))) < (1 / 2 : ℝ) ^ (n + 2)",
+      "natural_language_context": "Helper for Theorem 1.4: extract a geometric subsequence of a Cauchy sequence in the completion.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7bc82eb05a5d7cfa793adcfe",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_diagonal_index",
+      "kind": "lemma",
+      "line": 1095,
+      "original_header": "lemma helperForTheorem_1_4_diagonal_index (X : Type u) [MetricSpace X]\n    {u : ℕ → CompletionViaFormalLimits X} {m : ℕ → ℕ}\n    {x : ℕ → FormalLimit X}\n    (hx : ∀ n, u (m n) = Quotient.mk (FormalLimitSetoid (X",
+      "natural_language_context": "Helper for Theorem 1.4: build a monotone diagonal index with pointwise control.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8a25cf757b9da368eb23ed83",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_diagonal_cauchy",
+      "kind": "lemma",
+      "line": 1178,
+      "original_header": "lemma helperForTheorem_1_4_diagonal_cauchy (X : Type u) [MetricSpace X]\n    {x : ℕ → FormalLimit X} {k : ℕ → ℕ} (hkmono : Monotone k)\n    (hA : ∀ n, ∀ j ≥ k n,\n      dist ((x n).1 j) ((x (n + 1)).1 j) < (1 / 2 : ℝ) ^ (n + 2))\n    (hB : ∀ n, ∀ j ≥ k n,\n      dist ((x (n + 1)).1 (k n)) ((x (n + 1)).1 j) < (1 / 2 : ℝ) ^ (n + 2)) :\n    CauchySeq (fun n => (x n).1 (k n))",
+      "natural_language_context": "Helper for Theorem 1.4: the diagonal sequence is Cauchy.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7788a462c8b64bcb6c4941f8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForTheorem_1_4_tendsto_of_cauchy_of_subseq",
+      "kind": "lemma",
+      "line": 1236,
+      "original_header": "lemma helperForTheorem_1_4_tendsto_of_cauchy_of_subseq {X : Type u} [MetricSpace X]\n    {u : ℕ → X} (hu : CauchySeq u) {m : ℕ → ℕ} (hm : StrictMono m) {a : X}\n    (hsub : Tendsto (fun n => u (m n)) atTop (nhds a)) :\n    Tendsto u atTop (nhds a)",
+      "natural_language_context": "Helper for Theorem 1.4: a Cauchy sequence with a convergent subsequence converges.",
+      "source_sha256": "0d77ebd814f886a5bf0ad0d725f71e57b4d4464970c4e35d64b1839b3c0878cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

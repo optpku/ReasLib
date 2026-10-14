@@ -1,0 +1,16 @@
+{
+  "files": 18,
+  "files_per_book": 6,
+  "scheduler_threads": 18,
+  "max_active_per_book": 3,
+  "max_active_total": 9,
+  "resource_snapshot": {
+    "logical_cpus": 32,
+    "available_memory_gib": 76,
+    "load_average_1m": 2.21
+  },
+  "input_sha256": "3a688f3cb9cdc5a8cca52f4955db73106e9683ffd8a09d0c3229ea5112d7d2cc",
+  "transition": "Drain active items, preserve accepted results, serial source preflight, then resume in the original output directory.",
+  "acceptance": "External source recovery and final dependency regression remain mandatory.",
+  "m2f_code_changed": false
+}

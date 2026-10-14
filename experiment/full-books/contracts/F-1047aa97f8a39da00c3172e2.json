@@ -1,0 +1,280 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+  "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+  "units": [
+    {
+      "item_key": "C-8abd378615536d9ac7bc6c80",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "IsContinuousAt",
+      "kind": "abbrev",
+      "line": 9,
+      "original_header": "abbrev IsContinuousAt {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (x0 : X) : Prop",
+      "natural_language_context": "Definition 2.1 (Continuous functions): (i) For `x0 ∈ X`, `f` is continuous at `x0` if for every\n`ε > 0` there exists `δ > 0` such that for all `x ∈ X`, `d_X x x0 < δ` implies\n`d_Y (f x) (f x0) < ε`. (ii) `f` is continuous on `X` if it is continuous at every `x ∈ X`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ca5e23860ed87c729f9f7851",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "IsContinuous",
+      "kind": "abbrev",
+      "line": 13,
+      "original_header": "abbrev IsContinuous {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) : Prop",
+      "natural_language_context": "A function between metric spaces is continuous if it is continuous at every point.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9197ce1e450caca000e584c8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_sq_of_continuous",
+      "kind": "theorem",
+      "line": 18,
+      "original_header": "theorem continuous_sq_of_continuous {X : Type*} [TopologicalSpace X] (f : X → ℝ) :\n    Continuous f → Continuous (fun x => (f x) ^ 2)",
+      "natural_language_context": "Proposition 2.1: Let `X` be a topological space and let `f : X → ℝ` be continuous. Define\n`f^2 : X → ℝ` by `f^2 x := (f x)^2`. Then `f^2` is continuous.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "continuous_sq_of_continuous"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b4c5315c4614cc8e4c5fabd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt",
+      "kind": "lemma",
+      "line": 24,
+      "original_header": "lemma helperForTheorem_2_1_openImage_iff_continuousAt\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (x0 : X) :\n    IsContinuousAt f x0 ↔\n      ∀ V : Set Y, IsOpen V → f x0 ∈ V →\n        ∃ U : Set X, IsOpen U ∧ x0 ∈ U ∧ f '' U ⊆ V",
+      "natural_language_context": "Helper for Theorem 2.1: open-set formulation of continuity at a point.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-65806c10b2f99292a8338567",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuity_preserves_convergence",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem continuity_preserves_convergence\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (x0 : X) :\n    (IsContinuousAt f x0 ↔\n      ∀ x : ℕ → X, Filter.Tendsto x Filter.atTop (nhds x0) →\n        Filter.Tendsto (fun n => f (x n)) Filter.atTop (nhds (f x0))) ∧\n    (IsContinuousAt f x0 ↔\n      ∀ V : Set Y, IsOpen V → f x0 ∈ V →\n        ∃ U : Set X, IsOpen U ∧ x0 ∈ U ∧ f '' U ⊆ V)",
+      "natural_language_context": "Theorem 2.1 (Continuity preserves convergence): Let `(X,d_X)` and `(Y,d_Y)` be metric spaces,\n`f : X → Y`, and `x0 ∈ X`. The following statements are equivalent: (a) `f` is continuous at `x0`.\n(b) For every sequence `x : ℕ → X` with `x → x0`, one has `f ∘ x → f x0`. (c) For every open set\n`V ⊆ Y` with `f x0 ∈ V`, there exists an open set `U ⊆ X` with `x0 ∈ U` such that `f '' U ⊆ V`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "Analysis2_Tao_2022.Chap02.section01.continuity_preserves_convergence",
+          "owner_file": null,
+          "source_name": "continuity_preserves_convergence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "Analysis2_Tao_2022.Chap02.section01.helperForTheorem_2_1_openImage_iff_continuousAt",
+          "owner_file": null,
+          "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7710bee2718f298ff77ea4d4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "isContinuous_inclusion_subtype",
+      "kind": "theorem",
+      "line": 71,
+      "original_header": "theorem isContinuous_inclusion_subtype {X : Type*} [MetricSpace X] (E : Set X) :\n    IsContinuous (Subtype.val : E → X)",
+      "natural_language_context": "Proposition 2.2: Let `(X, d)` be a metric space and let `(E, d|_{E × E})` be a subspace of\n`(X, d)`. The inclusion map `ι_{E → X} : E → X`, defined by `ι_{E → X}(x) = x`, is continuous.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5bb1fbc310bcf8796c4223e1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_2_isContinuous_iff_continuous",
+      "kind": "lemma",
+      "line": 77,
+      "original_header": "lemma helperForTheorem_2_2_isContinuous_iff_continuous\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) :\n    IsContinuous f ↔ Continuous f",
+      "natural_language_context": "Helper for Theorem 2.2: `IsContinuous` matches `Continuous` for metric spaces.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7ab26b58569a405fe5ed2e21",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_iff_sequential_iff_preimage_open_iff_preimage_closed",
+      "kind": "theorem",
+      "line": 96,
+      "original_header": "theorem continuous_iff_sequential_iff_preimage_open_iff_preimage_closed\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) :\n    (IsContinuous f ↔\n      ∀ x0 : X, ∀ x : ℕ → X, Filter.Tendsto x Filter.atTop (nhds x0) →\n        Filter.Tendsto (fun n => f (x n)) Filter.atTop (nhds (f x0))) ∧\n    (IsContinuous f ↔\n      ∀ V : Set Y, IsOpen V → IsOpen (f ⁻¹' V)) ∧\n    (IsContinuous f ↔\n      ∀ F : Set Y, IsClosed F → IsClosed (f ⁻¹' F))",
+      "natural_language_context": "Theorem 2.2: Let `(X, d_X)` and `(Y, d_Y)` be metric spaces and `f : X → Y`. The following\nstatements are equivalent: (a) `f` is continuous. (b) Whenever a sequence `x` in `X` converges to\n`x0`, the sequence `fun n => f (x n)` converges to `f x0`. (c) For every open set `V ⊆ Y`, the\npreimage `f ⁻¹' V` is open in `X`. (d) For every closed set `F ⊆ Y`, the preimage `f ⁻¹' F` is\nclosed in `X`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c4e971476eb29c3f92abe94c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_3_restrict_isContinuousAt",
+      "kind": "lemma",
+      "line": 146,
+      "original_header": "lemma helperForProposition_2_3_restrict_isContinuousAt\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (E : Set X) (x0 : E) :\n    IsContinuousAt f x0 → IsContinuousAt (fun x : E => f x) x0",
+      "natural_language_context": "Helper for Proposition 2.3: continuity at a point is preserved under restriction to a subset.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-42a8a128b4eda9ffb0bed6ef",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_3_restrict_isContinuous",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma helperForProposition_2_3_restrict_isContinuous\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (E : Set X) :\n    IsContinuous f → IsContinuous (fun x : E => f x)",
+      "natural_language_context": "Helper for Proposition 2.3: global continuity is preserved under restriction to a subset.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b9dccb883b4194724e99668",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_restrict_of_continuous",
+      "kind": "theorem",
+      "line": 166,
+      "original_header": "theorem continuous_restrict_of_continuous\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (E : Set X) :\n    (∀ x0 : E, IsContinuousAt f x0 → IsContinuousAt (fun x : E => f x) x0) ∧\n    (IsContinuous f → IsContinuous (fun x : E => f x))",
+      "natural_language_context": "Proposition 2.3: If `f : X → Y` is continuous at `x0 ∈ E`, then the restriction `f|_E` is\ncontinuous at `x0`; in particular, if `f` is continuous on `X`, then `f|_E` is continuous on `E`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-38cff3b19522136a8f63af0f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuity_preserved_by_composition",
+      "kind": "theorem",
+      "line": 180,
+      "original_header": "theorem continuity_preserved_by_composition\n    {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z] :\n    (∀ (f : X → Y) (g : Y → Z) (x0 : X),\n      IsContinuousAt f x0 → IsContinuousAt g (f x0) →\n        IsContinuousAt (fun x => g (f x)) x0) ∧\n    (∀ (f : X → Y) (g : Y → Z),\n      IsContinuous f → IsContinuous g → IsContinuous (fun x => g (f x)))",
+      "natural_language_context": "Theorem 2.3 (Continuity preserved by composition): Let `(X,d_X)`, `(Y,d_Y)`, and `(Z,d_Z)` be\nmetric spaces. (a) If `f : X → Y` is continuous at `x0` and `g : Y → Z` is continuous at `f x0`,\nthen `g ∘ f` is continuous at `x0`. (b) If `f` is continuous on `X` and `g` is continuous on `Y`,\nthen `g ∘ f` is continuous on `X`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f81493d3c54de0454822ea8c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+      "chapter": "Chap02",
+      "source_name": "continuousAt_codomainRestrict_iff",
+      "kind": "theorem",
+      "line": 209,
+      "original_header": "theorem continuousAt_codomainRestrict_iff\n    {X Y : Type*} [MetricSpace X] [MetricSpace Y] (f : X → Y) (E : Set Y)\n    (hE : ∀ x, f x ∈ E) (x0 : X) :\n    IsContinuousAt f x0 ↔ IsContinuousAt (Set.codRestrict f E hE) x0",
+      "natural_language_context": "Proposition 2.4: Let `f : X → Y` be a function between metric spaces, and let `E ⊆ Y`\ncontain the image of `f`. Let `g : X → E` be the codomain restriction of `f` with `g x = f x`.\nThen for any `x0 ∈ X`, `f` is continuous at `x0` iff `g` is continuous at `x0`.",
+      "source_sha256": "bda75593ee1ff243fb9df184faab47bdfefb712d19a63f99513cd742a63c06de",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

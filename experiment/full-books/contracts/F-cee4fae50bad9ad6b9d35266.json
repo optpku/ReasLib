@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+  "source_sha256": "784a94b307594e7239d28956eee5517e59176bc0aa2e798e40a5a0bd097306b1",
+  "units": [
+    {
+      "item_key": "C-47e79f9bb31e1d6ef2fb5980",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+      "chapter": "Chap01",
+      "source_name": "box",
+      "kind": "def",
+      "line": 15,
+      "original_header": "def box (ℓ u : ι → EReal) : Set (ι → ℝ)",
+      "natural_language_context": "The coordinate box in `ι → ℝ` with extended-real lower and upper bounds.",
+      "source_sha256": "784a94b307594e7239d28956eee5517e59176bc0aa2e798e40a5a0bd097306b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e7e49acd9b9db77de149e117",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+      "chapter": "Chap01",
+      "source_name": "mem_box_iff",
+      "kind": "theorem",
+      "line": 24,
+      "original_header": "@[simp] theorem mem_box_iff {ℓ u : ι → EReal} {x : ι → ℝ} :\n    x ∈ Box[ℓ,u] ↔ ∀ i, ℓ i ≤ (x i : EReal) ∧ (x i : EReal) ≤ u i",
+      "natural_language_context": "A point lies in `Box[ℓ,u]` exactly when each coordinate lies between the corresponding\nextended-real lower and upper bounds.",
+      "source_sha256": "784a94b307594e7239d28956eee5517e59176bc0aa2e798e40a5a0bd097306b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cc588b6ce52a3fb544c43c8a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+      "chapter": "Chap01",
+      "source_name": "isClosed_box",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "theorem isClosed_box (ℓ u : ι → EReal) : IsClosed (Box[ℓ,u] : Set (ι → ℝ))",
+      "natural_language_context": "The coordinate box `Box[ℓ,u]` is closed in the product coordinate space `ι → ℝ`.",
+      "source_sha256": "784a94b307594e7239d28956eee5517e59176bc0aa2e798e40a5a0bd097306b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd2511d8d451e3eebcfd59fb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+      "chapter": "Chap01",
+      "source_name": "box_eq_Icc",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "theorem box_eq_Icc (ℓ u : ι → ℝ) :\n    Box[(fun i ↦ (ℓ i : EReal)), fun i ↦ (u i : EReal)] = Set.Icc ℓ u",
+      "natural_language_context": "With real endpoints, `Box[ℓ,u]` agrees with the pointwise interval `Set.Icc ℓ u`.",
+      "source_sha256": "784a94b307594e7239d28956eee5517e59176bc0aa2e798e40a5a0bd097306b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

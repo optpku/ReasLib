@@ -1,0 +1,172 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+  "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+  "units": [
+    {
+      "item_key": "C-fcd68e7558b69e36f9e262dc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "inducedMetricSubspace",
+      "kind": "abbrev",
+      "line": 14,
+      "original_header": "abbrev inducedMetricSubspace (Y : Set X)",
+      "natural_language_context": "Definition 1.15 (Relative topology). Let `(X,d)` be a metric space and let `Y`\nbe a subset of `X`. The induced metric subspace on `Y` is the metric space `(Y, d`\nrestricted to `Y x Y`). A subset `E` of `Y` is relatively open in `Y` if for every\n`y` in `E` there exists `r > 0` such that `{z in Y | dist y z < r}` is contained in\n`E`. A subset `E` of `Y` is relatively closed in `Y` if it is closed in the induced\nmetric space, equivalently if `Y \\ E` is relatively open in `Y`. Used in Proposition 1.18.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fb95597ef9757ffd2272ffeb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "IsRelOpen",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def IsRelOpen (Y E : Set X) : Prop",
+      "natural_language_context": "A subset `E` of `Y` is relatively open in `Y` if it is open in the metric\nsubspace induced on `Y`. Used in Proposition 1.18.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1ce616fe4783327ebe19afc1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "IsRelClosed",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def IsRelClosed (Y E : Set X) : Prop",
+      "natural_language_context": "A subset `E` of `Y` is relatively closed in `Y` if it is closed in the metric\nsubspace induced on `Y`. Used in Proposition 1.18.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4323b993e04ac247b41003ea",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_18_preimage_inter_eq",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma helperForProposition_1_18_preimage_inter_eq {Y V : Set X} :\n    Set.preimage (Subtype.val : {x // Y x} → X) (Set.inter V Y) =\n      Set.preimage (Subtype.val : {x // Y x} → X) V",
+      "natural_language_context": "Helper for Proposition 1.18: preimage of an intersection with `Y` under the\nsubtype inclusion equals the preimage of the first set.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "Subtype.preimage_coe_inter_self",
+          "owner_file": null,
+          "source_name": "helperForProposition_1_18_preimage_inter_eq"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e2d68a6621e64587444b2f5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "lemma helperForProposition_1_18_eq_inter_of_preimage_eq {Y E V : Set X}\n    (hEY : E ⊆ Y)\n    (hpre :\n      Set.preimage (Subtype.val : {x // Y x} → X) V =\n        Set.preimage (Subtype.val : {x // Y x} → X) E) :\n    E = Set.inter V Y",
+      "natural_language_context": "Helper for Proposition 1.18: recover `E = V ∩ Y` from equality of preimages.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-84cdba040750842e028aabfa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "relOpen_relClosed_iff_eq_inter",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem relOpen_relClosed_iff_eq_inter {Y E : Set X} :\n    (IsRelOpen Y E ↔ ∃ V : Set X, IsOpen V ∧ E = Set.inter V Y) ∧\n      (IsRelClosed Y E ↔ ∃ K : Set X, IsClosed K ∧ E = Set.inter K Y)",
+      "natural_language_context": "Proposition 1.18. Let `(X,d)` be a metric space, let `Y` be a subset of `X`,\nand let `E` be a subset of `Y`. (a) `E` is open in the subspace metric space on\n`Y` iff there exists an open set `V` in `X` such that `E = Set.inter V Y`. (b)\n`E` is closed in the subspace metric space on `Y` iff there exists a closed set\n`K` in `X` such that `E = Set.inter K Y`.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8f424cb30a26cafaebbeef8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "isRelOpen_iff_eq_inter",
+      "kind": "lemma",
+      "line": 148,
+      "original_header": "lemma isRelOpen_iff_eq_inter {Y E : Set X} :\n    IsRelOpen Y E ↔ ∃ V : Set X, IsOpen V ∧ E = Set.inter V Y",
+      "natural_language_context": "Part (a) for Proposition 1.18: relative openness in `Y` iff `E = Set.inter V Y`\nfor some open `V` in `X`.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aef230941a465eb08e82bba3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "isRelClosed_iff_eq_inter",
+      "kind": "lemma",
+      "line": 154,
+      "original_header": "lemma isRelClosed_iff_eq_inter {Y E : Set X} :\n    IsRelClosed Y E ↔ ∃ K : Set X, IsClosed K ∧ E = Set.inter K Y",
+      "natural_language_context": "Part (b): relative closedness in `Y` iff `E = Set.inter K Y` for some closed\n`K` in `X`. Used in Proposition 1.18.",
+      "source_sha256": "35e6daae0be0cce84f4187b57af8af7946514dc14fd5af351d56e7cf0315ec39",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

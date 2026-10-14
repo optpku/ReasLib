@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_23.lean",
+  "source_sha256": "31fd024a3b43bb5d89629764311b42d5551da959a40965a104800a199a4386e4",
+  "units": [
+    {
+      "item_key": "C-e8d327035509bcbe6775bb95",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_23.lean",
+      "chapter": "Chap01",
+      "source_name": "mem_unitSimplex_iff",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "theorem mem_unitSimplex_iff {x : Fin n → ℝ} :\n    x ∈ stdSimplex ℝ (Fin n) ↔ (∀ i, 0 ≤ x i) ∧ ∑ i, x i = 1",
+      "natural_language_context": "Membership in the unit simplex means coordinatewise nonnegativity and coordinate sum `1`.",
+      "source_sha256": "31fd024a3b43bb5d89629764311b42d5551da959a40965a104800a199a4386e4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}
