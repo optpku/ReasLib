@@ -16,4 +16,4 @@ reuse of the Chapter 10 owner rather than a second alias for the same pointwise 
 /- Definition 13.2: the composite problem
 `min {F(x) ≡ f(x) + g(x)}`
 is the same pointwise-sum objective owner `composite_model_objective` introduced earlier. -/
-recall composite_model_objective
+#check composite_model_objective

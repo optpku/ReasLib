@@ -7,4 +7,4 @@ content is already owned by
 `directional_derivative_isGreatest_subgradient_pairings_at_interior_point` in
 `Definition_3_9`, stated at the chapter owner abstraction `subdifferential`; this file therefore
 reuses that exact theorem instead of keeping a second `StrongDual`-flavored wrapper API. -/
-recall directional_derivative_isGreatest_subgradient_pairings_at_interior_point
+#check directional_derivative_isGreatest_subgradient_pairings_at_interior_point

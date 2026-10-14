@@ -79,7 +79,7 @@ variable [∀ i, PseudoMetricSpace (Ei i)]
 
 /- Lemma 14.1 uses Chapter 2's compact minimization owner
 `exists_isMinOn_on_compact` on a bounded real sublevel set of the fixed-block objective. -/
-recall exists_isMinOn_on_compact
+#check exists_isMinOn_on_compact
 
 -- Proof sketch: the fixed-base slice `yi ↦ F (Function.update xBar i yi)` is the composition of
 -- `F` with the continuous block-update section `yi ↦ Function.update xBar i yi`.

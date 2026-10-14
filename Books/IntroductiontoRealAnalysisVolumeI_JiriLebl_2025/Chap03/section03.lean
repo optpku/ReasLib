@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Polynomial.Basic
+
+@[expose] public section
 
 open scoped Topology
 

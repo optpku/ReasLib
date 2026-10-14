@@ -1,7 +1,9 @@
-import Mathlib
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02
+module
 
-section Chap02
+public import Mathlib.Order.LiminfLimsup
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02
+
+@[expose] public section Chap02
 section Section03
 
 /-- The upper tail supremum sequence `a_n = sup { x_k | k ≥ n }` attached to a

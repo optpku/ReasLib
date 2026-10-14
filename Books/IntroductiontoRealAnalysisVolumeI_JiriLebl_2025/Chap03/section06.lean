@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Analysis.SpecificLimits.Normed
+
+@[expose] public section
 
 open Filter
 open BigOperators

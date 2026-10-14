@@ -21,11 +21,11 @@ local notation "E" => EuclideanSpace ℝ (Fin n)
 stationarity predicate `is_stationary_point`; the `ℓ₁` subdifferential expression only appears in
 the source-facing specification theorem below. -/
 
-recall is_differentiable_at
-recall is_stationary_point
-recall subdifferential
-recall subdifferentialAt
-recall subdifferentialAt_const_mul_eq_smul_subdifferentialAt
+#check is_differentiable_at
+#check is_stationary_point
+#check subdifferential
+#check subdifferentialAt
+#check subdifferentialAt_const_mul_eq_smul_subdifferentialAt
 
 -- Semantic recall note: `lean_leansearch` returned only generic differentiability/gradient
 -- declarations, so this item stays source-facing around the chapter stationary-point API.

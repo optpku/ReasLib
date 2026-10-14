@@ -18,7 +18,7 @@ owner declarations `is_convex_function` from Definition 2.6 and `conjugate_funct
 Definition 4.1; the canonical `bridge/view` owner is `conjugate_function_primal`, which
 specializes the dual-space conjugate to the primal inner-product space through `toDualMap`
 without reintroducing a local lambda wrapper. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 /-- Helper for Theorem 4.1: rewrite the primal Fenchel conjugate as the pointwise supremum of its
 affine pairing slices. -/

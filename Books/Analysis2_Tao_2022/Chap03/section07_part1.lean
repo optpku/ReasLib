@@ -1,4 +1,15 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+
+@[expose] public section
 
 section Chap03
 section Section07

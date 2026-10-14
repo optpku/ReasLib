@@ -12,7 +12,7 @@ Chapter 6 declaration `hardThresholdPenalty` together with the Chapter 2 owner `
 file now uses that `EReal`-valued owner directly rather than keeping parallel lifted copies. -/
 
 /- Example 6.2 (1): the zero penalty is the specialization `c = 0` of Proposition 6.2.1. -/
-recall prox_const_eq_singleton
+#check prox_const_eq_singleton
 
 -- Proof sketch: this is exactly the owner-level hard-thresholding computation from Example 6.10.
 /- Example 6.2 (2): if `0 ≤ λ`, then the proximal mapping of the negative origin spike returns
@@ -20,7 +20,7 @@ recall prox_const_eq_singleton
 This exact source-facing proximal formula is already owned by Example 6.10's canonical theorem
 `prox_hardThresholdPenalty_eq_hardThresholding`, so this file reuses that theorem directly rather
 than keeping a duplicate renamed wrapper. -/
-recall prox_hardThresholdPenalty_eq_hardThresholding
+#check prox_hardThresholdPenalty_eq_hardThresholding
 
 private theorem proximal_objective_positive_origin_spike_at_origin (lam : ℝ) :
     proximal_objective (hardThresholdPenalty (-lam)) 0 0 = (lam : EReal) := by

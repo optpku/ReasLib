@@ -20,4 +20,4 @@ rather than introducing a second local wrapper or alias. -/
 /- Definition 10.66: the composite optimization model
 `min_{x ∈ E} {F(x) ≡ f(x) + g(x)}` in a normed space whose norm is not assumed Euclidean is the
 same Chapter 10 objective owner `composite_model_objective`. -/
-recall composite_model_objective
+#check composite_model_objective

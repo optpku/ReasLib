@@ -5,8 +5,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_55
 
 noncomputable section
 
-recall composite_model_objective
-recall composite_model_objective_apply
+#check composite_model_objective
+#check composite_model_objective_apply
 
 section
 

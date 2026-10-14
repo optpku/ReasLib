@@ -10,7 +10,7 @@ open InnerProductSpace (toDualMap)
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-recall strongDualSubdifferential
+#check strongDualSubdifferential
 
 /- Theorem 6.42 sits in the proximal/subdifferential domain.
 

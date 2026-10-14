@@ -67,10 +67,10 @@ variable
 `isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero` from
 `Theorem_3_24` explain why this owner is canonical. This file keeps only the source-facing penalty
 estimates and does not add a parallel local owner API on top of those declarations. -/
-recall IsDualOptimalSolution
-recall IsPrimalOptimalValue
-recall isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero
-recall is_convex_function
+#check IsDualOptimalSolution
+#check IsPrimalOptimalValue
+#check isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero
+#check is_convex_function
 -- Leansearch only surfaced generic norm-dual bounds, not a more canonical penalty-bound theorem,
 -- so this item stays on the local `IsDualOptimalSolution` / `value_function` chapter API.
 -- The source display (3.68) writes `‖g(x̃)‖₂`; all label-associated clauses keep that explicit

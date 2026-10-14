@@ -20,10 +20,10 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall moreau_quadratic_kernel
-recall moreau_envelope
-recall moreau_quadratic_kernel_apply
-recall moreau_envelope_eq_of_scaled_prox_eq_singleton
+#check moreau_quadratic_kernel
+#check moreau_envelope
+#check moreau_quadratic_kernel_apply
+#check moreau_envelope_eq_of_scaled_prox_eq_singleton
 
 /- Theorem 6.67 is `source-facing` in the chapter's Moreau-envelope/Fenchel-conjugacy domain.
 Domain sampling identifies the owner chain already fixed upstream:
@@ -41,13 +41,13 @@ semantically active because they produce the singleton proximal point of `μ f` 
 the Moreau envelope and to invoke the scaled Moreau-decomposition theorem. Derived API: the
 quadratic term should be stated through the chapter owner `ω(μ)`, not by a duplicate inline
 formula. -/
-recall conjugate_function_primal
-recall conjugate_function_primal_pos_real_mul
-recall pairing_eq_add_conjugate_iff_mem_subdifferential
-recall prox_eq_singleton_of_proper_closed_convex
-recall prox_scaled_conjugate_sum_eq_singleton
-recall scaled_function_proper_closed_convex_of_pos
-recall toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
+#check conjugate_function_primal
+#check conjugate_function_primal_pos_real_mul
+#check pairing_eq_add_conjugate_iff_mem_subdifferential
+#check prox_eq_singleton_of_proper_closed_convex
+#check prox_scaled_conjugate_sum_eq_singleton
+#check scaled_function_proper_closed_convex_of_pos
+#check toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
 
 /-- Helper for Theorem 6.67: dividing the primal conjugate by `μ` is the same as scaling it by
 the reciprocal parameter `1 / μ`. -/

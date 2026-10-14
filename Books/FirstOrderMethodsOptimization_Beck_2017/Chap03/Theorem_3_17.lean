@@ -16,9 +16,9 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 is still the chapter strong-dual finite-sum rule from `Theorem_3_18`; this file keeps only the
 real-valued everywhere-finite specialization `subdifferentialAt`, rather than a parallel local
 sum-rule API. -/
-recall subdifferentialAt
-recall is_convex_function_iff_convexOn_toReal
-recall strongDualSubdifferential_finset_sum_eq_sum_of_nonempty_iInter_relativeInterior
+#check subdifferentialAt
+#check is_convex_function_iff_convexOn_toReal
+#check strongDualSubdifferential_finset_sum_eq_sum_of_nonempty_iInter_relativeInterior
 
 -- Proof sketch: specialize the strong-dual finite-sum rule from Theorem 3.18 to the
 -- extended-real coercions `y ↦ (f i y : EReal)`. Real-valued convexity gives the no-`⊥`

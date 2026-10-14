@@ -1,4 +1,17 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Tactic.Cases
+
+@[expose] public section
 
 open scoped BigOperators
 open Metric

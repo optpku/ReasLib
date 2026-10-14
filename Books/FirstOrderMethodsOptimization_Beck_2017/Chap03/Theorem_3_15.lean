@@ -22,9 +22,9 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 `strongDualSubdifferential` from Theorem 3.1 is only a `bridge/view`, so the main declarations
 here stay on the owner abstraction instead of restating the theorem after passing to `StrongDual`.
 -/
-recall subdifferential
-recall effective_domain
-recall is_convex_function
+#check subdifferential
+#check effective_domain
+#check is_convex_function
 
 -- Proof sketch: expand membership in the pointwise sum
 -- `subdifferential f₁ x + subdifferential f₂ x`, choose `g₁ ∈ subdifferential f₁ x` and
@@ -88,18 +88,18 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 -- local Chapter 3 precedent in `Theorem_3_8` and `Theorem_3_13` keeps the owner API on
 -- `interior (finite_domain _)`, deriving `effective_domain` variants via
 -- `finite_domain_eq_effective_domain`.
-recall finite_domain
-recall effective_domain
-recall is_convex_function
-recall IsProperExtendedRealFunction
-recall properExtendedRealFunctionOfConvexInteriorFiniteDomain
-recall directionalDerivative_eq_coe_toReal_at_interior_point
-recall directionalDerivativeToRealSublinear
-recall dominatedLinearFunctional_memSubdifferential
-recall subgradient_pairing_le_directional_derivative_at_interior_point
-recall exists_real_has_directional_derivative_at_of_convex_interior_point
-recall eventuallyMemFiniteDomainAlong
-recall tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
+#check finite_domain
+#check effective_domain
+#check is_convex_function
+#check IsProperExtendedRealFunction
+#check properExtendedRealFunctionOfConvexInteriorFiniteDomain
+#check directionalDerivative_eq_coe_toReal_at_interior_point
+#check directionalDerivativeToRealSublinear
+#check dominatedLinearFunctional_memSubdifferential
+#check subgradient_pairing_le_directional_derivative_at_interior_point
+#check exists_real_has_directional_derivative_at_of_convex_interior_point
+#check eventuallyMemFiniteDomainAlong
+#check tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
 
 /- Part (2) keeps the owner theorem on `interior (finite_domain _)`, while the textbook
 source-facing formulation with `effective_domain` remains a separate labeled companion. -/

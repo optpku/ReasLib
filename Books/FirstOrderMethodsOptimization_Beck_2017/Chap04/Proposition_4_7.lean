@@ -194,7 +194,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 The two theorems below are `bridge/view` API for the primal-space notation `f∗`, so later
 inner-product-space chapters can reuse the same scaling identities without rebuilding them from
 `toDualMap`. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 /-- Primal-space companion to Proposition 4.7 (1): on a real inner product space, the scaled
 primal Fenchel conjugate `((α : EReal) • f)∗` is `y ↦ α * f∗((1 / α) • y)`. -/

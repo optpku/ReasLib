@@ -15,12 +15,6 @@ compact-set conclusion is derived from mathlib's owner-level local-Lipschitz API
 of a convex domain and the standard compactness upgrade from `LocallyLipschitzOn` to
 `LipschitzOnWith`.
 -/
-recall effective_domain
-recall is_convex_function
-recall convexOn_toReal_of_is_convex_function
-recall ConvexOn.locallyLipschitzOn_interior
-recall LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
-
 -- Proof sketch: transfer convexity of `f : E → EReal` to the canonical real-valued owner
 -- `ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)` using the no-`⊥` hypothesis on the
 -- effective domain. Mathlib then gives local Lipschitz continuity on
@@ -31,7 +25,7 @@ recall LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
 `-∞` on its effective domain and `X` is a compact subset of `interior (dom(f))`, then the
 finite-valued restriction `x ↦ (f x).toReal` is Lipschitz on `X`; equivalently, there exists
 `L > 0` such that `|(f x).toReal - (f y).toReal| ≤ L * ‖x - y‖` for all `x, y ∈ X`. -/
-theorem convex_function_exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior
+theorem convex_function_toReal_lipschitzOnWith_of_isCompact
     {f : E → EReal} (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥)
     (hconvex : is_convex_function f) {X : Set E}
     (hX_compact : IsCompact X) (hX_subset : X ⊆ interior (effective_domain f)) :

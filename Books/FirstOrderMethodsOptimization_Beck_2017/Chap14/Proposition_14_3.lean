@@ -25,8 +25,8 @@ strong-dual bridge notation `∂ₛ h(x)` rather than the long raw owner name
 and convexity hypotheses are redundant here: once `aₖ ∈ ∂ₛ h(bₖ)` is given,
 lower semicontinuity is the only active assumption for passing to the limit. -/
 
-recall subdifferential
-recall strongDualSubdifferential
+#check subdifferential
+#check strongDualSubdifferential
 
 -- Proof sketch: fix any `z : E`. From `a k ∈ ∂ₛ h(b k)` we have
 -- `h z ≥ h (b k) + a k (z - b k)` for every `k`. The map `(g, x) ↦ g x` is continuous on

@@ -16,10 +16,10 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-recall effective_domain
-recall subdifferentialAt
-recall conjugate_function
-recall conjugate_function_apply
+#check effective_domain
+#check subdifferentialAt
+#check conjugate_function
+#check conjugate_function_apply
 
 end
 

@@ -25,12 +25,12 @@ owner-level consequences instead of introducing a parallel wrapper. The primitiv
 is the chapter owner `x ∈ interior (finite_domain f)`, from which nearby finiteness is derived as
 needed; the earlier split `effective_domain`/`≠ ⊥` assumptions are therefore not kept as public
 data. -/
-recall directional_derivative
-recall has_directional_derivative_at
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall is_convex_function_iff_segment_ineq
-recall finite_domain
+#check directional_derivative
+#check has_directional_derivative_at
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check is_convex_function_iff_segment_ineq
+#check finite_domain
 
 /-- Helper for Lemma 3.2.1: one interior finite-domain point of a convex function rules out the
 value `⊥` globally. -/

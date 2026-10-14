@@ -19,14 +19,14 @@ owner-level result therefore uses only the primitive data needed for the argumen
 `f` and nonemptiness of `effective_domain f`. The textbook proper-convex formulation is kept only
 as a thin source-facing corollary, since properness contributes here solely through
 `hf.effective_domain_nonempty`. -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall intrinsicInterior
-recall subdifferential_domain
-recall mem_subdifferential_domain
-recall intrinsicInterior_nonempty
-recall subdifferential_domain_subset_effective_domain
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check intrinsicInterior
+#check subdifferential_domain
+#check mem_subdifferential_domain
+#check intrinsicInterior_nonempty
+#check subdifferential_domain_subset_effective_domain
 
 -- Proof sketch: `effective_domain f` is convex because `f` is convex, and it is nonempty by
 -- hypothesis. Hence mathlib's owner theorem `intrinsicInterior_nonempty` gives nonemptiness of

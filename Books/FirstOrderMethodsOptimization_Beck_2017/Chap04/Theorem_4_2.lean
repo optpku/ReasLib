@@ -23,9 +23,9 @@ identity for a proper, closed, convex `EReal`-valued function. Chapter 2's
 `conjugate_function`) provide the ambient notions. The textbook proper/closed/convex statement
 remains the unique labeled main entry in this item file: for general `EReal`-valued functions the
 properness hypothesis is semantically active, because allowing `⊥` changes the biconjugate. -/
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall biconjugate_function
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check biconjugate_function
 
 -- Helper for Theorem 4.2: a separator on `E × ℝ` splits into its `E`-component plus its slope
 -- in the vertical `ℝ`-direction.

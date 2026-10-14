@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Data.Int.Star
 
 open scoped BigOperators
+
+@[expose] public section
 
 section Chap00
 section Section03
@@ -262,6 +268,7 @@ theorem related_iff_equivalenceClass_eq (A : Set α) (R : Subtype A → Subtype 
 /-- Example 0.3.25: Rational numbers can be presented as equivalence classes of pairs
 `(a, b)` with `a ∈ ℤ` and a positive `b ∈ ℕ` under the relation `(a, b) ∼ (c, d)` when
 `a * d = b * c`. The class of `(a, b)` is typically written `a / b`. -/
+@[expose]
 def RatPair : Type :=
   {p : ℤ × ℕ // 0 < p.2}
 

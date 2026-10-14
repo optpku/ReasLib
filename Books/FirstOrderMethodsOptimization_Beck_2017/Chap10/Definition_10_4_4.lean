@@ -31,9 +31,9 @@ Domain sampling:
 
 Accordingly, this file deletes the duplicate local owner and states Definition 10.4.4 directly as
 the gradient specialization of the existing Chapter 8 owner. -/
-recall projected_subgradient_method
-recall projected_subgradient_method_succ
-recall isMinOn_mirror_c_half_squared_norm_indicator_update_iff_eq_projection
+#check projected_subgradient_method
+#check projected_subgradient_method_succ
+#check isMinOn_mirror_c_half_squared_norm_indicator_update_iff_eq_projection
 
 section
 

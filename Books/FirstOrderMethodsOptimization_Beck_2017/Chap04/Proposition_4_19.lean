@@ -53,10 +53,10 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall conjugate_function
-recall conjugate_function_apply
-recall dualNorm
-recall exists_dualNorm_eq_apply
+#check conjugate_function
+#check conjugate_function_apply
+#check dualNorm
+#check exists_dualNorm_eq_apply
 
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Proposition 4.19: on the closed unit ball, the Fenchel objective is the coercion of

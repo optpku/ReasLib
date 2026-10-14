@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Analysis.InnerProductSpace.Convex
+
+@[expose] public section
 
 section Chap04
 section Section06
@@ -8,11 +14,9 @@ section Section06
 In Lean, this is identified with the existing type `ℂ`. -/
 abbrev complexNumbers : Type := ℂ
 
-/-- Every complex number can be written in the form `a + b i` with `a b : ℝ`. -/
-theorem complexNumbers_exists_real_imag (z : ℂ) :
-    ∃ a b : ℝ, z = (a : ℂ) + (b : ℂ) * Complex.I := by
-  refine ⟨z.re, z.im, ?_⟩
-  simpa using (Complex.re_add_im z).symm
+/- Every complex number can be written in the form `a + b i` with `a b : ℝ`.
+(Source declaration: `complexNumbers_exists_real_imag`.) -/
+#check (Complex.re_add_im : ∀ z : ℂ, (z.re : ℂ) + z.im * Complex.I = z)
 
 /-- Helper for Lemma 4.6.2: every complex number admits a real-imaginary pair
 representation `z = a + bi`. -/

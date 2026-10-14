@@ -22,9 +22,9 @@ Its `core/canonical` owner notions already exist upstream:
 The primitive source-facing data here are only the scalar/vector multipliers together with the
 textbook Fritz-John conditions they satisfy, so this file keeps those conditions as a plain
 predicate and reuses the owner declarations directly. -/
-recall subdifferentialAt
-recall inequality_feasible_set
-recall optimality_residual
+#check subdifferentialAt
+#check inequality_feasible_set
+#check optimality_residual
 
 /-- A scalar `lambda0` together with inequality multipliers `lambda` satisfies the Fritz-John
 conditions for the convex problem with objective `f`, constraints `g`, and candidate optimizer
@@ -101,13 +101,13 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall is_convex_function_iff_convexOn_toReal
-recall subdifferential
-recall mem_subdifferential
-recall is_subgradient_at_coe_iff
-recall isMinOn_univ_iff_zero_mem_subdifferentialAt
-recall isMinOn_univ_iff_zero_mem_subdifferential
-recall subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential
+#check is_convex_function_iff_convexOn_toReal
+#check subdifferential
+#check mem_subdifferential
+#check is_subgradient_at_coe_iff
+#check isMinOn_univ_iff_zero_mem_subdifferentialAt
+#check isMinOn_univ_iff_zero_mem_subdifferential
+#check subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential
 
 /-- Helper for Theorem 3.36: subtracting a scalar constant does not change the real-valued
 subdifferential at a point. -/

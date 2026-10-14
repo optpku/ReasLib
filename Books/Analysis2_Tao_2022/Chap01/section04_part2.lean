@@ -1,5 +1,8 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap01.section04_part1
+module
+
+public import Analysis2_Tao_2022.Chap01.section04_part1
+
+@[expose] public section
 
 section Chap01
 section Section04

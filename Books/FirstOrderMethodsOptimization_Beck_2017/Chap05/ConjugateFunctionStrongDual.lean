@@ -13,8 +13,8 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-recall effective_domain
-recall conjugate_function
+#check effective_domain
+#check conjugate_function
 
 /- This support owner file exposes the continuous-dual view of Chapter 4's Fenchel conjugate.
 The bridge is a thin pullback of `conjugate_function` along the canonical coercion

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section Chap03
 section Section01
@@ -439,7 +444,7 @@ lemma helperForProposition_3_2_counterexample_isolated_point :
   simp
 
 /-- Helper for Proposition 3.2: a non-isolated base point forces `f x0 = L` from a punctured limit and continuity on `E`. -/
-lemma helperForProposition_3_2_value_eq_of_nonisolated_and_puncturedLimit_and_continuousAt
+lemma value_eq_of_puncturedLimit_and_continuousAt
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y)
     (hx0cl : x0 ∈ closure (E \ {x0})) :
@@ -596,7 +601,7 @@ theorem limit_along_equiv_sequence_open_continuous
         · -- extra clause
           intro hx0cl hx0E hcont
           exact
-            helperForProposition_3_2_value_eq_of_nonisolated_and_puncturedLimit_and_continuousAt
+            value_eq_of_puncturedLimit_and_continuousAt
               (E := E) (f := f) (x0 := x0) (L := L) hx0cl hpunct hx0E hcont
       · -- (d) → (c)
         intro hd V hV hL

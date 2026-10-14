@@ -8,9 +8,9 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall convexOn_toReal_of_is_convex_function
-recall ConvexOn.locallyLipschitzOn_interior
-recall LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
+#check convexOn_toReal_of_is_convex_function
+#check ConvexOn.locallyLipschitzOn_interior
+#check LocallyLipschitzOn.exists_lipschitzOnWith_of_compact
 
 -- Proof sketch: the Chapter 2 bridge converts convexity of `f : E → EReal` into convexity of the
 -- finite-valued restriction `x ↦ (f x).toReal` on `effective_domain f`, and mathlib's canonical

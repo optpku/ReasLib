@@ -20,7 +20,7 @@ Chapter 3's `strongDualSubdifferential`; the genuinely new object here is only t
 `q`. Since the textbook writes the subgradient as the multiplier-space vector `-g(x_λ)`, the main
 statement uses the canonical Riesz bridge `toDualMap` rather than introducing a second local
 subgradient owner. -/
-recall strongDualSubdifferential
+#check strongDualSubdifferential
 
 local notation "Λ" => EuclideanSpace ℝ (Fin m)
 

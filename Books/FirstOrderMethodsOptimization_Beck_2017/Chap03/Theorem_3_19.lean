@@ -22,7 +22,7 @@ canonical owner abstraction `AffineMap`. The pullback acts on subgradients throu
 `StrongDual` and Euclidean files should reuse it through the chapter bridge/view APIs rather than
 repackaging the affine map as primitive data `(A, b)`. -/
 
-recall subdifferential
+#check subdifferential
 
 -- Proof sketch: if `g ∈ ∂ f(φ x)`, then `φ x ∈ effective_domain f` and the defining
 -- subgradient inequality for `g` applied to `φ y` gives
@@ -61,7 +61,7 @@ variable {V : Type u} {E : Type v}
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-recall finite_domain
+#check finite_domain
 
 omit [FiniteDimensional ℝ V] in
 /-- Helper for Theorem 3.19: affine precomposition pulls the finite domain back by set preimage. -/
@@ -93,7 +93,7 @@ variable {V : Type u} {E : Type v}
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-recall finite_domain
+#check finite_domain
 
 /-- Helper for Theorem 3.19: directional derivatives commute with affine precomposition after
 transporting the direction through the linear part. -/
@@ -117,7 +117,7 @@ variable {V : Type u} {E : Type v}
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-recall finite_domain
+#check finite_domain
 
 /-- Helper for Theorem 3.19: a subgradient of `f ∘ φ` at `x` annihilates the kernel of the linear
 part of `φ`. -/
@@ -183,7 +183,7 @@ variable {V : Type u} {E : Type v}
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall finite_domain
+#check finite_domain
 
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Theorem 3.19: every subgradient of `f ∘ φ` is pointwise dominated by the

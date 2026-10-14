@@ -1,4 +1,3 @@
-import Mathlib
 import Analysis2_Tao_2022.Chap07.section02_part2
 
 open scoped BigOperators
@@ -662,7 +661,7 @@ lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_left_aux
 
 /-- Auxiliary slice-zero lemma: right factor has zero cover-cost, left factor is a
 positive-dimensional open box. -/
-lemma helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finiteLeftBox_aux
+lemma productSlice_zero_of_rightCoverCostZero
     (d m : ℕ) (U : OpenBox (d + 1)) (B : Set (Fin m → ℝ))
     (hBcost0 : boxOuterMeasureCoverCost m B = 0) :
     boxOuterMeasure ((d + 1) + m)
@@ -757,7 +756,7 @@ lemma helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finit
 
 /-- Auxiliary slice-zero lemma: left factor has zero cover-cost, right factor is a
 positive-dimensional open box. -/
-lemma helperForProposition_7_7_productSlice_zero_of_leftCoverCostZero_and_finiteRightBox_aux
+lemma productSlice_zero_of_leftCoverCostZero
     (n d : ℕ) (A : Set (Fin n → ℝ)) (V : OpenBox (d + 1))
     (hAcost0 : boxOuterMeasureCoverCost n A = 0) :
     boxOuterMeasure (n + (d + 1))
@@ -922,7 +921,7 @@ lemma helperForProposition_7_7_rightFactor_zero_product_of_coverCostZero_aux
                 (Fin ((d + 1) + m) → ℝ)).symm ⁻¹' (S k ×ˢ B)) = 0 := by
         intro k
         simpa [S] using
-          helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finiteLeftBox_aux
+          productSlice_zero_of_rightCoverCostZero
             d m (helperForProposition_7_7_standardOpenBox_aux d k) B hBcost0
       simpa using
         helperForProposition_7_7_union_of_zeroProductSlices_zero_right_aux
@@ -1000,7 +999,7 @@ lemma helperForProposition_7_7_leftFactor_zero_product_of_coverCostZero_aux
                 (Fin (n + (d + 1)) → ℝ)).symm ⁻¹' (A ×ˢ T k)) = 0 := by
         intro k
         simpa [T] using
-          helperForProposition_7_7_productSlice_zero_of_leftCoverCostZero_and_finiteRightBox_aux
+          productSlice_zero_of_leftCoverCostZero
             n d A (helperForProposition_7_7_standardOpenBox_aux d k) hAcost0
       simpa using
         helperForProposition_7_7_union_of_zeroProductSlices_zero_left_aux
@@ -1357,7 +1356,7 @@ lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_left
 
 /-- Helper for Proposition 7.7: if the right factor has zero outer measure, then every
 positive-dimensional finite-box slice has zero product outer measure. -/
-lemma helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox
+lemma productSlice_zero_of_rightZero
     (d m : ℕ) (U : OpenBox (d + 1)) (B : Set (Fin m → ℝ))
     (hBzero : boxOuterMeasure m B = 0) :
     boxOuterMeasure ((d + 1) + m)
@@ -1441,7 +1440,7 @@ lemma helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox
 
 /-- Helper for Proposition 7.7: if the left factor has zero outer measure, then every
 positive-dimensional finite-box slice has zero product outer measure. -/
-lemma helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox
+lemma productSlice_zero_of_leftZero
     (n d : ℕ) (A : Set (Fin n → ℝ)) (V : OpenBox (d + 1))
     (hAzero : boxOuterMeasure n A = 0) :
     boxOuterMeasure (n + (d + 1))
@@ -1680,7 +1679,7 @@ lemma helperForProposition_7_7_rightFactor_zero_product
                 (Fin ((d + 1) + m) → ℝ)).symm ⁻¹' (S k ×ˢ B)) = 0 := by
         intro k
         simpa [S] using
-          helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox
+          productSlice_zero_of_rightZero
             d m (helperForProposition_7_7_standardOpenBox d k) B hBzero
       simpa using
         helperForProposition_7_7_union_of_zeroProductSlices_zero_right
@@ -1751,7 +1750,7 @@ lemma helperForProposition_7_7_leftFactor_zero_product
                 (Fin (n + (d + 1)) → ℝ)).symm ⁻¹' (A ×ˢ T k)) = 0 := by
         intro k
         simpa [T] using
-          helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox
+          productSlice_zero_of_leftZero
             n d A (helperForProposition_7_7_standardOpenBox d k) hAzero
       simpa using
         helperForProposition_7_7_union_of_zeroProductSlices_zero_left

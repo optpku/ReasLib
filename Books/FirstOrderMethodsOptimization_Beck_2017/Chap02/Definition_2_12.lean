@@ -1,5 +1,9 @@
-import Mathlib.Data.Real.Basic
-import Mathlib.Geometry.Convex.Cone.Dual
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Geometry.Convex.Cone.Dual
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

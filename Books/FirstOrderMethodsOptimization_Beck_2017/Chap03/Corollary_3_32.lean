@@ -13,15 +13,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 `isMinOn_iff_exists_subgradient_neg_mem_normal_cone` from Theorem 3.31, and the textbook
 feasible-displacement inequality is the owner normal-cone membership criterion `mem_normal_cone`.
 This file keeps only the source-facing variational-inequality restatement. -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall normal_cone
-recall mem_normal_cone
-recall isMinOn_iff_exists_subgradient_neg_mem_normal_cone
-recall isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper
-
 -- Proof sketch: replace the constrained problem by the extended-real objective obtained by adding
 -- the indicator of `C`, so minimization on `C` becomes unconstrained minimization on `E`. Under the
 -- qualification `ri(dom f) ∩ ri(C) ≠ ∅`, apply the convex subdifferential sum rule together with

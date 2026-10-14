@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 section Chap08
 section Section02
@@ -21,13 +26,12 @@ lemma helperForProposition_8_3_1_integralOver_eq_setLIntegral {X : Type*} [Measu
   unfold integralOver
   simpa using MeasureTheory.lintegral_indicator hΩ f
 
-/-- A restricted lintegral vanishes iff the function vanishes almost
+/- A restricted lintegral vanishes iff the function vanishes almost
 everywhere on the set. -/
-lemma helperForProposition_8_3_1_setLIntegral_eq_zero_iff_aeOn {X : Type*} [MeasurableSpace X]
-    (μ : MeasureTheory.Measure X) {Ω : Set X} (hΩ : MeasurableSet Ω) {f : X → ENNReal}
-    (hf : Measurable f) :
-    (∫⁻ x in Ω, f x ∂μ = 0) ↔ ∀ᵐ x ∂μ, x ∈ Ω → f x = 0 := by
-  simpa using MeasureTheory.setLIntegral_eq_zero_iff (μ := μ) (s := Ω) hΩ hf
+#check (MeasureTheory.setLIntegral_eq_zero_iff :
+  ∀ {X : Type*} [MeasurableSpace X] {μ : MeasureTheory.Measure X} {Ω : Set X},
+    (hΩ : MeasurableSet Ω) → ∀ {f : X → ENNReal}, (hf : Measurable f) →
+      (∫⁻ x in Ω, f x ∂μ = 0) ↔ ∀ᵐ x ∂μ, x ∈ Ω → f x = 0)
 
 /-- The integral over a set is bounded between `0` and `⊤`. -/
 lemma helperForProposition_8_3_1_integralOver_nonneg_le_top {X : Type*} [MeasurableSpace X]
@@ -55,8 +59,7 @@ theorem proposition_8_3_1 {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Me
   · exact helperForProposition_8_3_1_integralOver_nonneg_le_top μ Ω f
   · simpa [helperForProposition_8_3_1_integralOver_eq_setLIntegral
       (μ := μ) (hΩ := hΩ) (f := f)] using
-      (helperForProposition_8_3_1_setLIntegral_eq_zero_iff_aeOn
-        (μ := μ) (hΩ := hΩ) (f := f) hf)
+      (MeasureTheory.setLIntegral_eq_zero_iff (μ := μ) (s := Ω) hΩ hf)
 
 /-- Proposition 8.3.2: for a measurable set `Ω` and measurable `f : X → [0, ∞]`,
 if `c > 0` then integrating `cf` over `Ω` scales the integral by `c`. -/
@@ -1083,7 +1086,7 @@ lemma helperForTheorem_8_3_signed_numerator_div_natAbs_eq_div_int
 
 /-- Helper for Theorem 8.3: an `IsDiophantineReal` number satisfies the
 natural-denominator Diophantine lower-bound formulation at some positive exponent. -/
-lemma helperForTheorem_8_3_exists_exponent_with_diophantineExponent_of_IsDiophantineReal
+lemma exists_exponent_of_isDiophantineReal
     {x : ℝ} (hx : IsDiophantineReal x) :
     ∃ τ : ℝ, 0 < τ ∧ helperForTheorem_8_3_diophantineExponent τ x := by
   rcases hx with ⟨τ, C, hτ_pos, hC_pos, hbound⟩
@@ -1138,7 +1141,7 @@ lemma helperForTheorem_8_3_isDiophantineReal_iff_exists_positive_exponent
       ∃ τ : ℝ, 0 < τ ∧ helperForTheorem_8_3_diophantineExponent τ x := by
   constructor
   · intro hx
-    exact helperForTheorem_8_3_exists_exponent_with_diophantineExponent_of_IsDiophantineReal hx
+    exact exists_exponent_of_isDiophantineReal hx
   · intro hx
     rcases hx with ⟨τ, hτ, hbound⟩
     exact helperForTheorem_8_3_isDiophantineReal_of_diophantineExponent hτ hbound
@@ -1149,7 +1152,7 @@ than `1`. -/
 lemma helperForTheorem_8_3_exists_exponent_gt_one_of_IsDiophantineReal
     {x : ℝ} (hx : IsDiophantineReal x) :
     ∃ τ : ℝ, 1 < τ ∧ helperForTheorem_8_3_diophantineExponent τ x := by
-  rcases helperForTheorem_8_3_exists_exponent_with_diophantineExponent_of_IsDiophantineReal hx with
+  rcases exists_exponent_of_isDiophantineReal hx with
     ⟨τ, hτ_pos, hτ_bound⟩
   refine ⟨τ + 1, ?_, ?_⟩
   · linarith
@@ -1211,7 +1214,7 @@ lemma helperForTheorem_8_3_ae_isDiophantineReal_iff_ae_exists_exponent_gt_one
 
 /-- Helper for Theorem 8.3: `IsDiophantineReal` is equivalent to the existence of an
 exponent `τ > 1` and a constant `c > 0` giving the natural-denominator lower bound. -/
-lemma helperForTheorem_8_3_isDiophantineReal_iff_exists_exponent_gt_one_and_constant
+lemma isDiophantineReal_iff_exists_exponent_gt_one_and_constant
     {x : ℝ} :
     IsDiophantineReal x ↔
       ∃ τ c : ℝ, 1 < τ ∧ 0 < c ∧
@@ -1231,7 +1234,7 @@ lemma helperForTheorem_8_3_isDiophantineReal_iff_exists_exponent_gt_one_and_cons
 
 /-- Helper for Theorem 8.3: `IsDiophantineReal` is equivalent to an exponent `τ > 1` and
 a constant `c > 0` with the lower bound quantified over all nonzero natural denominators. -/
-lemma helperForTheorem_8_3_isDiophantineReal_iff_exists_exponent_gt_one_and_constant_ne_zero
+lemma isDiophantineReal_iff_exists_exponent_gt_one_and_constant_ne_zero
     {x : ℝ} :
     IsDiophantineReal x ↔
       ∃ τ c : ℝ, 1 < τ ∧ 0 < c ∧

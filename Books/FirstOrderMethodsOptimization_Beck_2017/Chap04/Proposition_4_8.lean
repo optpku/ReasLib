@@ -1,4 +1,6 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Tactic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -8,8 +10,8 @@ noncomputable section
 abstraction for Fenchel conjugates is already `conjugate_function` from Definition 4.1, so this
 file keeps only the negative-log barrier and its conjugacy formulas rather than a parallel local
 copy of the owner definition. -/
-recall conjugate_function_primal
-recall conjugate_function_primal_apply
+#check conjugate_function_primal
+#check conjugate_function_primal_apply
 
 /-- The negative-log barrier, equal to `-log x` on the positive ray and `∞` on the nonpositive
 half-line. -/

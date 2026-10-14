@@ -18,9 +18,9 @@ The primitive source-facing data are therefore only:
 2. the `(m + 1)`-tuple consisting of the objective gap and the constraint values.
 The residual objective itself is derived from that tuple through the owner `coordinatewiseMax`,
 so the file no longer keeps a parallel ad hoc finite-maximum encoding. -/
-recall inequality_feasible_set
-recall mem_inequality_feasible_set
-recall coordinatewiseMax
+#check inequality_feasible_set
+#check mem_inequality_feasible_set
+#check coordinatewiseMax
 
 variable {g : Fin m → E → ℝ}
 

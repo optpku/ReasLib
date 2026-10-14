@@ -1,5 +1,9 @@
-import Mathlib
+module
 
+public import Mathlib.Analysis.Calculus.LineDeriv.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 section Chap06
 section Section03
 
@@ -266,7 +270,7 @@ lemma helperForLemma_6_6_unpunctured_identity_counterexample_finOne :
 /-- Helper for Lemma 6.6: in dimension `1`, the identity map at the concrete direction
 `e₀` has the expected punctured directional limit, while the unpunctured target-limit claim
 still fails. -/
-lemma helperForLemma_6_6_finOne_identity_punctured_limit_and_unpunctured_failure :
+lemma helperForLemma_6_6_finOne_punctured_and_unpunctured :
     ∃ x₀ v : EuclideanSpace ℝ (Fin 1),
       Filter.Tendsto
         (fun t : ℝ =>
@@ -524,7 +528,7 @@ lemma helperForLemma_6_6_directionConstraint_eq_insert_zero_punctured
 
 /-- Helper for Lemma 6.6: if the punctured directional quotient tends to `f' v` and that value
 is `0`, then the corresponding unpunctured directional limit follows. -/
-lemma helperForLemma_6_6_unpunctured_limit_of_punctured_limit_and_zero_directional_value
+lemma helperForLemma_6_6_unpunctured_limit_of_punctured_zero_value
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -606,7 +610,7 @@ lemma helperForLemma_6_6_unpunctured_limit_iff_zero_of_punctured_limit
       hx₀
       hunpunctured
   · intro hv0
-    exact helperForLemma_6_6_unpunctured_limit_of_punctured_limit_and_zero_directional_value
+    exact helperForLemma_6_6_unpunctured_limit_of_punctured_zero_value
       (x₀ := x₀)
       (v := v)
       (f' := f')
@@ -652,7 +656,7 @@ lemma helperForLemma_6_6_explicit_unpunctured_counterexample_data :
 /-- Helper for Lemma 6.6: there is explicit differentiable data (identity map on `univ` in
 dimension `1`) where the unpunctured directional-limit conclusion fails and the claimed limit
 value `f' v` is nonzero. -/
-lemma helperForLemma_6_6_explicit_unpunctured_counterexample_data_with_nonzero_value :
+lemma helperForLemma_6_6_explicit_nonzero_counterexample_data :
     ∃ (E : Set (EuclideanSpace ℝ (Fin 1)))
       (f : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1))
       (x₀ v : EuclideanSpace ℝ (Fin 1))
@@ -750,7 +754,7 @@ lemma helperForLemma_6_6_unpunctured_nonzero_directional_universal_claim_false :
         (nhdsWithin (0 : ℝ) {t : ℝ | x₀ + t • v ∈ E})
         (𝓝 (f' v))) := by
   intro hforall
-  rcases helperForLemma_6_6_explicit_unpunctured_counterexample_data_with_nonzero_value with
+  rcases helperForLemma_6_6_explicit_nonzero_counterexample_data with
     ⟨E, f, x₀, v, f', hx₀, hfd, hv0, hnot⟩
   have hlim :
       Filter.Tendsto
@@ -796,7 +800,7 @@ lemma helperForLemma_6_6_target_tendsto_iff_directionalValue_eq_zero
         (hx₀ := hx₀)
         (hfd := hfd)
     exact
-      helperForLemma_6_6_unpunctured_limit_of_punctured_limit_and_zero_directional_value
+      helperForLemma_6_6_unpunctured_limit_of_punctured_zero_value
         (x₀ := x₀)
         (v := v)
         (f' := f')
@@ -947,7 +951,7 @@ lemma helperForLemma_6_6_not_target_of_targetIff_directionalValue_eq_zero
 
 /-- Helper for Lemma 6.6: if the theorem's target claim is equivalent to `f' v = 0`, then
 under `f' v ≠ 0` that target claim is equivalent to `False`. -/
-lemma helperForLemma_6_6_targetIffFalse_of_targetIffZero_and_nonzero_directionalValue
+lemma helperForLemma_6_6_targetIffFalse_of_targetIffZero_nonzero
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -989,7 +993,7 @@ lemma helperForLemma_6_6_targetIffFalse_of_nonzero_directionalValue
       (nhdsWithin (0 : ℝ) {t : ℝ | x₀ + t • v ∈ E})
       (𝓝 (f' v))) ↔
       False := by
-  exact helperForLemma_6_6_targetIffFalse_of_targetIffZero_and_nonzero_directionalValue
+  exact helperForLemma_6_6_targetIffFalse_of_targetIffZero_nonzero
     (x₀ := x₀)
     (v := v)
     (f' := f')
@@ -1004,3 +1008,4 @@ lemma helperForLemma_6_6_targetIffFalse_of_nonzero_directionalValue
 
 end Section03
 end Chap06
+end

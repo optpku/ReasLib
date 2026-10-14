@@ -30,9 +30,9 @@ stepsize owner, not a second owner. -/
 
 /- Algorithm 11.2: the textbook proximal-gradient recursion with positive stepsizes is already the
 existing Chapter 10 owner `is_proximal_gradient_trajectory_with_stepsizes`. -/
-recall is_proximal_gradient_trajectory_with_stepsizes
-recall is_proximal_gradient_trajectory_with_stepsizes_step
-recall proximal_gradient_step_eq_stepsize_form
-recall is_proximal_gradient_trajectory_with_stepsizes_mem_prox
+#check is_proximal_gradient_trajectory_with_stepsizes
+#check is_proximal_gradient_trajectory_with_stepsizes_step
+#check proximal_gradient_step_eq_stepsize_form
+#check is_proximal_gradient_trajectory_with_stepsizes_mem_prox
 
 end

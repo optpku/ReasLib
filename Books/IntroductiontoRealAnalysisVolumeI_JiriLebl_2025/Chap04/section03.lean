@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.DerivativeTest
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import ReasLib.Analysis.Calculus.IteratedDeriv
+
+@[expose] public section
 
 open Set SignType
 
@@ -14,19 +21,8 @@ noncomputable def taylorPolynomial (f : ℝ → ℝ) (x0 : ℝ) (n : ℕ) :
     Polynomial.C ((iteratedDeriv k f x0) / (Nat.factorial k)) *
       (Polynomial.X - Polynomial.C x0) ^ k
 
-/-- On an interior point of `Icc x₀ x`, within-iterated derivatives agree with ordinary ones. -/
-lemma iteratedDerivWithin_eq_iteratedDeriv_Icc {f : ℝ → ℝ} {x0 x c : ℝ} {k n : ℕ}
-    (hx0x : x0 < x) (hc : c ∈ Set.Ioo x0 x)
-    (hcont : ContDiffOn ℝ (n + 1) f (Set.Icc x0 x)) (hk : k ≤ n + 1) :
-    iteratedDerivWithin k f (Set.Icc x0 x) c = iteratedDeriv k f c := by
-  have hcIcc : c ∈ Set.Icc x0 x := Set.Ioo_subset_Icc_self hc
-  have hcontWithin : ContDiffWithinAt ℝ (n + 1) f (Set.Icc x0 x) c :=
-    hcont.contDiffWithinAt hcIcc
-  have hcontAt : ContDiffAt ℝ (n + 1) f c :=
-    (contDiffWithinAt_iff_contDiffAt (Icc_mem_nhds hc.1 hc.2)).1 hcontWithin
-  exact
-    iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc hx0x)
-      (hcontAt.of_le (by exact_mod_cast hk)) hcIcc
+/- On an interior point of `Icc x₀ x`, within-iterated derivatives agree with ordinary ones. -/
+#check (iteratedDerivWithin_eq_iteratedDeriv_Icc : ∀ {f : ℝ → ℝ} {x0 x c : ℝ} {k n : ℕ}, x0 < x → c ∈ Set.Ioo x0 x → ContDiffOn ℝ (n + 1) f (Set.Icc x0 x) → k ≤ n + 1 → iteratedDerivWithin k f (Set.Icc x0 x) c = iteratedDeriv k f c)
 
 /-- Identify `taylorWithinEval` on an interval with the explicit Taylor polynomial. -/
 lemma taylorWithinEval_eq_taylorPolynomial {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}

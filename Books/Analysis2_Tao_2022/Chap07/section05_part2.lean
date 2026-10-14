@@ -1,4 +1,3 @@
-import Mathlib
 import Analysis2_Tao_2022.Chap07.section05_part1
 
 section Chap07
@@ -218,7 +217,7 @@ theorem helperForTheorem_7_3_iff_coordinateFunctions_with_nullMeasurableSet
 /-- Helper for Theorem 7.3: if either `m > 0` or `Ω` is null measurable, then
 vector-valued measurability is equivalent to coordinatewise scalar
 measurability. -/
-theorem isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet
+theorem isLebesgueMeasurableFunction_iff_coords_of_pos_or_nullMeasurableSet
     {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin m)} :
     ((0 < m) ∨
@@ -285,7 +284,7 @@ lemma helperForTheorem_7_3_coordinateFunctions_zeroCodomain_iff_true
 /-- Helper for Theorem 7.3: in codimension `0`, the theorem's biconditional
 reduces to plain vector-valued measurability because the coordinate condition is
 vacuous. -/
-lemma helperForTheorem_7_3_target_zeroCodomain_iff_isLebesgueMeasurableFunction
+lemma helperForTheorem_7_3_target_zeroCod_iff_measurable
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)} :
     (IsLebesgueMeasurableFunction n 0 Ω f ↔
@@ -370,7 +369,7 @@ lemma helperForTheorem_7_3_reverse_zeroCodomain_imp_nullMeasurableSet
 
 /-- Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable,
 then no map `f : Ω → ℝ^0` can be Lebesgue measurable. -/
-lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_not_measurable_zeroCod_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -383,7 +382,7 @@ lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_
 /-- Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` gives a
 fixed-map counterexample with vacuous coordinate measurability and failed
 vector-valued measurability. -/
-lemma helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_coordwise_and_not_measurable_zeroCod_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -395,7 +394,7 @@ lemma helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not
   · exact helperForTheorem_7_3_coordinateFunctions_zeroCodomain
       (n := n) (Ω := Ω) (f := f)
   · exact
-      helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet
+      helperForTheorem_7_3_not_measurable_zeroCod_of_not_null
         (n := n) (Ω := Ω) (f := f) hΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable then
@@ -410,14 +409,14 @@ lemma helperForTheorem_7_3_not_reverse_zeroCodomain_of_not_nullMeasurableSet
       IsLebesgueMeasurableFunction n 0 Ω f) := by
   intro hReverse
   exact
-    helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet
+    helperForTheorem_7_3_not_measurable_zeroCod_of_not_null
       (n := n) (Ω := Ω) (f := f) hΩ
       (hReverse (helperForTheorem_7_3_coordinateFunctions_zeroCodomain
         (n := n) (Ω := Ω) (f := f)))
 
 /-- Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable then
 the reverse coordinate implication is equivalent to `False`. -/
-lemma helperForTheorem_7_3_reverse_zeroCodomain_iff_false_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_reverse_zeroCod_iff_false_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -436,7 +435,7 @@ lemma helperForTheorem_7_3_reverse_zeroCodomain_iff_false_of_not_nullMeasurableS
 /-- Helper for Theorem 7.3: in codimension `0`, a reverse coordinate implication
 combined with the vacuous coordinate hypothesis contradicts non-null-measurability
 of `Ω`. -/
-lemma helperForTheorem_7_3_false_of_reverse_zeroCodomain_and_not_nullMeasurableSet
+lemma helperForTheorem_7_3_false_of_reverse_zeroCod_and_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -470,7 +469,7 @@ lemma helperForTheorem_7_3_reverse_zeroCodomain_iff_nullMeasurableSet
 
 /-- Helper for Theorem 7.3: for a fixed codimension-`0` coordinate hypothesis, the
 remaining reverse-direction goal is exactly domain null measurability. -/
-lemma helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis
+lemma helperForTheorem_7_3_goal_zeroCod_iff_nullMeasurable_of_coordHyp
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -487,7 +486,7 @@ lemma helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinate
 
 /-- Helper for Theorem 7.3: in codimension `0`, vacuous coordinatewise
 measurability cannot by itself force domain null measurability. -/
-lemma helperForTheorem_7_3_not_nullMeasurableSet_not_derivable_from_zeroCodomain_coordinates
+lemma helperForTheorem_7_3_not_nullMeasurable_not_deriv_from_zeroCod_coords
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -515,7 +514,7 @@ lemma helperForTheorem_7_3_target_zeroCodomain_iff_nullMeasurableSet
     (IsLebesgueMeasurableFunction n 0 Ω f ↔
       ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ↔
         IsLebesgueMeasurableFunction n 0 Ω f :=
-      helperForTheorem_7_3_target_zeroCodomain_iff_isLebesgueMeasurableFunction
+      helperForTheorem_7_3_target_zeroCod_iff_measurable
         (n := n) (Ω := Ω) (f := f)
     _ ↔ MeasureTheory.NullMeasurableSet Ω
           (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) :=
@@ -524,7 +523,7 @@ lemma helperForTheorem_7_3_target_zeroCodomain_iff_nullMeasurableSet
 
 /-- Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable,
 then the theorem's biconditional fails for any `f : Ω → ℝ^0`. -/
-lemma helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_target_zeroCod_not_iff_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -553,12 +552,12 @@ lemma helperForTheorem_7_3_not_target_zeroCodomain_iff_not_nullMeasurableSet
     exact (helperForTheorem_7_3_target_zeroCodomain_iff_nullMeasurableSet
       (n := n) (Ω := Ω) (f := f)).2 hΩ
   · intro hNotΩ
-    exact helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet
+    exact helperForTheorem_7_3_target_zeroCod_not_iff_of_not_null
       (n := n) (Ω := Ω) (f := f) hNotΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` produces
 an explicit counterexample map to the unguarded biconditional. -/
-lemma helperForTheorem_7_3_exists_counterexample_zeroCodomain_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_exists_counterexample_zeroCod_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     (hΩ :
       ¬ MeasureTheory.NullMeasurableSet Ω
@@ -567,13 +566,13 @@ lemma helperForTheorem_7_3_exists_counterexample_zeroCodomain_of_not_nullMeasura
       ¬ (IsLebesgueMeasurableFunction n 0 Ω f ↔
         ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) := by
   refine ⟨fun _ => 0, ?_⟩
-  exact helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet
+  exact helperForTheorem_7_3_target_zeroCod_not_iff_of_not_null
     (n := n) (Ω := Ω) (f := fun _ => 0) hΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` yields a
 specific map whose coordinate functions are vacuously measurable while the map
 itself is not Lebesgue measurable. -/
-lemma helperForTheorem_7_3_exists_coordinatewise_not_measurable_zeroCodomain_of_not_nullMeasurableSet
+lemma helperForTheorem_7_3_exists_coordwise_not_meas_zeroCod_of_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     (hΩ :
       ¬ MeasureTheory.NullMeasurableSet Ω
@@ -583,7 +582,7 @@ lemma helperForTheorem_7_3_exists_coordinatewise_not_measurable_zeroCodomain_of_
         ¬ IsLebesgueMeasurableFunction n 0 Ω f := by
   refine ⟨fun _ => 0, ?_⟩
   exact
-    helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not_nullMeasurableSet
+    helperForTheorem_7_3_coordwise_and_not_measurable_zeroCod_of_not_null
       (n := n) (Ω := Ω) (f := fun _ => 0) hΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, any proof of the theorem's target
@@ -601,7 +600,7 @@ lemma helperForTheorem_7_3_nullMeasurableSet_of_target_zeroCodomain_iff
 /-- Helper for Theorem 7.3: in codimension `0`, combining a fixed coordinate
 hypothesis with any reverse-direction implication forces domain null
 measurability. -/
-lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse_zeroCodomain
+lemma helperForTheorem_7_3_nullMeasurable_of_coordHyp_and_reverse_zeroCod
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -616,7 +615,7 @@ lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse
 /-- Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable
 then no reverse-direction implication can hold for a fixed coordinate
 hypothesis. -/
-lemma helperForTheorem_7_3_false_of_not_nullMeasurableSet_and_coordinateHypothesis_and_reverse_zeroCodomain
+lemma helperForTheorem_7_3_false_of_not_null_and_coordHyp_and_reverse_zeroCod
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hΩ :
@@ -629,13 +628,13 @@ lemma helperForTheorem_7_3_false_of_not_nullMeasurableSet_and_coordinateHypothes
         IsLebesgueMeasurableFunction n 0 Ω f) :
     False := by
   exact hΩ
-    (helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse_zeroCodomain
+    (helperForTheorem_7_3_nullMeasurable_of_coordHyp_and_reverse_zeroCod
       (n := n) (Ω := Ω) (f := f) hcoord hReverse)
 
 /-- Helper for Theorem 7.3: in codimension `0`, coordinatewise scalar
 measurability together with domain null measurability implies vector
 measurability. -/
-lemma helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_nullMeasurableSet
+lemma helperForTheorem_7_3_measurable_zeroCod_of_coordHyp_and_nullMeas
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -645,13 +644,13 @@ lemma helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordina
         (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :
     IsLebesgueMeasurableFunction n 0 Ω f := by
   exact
-    (helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis
+    (helperForTheorem_7_3_goal_zeroCod_iff_nullMeasurable_of_coordHyp
       (n := n) (Ω := Ω) (f := f) hcoord).2 hΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, coordinatewise scalar
 measurability together with failure of domain null measurability rules out vector
 measurability. -/
-lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_not_nullMeasurableSet
+lemma helperForTheorem_7_3_not_measurable_zeroCod_of_coordHyp_and_not_null
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -664,7 +663,7 @@ lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coor
   have hΩ' :
       MeasureTheory.NullMeasurableSet Ω
         (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) :=
-    (helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis
+    (helperForTheorem_7_3_goal_zeroCod_iff_nullMeasurable_of_coordHyp
       (n := n) (Ω := Ω) (f := f) hcoord).1 hf
   exact hΩ hΩ'
 
@@ -672,7 +671,7 @@ lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coor
 subgoal can be reformulated as proving the reverse implication from domain null
 measurability, and conversely any such reverse implication forces domain null
 measurability for the fixed coordinate hypothesis. -/
-lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions_zeroCodomain
+lemma helperForTheorem_7_3_nullMeasurable_of_coords_zeroCod
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -691,7 +690,7 @@ lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions_zeroCodomain
 /-- Helper for Theorem 7.3: in codimension `0`, for a fixed coordinatewise
 measurability witness, the remaining reverse goal is equivalent to deriving
 domain null measurability from that same witness. -/
-lemma helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_coordinateHypothesis
+lemma helperForTheorem_7_3_reverse_goal_zeroCod_iff_nullMeas_from_coordHyp
     {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
     {f : Ω → EuclideanSpace ℝ (Fin 0)}
     (hcoord :
@@ -710,7 +709,7 @@ lemma helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_
           (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) :=
       hNullFromCoord hcoord
     exact
-      helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_nullMeasurableSet
+      helperForTheorem_7_3_measurable_zeroCod_of_coordHyp_and_nullMeas
         (n := n) (Ω := Ω) (f := f) hcoord hΩ
 
 /-- Helper for Theorem 7.3: in codimension `0`, the reverse-direction subgoal
@@ -759,7 +758,7 @@ lemma helperForTheorem_7_3_iff_coordinateFunctions_of_measurableSet
       ∀ j : Fin m,
         IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j) := by
   exact
-    isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet
+    isLebesgueMeasurableFunction_iff_coords_of_pos_or_nullMeasurableSet
       (n := n) (m := m) (Ω := Ω) (f := f) (Or.inr hΩ.nullMeasurableSet)
 
 /-- Theorem 7.3 (positive target dimension): for a Lebesgue measurable set
@@ -837,7 +836,7 @@ lemma helperForTheorem_7_5_pair_isLebesgueMeasurableFunction
   have hIff :
       IsLebesgueMeasurableFunction n 2 Ω (fun x => !₂[u x, v x]) ↔
         ∀ j : Fin 2, IsLebesgueMeasurableScalarFunction n Ω (fun x => (!₂[u x, v x]) j) :=
-    isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet
+    isLebesgueMeasurableFunction_iff_coords_of_pos_or_nullMeasurableSet
       (n := n) (m := 2) (Ω := Ω) (f := fun x => !₂[u x, v x]) (Or.inl (by decide))
   refine hIff.2 ?_
   intro j

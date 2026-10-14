@@ -1,9 +1,12 @@
-import Mathlib
+module
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 
 open MeasureTheory
 open scoped Topology
 
-section Chap05
+@[expose] public section Chap05
 section Section03
 
 /-- Theorem 5.3.1 (Fundamental theorem of calculus, first form). If `F` is

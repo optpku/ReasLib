@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import ReasLib.MeasureTheory.MeasurableFunction
+
+@[expose] public section
 
 section Chap07
 section Section05
@@ -17,20 +21,17 @@ def IsLebesgueMeasurableFunction (n m : ℕ)
             (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) ∧
           Subtype.val '' (f ⁻¹' V) = Ω ∩ E
 
-/-- Lemma 7.10: if `Ω ⊆ ℝ^n` is Lebesgue measurable and `f : Ω → ℝ^m` is continuous
+/- Lemma 7.10: if `Ω ⊆ ℝ^n` is Lebesgue measurable and `f : Ω → ℝ^m` is continuous
 for the subspace topology on `Ω`, then for every Borel set `B ⊆ ℝ^m`, the set
 `{x ∈ Ω | f x ∈ B}` is Lebesgue measurable in `ℝ^n`. -/
-theorem continuous_preimage_borel_nullMeasurable
-    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}
-    (hΩ : MeasureTheory.NullMeasurableSet Ω
-      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))
-    {f : Ω → EuclideanSpace ℝ (Fin m)} (hf : Continuous f) :
-    ∀ B : Set (EuclideanSpace ℝ (Fin m)), MeasurableSet B →
-      MeasureTheory.NullMeasurableSet (Subtype.val '' (f ⁻¹' B))
-        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) := by
-  intro B hB
-  exact MeasureTheory.Measure.MeasurableSet.nullMeasurableSet_subtype_coe hΩ
-    (hf.measurable hB)
+#check (MeasureTheory.continuous_preimage_borel_nullMeasurable :
+  ∀ {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))},
+    MeasureTheory.NullMeasurableSet Ω
+      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) →
+    ∀ {f : Ω → EuclideanSpace ℝ (Fin m)}, Continuous f →
+      ∀ B : Set (EuclideanSpace ℝ (Fin m)), MeasurableSet B →
+        MeasureTheory.NullMeasurableSet (Subtype.val '' (f ⁻¹' B))
+          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))
 
 /-- Helper for Lemma 7.11: every coordinate open box in `ℝ^m` is open. -/
 lemma helperForLemma_7_11_openBox_isOpen

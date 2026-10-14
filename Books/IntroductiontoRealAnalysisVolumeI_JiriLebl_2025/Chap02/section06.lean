@@ -1,29 +1,30 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Order.LiminfLimsup
+public import ReasLib.Analysis.Order.LiminfLimsup
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Analytic.RadiusLiminf
+public import Mathlib.Data.ENNReal.Basic
+public import Mathlib.Data.ENNReal.Real
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 open scoped BigOperators Topology
 
-section Chap02
+@[expose] public section Chap02
 section Section06
 
-/-- The limsup of a nonnegative real sequence is nonnegative. -/
-lemma limsup_nonneg_of_nonneg {u : ℕ → ℝ} (hu : ∀ n, 0 ≤ u n) :
-    0 ≤ Filter.limsup u Filter.atTop := by
-  classical
-  by_cases hbounded : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop u
-  ·
-    have hfreq : ∃ᶠ n in Filter.atTop, (0 : ℝ) ≤ u n :=
-      Filter.Frequently.of_forall hu
-    exact Filter.le_limsup_of_frequently_le (f := Filter.atTop) (u := u) hfreq hbounded
-  ·
-    have hset_empty :
-        {a : ℝ | ∀ᶠ n in Filter.atTop, u n ≤ a} = ∅ := by
-      ext a
-      constructor
-      · intro ha
-        exact (hbounded ⟨a, ha⟩).elim
-      · intro ha
-        cases ha
-    rw [Filter.limsup_eq, hset_empty, Real.sInf_empty]
+/- The limsup of a nonnegative real sequence is nonnegative. -/
+#check (limsup_nonneg_of_nonneg : ∀ {u : ℕ → ℝ}, (∀ n, 0 ≤ u n) → 0 ≤ Filter.limsup u Filter.atTop)
 
 /-- Convert a bound on the `n`-th root into a bound on the `n`-th power. -/
 lemma rpow_inv_natCast_le_pow {a r : ℝ} {n : ℕ} (ha : 0 ≤ a) (hn : n ≠ 0)

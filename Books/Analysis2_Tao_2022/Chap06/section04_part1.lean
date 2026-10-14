@@ -1,4 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+
+@[expose] public section
 
 section Chap06
 section Section04
@@ -28,7 +34,7 @@ theorem severalVariableCalculus_chainRule
 
 /-- Helper for Theorem 6.4: a matrix identity follows from the corresponding
 within-derivative composition identity. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+theorem matrixIdentity_of_fderivWithin_comp
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -55,7 +61,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin
 
 /-- Helper for Theorem 6.4: the matrix identity in the chain-rule statement
 is equivalent to the corresponding equality of selected within-derivatives. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithin_comp
+theorem matrixIdentity_iff_fderivWithin_comp
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -100,12 +106,12 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithi
     simpa using congrArg (fun L : (Fin n → ℝ) →ₗ[ℝ] (Fin p → ℝ) => L x i) hLinearEq
   · intro hcomp
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+      matrixIdentity_of_fderivWithin_comp
         hcomp
 
 /-- Helper for Theorem 6.4: composing the selected within-derivatives of `g`
 and `f` gives a within-derivative of `g ∘ f`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives
+theorem hasFDerivWithinAt_comp_of_selectedWithinDerivatives
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -121,7 +127,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_sele
 
 /-- Helper for Theorem 6.4: on a `UniqueDiffWithinAt` set, any two
 within-derivative witnesses for the same map at the same point are equal. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff
+theorem eq_of_two_hasFDerivWithinAt_of_uniqueDiff
     {n p : ℕ}
     {E : Set (Fin n → ℝ)}
     {h : (Fin n → ℝ) → (Fin p → ℝ)}
@@ -139,7 +145,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of
 
 /-- Helper for Theorem 6.4: `UniqueDiffWithinAt` provides a canonicity
 principle for within-derivative witnesses at a fixed point. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff
+theorem hasFDerivWithinAt_canonicity_of_uniqueDiff
     {n p : ℕ}
     {E : Set (Fin n → ℝ)}
     {h : (Fin n → ℝ) → (Fin p → ℝ)}
@@ -151,13 +157,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_o
       L1 = L2 := by
   intro L1 L2 hL1 hL2
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff
+    eq_of_two_hasFDerivWithinAt_of_uniqueDiff
       hL1 hL2 hUnique
 
 /-- Helper for Theorem 6.4: to prove the selected within-derivative
 composition identity, it is enough to have the two derivative witnesses and a
 canonicity principle identifying any two such witnesses. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity
+theorem fderivWithin_comp_of_twoWitnesses_and_canonicity
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -181,7 +187,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDe
 /-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the selected
 within-derivative of `g ∘ f` agrees with the composition of selected
 within-derivatives. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives
+theorem fderivWithin_comp_of_uniqueDiff_from_selectedDerivs
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -201,7 +207,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDif
       HasFDerivWithinAt (g ∘ f)
         ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0 := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives
+      hasFDerivWithinAt_comp_of_selectedWithinDerivatives
         hMaps hf hg
   have hCanonicity :
       ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),
@@ -209,10 +215,10 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDif
         HasFDerivWithinAt (g ∘ f) L2 E x0 →
         L1 = L2 := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff
+      hasFDerivWithinAt_canonicity_of_uniqueDiff
         hUnique
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity
+    fderivWithin_comp_of_twoWitnesses_and_canonicity
       hDerivSelected hDerivComp hCanonicity
 
 /-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the within-derivative
@@ -238,10 +244,10 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff
       fderivWithin ℝ (g ∘ f) E x0 =
         (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives
+      fderivWithin_comp_of_uniqueDiff_from_selectedDerivs
         hMaps hf hg hUnique
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+    matrixIdentity_of_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, both the within-set
@@ -311,7 +317,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff
 
 /-- Helper for Theorem 6.4: with the exact hypotheses of `matrixForm_chainRule`,
 the matrix identity follows in the `UniqueDiffWithinAt` branch. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_mainHypotheses
+theorem matrixIdentity_of_uniqueDiff_mainHypotheses
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -336,7 +342,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_m
 
 /-- Helper for Theorem 6.4: if `f` has zero within-derivative at `x0`, then the
 matrix identity for the chain rule holds. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero
+theorem fderivWithin_comp_of_hasFDerivWithinAt_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -363,7 +369,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDeriv
 /-- Helper for Theorem 6.4: if either `UniqueDiffWithinAt` holds at `x0` or
 `f` has zero within-derivative at `x0`, then the selected within-derivative of
 `g ∘ f` is the composition of selected within-derivatives. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero
+theorem fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -380,15 +386,15 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDif
       (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
   rcases hUniqueOrZero with hUnique | hZeroDerivF
   · exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives
+      fderivWithin_comp_of_uniqueDiff_from_selectedDerivs
         hMaps hf hg hUnique
   · exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero
+      fderivWithin_comp_of_hasFDerivWithinAt_zero
         hMaps hg hZeroDerivF
 
 /-- Helper for Theorem 6.4: if `f` has zero within-derivative at `x0`, then the
 matrix identity for the chain rule holds. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero
+theorem matrixIdentity_of_hasFDerivWithinAt_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -408,16 +414,16 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWit
       fderivWithin ℝ (g ∘ f) E x0 =
         (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero
+      fderivWithin_comp_of_hasFDerivWithinAt_zero
         hMaps hg hZeroDerivF
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+    matrixIdentity_of_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: if `g` has zero within-derivative at `f x0`, then
 the selected within-derivative of `g ∘ f` equals the composition of selected
 within-derivatives. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right
+theorem fderivWithin_comp_of_hasFDerivWithinAt_zero_right
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -444,7 +450,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDeriv
 
 /-- Helper for Theorem 6.4: if `g` has zero within-derivative at `f x0`, then
 the matrix identity for the chain rule holds. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_right
+theorem matrixIdentity_of_hasFDerivWithinAt_zero_right
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -465,10 +471,10 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWit
       fderivWithin ℝ (g ∘ f) E x0 =
         (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right
+      fderivWithin_comp_of_hasFDerivWithinAt_zero_right
         hMaps hf hZeroDerivG
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+    matrixIdentity_of_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: for `g ∘ f`, both the selected within-derivative
@@ -489,13 +495,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses
   refine ⟨?_, ?_⟩
   · exact (hg.comp x0 hf hMaps).hasFDerivWithinAt
   · exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives
+      hasFDerivWithinAt_comp_of_selectedWithinDerivatives
         hMaps hf hg
 
 /-- Helper for Theorem 6.4: if zero is not a within-derivative and `h` is
 within-differentiable at `x0`, then `fderivWithin` is the derivative selected
 by `Classical.choose` from that differentiability witness. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
+theorem fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
     {n p : ℕ}
     {E : Set (Fin n → ℝ)}
     {h : (Fin n → ℝ) → (Fin p → ℝ)}
@@ -509,7 +515,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_
 /-- Helper for Theorem 6.4: when zero is not a valid within-derivative for
 `f` and `g`, the composition of selected within-derivatives is itself a
 within-derivative of `g ∘ f`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose
+theorem hasFDerivWithinAt_comp_of_selectedDerivs_of_eq_choose
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -529,7 +535,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_sele
 /-- Helper for Theorem 6.4: when zero is not a valid within-derivative for
 `f` and `g`, the composition of selected within-derivatives is itself a
 within-derivative of `g ∘ f`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero
+theorem hasFDerivWithinAt_comp_of_selectedDerivs_of_not_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -548,21 +554,21 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_sele
   have hfEqChoose :
       fderivWithin ℝ f E x0 = Classical.choose hf := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
+      fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
         hf hNotZeroDerivF
   have hgEqChoose :
       fderivWithin ℝ g F (f x0) = Classical.choose hg := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
+      fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero
         hg hNotZeroDerivG
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose
+    hasFDerivWithinAt_comp_of_selectedDerivs_of_eq_choose
       hMaps hf hg hfEqChoose hgEqChoose
 
 /-- Helper for Theorem 6.4: when zero is not a within-derivative for both
 `f` and `g`, the selected within-derivative of `g ∘ f` and the composition of
 the selected within-derivatives are both valid within-derivative witnesses. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
+theorem twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -582,13 +588,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses
   refine ⟨?_, ?_⟩
   · exact (hg.comp x0 hf hMaps).hasFDerivWithinAt
   · exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero
+      hasFDerivWithinAt_comp_of_selectedDerivs_of_not_zero
         hMaps hf hg hNotZeroDerivF hNotZeroDerivG
 
 /-- Helper for Theorem 6.4: when zero is not a within-derivative for both
 `f` and `g`, the selected within-derivative of `g ∘ f` is a valid
 within-derivative witness. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero
+theorem hasFDerivWithinAt_selectedWitness_of_not_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -604,13 +610,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitn
       ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :
     HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0 := by
   exact
-    (helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
+    (twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
       hMaps hf hg hNotZeroDerivF hNotZeroDerivG).1
 
 /-- Helper for Theorem 6.4: when zero is not a within-derivative for both
 `f` and `g`, the composition of selected within-derivatives is a valid
 within-derivative witness for `g ∘ f`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero
+theorem hasFDerivWithinAt_compWitness_of_not_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -627,13 +633,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_
     HasFDerivWithinAt (g ∘ f)
       ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0 := by
   exact
-    (helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
+    (twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero
       hMaps hf hg hNotZeroDerivF hNotZeroDerivG).2
 
 /-- Helper for Theorem 6.4: if `f` is differentiable within `E` at `x0` and
 `f` does not admit zero as a within-derivative there, then the selected
 within-derivative `fderivWithin` is nonzero. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero
+theorem fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero
     {n m : ℕ}
     {E : Set (Fin n → ℝ)}
     {f : (Fin n → ℝ) → (Fin m → ℝ)}
@@ -649,7 +655,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_ha
 /-- Helper for Theorem 6.4: in the non-`UniqueDiffWithinAt` branch, once the
 selected within-derivative composition identity is available, the matrix
 identity follows immediately. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
+theorem matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -666,13 +672,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDi
         LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
           (fderivWithin ℝ f E x0).toLinearMap := by
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp
+    matrixIdentity_of_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: if `g ∘ f` admits zero as a within-derivative and
 the composition of selected within-derivatives is also zero, then the matrix
 identity follows immediately. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero
+theorem matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -705,7 +711,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWit
 /-- Helper for Theorem 6.4: if zero is excluded as a within-derivative for
 `f` and `g`, then any canonicity principle for within-derivative witnesses of
 `g ∘ f` identifies the selected within-derivative with the composed one. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity
+theorem fderivWithin_comp_of_not_zeroDeriv_and_canonicity
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -729,22 +735,22 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFD
   have hDerivSelected :
       HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0 := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero
+      hasFDerivWithinAt_selectedWitness_of_not_zero
         hMaps hf hg hNotZeroDerivF hNotZeroDerivG
   have hDerivComp :
       HasFDerivWithinAt (g ∘ f)
         ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0 := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero
+      hasFDerivWithinAt_compWitness_of_not_zero
         hMaps hf hg hNotZeroDerivF hNotZeroDerivG
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity
+    fderivWithin_comp_of_twoWitnesses_and_canonicity
       hDerivSelected hDerivComp hCanonicity
 
 /-- Helper for Theorem 6.4: assuming canonicity for within-derivative
 witnesses of `g ∘ f`, the selected within-derivative composition identity
 follows by splitting on the two zero-derivative fallback branches. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit
+theorem fderivWithin_comp_of_canonicity_by_zeroFallbackSplit
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -763,21 +769,21 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicit
       (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
   by_cases hZeroDerivF : HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0
   · exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero
+      fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero
         hMaps hf hg (Or.inr hZeroDerivF)
   · by_cases hZeroDerivG :
         HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)
     · exact
-        helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right
+        fderivWithin_comp_of_hasFDerivWithinAt_zero_right
           hMaps hf hZeroDerivG
     · exact
-        helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity
+        fderivWithin_comp_of_not_zeroDeriv_and_canonicity
           hMaps hf hg hZeroDerivF hZeroDerivG hCanonicity
 
 /-- Helper for Theorem 6.4: in the non-`UniqueDiffWithinAt` branch with zero
 within-derivatives excluded for `f` and `g`, the matrix identity follows from
 the same canonicity principle used to identify derivative witnesses. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity
+theorem matrixIdentity_of_not_uniqueDiff_nonzero_and_canonicity
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -806,16 +812,16 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDi
       fderivWithin ℝ (g ∘ f) E x0 =
         (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity
+      fderivWithin_comp_of_not_zeroDeriv_and_canonicity
         hMaps hf hg hNotZeroDerivF hNotZeroDerivG hCanonicity
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
+    matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: once canonicity for within-derivative witnesses
 of `g ∘ f` is available, the matrix identity follows by splitting on whether
 `f` or `g` admit the zero within-derivative at the relevant basepoints. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_canonicity
+theorem matrixIdentity_of_not_uniqueDiff_of_canonicity
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -840,16 +846,16 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDi
       fderivWithin ℝ (g ∘ f) E x0 =
         (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
     exact
-      helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit
+      fderivWithin_comp_of_canonicity_by_zeroFallbackSplit
         hMaps hf hg hCanonicity
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
+    matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp
       hcomp
 
 /-- Helper for Theorem 6.4: once the two zero-derivative fallback branches are
 excluded, proving the non-`UniqueDiffWithinAt` matrix identity reduces to a
 canonicity statement for within-derivative witnesses of `g ∘ f`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity
+theorem matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reduced
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -875,13 +881,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDi
             (fderivWithin ℝ f E x0).toLinearMap := by
   intro hCanonicity
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity
+    matrixIdentity_of_not_uniqueDiff_nonzero_and_canonicity
       hMaps hf hg hNotZeroDerivF hNotZeroDerivG hCanonicity
 
 /-- Helper for Theorem 6.4: once the two zero-derivative fallback branches are
 excluded, any supplied canonicity principle for within-derivative witnesses of
 `g ∘ f` yields the non-`UniqueDiffWithinAt` matrix identity directly. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_of_canonicity
+theorem matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -907,13 +913,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDi
         LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
           (fderivWithin ℝ f E x0).toLinearMap := by
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity
+    matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reduced
       hMaps hf hg hNotZeroDerivF hNotZeroDerivG hCanonicity
 
 /-- Helper for Theorem 6.4: a witness-form matrix identity for `g ∘ f`
 upgrades to the selected-`fderivWithin` matrix identity once within-derivative
 witnesses are canonical at `x0`. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity
+theorem matrixIdentity_of_witnessForm_and_canonicity
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}

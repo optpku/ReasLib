@@ -125,7 +125,7 @@ specialized to `B = -I` and `c = 0`. -/
 
 /- Algorithm 15.6 trajectories are the alternating ADMM trajectories specialized to
 `B = -LinearMap.id` and `c = 0`. -/
-recall IsADMMAlternatingTrajectory
+#check IsADMMAlternatingTrajectory
 
 namespace IsADMMAlternatingTrajectory
 

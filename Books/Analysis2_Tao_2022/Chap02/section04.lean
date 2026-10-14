@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Topology.Connected.Basic
+import Mathlib.Topology.Connected.PathConnected
+import Mathlib.Topology.Continuous
+import Mathlib.Topology.Order.IntermediateValue
 import Analysis2_Tao_2022.Chap01.section01_part1
 
 section Chap02
@@ -30,7 +33,7 @@ def IsDisconnectedSubset (X : Type*) [MetricSpace X] (Y : Set X) : Prop :=
   IsDisconnectedMetricSpace (Subtype Y)
 
 /-- Helper for Theorem 2.8: characterize disconnectedness via preconnectedness of the universe. -/
-lemma helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ
+lemma isDisconnectedMetricSpace_iff_not_isPreconnected_univ
     (Y : Type*) [MetricSpace Y] :
     IsDisconnectedMetricSpace Y ↔ ¬ IsPreconnected (Set.univ : Set Y) := by
   constructor
@@ -87,7 +90,7 @@ lemma helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ
     have hpre : IsPreconnected (Set.univ : Set Y) := by
       by_contra hnot
       have hdis : IsDisconnectedMetricSpace Y :=
-        (helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ Y).2 hnot
+        (isDisconnectedMetricSpace_iff_not_isPreconnected_univ Y).2 hnot
       exact hconn.2 hdis
     constructor
     · rcases hconn.1 with ⟨x⟩
@@ -100,7 +103,7 @@ lemma helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ
       exact ⟨x⟩
     · intro hdis
       have hnot : ¬ IsPreconnected (Set.univ : Set Y) :=
-        (helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ Y).1 hdis
+        (isDisconnectedMetricSpace_iff_not_isPreconnected_univ Y).1 hdis
       exact hnot hconn.2
 
 /-- Helper for Theorem 2.8: connectedness of a subset of `Real` via `IsConnected` of the set. -/

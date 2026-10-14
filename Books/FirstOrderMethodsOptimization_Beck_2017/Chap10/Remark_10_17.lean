@@ -29,12 +29,12 @@ only the genuinely new smoothness-constant bridge as a public theorem. -/
 /- Remark 10.17: the first-order residual
 `ℓ_f(x, y) = f(x) - f(y) - ⟪∇ f(y), x - y⟫` is the Chapter 10 owner
 `prox_gradient_linearization_defect`, with notation `ℓ[f, x, y]`. -/
-recall prox_gradient_linearization_defect
-recall prox_gradient_linearization_defect_eq
+#check prox_gradient_linearization_defect
+#check prox_gradient_linearization_defect_eq
 
 /- Remark 10.17 (1): the prox-gradient objective-gap estimate under the B2 upper-model hypothesis
 is exactly the Chapter 10 owner `fundamental_prox_grad_inequality`. -/
-recall fundamental_prox_grad_inequality
+#check fundamental_prox_grad_inequality
 
 section
 

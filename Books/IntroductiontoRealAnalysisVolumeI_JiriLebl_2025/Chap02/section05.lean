@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 open BigOperators
 open scoped BigOperators Topology

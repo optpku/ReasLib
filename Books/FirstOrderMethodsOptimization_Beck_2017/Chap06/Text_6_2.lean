@@ -12,9 +12,9 @@ semantic closure shows that the relevant owner-level declarations are:
 4. the bridge theorem `prox_extendedIndicator_eq_projection_mapping`.
 The target file therefore reuses the existing chapter owner `P[C]` rather than keeping a parallel
 squared-distance wrapper. -/
-recall projection_mapping
+#check projection_mapping
 
 /- Text 6.2: for a nonempty set `C`, the proximal mapping of the indicator function `δ_C`
 coincides with the set-valued projection mapping `P_C`; in the Euclidean textbook setting, this
 is the orthogonal projection operator. -/
-recall prox_extendedIndicator_eq_projection_mapping
+#check prox_extendedIndicator_eq_projection_mapping

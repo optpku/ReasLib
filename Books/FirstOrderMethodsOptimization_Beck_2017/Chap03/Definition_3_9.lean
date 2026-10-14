@@ -25,14 +25,14 @@ Textbook context: the max formula reuses `directional_derivative f x d` from Def
 together with the owner set `∂ f(x)`, presenting `f'(x; d)` as the maximum of the pairing image
 `(fun g : Module.Dual ℝ E ↦ (g d : EReal)) '' ∂ f(x)`.
 -/
-recall IsProperExtendedRealFunction
-recall directional_derivative
-recall subdifferential
-recall finite_domain
-recall subdifferential_nonempty_at_interior_point
-recall value_ge_value_add_directional_derivative_of_mem_effective_domain
-recall directional_derivative_nonneg_smul
-recall directionalDerivativeSegmentIneq
+#check IsProperExtendedRealFunction
+#check directional_derivative
+#check subdifferential
+#check finite_domain
+#check subdifferential_nonempty_at_interior_point
+#check value_ge_value_add_directional_derivative_of_mem_effective_domain
+#check directional_derivative_nonneg_smul
+#check directionalDerivativeSegmentIneq
 
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Definition 3.9: at an interior effective-domain point of a proper convex function,

@@ -22,9 +22,9 @@ Theorem 3.19, while the concrete norm-side case split already belongs to Proposi
 primitive data here are just the affine map `y ↦ A y + b` and the owner Euclidean-norm
 subdifferential; the transpose-image and piecewise singleton/ball formulas are derived API. -/
 
-recall euclideanSubdifferentialAt
-recall subdifferential_precompose_affineMap_eq
-recall euclidean_subdifferentialAt_l2_norm_eq_piecewise
+#check euclideanSubdifferentialAt
+#check subdifferential_precompose_affineMap_eq
+#check euclidean_subdifferentialAt_l2_norm_eq_piecewise
 
 -- Proof sketch: apply the affine chain rule to `g(z) = ‖z‖`, so the dual subgradients pull back
 -- along `A` by the owner theorem on `subdifferential`, then transport that canonical dual pullback

@@ -24,11 +24,11 @@ already packaged by `l1CoordinateSubgradientVectors` together with
 coordinate sign-cube description as the labeled statement and keeps the affine-chain-rule image
 formula as a companion. -/
 
-recall euclideanSubdifferentialAt
-recall l1CoordinateSubgradientVectors
-recall subdifferential_precompose_affineMap_eq
-recall subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints
-recall sgn
+#check euclideanSubdifferentialAt
+#check l1CoordinateSubgradientVectors
+#check subdifferential_precompose_affineMap_eq
+#check subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints
+#check sgn
 
 /-- Helper for Proposition 3.19: the Euclidean `ℓ₁` norm on `Em` is convex on all of `Em`. -/
 private theorem l1Norm_convexOn : ConvexOn ℝ Set.univ (fun y : Em ↦ ‖y‖₁) := by

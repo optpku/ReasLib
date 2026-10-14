@@ -7,4 +7,4 @@ is the `bridge/view` finite-index specialization of the owner theorem
 `directional_derivative_iSup_eq_iSup_active_indices` from `Theorem_3_9`; the choice of `Fin m`
 adds no new primitive data beyond the existing `[Finite ι] [Nonempty ι]` owner hypotheses. This
 file therefore reuses that exact theorem instead of keeping a duplicate local `Fin m` wrapper. -/
-recall directional_derivative_iSup_eq_iSup_active_indices
+#check directional_derivative_iSup_eq_iSup_active_indices

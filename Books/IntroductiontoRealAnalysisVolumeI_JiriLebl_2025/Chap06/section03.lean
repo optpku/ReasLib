@@ -1,7 +1,12 @@
-import Mathlib
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section02
+module
 
-section Chap06
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.ODE.PicardLindelof
+public import Mathlib.Analysis.ODE.Gronwall
+public import Mathlib.NumberTheory.Real.Irrational
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section02
+
+@[expose] public section Chap06
 section Section03
 
 open Filter

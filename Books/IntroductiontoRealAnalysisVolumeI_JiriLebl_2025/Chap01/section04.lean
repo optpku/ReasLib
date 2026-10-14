@@ -1,6 +1,9 @@
-import Mathlib
+module
 
-section Chap01
+public import Mathlib.Order.Interval.Set.OrdConnected
+public import Mathlib.Analysis.Real.Cardinality
+
+@[expose] public section Chap01
 section Section04
 
 /-- Proposition 1.4.1: A set `I ⊆ ℝ` is an interval if and only if it contains at

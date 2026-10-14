@@ -96,7 +96,7 @@ class IsADMMSumCompositionTrajectoryV2
   y2_step (k : ℕ) :
     y2 (k + 1) = y2 k + (ρ : ℝ) • (x (k + 1) - w (k + 1))
 
-recall IsADMMSumCompositionTrajectoryV2
+#check IsADMMSumCompositionTrajectoryV2
 
 namespace IsADMMSumCompositionTrajectoryV2
 

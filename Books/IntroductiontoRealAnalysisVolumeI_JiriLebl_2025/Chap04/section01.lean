@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Inv
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 section Chap04
 section Section01

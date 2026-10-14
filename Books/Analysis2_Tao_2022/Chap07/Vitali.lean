@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib.MeasureTheory.MeasurableSpace.Card
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -15,4 +15,4 @@ and convex; that `f : E → (-∞, ∞]` never takes the value `-∞`, is closed
 domain, satisfies `effective_domain g ⊆ interior (effective_domain f)`, and has
 `(fun x ↦ (f x).toReal)` `L_f`-smooth on `interior (effective_domain f)`; consequently `f` is
 proper; and that the optimal set `X^*` is nonempty with optimal value `F_opt`. -/
-recall IsCompositeSmoothMinimizationProblem
+#check IsCompositeSmoothMinimizationProblem

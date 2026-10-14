@@ -19,7 +19,7 @@ the indicator notation `δ_ C` in Chapter 2, the primal support-function owner `
 in Chapter 2, and
 Definition 4.1's owner pair `conjugate_function` / `conjugate_function_primal`. This file
 therefore keeps only the proposition itself. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 -- Semantic recall: `lean_leansearch` surfaced only general closed-convex-hull API, not a
 -- project-specific owner theorem for this exact conjugacy identity, so this file keeps the

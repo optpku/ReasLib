@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 
@@ -33,8 +32,6 @@ projected-update owner. -/
 
 /- Algorithm 11.1: the underlying pathwise stochastic projected-subgradient recursion is the
 existing Chapter 8 owner `stochastic_projected_subgradient_method`. -/
-recall stochastic_projected_subgradient_method
-recall stochastic_projected_subgradient_method_succ
 
 variable (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)
 variable (hC_convex : Convex ℝ C) (subgrad : ι → C → E) (t : PosReal) (xk : C) (ik : ι)

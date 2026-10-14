@@ -1,4 +1,3 @@
-import Mathlib
 import Analysis2_Tao_2022.Chap04.section02_part1
 
 open Classical
@@ -120,7 +119,7 @@ lemma helperForTheorem_4_2_1_intervalEventuallyEq_set_at_center
 
 /-- Helper for Theorem 4.2.1: a pointwise real-analytic witness yields analytic-within-at
 for the canonical extension. -/
-lemma helperForTheorem_4_2_1_analyticWithinAtSubtypeExtension_of_IsRealAnalyticAt
+lemma analyticWithinAt_subtypeExtension_of_isRealAnalyticAt
     {E : Set ℝ} (f : E → ℝ) (a : E)
     (ha : IsRealAnalyticAt E f a) :
     AnalyticWithinAt ℝ (SubtypeExtension E f) E (a : ℝ) := by
@@ -160,7 +159,7 @@ lemma helperForTheorem_4_2_1_analyticWithinAtSubtypeExtension_of_IsRealAnalyticA
 
 /-- Helper for Theorem 4.2.1: on open sets, analyticity of the canonical extension implies
 the custom pointwise real-analytic property. -/
-lemma helperForTheorem_4_2_1_isRealAnalyticAt_of_analyticWithinAtSubtypeExtension_open
+lemma isRealAnalyticAt_of_analyticWithinAt_subtypeExtension
     {E : Set ℝ} (g : E → ℝ) (hE : IsOpen E) (a : E)
     (ha : AnalyticWithinAt ℝ (SubtypeExtension E g) E (a : ℝ)) :
     IsRealAnalyticAt E g a := by
@@ -284,7 +283,7 @@ lemma helperForTheorem_4_2_1_analyticOnSubtypeExtension_of_IsRealAnalyticOn
     AnalyticOn ℝ (SubtypeExtension E f) E := by
   intro x hx
   exact
-    helperForTheorem_4_2_1_analyticWithinAtSubtypeExtension_of_IsRealAnalyticAt f ⟨x, hx⟩
+    analyticWithinAt_subtypeExtension_of_isRealAnalyticAt f ⟨x, hx⟩
       (hf.2 ⟨x, hx⟩)
 
 /-- Helper for Theorem 4.2.1: convert analyticity of the canonical extension
@@ -296,7 +295,7 @@ lemma helperForTheorem_4_2_1_isRealAnalyticOn_of_analyticOnSubtypeExtension
   refine ⟨hE, ?_⟩
   intro a
   exact
-    helperForTheorem_4_2_1_isRealAnalyticAt_of_analyticWithinAtSubtypeExtension_open g hE a
+    isRealAnalyticAt_of_analyticWithinAt_subtypeExtension g hE a
       (hAnalytic a a.property)
 
 /-- Helper for Theorem 4.2.1: analyticity of an extension propagates to all
@@ -376,7 +375,7 @@ theorem realAnalyticOn_isSmooth_and_iteratedDerivative_realAnalytic
   have hSmooth : IsSmoothSub E f := by
     intro k
     exact
-      helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable
+      isKTimesDifferentiableSub_of_allOnceDifferentiable
         f hNoIso hOnceAll k
   constructor
   · exact hSmooth
@@ -401,7 +400,7 @@ lemma helperForTheorem_4_2_2_iteratedDerivWithin_setChange_at_center
           rw [iteratedDerivWithin_eq_iteratedFDerivWithin]
 
 /-- Helper for Theorem 4.2.2: identify ambient and interval iterated subtype derivatives at the center. -/
-lemma helperForTheorem_4_2_2_iteratedDerivativeSub_eq_intervalRestriction_at_center
+lemma iteratedDerivativeSub_eq_intervalRestriction
     {E : Set ℝ} (f : E → ℝ) (a : E) {r : ℝ} (hr : 0 < r)
     (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)
     (haI : (a : ℝ) ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)) :
@@ -575,7 +574,7 @@ theorem taylorFormula_iteratedDerivativeSub_eq_factorial_mul_coeff
         IteratedDerivativeSub E f k a = IteratedDerivativeSub I fI k ⟨(a : ℝ), haI⟩ := by
     intro k
     simpa [I, fI] using
-      (helperForTheorem_4_2_2_iteratedDerivativeSub_eq_intervalRestriction_at_center
+      (iteratedDerivativeSub_eq_intervalRestriction
         (f := f) (a := a) (r := r) hr hI haIoo k)
   have hFactorial :
       ∀ k : ℕ, IteratedDerivativeSub E f k a = (Nat.factorial k : ℝ) * c k := by

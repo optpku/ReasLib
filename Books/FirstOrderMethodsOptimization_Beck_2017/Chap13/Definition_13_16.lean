@@ -21,8 +21,8 @@ parallel Chapter 13 wrapper layer. -/
 the Chapter 10 owner `composite_model_objective f (PiLp.separableSum g)`, the insertion map `𝒰ᵢ` is
 the Chapter 11 notation for `PiLp.single 2 i`, and the block partial gradient `∇ᵢ f` is the
 Chapter 11 bridge to the ambient gradient. -/
-recall PiLp.separableSum
-recall composite_model_objective
-recall PiLp.single
-recall block_partial_gradient
-recall gradient_eq_block_partial_gradient
+#check PiLp.separableSum
+#check composite_model_objective
+#check PiLp.single
+#check block_partial_gradient
+#check gradient_eq_block_partial_gradient

@@ -12,4 +12,4 @@ justify a second wrapper or alias. -/
 packages that `f : E → (-∞, ∞]` is proper, closed, and convex, that `C` is nonempty, closed,
 convex, and contained in `interior (dom(f))`, and that the optimal set `X^*` is nonempty with
 optimal value `f_opt`. -/
-recall IsConstrainedConvexProblem
+#check IsConstrainedConvexProblem

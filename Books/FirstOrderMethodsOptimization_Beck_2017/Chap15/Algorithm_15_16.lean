@@ -46,7 +46,7 @@ theorems, and coordinatewise properness is needed only for the companion `z`-for
 /- Algorithm 15.16 uses the canonical stacked `IsADLPMMTrajectory` specialized to
 `α = ρ L`, `β = ρ`, `h₁ = 0`, and `h₂ = ∑ᵢ gᵢ`. The explicit `x`-, `z`-, and `y`-formulas are
 recovered as derived bridge theorems below. -/
-recall IsADLPMMTrajectory
+#check IsADLPMMTrajectory
 
 namespace IsADLPMMTrajectory
 

@@ -18,13 +18,13 @@ products. -/
 #check (PiLp (2 : ENNReal) E)
 
 /- Componentwise addition in the Cartesian product is the canonical `PiLp.add_apply` formula. -/
-recall PiLp.add_apply
+#check PiLp.add_apply
 
 /- Componentwise scalar multiplication in the Cartesian product is the canonical
 `PiLp.smul_apply` formula. -/
-recall PiLp.smul_apply
+#check PiLp.smul_apply
 
 /- The inner product on the Cartesian product is the sum of the component inner products. -/
-recall PiLp.inner_apply
+#check PiLp.inner_apply
 
 end

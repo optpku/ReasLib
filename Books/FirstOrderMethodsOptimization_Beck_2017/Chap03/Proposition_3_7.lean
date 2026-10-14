@@ -15,11 +15,11 @@ codomain is the owner set `subdifferential_domain`, and the proof is obtained po
 `subdifferential_nonempty_at_relativeInterior_point`. Since the relative-interior hypothesis is
 already vacuous when `effective_domain f` is empty and convexity itself handles any `⊥` values at
 relative-interior points, this bridge theorem needs only the owner convexity hypothesis. -/
-recall effective_domain
-recall is_convex_function
-recall intrinsicInterior
-recall subdifferential_domain
-recall subdifferential_nonempty_at_relativeInterior_point
+#check effective_domain
+#check is_convex_function
+#check intrinsicInterior
+#check subdifferential_domain
+#check subdifferential_nonempty_at_relativeInterior_point
 
 -- Proof sketch: apply the owner theorem pointwise to each
 -- `x ∈ intrinsicInterior ℝ (effective_domain f)`.

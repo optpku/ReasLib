@@ -1,4 +1,31 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.InnerProductSpace.NormPow
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.Deriv.Abs
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Analytic.OfScalars
+public import Mathlib.Analysis.Analytic.IteratedFDeriv
+public import Mathlib.Analysis.Calculus.FDeriv.Analytic
+public import Mathlib.Analysis.Calculus.FormalMultilinearSeries
+public import Mathlib.Topology.Algebra.InfiniteSum.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Group
+public import Mathlib.Analysis.Normed.Group.InfiniteSum
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Order.Filter.Defs
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+
+@[expose] public section
 
 open Classical
 
@@ -363,7 +390,7 @@ lemma helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn
 
 /-- Helper for Proposition 4.2.2: if all iterated derivatives are once differentiable,
 then the recursive notion of `k`-times differentiability holds for every `k`. -/
-lemma helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable
+lemma isKTimesDifferentiableSub_of_allOnceDifferentiable
     {E : Set ℝ} (f : E → ℝ) (hNoIso : HasNoIsolatedPoints E)
     (hOnce : ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n)) :
     ∀ k : ℕ, IsKTimesDifferentiableSub E f k := by
@@ -705,7 +732,7 @@ theorem realAnalyticOnInterval_iteratedDerivative_eq_powerSeries
                 (IteratedDerivativeSub (Set.Ioo (a - r) (a + r)) f n) :=
           helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic hr f c hc
         exact
-          helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable
+          isKTimesDifferentiableSub_of_allOnceDifferentiable
             f hNoIso hOnceAll (Nat.succ k)
       · intro x hx
         rcases

@@ -30,12 +30,12 @@ duplication map are derived from those owners rather than new Chapter 12 declara
 /- Definition 12.16: the finite-sum problem `min_x {f x + ∑ i, g i x}` fits the Chapter 12.1
 composite model by taking `V = E^p` (implemented as `Fin p → E`),
 `g(x₁, ..., x_p) = ∑ i, g i (x_i)`, and `A z = (z, ..., z)`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
-recall finite_sum_objective
-recall finite_sum_objective_apply
-recall separableSum
-recall separableSum_apply
+#check composite_model_objective
+#check composite_model_objective_apply
+#check finite_sum_objective
+#check finite_sum_objective_apply
+#check separableSum
+#check separableSum_apply
 
 /- In source-facing form, the Definition 12.16 specialization of the Chapter 12.1 owner is
 `fun f g ↦ composite_model_objective f (separableSum g ∘ Function.const (Fin p))`. -/

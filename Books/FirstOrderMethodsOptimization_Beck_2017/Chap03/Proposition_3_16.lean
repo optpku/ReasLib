@@ -18,7 +18,7 @@ through its canonical one-dimensional vector-side bridge `euclideanSubdifferenti
 -- `hasStrictDerivAt_abs` and `not_differentiableAt_abs_zero`, which support the same piecewise
 -- split but do not replace this chapter-local Euclidean subdifferential statement.
 
-recall euclideanSubdifferentialAt
+#check euclideanSubdifferentialAt
 
 -- Proof sketch: split into the cases `x > 0`, `x < 0`, and `x = 0`. For `x ≠ 0`, the function
 -- `t ↦ |t|` is differentiable at `x`, so the supporting-line inequality forces the only possible

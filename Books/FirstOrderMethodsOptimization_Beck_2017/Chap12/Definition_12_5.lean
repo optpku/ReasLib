@@ -60,8 +60,8 @@ def dual_based_proximal_gradient_dual_G_term
 
 /- Definition 12.5: the dual minimization objective in textbook split form is the Chapter 10
 owner `composite_model_objective` applied to the Chapter 12 dual terms `F` and `G`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
+#check composite_model_objective
+#check composite_model_objective_apply
 
 -- Proof sketch: unfold the split terms `F` and `G` and the Chapter 12.4 owner `q`, then apply
 -- `EReal.neg_sub` under the local non-`⊥` hypotheses that rule out the mixed infinite case.

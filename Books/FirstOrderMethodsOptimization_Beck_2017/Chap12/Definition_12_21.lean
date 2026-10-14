@@ -37,8 +37,8 @@ pointwise expansion should be derived from `denoising_problem_objective_apply`. 
 
 /- Definition 12.21 is the direct specialization of the canonical Chapter 12.12 owner to the
 isotropic regularizer `TV_I` and the chapter's positive parameter type `PosReal`. -/
-recall two_dimensional_total_variation_denoising_objective
-recall denoising_problem_objective_apply
+#check two_dimensional_total_variation_denoising_objective
+#check denoising_problem_objective_apply
 
 set_option linter.hashCommand false
 

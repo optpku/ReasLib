@@ -20,8 +20,8 @@ surface them directly rather than keep any local wrapper or repackage the soluti
 /- Definition 13.15: the constrained problem `min_{x ∈ C} f(x)` is represented by the Chapter 3
 owner `constrained_problem_objective`, specialized to the given objective `f` and feasible set
 `C`. -/
-recall constrained_problem_objective
+#check constrained_problem_objective
 
 /- Definition 13.15: the associated optimal set `X^*` is the Chapter 8 owner
 `constrained_problem_solutions`, specialized to the same data `(f, C)`. -/
-recall constrained_problem_solutions
+#check constrained_problem_solutions

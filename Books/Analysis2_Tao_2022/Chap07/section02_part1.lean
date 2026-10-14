@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -214,7 +219,7 @@ lemma helperForProposition_7_1_openBoxOuterEqVolume
   exact le_antisymm hUpper hLower
 
 /-- Any nonempty subset of `ℝ^0` has infinite normalized cover-cost. -/
-lemma helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty
+lemma boxOuterMeasureCoverCost_zeroDim_eq_top
     {Ω : Set (Fin 0 → ℝ)} (hΩ : Ω.Nonempty) :
     boxOuterMeasureCoverCost 0 Ω = (⊤ : ENNReal) := by
   have hΩne : Ω ≠ ∅ := hΩ.ne_empty
@@ -243,7 +248,7 @@ lemma helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top :
     have htiNonempty : (t i).Nonempty := ⟨Fin.elim0, hi⟩
     have htiTop :
         boxOuterMeasureCoverCost 0 (t i) = (⊤ : ENNReal) :=
-      helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty htiNonempty
+      boxOuterMeasureCoverCost_zeroDim_eq_top htiNonempty
     have htsumTop : (∑' n, boxOuterMeasureCoverCost 0 (t n)) = (⊤ : ENNReal) := by
       exact ENNReal.tsum_eq_top_of_eq_top ⟨i, htiTop⟩
     simpa [htsumTop]
@@ -761,7 +766,7 @@ lemma helperForProposition_7_2_targetShape_iff_false :
 
 /-- Helper for Proposition 7.2: any single closed-box equality instance in a dimension
 identified with `0` is contradictory in the current model. -/
-lemma helperForProposition_7_2_singleInstance_with_zero_dimension_contradiction
+lemma singleInstance_zeroDim_contradiction
     {n : ℕ} {a b : Fin n → ℝ}
     (hn : n = 0)
     (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
@@ -778,7 +783,7 @@ lemma helperForProposition_7_2_singleInstance_forces_positive_dimension
   cases n with
   | zero =>
       exact False.elim
-        (helperForProposition_7_2_singleInstance_with_zero_dimension_contradiction
+        (singleInstance_zeroDim_contradiction
           (n := 0) (a := a) (b := b) rfl hEq)
   | succ d =>
       exact ⟨d, rfl⟩
@@ -940,7 +945,7 @@ lemma helperForProposition_7_2_zeroDim_canonical_equality_ne :
 
 /-- Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape
 contradicts the canonical dimension-`0` inequality witness. -/
-lemma helperForProposition_7_2_targetShape_forces_false_via_canonical_zeroDim_ne
+lemma targetShape_forces_false_zeroDim_ne
     (hTarget :
       ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),
         boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
@@ -974,7 +979,7 @@ lemma helperForProposition_7_2_targetShape_forces_zeroDim_univ_measure_eq_one
 /-- Helper for Proposition 7.2: the target quantifier shape implies `False` because its
 dimension-`0` specialization forces `boxOuterMeasure 0 Set.univ = 1`, contradicting
 `boxOuterMeasure 0 Set.univ = ⊤`. -/
-lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_eq_one
+lemma targetShape_forces_false_univ_eq_one
     (hTarget :
       ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),
         boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
@@ -994,7 +999,7 @@ lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_eq_one
 /-- Helper for Proposition 7.2: the target quantifier shape implies `False` because its
 dimension-`0` specialization forces `boxOuterMeasure 0 Set.univ = 1`, contradicting the
 already established `boxOuterMeasure 0 Set.univ ≠ 1`. -/
-lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_ne_one
+lemma targetShape_forces_false_univ_ne_one
     (hTarget :
       ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),
         boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
@@ -1015,7 +1020,7 @@ lemma helperForProposition_7_2_zeroDim_family_isEmpty :
 
 /-- Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape yields
 an inhabitant of an empty dimension-`0` family type, hence `False`. -/
-lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family_isEmpty
+lemma targetShape_forces_false_family_isEmpty
     (hTarget :
       ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),
         boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
@@ -1032,7 +1037,7 @@ lemma helperForProposition_7_2_targetShape_negated :
     ¬ (∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),
       boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) := by
   intro hTarget
-  exact helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family_isEmpty hTarget
+  exact targetShape_forces_false_family_isEmpty hTarget
 
 /-- Helper for Proposition 7.2: every positive natural number is a successor. -/
 lemma helperForProposition_7_2_positiveDim_eq_succ

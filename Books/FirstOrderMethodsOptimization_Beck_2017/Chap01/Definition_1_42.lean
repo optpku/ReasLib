@@ -13,7 +13,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /- Definition 1.42: the dual norm on `E*` is the canonical chapter owner declaration `dualNorm`,
 defined as the operator norm of the associated continuous linear functional. -/
-recall dualNorm
+#check dualNorm
 
 end
 

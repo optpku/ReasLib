@@ -10,4 +10,4 @@ already `prox_add_const`, and Example 6.10 now owns the scalar bridge used in th
 /- text 6.1: the weighted scalar `ℓ₀` penalty `t ↦ λ l₀(t)` and the shifted penalty `J` from
 Example 6.10 have the same proximal mapping. This bridge is already owned by the source-facing
 penalty file. -/
-recall prox_mul_l0Indicator_eq_hardThresholdPenalty
+#check prox_mul_l0Indicator_eq_hardThresholdPenalty

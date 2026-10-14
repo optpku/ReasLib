@@ -11,6 +11,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Theorem_9_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_10
 
+
 -- Declarations for this item will be appended below by the statement pipeline.
 
 noncomputable section

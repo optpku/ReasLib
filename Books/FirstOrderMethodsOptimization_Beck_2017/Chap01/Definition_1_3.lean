@@ -14,6 +14,6 @@ family is the whole space. -/
 /- For a finite family, the textbook criterion that every vector is a linear combination of the
 family is the canonical theorem `Submodule.top_le_span_range_iff_forall_exists_fun`; together with
 `eq_top_iff`, it recovers the `span = ⊤` formulation above. -/
-recall Submodule.top_le_span_range_iff_forall_exists_fun
+#check Submodule.top_le_span_range_iff_forall_exists_fun
 
 end

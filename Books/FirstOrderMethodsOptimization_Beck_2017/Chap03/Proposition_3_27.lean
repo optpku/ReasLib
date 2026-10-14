@@ -17,4 +17,4 @@ source-facing statement. Sampling the nearby owner declarations:
 
 This file therefore reuses the owner theorem from `Theorem_3_23` directly and introduces no
 parallel local wrapper. -/
-recall convexHull_iUnion_active_subdifferential_subset_subdifferential_iSup
+#check convexHull_iUnion_active_subdifferential_subset_subdifferential_iSup

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.FDeriv.Pow
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 section Chap06
 section Section02

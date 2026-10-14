@@ -24,14 +24,14 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall infimal_convolution
-recall conjugate_function
-recall is_l_smooth_on
-recall conjugate_function_strongDual
-recall infimal_convolution_eq_dual_conjugate_of_sum_conjugates
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check infimal_convolution
+#check conjugate_function
+#check is_l_smooth_on
+#check conjugate_function_strongDual
+#check infimal_convolution_eq_dual_conjugate_of_sum_conjugates
 
 /- Proposition 5.17 is `source-facing` in the infimal-convolution smoothing calculus. The owner
 abstractions already present in the project are:

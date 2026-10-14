@@ -1,4 +1,8 @@
-import Mathlib
+module
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Mathlib.MeasureTheory.Function.AEMeasurableOrder
+
+@[expose] public section
 
 section Chap08
 section Section03

@@ -13,9 +13,9 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 for properness and Fenchel conjugation are already Chapter 2's
 `IsProperExtendedRealFunction` and Definition 4.1's `conjugate_function`, so this file keeps only
 the source-facing inequality and reuses those owners directly. -/
-recall IsProperExtendedRealFunction
-recall conjugate_function
-recall conjugate_function_apply
+#check IsProperExtendedRealFunction
+#check conjugate_function
+#check conjugate_function_apply
 
 -- Proof sketch: evaluate the defining supremum of `conjugate_function f y` at `x`, then rearrange
 -- the resulting inequality in `EReal`.

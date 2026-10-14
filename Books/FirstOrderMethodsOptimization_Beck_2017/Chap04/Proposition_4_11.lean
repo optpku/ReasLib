@@ -9,7 +9,7 @@ noncomputable section
 `conjugate_function` from Definition 4.1, and its scalar `bridge/view` owner is the primal-space
 notation `f∗`. The conjugacy formulas below therefore use that canonical scalar surface instead of
 reintroducing an explicit `toDualMap ℝ ℝ` wrapper. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 /-- The extended-real function equal to `-x^p / p` on the nonnegative ray and `∞` on the negative
 half-line. -/

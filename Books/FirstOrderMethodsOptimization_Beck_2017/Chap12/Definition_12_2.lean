@@ -28,9 +28,9 @@ Domain sampling identifies the owner abstractions already present upstream:
 Primitive data are only the summands `f`, `g`, and the map `A`; the product-space objective and
 feasible set should therefore be thin specializations of those owners rather than bespoke wrapper
 definitions. -/
-recall composite_model_objective
-recall composite_model_objective_apply
-recall dual_based_proximal_gradient_primal_optimal_value_eq_sInf
+#check composite_model_objective
+#check composite_model_objective_apply
+#check dual_based_proximal_gradient_primal_optimal_value_eq_sInf
 
 -- Proof sketch: identify the feasible set with the graph of `A`; every feasible pair has the form
 -- `(x, A x)`, and on that graph the canonical product objective

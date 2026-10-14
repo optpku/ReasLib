@@ -1,5 +1,15 @@
-import Mathlib
+module
 
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Data.Fin.VecNotation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Tactic.FinCases
+
+@[expose] public section
 section Chap06
 section Section01
 
@@ -491,3 +501,4 @@ theorem linearTransformation_exists_pos_bound_and_continuous {n m : ℕ}
 
 end Section01
 end Chap06
+end

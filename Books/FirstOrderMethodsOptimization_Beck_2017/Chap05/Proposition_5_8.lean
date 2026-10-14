@@ -17,7 +17,7 @@ concrete log-sum-exp function on Euclidean `ℝ^n`. The smoothness owner is alre
 `log_sum_exp_function : (Fin n → ℝ) → EReal`. This file therefore keeps only the Euclidean
 smoothness statement as a `bridge/view` to that earlier owner. -/
 
-recall log_sum_exp_function
+#check log_sum_exp_function
 
 /-- Helper for Proposition 5.8: the softmax point, viewed back in Euclidean `ℝ^n`. -/
 private abbrev softmaxVec (x : EuclideanSpace ℝ (Fin n)) : EuclideanSpace ℝ (Fin n) :=

@@ -20,7 +20,7 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin n)
 
-recall conjugate_function_primal_apply
+#check conjugate_function_primal_apply
 
 /-- The scalar negative-entropy integrand `t ↦ t log t` on `[0, ∞)`, extended by `∞` on the
 negative ray. -/

@@ -18,7 +18,7 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 Definition 4.1 and Mathlib's `IsMaxOn`. This file is therefore only a `bridge/view` layer and
 reuses those owners directly instead of repeating local copies of the same convex-analysis data. -/
 
-recall conjugate_function
+#check conjugate_function
 
 -- Proof sketch: unfold `conjugate_function`; by `isMaxOn_univ_iff`, saying that `x` maximizes the
 -- affine-minus-`f` objective over `E` is exactly the statement that the value at `x` attains the
@@ -55,8 +55,8 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall is_convex_function
-recall conjugate_function
+#check is_convex_function
+#check conjugate_function
 
 -- Proof sketch: rewrite the right-hand side as the statement that `y` attains the supremum in
 -- the definition of `f**(x)`, then use

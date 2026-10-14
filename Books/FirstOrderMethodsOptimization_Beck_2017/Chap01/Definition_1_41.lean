@@ -14,6 +14,6 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
 /- The dual space `E*` is the canonical owner declaration `Module.Dual`, specialized here to real
 vector spaces. -/
-recall Module.Dual
+#check Module.Dual
 
 end

@@ -12,7 +12,7 @@ variable (ι : Type v) (E : Type u) [AddCommGroup E] [Module ℝ E]
 For any basis of `E`, the canonical theorem `Module.Basis.mk_eq_rank` identifies the cardinality of
 its index type with this rank. -/
 #check Module.rank ℝ E
-recall Module.Basis.mk_eq_rank
+#check Module.Basis.mk_eq_rank
 
 /- Definition 1.5 (finite-dimensionality): the textbook predicate is the standard vector-space
 abbreviation `FiniteDimensional ℝ E`, i.e. the owner predicate `Module.Finite ℝ E`. -/

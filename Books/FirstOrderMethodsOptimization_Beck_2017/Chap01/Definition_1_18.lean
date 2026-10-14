@@ -64,10 +64,11 @@ theorem norm_eq_sqrt_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) ℝ
   simpa using h_norm
 
 -- Proof sketch: after installing the `Q`-weighted norm and inner-product structures, this is the
--- standard identity `‖x‖² = ⟪x, x⟫` rewritten on the source-facing owners.
-/-- In the `Q`-geometry, the squared `Q`-norm is the `Q`-inner self-pairing. -/
-theorem qNorm_sq_eq_qInner_self (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) :
-    Q.qNorm hQ x ^ (2 : ℕ) = Q.qInner hQ x x := by
+-- standard identity `‖x‖² = ⟪x, x⟫` rewritten on the canonical matrix pairing.
+/-- In the `Q`-geometry, the squared `Q`-norm is the matrix self-pairing `xᵀ Q x`. -/
+theorem qNorm_sq_eq_dotProduct_mulVec_self (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)
+    (x : Fin n → ℝ) :
+    Q.qNorm hQ x ^ (2 : ℕ) = dotProduct x (Q.mulVec x) := by
   have hnorm :
       Q.qNorm hQ x = √(dotProduct x (Q.mulVec x)) := by
     let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ) := Q.toSeminormedAddCommGroup hQ.posSemidef
@@ -79,5 +80,5 @@ theorem qNorm_sq_eq_qInner_self (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)
     rw [Matrix.qNorm]
     change @Norm.norm (Fin n → ℝ) qNormed.toNorm x = √(dotProduct x (Q.mulVec x))
     simpa using norm_eq_sqrt_dotProduct_mulVec_of_posDef Q hQ x
-  rw [hnorm, qInner_eq_dotProduct_mulVec_of_posDef Q hQ x x]
+  rw [hnorm]
   exact Real.sq_sqrt (hQ.posSemidef.dotProduct_mulVec_nonneg x)

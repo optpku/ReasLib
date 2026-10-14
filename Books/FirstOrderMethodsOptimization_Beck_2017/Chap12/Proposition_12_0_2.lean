@@ -6,8 +6,8 @@ import Mathlib
 while the core owner abstraction is the mathlib `p`-series theorem
 `Real.summable_one_div_nat_pow`, stated on `n : ℕ` starting at `0`. The proposition is the
 canonical shift-by-one specialization of that owner. -/
-recall summable_nat_add_iff
-recall Real.summable_one_div_nat_pow
+#check summable_nat_add_iff
+#check Real.summable_one_div_nat_pow
 
 /-- Proposition 12.0.2: the series `∑_{n=1}^{\infty} 1 / n^2` converges. -/
 theorem one_div_nat_sq_summable_from_one :

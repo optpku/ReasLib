@@ -1,9 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.NumberTheory.Real.Irrational
 
 open Filter
 open scoped BigOperators
 
-section Chap01
+@[expose] public section Chap01
 section Section05
 
 /-- The partial sum `D n` of the decimal expansion determined by `digits`. -/
@@ -1142,7 +1145,7 @@ theorem rational_decimal_digits_eventually_periodic
     have hpair : ∃ i j : Fin (q + 1), i ≠ j ∧ f i = f j := by
       have h := hnotinj
       unfold Function.Injective at h
-      push_neg at h
+      push Not at h
       rcases h with ⟨i, j, hfeq, hne⟩
       exact ⟨i, j, hne, hfeq⟩
     -- Extract natural indices with `i0 < j0`.
@@ -1198,8 +1201,8 @@ def Nat.triangle : ℕ → ℕ
   | 0 => 0
   | n + 1 => Nat.triangle n + (n + 1)
 
-@[simp] lemma Nat.triangle_zero : Nat.triangle 0 = 0 := rfl
-lemma Nat.triangle_succ' (n : ℕ) :
+@[simp] private lemma Nat.triangle_zero : Nat.triangle 0 = 0 := rfl
+private lemma Nat.triangle_succ' (n : ℕ) :
     Nat.triangle (n + 1) = Nat.triangle n + (n + 1) := rfl
 
 /-- Digits for Example 1.5.4: `1` at triangular indices and `0` otherwise. -/

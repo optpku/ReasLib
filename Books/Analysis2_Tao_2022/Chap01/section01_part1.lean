@@ -1,5 +1,11 @@
-import Mathlib
+module
 
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Tactic
+
+@[expose] public section
 section Chap01
 section Section01
 
@@ -219,6 +225,18 @@ structure TaoMetricAxioms {X : Type*} (d : X → X → ℝ) : Prop where
   comm : ∀ x y, d x y = d y x
   triangle : ∀ x y z, d x z ≤ d x y + d y z
   nonneg : ∀ x y, 0 ≤ d x y
+
+namespace TaoMetricAxioms
+
+/-- Construct the metric axioms for a distance function from its four defining properties. -/
+def of {X : Type*} (d : X → X → ℝ)
+    (eq_zero_iff : ∀ x y, d x y = 0 ↔ x = y)
+    (comm : ∀ x y, d x y = d y x)
+    (triangle : ∀ x y z, d x z ≤ d x y + d y z)
+    (nonneg : ∀ x y, 0 ≤ d x y) : TaoMetricAxioms d :=
+  { eq_zero_iff := eq_zero_iff, comm := comm, triangle := triangle, nonneg := nonneg }
+
+end TaoMetricAxioms
 
 /-- If `d x x = 0` and `d x y = 0 → x = y`, then `d x y = 0 ↔ x = y`. -/
 lemma eq_zero_iff_of_self_of_eq_zero_imp {X : Type*} {d : X → X → ℝ}
@@ -920,3 +938,5 @@ lemma one_div_mem_Icc_zero_one_of_nat_pos (n : ℕ) (hn : n ≠ 0) :
 
 end Section01
 end Chap01
+
+end

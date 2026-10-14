@@ -13,10 +13,10 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 /- Theorem 3.14 is a `source-facing` theorem in the chapter convex-analysis API. Its owner
 declarations are already the chapter/project primitives `effective_domain`, `is_subgradient_at`,
 and `subdifferential`, so this file contributes only the positive-scaling calculus theorems. -/
-recall effective_domain
-recall is_subgradient_at
-recall subdifferential
-recall mem_subdifferential
+#check effective_domain
+#check is_subgradient_at
+#check subdifferential
+#check mem_subdifferential
 
 -- Proof sketch: for `α > 0`, multiplication by `(α : EReal)` is order-preserving and sends `⊤`
 -- to `⊤`, so `((α : EReal) * f x) < ⊤` holds exactly when `f x < ⊤`. Extensionality on points

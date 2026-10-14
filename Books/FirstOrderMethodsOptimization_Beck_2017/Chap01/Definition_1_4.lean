@@ -15,8 +15,8 @@ owner object `Module.Basis ι ℝ E`. -/
 /- The owner-side API matches the textbook characterization of a basis: its vectors are linearly
 independent, they span the whole space, and conversely `Module.Basis.mk` reconstructs the basis
 from that data. -/
-recall Module.Basis.linearIndependent
-recall Module.Basis.span_eq
-recall Module.Basis.mk
+#check Module.Basis.linearIndependent
+#check Module.Basis.span_eq
+#check Module.Basis.mk
 
 end

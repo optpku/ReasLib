@@ -22,12 +22,12 @@ interior hypothesis already forces `effective_domain f` to be nonempty, and for 
 extended-real-valued function any occurrence of `⊥` is either absent on the effective domain or
 makes every dual vector a subgradient there. Thus the theorem needs only the owner convexity and
 relative-interior hypotheses. -/
-recall effective_domain
-recall is_convex_function
-recall subdifferential
-recall subdifferential_domain
-recall mem_subdifferential_domain
-recall intrinsicInterior
+#check effective_domain
+#check is_convex_function
+#check subdifferential
+#check subdifferential_domain
+#check mem_subdifferential_domain
+#check intrinsicInterior
 
 -- Proof sketch: translate the textbook relative-interior hypothesis on `effective_domain f` into
 -- the finite-dimensional supporting-hyperplane setup for the epigraph of `f`. A supporting

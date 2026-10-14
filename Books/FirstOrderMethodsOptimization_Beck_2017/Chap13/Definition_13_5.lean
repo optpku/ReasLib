@@ -22,7 +22,7 @@ from Text 13.2. The only additional source-facing datum here is a chosen pointwi
 /- Definition 13.5: the chapter conditional-gradient quantity `S(x)` is the existing canonical
 owner `S[f, g](x)`, i.e. `generalized_conditional_gradient_norm f g x`. A chosen search-point map
 `p(x)` is handled below only as a bridge to that owner via pointwise argmin selection. -/
-recall generalized_conditional_gradient_norm
+#check generalized_conditional_gradient_norm
 
 section
 

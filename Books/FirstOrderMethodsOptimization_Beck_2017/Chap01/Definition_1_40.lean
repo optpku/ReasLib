@@ -10,9 +10,9 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
 /- Definition 1.40: the identity transformation on a real vector space `E` is the canonical real
 linear endomorphism `LinearMap.id : E →ₗ[ℝ] E`. -/
-recall LinearMap.id
+#check LinearMap.id
 
 /- The defining pointwise relation `𝓘(x) = x` is the canonical theorem `LinearMap.id_apply`. -/
-recall LinearMap.id_apply
+#check LinearMap.id_apply
 
 end

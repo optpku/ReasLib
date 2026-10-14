@@ -27,11 +27,11 @@ explicit on the constrained side, which is mathematically necessary. -/
 
 /- Definition 13.9: the constrained objective already has the canonical owner-level solution-set
 bridge in Chapter 10. -/
-recall unconstrained_problem_solutions_constrained_problem_objective_eq
+#check unconstrained_problem_solutions_constrained_problem_objective_eq
 
 /- Definition 13.9: after specializing the nonsmooth term to `extendedIndicator C`, the composite
 model already has the canonical owner-level solution-set bridge in Chapter 10. -/
-recall unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+#check unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
 
 /-- If the feasible set meets the effective domain of `f`, then minimizing the constrained
 objective on `E` is exactly being a feasible minimizer of `f` on `C`. -/

@@ -1,10 +1,14 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap05.section02_part1
+module
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+public import Analysis2_Tao_2022.Chap05.section02_part1
+
+@[expose] public section
 
 section Chap05
 section Section02
 
-/-- Lemma 5.2.5c (Properties of the inner product (c), linearity in the first
+/-- Lemma 5.2.5: (Properties of the inner product (c), linearity in the first
 variable): for `f, g, h ∈ C(ℝ/ℤ; ℂ)` and `c ∈ ℂ`,
 `⟪f + g, h⟫ = ⟪f, h⟫ + ⟪g, h⟫` and `⟪cf, g⟫ = c ⟪f, g⟫`. -/
 lemma periodicInnerProduct_linearity_first

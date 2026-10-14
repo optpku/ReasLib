@@ -17,7 +17,7 @@ with closedness of the epigraph. -/
 
 /- Closed epigraphs are the canonical source-facing characterization of lower semicontinuity for
 `EReal`-valued functions. -/
-recall lowerSemicontinuous_iff_isClosed_epigraph
+#check lowerSemicontinuous_iff_isClosed_epigraph
 
 end
 

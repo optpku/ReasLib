@@ -22,8 +22,8 @@ normal cone `normal_cone` from Definition 3.3 and the composite stationary predi
 specialization together with the Euclidean `bridge/view` theorem that rewrites owner
 normal-cone membership into the textbook variational inequality. -/
 
-recall is_stationary_point
-recall normal_cone
+#check is_stationary_point
+#check normal_cone
 
 /-- Definition 3.18: constrained stationarity is the specialization of the composite stationary
 predicate from Definition 3.17 to the indicator term `δ_C`. -/

@@ -32,12 +32,12 @@ those owners directly and keep only thin source-facing bridges for the textbook 
 `composite_model_objective f (PiLp.separableSum g)`, the block insertion map `𝒰ᵢ` is the canonical
 singleton insertion `PiLp.single 2 i`, the block partial gradient `∇ᵢ f(x)` is the `i`-th
 coordinate of `∇ f(x)`, and the block norm formula is `PiLp.norm_eq_of_L2`. -/
-recall PiLp.separableSum
-recall composite_model_objective
-recall PiLp.single
-recall PiLp.single_eq_same
-recall PiLp.single_eq_of_ne
-recall PiLp.norm_eq_of_L2
+#check PiLp.separableSum
+#check composite_model_objective
+#check PiLp.single
+#check PiLp.single_eq_same
+#check PiLp.single_eq_of_ne
+#check PiLp.norm_eq_of_L2
 
 scoped[Gradient] notation "𝒰[" i "]" => @PiLp.single (2 : ENNReal) _ _ (Classical.decEq _) _ i
 

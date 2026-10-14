@@ -24,9 +24,9 @@ derived from those owners. -/
 -- subdifferential theorem, so this item stays chapter-local and reuses Theorem 3.19 together
 -- with Proposition 3.24.
 
-recall euclideanSubdifferentialAt
-recall subdifferential_precompose_affineMap_eq
-recall euclidean_subdifferentialAt_linf_eq_piecewise
+#check euclideanSubdifferentialAt
+#check subdifferential_precompose_affineMap_eq
+#check euclidean_subdifferentialAt_linf_eq_piecewise
 
 /-- Helper for Proposition 3.26: pulling back the Riesz functional of `y` along the Euclidean
 matrix map `A.toEuclideanLin` gives the Riesz functional of the transpose image

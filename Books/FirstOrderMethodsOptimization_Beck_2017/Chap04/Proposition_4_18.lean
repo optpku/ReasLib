@@ -19,9 +19,9 @@ continuous-dual Fenchel conjugate on normed spaces is already present upstream i
 `conjugate_function`. The primitive data here are therefore only the norm objective and the dual
 closed unit ball; the proposition itself is the source-facing identification between those owner
 objects. -/
-recall extendedIndicator
-recall conjugate_function
-recall conjugate_function_apply
+#check extendedIndicator
+#check conjugate_function
+#check conjugate_function_apply
 
 -- Proof sketch: if `‖y‖ ≤ 1`, the dual norm inequality gives `y x ≤ ‖y‖ * ‖x‖ ≤ ‖x‖`, so every
 -- term `y x - ‖x‖` is at most `0`, and equality is attained at `x = 0`. If `‖y‖ > 1`, apply

@@ -1,7 +1,15 @@
-import Mathlib
+module
 
-open scoped BigOperators
+public import Mathlib.SetTheory.Cardinal.Basic
+public import Mathlib.Data.Set.Finite.Basic
+public import Mathlib.Logic.Denumerable
+public import Mathlib.Data.Rat.Denumerable
+public import Mathlib.Algebra.Ring.Parity
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Logic.Equiv.Basic
 
+@[expose] public section
 section Chap00
 section Section03
 
@@ -267,3 +275,5 @@ theorem no_surjection_to_powerSet (A : Type u) (f : A → Set A) :
 
 end Section03
 end Chap00
+
+end

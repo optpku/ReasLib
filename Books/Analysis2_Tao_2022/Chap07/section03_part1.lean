@@ -1,5 +1,8 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap07.Vitali
+module
+
+public import Analysis2_Tao_2022.Chap07.Vitali
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -132,7 +135,7 @@ lemma helperForProposition_7_12_not_isCaratheodory_iff_not_nullMeasurable
 
 /-- Helper for Proposition 7.12: a non-Carathéodory witness follows from any witness of
 non-null-measurability for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet
+lemma exists_not_caratheodory_of_exists_not_nullMeasurable
     (hExists :
       ∃ E : Set ℝ,
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) :
@@ -143,7 +146,7 @@ lemma helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasu
 
 /-- Helper for Proposition 7.12: any non-Carathéodory witness for Lebesgue outer measure yields a
 non-null-measurable set for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_of_exists_nonCaratheodorySet
+lemma exists_not_nullMeasurable_of_exists_not_caratheodory
     (hExists :
       ∃ E : Set ℝ,
         ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E) :
@@ -154,15 +157,15 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_of_exists_nonCarathe
 
 /-- Helper for Proposition 7.12: existence of a non-Carathéodory witness for Lebesgue outer
 measure is equivalent to existence of a non-null-measurable witness for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_nonCaratheodorySet_iff_exists_nonNullMeasurableSet_for_volume
+lemma exists_not_caratheodory_iff_exists_not_nullMeasurable
     :
     (∃ E : Set ℝ,
       ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E) ↔
       (∃ E : Set ℝ,
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) := by
   constructor
-  · exact helperForProposition_7_12_exists_nonNullMeasurableSet_of_exists_nonCaratheodorySet
-  · exact helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet
+  · exact exists_not_nullMeasurable_of_exists_not_caratheodory
+  · exact exists_not_caratheodory_of_exists_not_nullMeasurable
 
 /-- Helper for Proposition 7.12: by cardinality, there exists a subset of `ℝ` that is not
 measurable. -/
@@ -199,7 +202,7 @@ lemma helperForProposition_7_12_exists_notMeasurableSet_real :
 
 /-- Helper for Proposition 7.12: any global non-null-measurable witness for Lebesgue measure can
 be translated to one contained in `Set.Icc (0 : ℝ) 1`. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_nonNullMeasurableSet_for_volume
+lemma exists_not_nullMeasurable_Icc_of_exists_not_nullMeasurable
     (hExists :
       ∃ E : Set ℝ,
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) :
@@ -280,7 +283,7 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists
 
 /-- Helper for Proposition 7.12: if Lebesgue measure on `ℝ` were complete, then any witness of
 non-measurability would also be a witness of non-null-measurability. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_isComplete
+lemma exists_not_nullMeasurable_of_complete
     [((MeasureTheory.volume : MeasureTheory.Measure ℝ).IsComplete)] :
     ∃ E : Set ℝ,
       ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) := by
@@ -291,7 +294,7 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_isComp
 
 /-- Helper for Proposition 7.12: for a complete measure on `ℝ`, any non-measurable set cannot be
 almost-everywhere equal to a measurable set. -/
-lemma helperForProposition_7_12_notAEEq_any_measurable_of_notMeasurable_of_complete
+lemma not_ae_eq_any_measurable_of_not_measurable_of_complete
     (μ : MeasureTheory.Measure ℝ) [μ.IsComplete] {E : Set ℝ}
     (hE_not_measurable : ¬ MeasurableSet E) :
     ∀ t : Set ℝ, MeasurableSet t → ¬ (E =ᵐ[μ] t) := by
@@ -302,31 +305,31 @@ lemma helperForProposition_7_12_notAEEq_any_measurable_of_notMeasurable_of_compl
 
 /-- Helper for Proposition 7.12: for a complete measure on `ℝ`, existence of a non-measurable set
 implies existence of a set not almost-everywhere equal to any measurable set. -/
-lemma helperForProposition_7_12_exists_notAEEq_any_measurable_of_exists_notMeasurable_of_complete
+lemma exists_not_ae_eq_measurable_of_exists_not_measurable_complete
     (μ : MeasureTheory.Measure ℝ) [μ.IsComplete]
     (hExists : ∃ E : Set ℝ, ¬ MeasurableSet E) :
     ∃ E : Set ℝ, ∀ t : Set ℝ, MeasurableSet t → ¬ (E =ᵐ[μ] t) := by
   rcases hExists with ⟨E, hE_not_measurable⟩
   exact
     ⟨E,
-      helperForProposition_7_12_notAEEq_any_measurable_of_notMeasurable_of_complete
+      not_ae_eq_any_measurable_of_not_measurable_of_complete
         (μ := μ) hE_not_measurable⟩
 
 /-- Helper for Proposition 7.12: under completeness of Lebesgue measure on `ℝ`, one gets a global
 upstream witness not almost-everywhere equal to any measurable set. -/
-lemma helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_isComplete
+lemma exists_not_ae_eq_any_measurable_of_complete
     [((MeasureTheory.volume : MeasureTheory.Measure ℝ).IsComplete)] :
     ∃ E : Set ℝ,
       ∀ t : Set ℝ, MeasurableSet t →
         ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t) := by
   exact
-    helperForProposition_7_12_exists_notAEEq_any_measurable_of_exists_notMeasurable_of_complete
+    exists_not_ae_eq_measurable_of_exists_not_measurable_complete
       (μ := (MeasureTheory.volume : MeasureTheory.Measure ℝ))
       helperForProposition_7_12_exists_notMeasurableSet_real
 
 /-- Helper for Proposition 7.12: a set that is not almost-everywhere equal to any measurable set
 cannot be null measurable for Lebesgue measure. -/
-lemma helperForProposition_7_12_nonNullMeasurable_of_notAEEq_any_measurable_for_volume
+lemma not_nullMeasurable_of_not_ae_eq_any_measurable
     {E : Set ℝ}
     (hNotAEEq :
       ∀ t : Set ℝ, MeasurableSet t →
@@ -338,7 +341,7 @@ lemma helperForProposition_7_12_nonNullMeasurable_of_notAEEq_any_measurable_for_
 
 /-- Helper for Proposition 7.12: a non-null-measurable set cannot be almost-everywhere equal to a
 measurable set for Lebesgue measure. -/
-lemma helperForProposition_7_12_notAEEq_any_measurable_of_nonNullMeasurable_for_volume
+lemma not_ae_eq_any_measurable_of_not_nullMeasurable
     {E : Set ℝ}
     (hE :
       ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) :
@@ -355,18 +358,18 @@ lemma helperForProposition_7_12_notAEEq_any_measurable_of_nonNullMeasurable_for_
 
 /-- Helper for Proposition 7.12: for Lebesgue measure, being not almost-everywhere equal to any
 measurable set is equivalent to failing null measurability. -/
-lemma helperForProposition_7_12_notAEEq_any_measurable_iff_nonNullMeasurable_for_volume
+lemma not_ae_eq_any_measurable_iff_not_nullMeasurable
     {E : Set ℝ} :
     (∀ t : Set ℝ, MeasurableSet t →
       ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t)) ↔
       ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) := by
   constructor
-  · exact helperForProposition_7_12_nonNullMeasurable_of_notAEEq_any_measurable_for_volume
-  · exact helperForProposition_7_12_notAEEq_any_measurable_of_nonNullMeasurable_for_volume
+  · exact not_nullMeasurable_of_not_ae_eq_any_measurable
+  · exact not_ae_eq_any_measurable_of_not_nullMeasurable
 
 /-- Helper for Proposition 7.12: existential forms of the previous equivalence for Lebesgue
 measure. -/
-lemma helperForProposition_7_12_exists_notAEEq_any_measurable_iff_exists_nonNullMeasurable_for_volume
+lemma exists_not_ae_eq_any_measurable_iff_exists_not_nullMeasurable
     :
     (∃ E : Set ℝ,
       ∀ t : Set ℝ, MeasurableSet t →
@@ -378,18 +381,18 @@ lemma helperForProposition_7_12_exists_notAEEq_any_measurable_iff_exists_nonNull
     rcases hExists with ⟨E, hE⟩
     exact
       ⟨E,
-        (helperForProposition_7_12_notAEEq_any_measurable_iff_nonNullMeasurable_for_volume
+        (not_ae_eq_any_measurable_iff_not_nullMeasurable
           (E := E)).1 hE⟩
   · intro hExists
     rcases hExists with ⟨E, hE⟩
     exact
       ⟨E,
-        (helperForProposition_7_12_notAEEq_any_measurable_iff_nonNullMeasurable_for_volume
+        (not_ae_eq_any_measurable_iff_not_nullMeasurable
           (E := E)).2 hE⟩
 
 /-- Helper for Proposition 7.12: any witness not almost-everywhere equal to a measurable set gives
 a non-null-measurable witness for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq_measurable
+lemma exists_not_nullMeasurable_of_exists_not_ae_eq_measurable
     (hExists :
       ∃ E : Set ℝ,
         ∀ t : Set ℝ, MeasurableSet t →
@@ -397,12 +400,12 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists
     ∃ E : Set ℝ,
       ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) := by
   exact
-    (helperForProposition_7_12_exists_notAEEq_any_measurable_iff_exists_nonNullMeasurable_for_volume
+    (exists_not_ae_eq_any_measurable_iff_exists_not_nullMeasurable
       ).1 hExists
 
 /-- Helper for Proposition 7.12: a bounded witness on `Set.Icc (0 : ℝ) 1` that is not
 almost-everywhere equal to any measurable set is, in particular, such a global witness on `ℝ`. -/
-lemma helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_exists_IccWitness
+lemma exists_not_ae_eq_any_measurable_of_exists_IccWitness
     (hExists :
       ∃ E : Set ℝ,
         E ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -416,7 +419,7 @@ lemma helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_e
 
 /-- Helper for Proposition 7.12: any global witness on `ℝ` that is not almost-everywhere equal to
 any measurable set yields a bounded witness inside `Set.Icc (0 : ℝ) 1`. -/
-lemma helperForProposition_7_12_exists_IccWitness_of_exists_set_notAEEq_any_measurableSet_volume
+lemma exists_IccWitness_of_exists_not_ae_eq_any_measurable
     (hExists :
       ∃ E : Set ℝ,
         ∀ t : Set ℝ, MeasurableSet t →
@@ -428,20 +431,20 @@ lemma helperForProposition_7_12_exists_IccWitness_of_exists_set_notAEEq_any_meas
   have hExists_nonNull :
       ∃ E : Set ℝ,
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) :=
-    helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq_measurable
+    exists_not_nullMeasurable_of_exists_not_ae_eq_measurable
       hExists
   rcases
-      helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_nonNullMeasurableSet_for_volume
+      exists_not_nullMeasurable_Icc_of_exists_not_nullMeasurable
         hExists_nonNull with
     ⟨E, hE_subset, hE_nonNull⟩
   refine ⟨E, hE_subset, ?_⟩
   exact
-    helperForProposition_7_12_notAEEq_any_measurable_of_nonNullMeasurable_for_volume
+    not_ae_eq_any_measurable_of_not_nullMeasurable
       (E := E) hE_nonNull
 
 /-- Helper for Proposition 7.12: existence of a global witness not almost-everywhere equal to any
 measurable set is equivalent to existence of such a witness already in `Set.Icc (0 : ℝ) 1`. -/
-lemma helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_iff_exists_IccWitness
+lemma exists_not_ae_eq_any_measurable_iff_exists_IccWitness
     :
     (∃ E : Set ℝ,
       ∀ t : Set ℝ, MeasurableSet t →
@@ -452,25 +455,25 @@ lemma helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_iff_
             ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t)) := by
   constructor
   · exact
-      helperForProposition_7_12_exists_IccWitness_of_exists_set_notAEEq_any_measurableSet_volume
+      exists_IccWitness_of_exists_not_ae_eq_any_measurable
   · exact
-      helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_exists_IccWitness
+      exists_not_ae_eq_any_measurable_of_exists_IccWitness
 
 /-- Helper for Proposition 7.12: bounded upstream witness in `Set.Icc (0 : ℝ) 1` that is not
 almost-everywhere equal to any measurable set for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_IccWitness_notAEEq_any_measurableSet_volume_of_isComplete
+lemma exists_IccWitness_not_ae_eq_any_measurable_of_complete
     [((MeasureTheory.volume : MeasureTheory.Measure ℝ).IsComplete)] :
     ∃ E : Set ℝ,
       E ⊆ Set.Icc (0 : ℝ) 1 ∧
         ∀ t : Set ℝ, MeasurableSet t →
           ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t) := by
   exact
-    helperForProposition_7_12_exists_IccWitness_of_exists_set_notAEEq_any_measurableSet_volume
-      helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_isComplete
+    exists_IccWitness_of_exists_not_ae_eq_any_measurable
+      exists_not_ae_eq_any_measurable_of_complete
 
 /-- Helper for Proposition 7.12: bounded upstream witness in `Set.Icc (0 : ℝ) 1` that is not
 almost-everywhere equal to any measurable set for Lebesgue measure. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure
+lemma exists_not_nullMeasurable_Icc_of_exists_strictSplit_Icc
     (hExists :
       ∃ E : Set ℝ,
         E ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -624,7 +627,7 @@ lemma helperForProposition_7_12_IccFullOuterMeasureCandidate_properties
 /-- Helper for Proposition 7.12: if `A ⊆ Set.Icc (0 : ℝ) 1` is not null measurable for Lebesgue
 measure, then the interval complement of the measurable-hull construction has positive outer
 measure. -/
-lemma helperForProposition_7_12_positiveComplement_of_nonNullMeasurable_IccFullOuterMeasureCandidate
+lemma positiveComplement_of_not_nullMeasurable_IccFull
     {A : Set ℝ}
     (hA_subset_Icc : A ⊆ Set.Icc (0 : ℝ) 1)
     (hA_nonNull :
@@ -665,7 +668,7 @@ lemma helperForProposition_7_12_positiveComplement_of_nonNullMeasurable_IccFullO
 
 /-- Helper for Proposition 7.12: any bounded non-null-measurable witness in `Set.Icc (0 : ℝ) 1`
 yields a bounded witness with full outer measure and positive-complement outer measure. -/
-lemma helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonNullMeasurableSet_volume_Icc
+lemma exists_Icc_full_posCompl_of_exists_not_nullMeasurable_Icc
     (hExists :
       ∃ A : Set ℝ,
         A ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -686,12 +689,12 @@ lemma helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveC
       (helperForProposition_7_12_IccFullOuterMeasureCandidate_properties
         (A := A) hA_subset_Icc).2.1
   · exact
-      helperForProposition_7_12_positiveComplement_of_nonNullMeasurable_IccFullOuterMeasureCandidate
+      positiveComplement_of_not_nullMeasurable_IccFull
         (A := A) hA_subset_Icc hA_nonNull
 
 /-- Helper for Proposition 7.12: any bounded non-null-measurable witness in
 `Set.Icc (0 : ℝ) 1` is in particular a global non-null-measurable witness. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_nonNullMeasurableSet_volume_Icc
+lemma exists_not_nullMeasurable_of_exists_not_nullMeasurable_Icc
     (hExists :
       ∃ A : Set ℝ,
         A ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -703,7 +706,7 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists
 
 /-- Helper for Proposition 7.12: bounded and global existence forms of non-null-measurable
 witnesses for Lebesgue measure are equivalent. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonNullMeasurableSet_for_volume
+lemma exists_not_nullMeasurable_Icc_iff_exists_not_nullMeasurable
     :
     (∃ A : Set ℝ,
       A ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -712,13 +715,13 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exist
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)) := by
   constructor
   · exact
-      helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_nonNullMeasurableSet_volume_Icc
+      exists_not_nullMeasurable_of_exists_not_nullMeasurable_Icc
   · exact
-      helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_nonNullMeasurableSet_for_volume
+      exists_not_nullMeasurable_Icc_of_exists_not_nullMeasurable
 
 /-- Helper for Proposition 7.12: bounded non-null-measurable witnesses in `Set.Icc (0 : ℝ) 1`
 are equivalent to non-Carathéodory witnesses for Lebesgue outer measure on `ℝ`. -/
-lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonCaratheodorySet
+lemma exists_not_nullMeasurable_Icc_iff_exists_not_caratheodory
     :
     (∃ A : Set ℝ,
       A ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -730,18 +733,18 @@ lemma helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exist
     have hExistsGlobal :
         ∃ E : Set ℝ,
           ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) :=
-      helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_nonNullMeasurableSet_volume_Icc
+      exists_not_nullMeasurable_of_exists_not_nullMeasurable_Icc
         hExistsIcc
     exact
-      helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet
+      exists_not_caratheodory_of_exists_not_nullMeasurable
         hExistsGlobal
   · intro hExistsCar
     have hExistsGlobal :
         ∃ E : Set ℝ,
           ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) :=
-      helperForProposition_7_12_exists_nonNullMeasurableSet_of_exists_nonCaratheodorySet hExistsCar
+      exists_not_nullMeasurable_of_exists_not_caratheodory hExistsCar
     exact
-      helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_nonNullMeasurableSet_for_volume
+      exists_not_nullMeasurable_Icc_of_exists_not_nullMeasurable
         hExistsGlobal
 
 /-- Helper for Proposition 7.12: any measure-zero set is Carathéodory measurable for the
@@ -757,7 +760,7 @@ lemma helperForProposition_7_12_isCaratheodory_of_measure_eq_zero
 
 /-- Helper for Proposition 7.12: if a measure is not complete, then there exists a measure-zero
 set that is not measurable. -/
-lemma helperForProposition_7_12_exists_zeroMeasure_notMeasurableSet_of_not_isComplete
+lemma exists_zeroMeasure_not_measurable_of_not_complete
     {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)
     (hIncomplete : ¬ μ.IsComplete) :
     ∃ E : Set α, μ E = 0 ∧ ¬ MeasurableSet E := by
@@ -768,7 +771,7 @@ lemma helperForProposition_7_12_exists_zeroMeasure_notMeasurableSet_of_not_isCom
 
 /-- Helper for Proposition 7.12: if Lebesgue measure on `ℝ` is complete, then any non-measurable
 subset witness yields a non-Carathéodory witness for Lebesgue outer measure. -/
-lemma helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_notMeasurableSet_for_volume_of_isComplete
+lemma exists_not_caratheodory_of_exists_not_measurable_of_complete
     [((MeasureTheory.volume : MeasureTheory.Measure ℝ).IsComplete)]
     (hExists : ∃ E : Set ℝ, ¬ MeasurableSet E) :
     ∃ E : Set ℝ,
@@ -781,22 +784,22 @@ lemma helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_notMeasurabl
     intro hE_nullMeasurable
     exact hE_not_measurable hE_nullMeasurable.measurable_of_complete
   exact
-    helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet
+    exists_not_caratheodory_of_exists_not_nullMeasurable
       hExistsNonNull
 
 /-- Helper for Proposition 7.12: under completeness of Lebesgue measure on `ℝ`, there exists a
 non-Carathéodory witness for Lebesgue outer measure. -/
-lemma helperForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_of_isComplete
+lemma exists_not_caratheodory_of_complete
     [((MeasureTheory.volume : MeasureTheory.Measure ℝ).IsComplete)] :
     ∃ E : Set ℝ,
       ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E := by
   exact
-    helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_notMeasurableSet_for_volume_of_isComplete
+    exists_not_caratheodory_of_exists_not_measurable_of_complete
       helperForProposition_7_12_exists_notMeasurableSet_real
 
 /-- Helper for Proposition 7.12: upstream Vitali-type bounded witness in `Set.Icc (0 : ℝ) 1`
 that is not null measurable for Lebesgue measure. -/
-theorem helperForProposition_7_12_upstream_exists_nonNullMeasurableSet_volume_Icc_real :
+theorem exists_not_nullMeasurable_Icc_upstream :
     ∃ E : Set ℝ,
       E ⊆ Set.Icc (0 : ℝ) 1 ∧
         ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) := by
@@ -804,39 +807,39 @@ theorem helperForProposition_7_12_upstream_exists_nonNullMeasurableSet_volume_Ic
 
 /-- Helper for Proposition 7.12: upstream non-Carathéodory witness for Lebesgue outer measure on
 `ℝ`. -/
-theorem prereqForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_upstream :
+theorem upstream_exists_not_caratheodory :
     ∃ E : Set ℝ,
       ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E := by
-  rcases helperForProposition_7_12_upstream_exists_nonNullMeasurableSet_volume_Icc_real with
+  rcases exists_not_nullMeasurable_Icc_upstream with
     ⟨E, _hE_subset_Icc, hE_not_nullMeasurable⟩
   exact
-    helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet
+    exists_not_caratheodory_of_exists_not_nullMeasurable
       ⟨E, hE_not_nullMeasurable⟩
 
 /-- Helper for Proposition 7.12: upstream bounded non-null-measurable witness inside
 `Set.Icc (0 : ℝ) 1` for Lebesgue measure. -/
-theorem prereqForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_upstream :
+theorem upstream_exists_not_nullMeasurable_Icc :
     ∃ A : Set ℝ,
       A ⊆ Set.Icc (0 : ℝ) 1 ∧
         ¬ MeasureTheory.NullMeasurableSet A (MeasureTheory.volume : MeasureTheory.Measure ℝ) :=
 by
   exact
-    (helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonCaratheodorySet
-      ).2 prereqForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_upstream
+    (exists_not_nullMeasurable_Icc_iff_exists_not_caratheodory
+      ).2 upstream_exists_not_caratheodory
 
 /-- Helper for Proposition 7.12: upstream global non-null-measurable witness for Lebesgue
 measure on `ℝ`, obtained from the bounded upstream witness inside `Set.Icc (0 : ℝ) 1`. -/
-theorem prereqForProposition_7_12_exists_nonNullMeasurableSet_for_volume_upstream :
+theorem upstream_exists_not_nullMeasurable :
     ∃ E : Set ℝ,
       ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ) := by
   exact
-    helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_nonNullMeasurableSet_volume_Icc
-      prereqForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_upstream
+    exists_not_nullMeasurable_of_exists_not_nullMeasurable_Icc
+      upstream_exists_not_nullMeasurable_Icc
 
 /-- Helper for Proposition 7.12: any non-Carathéodory witness for Lebesgue outer measure yields a
 bounded witness in `Set.Icc (0 : ℝ) 1` with full interval outer measure and positive complement
 outer measure. -/
-lemma helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonCaratheodorySet
+lemma exists_Icc_full_posCompl_of_exists_not_caratheodory
     (hExists :
       ∃ E : Set ℝ,
         ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E) :
@@ -851,13 +854,13 @@ lemma helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveC
       ∃ A : Set ℝ,
         A ⊆ Set.Icc (0 : ℝ) 1 ∧
           ¬ MeasureTheory.NullMeasurableSet A (MeasureTheory.volume : MeasureTheory.Measure ℝ) :=
-    (helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonCaratheodorySet
+    (exists_not_nullMeasurable_Icc_iff_exists_not_caratheodory
       ).2 hExists
   exact
-    helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonNullMeasurableSet_volume_Icc
+    exists_Icc_full_posCompl_of_exists_not_nullMeasurable_Icc
       hExistsNonNullIcc
 
-theorem prereqForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement :
+theorem upstream_exists_Icc_full_posCompl :
     ∃ E : Set ℝ,
       E ⊆ Set.Icc (0 : ℝ) 1 ∧
         ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) E =
@@ -866,12 +869,12 @@ theorem prereqForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiv
           ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure)
             ((Set.Icc (0 : ℝ) 1) \ E) := by
   exact
-    helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonCaratheodorySet
-      prereqForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_upstream
+    exists_Icc_full_posCompl_of_exists_not_caratheodory
+      upstream_exists_not_caratheodory
 
 /-- Helper for Proposition 7.12: any non-Carathéodory witness for Lebesgue outer measure yields a
 fixed-interval strict-split witness on `Set.Icc (0 : ℝ) 1`. -/
-lemma helperForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure_of_exists_nonCaratheodorySet
+lemma exists_strictSplit_Icc_of_exists_not_caratheodory
     (hExists :
       ∃ E : Set ℝ,
         ¬ ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E) :
@@ -883,7 +886,7 @@ lemma helperForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOut
             ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure)
             ((Set.Icc (0 : ℝ) 1) \ E) := by
   rcases
-      helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonCaratheodorySet
+      exists_Icc_full_posCompl_of_exists_not_caratheodory
         hExists with
     ⟨E, hE_subset, hE_full, hComp_pos⟩
   refine ⟨E, hE_subset, ?_⟩
@@ -900,7 +903,7 @@ lemma helperForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOut
 
 /-- Helper for Proposition 7.12: upstream fixed-interval strict-split witness prerequisite for
 Lebesgue outer measure on `Set.Icc (0 : ℝ) 1`. -/
-theorem prereqForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure :
+theorem upstream_exists_strictSplit_Icc :
     ∃ E : Set ℝ,
       E ⊆ Set.Icc (0 : ℝ) 1 ∧
         ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) <
@@ -909,12 +912,12 @@ theorem prereqForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeO
             ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure)
             ((Set.Icc (0 : ℝ) 1) \ E) := by
   exact
-    helperForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure_of_exists_nonCaratheodorySet
-      prereqForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_upstream
+    exists_strictSplit_Icc_of_exists_not_caratheodory
+      upstream_exists_not_caratheodory
 
 /-- Helper for Proposition 7.12: any strict split at `T = Set.Icc (0 : ℝ) 1` forces the
 interval complement term to have positive outer measure. -/
-lemma helperForProposition_7_12_positiveComplement_of_fixedIcc_strictSplitWitness_for_volumeOuterMeasure
+lemma positiveComplement_of_strictSplit_Icc
     {E : Set ℝ}
     (hStrict :
       ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure) (Set.Icc (0 : ℝ) 1) <
@@ -964,7 +967,7 @@ lemma helperForProposition_7_12_positiveComplement_of_fixedIcc_strictSplitWitnes
 
 /-- Helper for Proposition 7.12: any fixed-interval strict-split witness yields a bounded witness
 with positive outer-measure complement inside `Set.Icc (0 : ℝ) 1`. -/
-lemma helperForProposition_7_12_exists_positiveComplement_of_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure
+lemma exists_positiveComplement_of_exists_strictSplit_Icc
     (hExists :
       ∃ E : Set ℝ,
         E ⊆ Set.Icc (0 : ℝ) 1 ∧
@@ -981,7 +984,7 @@ lemma helperForProposition_7_12_exists_positiveComplement_of_exists_fixedIcc_str
   rcases hExists with ⟨E, hE_subset, hStrict⟩
   refine ⟨E, hE_subset, ?_⟩
   exact
-    helperForProposition_7_12_positiveComplement_of_fixedIcc_strictSplitWitness_for_volumeOuterMeasure
+    positiveComplement_of_strictSplit_Icc
       (E := E) hStrict
 
 

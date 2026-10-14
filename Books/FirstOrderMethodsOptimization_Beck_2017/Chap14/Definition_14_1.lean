@@ -99,7 +99,7 @@ section
 
 variable [∀ i, NormedAddCommGroup (E i)]
 
-recall PiLp.single
+#check PiLp.single
 
 /-- Passing from `x^{k,i-1}` to `x^{k,i}` updates exactly block `i` by the Chapter 11 block
 embedding `𝒰[i]`. This is the Chapter 14 block-update surface

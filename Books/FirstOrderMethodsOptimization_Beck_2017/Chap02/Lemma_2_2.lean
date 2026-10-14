@@ -7,7 +7,7 @@ open scoped Pointwise
 /- Lemma 2.2: the Minkowski sum is the canonical pointwise addition of sets in scope
 `Pointwise`; the owner declaration `Set.image2_add` identifies it with the binary image
 `Set.image2 (· + ·)`. -/
-recall Set.image2_add
+#check Set.image2_add
 
 /- Membership in the Minkowski sum is the canonical owner theorem `Set.mem_add`. -/
-recall Set.mem_add
+#check Set.mem_add

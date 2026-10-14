@@ -25,13 +25,13 @@ variable [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDimensional ℝ
 variable [NormedAddCommGroup Z] [InnerProductSpace ℝ Z] [FiniteDimensional ℝ Z]
 variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ Y]
 
-recall admm_dual_update_objective
-recall admm_dual_update
-recall mem_admm_dual_update_iff
-recall euclideanSubdifferential
-recall isMinOn_univ_iff_zero_mem_subdifferential
-recall subdifferential_precompose_affineMap_eq
-recall subdifferential_add_eq_sum_subdifferential_of_mem_interiors
+#check admm_dual_update_objective
+#check admm_dual_update
+#check mem_admm_dual_update_iff
+#check euclideanSubdifferential
+#check isMinOn_univ_iff_zero_mem_subdifferential
+#check subdifferential_precompose_affineMap_eq
+#check subdifferential_add_eq_sum_subdifferential_of_mem_interiors
 
 /-- Helper for Proposition 15.1: in finite dimensions, the Euclidean subdifferential is the image
 of the owner subdifferential under the Fréchet-Riesz identification. -/

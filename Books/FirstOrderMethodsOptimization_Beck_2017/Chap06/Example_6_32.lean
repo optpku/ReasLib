@@ -52,6 +52,6 @@ theorem projection_mapping_halfSpace_inter_box_eq_box_projection_mapping_of_proj
 /- Example 6.32, active-constraint branch: the owner-level statement already appears as the
 canonical hyperplane-box projection identity below, so this file reuses that theorem directly
 rather than keeping a parallel local wrapper with a redundant positivity binder. -/
-recall projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mapping
+#check projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mapping
 
 end

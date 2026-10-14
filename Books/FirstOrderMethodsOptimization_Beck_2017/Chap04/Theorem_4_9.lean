@@ -27,11 +27,11 @@ whose forward map is `Module.Dual.eval ℝ E`. This file therefore reuses the ch
 directly, together with the Chapter 2 bridge `Function.toEReal`, instead of repeating parallel
 local copies. -/
 
-recall is_convex_function
-recall infimal_convolution
-recall conjugate_function
-recall effective_domain
-recall biconjugate_function
+#check is_convex_function
+#check infimal_convolution
+#check conjugate_function
+#check effective_domain
+#check biconjugate_function
 
 -- Semantic recall note: no direct mathlib theorem surfaced for this chapter-local formula, so the
 -- statement follows the repository owner-level precedent also used later in Proposition 5.17.

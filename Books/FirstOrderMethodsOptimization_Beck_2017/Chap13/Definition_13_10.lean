@@ -33,11 +33,11 @@ replaces a raw lambda coercion in the constrained objective. -/
 
 /- The objective and constrained-problem owners already exist upstream; Definition 13.10 only
 specializes them to the finite-hull quadratic setting. -/
-recall quadratic_affine_function
-recall quadratic_affine_function_apply
-recall constrained_problem_objective
-recall constrained_problem_objective_of_mem
-recall constrained_problem_objective_of_not_mem
+#check quadratic_affine_function
+#check quadratic_affine_function_apply
+#check constrained_problem_objective
+#check constrained_problem_objective_of_mem
+#check constrained_problem_objective_of_not_mem
 
 /-- The feasible set `Ω = conv{a₁, …, a_l}` for the finite-hull quadratic problem. -/
 def polytope_quadratic_feasible_set (a : Fin l → E) : Set E :=

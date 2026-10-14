@@ -34,7 +34,7 @@ those owners. -/
 -- lemmas, but not this subdifferential statement directly, so the chapter-local source-facing API
 -- remains the correct owner surface here.
 
-recall euclideanSubdifferential
+#check euclideanSubdifferential
 
 -- Proof sketch: the project owner criterion `mem_symmetricMatrices_iff` identifies membership in
 -- `𝕊^n` with symmetry. The transpose of `vvᵀ` is again `vvᵀ` by `transpose_vecMulVec`.

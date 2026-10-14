@@ -11,10 +11,10 @@ variable {m d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-recall IsMinOn
-recall fermatWeberObjective
-recall euclidean_subdifferentialAt_fermatWeberObjective_eq_singleton_of_not_mem_range
-recall euclidean_subdifferentialAt_fermatWeberObjective_eq_image_closedBall_at_site
+#check IsMinOn
+#check fermatWeberObjective
+#check euclidean_subdifferentialAt_fermatWeberObjective_eq_singleton_of_not_mem_range
+#check euclidean_subdifferentialAt_fermatWeberObjective_eq_image_closedBall_at_site
 
 /- This file records a `source-facing` optimality criterion for the owner objective
 `fermatWeberObjective`. The Euclidean subdifferential formulas already belong to Proposition 3.32,

@@ -33,7 +33,7 @@ owners, together with the corresponding simplification lemmas. -/
 
 /- Algorithm 15.8 trajectories are the generic AD-LPMM trajectories specialized to `B = -I`
 and `c = 0`. -/
-recall IsADLPMMTrajectory
+#check IsADLPMMTrajectory
 
 -- Proof sketch: specialize `mem_adlpmm_x_step_iff` from Algorithm 15.5 at `B = -LinearMap.id`
 -- and `c = 0`, then simplify the residual `A x^k + (-id) z^k - 0`.

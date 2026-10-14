@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Analysis.Calculus.Darboux
+public import Mathlib.Analysis.Calculus.FDeriv.Extend
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+
+@[expose] public section
 
 open Set Filter
 open scoped Topology
@@ -9,15 +17,15 @@ section Section02
 /-- Definition 4.2.1: A function `f : S → ℝ` has a relative maximum at `c ∈ S`
 if some `δ > 0` satisfies `f x ≤ f c` whenever `x ∈ S` and `|x - c| < δ`.
 The notion of relative minimum reverses the inequality. -/
-def RelativeMaxOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop :=
+public def RelativeMaxOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop :=
   ∃ δ > 0, ∀ {x}, x ∈ S → |x - c| < δ → f x ≤ f c
 
-def RelativeMinOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop :=
+public def RelativeMinOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop :=
   ∃ δ > 0, ∀ {x}, x ∈ S → |x - c| < δ → f c ≤ f x
 
 /-- The relative maximum defined via punctured-`δ` neighborhoods matches
 `IsLocalMaxOn` from mathlib. -/
-lemma relativeMaxOn_iff_isLocalMaxOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
+public lemma relativeMaxOn_iff_isLocalMaxOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
     RelativeMaxOn S f c ↔ IsLocalMaxOn f S c := by
   constructor
   · rintro ⟨δ, hδpos, hδ⟩
@@ -43,7 +51,7 @@ lemma relativeMaxOn_iff_isLocalMaxOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
 
 /-- The relative minimum defined via punctured-`δ` neighborhoods matches
 `IsLocalMinOn` from mathlib. -/
-lemma relativeMinOn_iff_isLocalMinOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
+public lemma relativeMinOn_iff_isLocalMinOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
     RelativeMinOn S f c ↔ IsLocalMinOn f S c := by
   constructor
   · rintro ⟨δ, hδpos, hδ⟩
@@ -69,7 +77,7 @@ lemma relativeMinOn_iff_isLocalMinOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :
 
 /-- Lemma 4.2.2: If `f : (a, b) → ℝ` is differentiable at `c ∈ (a, b)`
 and has a relative minimum or maximum at `c`, then `deriv f c = 0`. -/
-lemma deriv_eq_zero_of_relative_extremum
+public lemma deriv_eq_zero_of_relative_extremum
     {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)
     (hf : DifferentiableAt ℝ f c)
     (hExt : RelativeMaxOn (Set.Ioo a b) f c ∨ RelativeMinOn (Set.Ioo a b) f c) :
@@ -95,7 +103,7 @@ lemma deriv_eq_zero_of_relative_extremum
 /-- Theorem 4.2.3 (Rolle): If `f : [a, b] → ℝ` is continuous on the closed
 interval, differentiable on the open interval, and satisfies `f a = f b`,
 then there exists some `c ∈ (a, b)` with `deriv f c = 0`. -/
-theorem rolle
+public theorem rolle
     {f : ℝ → ℝ} {a b : ℝ} (h₁ : a < b)
     (hcont : ContinuousOn f (Set.Icc a b))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))
@@ -194,7 +202,7 @@ theorem rolle
 /-- Theorem 4.2.4 (Mean value theorem): If `f : [a, b] → ℝ` is continuous on
 the closed interval and differentiable on the open interval, then some
 `c ∈ (a, b)` satisfies `f b - f a = deriv f c * (b - a)`. -/
-theorem mean_value_theorem
+public theorem mean_value_theorem
     {f : ℝ → ℝ} {a b : ℝ} (h₁ : a < b)
     (hcont : ContinuousOn f (Set.Icc a b))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo a b)) :
@@ -258,7 +266,7 @@ theorem mean_value_theorem
 continuous on the closed interval and differentiable on the open interval,
 then some `c ∈ (a, b)` satisfies
 `(f b - f a) * deriv φ c = deriv f c * (φ b - φ a)`. -/
-theorem cauchy_mean_value_theorem
+public theorem cauchy_mean_value_theorem
     {f φ : ℝ → ℝ} {a b : ℝ} (hab : a < b)
     (hcont_f : ContinuousOn f (Set.Icc a b))
     (hcont_φ : ContinuousOn φ (Set.Icc a b))
@@ -321,7 +329,7 @@ theorem cauchy_mean_value_theorem
 
 /-- Proposition 4.2.6: If `I` is an interval and `f : I → ℝ` is differentiable
 with `deriv f x = 0` for every `x ∈ I`, then `f` is constant on `I`. -/
-lemma deriv_zero_on_interval_const {I : Set ℝ} (hI : Set.OrdConnected I) {f : ℝ → ℝ}
+public lemma deriv_zero_on_interval_const {I : Set ℝ} (hI : Set.OrdConnected I) {f : ℝ → ℝ}
     (hdiff : DifferentiableOn ℝ f I) (hderiv : ∀ x ∈ I, deriv f x = 0) :
     ∀ {x y}, x ∈ I → y ∈ I → f x = f y := by
   have hconst :
@@ -348,7 +356,7 @@ lemma deriv_zero_on_interval_const {I : Set ℝ} (hI : Set.OrdConnected I) {f : 
 /-- Proposition 4.2.7: For a differentiable real function on a nondegenerate
 interval, the derivative is nonnegative everywhere exactly when the function is
 increasing, and nonpositive everywhere exactly when the function is decreasing. -/
-lemma increasingOn_iff_deriv_nonneg {I : Set ℝ} (hI : Set.OrdConnected I)
+public lemma increasingOn_iff_deriv_nonneg {I : Set ℝ} (hI : Set.OrdConnected I)
     (hInt : (interior I).Nonempty) {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I) :
     (MonotoneOn f I ↔ ∀ x ∈ I, 0 ≤ deriv f x) := by
   constructor
@@ -373,7 +381,7 @@ lemma increasingOn_iff_deriv_nonneg {I : Set ℝ} (hI : Set.OrdConnected I)
     exact
       monotoneOn_of_deriv_nonneg hI.convex hcont hdiff_int hderiv_int
 
-lemma decreasingOn_iff_deriv_nonpos {I : Set ℝ} (hI : Set.OrdConnected I)
+public lemma decreasingOn_iff_deriv_nonpos {I : Set ℝ} (hI : Set.OrdConnected I)
     (hInt : (interior I).Nonempty) {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I) :
     (AntitoneOn f I ↔ ∀ x ∈ I, deriv f x ≤ 0) := by
   constructor
@@ -401,7 +409,7 @@ lemma decreasingOn_iff_deriv_nonpos {I : Set ℝ} (hI : Set.OrdConnected I)
   `deriv f x > 0` for every `x ∈ I`, then `f` is strictly increasing.
 * (ii) If `I` is an interval and `f : I → ℝ` is differentiable with
   `deriv f x < 0` for every `x ∈ I`, then `f` is strictly decreasing. -/
-lemma strictMonoOn_of_deriv_pos' {I : Set ℝ} (hI : Set.OrdConnected I)
+public lemma strictMonoOn_of_deriv_pos' {I : Set ℝ} (hI : Set.OrdConnected I)
     {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I)
     (hpos : ∀ x ∈ I, 0 < deriv f x) :
     StrictMonoOn f I := by
@@ -410,7 +418,7 @@ lemma strictMonoOn_of_deriv_pos' {I : Set ℝ} (hI : Set.OrdConnected I)
   have hcont : ContinuousOn f I := hdiff.continuousOn
   exact strictMonoOn_of_deriv_pos hI.convex hcont hpos_int
 
-lemma strictAntiOn_of_deriv_neg' {I : Set ℝ} (hI : Set.OrdConnected I)
+public lemma strictAntiOn_of_deriv_neg' {I : Set ℝ} (hI : Set.OrdConnected I)
     {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I)
     (hneg : ∀ x ∈ I, deriv f x < 0) :
     StrictAntiOn f I := by
@@ -419,7 +427,7 @@ lemma strictAntiOn_of_deriv_neg' {I : Set ℝ} (hI : Set.OrdConnected I)
   have hcont : ContinuousOn f I := hdiff.continuousOn
   exact strictAntiOn_of_deriv_neg hI.convex hcont hneg_int
 
-lemma mvt_le_of_deriv_nonpos {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
+public lemma mvt_le_of_deriv_nonpos {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
     (hcont : ContinuousOn f (Set.Icc x y))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo x y))
     (hderiv : ∀ z ∈ Set.Ioo x y, deriv f z ≤ 0) :
@@ -433,7 +441,7 @@ lemma mvt_le_of_deriv_nonpos {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
     simpa [hsec] using hmul
   exact sub_nonpos.mp hsub
 
-lemma mvt_ge_of_deriv_nonneg {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
+public lemma mvt_ge_of_deriv_nonneg {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)
     (hcont : ContinuousOn f (Set.Icc x y))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo x y))
     (hderiv : ∀ z ∈ Set.Ioo x y, 0 ≤ deriv f z) :
@@ -453,7 +461,7 @@ and assume `f` is differentiable on `(a, c)` and `(c, b)`.
 then `f` has an absolute minimum at `c`.
 * (ii) If `deriv f x ≥ 0` for `x ∈ (a, c)` and `deriv f x ≤ 0` for `x ∈ (c, b)`,
 then `f` has an absolute maximum at `c`. -/
-theorem absMinOf_deriv_nonpos_left_nonneg_right
+public theorem absMinOf_deriv_nonpos_left_nonneg_right
     {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)
     (hcont : ContinuousOn f (Set.Ioo a b))
     (hdiff₁ : DifferentiableOn ℝ f (Set.Ioo a c))
@@ -494,7 +502,7 @@ theorem absMinOf_deriv_nonpos_left_nonneg_right
       exact hge z ⟨hz.1, lt_trans hz.2 hx.2⟩
     exact mvt_ge_of_deriv_nonneg hcx hcont' hdiff' hderiv'
 
-theorem absMaxOf_deriv_nonneg_left_nonpos_right
+public theorem absMaxOf_deriv_nonneg_left_nonpos_right
     {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)
     (hcont : ContinuousOn f (Set.Ioo a b))
     (hdiff₁ : DifferentiableOn ℝ f (Set.Ioo a c))
@@ -540,7 +548,7 @@ theorem absMaxOf_deriv_nonneg_left_nonpos_right
   `lim_{x → a} f' x = L`, then `f` is differentiable at `a` with `deriv f a = L`.
 * (ii) If `f : (a, b] → ℝ` is continuous, differentiable on `(a, b)`, and
   `lim_{x → b} f' x = L`, then `f` is differentiable at `b` with `deriv f b = L`. -/
-theorem deriv_at_left_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)
+public theorem deriv_at_left_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)
     (hcont : ContinuousOn f (Set.Icc a b))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))
     (hlim : Tendsto (fun x => deriv f x) (𝓝[>] a) (𝓝 L)) :
@@ -562,7 +570,7 @@ theorem deriv_at_left_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab :
   refine ⟨hderiv_Icc.differentiableWithinAt, ?_⟩
   exact hderiv_Icc.derivWithin hUD
 
-theorem deriv_at_right_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)
+public theorem deriv_at_right_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)
     (hcont : ContinuousOn f (Set.Icc a b))
     (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))
     (hlim : Tendsto (fun x => deriv f x) (𝓝[<] b) (𝓝 L)) :
@@ -586,7 +594,7 @@ theorem deriv_at_right_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab 
 
 /-- The derivative within the closed interval at the left endpoint equals the usual
 derivative when `f` is differentiable there. -/
-lemma derivWithin_left_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
+public lemma derivWithin_left_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
     (hfa : DifferentiableAt ℝ f a) (h₁ : a < b) :
     derivWithin f (Set.Icc a b) a = deriv f a := by
   have h := hfa.hasDerivAt
@@ -599,7 +607,7 @@ lemma derivWithin_left_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
 
 /-- The derivative within the closed interval at the right endpoint equals the usual
 derivative when `f` is differentiable there. -/
-lemma derivWithin_right_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
+public lemma derivWithin_right_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
     (hfb : DifferentiableAt ℝ f b) (h₁ : a < b) :
     derivWithin f (Set.Icc a b) b = deriv f b := by
   have h := hfb.hasDerivAt
@@ -613,7 +621,7 @@ lemma derivWithin_right_eq_deriv {f : ℝ → ℝ} {a b : ℝ}
 /-- Theorem 4.2.11 (Darboux): If `f : [a, b] → ℝ` is differentiable and `y`
 lies strictly between `deriv f a` and `deriv f b`, then some `c ∈ (a, b)`
 has `deriv f c = y`. -/
-theorem darboux_deriv
+public theorem darboux_deriv
     {f : ℝ → ℝ} {a b y : ℝ} (h₁ : a < b)
     (hdiff : DifferentiableOn ℝ f (Set.Icc a b))
     (ha : DifferentiableAt ℝ f a) (hb : DifferentiableAt ℝ f b)
@@ -675,10 +683,10 @@ theorem darboux_deriv
 
 /-- Example 4.2.12: the function `x ↦ (x * sin (1/x))^2` is differentiable on `ℝ`,
 has derivative `0` at the origin, but its derivative is not continuous there. -/
-noncomputable def oscillatorySquared (x : ℝ) : ℝ :=
+public noncomputable def oscillatorySquared (x : ℝ) : ℝ :=
   (x * Real.sin x⁻¹) ^ 2
 
-lemma oscillatorySquared_abs_le_square (x : ℝ) :
+public lemma oscillatorySquared_abs_le_square (x : ℝ) :
     |oscillatorySquared x| ≤ x ^ 2 := by
   classical
   have hbound :
@@ -693,7 +701,7 @@ lemma oscillatorySquared_abs_le_square (x : ℝ) :
       0 ≤ (x * Real.sin x⁻¹) ^ 2 := sq_nonneg _
   simpa [oscillatorySquared, abs_of_nonneg hnonneg] using hxle
 
-lemma hasDerivAt_oscillatorySquared_zero :
+public lemma hasDerivAt_oscillatorySquared_zero :
     HasDerivAt oscillatorySquared 0 0 := by
   classical
   have hsmall :
@@ -723,7 +731,7 @@ lemma hasDerivAt_oscillatorySquared_zero :
     (hasDerivAt_iff_isLittleO (f := oscillatorySquared) (f' := 0) (x := 0)).2 ?_
   simpa [oscillatorySquared, sub_eq_add_neg] using hsmall
 
-lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
+public lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt oscillatorySquared
       (2 * Real.sin x⁻¹ *
         (x * Real.sin x⁻¹ - Real.cos x⁻¹)) x := by
@@ -783,7 +791,7 @@ lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
     by simpa [hmain] using h_pow
   simpa [oscillatorySquared] using hfinal
 
-lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared := by
+public lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared := by
   classical
   intro x
   by_cases hx : x = 0
@@ -792,18 +800,18 @@ lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared 
   · exact
       (hasDerivAt_oscillatorySquared_of_ne_zero hx).differentiableAt
 
-lemma deriv_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
+public lemma deriv_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :
     deriv oscillatorySquared x =
       2 * Real.sin x⁻¹ * (x * Real.sin x⁻¹ - Real.cos x⁻¹) := by
   classical
   simpa using
     (hasDerivAt_oscillatorySquared_of_ne_zero hx).deriv
 
-lemma deriv_oscillatorySquared_at_zero : deriv oscillatorySquared 0 = 0 := by
+public lemma deriv_oscillatorySquared_at_zero : deriv oscillatorySquared 0 = 0 := by
   simpa using
     hasDerivAt_oscillatorySquared_zero.deriv
 
-lemma oscillatorySquared_isGlobalMin : IsMinOn oscillatorySquared Set.univ 0 := by
+public lemma oscillatorySquared_isGlobalMin : IsMinOn oscillatorySquared Set.univ 0 := by
   intro x _
   have hnonneg :
       0 ≤ oscillatorySquared x := by
@@ -811,13 +819,13 @@ lemma oscillatorySquared_isGlobalMin : IsMinOn oscillatorySquared Set.univ 0 := 
       (sq_nonneg (x * Real.sin x⁻¹))
   simpa [oscillatorySquared] using hnonneg
 
-noncomputable def oscSeq₁ (n : ℕ) : ℝ :=
+public noncomputable def oscSeq₁ (n : ℕ) : ℝ :=
   1 / (Real.pi / 4 + (n : ℝ) * (2 * Real.pi))
 
-noncomputable def oscSeq₂ (n : ℕ) : ℝ :=
+public noncomputable def oscSeq₂ (n : ℕ) : ℝ :=
   1 / (3 * Real.pi / 4 + (n : ℝ) * (2 * Real.pi))
 
-lemma oscSeq₁_pos (n : ℕ) : 0 < oscSeq₁ n := by
+public lemma oscSeq₁_pos (n : ℕ) : 0 < oscSeq₁ n := by
   have hden :
       0 < Real.pi / 4 + (n : ℝ) * (2 * Real.pi) := by
     have hx :
@@ -826,7 +834,7 @@ lemma oscSeq₁_pos (n : ℕ) : 0 < oscSeq₁ n := by
     exact add_pos_of_pos_of_nonneg (by positivity) hx
   simpa [oscSeq₁] using one_div_pos.mpr hden
 
-lemma oscSeq₂_pos (n : ℕ) : 0 < oscSeq₂ n := by
+public lemma oscSeq₂_pos (n : ℕ) : 0 < oscSeq₂ n := by
   have hden :
       0 < 3 * Real.pi / 4 + (n : ℝ) * (2 * Real.pi) := by
     have hx :
@@ -835,7 +843,7 @@ lemma oscSeq₂_pos (n : ℕ) : 0 < oscSeq₂ n := by
     exact add_pos_of_pos_of_nonneg (by positivity) hx
   simpa [oscSeq₂] using one_div_pos.mpr hden
 
-lemma tendsto_nat_mul_add_const_atTop {a b : ℝ} (ha : 0 < a) :
+public lemma tendsto_nat_mul_add_const_atTop {a b : ℝ} (ha : 0 < a) :
     Tendsto (fun n : ℕ => (n : ℝ) * a + b) atTop atTop := by
   refine Filter.tendsto_atTop.mpr ?_
   intro A
@@ -855,7 +863,7 @@ lemma tendsto_nat_mul_add_const_atTop {a b : ℝ} (ha : 0 < a) :
     simpa [add_comm, add_left_comm, add_assoc, sub_eq_add_neg] using this
   exact hfinal
 
-lemma oscSeq₁_tendsto_zero :
+public lemma oscSeq₁_tendsto_zero :
     Tendsto oscSeq₁ atTop (𝓝 (0 : ℝ)) := by
   have hden :
       Tendsto (fun n : ℕ => (n : ℝ) * (2 * Real.pi) + Real.pi / 4)
@@ -872,7 +880,7 @@ lemma oscSeq₁_tendsto_zero :
     simp [oscSeq₁, add_comm, one_div]
   simpa [hfun] using hInv
 
-lemma oscSeq₂_tendsto_zero :
+public lemma oscSeq₂_tendsto_zero :
     Tendsto oscSeq₂ atTop (𝓝 (0 : ℝ)) := by
   have hden :
       Tendsto (fun n : ℕ => (n : ℝ) * (2 * Real.pi) + 3 * Real.pi / 4)
@@ -889,21 +897,21 @@ lemma oscSeq₂_tendsto_zero :
     simp [oscSeq₂, add_comm, one_div]
   simpa [hfun] using hInv
 
-lemma sin_inv_oscSeq₁ (n : ℕ) :
+public lemma sin_inv_oscSeq₁ (n : ℕ) :
     Real.sin (oscSeq₁ n)⁻¹ = Real.sqrt 2 / 2 := by
   have :=
     Real.sin_add_int_mul_two_pi (Real.pi / 4) (n : ℤ)
   simpa [oscSeq₁, Int.cast_ofNat, mul_comm, mul_left_comm, mul_assoc, one_div,
     Real.sin_pi_div_four] using this
 
-lemma cos_inv_oscSeq₁ (n : ℕ) :
+public lemma cos_inv_oscSeq₁ (n : ℕ) :
     Real.cos (oscSeq₁ n)⁻¹ = Real.sqrt 2 / 2 := by
   have :=
     Real.cos_add_int_mul_two_pi (Real.pi / 4) (n : ℤ)
   simpa [oscSeq₁, Int.cast_ofNat, mul_comm, mul_left_comm, mul_assoc, one_div,
     Real.cos_pi_div_four] using this
 
-lemma sin_inv_oscSeq₂ (n : ℕ) :
+public lemma sin_inv_oscSeq₂ (n : ℕ) :
     Real.sin (oscSeq₂ n)⁻¹ = Real.sqrt 2 / 2 := by
   have hsin_base :
       Real.sin (oscSeq₂ n)⁻¹ = Real.sin (3 * Real.pi / 4) := by
@@ -920,7 +928,7 @@ lemma sin_inv_oscSeq₂ (n : ℕ) :
         simp [Real.sin_pi_div_four]
   exact hsin_base.trans hval
 
-lemma cos_inv_oscSeq₂ (n : ℕ) :
+public lemma cos_inv_oscSeq₂ (n : ℕ) :
     Real.cos (oscSeq₂ n)⁻¹ = -Real.sin (oscSeq₂ n)⁻¹ := by
   have hcos_base :
       Real.cos (oscSeq₂ n)⁻¹ = Real.cos (3 * Real.pi / 4) := by
@@ -946,7 +954,7 @@ lemma cos_inv_oscSeq₂ (n : ℕ) :
     congrArg (fun t => -t) hsin_base.symm
   exact hcos_base.trans (hval.trans hsin_neg)
 
-lemma deriv_oscillatorySquared_oscSeq₁ (n : ℕ) :
+public lemma deriv_oscillatorySquared_oscSeq₁ (n : ℕ) :
     deriv oscillatorySquared (oscSeq₁ n) = oscSeq₁ n - 1 := by
   classical
   have hneq : oscSeq₁ n ≠ 0 := ne_of_gt (oscSeq₁_pos n)
@@ -992,7 +1000,7 @@ lemma deriv_oscillatorySquared_oscSeq₁ (n : ℕ) :
     simpa [hmain] using hderiv
   simp [hxval, hsq]
 
-lemma deriv_oscillatorySquared_oscSeq₂ (n : ℕ) :
+public lemma deriv_oscillatorySquared_oscSeq₂ (n : ℕ) :
     deriv oscillatorySquared (oscSeq₂ n) = oscSeq₂ n + 1 := by
   classical
   have hneq : oscSeq₂ n ≠ 0 := ne_of_gt (oscSeq₂_pos n)
@@ -1037,7 +1045,7 @@ lemma deriv_oscillatorySquared_oscSeq₂ (n : ℕ) :
     simpa [hmain] using hderiv
   simp [hxval, hsq]
 
-lemma deriv_oscillatorySquared_not_continuous_at_zero :
+public lemma deriv_oscillatorySquared_not_continuous_at_zero :
     ¬ ContinuousAt (fun x => deriv oscillatorySquared x) 0 := by
   classical
   intro hcont
@@ -1068,7 +1076,7 @@ lemma deriv_oscillatorySquared_not_continuous_at_zero :
       _ = -1 := hcontr
   norm_num at this
 
-lemma deriv_oscillatorySquared_sign_changes :
+public lemma deriv_oscillatorySquared_sign_changes :
     ∀ ε > 0, ∃ x₁ x₂,
       x₁ ∈ Set.Ioo (-ε) ε ∧ x₂ ∈ Set.Ioo (-ε) ε ∧
       deriv oscillatorySquared x₁ < 0 ∧ deriv oscillatorySquared x₂ > 0 := by
@@ -1126,8 +1134,8 @@ lemma deriv_oscillatorySquared_sign_changes :
 
 end Section02
 end Chap04
-lemma oscSeq₁_ne_zero (n : ℕ) : oscSeq₁ n ≠ 0 :=
+public lemma oscSeq₁_ne_zero (n : ℕ) : oscSeq₁ n ≠ 0 :=
   ne_of_gt (oscSeq₁_pos n)
 
-lemma oscSeq₂_ne_zero (n : ℕ) : oscSeq₂ n ≠ 0 :=
+public lemma oscSeq₂_ne_zero (n : ℕ) : oscSeq₂ n ≠ 0 :=
   ne_of_gt (oscSeq₂_pos n)

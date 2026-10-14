@@ -1,6 +1,8 @@
-import Mathlib
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.Matrix.PosDef
+
+@[expose] public section
 
 open Matrix
 
@@ -25,16 +27,12 @@ abbrev qInner (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x y : Fin n → 
 
 end Matrix
 
--- Proof sketch: unfold `Matrix.toInnerProductSpace`; over `ℝ`, the induced inner product is the
--- matrix expression `xᵀ Q y`, which is `dotProduct x (Q.mulVec y)` on `Fin n → ℝ`.
-/-- For a positive definite real matrix, the induced inner product is the matrix formula
-`xᵀ Q y`. -/
-theorem inner_eq_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) ℝ)
-    (hQ : Q.PosDef) (x y : Fin n → ℝ) :
-    letI := Q.toInnerProductSpace hQ.posSemidef
-    inner ℝ x y = dotProduct x (Q.mulVec y) := by
-  change dotProduct (Q.mulVec y) x = dotProduct x (Q.mulVec y)
-  simp [dotProduct_comm]
+/- Definition 1.17: for a positive definite matrix `Q`, the induced inner product is the matrix
+expression `xᵀ Q y`. -/
+#check (Matrix.inner_eq_dotProduct_mulVec_of_posDef :
+    ∀ (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x y : Fin n → ℝ),
+      letI := Q.toInnerProductSpace hQ.posSemidef
+      inner ℝ x y = dotProduct x (Q.mulVec y))
 
 -- Proof sketch: this is `inner_eq_dotProduct_mulVec_of_posDef` rewritten on the source-facing
 -- owner `Matrix.qInner`.

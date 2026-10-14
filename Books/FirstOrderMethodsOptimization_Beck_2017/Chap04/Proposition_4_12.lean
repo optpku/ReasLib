@@ -24,8 +24,8 @@ primal quadratic and `conjugate_function_primal` / `f∗` for its Euclidean Fenc
 this file should reuse those owners rather than restating the same quadratic formula under
 anonymous functions. -/
 
-recall quadratic_affine_function
-recall conjugate_function_primal
+#check quadratic_affine_function
+#check conjugate_function_primal
 
 -- Semantic recall: Definition 4.4 already exposes the quadratic/conjugate bridge on the
 -- source-facing Euclidean carrier `EuclideanSpace ℝ (Fin n)`, so the public statements here

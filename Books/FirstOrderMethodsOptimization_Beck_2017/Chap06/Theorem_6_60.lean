@@ -17,13 +17,13 @@ open scoped Gradient
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
 
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall is_l_smooth_on
-recall moreau_envelope
-recall prox_eq_singleton_of_proper_closed_convex
-recall hasGradientAt_moreau_envelope_toReal_of_scaled_prox_eq_singleton
-recall prox_eq_singleton_nonexpansive
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check is_l_smooth_on
+#check moreau_envelope
+#check prox_eq_singleton_of_proper_closed_convex
+#check hasGradientAt_moreau_envelope_toReal_of_scaled_prox_eq_singleton
+#check prox_eq_singleton_nonexpansive
 
 local notation:65 f " □r " ω => infimal_convolution f (fun z ↦ (ω z : EReal))
 
@@ -142,6 +142,6 @@ theorem moreau_envelope_toReal_is_inv_mu_smooth
 
 /- Theorem 6.60 (2): Definition 6.10 already owns the singleton-valued proximal gradient formula
 for the real-valued Moreau envelope, so the canonical owner theorem is reused directly here. -/
-recall moreau_envelope_gradient_formula_of_scaled_prox_eq_singleton
+#check moreau_envelope_gradient_formula_of_scaled_prox_eq_singleton
 
 end

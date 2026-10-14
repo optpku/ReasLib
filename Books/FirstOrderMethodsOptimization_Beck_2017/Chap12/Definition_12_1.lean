@@ -27,8 +27,8 @@ canonical objective `composite_model_objective f (g ∘ A)`. -/
 
 /- Definition 12.1: the primal objective for the dual-based proximal-gradient model is the
 Chapter 10 composite objective specialized to `f` and `g ∘ A`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
+#check composite_model_objective
+#check composite_model_objective_apply
 
 /-- The optimal value `f_opt` of the dual-based primal model is the infimum of the range of the
 primal objective `x ↦ f x + g (A x)`. -/

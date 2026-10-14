@@ -8,5 +8,4 @@ the exact owner theorem is already
 continuous-dual owner bridge `strongDualSubdifferential` rather than an expanded set-builder
 presentation. The necessary domain hypothesis is part of that proposition statement; the textbook
 omission is explained in the source file comments rather than encoded in the public name. -/
-recall
-  subdifferential_unbounded_of_affineSpan_effective_domain_direction_finrank_lt
+#check subdifferential_unbounded_of_affineSpan_effective_domain_direction_finrank_lt

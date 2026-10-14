@@ -15,4 +15,4 @@ family identifies
 The primitive data already live upstream, and the displayed sum formula is derived API from that
 bridge. This file therefore reuses that canonical owner-level bridge directly instead of
 introducing a parallel Chapter 10 theorem with the same interface. -/
-recall moreau_envelope_l1_sum_toReal_eq_sum_huber
+#check moreau_envelope_l1_sum_toReal_eq_sum_huber

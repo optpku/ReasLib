@@ -16,9 +16,9 @@ declarations `lagrangianDualObjective` and `dualObjectiveValues` from `Theorem_3
 therefore keeps only the source-facing `dom (-q)` and dual-value views, with `dom (-q)` defined
 through the owner `effective_domain` rather than storing the derived lower-finiteness condition as
 primitive data. -/
-recall effective_domain
-recall lagrangianDualObjective
-recall dualObjectiveValues
+#check effective_domain
+#check lagrangianDualObjective
+#check dualObjectiveValues
 
 variable (X : Set (Fin n → ℝ))
 variable (f : (Fin n → ℝ) → EReal)

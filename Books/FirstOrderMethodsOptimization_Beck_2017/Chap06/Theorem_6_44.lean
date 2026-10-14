@@ -17,8 +17,8 @@ Moreau-decomposition API the reusable owner theorem is the scaled identity
 only the exact textbook `λ = 1` specialization on the canonical owners `prox[...]` and `f∗`,
 with the same proper-space owner assumptions rather than the stronger finite-dimensional proof
 model. -/
-recall conjugate_function_primal
-recall prox_scaled_conjugate_sum_eq_singleton
+#check conjugate_function_primal
+#check prox_scaled_conjugate_sum_eq_singleton
 
 -- Proof sketch: specialize the scaled Moreau decomposition from Theorem 6.45 at `λ = 1`. The
 -- scaling terms then simplify definitionally to the unscaled proximal sets of `f` and `f∗`.

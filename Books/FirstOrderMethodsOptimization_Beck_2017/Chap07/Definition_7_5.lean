@@ -9,6 +9,6 @@ variable {n : ℕ}
 
 /- Definition 7.5: for `x ∈ ℝ^n`, the textbook notation `x↓` is the decreasing rearrangement of
 `x`, namely the vector obtained by reordering the coordinates of `x` in nonincreasing order. -/
-recall descendingRearrangement
+#check descendingRearrangement
 
 end

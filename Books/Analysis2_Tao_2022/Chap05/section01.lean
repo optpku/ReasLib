@@ -1,5 +1,9 @@
-import Mathlib
+module
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Topology.Instances.Real.Lemmas
 
+@[expose] public section
 section Chap05
 section Section01
 
@@ -27,14 +31,6 @@ noncomputable def integerPart (x : ℝ) : ℤ :=
 noncomputable def fractionalPart (x : ℝ) : ℝ :=
   x - (integerPart x : ℝ)
 
-/-- Helper for Example 5.1.2: periodicity is preserved when viewing a real-valued periodic function
-as complex-valued via coercion. -/
-lemma helperForExample_5_1_2_realToComplex_periodic
-    {g : ℝ → ℝ} {T : ℝ} (hg : Function.Periodic g T) :
-    Function.Periodic (fun x : ℝ => (g x : ℂ)) T := by
-  intro x
-  exact congrArg (fun y : ℝ => (y : ℂ)) (hg x)
-
 /-- Helper for Example 5.1.2: base `2π`-periodicity for `sin`, `cos`, and `x ↦ exp(ix)` in the
 `ℝ → ℂ` setting. -/
 lemma helperForExample_5_1_2_base_periodic_trig_exp :
@@ -42,9 +38,9 @@ lemma helperForExample_5_1_2_base_periodic_trig_exp :
     Function.Periodic (fun x : ℝ => (Real.cos x : ℂ)) (2 * Real.pi) ∧
     Function.Periodic (fun x : ℝ => Complex.exp (x * Complex.I)) (2 * Real.pi) := by
   constructor
-  · exact helperForExample_5_1_2_realToComplex_periodic Real.sin_periodic
+  · exact Real.sin_periodic.comp (fun y : ℝ => (y : ℂ))
   constructor
-  · exact helperForExample_5_1_2_realToComplex_periodic Real.cos_periodic
+  · exact Real.cos_periodic.comp (fun y : ℝ => (y : ℂ))
   · intro x
     have hExp := Complex.exp_mul_I_periodic (x : ℂ)
     simpa using hExp
@@ -351,3 +347,4 @@ lemma isZPeriodic_continuous_of_tendstoUniformly
 
 end Section01
 end Chap05
+end

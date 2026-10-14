@@ -1,5 +1,5 @@
-import Mathlib
 import Analysis2_Tao_2022.Chap04.section02_part2
+
 
 open Classical
 
@@ -43,7 +43,7 @@ lemma helperForProposition_4_2_6_iteratedDeriv_shiftedMonomial_fallingProd
 
 /-- Helper for Proposition 4.2.6: pull the constant factor `c` out of
 iterated derivatives of the shifted monomial. -/
-lemma helperForProposition_4_2_6_iteratedDeriv_constMul_shiftedMonomial_fallingProd
+lemma iteratedDeriv_constMul_shiftedMonomial_fallingProd
     (n k : ℕ) (a c x : ℝ) :
     iteratedDeriv k (fun y : ℝ => c * (y - a) ^ n) x =
       c * (Finset.prod (Finset.range k) (fun i => ((n : ℝ) - i)) * (x - a) ^ (n - k)) := by
@@ -124,7 +124,7 @@ theorem iteratedDeriv_monomial_shifted_const_mul
     calc
       iteratedDeriv k (fun y : ℝ => c * (y - a) ^ n) x
           = c * (Finset.prod (Finset.range k) (fun i => ((n : ℝ) - i)) * (x - a) ^ (n - k)) :=
-            helperForProposition_4_2_6_iteratedDeriv_constMul_shiftedMonomial_fallingProd n k a c x
+            iteratedDeriv_constMul_shiftedMonomial_fallingProd n k a c x
       _ = c * (((Nat.factorial n : ℝ) / (Nat.factorial (n - k) : ℝ)) * (x - a) ^ (n - k)) := by
             rw [helperForProposition_4_2_6_fallingProd_eq_factorialRatio n hk]
       _ = c * ((Nat.factorial n : ℝ) / (Nat.factorial (n - k) : ℝ)) * (x - a) ^ (n - k) := by
@@ -133,7 +133,7 @@ theorem iteratedDeriv_monomial_shifted_const_mul
     calc
       iteratedDeriv k (fun y : ℝ => c * (y - a) ^ n) x
           = c * (Finset.prod (Finset.range k) (fun i => ((n : ℝ) - i)) * (x - a) ^ (n - k)) :=
-            helperForProposition_4_2_6_iteratedDeriv_constMul_shiftedMonomial_fallingProd n k a c x
+            iteratedDeriv_constMul_shiftedMonomial_fallingProd n k a c x
       _ = 0 := by
             rw [helperForProposition_4_2_6_fallingProd_eq_zero_of_lt n hnk]
             simp
@@ -227,7 +227,7 @@ theorem scaledGeometricSeries_tsum_eq_r_div_r_sub
 
 /-- Helper for Proposition 4.2.9: rewrite the factorial-ratio summand into a
 constant multiple of the standard choose-geometric term. -/
-lemma helperForProposition_4_2_9_factorialRatioTerm_eq_scaledChooseGeometricTerm
+lemma factorialRatioTerm_eq_scaledChooseGeometricTerm
     (r x : ℝ) (m n : ℕ) :
     ((Nat.factorial (n + m) : ℝ) /
         ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *
@@ -309,7 +309,7 @@ lemma helperForProposition_4_2_9_tsum_targetTerm_eq_scaledClosedForm
         (fun n : ℕ => (r⁻¹) ^ m * ((Nat.choose (n + m) m : ℝ) * (x / r) ^ n)) := by
     funext n
     exact
-      helperForProposition_4_2_9_factorialRatioTerm_eq_scaledChooseGeometricTerm
+      factorialRatioTerm_eq_scaledChooseGeometricTerm
         r x m n
   calc
     (∑' n : ℕ,
@@ -347,7 +347,7 @@ lemma helperForProposition_4_2_9_summable_abs_targetTerm
           x ^ n * (r⁻¹) ^ (n + m)|) =
         (fun n : ℕ => |(r⁻¹) ^ m * ((Nat.choose (n + m) m : ℝ) * (x / r) ^ n)|) := by
     funext n
-    rw [helperForProposition_4_2_9_factorialRatioTerm_eq_scaledChooseGeometricTerm r x m n]
+    rw [factorialRatioTerm_eq_scaledChooseGeometricTerm r x m n]
   rw [hAbsRewrite]
   have hNorm :
       Summable

@@ -38,20 +38,20 @@ variable {E : Type u} {ι : Type v}
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [Finite ι] [Nonempty ι]
 
-recall effective_domain
-recall finite_domain
-recall is_convex_function
-recall subdifferential
-recall strongDualSubdifferential
-recall strongDualSubdifferential_eq_image_subdifferential
-recall directional_derivative
-recall support_function
-recall isClosed_subdifferential
-recall subdifferential_bounded_at_interior_point
-recall subdifferential_nonempty_at_interior_point
-recall directional_derivative_eq_support_function_subdifferential_at_interior_point
-recall directional_derivative_iSup_eq_iSup_active_indices
-recall eq_of_supportFunction_eq_forall_evalPoint
+#check effective_domain
+#check finite_domain
+#check is_convex_function
+#check subdifferential
+#check strongDualSubdifferential
+#check strongDualSubdifferential_eq_image_subdifferential
+#check directional_derivative
+#check support_function
+#check isClosed_subdifferential
+#check subdifferential_bounded_at_interior_point
+#check subdifferential_nonempty_at_interior_point
+#check directional_derivative_eq_support_function_subdifferential_at_interior_point
+#check directional_derivative_iSup_eq_iSup_active_indices
+#check eq_of_supportFunction_eq_forall_evalPoint
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
 /-- Helper for Theorem 3.22: the pointwise supremum of a finite family of functions that never

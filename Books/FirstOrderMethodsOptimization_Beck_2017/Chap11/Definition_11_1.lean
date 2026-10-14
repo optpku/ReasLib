@@ -12,6 +12,6 @@ The primitive data here is only the finite family `f : Fin m → E → α`; the 
 and the minimization reformulation are already owned upstream with the exact interface needed for
 Definition 11.1. This file therefore recalls those declarations directly instead of keeping a
 parallel Chapter 11 alias. -/
-recall finite_sum_objective
-recall finite_sum_objective_apply
-recall isMinOn_finite_sum_objective_iff
+#check finite_sum_objective
+#check finite_sum_objective_apply
+#check isMinOn_finite_sum_objective_iff

@@ -21,9 +21,9 @@ instead of introducing a parallel wrapper. The literal textbook wording omits th
 `x ∉ subdifferential_domain f`, then the subdifferential is empty and hence bounded. The file keeps
 that necessary hypothesis explicit in the proposition statement and records the omission only here
 in comments. -/
-recall effective_domain
-recall subdifferential_domain
-recall strongDualSubdifferential
+#check effective_domain
+#check subdifferential_domain
+#check strongDualSubdifferential
 
 /-- Helper for Proposition 3.9: membership in `∂ₛ f(x)` can be checked on `effective_domain f`
 through the owner-level subgradient inequality. -/

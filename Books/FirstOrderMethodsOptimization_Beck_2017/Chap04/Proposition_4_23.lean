@@ -31,11 +31,11 @@ its owner-form biconjugation companion. The first theorem reuses the chapter own
 `conjugate_function_add_eq_infimal_convolution`, while the companion theorem below is the thin
 proper/closed/convex owner view on the summed function and therefore uses the repository theorem
 `biconjugate_function_eq_self_of_proper_closed_convex`. -/
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall infimal_convolution
-recall conjugate_function
-recall biconjugate_function
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check infimal_convolution
+#check conjugate_function
+#check biconjugate_function
 
 /-- Helper for Proposition 4.23: a convex real-valued perturbation on the whole space becomes
 lower semicontinuous after coercion to `EReal`. -/

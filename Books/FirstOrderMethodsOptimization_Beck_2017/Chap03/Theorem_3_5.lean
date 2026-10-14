@@ -22,9 +22,9 @@ properness hypotheses are split according to the two source conclusions: part (1
 uses `∀ y ∈ effective_domain f, f y ≠ ⊥`, `is_convex_function f`, `IsCompact X`, and
 `X ⊆ interior (effective_domain f)`. In both cases, `effective_domain f` is derived rather than
 kept as a primitive public binder. -/
-recall effective_domain
-recall is_convex_function
-recall strongDualSubdifferential
+#check effective_domain
+#check is_convex_function
+#check strongDualSubdifferential
 
 open Metric
 

@@ -1,31 +1,32 @@
-import Mathlib
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01
+module
 
-open Filter Topology
-open scoped Matrix
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.Fin.Basic
+public import Mathlib.Order.Interval.Set.Basic
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01
+public import ReasLib.Analysis.OneVariable.Darboux
+
 open scoped BigOperators
-open scoped Pointwise
+
+@[expose] public section
 
 section Chap05
 section Section02
 
-/-- A three-point partition of `[a, c]` with an interior point `b`. -/
-lemma intervalPartition_three_points {a b c : ℝ} (hab : a < b) (hbc : b < c) :
-    ∃ P : IntervalPartition a c, b ∈ Set.range P.points := by
-  classical
-  let P : IntervalPartition a c :=
-    { n := 2
-      points := ![a, b, c]
-      mono := by
-        refine (Fin.strictMono_iff_lt_succ (f := ![a, b, c])).2 ?_
-        intro i
-        fin_cases i <;> simp [hab, hbc]
-      left_eq := by simp
-      right_eq := by simp }
-  refine ⟨P, ?_⟩
-  · refine ⟨1, by simp [P]⟩
+/- A three-point partition of `[a, c]` with an interior point `b`. -/
+#check (intervalPartition_three_points : {a b c : ℝ} → (hab : a < b) → (hbc : b < c) → ∃ P : IntervalPartition a c, b ∈ Set.range P.points)
 
 /-- Any partition of `[a, c]` admits a refinement that includes `b`. -/
 lemma intervalPartition_refine_with_point {a b c : ℝ} (hab : a < b) (hbc : b < c)

@@ -1,6 +1,8 @@
 module
 
-import ReasLib.Analysis.Convex.Set
+public import ReasLib.Analysis.Convex.Set
+
+@[expose] public section
 
 universe u
 

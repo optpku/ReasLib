@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section Chap03
 section Section04

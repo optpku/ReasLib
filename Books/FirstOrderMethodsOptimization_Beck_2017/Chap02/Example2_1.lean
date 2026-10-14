@@ -11,18 +11,18 @@ variable {E : Type u}
 /-
 Example 2.1: this item is a canonical recall of the chapter owners for indicator functions,
 their effective domains, real epigraphs, and proper extended-real-valued functions. -/
-recall extendedIndicator
+#check extendedIndicator
 
 /- The finite-value locus is the canonical owner `effective_domain`, and the textbook identity
 `dom(δ_C) = C` is already recorded by `effective_domain_extendedIndicator`. -/
-recall effective_domain
-recall effective_domain_extendedIndicator
-recall mem_effective_domain_extendedIndicator
+#check effective_domain
+#check effective_domain_extendedIndicator
+#check mem_effective_domain_extendedIndicator
 
 /- The real-epigraph owner for extended-real-valued functions is the chapter declaration
 `realEpigraph`. -/
-recall realEpigraph
-recall mem_realEpigraph
+#check realEpigraph
+#check mem_realEpigraph
 
 -- Proof sketch: unfold the displayed real-epigraph set and `effective_domain`; if `f x ≤ y` with
 -- `y : ℝ`, then
@@ -35,4 +35,4 @@ theorem mem_effective_domain_of_mem_realEpigraph {f : E → EReal} {x : E} {y : 
   exact lt_of_le_of_lt (mem_realEpigraph.mp h) (EReal.coe_lt_top y)
 
 /- Proper extended-real-valued functions are already owned upstream in Definition 2.5. -/
-recall IsProperExtendedRealFunction
+#check IsProperExtendedRealFunction

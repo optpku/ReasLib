@@ -7,4 +7,4 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap12.Theorem_12_2
 Chapter 12 owner theorem `dual_based_proximal_gradient_strong_duality_with_dual_attainment`.
 The equality companion itself is now owned by `Theorem_12_2`, so this file reuses that canonical
 chapter theorem directly rather than keeping a parallel local projection wrapper. -/
-recall dual_based_proximal_gradient_problem_strong_duality
+#check dual_based_proximal_gradient_problem_strong_duality

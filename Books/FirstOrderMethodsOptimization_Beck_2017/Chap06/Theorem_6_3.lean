@@ -19,10 +19,10 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
 
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall proximal_objective
-recall mem_proximal_mapping_iff
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check proximal_objective
+#check mem_proximal_mapping_iff
 
 /- Theorem 6.3 is `source-facing` for the chapter's proximal-operator API. The domain is convex
 analysis for extended-real-valued functions on a proper real inner product space. The owner

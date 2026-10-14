@@ -543,19 +543,23 @@ private structure IterateState (X' E' : Type*) where
   z : E'
   y1 : E'
 
+namespace IterateState
+
+/-- An ADMM state comprising the primal point `x`, the auxiliary point `z`, and the scaled dual iterate `y₁`. -/
+def ofComponents (x : X) (z : E) (y1 : E) : IterateState X E :=
+  ⟨x, z, y1⟩
+
+end IterateState
+
 private def initialState (x0 : X) (z0 y10 : E) : IterateState X E :=
-  { x := x0
-    z := z0
-    y1 := y10 }
+  IterateState.ofComponents x0 z0 y10
 
 private def stateUpdate
     (ρ : PosReal) (A : X →L[ℝ] E) (b : E)
     (state : IterateState X E) : IterateState X E :=
   let xNext := admm_linear_composite_v2_x_update ρ A state.z state.y1 state.x
   let zNext := admm_linear_composite_shifted_l1_z_update ρ A b xNext state.y1
-  { x := xNext
-    z := zNext
-    y1 := admm_multiplier_update ρ A (-LinearMap.id) 0 state.y1 xNext zNext }
+  IterateState.ofComponents xNext zNext (admm_multiplier_update ρ A (-LinearMap.id) 0 state.y1 xNext zNext)
 
 private def iterateState
     (ρ : PosReal) (A : X →L[ℝ] E) (b : E)

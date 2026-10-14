@@ -29,7 +29,7 @@ Primitive data are only the iterate families `u`, `y`, `w`, `t` together with th
 `f`, `g₁`, `g₂`. The step clauses and acceleration formulas are derived API from the Chapter 12.4
 owner, so this file should reuse that owner directly instead of maintaining a parallel local
 trajectory class. -/
-recall IsFastDualProximalGradientPrimalTrajectory
+#check IsFastDualProximalGradientPrimalTrajectory
 
 section
 

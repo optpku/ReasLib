@@ -32,12 +32,12 @@ requires `IsProperExtendedRealFunction f`: if `f ≡ ⊥`, then `∂ (conjugate_
 while the primal argmax/image set is nonempty. Lower semicontinuity and convexity are still needed
 there to identify `f**` with `f`. -/
 
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall conjugate_function
-recall IsMaxOn
-recall IsMinOn
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check subdifferential
+#check conjugate_function
+#check IsMaxOn
+#check IsMinOn
 
 /-- Helper for Theorem 4.12: `y ∈ ∂ f(x)` is equivalent to `y` maximizing
 `y' ↦ y' x - f*(y')` on the whole dual space. -/

@@ -15,6 +15,6 @@ dimension the owner equivalence identifying `E` with that bidual is `Module.eval
 
 /- The forward map of `Module.evalEquiv ℝ E` is the canonical bidual evaluation map
 `Module.Dual.eval ℝ E`. -/
-recall Module.Dual.eval_apply
+#check Module.Dual.eval_apply
 
 end

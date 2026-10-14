@@ -17,5 +17,5 @@ This item therefore introduces no new owner-level data, wrapper, or chapter-loca
 proximal-gradient mapping `prox_gradient_mapping`, whose core owner is `gradient_mapping` with
 residual formula `G_L^{f,g}(x) = L • (x - T_L^{f,g}(x))`. The auxiliary update
 `T_L^{f,g}` is already owned upstream by `prox_grad_operator`. -/
-recall gradient_mapping
-recall prox_gradient_mapping
+#check gradient_mapping
+#check prox_gradient_mapping

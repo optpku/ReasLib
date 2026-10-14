@@ -23,7 +23,7 @@ is the real-valued strong-dual subdifferential `subdifferentialAt` from Theorem 
 keeps only the composition rule for that owner set-valued map and does not introduce any parallel
 wrapper or auxiliary packaged notion.
 -/
-recall subdifferentialAt
+#check subdifferentialAt
 
 /-- Helper for Theorem 3.21: a real-valued convex function on all of `E` remains convex after
 coercion to `EReal`. -/

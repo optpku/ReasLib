@@ -1,5 +1,10 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap03.section07_part1
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Analysis2_Tao_2022.Chap03.section07_part1
+
+@[expose] public section
 
 section Chap03
 section Section07

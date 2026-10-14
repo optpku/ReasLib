@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+public import Mathlib.MeasureTheory.Measure.IntegralCharFun
+
+@[expose] public section
 
 section Chap05
 section Section05

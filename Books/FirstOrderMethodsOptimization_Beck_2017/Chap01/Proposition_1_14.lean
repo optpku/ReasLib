@@ -4,4 +4,4 @@ import Mathlib
 
 /- Proposition 1.14: the transpose operation on matrices is involutive, so transposing twice
 returns the original matrix. -/
-recall Matrix.transpose_transpose
+#check Matrix.transpose_transpose

@@ -26,7 +26,7 @@ spectrum. -/
 -- `ℓ₂` quadratic owner itself is already Proposition 5.1's specialization
 -- `quadratic_affine_function_on_lp (2 : ENNReal)`.
 
-recall quadratic_affine_function_on_lp
+#check quadratic_affine_function_on_lp
 
 -- Semantic recall: local precedent `hessian_max_eigenvalue` and mathlib's
 -- `Matrix.IsHermitian.eigenvalues₀_antitone` use the canonical descending Hermitian spectrum, so

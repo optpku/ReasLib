@@ -1,6 +1,12 @@
-import Mathlib
+module
 
-open scoped BigOperators
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Data.Nat.Factorial.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 section Chap00
 section Section03
@@ -47,8 +53,6 @@ theorem pow_two_pred_le_factorial : ∀ n : ℕ, 2 ^ (n - 1) ≤ Nat.factorial n
   | succ n =>
       simpa [Nat.succ_sub_one] using pow_two_le_factorial_succ n
 
-/-- Example 0.3.8: For any real `c ≠ 1` and any natural number `n`, the finite geometric
-sum satisfies `1 + c + c^2 + ⋯ + c^n = (1 - c^(n+1)) / (1 - c)`. -/
 -- Helper lemma: flip signs in the standard geometric sum closed form.
 lemma rewrite_neg_ratio (c : ℝ) (m : ℕ) :
     (c ^ m - 1) / (c - 1) = (1 - c ^ m) / (1 - c) := by
@@ -60,6 +64,8 @@ lemma rewrite_neg_ratio (c : ℝ) (m : ℕ) :
     field_simp [h1, h2]
     ring
 
+/-- Example 0.3.8: For any real `c ≠ 1` and any natural number `n`, the finite geometric
+sum satisfies `1 + c + c^2 + ⋯ + c^n = (1 - c^(n+1)) / (1 - c)`. -/
 theorem geometric_sum_closed_form {c : ℝ} (hc : c ≠ 1) (n : ℕ) :
     (Finset.sum (Finset.range (n + 1)) fun i => c ^ i) = (1 - c ^ (n + 1)) / (1 - c) := by
   calc
@@ -102,3 +108,5 @@ theorem principle_of_strong_induction (P : ℕ → Prop) (h₁ : P 1)
 
 end Section03
 end Chap00
+
+end

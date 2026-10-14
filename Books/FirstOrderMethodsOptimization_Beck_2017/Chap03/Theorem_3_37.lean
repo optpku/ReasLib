@@ -18,13 +18,13 @@ Definition 3.20, the strict/weak feasible-set owners
 multiplier predicate from Theorem 3.36. This file therefore keeps the textbook KKT wording only
 as a thin specialization of `IsFritzJohnMultiplier f g xstar 1 lambda`, instead of
 reintroducing parallel existential wrappers for strict feasibility or KKT data. -/
-recall subdifferentialAt
-recall strict_inequality_feasible_set
-recall strict_inequality_feasible_set_subset_inequality_feasible_set
-recall inequality_feasible_set
-recall slaters_condition
-recall IsFritzJohnMultiplier
-recall exists_fritz_john_multipliers_of_isMinOn
+#check subdifferentialAt
+#check strict_inequality_feasible_set
+#check strict_inequality_feasible_set_subset_inequality_feasible_set
+#check inequality_feasible_set
+#check slaters_condition
+#check IsFritzJohnMultiplier
+#check exists_fritz_john_multipliers_of_isMinOn
 
 section KKTContext
 
@@ -84,9 +84,9 @@ section ConvexProblemContext
 variable [FiniteDimensional ℝ E]
 variable {m : ℕ} (f : E → ℝ) (g : Fin m → E → ℝ) (xstar : E)
 
-recall mem_subdifferential
-recall is_subgradient_at_coe_iff
-recall strongDualSubdifferential_eq_image_subdifferential
+#check mem_subdifferential
+#check is_subgradient_at_coe_iff
+#check strongDualSubdifferential_eq_image_subdifferential
 
 /-- Helper for Theorem 3.37: pointwise witnesses for a `Fin n`-indexed family of sets assemble
 into the corresponding finite Minkowski sum. -/

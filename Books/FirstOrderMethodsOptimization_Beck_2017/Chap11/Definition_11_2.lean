@@ -20,4 +20,4 @@ proximal-gradient section. -/
 /- Definition 11.2: the proximal gradient model
 `min_{x ∈ E} f(x) + g(x)` is the same composite objective owner
 `composite_model_objective` used earlier for the pointwise sum `F(x) = f(x) + g(x)`. -/
-recall composite_model_objective
+#check composite_model_objective

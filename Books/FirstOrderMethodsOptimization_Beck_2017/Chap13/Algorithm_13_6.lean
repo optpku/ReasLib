@@ -150,18 +150,6 @@ theorem toIsStrictVertexSublevelInitialPoint
       -- Step 4 always outputs strictly positive simplex coordinates.
       (mem_positiveOrthant_iff).2 h.step4.final_weights_pos }
 
-/-- An Algorithm 13.6 initialization canonically yields Assumption 13.18 for the final output
-`(x⁰, v⁰)`. This is the chapter-level `bridge/view` from the procedural initialization data to the
-source-facing strict-vertex-sublevel owner. -/
-instance instIsStrictVertexSublevelInitialPoint
-    [algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0] :
-    IsStrictVertexSublevelInitialPoint (polytope_quadratic_objective Q b) a x0 v0 :=
-  -- Reuse the canonical bridge theorem as the instance payload.
-  toIsStrictVertexSublevelInitialPoint
-    (Q := Q) (b := b) (a := a) (p := p)
-    (xTilde0 := xTilde0) (x0 := x0) (vTilde0 := vTilde0) (v0 := v0)
-    (inferInstance)
-
 set_option linter.unusedVariables false in
 /-- In Algorithm 13.6, the final output has objective value strictly below every vertex value. -/
 theorem objective_lt_vertex

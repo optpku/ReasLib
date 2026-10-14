@@ -1,4 +1,3 @@
-import Mathlib
 import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
 import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03
 import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01

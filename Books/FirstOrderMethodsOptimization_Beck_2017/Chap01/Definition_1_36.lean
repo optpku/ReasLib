@@ -15,7 +15,7 @@ variable [∀ i, NormedAddCommGroup (E i)]
 /- Definition 1.36: the composite `l_p` norm on a finite Cartesian product of normed vector
 spaces is the canonical `PiLp` construction, i.e. the `L^p` norm on the `WithLp` copy of the
 finite product. -/
-recall PiLp.norm_eq_sum
+#check PiLp.norm_eq_sum
 
 -- Proof sketch: apply `PiLp.norm_eq_sum` to the element `WithLp.toLp (ENNReal.ofReal p) u`, then
 -- simplify the exponent `((ENNReal.ofReal p).toReal)` to `p` using `ENNReal.toReal_ofReal` under

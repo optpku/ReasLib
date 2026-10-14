@@ -16,8 +16,8 @@ by the canonical type of real linear maps `E →ₗ[ℝ] V`. -/
 
 /- The source-facing predicate `IsLinearMap ℝ f` converts to the owner object `E →ₗ[ℝ] V` via
 `IsLinearMap.mk'`, and every real linear map induces that predicate via `LinearMap.isLinear`. -/
-recall IsLinearMap.mk'
-recall LinearMap.isLinear
+#check IsLinearMap.mk'
+#check LinearMap.isLinear
 
 -- Proof sketch: for the forward direction, expand preservation of a binary linear combination
 -- using `IsLinearMap.map_add` together with `IsLinearMap.map_smul`. For the reverse direction,

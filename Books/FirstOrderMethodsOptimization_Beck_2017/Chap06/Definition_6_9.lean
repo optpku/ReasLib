@@ -8,4 +8,4 @@ canonical infimal convolution `infimal_convolution f g`. This file is therefore 
 only at the source-text level: it recalls that established surface rather than introducing a
 second public owner or a notation-specific evaluation API.
 -/
-recall infimal_convolution
+#check infimal_convolution

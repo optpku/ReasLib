@@ -19,9 +19,9 @@ to `f` and `C`. The owner abstractions in this domain are the chapter declaratio
 `C`". The identification with the canonical owner expression `f + δ_C` is derived `bridge/view`
 API only: it needs the extra hypothesis that `f` never takes the value `⊥` on `Cᶜ`, because
 `x + ⊤ = ⊤` in `EReal` fails exactly at `x = ⊥`. -/
-recall extendedIndicator
-recall realEpigraph
-recall is_convex_function
+#check extendedIndicator
+#check realEpigraph
+#check is_convex_function
 
 section
 

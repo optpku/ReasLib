@@ -1,4 +1,15 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Compactness.Compact
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section Chap01
 section Section05

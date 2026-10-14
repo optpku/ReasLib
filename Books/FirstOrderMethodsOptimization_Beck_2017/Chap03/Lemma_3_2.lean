@@ -27,10 +27,10 @@ source-facing bridge. -/
 -- Semantic recall check: mathlib has related one-variable convex derivative lemmas such as
 -- `bddBelow_slope_lt_of_mem_interior`, but this item is a project-specific extended-real
 -- directional-derivative statement, so the chapter API remains the correct owner surface here.
-recall effective_domain
-recall finite_domain
-recall is_convex_function
-recall directional_derivative
+#check effective_domain
+#check finite_domain
+#check is_convex_function
+#check directional_derivative
 
 -- Proof sketch: for `y ∈ effective_domain f`, restrict `f` to the segment from `x` to `y`.
 -- Convexity gives

@@ -54,7 +54,7 @@ theorem f_proper
   effective_domain_nonempty := h.f_effective_domain_nonempty
 
 /-- Under Assumption 14.6, the smooth term `f` is proper. -/
-instance instIsProperExtendedRealFunctionOfIsAlternatingMinimizationCompositeModel
+instance instIsProperExtendedRealFunction
     (h : IsAlternatingMinimizationCompositeModel f g) :
     IsProperExtendedRealFunction f :=
   h.f_proper

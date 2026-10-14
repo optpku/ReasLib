@@ -27,8 +27,8 @@ evaluation formulas directly, rather than keep a parallel Chapter 12 alias. -/
 
 /- Definition 12.14: the dual block proximal-gradient primal objective is exactly the Chapter 10
 composite objective specialized to the Chapter 8 finite-sum term. -/
-recall composite_model_objective
-recall finite_sum_objective
+#check composite_model_objective
+#check finite_sum_objective
 
 /- In source-facing form, Definition 12.14 is the specialization
 `fun f g ↦ composite_model_objective f (finite_sum_objective g)`. -/

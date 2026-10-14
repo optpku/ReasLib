@@ -17,10 +17,10 @@ function. The `core/canonical` owners are already present upstream: `conjugate_f
 Definition 4.1 for Fenchel conjugacy and `dualNorm` from Chapter 1 for the dual norm. The only
 primitive data here are therefore the quadratic norm objective and its dual quadratic value; the
 proposition is the source-facing bridge between those owner declarations. -/
-recall conjugate_function
-recall conjugate_function_apply
-recall dualNorm
-recall exists_dualNorm_eq_apply
+#check conjugate_function
+#check conjugate_function_apply
+#check dualNorm
+#check exists_dualNorm_eq_apply
 
 /-- Helper for Proposition 4.22: each Fenchel objective value for
 `x ↦ (1 / 2) * ‖x‖²` is bounded above by `(1 / 2) * ‖y‖_*²`. -/
@@ -125,7 +125,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 inner-product-space arguments usually consume the textbook primal surface `f∗`. The theorem below
 is therefore a `bridge/view` companion obtained by evaluating the source theorem along the Riesz
 map `toDualMap ℝ E`. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 /-- Primal-space companion to Proposition 4.22: on a finite-dimensional real inner product space,
 the Fenchel conjugate of `x ↦ (1 / 2) * ‖x‖ ^ 2`, viewed through `toDualMap ℝ E`, is again

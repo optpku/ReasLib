@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.Real.Pi.Leibniz
+import Mathlib.Analysis.PSeries
 import Analysis2_Tao_2022.Chap04.section07_part1
 
 section Chap04
@@ -100,7 +102,7 @@ theorem real_cos_eq_zero_iff_div_firstPositiveSineZero_half_integer (x : ℝ) :
 
 /-- Helper for Proposition 4.7.11: the Leibniz series gives `π / 4` for
 the conditional summation filter on `ℕ`. -/
-lemma helperForProposition_4_7_11_hasSum_alternating_inv_odd_pi_div_four_conditional :
+lemma hasSum_alternating_inv_odd_pi_div_four_conditional :
     HasSum (fun n : ℕ => (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ))) (Real.pi / 4)
       (SummationFilter.conditional ℕ) := by
   rw [HasSum, SummationFilter.conditional_filter_eq_map_range, Filter.tendsto_map'_iff]
@@ -108,13 +110,13 @@ lemma helperForProposition_4_7_11_hasSum_alternating_inv_odd_pi_div_four_conditi
 
 /-- Helper for Proposition 4.7.11: the conditionally summed Leibniz identity
 for `firstPositiveSineZero` (hence for `π`). -/
-lemma helperForProposition_4_7_11_firstPositiveSineZero_eq_four_mul_conditional_tsum :
+lemma firstPositiveSineZero_eq_four_mul_conditional_tsum_alternating_inv_odd :
     firstPositiveSineZero =
       4 * ∑'[SummationFilter.conditional ℕ] n : ℕ, (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ)) := by
   have htsum :
       (∑'[SummationFilter.conditional ℕ] n : ℕ,
         (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ))) = Real.pi / 4 :=
-    helperForProposition_4_7_11_hasSum_alternating_inv_odd_pi_div_four_conditional.tsum_eq
+    hasSum_alternating_inv_odd_pi_div_four_conditional.tsum_eq
   calc
     firstPositiveSineZero = Real.pi := helperForTheorem_4_7_7_firstPositiveSineZero_eq_pi
     _ = 4 * (Real.pi / 4) := by ring
@@ -191,7 +193,7 @@ lemma helperForProposition_4_7_11_four_mul_tsum_alternating_inv_odd_eq_zero :
 
 /-- Helper for Proposition 4.7.11: the unconditional-series equality would
 force `firstPositiveSineZero = 0`. -/
-lemma helperForProposition_4_7_11_eq_four_mul_tsum_implies_firstPositiveSineZero_eq_zero
+lemma firstPositiveSineZero_eq_zero_of_eq_four_mul_tsum_alternating_inv_odd
     (hmain : firstPositiveSineZero =
       4 * ∑' n : ℕ, (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ))) :
     firstPositiveSineZero = 0 := by
@@ -228,11 +230,11 @@ lemma helperForProposition_4_7_11_bounds_conjunction :
 /-- Helper for Proposition 4.7.11: under unconditional `tsum`, the asserted
 Leibniz equality would force `firstPositiveSineZero = 0`, contradicting
 `firstPositiveSineZero = Real.pi`. -/
-lemma helperForProposition_4_7_11_not_firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd :
+lemma not_firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd :
     ¬ firstPositiveSineZero = 4 * ∑' n : ℕ, (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ)) := by
   intro hmain
   have hzero : firstPositiveSineZero = 0 :=
-    helperForProposition_4_7_11_eq_four_mul_tsum_implies_firstPositiveSineZero_eq_zero hmain
+    firstPositiveSineZero_eq_zero_of_eq_four_mul_tsum_alternating_inv_odd hmain
   have hpi : firstPositiveSineZero = Real.pi :=
     helperForTheorem_4_7_7_firstPositiveSineZero_eq_pi
   have hpi_zero : Real.pi = 0 := by
@@ -248,7 +250,7 @@ lemma helperForProposition_4_7_11_not_target_conjunction :
       4 - 4 / 3 < firstPositiveSineZero ∧ firstPositiveSineZero < 4) := by
   intro h
   exact
-    helperForProposition_4_7_11_not_firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd h.1
+    not_firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd h.1
 
 /-- Helper for Proposition 4.7.11: combining any witness of the main Leibniz
 equality with the proven numerical bounds yields a contradiction under
@@ -270,7 +272,7 @@ theorem firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd_and_bounds :
     firstPositiveSineZero =
       4 * ∑'[SummationFilter.conditional ℕ] n : ℕ, (((-1 : ℝ) ^ n) / (2 * n + 1 : ℝ)) ∧
     4 - 4 / 3 < firstPositiveSineZero ∧ firstPositiveSineZero < 4 := by
-  exact ⟨helperForProposition_4_7_11_firstPositiveSineZero_eq_four_mul_conditional_tsum,
+  exact ⟨firstPositiveSineZero_eq_four_mul_conditional_tsum_alternating_inv_odd,
     helperForProposition_4_7_11_bounds_conjunction⟩
 
 /-- Helper for Proposition 4.7.12: each summand in the scaled cosine series is continuous. -/

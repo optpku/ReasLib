@@ -21,15 +21,15 @@ owner. Domain sampling shows that the stronger chapter existence theorem is
 `subdifferential_nonempty_at_relativeInterior_point`; part (1) below is only its finite-dimensional
 interior specialization, while part (2) stays on the same owner/bridge surface.
 -/
-recall effective_domain
-recall is_convex_function
-recall subdifferential
-recall strongDualSubdifferential
-recall subdifferential_nonempty_at_relativeInterior_point
-recall convexOn_toReal_of_is_convex_function
-recall dualNorm
-recall dualNorm_eq_toContinuousLinearMap_norm
-recall exists_dualNorm_eq_apply
+#check effective_domain
+#check is_convex_function
+#check subdifferential
+#check strongDualSubdifferential
+#check subdifferential_nonempty_at_relativeInterior_point
+#check convexOn_toReal_of_is_convex_function
+#check dualNorm
+#check dualNorm_eq_toContinuousLinearMap_norm
+#check exists_dualNorm_eq_apply
 
 /-- Helper for Theorem 3.3: the Chapter 1 dual norm of the algebraic-dual view of a strong-dual
 vector agrees with its operator norm. -/

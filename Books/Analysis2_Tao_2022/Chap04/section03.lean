@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Complex.AbelLimit
+import Mathlib.Analysis.PSeries
 import Analysis2_Tao_2022.Chap04.section01
 
 open scoped BigOperators
@@ -277,7 +278,7 @@ lemma helperForLemma_4_3_1_notSummable_forwardDifference_of_explicitB :
 
 /-- Helper for Lemma 4.3.1: for the explicit constant-one and alternating-harmonic
 data, the weighted forward-difference series is not summable. -/
-lemma helperForLemma_4_3_1_notSummable_weightedForwardDifference_of_explicitData :
+lemma helperForLemma_4_3_1_notSummable_weightedForwardDiff_of_explicitData :
     let a : ℕ → ℝ := fun _ => 1
     let b : ℕ → ℝ := fun n => (-1 : ℝ) ^ n / (n + 1)
     ¬ Summable (fun n : ℕ => a (n + 1) * (b (n + 1) - b n)) := by
@@ -304,11 +305,11 @@ lemma helperForLemma_4_3_1_explicitDataWithConcreteLimits :
   · simpa [b] using helperForLemma_4_3_1_tendsto_alternatingHarmonic
   · simpa [a, b] using (summable_zero : Summable (fun _ : ℕ => (0 : ℝ)))
   · simpa [a, b] using
-      helperForLemma_4_3_1_notSummable_weightedForwardDifference_of_explicitData
+      helperForLemma_4_3_1_notSummable_weightedForwardDiff_of_explicitData
 
 /-- Helper for Lemma 4.3.1: for the explicit constant-one and alternating-harmonic data,
 the ordered partial sums of the weighted forward-difference series converge to `-1`. -/
-lemma helperForLemma_4_3_1_explicitWeightedForwardDifference_partialSums_tendsto :
+lemma helperForLemma_4_3_1_explicitWeightedForwardDiff_partialSums_tendsto :
     let a : ℕ → ℝ := fun _ => 1
     let b : ℕ → ℝ := fun n => (-1 : ℝ) ^ n / (n + 1)
     Filter.Tendsto
@@ -357,11 +358,11 @@ lemma helperForLemma_4_3_1_existsOrderedPartialSumsLimitWithoutSummable :
         Filter.atTop
         (nhds (-1 : ℝ)) := by
     simpa [a, b] using
-      helperForLemma_4_3_1_explicitWeightedForwardDifference_partialSums_tendsto
+      helperForLemma_4_3_1_explicitWeightedForwardDiff_partialSums_tendsto
   have hNotSummableRaw :
       ¬ Summable (fun n : ℕ => a (n + 1) * (b (n + 1) - b n)) := by
     simpa [a, b] using
-      helperForLemma_4_3_1_notSummable_weightedForwardDifference_of_explicitData
+      helperForLemma_4_3_1_notSummable_weightedForwardDiff_of_explicitData
   have hTendstoF :
       Filter.Tendsto (fun N : ℕ => ∑ n ∈ Finset.range N, f n) Filter.atTop (nhds (-1 : ℝ)) := by
     simpa [f] using hTendstoRaw
@@ -471,7 +472,7 @@ lemma helperForLemma_4_3_1_explicitDataRefutesConclusionAtConcreteLimits :
   have hnotForward :
       ¬ Summable (fun n : ℕ => a (n + 1) * (b (n + 1) - b n)) := by
     simpa [a, b] using
-      helperForLemma_4_3_1_notSummable_weightedForwardDifference_of_explicitData
+      helperForLemma_4_3_1_notSummable_weightedForwardDiff_of_explicitData
   exact hnotForward hConclusion.1
 
 /-- Helper for Lemma 4.3.1: for the explicit constant-one and alternating-harmonic
@@ -489,7 +490,7 @@ lemma helperForLemma_4_3_1_explicitForwardSummableImplicationFalse :
   have hnotForward :
       ¬ Summable (fun n : ℕ => a (n + 1) * (b (n + 1) - b n)) := by
     simpa [a, b] using
-      helperForLemma_4_3_1_notSummable_weightedForwardDifference_of_explicitData
+      helperForLemma_4_3_1_notSummable_weightedForwardDiff_of_explicitData
   exact hnotForward (hImp hconv)
 
 /-- Helper for Lemma 4.3.1: any universal proof of the textbook conclusion

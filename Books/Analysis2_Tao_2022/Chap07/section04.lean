@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
+
+@[expose] public section
 
 section Chap07
 section Section04
@@ -14,14 +18,13 @@ noncomputable def lebesgueMeasureOfSet (n : ℕ) :
     {E : Set (EuclideanSpace ℝ (Fin n)) // isLebesgueMeasurable n E} → ENNReal :=
   fun E => (MeasureTheory.volume.toOuterMeasure) E.1
 
-/-- The index of the last coordinate in `Fin n` when `n ≥ 1`. -/
-lemma lastCoordinateIndex_lt (n : ℕ) (hn : 1 ≤ n) : n - 1 < n := by
-  have hn0 : 0 < n := Nat.succ_le_iff.mp hn
-  exact Nat.sub_lt hn0 Nat.one_pos
+/- The index of the last coordinate in `Fin n` when `n ≥ 1`.
+(Source declaration: `lastCoordinateIndex_lt`.) -/
+#check (Nat.sub_one_lt : ∀ {n : ℕ}, n ≠ 0 → n - 1 < n)
 
 /-- The `Fin n` index corresponding to the last coordinate when `n ≥ 1`. -/
 def lastCoordinateIndex (n : ℕ) (hn : 1 ≤ n) : Fin n :=
-  ⟨n - 1, lastCoordinateIndex_lt n hn⟩
+  ⟨n - 1, Nat.sub_one_lt (Nat.ne_of_gt (Nat.succ_le_iff.mp hn))⟩
 
 /-- Helper for Lemma 7.2: continuity of the last-coordinate projection on `ℝ^n`. -/
 lemma helperForLemma_7_2_lastCoordinateProjectionContinuous (n : ℕ) (hn : 1 ≤ n) :
@@ -821,7 +824,7 @@ lemma helperForProposition_7_16_emptyInterior_from_dense_complement
 /-- Proposition 7.16: for
 `A := [0,1]^2 \ ℚ^2 = {x ∈ ℝ^2 : (∀ i, 0 ≤ x_i ≤ 1) ∧ (∃ i, x_i ∉ ℚ)}`,
 the set `A` is Lebesgue measurable, has Lebesgue measure `1`, and has empty interior. -/
-theorem unitSquare_diff_rationalPoints_isLebesgueMeasurable_volume_one_interior_empty :
+theorem unitSquare_diff_rationalPoints :
     let A : Set (EuclideanSpace ℝ (Fin 2)) :=
       {x | (∀ i : Fin 2, x i ∈ Set.Icc (0 : ℝ) 1)} \
         {x | ∀ i : Fin 2, x i ∈ Set.range (fun q : ℚ => (q : ℝ))}

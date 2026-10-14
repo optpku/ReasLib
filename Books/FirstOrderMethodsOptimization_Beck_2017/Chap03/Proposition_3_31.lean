@@ -20,9 +20,9 @@ on `Finset ℝ` and would erase sample multiplicities through `Finset.image`; a 
 companion is still useful for downstream reuse of the indexed notion.
 -/
 
-recall IsMinOn
-recall fermatWeberObjective
-recall fermatWeberObjective_one_apply_eq_sum_abs
+#check IsMinOn
+#check fermatWeberObjective
+#check fermatWeberObjective_one_apply_eq_sum_abs
 
 /-- A real number is a possible median of a finite real sample when at least half of the sample
 lies on each side of it, counted with multiplicity. -/

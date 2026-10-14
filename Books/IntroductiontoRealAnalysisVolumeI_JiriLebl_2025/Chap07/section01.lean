@@ -1,10 +1,19 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Tactic
 
 open scoped BigOperators RealInnerProductSpace
 
 universe u
 
-section Chap07
+@[expose] public section Chap07
 section Section01
 
 /-- Definition 7.1.1: A metric on a set `X` is a function
@@ -18,6 +27,21 @@ structure MetricAxioms (X : Type u) (d : X → X → ℝ) : Prop where
   eq_zero : ∀ x y, d x y = 0 ↔ x = y
   symm : ∀ x y, d x y = d y x
   triangle : ∀ x y z, d x z ≤ d x y + d y z
+
+namespace MetricAxioms
+
+/-- The metric axioms assembled from the four defining properties. -/
+def of (X : Type u) (d : X → X → ℝ)
+    (nonneg : ∀ x y, 0 ≤ d x y)
+    (eq_zero : ∀ x y, d x y = 0 ↔ x = y)
+    (symm : ∀ x y, d x y = d y x)
+    (triangle : ∀ x y z, d x z ≤ d x y + d y z) : MetricAxioms X d :=
+  { nonneg := nonneg
+    eq_zero := eq_zero
+    symm := symm
+    triangle := triangle }
+
+end MetricAxioms
 
 /-- A mathlib `MetricSpace` structure satisfies the book's metric axioms. -/
 lemma metricSpace_metricAxioms (X : Type u) [MetricSpace X] :

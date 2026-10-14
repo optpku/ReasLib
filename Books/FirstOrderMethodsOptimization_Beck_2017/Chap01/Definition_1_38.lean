@@ -16,6 +16,6 @@ norm formula `PiLp.norm_eq_of_L2`. -/
 #check (inferInstance : FiniteDimensional ℝ (PiLp (2 : ENNReal) E))
 
 /- The norm on the finite Cartesian product is the canonical `L²` norm formula. -/
-recall PiLp.norm_eq_of_L2
+#check PiLp.norm_eq_of_L2
 
 end

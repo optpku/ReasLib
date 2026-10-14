@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Tactic
 import Analysis2_Tao_2022.Chap01.section01_part1
 
 section Chap01

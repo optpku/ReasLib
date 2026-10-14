@@ -23,20 +23,20 @@ Definition 2.5, `is_convex_function` from Definition 2.6, `intrinsicInterior ℝ
 duality and attainment statements, reusing those owners directly instead of repeating parallel
 local copies. -/
 
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall mem_subdifferential
-recall subdifferential_nonempty_at_relativeInterior_point
-recall intrinsicInterior
-recall translatedEffectiveDomainZero_mem_interior
-recall fenchel_split_lagrangian
-recall fenchel_split_lagrangian_apply
-recall fenchel_dual_objective
-recall fenchel_dual_objective_eq_sInf_split_lagrangian
-recall fenchel_dual_problem_value
-recall fenchel_dual_problem_value_eq_sSup
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check subdifferential
+#check mem_subdifferential
+#check subdifferential_nonempty_at_relativeInterior_point
+#check intrinsicInterior
+#check translatedEffectiveDomainZero_mem_interior
+#check fenchel_split_lagrangian
+#check fenchel_split_lagrangian_apply
+#check fenchel_dual_objective
+#check fenchel_dual_objective_eq_sInf_split_lagrangian
+#check fenchel_dual_problem_value
+#check fenchel_dual_problem_value_eq_sSup
 
 /-- Helper for Theorem 4.6: the perturbation value function
 `d ↦ inf_u (f u + g (u + d))` whose value at `0` is the primal infimum. -/

@@ -22,10 +22,10 @@ statement instead of introducing a parallel public wrapper around the canonical 
 subtype `{i : ι // f i x = ⨆ j : ι, f j x}`. The source-facing theorem below uses the textbook
 proper/`effective_domain` assumptions, while the more general `finite_domain` formulation is kept
 as a reusable companion helper. -/
-recall has_directional_derivative_at
-recall directional_derivative
-recall effective_domain
-recall finite_domain
+#check has_directional_derivative_at
+#check directional_derivative
+#check effective_domain
+#check finite_domain
 
 -- Semantic recall note: no upstream mathlib theorem for this extended-real active-index max rule
 -- surfaced in semantic search. The source proof uses the convergence identity

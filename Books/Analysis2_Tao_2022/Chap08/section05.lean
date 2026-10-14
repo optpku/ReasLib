@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.Prod
+
+@[expose] public section
 
 open MeasureTheory
 

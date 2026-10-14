@@ -16,8 +16,8 @@ in this theorem lives on the topologized continuous-dual view. Owner-level conve
 in `convex_subdifferential`, so the only primitive
 data here is the canonical preimage of `subdifferential` along
 `StrongDual ℝ E → Module.Dual ℝ E`; membership lemmas are derived API. -/
-recall subdifferential
-recall convex_subdifferential
+#check subdifferential
+#check convex_subdifferential
 
 /-- The continuous-dual view of `subdifferential f x`, obtained by restricting the chapter's
 source-facing subdifferential along the canonical coercion `StrongDual ℝ E → Module.Dual ℝ E`. -/

@@ -44,8 +44,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 the conjugate and the dual norm already live upstream as `conjugate_function` and `dualNorm`, so
 the only primitive data local to this file are the specific model function
 `x ↦ √(α² + ‖x‖²)` and the source-facing conjugacy formula for that function. -/
-recall conjugate_function
-recall dualNorm
+#check conjugate_function
+#check dualNorm
 
 omit [FiniteDimensional ℝ E] in
 -- Proof sketch: factor `α²` out of the radical and use `α > 0` to rewrite `√(α²)` as `α`.

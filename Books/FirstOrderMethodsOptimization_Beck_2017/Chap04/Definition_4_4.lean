@@ -1,6 +1,10 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
+public import ReasLib.Analysis.Matrix.QuadraticAffine
+public import ReasLib.Analysis.Matrix.PosDef
+
+@[expose] public section
 
 open Matrix
 
@@ -8,52 +12,31 @@ universe u
 
 noncomputable section
 
-section
-
-variable {ι : Type u} [Fintype ι] [DecidableEq ι]
-
-local notation "E" => ι → ℝ
-
-/- Definition 4.4 is `source-facing`: it specializes the chapter owner
-`conjugate_function` to the explicit quadratic-affine map on a finite real product `ι → ℝ`,
-specializing to `ℝ^n` when `ι = Fin n`. The labeled entry packages the positive-definite
-max/attainment form of equation `(4.4.7)`, while the owner-level `sSup` formulas remain companion
-API. -/
-
--- Semantic recall: mathlib uses `Matrix.PosDef` for the source hypothesis `A ∈ 𝕊_{++}^n`, and
--- the chapter's source-facing max formulas are expressed via `IsGreatest` on the objective range.
-
-/-- The quadratic-affine function
-`x ↦ (1 / 2) xᵀ A x + bᵀ x + c` on a finite real product, specializing to `ℝ^n` for
+/- Definition 4.4: the quadratic-affine function
+`x ↦ (1 / 2) xᵀ A x + bᵀ x + c` on a finite real product, specializing to `ℝ^n` when
 `ι = Fin n`. -/
-def quadratic_affine_function (A : Matrix ι ι ℝ) (b : E) (c : ℝ) : E → ℝ :=
-  fun x ↦ (1 / 2 : ℝ) * dotProduct x (A *ᵥ x) + dotProduct b x + c
+#check (quadratic_affine_function : ∀ {ι : Type u} [Fintype ι],
+    Matrix ι ι ℝ → (ι → ℝ) → ℝ → (ι → ℝ) → ℝ)
 
-end
+/- Definition 4.4: evaluating `quadratic_affine_function A b c` at `x` gives
+`(1 / 2) xᵀ A x + bᵀ x + c`. -/
+#check (quadratic_affine_function_apply : ∀ {ι : Type u} [Fintype ι]
+    (A : Matrix ι ι ℝ) (b x : ι → ℝ) (c : ℝ),
+    quadratic_affine_function A b c x =
+      (1 / 2 : ℝ) * dotProduct x (A *ᵥ x) + dotProduct b x + c)
+
+/- Definition 4.4: rewriting the affine-minus-quadratic integrand gives the
+textbook objective from equation `(4.4.7)`. -/
+#check (quadraticAffineObjective_rewrite : ∀ {ι : Type u} [Fintype ι]
+    (A : Matrix ι ι ℝ) (b y x : ι → ℝ) (c : ℝ),
+    dotProduct y x - quadratic_affine_function A b c x =
+      (-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c)
 
 section
 
 variable {ι : Type u} [Fintype ι]
 
 local notation "E" => ι → ℝ
-
-/-- Evaluating `quadratic_affine_function A b c` at `x` gives
-`(1 / 2) xᵀ A x + bᵀ x + c`. -/
-@[simp] theorem quadratic_affine_function_apply (A : Matrix ι ι ℝ) (b x : E) (c : ℝ) :
-    quadratic_affine_function A b c x =
-      (1 / 2 : ℝ) * dotProduct x (A *ᵥ x) + dotProduct b x + c :=
-  by
-    classical
-    rfl
-
-/-- Helper for Definition 4.4: rewriting the affine-minus-quadratic integrand gives the
-textbook objective from equation `(4.4.7)`. -/
-lemma quadraticAffineObjective_rewrite (A : Matrix ι ι ℝ) (b y x : E) (c : ℝ) :
-    dotProduct y x - quadratic_affine_function A b c x =
-      (-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c := by
-  -- Expand the quadratic-affine term once, then regroup the linear pieces.
-  rw [quadratic_affine_function_apply, sub_dotProduct]
-  ring_nf
 
 /-- Helper for Definition 4.4: a Hermitian real matrix can be moved across the Euclidean
 dot product. -/

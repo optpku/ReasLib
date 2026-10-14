@@ -1,3 +1,4 @@
+import Mathlib.Data.Real.Sign
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -11,8 +12,8 @@ section
 conjugacy statements is `conjugate_function`, and the reusable scalar-facing `bridge/view` surface
 in this chapter is its primal notation `f∗`. There is no additional primitive data here beyond
 that source integrand; the conjugacy formula below is derived API for downstream reuse. -/
-recall conjugate_function_primal
-recall conjugate_function_primal_apply
+#check conjugate_function_primal
+#check conjugate_function_primal_apply
 
 -- Proof sketch: rewrite the objective as the equality case of Young's inequality for the
 -- Hölder-conjugate exponents `p` and `q`. The upper bound comes from `Real.young_inequality`,

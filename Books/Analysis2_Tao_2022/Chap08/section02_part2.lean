@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.MeasureTheory.Constructions.UnitInterval
+import Mathlib.MeasureTheory.Function.Egorov
 import Analysis2_Tao_2022.Chap08.section02_part1
 
 section Chap08
@@ -81,7 +82,7 @@ lemma helperForTheorem_8_3_complement_infinite
 /-- Helper for Theorem 8.3: negating the fixed-exponent Diophantine lower-bound is
 equivalent to saying that every positive constant is violated by some rational
 approximation. -/
-lemma helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational
+lemma not_diophantineExponent_iff_forall_pos
     {τ x : ℝ} :
     ¬ helperForTheorem_8_3_diophantineExponent τ x ↔
       ∀ c : ℝ, 0 < c →
@@ -128,7 +129,7 @@ lemma helperForTheorem_8_3_volume_complement_antitone_in_exponent
 
 /-- Helper for Theorem 8.3: if a fixed exponent `τ > 1` Diophantine lower bound holds
 Lebesgue-almost everywhere, then `IsDiophantineReal` also holds almost everywhere. -/
-lemma helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one
+lemma ae_isDiophantineReal_of_diophantineExponent_gt_one
     {τ : ℝ} (hτ : 1 < τ)
     (hae : ∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x) :
     ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x := by
@@ -137,12 +138,12 @@ lemma helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one
 
 /-- Helper for Theorem 8.3: an almost-everywhere fixed-exponent bound with `τ > 1`
 forces the complement of `IsDiophantineReal` to have Lebesgue measure zero. -/
-lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one
+lemma volume_not_isDiophantineReal_zero_of_diophantineExponent_gt_one
     {τ : ℝ} (hτ : 1 < τ)
     (hae : ∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x) :
     MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0 := by
   have haeDioph : ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x := by
-    exact helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one
+    exact ae_isDiophantineReal_of_diophantineExponent_gt_one
       (τ := τ) hτ hae
   simpa [MeasureTheory.ae_iff] using haeDioph
 
@@ -153,17 +154,17 @@ lemma helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair
     (hpair : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
       (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :
     ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x := by
-  exact helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one
+  exact ae_isDiophantineReal_of_diophantineExponent_gt_one
     (τ := τ) hτ hpair.2
 
 /-- Helper for Theorem 8.3: a full-measure fixed-exponent Diophantine pair with `τ > 1`
 forces the non-diophantine set to have measure zero. -/
-lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair
+lemma volume_not_isDiophantineReal_zero_of_full_measure_pair
     {τ : ℝ} (hτ : 1 < τ)
     (hpair : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
       (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :
     MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0 := by
-  exact helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one
+  exact volume_not_isDiophantineReal_zero_of_diophantineExponent_gt_one
     (τ := τ) hτ hpair.2
 
 /-- Helper for Theorem 8.3: at exponent `τ = 2`, the origin fails the fixed-exponent
@@ -200,7 +201,7 @@ lemma helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two
 
 /-- Helper for Theorem 8.3: a full-measure fixed-exponent pair at `τ = 2` forces
 the non-diophantine set to have Lebesgue measure zero. -/
-lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two
+lemma volume_not_isDiophantineReal_zero_of_full_measure_pair_two
     (hpair : MeasureTheory.volume
       {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧
         (∀ᵐ x : ℝ ∂MeasureTheory.volume,
@@ -208,7 +209,7 @@ lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pai
     MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0 := by
   have htwo : 1 < (2 : ℝ) := by
     norm_num
-  exact helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair
+  exact volume_not_isDiophantineReal_zero_of_full_measure_pair
     (τ := (2 : ℝ)) htwo hpair
 
 /-- Helper for Theorem 8.3: at `τ = 2`, a full-measure fixed-exponent pair yields
@@ -222,11 +223,11 @@ lemma helperForTheorem_8_3_consequences_of_full_measure_pair_two
       MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0 := by
   refine ⟨?_, ?_⟩
   · exact helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two hpair
-  · exact helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two hpair
+  · exact volume_not_isDiophantineReal_zero_of_full_measure_pair_two hpair
 
 /-- Helper for Theorem 8.3: any universal fixed-exponent full-measure claim for
 all `τ > 1` specializes to the case `τ = 2`. -/
-lemma helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim
+lemma full_measure_pair_two_of_universal_exponent_claim
     (hall :
       ∀ τ : ℝ, 1 < τ →
         MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
@@ -240,7 +241,7 @@ lemma helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_cla
 
 /-- Helper for Theorem 8.3: a universal fixed-exponent full-measure claim would
 imply `IsDiophantineReal` almost everywhere by specializing to `τ = 2`. -/
-lemma helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_claim
+lemma ae_isDiophantineReal_of_universal_exponent_claim
     (hall :
       ∀ τ : ℝ, 1 < τ →
         MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
@@ -250,12 +251,12 @@ lemma helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_clai
       MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧
         (∀ᵐ x : ℝ ∂MeasureTheory.volume,
           helperForTheorem_8_3_diophantineExponent (2 : ℝ) x) := by
-    exact helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim hall
+    exact full_measure_pair_two_of_universal_exponent_claim hall
   exact helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two hpair_two
 
 /-- Helper for Theorem 8.3: a universal fixed-exponent full-measure claim would
 force the non-diophantine set to have Lebesgue measure zero. -/
-lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_exponent_claim
+lemma volume_not_isDiophantineReal_zero_of_universal_exponent_claim
     (hall :
       ∀ τ : ℝ, 1 < τ →
         MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
@@ -265,8 +266,8 @@ lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_
       MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧
         (∀ᵐ x : ℝ ∂MeasureTheory.volume,
           helperForTheorem_8_3_diophantineExponent (2 : ℝ) x) := by
-    exact helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim hall
-  exact helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two hpair_two
+    exact full_measure_pair_two_of_universal_exponent_claim hall
+  exact volume_not_isDiophantineReal_zero_of_full_measure_pair_two hpair_two
 
 /-- Helper for Theorem 8.3: a universal fixed-exponent full-measure claim yields both
 almost-everywhere `IsDiophantineReal` and measure-zero non-diophantine complement. -/
@@ -281,7 +282,7 @@ lemma helperForTheorem_8_3_consequences_of_universal_fixed_exponent_claim
       MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧
         (∀ᵐ x : ℝ ∂MeasureTheory.volume,
           helperForTheorem_8_3_diophantineExponent (2 : ℝ) x) := by
-    exact helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim hall
+    exact full_measure_pair_two_of_universal_exponent_claim hall
   exact helperForTheorem_8_3_consequences_of_full_measure_pair_two hpair_two
 
 /-- Helper for Theorem 8.3: once the fixed-exponent complement has measure zero, one
@@ -295,7 +296,7 @@ lemma helperForTheorem_8_3_ae_consequences_of_volume_complement_zero
   have hae : ∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x := by
     exact helperForTheorem_8_3_ae_of_volume_complement_zero (τ := τ) hnull
   have haeDioph : ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x := by
-    exact helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one
+    exact ae_isDiophantineReal_of_diophantineExponent_gt_one
       (τ := τ) hτ hae
   exact ⟨hae, haeDioph⟩
 
@@ -314,7 +315,7 @@ lemma helperForTheorem_8_3_full_measure_pair_of_hτ_and_volume_complement_zero
 
 /-- Helper for Theorem 8.3: for a fixed exponent `τ > 1`, proving the theorem's
 target pair is equivalent to proving the null-complement statement. -/
-lemma helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_one
+lemma full_measure_pair_iff_volume_complement_zero
     {τ : ℝ} (hτ : 1 < τ) :
     (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
       (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ↔
@@ -329,7 +330,7 @@ lemma helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_on
 /-- Helper for Theorem 8.3: from a fixed exponent `τ > 1` null-complement statement,
 one obtains both the theorem's target full-measure pair and almost-everywhere
 `IsDiophantineReal`. -/
-lemma helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volume_complement_zero
+lemma target_pair_and_ae_isDiophantineReal_of_null_complement
     {τ : ℝ} (hτ : 1 < τ)
     (hnull : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0) :
     (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
@@ -348,7 +349,7 @@ lemma helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volum
 /-- Helper for Theorem 8.3: for `τ > 1`, augmenting the theorem's target pair with the
 derived almost-everywhere `IsDiophantineReal` consequence is equivalent to the target
 pair itself. -/
-lemma helperForTheorem_8_3_target_pair_iff_target_pair_and_ae_isDiophantineReal
+lemma target_pair_iff_target_pair_and_ae_isDiophantineReal
     {τ : ℝ} (hτ : 1 < τ) :
     (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧
       (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ↔
@@ -376,13 +377,13 @@ lemma helperForTheorem_8_3_consequences_of_target_pair
   refine ⟨?_, ?_⟩
   · exact helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair
       (τ := τ) hτ hpair
-  · exact helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair
+  · exact volume_not_isDiophantineReal_zero_of_full_measure_pair
       (τ := τ) hτ hpair
 
 /-- Helper for Theorem 8.3: a nonrational real has a uniform positive lower bound for
 `|x - p/q|` against all integers `p` and all positive denominators `q ≤ N`; with
 `τ ≥ 0`, this yields a bound of the form `c / q^τ`. -/
-lemma helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat
+lemma positive_lower_bound_for_denominators_nonrat
     {τ x : ℝ} (hτ : 0 ≤ τ)
     (hx_nonrat : x ∉ Set.range ((↑) : ℚ → ℝ))
     (N : ℕ) :
@@ -446,12 +447,12 @@ lemma helperForTheorem_8_3_liouvilleWith_of_not_diophantineExponent_nonrat
       ∀ c : ℝ, 0 < c →
         ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧
           |x - (p : ℝ) / (q : ℝ)| < c / (q : ℝ) ^ τ :=
-    (helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational
+    (not_diophantineExponent_iff_forall_pos
       (τ := τ) (x := x)).1 hnot
   refine ⟨1, ?_⟩
   refine Filter.frequently_atTop.2 ?_
   intro N
-  rcases helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat
+  rcases positive_lower_bound_for_denominators_nonrat
       (τ := τ) (x := x) hτ hx_nonrat N with ⟨cN, hcN, hboundN⟩
   let c : ℝ := min (cN / 2) 1
   have hcN_half_pos : 0 < cN / 2 := by linarith
@@ -879,7 +880,7 @@ lemma helperForProposition_8_8_tsum_of_pointwise_limits_eq_zero :
 (i) for every `n`, the series `∑_{m=1}^∞ f(n,m)` converges;
 (ii) for every `m`, the limit `lim_{n→∞} f(n,m)` exists;
 (iii) nevertheless, the limit of row sums is not equal to the sum of pointwise limits. -/
-theorem proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series :
+theorem prop_8_8_exists_noncommuting_limit_and_series :
     ∃ f : ℕ × ℕ → NNReal,
       (∃ C : NNReal, ∀ n m : ℕ, f (n, m) ≤ C) ∧
       (∀ n : ℕ, Summable (fun m : ℕ => (f (n, m + 1) : ℝ))) ∧

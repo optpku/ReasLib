@@ -19,8 +19,8 @@ version below is only a coordinate rewrite of the same condition using the owner
 `f(x) = max_i (a_i^T x + b_i)` on `ℝ^n`, the vector-side subdifferential at `x` is exactly the
 set of convex combinations of the active slope vectors `a_i`, equivalently the image of the active
 face of the standard simplex under the barycentric combination map. -/
-recall isMinOn_univ_iff_zero_mem_subdifferentialAt
-recall subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace
+#check isMinOn_univ_iff_zero_mem_subdifferentialAt
+#check subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace
 
 -- Proof sketch: a point `x` is a global minimizer exactly when the zero vector belongs to the
 -- vector-side subdifferential of the max-affine objective at `x`. Then specialize the recalled

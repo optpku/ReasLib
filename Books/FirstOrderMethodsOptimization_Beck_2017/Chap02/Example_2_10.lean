@@ -11,7 +11,7 @@ section
 /- Example 2.10 is bridge-only: the intrinsic statement is the chapter owner theorem
 `support_function_unit_simplex_eq_coordinate_max`, which already identifies the support function
 of the unit simplex with the coordinate supremum `⨆ i, (y i : EReal)`. -/
-recall support_function_unit_simplex_eq_coordinate_max
+#check support_function_unit_simplex_eq_coordinate_max
 
 variable {n : ℕ} [Nonempty (Fin n)] (y : Fin n → ℝ)
 

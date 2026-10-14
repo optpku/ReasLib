@@ -27,7 +27,7 @@ canonical mirror-descent step and the projected-subgradient minimization on the 
 -/
 
 /- Chapter 5 already owns the gradient identity `∇ (fun y ↦ ‖y‖² / 2) x = x`. -/
-recall gradient_half_squared_norm_div_two
+#check gradient_half_squared_norm_div_two
 
 -- Proof sketch: rewrite the linearized Euclidean objective
 -- `mirror_descent_update_objective ω₂ x g t` by evaluating the owner with

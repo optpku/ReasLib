@@ -11,4 +11,4 @@ import Mathlib.Tactic.Recall
 
 The Chapter 12 item adds no new source-facing data or bridge construction, so the correct public
 surface is the direct recall of `exists_deriv_eq_slope`. -/
-recall exists_deriv_eq_slope
+#check exists_deriv_eq_slope

@@ -35,10 +35,10 @@ source data is the properness of `f`, the properness and convexity of `g`, the q
 and the corresponding local or global optimality statement for the composite problem
 `fun x ↦ f x + g x`.
 -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall is_stationary_point
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check is_stationary_point
 
 -- Semantic recall: `lean_leansearch` surfaced only generic `IsLocalMin` calculus lemmas, so this
 -- item stays on the project owners `IsProperExtendedRealFunction` and `is_stationary_point`.

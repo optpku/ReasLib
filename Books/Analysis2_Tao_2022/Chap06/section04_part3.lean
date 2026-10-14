@@ -1,5 +1,17 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap06.section04_part2
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Mul
+public import Mathlib.Analysis.Calculus.FDeriv.Prod
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.Prod
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.BigOperators.Pi
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Analysis2_Tao_2022.Chap06.section04_part2
+
+@[expose] public section
 
 section Chap06
 section Section04
@@ -138,7 +150,7 @@ theorem helperForProposition_6_11_witnessForm_linearMap_comp
 
 /-- Helper for Proposition 6.11: `UniqueDiffWithinAt` gives pointwise
 canonicity of within-derivative witnesses for `fun x => T (f x)` at `x0`. -/
-theorem helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt
+theorem pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -155,7 +167,7 @@ theorem helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWi
 /-- Helper for Proposition 6.11: under `UniqueDiffWithinAt`, the selected
 within derivative of `fun x => T (f x)` is
 `(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)`. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt
+theorem fderivWithin_linearMap_comp_of_uniqueDiffWithinAt
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -188,7 +200,7 @@ theorem helperForProposition_6_11_pairResult_of_uniqueDiffWithinAt
       helperForProposition_6_11_differentiableWithinAt_linearMap_comp
         (hf := hf) (T := T)
   · exact
-      helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt
+      fderivWithin_linearMap_comp_of_uniqueDiffWithinAt
         (hf := hf) (T := T) hUnique
 
 /-- Helper for Proposition 6.11: a dependency-closed provable variant of the
@@ -241,7 +253,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity
 
 /-- Helper for Proposition 6.11: a zero within-derivative witness for `f` at
 `x0` induces a zero within-derivative witness for `fun x => T (f x)`. -/
-theorem helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero
+theorem hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -271,7 +283,7 @@ theorem helperForProposition_6_11_fderivWithin_eq_zero_of_hasFDerivWithinAt_zero
 /-- Helper for Proposition 6.11: if `f` has zero within-derivative witness at
 `x0`, then the selected within derivative of `fun x => T (f x)` at `(E, x0)`
 is zero. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero
+theorem fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -284,14 +296,14 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDer
   have hZeroComp :
       HasFDerivWithinAt (fun x => T (f x))
         (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m)) E x0 :=
-    helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero
+    hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero
       (hZeroF := hZeroF) (T := T)
   simp [fderivWithin, hZeroComp]
 
 /-- Helper for Proposition 6.11: if `f` has zero within-derivative witness at
 `x0`, then the selected within derivative of `fun x => T (f x)` matches
 `(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)`. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero
+theorem fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -304,7 +316,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithin
       (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0) := by
   have hLhs : fderivWithin ℝ (fun x => T (f x)) E x0 = 0 := by
     exact
-      helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero
+      fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero
         (hZeroF := hZeroF) (T := T)
   have hRhs :
       (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0) = 0 := by
@@ -319,7 +331,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithin
 either `f` has zero within-derivative witness at `x0` or within-derivative
 witnesses for `fun x => T (f x)` are pointwise canonical, then the selected
 within derivative identity follows. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity
+theorem fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -337,7 +349,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_
       (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0) := by
   rcases hZeroOrCanonicity with hZeroF | hCanonicity
   · exact
-      helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero
+      fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero
         (hZeroF := hZeroF) (T := T)
   · exact
       helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity
@@ -346,7 +358,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_
 /-- Helper for Proposition 6.11: in the non-`UniqueDiffWithinAt` branch, the
 zero-derivative or point-canonicity alternatives imply the full conclusion
 pair. -/
-theorem helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity
+theorem pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -368,12 +380,12 @@ theorem helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCan
       helperForProposition_6_11_differentiableWithinAt_linearMap_comp
         (hf := hf) (T := T)
   · exact
-      helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity
+      fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity
         (hf := hf) (T := T) hZeroOrCanonicity
 
 /-- Helper for Proposition 6.11: negating the zero-derivative-or-point-
 canonicity alternative yields both residual negations. -/
-theorem helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity
+theorem not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -401,7 +413,7 @@ theorem helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCan
 /-- Helper for Proposition 6.11: in the residual branch, once pointwise
 canonicity of within-derivative witnesses for `fun x => T (f x)` is supplied,
 the selected within-derivative identity follows immediately. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointCanonicity
+theorem fderivWithin_linearMap_comp_residual_of_pointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -422,7 +434,7 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointC
 /-- Helper for Proposition 6.11: both the selected within derivative and the
 chain-rule candidate provide valid within-derivative witnesses for
 `fun x => T (f x)` at `(E, x0)`. -/
-theorem helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp
+theorem selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -520,7 +532,7 @@ theorem helperForProposition_6_11_residualWitnessData_noncanonical_branch
         HasFDerivWithinAt (fun x => T (f x)) L2 E x0 ∧
         L1 ≠ L2 := by
   rcases
-      helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp
+      selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp
         (hf := hf) (T := T) with ⟨hSelected, hCandidate⟩
   refine ⟨hSelected, hCandidate, ?_⟩
   exact
@@ -531,7 +543,7 @@ theorem helperForProposition_6_11_residualWitnessData_noncanonical_branch
 within-derivative witness distinct from the chain-rule candidate
 `(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)` for
 `fun x => T (f x)` at `(E, x0)`. -/
-theorem helperForProposition_6_11_existsWitnessNeChainRuleCandidate_of_notPointCanonicity
+theorem existsWitnessNeChainRuleCandidate_of_notPointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -587,7 +599,7 @@ theorem helperForProposition_6_11_false_of_pointCanonicity_and_unequalWitnesses
 /-- Helper for Proposition 6.11: once canonicity is available for within-
 derivative witnesses of `fun x => T (f x)` at `(E, x0)`, the selected
 within derivative equals the chain-rule candidate witness. -/
-theorem helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity
+theorem selectedEq_chainRuleCandidate_of_pointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -611,7 +623,7 @@ theorem helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonici
 /-- Helper for Proposition 6.11: a residual non-canonicity hypothesis is
 incompatible with any asserted pointwise canonicity of within-derivative
 witnesses for `fun x => T (f x)` at `(E, x0)`. -/
-theorem helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicity
+theorem false_of_notPointCanonicity_and_pointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -633,7 +645,7 @@ theorem helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicit
 /-- Helper for Proposition 6.11: if the selected within derivative and the
 chain-rule candidate are both valid witnesses, then any supplied pointwise
 canonicity identifies them. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity
+theorem fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}
@@ -652,13 +664,13 @@ theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandida
     fderivWithin ℝ (fun x => T (f x)) E x0 =
       (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0) := by
   exact
-    helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity
+    selectedEq_chainRuleCandidate_of_pointCanonicity
       (T := T) hSelectedAndCandidate.1 hSelectedAndCandidate.2 hCanonicity
 
 /-- Helper for Proposition 6.11: in the non-`UniqueDiffWithinAt` workflow, once
 pointwise canonicity is supplied for `fun x => T (f x)` at `(E, x0)`, the
 within-derivative identity follows. -/
-theorem helperForProposition_6_11_fderivWithin_linearMap_comp_residual_noncanonical_branch
+theorem fderivWithin_linearMap_comp_residual_noncanonical_branch
     {k n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin k))}
     {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}

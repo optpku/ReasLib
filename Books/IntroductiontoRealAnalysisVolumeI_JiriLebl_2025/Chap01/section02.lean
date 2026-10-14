@@ -1,8 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.CompleteField
+public import Mathlib.Data.Real.Sqrt
 
 universe u v
 
-section Chap01
+@[expose] public section Chap01
 section Section02
 
 /-- Theorem 1.2.1: There exists an ordered field `ℝ` with the least-upper-bound
@@ -22,14 +25,12 @@ theorem real_exists_complete_ordered_field :
     refine ⟨sSup E, isLUB_csSup hE hEb⟩
   · exact Rat.cast_injective
 
-/-- Any two ordered fields with the least-upper-bound property that contain
-the rationals are isomorphic as ordered fields. -/
-theorem real_unique_complete_ordered_field
-    (R : Type u) [Field R] [ConditionallyCompleteLinearOrder R] [IsStrictOrderedRing R]
-    (S : Type v) [Field S] [ConditionallyCompleteLinearOrder S] [IsStrictOrderedRing S] :
-    Nonempty (R ≃+* S) := by
-  classical
-  refine ⟨(LinearOrderedField.inducedOrderRingIso R S).toRingEquiv⟩
+/- Theorem 1.2.1: any two ordered fields with the least-upper-bound property that
+contain the rationals are isomorphic as ordered fields. -/
+#check (ConditionallyCompleteLinearOrderedField.inducedOrderRingIso :
+    ∀ (R : Type u) (S : Type v) [Field R] [ConditionallyCompleteLinearOrder R]
+    [IsStrictOrderedRing R] [Field S] [ConditionallyCompleteLinearOrder S]
+    [IsStrictOrderedRing S], R ≃+*o S)
 
 /-- Proposition 1.2.2: If a real number `x` satisfies `x ≤ ε` for every `ε > 0`,
 then `x ≤ 0`. -/

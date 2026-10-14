@@ -14,7 +14,7 @@ only the hinge-loss integrand as primitive data, states the conjugacy formula in
 canonical primal-space notation, and provides the dual-space `toDualMap ℝ ℝ` specialization as a
 thin bridge companion. -/
 
-recall conjugate_function_primal_apply
+#check conjugate_function_primal_apply
 
 /-- The hinge-loss example `x ↦ max (1 - x, 0)`, viewed as an `EReal`-valued function. -/
 def hinge_loss : ℝ → EReal :=

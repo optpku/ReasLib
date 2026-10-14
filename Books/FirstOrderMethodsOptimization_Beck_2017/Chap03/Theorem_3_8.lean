@@ -22,10 +22,10 @@ existence statement rather than a parallel owner-level wrapper theorem. Within C
 reusable owner-level companion is the finite-domain interior formulation; the textbook
 proper/effective-domain statement is a thin bridge obtained from
 `finite_domain_eq_effective_domain`. -/
-recall is_convex_function
-recall has_directional_derivative_at
-recall finite_domain
-recall effective_domain
+#check is_convex_function
+#check has_directional_derivative_at
+#check finite_domain
+#check effective_domain
 
 -- Proof sketch: restrict `f` to the affine line `t ↦ x + t • d`, obtaining a convex
 -- extended-real-valued function on `ℝ`. Since `x` lies in the interior of `finite_domain f`,

@@ -27,7 +27,7 @@ derived bridge from `prox[extendedIndicator C]` to the singleton metric projecti
 
 /- Example 6.61 (1): for a convex set `C`, the half squared distance function
 `x ↦ (1 / 2) d_C(x)^2 = (infDist x C)^2 / 2` is globally `1`-smooth. -/
-recall half_sq_infDist_is_l_smooth
+#check half_sq_infDist_is_l_smooth
 
 -- Proof sketch: combine the indicator/projection identification
 -- `prox_extendedIndicator_eq_projection_mapping` with the singleton projection theorem
@@ -46,6 +46,6 @@ theorem prox_extendedIndicator_eq_singleton_metricProjection
 `x ↦ (1 / 2) d_C(x)^2` is `x - P_C(x)`, where the chapter's source-facing proximal notation
 identifies `prox_{δ_C}(x)` with the same singleton by
 `prox_extendedIndicator_eq_singleton_metricProjection`. -/
-recall gradient_half_sq_infDist_eq_sub_metricProjection
+#check gradient_half_sq_infDist_eq_sub_metricProjection
 
 end

@@ -23,8 +23,8 @@ the Euclidean Fenchel conjugate on `ℝ^n` are already `quadratic_affine_functio
 `EuclideanSpace ℝ (Fin n)` owner surface instead of introducing local identity-matrix instance
 plumbing or a choice-built pseudoinverse wrapper. -/
 
-recall quadratic_affine_function
-recall conjugate_function_primal
+#check quadratic_affine_function
+#check conjugate_function_primal
 
 /-- The affine set `b + Range(A)` appearing in the conjugate formula for a convex quadratic. -/
 def quadratic_affine_range

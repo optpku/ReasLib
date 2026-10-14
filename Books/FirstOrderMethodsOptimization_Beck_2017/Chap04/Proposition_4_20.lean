@@ -54,8 +54,8 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall conjugate_function
-recall dualNorm
+#check conjugate_function
+#check dualNorm
 
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Proposition 4.20: scaling by `1 / α` identifies the closed ball of radius `α`

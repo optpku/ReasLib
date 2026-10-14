@@ -412,7 +412,7 @@ source-facing smoothness statement as a `bridge/view`, reusing that earlier owne
 canonical coordinate-forgetting map `WithLp.ofLp` and `EReal.toReal` instead of introducing a
 parallel local copy of log-sum-exp. -/
 
-recall log_sum_exp_function
+#check log_sum_exp_function
 
 -- Proof sketch: compute the Hessian of `fun x : E ↦ (log_sum_exp_function x.ofLp).toReal` as
 -- `diag(w) - w wᵀ`, where `w_i = exp (x_i) / ∑ j, exp (x_j)`. For every direction `d`, the

@@ -22,7 +22,7 @@ nonexpansiveness of `metricProjection` as the key Lipschitz input, and Definitio
 `is_l_smooth_on` as a derived Chapter 5 bridge. The primitive data are only the set `C` and its
 nonempty/closed/convex hypotheses; the gradient field is derived from the owner theorem rather
 than stored through a parallel local wrapper. -/
-recall hasGradientAt_half_sq_infDist
+#check hasGradientAt_half_sq_infDist
 
 section
 

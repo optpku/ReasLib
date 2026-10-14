@@ -28,7 +28,7 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [Nontrivial E]
 
 /- Proposition 12.7 (1): the diagonal duplication operator `𝒜(z) = (z, …, z)` satisfies
 `‖𝒜‖² = p`. -/
-recall dual_block_duplication_opNorm_sq
+#check dual_block_duplication_opNorm_sq
 
 end Proposition127Part1
 

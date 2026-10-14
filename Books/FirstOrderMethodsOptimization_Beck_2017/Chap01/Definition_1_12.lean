@@ -1,6 +1,8 @@
 module
 
-import ReasLib.Analysis.Convex.Segment
+public import ReasLib.Analysis.Convex.Segment
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

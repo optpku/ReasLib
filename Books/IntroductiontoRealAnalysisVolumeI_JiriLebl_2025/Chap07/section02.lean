@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Analysis.Normed.Group.Uniform
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 section Chap07
 section Section02

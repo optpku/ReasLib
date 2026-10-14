@@ -22,8 +22,8 @@ Riesz functional `-toDual ℝ E (∇ (fun y ↦ (f y).toReal) x)`, viewed in the
 derived `bridge/view`, not primitive public data here. This file keeps only that source-facing
 predicate and its atomic owner-style specification theorem, with no parallel wrapper around the
 upstream owners. -/
-recall is_differentiable_at
-recall subdifferential
+#check is_differentiable_at
+#check subdifferential
 
 /-- Definition 3.17: the stationarity condition for the composite objective `f + g` says that
 `f` is differentiable at `x` in the sense of Definition 3.10 and the continuous-dual vector

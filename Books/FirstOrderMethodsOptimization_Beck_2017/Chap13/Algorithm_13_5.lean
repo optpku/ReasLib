@@ -283,7 +283,7 @@ private lemma clipped_quadratic_ratio_isMinOn_unit_interval
 Chapter 13 exact-line-search set on the segment from `xᵏ` to the chosen vertex `a_{i_k}`. This
 is the `bridge/view` from the explicit quadratic ratio to the owner
 `conditional_gradient_exact_line_search_stepsizes`. -/
-theorem polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes
+theorem polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes
     {Q : positiveDefiniteMatrices n} {b : E} {a : Fin l → E} {xk : E} {i : Fin l}
     (hderiv :
       polytope_quadratic_conditional_gradient_directional_derivative Q b a xk i < 0) :
@@ -383,7 +383,7 @@ theorem polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search
     rw [hτ_eq, hs_eq]
     exact hcompare_ereal
 
-private theorem polytope_quadratic_exact_line_search_ratio_nonneg_of_neg_directional_derivative
+private theorem polytope_quadratic_exact_line_search_ratio_nonneg
     {Q : positiveDefiniteMatrices n} {b : E} {a : Fin l → E}
     {xk : polytope_quadratic_feasible_set a} {i : Fin l}
     (hderiv :
@@ -436,7 +436,7 @@ theorem polytope_quadratic_conditional_gradient_update_mem_feasible_set
       1
   have ht_nonneg : 0 ≤ t := by
     exact le_min
-      (polytope_quadratic_exact_line_search_ratio_nonneg_of_neg_directional_derivative hderiv)
+      (polytope_quadratic_exact_line_search_ratio_nonneg hderiv)
       zero_le_one
   have ht_le_one : t ≤ 1 := min_le_right _ _
   have hxk : (xk : E) ∈ polytope_quadratic_feasible_set a := xk.2
@@ -543,7 +543,7 @@ minimizing vertex index `i_k`, with either the stopping certificate
 /-- If the chosen minimizing vertex index satisfies the stopping test
 `⟪dᵏ, ∇ f_q(xᵏ)⟫ ≥ 0`, then the stationary branch `xᵏ⁺¹ = xᵏ` is an admissible Algorithm 13.5
 one-step outcome. -/
-theorem self_polytope_quadratic_conditional_gradient_one_step_of_nonneg_directional_derivative
+theorem polytope_quadratic_conditional_gradient_stop_one_step
     {Q : positiveDefiniteMatrices n} {b : E} {a : Fin l → E}
     {xk : polytope_quadratic_feasible_set a} {i : Fin l}
     (hi :

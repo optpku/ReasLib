@@ -22,7 +22,7 @@ to `EuclideanSpace ℝ (Fin n)` together with the textbook reading of `x ↦ ‖
 The explicit piecewise formula is therefore derived API via `huber_function_apply`, and the
 Chapter 10 item itself is only the Euclidean specialization of the existing Chapter 6 bridge, so
 the main entry here should be direct reuse of that theorem rather than a parallel local alias. -/
-recall huber_function
+#check huber_function
 
 /- Definition 10.53: on `ℝ^n`, the real-valued Moreau envelope of the Euclidean norm agrees
 with the canonical Huber function `H[μ]`. This is exactly the Chapter 6 bridge theorem specialized

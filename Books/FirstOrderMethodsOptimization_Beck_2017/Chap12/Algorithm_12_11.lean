@@ -35,11 +35,21 @@ private structure OneDimensionalTotalVariationFDPGState (n : ℕ) where
   wCur : EuclideanSpace ℝ (Fin (n - 1))
   tCur : ℝ
 
+namespace OneDimensionalTotalVariationFDPGState
+
+/-- Constructs the one-dimensional TV FDPG iteration state from its dual iterate,
+extrapolated iterate, and momentum value. -/
+def ofComponents (yCur : EuclideanSpace ℝ (Fin (n - 1)))
+    (wCur : EuclideanSpace ℝ (Fin (n - 1))) (tCur : ℝ) :
+    OneDimensionalTotalVariationFDPGState n :=
+  ⟨yCur, wCur, tCur⟩
+
+end OneDimensionalTotalVariationFDPGState
+
 private def one_dimensional_total_variation_fdpg_initial_state
     (y0 : EuclideanSpace ℝ (Fin (n - 1))) : OneDimensionalTotalVariationFDPGState n :=
-  { yCur := y0
-    wCur := y0
-    tCur := fista_momentum_sequence 0 }
+  OneDimensionalTotalVariationFDPGState.ofComponents n y0 y0
+    (fista_momentum_sequence 0)
 
 private def one_dimensional_total_variation_fdpg_state_update
     (d : EuclideanSpace ℝ (Fin n)) (lam : PosReal) (k : ℕ)
@@ -48,9 +58,9 @@ private def one_dimensional_total_variation_fdpg_state_update
   let u := one_dimensional_total_variation_dpg_primal_point n d state.wCur
   let yNext := one_dimensional_total_variation_dpg_dual_update n lam u state.wCur
   let tNext := fista_momentum_sequence (k + 1)
-  { yCur := yNext
-    wCur := yNext + ((fista_momentum_sequence k - 1) / tNext) • (yNext - state.yCur)
-    tCur := tNext }
+  OneDimensionalTotalVariationFDPGState.ofComponents n yNext
+    (yNext + ((fista_momentum_sequence k - 1) / tNext) • (yNext - state.yCur))
+    tNext
 
 private def one_dimensional_total_variation_fdpg_state
     (d : EuclideanSpace ℝ (Fin n)) (lam : PosReal)

@@ -14,12 +14,12 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E] {f : E → EReal}
 inclusion `effective_domain f ⊆ subdifferential_domain f`. This file keeps the source wording
 "there exists a subgradient" and rewrites it through the owner set `subdifferential f x`,
 equivalently membership in the owner domain `subdifferential_domain f`. -/
-recall effective_domain
-recall is_convex_function
-recall subdifferential
-recall subdifferential_domain
-recall mem_subdifferential_domain
-recall is_convex_function_of_subdifferentiable_on_convex_effective_domain
+#check effective_domain
+#check is_convex_function
+#check subdifferential
+#check subdifferential_domain
+#check mem_subdifferential_domain
+#check is_convex_function_of_subdifferentiable_on_convex_effective_domain
 
 -- Proof sketch: to prove convexity, fix `x, y ∈ effective_domain f` and `t ∈ [0, 1]`, and set
 -- `z = t • x + (1 - t) • y`. The convexity hypothesis on `effective_domain f` gives

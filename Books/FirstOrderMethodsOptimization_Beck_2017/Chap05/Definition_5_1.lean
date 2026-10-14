@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Comp
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

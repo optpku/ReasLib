@@ -1,28 +1,15 @@
-import Mathlib
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.Matrix.Diag
 
-namespace Matrix
+@[expose] public section
 
-/-- Definition 7.17: a real `m × n` matrix is generalized diagonal if every entry outside the
-main diagonal vanishes. -/
-def IsGeneralizedDiag {m n : ℕ} (X : Matrix (Fin m) (Fin n) ℝ) : Prop :=
-  ∀ i : Fin m, ∀ j : Fin n, (i : ℕ) ≠ (j : ℕ) → X i j = 0
+/- Definition 7.17: a real `m × n` matrix is generalized diagonal when every entry outside the
+main diagonal vanishes, and a square real matrix is generalized diagonal exactly when it is
+diagonal in the standard mathlib sense. -/
+#check (Matrix.IsGeneralizedDiag : ∀ {m n : ℕ}, Matrix (Fin m) (Fin n) ℝ → Prop)
 
--- Proof sketch: when the matrix is square, `Matrix.IsDiag` is defined by the same off-diagonal
--- vanishing condition. For `Fin n` indices, `i ≠ j` is equivalent to `(i : ℕ) ≠ (j : ℕ)`.
-/-- A square real matrix is generalized diagonal exactly when it is diagonal in the standard
-mathlib sense. -/
-theorem isGeneralizedDiag_iff_isDiag {n : ℕ} (X : Matrix (Fin n) (Fin n) ℝ) :
-    X.IsGeneralizedDiag ↔ X.IsDiag := by
-  -- Unfold both predicates so each direction compares the same off-diagonal vanishing condition.
-  unfold IsGeneralizedDiag IsDiag
-  constructor
-  · intro h i j hij
-    -- Convert inequality of `Fin` indices into inequality of their natural-number values.
-    exact h i j (Fin.val_injective.ne_iff.mpr hij)
-  · intro h i j hij
-    -- Convert inequality of values back to inequality of `Fin` indices before using `IsDiag`.
-    exact h (i := i) (j := j) (Fin.val_injective.ne_iff.mp hij)
-
-end Matrix
+/- Definition 7.17: a square real matrix is generalized diagonal exactly when it is diagonal in
+the standard mathlib sense. -/
+#check (Matrix.isGeneralizedDiag_iff_isDiag : ∀ {n : ℕ} (X : Matrix (Fin n) (Fin n) ℝ),
+  X.IsGeneralizedDiag ↔ X.IsDiag)

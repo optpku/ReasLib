@@ -20,8 +20,8 @@ declarations are `value_function` and the derived antitonicity theorem
 `E = EuclideanSpace ℝ (Fin n)` and to the matrix linear map `A.toEuclideanLin`. The source writes
 the affine constraint as `A *ᵥ x = b + t`, while the owner uses `A x + c = t`, so the faithful
 specialization here is obtained by taking `c = -b`. -/
-recall value_function
-recall value_function_antitone_u
+#check value_function
+#check value_function_antitone_u
 
 /-- Lemma 3.3: the perturbation value function is monotone with respect to relaxing the
 coordinatewise inequality bounds, equivalently antitone in the bound parameter itself. In the

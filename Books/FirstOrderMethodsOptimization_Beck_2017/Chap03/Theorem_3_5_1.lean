@@ -8,4 +8,4 @@ Theorem 3.5.1 is a `core/canonical` recall item in convex geometry. The owner no
 `intrinsicInterior ℝ`, and the exact owner theorem for the source statement is
 `Set.Nonempty.intrinsicInterior`.
 -/
-recall Set.Nonempty.intrinsicInterior
+#check Set.Nonempty.intrinsicInterior

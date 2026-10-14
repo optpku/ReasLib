@@ -1,4 +1,7 @@
-import Mathlib
+module
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+
+@[expose] public section
 
 open Filter Topology
 
@@ -303,7 +306,7 @@ lemma cauchySeq_of_tendsto {x : ℕ → ℝ} {l : ℝ}
     simpa [two_mul, add_comm, add_left_comm, add_assoc] using this
   exact lt_of_le_of_lt htri hsum
 
-private lemma inclusion_Ioo_Icc_subset {a b : ℝ} :
+lemma inclusion_Ioo_Icc_subset {a b : ℝ} :
     Set.Ioo a b ⊆ Set.Icc a b := by
   intro x hx
   exact ⟨(le_of_lt hx.1), (le_of_lt hx.2)⟩

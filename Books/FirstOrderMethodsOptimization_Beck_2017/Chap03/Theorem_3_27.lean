@@ -16,9 +16,9 @@ continuous-dual bridge `strongDualSubdifferential`, together with mathlib's owne
 `LipschitzOnWith`. The textbook hypothesis is the pointwise norm bound
 `∀ g ∈ ∂ₛ f(x), ‖g‖ ≤ L`; the closed-ball reformulation is kept only as a thin companion bridge
 for metric-owner API. -/
-recall effective_domain
-recall is_convex_function
-recall strongDualSubdifferential
+#check effective_domain
+#check is_convex_function
+#check strongDualSubdifferential
 
 end
 

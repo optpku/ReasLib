@@ -24,11 +24,11 @@ variable {m d : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
-recall fermatWeberObjective
-recall euclideanSubdifferentialAt
-recall euclidean_subdifferentialAt_affine_l2_norm_eq_piecewise
-recall subdifferentialAt_const_mul_eq_smul_subdifferentialAt
-recall subdifferential_finset_sum_eq_sum_subdifferential_of_nonempty_iInter_relativeInterior
+#check fermatWeberObjective
+#check euclideanSubdifferentialAt
+#check euclidean_subdifferentialAt_affine_l2_norm_eq_piecewise
+#check subdifferentialAt_const_mul_eq_smul_subdifferentialAt
+#check subdifferential_finset_sum_eq_sum_subdifferential_of_nonempty_iInter_relativeInterior
 
 /-- Helper for Proposition 3.32: transport the owner-side nonnegative scalar rule from
 `subdifferentialAt` to the Euclidean subdifferential bridge. -/

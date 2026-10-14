@@ -28,9 +28,9 @@ local notation "Em" => EuclideanSpace ℝ (Fin m)
 local notation "En" => EuclideanSpace ℝ (Fin n)
 local notation "𝕊" => symmetricMatrices n
 
-recall euclideanSubdifferentialAt
-recall subdifferential_precompose_affineMap_subset
-recall symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue
+#check euclideanSubdifferentialAt
+#check subdifferential_precompose_affineMap_subset
+#check symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue
 
 private noncomputable def affineSymmetricMatrixLinear (A : Fin m → 𝕊) : Em →ₗ[ℝ] 𝕊 where
   toFun x := ∑ i, x i • A i

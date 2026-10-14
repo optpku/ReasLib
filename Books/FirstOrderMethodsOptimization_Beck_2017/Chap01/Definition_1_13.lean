@@ -1,6 +1,9 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.InnerProductSpace.Halfspace
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 universe u
 
@@ -10,21 +13,14 @@ open scoped RealInnerProductSpace
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
-variable (a : E) (b : ℝ)
 
-/-- Definition 1.13: the half-space with normal vector `a` and offset `b`. -/
-noncomputable def halfSpace : Set E :=
-  (innerSL ℝ a) ⁻¹' Set.Iic b
+/- Definition 1.13: the half-space with normal vector `a` and offset `b` is the sublevel
+set `{x | ⟪a, x⟫ ≤ b}`. -/
+#check (halfSpace : E → ℝ → Set E)
 
-/- Definition 1.13: the textbook half-space with normal vector `a` and offset `b` is the
-sublevel set of the canonical continuous linear functional `innerSL ℝ a`. -/
-#check (halfSpace a b : Set E)
-
--- Proof sketch: unfold membership in `halfSpace a b`.
-/-- A point lies in `halfSpace a b` exactly when its inner product with `a` is at most `b`. -/
-theorem mem_halfSpace_iff {a x : E} {b : ℝ} :
-    x ∈ halfSpace a b ↔ ⟪a, x⟫ ≤ b := by
-  simp [halfSpace]
+/- Definition 1.13: a point lies in the half-space `halfSpace a b` exactly when its inner
+product with `a` is at most `b`. -/
+#check (mem_halfSpace_iff : ∀ {a x : E} {b : ℝ}, x ∈ halfSpace a b ↔ ⟪a, x⟫ ≤ b)
 
 section
 
@@ -42,7 +38,7 @@ noncomputable def coordinateHalfSpace (a : ι → ℝ) (b : ℝ) : Set (ι → �
 `dotProduct a x ≤ b`. -/
 @[simp] theorem mem_coordinateHalfSpace_iff (a x : ι → ℝ) (b : ℝ) :
     x ∈ coordinateHalfSpace a b ↔ dotProduct a x ≤ b := by
-  change inner ℝ (toLp 2 a) (toLp 2 x) ≤ b ↔ dotProduct a x ≤ b
+  rw [coordinateHalfSpace, Set.mem_preimage, mem_halfSpace_iff]
   rw [show inner ℝ (toLp 2 a) (toLp 2 x) = dotProduct a x by
     simpa [dotProduct_comm] using (EuclideanSpace.inner_toLp_toLp a x)]
 

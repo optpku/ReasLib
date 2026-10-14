@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
@@ -210,9 +209,9 @@ Owner choice: the main corollary should stay on the source-facing primal-space s
 Primitive data: `f`, `μ`, the primal vector `x`, and the non-`⊥` hypothesis on `f`.
 Derived API: the continuous-dual reformulation at `y : StrongDual ℝ E`, expressed by the same
 owner `conjugate_function` through the canonical coercion `StrongDual ℝ E → Module.Dual ℝ E`. -/
-recall conjugate_function
-recall conjugate_function_primal
-recall moreau_quadratic_kernel
+#check conjugate_function
+#check conjugate_function_primal
+#check moreau_quadratic_kernel
 
 -- Proof sketch: rewrite the source conjugate as the Chapter 4 owner `conjugate_function`
 -- evaluated through `f∗`, unfold `M[μ, f]` as `f □ ω(μ)`, apply the
@@ -265,8 +264,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 with the canonical owner `conjugate_function`, using the coercion `StrongDual ℝ E → Module.Dual ℝ
 E`. The quadratic term should stay on the chapter owner surface `ω(1 / μ)`, now evaluated on
 `StrongDual ℝ E`. This is derived API, not the source-facing main statement of the corollary. -/
-recall conjugate_function
-recall moreau_quadratic_kernel
+#check conjugate_function
+#check moreau_quadratic_kernel
 
 -- Proof sketch: unfold `M[μ, f]` as `f □ ω(μ)`, apply the owner-level infimal-convolution
 -- conjugacy formula at the continuous dual point `y`, and identify the conjugate of `ω(μ)` with

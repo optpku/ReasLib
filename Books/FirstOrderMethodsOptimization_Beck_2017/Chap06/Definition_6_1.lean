@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Order.Filter.Extr
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section Definition6_1
 
 universe u
 
@@ -9,13 +15,13 @@ noncomputable section
 variable {E : Type u} [NormedAddCommGroup E]
 
 /-- The proximal objective at `x` is the function `u ↦ f u + (1 / 2) * ‖u - x‖^2`. -/
-def proximal_objective (f : E → EReal) (x : E) : E → EReal :=
+public def proximal_objective (f : E → EReal) (x : E) : E → EReal :=
   fun u ↦ f u + ((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ)) : ℝ) : EReal)
 
 -- Proof sketch: unfold `proximal_objective`; the displayed identity is exactly its defining
 -- formula.
 /-- Evaluating the proximal objective at `u` expands to `f u + (1 / 2) ‖u - x‖²`. -/
-@[simp] theorem proximal_objective_apply (f : E → EReal) (x u : E) :
+@[simp] public theorem proximal_objective_apply (f : E → EReal) (x u : E) :
     proximal_objective f x u = f u + ((((1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ)) : ℝ) : EReal) :=
   rfl
 
@@ -23,7 +29,7 @@ def proximal_objective (f : E → EReal) (x : E) : E → EReal :=
 of minimizers of the proximal objective `u ↦ f u + (1 / 2) * ‖u - x‖^2`. This source-facing
 set-valued formulation keeps the textbook `arg min` semantics without choosing a minimizer before
 existence and uniqueness are established. -/
-def prox (f : E → EReal) (x : E) : Set E :=
+public def prox (f : E → EReal) (x : E) : Set E :=
   {u | IsMinOn (proximal_objective f x) Set.univ u}
 
 notation "prox[" f "]" => prox f
@@ -32,8 +38,7 @@ notation "prox[" f "]" => prox f
 -- statement that the candidate point is a global minimizer of the proximal objective.
 /-- A point `u` belongs to `prox[f] x` exactly when it globally minimizes the proximal objective at
 `x`. -/
-@[simp]
-theorem mem_proximal_mapping_iff {f : E → EReal} {x u : E} :
+@[simp] public theorem mem_proximal_mapping_iff {f : E → EReal} {x u : E} :
     u ∈ prox[f] x ↔ IsMinOn (proximal_objective f x) Set.univ u :=
   Iff.rfl
 
@@ -42,7 +47,7 @@ theorem mem_proximal_mapping_iff {f : E → EReal} {x u : E} :
 -- preserves the ordering and identifies the two minimizer relations.
 /-- If two proximal objectives differ by multiplication by a positive scalar and addition of a
 finite real constant, then they have the same proximal mapping. -/
-theorem prox_eq_of_proximal_objective_eq_pos_mul_add_const
+public theorem prox_eq_of_proximal_objective_eq_pos_mul_add_const
     {f g : E → EReal} {x y : E} {a c : ℝ} (ha : 0 < a)
     (hobj : ∀ u : E,
       proximal_objective f x u =
@@ -90,7 +95,7 @@ theorem prox_eq_of_proximal_objective_eq_pos_mul_add_const
 -- and the same base point on both sides.
 /-- Adding a finite real constant to an extended-real-valued objective does not change its
 proximal mapping. -/
-@[simp] theorem prox_add_const (f : E → EReal) (c : ℝ) :
+@[simp] public theorem prox_add_const (f : E → EReal) (c : ℝ) :
     prox[fun y : E ↦ f y + (c : EReal)] = prox[f] := by
   funext x
   have hobjective (u : E) :
@@ -100,3 +105,5 @@ proximal mapping. -/
   simpa using prox_eq_of_proximal_objective_eq_pos_mul_add_const zero_lt_one hobjective
 
 end
+
+end Definition6_1

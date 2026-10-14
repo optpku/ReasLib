@@ -1,4 +1,3 @@
-import Mathlib
 import Analysis2_Tao_2022.Chap06.section03_part1
 
 section Chap06
@@ -84,7 +83,7 @@ lemma helperForLemma_6_6_target_implication_forces_directionalValue_zero
 
 /-- Helper for Lemma 6.6: with fixed differentiability data, a nonzero directional value
 makes any implication to the theorem's unpunctured target claim contradictory. -/
-lemma helperForLemma_6_6_false_of_target_implication_of_nonzero_directionalValue
+lemma helperForLemma_6_6_false_of_target_implication_nonzero
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -128,7 +127,7 @@ lemma helperForLemma_6_6_no_target_implication_of_nonzero_directionalValue
         (nhdsWithin (0 : ℝ) {t : ℝ | x₀ + t • v ∈ E})
         (𝓝 (f' v))) := by
   intro himp
-  exact helperForLemma_6_6_false_of_target_implication_of_nonzero_directionalValue
+  exact helperForLemma_6_6_false_of_target_implication_nonzero
     (x₀ := x₀)
     (v := v)
     (f' := f')
@@ -203,7 +202,7 @@ lemma helperForLemma_6_6_target_tendsto_iff_zero_and_punctured
         (hx₀ := hx₀)
         (hfd := hfd)
   · rintro ⟨hzero, hpunctured⟩
-    exact helperForLemma_6_6_unpunctured_limit_of_punctured_limit_and_zero_directional_value
+    exact helperForLemma_6_6_unpunctured_limit_of_punctured_zero_value
       (x₀ := x₀)
       (v := v)
       (f' := f')
@@ -214,7 +213,7 @@ lemma helperForLemma_6_6_target_tendsto_iff_zero_and_punctured
 /-- Helper for Lemma 6.6: if the theorem's unpunctured target claim is equivalent to
 `f' v = 0` together with the punctured directional-limit claim, then any nonzero
 directional value `f' v` excludes the unpunctured target claim. -/
-lemma helperForLemma_6_6_not_target_of_targetIff_zero_and_punctured_and_nonzero_directionalValue
+lemma helperForLemma_6_6_not_target_of_targetIff_zero_punctured_nonzero
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -296,7 +295,7 @@ lemma helperForLemma_6_6_target_tendsto_isEmpty_of_nonzero_directionalValue
 /-- Helper for Lemma 6.6: for fixed differentiable data at an interior point, if
 `f' v ≠ 0` then the theorem's unpunctured directional-limit target proposition has no
 inhabitants. -/
-lemma helperForLemma_6_6_target_tendsto_not_nonempty_of_nonzero_directionalValue
+lemma helperForLemma_6_6_target_not_nonempty_of_nonzero_value
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -426,7 +425,7 @@ lemma helperForLemma_6_6_target_tendsto_isEmpty_iff_nonzero_directionalValue
 /-- Helper for Lemma 6.6: for fixed differentiable data at an interior point, if
 `f' v ≠ 0` then inhabitation of the theorem's unpunctured directional-limit target proposition
 is equivalent to `False`. -/
-lemma helperForLemma_6_6_target_tendsto_nonempty_iff_false_of_nonzero_directionalValue
+lemma helperForLemma_6_6_target_nonempty_iff_false_of_nonzero_value
     {n m : ℕ}
     {E : Set (EuclideanSpace ℝ (Fin n))}
     {f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m)}
@@ -444,7 +443,7 @@ lemma helperForLemma_6_6_target_tendsto_nonempty_iff_false_of_nonzero_directiona
       False := by
   constructor
   · intro hnonempty
-    exact helperForLemma_6_6_target_tendsto_not_nonempty_of_nonzero_directionalValue
+    exact helperForLemma_6_6_target_not_nonempty_of_nonzero_value
       (x₀ := x₀)
       (v := v)
       (f' := f')

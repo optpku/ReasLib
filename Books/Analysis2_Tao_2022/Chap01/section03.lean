@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+
+@[expose] public section
 
 section Chap01
 section Section03
@@ -25,18 +29,9 @@ def IsRelClosed (Y E : Set X) : Prop :=
   And (Set.Subset E Y)
     (IsClosed (Set.preimage (Subtype.val : {x // Y x} -> X) E))
 
-omit [MetricSpace X] in
-/-- Helper for Proposition 1.18: preimage of an intersection with `Y` under the
+/- Helper for Proposition 1.18: preimage of an intersection with `Y` under the
 subtype inclusion equals the preimage of the first set. -/
-lemma helperForProposition_1_18_preimage_inter_eq {Y V : Set X} :
-    Set.preimage (Subtype.val : {x // Y x} → X) (Set.inter V Y) =
-      Set.preimage (Subtype.val : {x // Y x} → X) V := by
-  ext x
-  constructor
-  · intro hx
-    exact hx.1
-  · intro hx
-    exact And.intro hx x.property
+#check (Subtype.preimage_coe_inter_self : ∀ {X : Type*} (Y V : Set X), Set.preimage (Subtype.val : {x // Y x} → X) (Set.inter V Y) = Set.preimage (Subtype.val : {x // Y x} → X) V)
 
 omit [MetricSpace X] in
 /-- Helper for Proposition 1.18: recover `E = V ∩ Y` from equality of preimages. -/
@@ -107,7 +102,7 @@ theorem relOpen_relClosed_iff_eq_inter {Y E : Set X} :
               Set.preimage (Subtype.val : {x // Y x} → X) (Set.inter V Y) := by
             simp [hE]
           _ = Set.preimage (Subtype.val : {x // Y x} → X) V := by
-            simpa using (helperForProposition_1_18_preimage_inter_eq (Y := Y) (V := V))
+            exact Subtype.preimage_coe_inter_self (s := Y) (t := V)
       have hOpenPreE :
           IsOpen (Set.preimage (Subtype.val : {x // Y x} → X) E) := by
         simpa [hPre] using hOpenPreV
@@ -137,7 +132,7 @@ theorem relOpen_relClosed_iff_eq_inter {Y E : Set X} :
               Set.preimage (Subtype.val : {x // Y x} → X) (Set.inter K Y) := by
             simp [hE]
           _ = Set.preimage (Subtype.val : {x // Y x} → X) K := by
-            simpa using (helperForProposition_1_18_preimage_inter_eq (Y := Y) (V := K))
+            exact Subtype.preimage_coe_inter_self (s := Y) (t := K)
       have hClosedPreE :
           IsClosed (Set.preimage (Subtype.val : {x // Y x} → X) E) := by
         simpa [hPre] using hClosedPreK

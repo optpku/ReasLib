@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
@@ -19,13 +18,13 @@ section
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 variable (f : E → EReal) (μ : PosReal)
 
-recall effective_domain
-recall is_convex_function
-recall subdifferential
-recall strongDualSubdifferential
-recall prox_singleton_implies_effective_domain_and_inner_support
-recall prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
-recall toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
+#check effective_domain
+#check is_convex_function
+#check subdifferential
+#check strongDualSubdifferential
+#check prox_singleton_implies_effective_domain_and_inner_support
+#check prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
+#check toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
 
 /- Definition 6.10 is `bridge/view`.
 

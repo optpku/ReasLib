@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.Instances.EReal.Lemmas
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

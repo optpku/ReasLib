@@ -26,9 +26,9 @@ variable (hg_convex : ∀ j : Fin p, is_convex_function (g j))
 
 include hf_proper hf_closed hf_strong hg_proper hg_closed hg_convex
 
-recall dual_block_proximal_gradient_dual_step
-recall dual_block_proximal_gradient_primal_y_step
-recall dual_based_proximal_gradient_dual_step_iff_mem_dual_proximal_gradient_primal_y_step
+#check dual_block_proximal_gradient_dual_step
+#check dual_block_proximal_gradient_primal_y_step
+#check dual_based_proximal_gradient_dual_step_iff_mem_dual_proximal_gradient_primal_y_step
 
 /- Lemma 12.15 is `source-facing`: it identifies the Chapter 12 block dual-step owner from
 Algorithm 12.14 with the Chapter 12 block primal-step owner from Algorithm 12.15 at the canonical

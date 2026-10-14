@@ -26,9 +26,9 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-recall effective_domain
-recall is_convex_function
-recall infimal_convolution
+#check effective_domain
+#check is_convex_function
+#check infimal_convolution
 
 /- Theorem 5.30 is `source-facing` in the chapter infimal-convolution smoothing calculus. The owner
 objects are Chapter 2's `IsProperExtendedRealFunction`, `effective_domain`,

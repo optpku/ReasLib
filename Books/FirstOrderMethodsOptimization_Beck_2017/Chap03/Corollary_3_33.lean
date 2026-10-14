@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_31
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_34
 
@@ -16,14 +15,6 @@ the simplex normal-cone bridge
 `neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier` from Proposition 3.34.
 This file therefore keeps only the simplex-specific statement and reuses the upstream
 convex-analysis API directly. -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall normal_cone
-recall isMinOn_iff_exists_subgradient_neg_mem_normal_cone
-recall isMinOn_iff_exists_subgradient_neg_mem_normal_cone_of_proper
-recall neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier
 
 -- Proof sketch: apply the constrained convex optimality criterion under the qualification
 -- `ri(Δ_n) ∩ ri(dom f) ≠ ∅` to obtain a subgradient whose negation lies in the owner normal cone

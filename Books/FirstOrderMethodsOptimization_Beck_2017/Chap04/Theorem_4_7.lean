@@ -17,8 +17,8 @@ declarations already live upstream in the project: Chapter 2 owns `infimal_convo
 Definition 4.1 owns `conjugate_function` and its primal-space notation `f∗`. This file therefore
 keeps the source theorem together with the minimal reusable owner-form companion, reusing those
 owners directly. -/
-recall infimal_convolution
-recall conjugate_function
+#check infimal_convolution
+#check conjugate_function
 
 -- Semantic recall note: `conjugate_function` is the Chapter 4 owner for Fenchel conjugates on the
 -- dual space `Module.Dual ℝ E`, while the postfix notation `f∗` is only the derived primal-space

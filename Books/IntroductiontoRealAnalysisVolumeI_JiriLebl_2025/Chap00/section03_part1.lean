@@ -4,7 +4,7 @@ public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Set.Disjoint
 public import Mathlib.Order.BooleanAlgebra.Set
 
-public section
+@[expose] public section
 section Chap00
 section Section03
 

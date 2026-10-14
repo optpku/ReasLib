@@ -18,11 +18,11 @@ variable {ι : Type u} [Fintype ι]
 families. The canonical owner-level weak and exact sum rules are the primary public statements, and
 the textbook proper/effective-domain formulations are kept only as source-facing companions obtained
 from the owner API. -/
-recall subdifferential
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall sum_subdifferential_subset_subdifferential_add
+#check subdifferential
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check sum_subdifferential_subset_subdifferential_add
 
 /-- Helper for Theorem 3.16: the subdifferential of the zero function is the singleton `{0}`. -/
 private lemma subdifferential_zero_eq_singleton
@@ -124,21 +124,21 @@ section
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {ι : Type u} [Fintype ι]
 
-recall finite_domain
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall finite_domain_eq_effective_domain
-recall subdifferential_add_eq_sum_subdifferential_of_mem_interiors
-recall properExtendedRealFunctionOfConvexInteriorFiniteDomain
-recall exists_real_has_directional_derivative_at_of_convex_interior_point
-recall eventuallyMemFiniteDomainAlong
-recall tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
-recall directionalDerivativeIsProperExtendedRealFunction
-recall directional_derivative_is_convex_function
-recall memInterior_finiteDomain_add_of_memInteriors
-recall directionalDerivativeToReal_add_le_of_memInteriors
-recall exists_linearSplit_le_sublinearSum
-recall value_ge_value_add_directional_derivative_of_mem_effective_domain
+#check finite_domain
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check finite_domain_eq_effective_domain
+#check subdifferential_add_eq_sum_subdifferential_of_mem_interiors
+#check properExtendedRealFunctionOfConvexInteriorFiniteDomain
+#check exists_real_has_directional_derivative_at_of_convex_interior_point
+#check eventuallyMemFiniteDomainAlong
+#check tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
+#check directionalDerivativeIsProperExtendedRealFunction
+#check directional_derivative_is_convex_function
+#check memInterior_finiteDomain_add_of_memInteriors
+#check directionalDerivativeToReal_add_le_of_memInteriors
+#check exists_linearSplit_le_sublinearSum
+#check value_ge_value_add_directional_derivative_of_mem_effective_domain
 
 -- Local precedent follows `Theorem_3_15`: the canonical owner statement lives on
 -- `interior (finite_domain _)`, while the source-facing `effective_domain` restatement is a

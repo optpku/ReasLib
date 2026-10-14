@@ -13,8 +13,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 Definition 3.7: the book's relative interior is the canonical convex-geometry notion
 `intrinsicInterior ℝ`.
 -/
-recall intrinsicInterior
-recall mem_intrinsicInterior
+#check intrinsicInterior
+#check mem_intrinsicInterior
 
 /-
 The closed-ball membership criterion below is a `bridge/view` theorem. Its `core/canonical`

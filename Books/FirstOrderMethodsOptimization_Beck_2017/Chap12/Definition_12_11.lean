@@ -18,8 +18,8 @@ Primitive data are only the datum `d`, the canonical one-dimensional TV operator
 regularization parameter `λ : PosReal`, all already packaged by the source-facing owner in
 Definition 12.19. This file should therefore recall that owner directly rather than rebuild a
 lower-level specialization with a widened bare-real parameter. -/
-recall one_dimensional_total_variation_denoising_objective
-recall one_dimensional_total_variation_denoising_objective_apply
+#check one_dimensional_total_variation_denoising_objective
+#check one_dimensional_total_variation_denoising_objective_apply
 
 /- Definition 12.11 is exactly the existing chapter owner for one-dimensional TV denoising. -/
 #check one_dimensional_total_variation_denoising_objective

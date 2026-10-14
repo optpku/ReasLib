@@ -22,12 +22,12 @@ abstractions are already upstream: `effective_domain` from Definition 2.5,
 `subdifferential` from Definition 3.2, `normal_cone` from Definition 3.3, and mathlib's
 `IsMinOn` for minimizers on a set. The theorem therefore stays as the textbook optimality
 criterion itself, with no parallel local wrapper API. -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall normal_cone
-recall IsMinOn
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check subdifferential
+#check normal_cone
+#check IsMinOn
 
 /-- Helper for Theorem 3.31: minimizing `f` on `C` is equivalent to globally minimizing
 `f + δ_ C`. -/

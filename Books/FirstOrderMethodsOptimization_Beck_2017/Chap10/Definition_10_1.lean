@@ -30,6 +30,6 @@ derived API from that owner. -/
 
 /- Definition 10.1: the Euclidean norm is the norm induced by the ambient inner product, with
 canonical evaluation rule `norm_eq_sqrt_real_inner`. -/
-recall norm_eq_sqrt_real_inner
+#check norm_eq_sqrt_real_inner
 
 end

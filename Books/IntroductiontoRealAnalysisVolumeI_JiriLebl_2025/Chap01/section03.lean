@@ -1,8 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Real.Archimedean
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Tactic.Linarith
 
 open scoped BigOperators
 
-section Chap01
+@[expose] public section Chap01
 section Section03
 
 /-- Proposition 1.3.1:
@@ -33,11 +39,10 @@ we have `|x + y| ≤ |x| + |y|`. -/
 theorem real_abs_add_le (x y : ℝ) : |x + y| ≤ |x| + |y| := by
   simpa using abs_add_le x y
 
-/-- Corollary 1.3.3:
+/- Corollary 1.3.3:
 (i) (reverse triangle inequality) For real `x, y`, `| |x| - |y| | ≤ |x - y|`.
 (ii) For real `x, y`, `|x - y| ≤ |x| + |y|`. -/
-theorem real_abs_abs_sub_abs_le (x y : ℝ) : |(|x| - |y|)| ≤ |x - y| := by
-  simpa using (abs_abs_sub_abs_le_abs_sub x y)
+#check (abs_abs_sub_abs_le_abs_sub : ∀ (x y : ℝ), |(|x| - |y|)| ≤ |x - y|)
 
 theorem real_abs_sub_le (x y : ℝ) : |x - y| ≤ |x| + |y| := by
   simpa [sub_eq_add_neg, abs_neg] using (real_abs_add_le x (-y))

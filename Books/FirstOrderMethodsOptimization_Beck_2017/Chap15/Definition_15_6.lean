@@ -35,8 +35,8 @@ owner rather than minting a parallel local class. -/
 
 /- Definition 15.6: the linear-composite objective `x ↦ f₁(x) + f₂(Ax)` is the Chapter 10
 composite objective specialized to `g := f₂ ∘ A`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
+#check composite_model_objective
+#check composite_model_objective_apply
 
 /-- Evaluating the Chapter 10 composite owner at the linear-composite specialization recovers the
 textbook formula `f₁(x) + f₂(Ax)`. -/
@@ -55,6 +55,6 @@ variable [TopologicalSpace Y] [AddCommMonoid Y] [Module ℝ Y]
 
 /- The proper/closed/convex standing assumptions in Definition 15.6 are already the Chapter 15
 owner `IsADMMConvexObjectivePair`; the linear-composite file adds no second regularity owner. -/
-recall IsADMMConvexObjectivePair
+#check IsADMMConvexObjectivePair
 
 end

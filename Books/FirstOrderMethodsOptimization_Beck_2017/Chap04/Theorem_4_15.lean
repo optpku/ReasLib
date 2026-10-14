@@ -17,15 +17,15 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 /- Theorem 4.15 is `source-facing` in the Chapter 4 conjugacy API. Its primitive data are the
 owner predicates `IsProperExtendedRealFunction` and `is_convex_function`, while the conjugate is
 the Chapter 4 owner `conjugate_function` on the dual space from Definition 4.1. -/
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall conjugate_function
-recall conjugate_function_apply
-recall conjugate_function_ne_bot_of_proper
-recall mem_subdifferential
-recall exists_subdifferentiable_point_in_effective_domain_of_proper_convex
-recall subgradient_eval_le_toReal_sub
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check conjugate_function
+#check conjugate_function_apply
+#check conjugate_function_ne_bot_of_proper
+#check mem_subdifferential
+#check exists_subdifferentiable_point_in_effective_domain_of_proper_convex
+#check subgradient_eval_le_toReal_sub
 
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Theorem 4.15: a subgradient at `x` bounds `conjugate_function f g` above by the

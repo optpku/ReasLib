@@ -24,10 +24,10 @@ calculus bridges are `has_directional_derivative_at_of_mem_interior_of_hasLineDe
 predicate `is_differentiable_at`. The active-indexed gradient pairing formula is therefore derived
 from those owner declarations rather than from a second local `Fin`-specific wrapper or a
 proof-artifact `effective_domain`/global-`≠ ⊥` interface. -/
-recall finite_domain
-recall is_differentiable_at
-recall directional_derivative_iSup_eq_iSup_active_indices
-recall directional_derivative_eq_of_mem_interior_of_hasFDerivAt
+#check finite_domain
+#check is_differentiable_at
+#check directional_derivative_iSup_eq_iSup_active_indices
+#check directional_derivative_eq_of_mem_interior_of_hasFDerivAt
 
 -- Proof sketch: unpack `is_differentiable_at (f i) x` into the owner interior-finite-domain
 -- hypothesis and differentiability of `y ↦ (f i y).toReal`. The former gives the local

@@ -19,7 +19,7 @@ distance-based potential in Example 2.5 as `euclidean_distance_potential`. This 
 keeps the Fenchel-conjugacy identity specialized to that canonical project data, together with the
 pointwise companion theorem used to rewrite the identity at a chosen `y`. The real-valued
 distance potential is viewed as `EReal`-valued for conjugacy. -/
-recall conjugate_function_primal
+#check conjugate_function_primal
 
 -- Semantic recall note: `lean_leansearch` did not surface a relevant project/mathlib owner theorem
 -- for this exact distance-potential conjugacy, so the file follows the local Chapter 4 precedent

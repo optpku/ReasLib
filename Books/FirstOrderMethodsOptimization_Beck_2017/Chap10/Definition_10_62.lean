@@ -18,4 +18,4 @@ or restated recursion. -/
 /- Definition 10.62: given an initial point `x0` and stepsizes `t_k`, the gradient method for a
 differentiable objective `f` is the recursive sequence satisfying
 `x^(k+1) = x^k - t_k • ∇ f(x^k)`. -/
-recall gradient_method
+#check gradient_method

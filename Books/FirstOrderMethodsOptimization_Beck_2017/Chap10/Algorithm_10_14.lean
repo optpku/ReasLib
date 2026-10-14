@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Topology.MetricSpace.ProperSpace
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_21
 

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+
+@[expose] public section
 
 section Chap08
 section Section04

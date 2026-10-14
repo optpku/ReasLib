@@ -1,4 +1,8 @@
-import Mathlib
+module
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.ContinuousMap.Compact
+
+@[expose] public section
 
 universe u v
 

@@ -1,19 +1,13 @@
-import Mathlib
+module
+public import Mathlib.Analysis.Calculus.Deriv.MeanValue
+public import Mathlib.Topology.MetricSpace.Contracting
+public import Mathlib.Tactic
+public import ReasLib.Analysis.MetricSpace.Contraction
+
+@[expose] public section
 
 section Chap06
 section Section06
-
-/-- A self-map `f : X → X` is a contraction if it is 1-Lipschitz. -/
-def IsContraction {X : Type*} [MetricSpace X] (f : X → X) : Prop :=
-  ∀ x y : X, dist (f x) (f y) ≤ dist x y
-
-/-- A self-map `f : X → X` is a strict contraction if it has a contraction constant `c` with `0 < c < 1`. -/
-def IsStrictContraction {X : Type*} [MetricSpace X] (f : X → X) : Prop :=
-  ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y
-
-/-- A real number `c` is a contraction constant of `f` if `0 < c < 1` and `dist (f x) (f y) ≤ c * dist x y` for all `x,y`. -/
-def IsContractionConstant {X : Type*} [MetricSpace X] (f : X → X) (c : ℝ) : Prop :=
-  0 < c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y
 
 /-- Definition 6.13 (Contraction and strict contraction):
 (i) `f` is a contraction iff `dist (f x) (f y) ≤ dist x y` for all `x,y`.

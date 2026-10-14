@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open Filter
 open Metric

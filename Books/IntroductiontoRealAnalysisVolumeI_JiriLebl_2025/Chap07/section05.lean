@@ -1,4 +1,20 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Order.OrderClosed
+public import Mathlib.Topology.Algebra.MvPolynomial
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Continuity
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 open Filter Topology
 
@@ -25,15 +41,14 @@ theorem metricContinuousAt_iff_continuousAt (f : X → Y) (c : X) :
   simpa [metricContinuousAt] using
     (Metric.continuousAt_iff (f := f) (a := c)).symm
 
-/-- Proposition 7.5.2. A map between metric spaces is continuous at `c` if and
+/- Proposition 7.5.2. A map between metric spaces is continuous at `c` if and
 only if every sequence converging to `c` has image sequence converging to
 `f c`. -/
-theorem continuousAt_iff_tendsto_seq {f : X → Y} {c : X} :
-    ContinuousAt f c ↔
-      ∀ x : ℕ → X, Tendsto x atTop (𝓝 c) →
-        Tendsto (fun n => f (x n)) atTop (𝓝 (f c)) := by
-  simpa [ContinuousAt, Function.comp] using
-    (tendsto_nhds_iff_seq_tendsto (X := X) (Y := Y) (f := f) (a := c) (b := f c))
+#check (tendsto_nhds_iff_seq_tendsto :
+    ∀ {f : X → Y} {c : X},
+      ContinuousAt f c ↔
+        ∀ x : ℕ → X, Tendsto x atTop (𝓝 c) →
+          Tendsto (fun n => f (x n)) atTop (𝓝 (f c)))
 
 /-- A function is (globally) continuous when it is continuous at every point. -/
 def metricContinuous (f : X → Y) : Prop :=

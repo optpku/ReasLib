@@ -20,7 +20,7 @@ description of that owner set for the `ℓ₁` norm, now written through mathlib
 `WithLp 1` norm on finite products, so the theorem should use the bridge directly rather than
 re-expand the `toDualMap` preimage by hand. -/
 
-recall euclideanSubdifferentialAt
+#check euclideanSubdifferentialAt
 
 -- Semantic recall note: `lean_leansearch` produced only generic absolute-value derivative facts,
 -- not a reusable local `ℓ₁` subgradient formula, so this item stays source-facing.

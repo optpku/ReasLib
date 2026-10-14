@@ -8,15 +8,8 @@ open scoped BigOperators
 
 noncomputable section
 
-section
-
-variable {E : Type u}
-
-/-- A feasible point `x0 : C` canonically witnesses that the feasible set `C` is nonempty. -/
-theorem set_nonempty_of_mem {C : Set E} (x0 : C) : C.Nonempty :=
-  ⟨x0, x0.property⟩
-
-end
+/- set_nonempty_of_mem -/
+#check (Set.nonempty_of_mem : ∀ {α : Type u} {s : Set α} {x : α}, x ∈ s → s.Nonempty)
 
 section
 
@@ -60,7 +53,7 @@ abbrev finite_sum_stochastic_projected_subgradient_method {m : ℕ} (C : Set E)
     (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
     (Θ : ℝ) (L : Fin m → ℝ) (i : ℕ → Ω → Fin m) (g : ℕ → C → Fin m → E) (x0 : C) :
     ℕ → Ω → C :=
-  stochastic_projected_subgradient_method C (set_nonempty_of_mem x0) hC_closed hC_convex
+  stochastic_projected_subgradient_method C (Set.nonempty_of_mem x0.property) hC_closed hC_convex
     (fun k x ω ↦ g k x (i k ω))
     (finite_sum_stochastic_projected_subgradient_stepsize Θ L)
     x0
@@ -83,7 +76,7 @@ initial point at every sample `ω`. -/
     x[0] ω = x0 := by
   simpa [finite_sum_stochastic_projected_subgradient_method] using
     (stochastic_projected_subgradient_method_zero
-      C (set_nonempty_of_mem x0) hC_closed hC_convex
+      C (Set.nonempty_of_mem x0.property) hC_closed hC_convex
       (fun k x ω ↦ g k x (i k ω))
       (finite_sum_stochastic_projected_subgradient_stepsize Θ L)
       x0 ω)
@@ -96,14 +89,14 @@ iterate minus the sampled component subgradient scaled by
 `√(2 Θ m) / (L̃_f √(k + 1))`. -/
 theorem finite_sum_stochastic_projected_subgradient_method_succ (k : ℕ) (ω : Ω) :
     x[k + 1] ω =
-      metricProjection C (set_nonempty_of_mem x0) hC_closed hC_convex
+      metricProjection C (Set.nonempty_of_mem x0.property) hC_closed hC_convex
         (x[k] ω -
           (Real.sqrt (2 * Θ * (m : ℝ)) /
               (finite_sum_stochastic_subgradient_bound_constant L * Real.sqrt (k + 1 : ℝ))) •
             g k (x[k] ω) (i k ω)) := by
   simpa [finite_sum_stochastic_projected_subgradient_method] using
     (stochastic_projected_subgradient_method_succ
-      C (set_nonempty_of_mem x0) hC_closed hC_convex
+      C (Set.nonempty_of_mem x0.property) hC_closed hC_convex
       (fun j x ω ↦ g j x (i j ω))
       (finite_sum_stochastic_projected_subgradient_stepsize Θ L)
       x0 k ω)

@@ -1,6 +1,8 @@
-import Mathlib
+module
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Sequences
 
-section Chap01
+@[expose] public section Chap01
 section Section02
 
 /-- Definition 1.10 (Balls): Let `(X,d)` be a metric space, let `x0 ∈ X`, and let `r > 0`.

@@ -1,9 +1,12 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.Ring.Unbundled.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.Fintype.Card
-import Mathlib.Order.Filter.Extr
+module
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.Ring.Unbundled.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Order.Filter.Extr
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

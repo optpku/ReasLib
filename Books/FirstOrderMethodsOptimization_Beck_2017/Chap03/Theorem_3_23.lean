@@ -30,8 +30,8 @@ Lean surface keeps only the genuinely used pointwise upper-bound hypothesis, bec
 index equality already identifies the branch value at `x` and `convex_subdifferential` already
 provides the convex target needed for the convex-hull conclusion.
 -/
-recall subdifferential
-recall convex_subdifferential
+#check subdifferential
+#check convex_subdifferential
 
 /-- Helper for Theorem 3.23: a subgradient on an active branch shows that `x` lies in the
 effective domain of the ambient upper envelope `F`. -/

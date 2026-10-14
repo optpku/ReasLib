@@ -22,7 +22,7 @@ treated as a second root notion. -/
 -- Semantic recall note: `lean_leansearch` returned only generic convex-analysis hits, so this
 -- simplex multiplier criterion remains a chapter-local normal-cone bridge.
 
-recall normal_cone
+#check normal_cone
 
 /-- The simplex multiplier condition says that a coordinate vector `g` is constant on the positive
 support of `xStar` with common value `μ`, and that the remaining coordinates are bounded below by

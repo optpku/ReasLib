@@ -6,7 +6,7 @@ universe u v
 
 /- Definition 1.44: the textbook adjoint transformation of a linear map between finite-dimensional
 real inner product spaces is the canonical mathlib construction `LinearMap.adjoint`. -/
-recall LinearMap.adjoint
+#check LinearMap.adjoint
 
 section
 

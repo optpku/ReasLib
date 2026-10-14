@@ -21,4 +21,4 @@ chosen-witness definition. -/
 `block_partial_prox_grad_point`, written on the theorem surface as
 `(T[M; g, block_gradient, hg_proper, hg_closed, hg_convex]) x i`, the unique point of
 `prox[((1 / M) • g_i)] (x_i - (1 / M) • block_gradient_i(x))`. -/
-recall block_partial_prox_grad_point
+#check block_partial_prox_grad_point

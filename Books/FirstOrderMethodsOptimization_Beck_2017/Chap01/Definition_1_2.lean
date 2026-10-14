@@ -15,6 +15,6 @@ exactly when it is the canonical mathlib predicate `LinearIndependent ℝ v`. -/
 
 /- For a finite family, the textbook vanishing-linear-combination criterion is the canonical
 mathlib theorem `Fintype.linearIndependent_iff`. -/
-recall Fintype.linearIndependent_iff
+#check Fintype.linearIndependent_iff
 
 end

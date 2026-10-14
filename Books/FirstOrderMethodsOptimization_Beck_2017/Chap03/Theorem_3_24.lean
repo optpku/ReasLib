@@ -29,12 +29,12 @@ real-valued coercion layer. -/
 -- Leansearch did not surface a directly reusable owner theorem for this affine perturbation/duality
 -- statement, so this item stays on the local chapter owners `value_function` and
 -- `strongDualSubdifferential`.
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall strongDualSubdifferential
-recall value_function_feasible_set
-recall value_function
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check strongDualSubdifferential
+#check value_function_feasible_set
+#check value_function
 
 /-- The feasible set of the primal problem consists of the points of `X` satisfying the
 coordinatewise inequality constraints `g x ≤ 0` and the affine equality constraint `A x + b = 0`.

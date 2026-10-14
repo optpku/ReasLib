@@ -24,10 +24,10 @@ finite-sum rule. Under the qualification hypothesis, nonemptiness of every effec
 already forced, so the only primitive codomain restriction in the main theorem is that no summand
 takes the value `⊥`. A strong-dual reformulation is kept below only as a private bridge on the
 same normed finite-dimensional ambient. -/
-recall effective_domain
-recall is_convex_function
-recall subdifferential
-recall intrinsicInterior
+#check effective_domain
+#check is_convex_function
+#check subdifferential
+#check intrinsicInterior
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Fintype ι] in
 /-- Helper for Theorem 3.18: under pointwise `≠ ⊥` on a finite family, every finite partial sum
@@ -989,8 +989,8 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 variable {ι : Type v} [Fintype ι]
 variable {κ : Type*}
 
-recall strongDualSubdifferential
-recall strongDualSubdifferential_eq_image_subdifferential
+#check strongDualSubdifferential
+#check strongDualSubdifferential_eq_image_subdifferential
 
 omit [FiniteDimensional ℝ E] in
 private theorem image_finset_sum

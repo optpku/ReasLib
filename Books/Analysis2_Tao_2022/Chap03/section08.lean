@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.ContinuousMap.Weierstrass
+public import Mathlib.Analysis.SpecialFunctions.PolynomialExp
+public import Mathlib.Analysis.Convolution
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+
+@[expose] public section
 
 section Chap03
 section Section08
@@ -1104,7 +1112,7 @@ lemma diagnostic_convolutionDefined_diracDelta_constOne :
   simpa using diagnostic_integrable_diracDelta_shift x
 
 /-- There are explicit `f,g,h` satisfying all assumptions while the Dirac identity clause fails. -/
-lemma diagnostic_counterexample_data_for_convolution_associativity_derivative_identity :
+lemma diagnostic_convolution_counterexample :
     ∃ f g h : ℝ → ℝ,
       ConvolutionDefined f g ∧
       ConvolutionDefined g h ∧

@@ -1,6 +1,9 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap05.section04
+module
 
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Order.Filter.AtTopBot.Finset
+
+@[expose] public section
 section Chap05
 section Section05
 
@@ -260,3 +263,4 @@ theorem continuousMap_norm_sq_eq_tsum_sq_fourierCoeff
 
 end Section05
 end Chap05
+end

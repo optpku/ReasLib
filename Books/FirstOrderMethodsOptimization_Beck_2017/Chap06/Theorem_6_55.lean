@@ -31,7 +31,7 @@ consequences keep the textbook proper/closed/convex hypotheses. -/
 
 /- Theorem 6.55: Definition 6.7 already states the textbook identity
 `M[μ, f] = f □ ω(μ)`, so the canonical owner is reused directly here. -/
-recall moreau_envelope
+#check moreau_envelope
 
 end
 

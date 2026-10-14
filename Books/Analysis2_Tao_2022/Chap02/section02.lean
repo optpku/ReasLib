@@ -1,4 +1,7 @@
-import Mathlib
+module
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 section Chap02
 section Section02
@@ -8,14 +11,14 @@ open Filter
 /-- Definition 2.2: Pairing of functions. For functions `f : X → Y` and
 `g : X → Z`, the pairing `(f,g)` is the function `X → Y × Z` given by
 `x ↦ (f x, g x)`. -/
-def pairing {X Y Z : Type*} (f : X → Y) (g : X → Z) : X → Y × Z :=
+public def pairing {X Y Z : Type*} (f : X → Y) (g : X → Z) : X → Y × Z :=
   fun x => (f x, g x)
 
 /-- Lemma 2.1: For functions `f, g : X → ℝ` and their direct sum
 `(f, g) : X → ℝ × ℝ` with the Euclidean metric: (a) for any `x0`, `f` and `g`
 are both continuous at `x0` iff `(f, g)` is continuous at `x0`; (b) `f` and
 `g` are both continuous iff `(f, g)` is continuous. -/
-lemma continuousAt_and_continuous_pairing_iff {X : Type*} [TopologicalSpace X]
+public lemma continuousAt_and_continuous_pairing_iff {X : Type*} [TopologicalSpace X]
     (f g : X → ℝ) :
     (∀ x0 : X, (ContinuousAt f x0 ∧ ContinuousAt g x0) ↔
         ContinuousAt (pairing f g) x0) ∧
@@ -57,7 +60,7 @@ lemma continuousAt_and_continuous_pairing_iff {X : Type*} [TopologicalSpace X]
 continuous; the division function `(x,y) ↦ x / y` is continuous on
 `ℝ × (ℝ \ {0})`; and for each `c : ℝ`, the function `m_c(x) = c * x` is
 continuous. -/
-lemma continuous_real_operations_and_scalar_mul :
+public lemma continuous_real_operations_and_scalar_mul :
     Continuous (fun p : ℝ × ℝ => p.1 + p.2) ∧
       Continuous (fun p : ℝ × ℝ => p.1 - p.2) ∧
         Continuous (fun p : ℝ × ℝ => p.1 * p.2) ∧
@@ -91,20 +94,20 @@ lemma continuous_real_operations_and_scalar_mul :
     simpa using (continuous_const.mul continuous_id)
 
 /-- Helper for Theorem 2.4: continuity of constant multiplication at a point. -/
-lemma helperForTheorem_2_4_continuousAt_const_mul {X : Type*} [TopologicalSpace X]
+public lemma helperForTheorem_2_4_continuousAt_const_mul {X : Type*} [TopologicalSpace X]
     (c : ℝ) {f : X → ℝ} {x0 : X} (hf : ContinuousAt f x0) :
     ContinuousAt (fun x => c * f x) x0 := by
   have hc : ContinuousAt (fun _ : X => c) x0 := continuousAt_const
   simpa using hc.mul hf
 
 /-- Helper for Theorem 2.4: continuity of constant multiplication. -/
-lemma helperForTheorem_2_4_continuous_const_mul {X : Type*} [TopologicalSpace X]
+public lemma helperForTheorem_2_4_continuous_const_mul {X : Type*} [TopologicalSpace X]
     (c : ℝ) {f : X → ℝ} (hf : Continuous f) :
     Continuous (fun x => c * f x) := by
   simpa using (continuous_const.mul hf)
 
 /-- Helper for Theorem 2.4: continuity of division under a global nonvanishing. -/
-lemma helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero {X : Type*}
+public lemma helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero {X : Type*}
     [TopologicalSpace X] {f g : X → ℝ} {x0 : X} (hf : ContinuousAt f x0)
     (hg : ContinuousAt g x0) (hgnz : ∀ x, g x ≠ 0) :
     ContinuousAt (fun x => f x / g x) x0 := by
@@ -116,7 +119,7 @@ lemma helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero {X : Type*}
 `g(x) ≠ 0` for all `x`, then `f/g` is continuous at `x0`. (b) If `f` and `g`
 are continuous, then the same operations are continuous, and if `g(x) ≠ 0` for
 all `x`, then `f/g` is continuous. -/
-theorem continuous_operations_at_and_continuous {X : Type*} [MetricSpace X]
+public theorem continuous_operations_at_and_continuous {X : Type*} [MetricSpace X]
     (f g : X → ℝ) (c : ℝ) (x0 : X) :
     ((ContinuousAt f x0 ∧ ContinuousAt g x0) →
         (ContinuousAt (fun x => f x + g x) x0 ∧
@@ -172,14 +175,14 @@ theorem continuous_operations_at_and_continuous {X : Type*} [MetricSpace X]
 
 /-- Proposition 2.6: If `f : X → ℝ` is continuous on a metric space, then the
 function `|f|` defined by `|f| (x) = |f x|` is continuous on `X`. -/
-theorem continuous_abs_comp {X : Type*} [MetricSpace X] (f : X → ℝ)
+public theorem continuous_abs_comp {X : Type*} [MetricSpace X] (f : X → ℝ)
     (hf : Continuous f) : Continuous (fun x => |f x|) := by
   simpa using hf.abs
 
 /-- Proposition 2.7: The coordinate projections `π₁, π₂ : ℝ × ℝ → ℝ` are
 continuous, and if `(X, d)` is a metric space with `f : ℝ → X` continuous,
 then `g₁(x,y) = f x` and `g₂(x,y) = f y` are continuous. -/
-theorem continuous_projections_and_coordinate_comp :
+public theorem continuous_projections_and_coordinate_comp :
     (Continuous (fun p : ℝ × ℝ => p.1) ∧
         Continuous (fun p : ℝ × ℝ => p.2)) ∧
       (∀ {X : Type*} [MetricSpace X] {f : ℝ → X}, Continuous f →
@@ -199,7 +202,7 @@ theorem continuous_projections_and_coordinate_comp :
         (hf.comp (continuous_snd : Continuous (fun p : ℝ × ℝ => p.2)))
 
 /-- Helper for Proposition 2.8: continuity of a single monomial term. -/
-lemma helperForProposition_2_8_continuous_monomial
+public lemma helperForProposition_2_8_continuous_monomial
     (c0 : ℝ) (i j : ℕ) :
     Continuous (fun p : ℝ × ℝ => c0 * (p.1 ^ i) * (p.2 ^ j)) := by
   have hfst : Continuous (fun p : ℝ × ℝ => p.1 ^ i) :=
@@ -209,7 +212,7 @@ lemma helperForProposition_2_8_continuous_monomial
   exact (continuous_const.mul hfst).mul hsnd
 
 /-- Helper for Proposition 2.8: continuity of the finite double sum defining `P`. -/
-lemma helperForProposition_2_8_continuous_double_sum
+public lemma helperForProposition_2_8_continuous_double_sum
     (n m : ℕ) (c : ℕ → ℕ → ℝ) :
     Continuous (fun p : ℝ × ℝ =>
       Finset.sum (Finset.range (n + 1)) fun i =>
@@ -222,7 +225,7 @@ lemma helperForProposition_2_8_continuous_double_sum
   exact helperForProposition_2_8_continuous_monomial (c i j) i j
 
 /-- Helper for Proposition 2.8: continuity after composing with a pair of continuous maps. -/
-lemma helperForProposition_2_8_continuous_comp
+public lemma helperForProposition_2_8_continuous_comp
     {X : Type*} [MetricSpace X] {P : ℝ × ℝ → ℝ}
     (hP : Continuous P) {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun x => P (f x, g x)) := by
@@ -233,7 +236,7 @@ lemma helperForProposition_2_8_continuous_comp
 define `P(x,y) = ∑_{i=0}^n ∑_{j=0}^m c_{ij} x^i y^j`. Then `P` is continuous
 on `ℝ × ℝ`. Moreover, for any metric space `X` and continuous `f, g : X → ℝ`,
 the map `x ↦ P (f x, g x)` is continuous. -/
-theorem continuous_polynomial_two_variables
+public theorem continuous_polynomial_two_variables
     (n m : ℕ) (c : ℕ → ℕ → ℝ) :
     let P : ℝ × ℝ → ℝ :=
         fun p =>
@@ -260,7 +263,7 @@ theorem continuous_polynomial_two_variables
     simpa [P] using hcomp
 
 /-- Helper for Proposition 2.9: continuity of the pairing map into a product. -/
-lemma helperForProposition_2_9_continuous_pairing {X Y Z : Type*}
+public lemma helperForProposition_2_9_continuous_pairing {X Y Z : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
     (f : X → Y) (g : X → Z) (hf : Continuous f) (hg : Continuous g) :
     Continuous (pairing f g) := by
@@ -270,14 +273,14 @@ lemma helperForProposition_2_9_continuous_pairing {X Y Z : Type*}
 /-- Proposition 2.9: If `X` is a topological space and `f : X → ℝ^m`,
 `g : X → ℝ^n` are continuous (with the Euclidean topologies), then the map
 `x ↦ (f x, g x)` into `ℝ^m × ℝ^n ≃ ℝ^{m+n}` is continuous. -/
-theorem continuous_pairing_euclidean {X : Type*} [TopologicalSpace X] {m n : ℕ}
+public theorem continuous_pairing_euclidean {X : Type*} [TopologicalSpace X] {m n : ℕ}
     (f : X → EuclideanSpace ℝ (Fin m)) (g : X → EuclideanSpace ℝ (Fin n))
     (hf : Continuous f) (hg : Continuous g) :
     Continuous (pairing f g) := by
   exact helperForProposition_2_9_continuous_pairing f g hf hg
 
 /-- Helper for Proposition 2.10: continuity of a monomial on `ℝ^k`. -/
-lemma helperForProposition_2_10_continuous_monomial (k : ℕ) (multi : Fin k → ℕ) :
+public lemma helperForProposition_2_10_continuous_monomial (k : ℕ) (multi : Fin k → ℕ) :
     Continuous (fun x : EuclideanSpace ℝ (Fin k) =>
       Finset.prod Finset.univ (fun j => x j ^ (multi j))) := by
   refine continuous_finset_prod (s:=Finset.univ) ?_
@@ -288,7 +291,7 @@ lemma helperForProposition_2_10_continuous_monomial (k : ℕ) (multi : Fin k →
   exact hcoord.pow (multi j)
 
 /-- Helper for Proposition 2.10: continuity of a weighted monomial term. -/
-lemma helperForProposition_2_10_continuous_weighted_monomial (k : ℕ)
+public lemma helperForProposition_2_10_continuous_weighted_monomial (k : ℕ)
     (I : Finset (Fin k → ℕ)) (c : {i // i ∈ I} → ℝ) (i : {i // i ∈ I}) :
     Continuous (fun x : EuclideanSpace ℝ (Fin k) =>
       c i * Finset.prod Finset.univ (fun j => x j ^ (i.1 j))) := by
@@ -302,7 +305,7 @@ lemma helperForProposition_2_10_continuous_weighted_monomial (k : ℕ)
 and define `P : ℝ^k → ℝ` by
 `P(x_1, ..., x_k) = ∑_{(i_1, ..., i_k) ∈ I} c(i_1, ..., i_k) * x_1^{i_1} * ... * x_k^{i_k}`.
 Then `P` is continuous on `ℝ^k` (with the Euclidean topology). -/
-theorem continuous_polynomial_multi_index (k : ℕ) (hk : 1 ≤ k)
+public theorem continuous_polynomial_multi_index (k : ℕ) (hk : 1 ≤ k)
     (I : Finset (Fin k → ℕ)) (c : {i // i ∈ I} → ℝ) :
     let P : EuclideanSpace ℝ (Fin k) → ℝ :=
         fun x =>
@@ -317,19 +320,19 @@ theorem continuous_polynomial_multi_index (k : ℕ) (hk : 1 ≤ k)
 
 /-- Sum distance on a product of metric spaces:
 `d((x,y),(x',y')) = dist x x' + dist y y'`. -/
-def prodSumDist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
+public def prodSumDist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
     (X × Y) → (X × Y) → ℝ :=
   fun p q => dist p.1 q.1 + dist p.2 q.2
 
 /-- Helper for Proposition 2.11: sum distance vanishes on identical points. -/
-lemma helperForProposition_2_11_prodSumDist_self (X Y : Type*)
+public lemma helperForProposition_2_11_prodSumDist_self (X Y : Type*)
     [MetricSpace X] [MetricSpace Y] :
     ∀ p : X × Y, prodSumDist (X:=X) (Y:=Y) p p = 0 := by
   intro p
   simp [prodSumDist]
 
 /-- Helper for Proposition 2.11: sum distance is symmetric. -/
-lemma helperForProposition_2_11_prodSumDist_comm (X Y : Type*)
+public lemma helperForProposition_2_11_prodSumDist_comm (X Y : Type*)
     [MetricSpace X] [MetricSpace Y] :
     ∀ p q : X × Y,
       prodSumDist (X:=X) (Y:=Y) p q = prodSumDist (X:=X) (Y:=Y) q p := by
@@ -337,7 +340,7 @@ lemma helperForProposition_2_11_prodSumDist_comm (X Y : Type*)
   simp [prodSumDist, dist_comm]
 
 /-- Helper for Proposition 2.11: sum distance satisfies the triangle inequality. -/
-lemma helperForProposition_2_11_prodSumDist_triangle (X Y : Type*)
+public lemma helperForProposition_2_11_prodSumDist_triangle (X Y : Type*)
     [MetricSpace X] [MetricSpace Y] :
     ∀ p q r : X × Y,
       prodSumDist (X:=X) (Y:=Y) p r ≤
@@ -352,7 +355,7 @@ lemma helperForProposition_2_11_prodSumDist_triangle (X Y : Type*)
   simpa [prodSumDist, add_assoc, add_left_comm, add_comm] using hsum
 
 /-- Helper for Proposition 2.11: zero sum distance implies equality. -/
-lemma helperForProposition_2_11_eq_of_prodSumDist_eq_zero (X Y : Type*)
+public lemma helperForProposition_2_11_eq_of_prodSumDist_eq_zero (X Y : Type*)
     [MetricSpace X] [MetricSpace Y] :
     ∀ {p q : X × Y},
       prodSumDist (X:=X) (Y:=Y) p q = 0 → p = q := by
@@ -382,7 +385,7 @@ lemma helperForProposition_2_11_eq_of_prodSumDist_eq_zero (X Y : Type*)
 /-- Proposition 2.11: For metric spaces `(X, d_X)` and `(Y, d_Y)`, the function
 `d_{X×Y}((x,y),(x',y')) = d_X(x,x') + d_Y(y,y')` is a metric on `X × Y`, hence
 `(X × Y, d_{X×Y})` is a metric space. -/
-theorem metricSpace_prod_sum_dist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
+public theorem metricSpace_prod_sum_dist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
     ∃ m : MetricSpace (X × Y), m.dist = prodSumDist (X:=X) (Y:=Y) := by
   refine ⟨
     { dist := prodSumDist (X:=X) (Y:=Y),
@@ -395,7 +398,7 @@ theorem metricSpace_prod_sum_dist (X Y : Type*) [MetricSpace X] [MetricSpace Y] 
   rfl
 
 /-- Helper for Proposition 2.12: extract a two-variable ε-band from continuity. -/
-lemma helperForProposition_2_12_eventually_Ioo_of_continuousAt
+public lemma helperForProposition_2_12_eventually_Ioo_of_continuousAt
     (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :
     ∀ {ε : ℝ}, 0 < ε →
       ∀ᶠ x in nhds x0, ∀ᶠ y in nhds y0,
@@ -427,7 +430,7 @@ lemma helperForProposition_2_12_eventually_Ioo_of_continuousAt
   exact hpb'.mono (fun y hy => h hx hy)
 
 /-- Helper for Proposition 2.12: outer limsup (inner `y`) tends to `f (x0,y0)`. -/
-lemma helperForProposition_2_12_tendsto_outer_limsup_inner_nhds
+public lemma helperForProposition_2_12_tendsto_outer_limsup_inner_nhds
     (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :
     Filter.Tendsto (fun x => Filter.limsup (fun y => f (x, y)) (nhds y0)) (nhds x0)
       (nhds (f (x0, y0))) := by
@@ -493,7 +496,7 @@ lemma helperForProposition_2_12_tendsto_outer_limsup_inner_nhds
   exact lt_of_le_of_lt hdist hdelta
 
 /-- Helper for Proposition 2.12: outer liminf (inner `y`) tends to `f (x0,y0)`. -/
-lemma helperForProposition_2_12_tendsto_outer_liminf_inner_nhds
+public lemma helperForProposition_2_12_tendsto_outer_liminf_inner_nhds
     (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :
     Filter.Tendsto (fun x => Filter.liminf (fun y => f (x, y)) (nhds y0)) (nhds x0)
       (nhds (f (x0, y0))) := by
@@ -559,7 +562,7 @@ lemma helperForProposition_2_12_tendsto_outer_liminf_inner_nhds
   exact lt_of_le_of_lt hdist hdelta
 
 /-- Helper for Proposition 2.12: a `nhds`-limit forces the point value in a `T1` space. -/
-lemma helperForProposition_2_12_tendsto_nhds_forces_value_at_point
+public lemma helperForProposition_2_12_tendsto_nhds_forces_value_at_point
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]
     {x0 : X} {g : X → Y} {a : Y} (h : Filter.Tendsto g (nhds x0) (nhds a)) :
     g x0 = a := by
@@ -575,7 +578,7 @@ lemma helperForProposition_2_12_tendsto_nhds_forces_value_at_point
   exact (pure_le_nhds_iff).1 hpure
 
 /-- Helper for Proposition 2.12: identify section limits at the point. -/
-lemma helperForProposition_2_12_limUnder_section_at_point_eq
+public lemma helperForProposition_2_12_limUnder_section_at_point_eq
     (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :
     limUnder (nhds y0) (fun y => f (x0, y)) = f (x0, y0) ∧
       limUnder (nhds x0) (fun x => f (x, y0)) = f (x0, y0) := by
@@ -607,7 +610,7 @@ and
 `lim_{x→x0} liminf_{y→y0} f(x, y) = lim_{y→y0} liminf_{x→x0} f(x, y) = f(x0, y0)`.
 In particular, if both iterated limits exist, then
 `lim_{x→x0} lim_{y→y0} f(x, y) = lim_{y→y0} lim_{x→x0} f(x, y)`. -/
-theorem iterated_limsup_liminf_eq_of_continuousAt
+public theorem iterated_limsup_liminf_eq_of_continuousAt
     (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :
     (Filter.Tendsto (fun x => Filter.limsup (fun y => f (x, y)) (nhds y0)) (nhds x0)
         (nhds (f (x0, y0))) ∧
@@ -679,7 +682,7 @@ theorem iterated_limsup_liminf_eq_of_continuousAt
 /-- Proposition 2.13: A jointly continuous function `f : ℝ × ℝ → ℝ` is
 continuous in each variable separately; for each `x`, the map `y ↦ f (x, y)`
 is continuous, and for each `y`, the map `x ↦ f (x, y)` is continuous. -/
-theorem continuous_in_each_variable_of_continuous (f : ℝ × ℝ → ℝ)
+public theorem continuous_in_each_variable_of_continuous (f : ℝ × ℝ → ℝ)
     (hf : Continuous f) :
     (∀ x : ℝ, Continuous (fun y : ℝ => f (x, y))) ∧
       (∀ y : ℝ, Continuous (fun x : ℝ => f (x, y))) := by
@@ -690,12 +693,12 @@ theorem continuous_in_each_variable_of_continuous (f : ℝ × ℝ → ℝ)
     simpa using hf.comp (Continuous.prodMk_left y)
 
 /-- The function `f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)`, and `0` at `(0,0)`. -/
-noncomputable def separateContinuityExample : ℝ × ℝ → ℝ :=
+public noncomputable def separateContinuityExample : ℝ × ℝ → ℝ :=
   fun p =>
     if p = (0, 0) then 0 else (p.1 * p.2) / (p.1 ^ 2 + p.2 ^ 2)
 
 /-- Helper for Proposition 2.14: nonvanishing of `x^2 + y^2` when `x ≠ 0`. -/
-lemma helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :
+public lemma helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :
     ∀ y : ℝ, x ^ 2 + y ^ 2 ≠ 0 := by
   intro y
   have hxpos : 0 < x ^ 2 := by
@@ -707,7 +710,7 @@ lemma helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero {x : ℝ} (h
   exact ne_of_gt hsum
 
 /-- Helper for Proposition 2.14: nonvanishing of `x^2 + y^2` when `y ≠ 0`. -/
-lemma helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :
+public lemma helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :
     ∀ x : ℝ, x ^ 2 + y ^ 2 ≠ 0 := by
   intro x
   have hypos : 0 < y ^ 2 := by
@@ -719,7 +722,7 @@ lemma helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero {y : ℝ} (
   exact ne_of_gt hsum
 
 /-- Helper for Proposition 2.14: continuity of the rational expression with fixed nonzero `x`. -/
-lemma helperForProposition_2_14_continuous_rational_fix_left {x : ℝ} (hx : x ≠ 0) :
+public lemma helperForProposition_2_14_continuous_rational_fix_left {x : ℝ} (hx : x ≠ 0) :
     Continuous (fun y : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
   have hnum : Continuous (fun y : ℝ => x * y) := by
     simpa using (continuous_const.mul continuous_id)
@@ -732,7 +735,7 @@ lemma helperForProposition_2_14_continuous_rational_fix_left {x : ℝ} (hx : x �
   exact Continuous.div hnum hden hdenom
 
 /-- Helper for Proposition 2.14: continuity of the rational expression with fixed nonzero `y`. -/
-lemma helperForProposition_2_14_continuous_rational_fix_right {y : ℝ} (hy : y ≠ 0) :
+public lemma helperForProposition_2_14_continuous_rational_fix_right {y : ℝ} (hy : y ≠ 0) :
     Continuous (fun x : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
   have hnum : Continuous (fun x : ℝ => x * y) := by
     simpa using (continuous_id.mul continuous_const)
@@ -745,7 +748,7 @@ lemma helperForProposition_2_14_continuous_rational_fix_right {y : ℝ} (hy : y 
   exact Continuous.div hnum hden hdenom
 
 /-- Helper for Proposition 2.14: simplify the `y`-section when `x ≠ 0`. -/
-lemma helperForProposition_2_14_simp_section_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :
+public lemma helperForProposition_2_14_simp_section_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :
     (fun y : ℝ => separateContinuityExample (x, y)) =
       (fun y : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
   funext y
@@ -758,7 +761,7 @@ lemma helperForProposition_2_14_simp_section_of_left_ne_zero {x : ℝ} (hx : x �
   simp [separateContinuityExample, hxy]
 
 /-- Helper for Proposition 2.14: simplify the `x`-section when `y ≠ 0`. -/
-lemma helperForProposition_2_14_simp_section_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :
+public lemma helperForProposition_2_14_simp_section_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :
     (fun x : ℝ => separateContinuityExample (x, y)) =
       (fun x : ℝ => (x * y) / (x ^ 2 + y ^ 2)) := by
   funext x
@@ -771,7 +774,7 @@ lemma helperForProposition_2_14_simp_section_of_right_ne_zero {y : ℝ} (hy : y 
   simp [separateContinuityExample, hxy]
 
 /-- Helper for Proposition 2.14: the `y`-section at `x = 0` is identically zero. -/
-lemma helperForProposition_2_14_section_left_zero :
+public lemma helperForProposition_2_14_section_left_zero :
     (fun y : ℝ => separateContinuityExample (0, y)) = (fun _ => (0 : ℝ)) := by
   funext y
   by_cases hy : y = 0
@@ -785,7 +788,7 @@ lemma helperForProposition_2_14_section_left_zero :
     simp [separateContinuityExample]
 
 /-- Helper for Proposition 2.14: the `x`-section at `y = 0` is identically zero. -/
-lemma helperForProposition_2_14_section_right_zero :
+public lemma helperForProposition_2_14_section_right_zero :
     (fun x : ℝ => separateContinuityExample (x, 0)) = (fun _ => (0 : ℝ)) := by
   funext x
   by_cases hx : x = 0
@@ -802,7 +805,7 @@ lemma helperForProposition_2_14_section_right_zero :
 `f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)` and `f(0,0) = 0`,
 (i) for each fixed `x`, the map `y ↦ f(x,y)` is continuous on `ℝ`;
 (ii) for each fixed `y`, the map `x ↦ f(x,y)` is continuous on `ℝ`. -/
-theorem continuous_in_each_variable_separateContinuityExample :
+public theorem continuous_in_each_variable_separateContinuityExample :
     (∀ x : ℝ, Continuous (fun y : ℝ => separateContinuityExample (x, y))) ∧
       (∀ y : ℝ, Continuous (fun x : ℝ => separateContinuityExample (x, y))) := by
   constructor

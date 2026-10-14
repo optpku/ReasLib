@@ -81,10 +81,16 @@ private structure IterateState (X' E' : Type*) where
   z : E'
   y : E'
 
+namespace IterateState
+
+/-- Assemble an iterate state from a primal point `x`, an auxiliary residual `z`, and a
+scaled multiplier `y`. -/
+def ofIterateComponents (x : X) (z : E) (y : E) : IterateState X E := ⟨x, z, y⟩
+
+end IterateState
+
 private def initialState (x0 : X) (z0 y0 : E) : IterateState X E :=
-  { x := x0
-    z := z0
-    y := y0 }
+  IterateState.ofIterateComponents x0 z0 y0
 
 private def stateUpdate
     (A : X →ₗ[ℝ] E) (ρ : PosReal) (b : E)
@@ -93,9 +99,8 @@ private def stateUpdate
     state.x - (1 / adlpmm_linearization_bound (1 : PosReal) A : ℝ) •
       A.adjoint (A state.x - state.z + (1 / (ρ : ℝ)) • state.y)
   let zNext := admm_linear_composite_shifted_l1_z_update ρ A b xNext state.y
-  { x := xNext
-    z := zNext
-    y := admm_multiplier_update ρ A (-LinearMap.id) 0 state.y xNext zNext }
+  IterateState.ofIterateComponents xNext zNext
+    (admm_multiplier_update ρ A (-LinearMap.id) 0 state.y xNext zNext)
 
 private def iterateState
     (A : X →ₗ[ℝ] E) (ρ : PosReal)

@@ -1,6 +1,18 @@
-import Mathlib
+module
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.Topology.Algebra.Order.Archimedean
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.NumberTheory.Real.Irrational
 
-section Chap06
+@[expose] public section Chap06
 section Section01
 
 universe u

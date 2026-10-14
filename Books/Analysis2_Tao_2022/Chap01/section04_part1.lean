@@ -1,4 +1,16 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section Chap01
 section Section04
@@ -16,7 +28,6 @@ def IsSubsequenceFrom {X : Type*} [MetricSpace X] (x : Nat -> X) (m : Nat) (y : 
 /-- Lemma 1.2: Let `(X,d)` be a metric space, `(x^{(n)})` a sequence in `X`, and `x0 ∈ X`. If
 `x^{(n)} → x0` as `n → ∞`, then for every strictly increasing sequence of indices `(n_j)`, the
 subsequence `(x^{(n_j)})` converges to `x0`. -/
-/- A strictly increasing subsequence of a convergent sequence has the same limit. -/
 lemma tendsto_subseq_of_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 : X}
     (hx : Tendsto x atTop (nhds x0)) {n : ℕ → ℕ} (hn : StrictMono n) :
     Tendsto (fun j => x (n j)) atTop (nhds x0) := by
@@ -1265,3 +1276,4 @@ lemma helperForTheorem_1_4_tendsto_of_cauchy_of_subseq {X : Type u} [MetricSpace
 
 end Section04
 end Chap01
+end

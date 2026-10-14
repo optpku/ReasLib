@@ -14,9 +14,9 @@ canonical mathlib chain rule `HasDerivAt.comp_hasDerivWithinAt`; the textbook ri
 formula for `derivWithin` is only a thin `bridge/view` consequence of that owner theorem together
 with `HasDerivWithinAt.derivWithin` and `uniqueDiffWithinAt_Ici`.
 -/
-recall HasDerivAt.comp_hasDerivWithinAt
-recall HasDerivWithinAt.derivWithin
-recall uniqueDiffWithinAt_Ici
+#check HasDerivAt.comp_hasDerivWithinAt
+#check HasDerivWithinAt.derivWithin
+#check uniqueDiffWithinAt_Ici
 
 /-- Right-derivative formula companion to the canonical chain rule at a left endpoint. -/
 theorem derivWithin_comp_right_endpoint {f g : ℝ → ℝ} {a f' g' : ℝ}

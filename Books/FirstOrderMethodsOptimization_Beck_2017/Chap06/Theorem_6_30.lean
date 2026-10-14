@@ -17,11 +17,11 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E]
 
-recall effective_domain
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall prox
-recall projection_mapping
+#check effective_domain
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check prox
+#check projection_mapping
 
 /-
 Theorem 6.30 is `bridge/view`: the owner abstractions already fixed earlier in the chapter are

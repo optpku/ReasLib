@@ -17,14 +17,14 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 /- Proposition 3.10 is a `bridge/view` reformulation of the Chapter 3 max formula from
 `Definition_3_9`: the owner notions remain `directional_derivative` and `subdifferential`, while
 the support-function expression is the Chapter 2 canonical reformulation. -/
-recall support_function
-recall directional_derivative
-recall is_convex_function
-recall subdifferential
-recall finite_domain
-recall directional_derivative_isGreatest_subgradient_pairings_at_interior_point
-recall support_function_eq_of_isGreatest_image
-recall properExtendedRealFunctionOfConvexInteriorFiniteDomain
+#check support_function
+#check directional_derivative
+#check is_convex_function
+#check subdifferential
+#check finite_domain
+#check directional_derivative_isGreatest_subgradient_pairings_at_interior_point
+#check support_function_eq_of_isGreatest_image
+#check properExtendedRealFunctionOfConvexInteriorFiniteDomain
 
 -- Proof sketch: apply the owner theorem
 -- `directional_derivative_isGreatest_subgradient_pairings_at_interior_point` from

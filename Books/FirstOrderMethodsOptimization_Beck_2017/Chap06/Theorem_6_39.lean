@@ -15,13 +15,13 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-recall effective_domain
-recall strongDualSubdifferential
-recall subdifferential
-recall isMinOn_univ_iff_zero_mem_subdifferential
-recall is_subgradient_at_iff_forall_mem_effective_domain
-recall convexOn_toReal_of_is_convex_function
-recall combo_mem_effective_domain_of_is_convex_function
+#check effective_domain
+#check strongDualSubdifferential
+#check subdifferential
+#check isMinOn_univ_iff_zero_mem_subdifferential
+#check is_subgradient_at_iff_forall_mem_effective_domain
+#check convexOn_toReal_of_is_convex_function
+#check combo_mem_effective_domain_of_is_convex_function
 
 /-- Helper for Theorem 6.39: subtracting a finite real constant from a finite extended-real value
 agrees with subtraction in the real line after applying `toReal`. -/

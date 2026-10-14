@@ -1,8 +1,16 @@
-import Mathlib
-import Mathlib.Algebra.Order.Ring.Defs
-import Mathlib.Algebra.Field.Defs
+module
 
-section Chap01
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Ring.MinimalAxioms
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Data.Rat.Star
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section Chap01
 section Section01
 
 universe u
@@ -17,16 +25,13 @@ structure OrderedSet (α : Type u) where
   irrefl : ∀ x, ¬ lt x x
   trans : ∀ {x y z}, lt x y → lt y z → lt x z
 
-namespace OrderedSet
-
-variable {α : Type u} (S : OrderedSet α)
-
 /-- The weak order associated to an ordered set. -/
-def le (x y : α) : Prop :=
+def OrderedSet.le {α : Type u} (S : OrderedSet α) (x y : α) : Prop :=
   S.lt x y ∨ x = y
 
 /-- The axioms of an ordered set give a strict total order in mathlib's sense. -/
-theorem toStrictTotalOrder : IsStrictTotalOrder α S.lt := by
+theorem OrderedSet.toStrictTotalOrder {α : Type u} (S : OrderedSet α) :
+    IsStrictTotalOrder α S.lt := by
   refine { trichotomous := ?_, irrefl := S.irrefl, trans := ?_ }
   · intro a b hab hba
     rcases S.trichotomous a b with h | h | h
@@ -38,7 +43,7 @@ theorem toStrictTotalOrder : IsStrictTotalOrder α S.lt := by
 
 /-- A strict total order in mathlib yields the ordered-set structure described
 in Definition 1.1.1. -/
-def ofStrictTotalOrder {lt : α → α → Prop}
+def OrderedSet.ofStrictTotalOrder {α : Type u} {lt : α → α → Prop}
     (h : IsStrictTotalOrder α lt) : OrderedSet α := by
   refine { lt := lt, trichotomous := ?_, irrefl := ?_, trans := ?_ }
   · intro a b
@@ -50,8 +55,6 @@ def ofStrictTotalOrder {lt : α → α → Prop}
   · exact h.irrefl
   · intro x y z hxy hyz
     exact h.trans x y z hxy hyz
-
-end OrderedSet
 
 /-! Definition 1.1.2: For a subset `E` of an ordered set `S`, (i) `E` is
 bounded above if there is `b` with `x ≤ b` for all `x ∈ E`, and such a `b` is an
@@ -475,6 +478,15 @@ structure OrderedFieldAxioms (F : Type u) [Field F] [LT F] : Prop where
   order : IsStrictTotalOrder F (· < ·)
   add_lt_add : ∀ {x y z : F}, x < y → x + z < y + z
   mul_pos : ∀ {x y : F}, 0 < x → 0 < y → 0 < x * y
+
+/-- Build ordered-field axioms from a strict total order, its compatibility
+with addition, and positivity of multiplication. -/
+def OrderedFieldAxioms.of {F : Type u} [Field F] [LT F]
+    (order : IsStrictTotalOrder F (· < ·))
+    (add_lt_add : ∀ {x y z : F}, x < y → x + z < y + z)
+    (mul_pos : ∀ {x y : F}, 0 < x → 0 < y → 0 < x * y) :
+    OrderedFieldAxioms (F := F) :=
+  ⟨order, add_lt_add, mul_pos⟩
 
 section OrderedFieldTerminology
 

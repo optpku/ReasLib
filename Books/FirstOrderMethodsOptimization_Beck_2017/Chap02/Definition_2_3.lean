@@ -8,15 +8,15 @@ variable {α : Type u}
 
 /- Definition 2.3: the project records the textbook notion of lower semicontinuity at a point via
 the canonical mathlib owner declaration `LowerSemicontinuousAt`. -/
-recall LowerSemicontinuousAt
+#check LowerSemicontinuousAt
 
 /- The global notion of lower semicontinuity is the canonical pointwise owner statement
 `lowerSemicontinuous_iff`. -/
-recall lowerSemicontinuous_iff
+#check lowerSemicontinuous_iff
 
 /- The liminf formulation used by the textbook is the canonical complete-linear-order
 characterization `lowerSemicontinuousAt_iff_le_liminf`. -/
-recall lowerSemicontinuousAt_iff_le_liminf
+#check lowerSemicontinuousAt_iff_le_liminf
 
 section
 

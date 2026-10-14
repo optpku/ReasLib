@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.MkIffOfInductiveProp
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

@@ -50,9 +50,9 @@ objective owner and a thin source-facing bridge abbreviation. -/
 /- Definition 12.10: the denoising problem objective is
 `x ↦ (1 / 2) ‖x - d‖^2 + R (A x)`, realized as the Chapter 10 composite objective with quadratic
 data-fidelity term and regularizer `R` composed with the map `A`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
-recall dual_based_proximal_gradient_primal_optimal_value_eq_sInf
+#check composite_model_objective
+#check composite_model_objective_apply
+#check dual_based_proximal_gradient_primal_optimal_value_eq_sInf
 
 /-- The Chapter 12 source-facing denoising objective, realized as the composite objective with
 quadratic data-fidelity term and regularizer `R` composed with the map `A`. -/

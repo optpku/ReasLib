@@ -173,12 +173,12 @@ def constrained_s_fista_y
 
 /- The constrained S-FISTA momentum sequence is the canonical Chapter 10 FISTA momentum
 sequence. -/
-recall fista_momentum_sequence
+#check fista_momentum_sequence
 
 /- Its initialization and recursion are reused directly on the constrained S-FISTA theorem
 surface. -/
-recall fista_momentum_sequence_zero
-recall fista_momentum_sequence_succ
+#check fista_momentum_sequence_zero
+#check fista_momentum_sequence_succ
 
 /-- The momentum field carried by the constrained S-FISTA state is the canonical Chapter 10 FISTA
 momentum sequence. -/

@@ -11,7 +11,7 @@ variable {E : Type u} [AddCommMonoid E] [Module ℝ E] {f : E → EReal}
 
 /- This item reuses the chapter owner `is_convex_function` from Definition 2.6 for convexity of
 an extended-real-valued function. -/
-recall is_convex_function
+#check is_convex_function
 
 omit [AddCommMonoid E] [Module ℝ E] in
 /-- Helper for Definition 2.7: under domainwise exclusion of `⊥`, the real epigraph

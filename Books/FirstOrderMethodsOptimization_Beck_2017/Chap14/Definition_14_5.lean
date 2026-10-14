@@ -20,7 +20,7 @@ declarations directly instead of keeping a parallel Chapter 14 specialization th
 
 /- Definition 14.5: the Chapter 14 composite model is the canonical objective
 `composite_model_objective f (separableSum g)`. -/
-recall composite_model_objective
-recall composite_model_objective_apply
-recall separableSum
-recall separableSum_apply
+#check composite_model_objective
+#check composite_model_objective_apply
+#check separableSum
+#check separableSum_apply

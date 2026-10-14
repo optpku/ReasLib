@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+
+@[expose] public section
 
 open scoped Topology
 open scoped Interval

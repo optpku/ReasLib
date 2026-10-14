@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped Topology
 

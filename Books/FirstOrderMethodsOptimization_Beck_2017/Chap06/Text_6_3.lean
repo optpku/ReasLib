@@ -8,6 +8,6 @@ also owns the quadratic kernel `ω_μ`. The source only recalls that `M_f^μ` is
 convolution of `f` with `ω_μ`, so the canonical owner declarations are reused directly here
 instead of keeping a duplicate theorem wrapper. -/
 
-recall infimal_convolution
-recall moreau_quadratic_kernel
-recall moreau_envelope
+#check infimal_convolution
+#check moreau_quadratic_kernel
+#check moreau_envelope

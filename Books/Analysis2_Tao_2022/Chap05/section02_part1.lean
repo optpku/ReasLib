@@ -1,4 +1,8 @@
-import Mathlib
+module
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.MeasureTheory.Function.L2Space
+
+@[expose] public section
 
 section Chap05
 section Section02

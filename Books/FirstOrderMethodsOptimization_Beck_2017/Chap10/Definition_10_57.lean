@@ -23,10 +23,10 @@ Domain sampling identifies the owner abstraction and the primitive/derived split
 Primitive data here are only the three objective terms `f`, `h_μ`, and `g`; the source item adds
 no new owner-level construction beyond the existing composite objective. -/
 
-recall Function.toEReal
-recall composite_model_objective
-recall composite_model_objective_apply
-recall isMinOn_composite_model_objective_iff
+#check Function.toEReal
+#check composite_model_objective
+#check composite_model_objective_apply
+#check isMinOn_composite_model_objective_iff
 
 section
 

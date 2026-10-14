@@ -5,6 +5,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_14
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_21
+import Mathlib.Tactic.Recall
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -31,12 +32,12 @@ Proposition 3.12 for `P_C`. On the feasible branch, the main source-facing state
 Euclidean feasible-displacement inequality equivalent to the chapter owner `N[C](x)`; the
 translated `polar_cone` formula remains a companion reformulation. -/
 
-recall euclideanSubdifferentialAt
-recall projectionPoint
-recall polar_cone
-recall mem_polar_cone
-recall normal_cone
-recall normal_cone_eq_polar_cone_of_mem
+#check euclideanSubdifferentialAt
+#check projectionPoint
+#check polar_cone
+#check mem_polar_cone
+#check normal_cone
+#check normal_cone_eq_polar_cone_of_mem
 
 /-- Helper for Proposition 3.22: `halfSqPosPart t = ((max t 0)^2) / 2` is the scalar convex
 monotone function used to compose with `infDist`. -/

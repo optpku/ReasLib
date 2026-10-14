@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.PSeries
+public import Mathlib.Analysis.Complex.AbelLimit
+
+@[expose] public section
 
 section Chap04
 section Section05
@@ -397,7 +404,7 @@ lemma helperForProposition_4_5_2_abs_alternating_harmonic_term
 
 /-- Helper for Proposition 4.5.2: unconditional summability of the alternating
 harmonic series implies summability of the harmonic series. -/
-lemma helperForProposition_4_5_2_summable_alternating_implies_summable_harmonic :
+lemma alt_harmonic_summable_imp_harmonic_summable :
     Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) →
       Summable (fun n : ℕ => (1 : ℝ) / (n : ℝ)) := by
   intro hAlt
@@ -411,11 +418,11 @@ lemma helperForProposition_4_5_2_summable_alternating_implies_summable_harmonic 
 
 /-- Helper for Proposition 4.5.2: under Lean's default (unconditional) `Summable`,
 the alternating harmonic series is not summable. -/
-lemma helperForProposition_4_5_2_not_summable_unconditional_alternating_harmonic :
+lemma not_summable_alt_harmonic :
     ¬ Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) := by
   intro hAlt
   exact Real.not_summable_one_div_natCast
-    (helperForProposition_4_5_2_summable_alternating_implies_summable_harmonic hAlt)
+    (alt_harmonic_summable_imp_harmonic_summable hAlt)
 
 /-- Helper for Proposition 4.5.2: any putative witness of the target conjunction
 would force a `Summable` claim that is already refuted under Lean's
@@ -425,7 +432,7 @@ lemma helperForProposition_4_5_2_target_conjunction_implies_not_summable :
       (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2) →
       ¬ Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) := by
   intro _h
-  exact helperForProposition_4_5_2_not_summable_unconditional_alternating_harmonic
+  exact not_summable_alt_harmonic
 
 /-- Helper for Proposition 4.5.2: `Real.log 2` is nonzero. -/
 lemma helperForProposition_4_5_2_log_two_ne_zero :
@@ -437,7 +444,7 @@ semantics on `ℕ`, the alternating-harmonic `tsum` is forced to be `0`. -/
 lemma helperForProposition_4_5_2_tsum_eq_zero_unconditional :
     (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = 0 := by
   exact tsum_eq_zero_of_not_summable
-    helperForProposition_4_5_2_not_summable_unconditional_alternating_harmonic
+    not_summable_alt_harmonic
 
 /-- Helper for Proposition 4.5.2: under Lean's default unconditional `Summable`
 semantics on `ℕ`, the asserted `tsum = log 2` identity cannot hold. -/
@@ -484,7 +491,7 @@ lemma helperForProposition_4_5_2_target_conjunction_implies_summable_harmonic :
       (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2) →
       Summable (fun n : ℕ => (1 : ℝ) / (n : ℝ)) := by
   intro h
-  exact helperForProposition_4_5_2_summable_alternating_implies_summable_harmonic h.1
+  exact alt_harmonic_summable_imp_harmonic_summable h.1
 
 /-- Helper for Proposition 4.5.2: the target conjunction yields a contradiction
 with `Real.not_summable_one_div_natCast`. -/
@@ -497,7 +504,7 @@ lemma helperForProposition_4_5_2_target_conjunction_implies_false_via_harmonic :
 
 /-- Helper for Proposition 4.5.2: contradiction with harmonic divergence yields
 direct negation of the target conjunction. -/
-lemma helperForProposition_4_5_2_not_target_conjunction_via_harmonic_divergence :
+lemma not_alt_harmonic_summable_and_tsum_log2 :
     ¬ (Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) ∧
       (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2) := by
   intro h
@@ -521,7 +528,7 @@ lemma helperForProposition_4_5_2_unconditional_obstructions :
     (¬ Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ))) ∧
     ¬ ((∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2) := by
   refine ⟨
-    helperForProposition_4_5_2_not_summable_unconditional_alternating_harmonic,
+    not_summable_alt_harmonic,
     helperForProposition_4_5_2_not_tsum_eq_log_two_unconditional
   ⟩
 
@@ -550,7 +557,7 @@ lemma helperForProposition_4_5_2_partial_sums_tendsto_some_limit :
 
 /-- Helper for Proposition 4.5.2: if the target conjunction held, then the ordered
 partial sums would converge to `Real.log 2`. -/
-lemma helperForProposition_4_5_2_target_conjunction_implies_partial_sums_tendsto_log_two :
+lemma alt_harmonic_conj_imp_partial_sums_log2 :
     (Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) ∧
       (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2) →
       Filter.Tendsto
@@ -580,7 +587,7 @@ lemma helperForProposition_4_5_2_partial_sums_limit_unique
 
 /-- Helper for Proposition 4.5.2: under the target conjunction, any candidate
 limit of alternating-harmonic partial sums must equal `Real.log 2`. -/
-lemma helperForProposition_4_5_2_target_conjunction_forces_unique_limit_log_two
+lemma alt_harmonic_conj_forces_limit_log2
     (h : Summable (fun n : ℕ => (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) ∧
       (∑' n : ℕ, (-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) = Real.log 2)
     {l : ℝ}
@@ -589,7 +596,7 @@ lemma helperForProposition_4_5_2_target_conjunction_forces_unique_limit_log_two
       Filter.atTop (nhds l)) :
     l = Real.log 2 := by
   exact helperForProposition_4_5_2_partial_sums_limit_unique hl
-    (helperForProposition_4_5_2_target_conjunction_implies_partial_sums_tendsto_log_two h)
+    (alt_harmonic_conj_imp_partial_sums_log2 h)
 
 /-- Proposition 4.5.2: the alternating harmonic series converges to `ln(2)`,
 encoded in Lean as convergence of ordered partial sums:

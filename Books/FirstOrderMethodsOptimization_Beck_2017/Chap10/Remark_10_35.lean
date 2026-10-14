@@ -3,7 +3,7 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Tactic
 
-public section
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

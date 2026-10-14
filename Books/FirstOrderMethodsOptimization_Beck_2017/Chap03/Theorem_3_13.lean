@@ -26,18 +26,18 @@ conclusion naturally lives on the continuous-dual bridge `strongDualSubdifferent
 finite-domain hypothesis, and for a convex extended-real-valued function that interior finite point
 forces the global no-`⊥` property needed by the directional-derivative owner theorem, so that
 codomain restriction is derived API rather than primitive public data. -/
-recall effective_domain
-recall finite_domain
-recall is_convex_function
-recall is_differentiable_at
-recall strongDualSubdifferential
-recall subdifferential_nonempty_at_interior_point
-recall properExtendedRealFunctionOfConvexInteriorFiniteDomain
-recall directional_derivative_isGreatest_subgradient_pairings_at_interior_point
-recall exists_subgradient_pairing_eq_directional_derivative_at_interior_point
-recall directional_derivative_eq_of_mem_interior_of_hasFDerivAt
-recall exists_closedBall_lipschitzOnWith_toReal_of_mem_interior
-recall tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
+#check effective_domain
+#check finite_domain
+#check is_convex_function
+#check is_differentiable_at
+#check strongDualSubdifferential
+#check subdifferential_nonempty_at_interior_point
+#check properExtendedRealFunctionOfConvexInteriorFiniteDomain
+#check directional_derivative_isGreatest_subgradient_pairings_at_interior_point
+#check exists_subgradient_pairing_eq_directional_derivative_at_interior_point
+#check directional_derivative_eq_of_mem_interior_of_hasFDerivAt
+#check exists_closedBall_lipschitzOnWith_toReal_of_mem_interior
+#check tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt
 
 /-- Helper for Theorem 3.13: an interior finite-domain point of a convex function has a
 nonempty strong-dual subdifferential. -/

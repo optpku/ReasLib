@@ -16,6 +16,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /- Definition 10.63 is recall-only: the source-faithful `arg max` characterization of the owner
 set `Λ[a]` already lives in the owner file `Lemma_10_61` as `mem_Λ_iff`. -/
-recall mem_Λ_iff
+#check mem_Λ_iff
 
 end

@@ -6,5 +6,5 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 `subdifferential : Set (Module.Dual ℝ E)`. Convexity belongs to that owner abstraction itself,
 while closedness is a topological bridge statement on `strongDualSubdifferential`; this file
 therefore reuses those upstream declarations directly and introduces no parallel local wrapper. -/
-recall isClosed_subdifferential
-recall convex_subdifferential
+#check isClosed_subdifferential
+#check convex_subdifferential

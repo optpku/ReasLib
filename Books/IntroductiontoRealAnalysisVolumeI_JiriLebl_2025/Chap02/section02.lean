@@ -1,7 +1,14 @@
-import Mathlib
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01
+module
 
-section Chap02
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.NormNum
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01
+
+@[expose] public section Chap02
 section Section02
 
 /-- Lemma 2.2.1 (Squeeze lemma): If real sequences `a`, `x`, `b` satisfy

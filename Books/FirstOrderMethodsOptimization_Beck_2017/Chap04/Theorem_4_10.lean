@@ -25,10 +25,10 @@ only `f`, `x`, `y`, and the source-active hypotheses; the subdifferential and co
 expressions are derived views through those owners, so this file keeps only the equivalence
 theorems and no parallel local wrappers. -/
 
-recall IsProperExtendedRealFunction
-recall is_convex_function
-recall subdifferential
-recall conjugate_function
+#check IsProperExtendedRealFunction
+#check is_convex_function
+#check subdifferential
+#check conjugate_function
 
 /-- Helper for Theorem 4.10: a subgradient controls every term in the supremum defining
 `conjugate_function f y` by the value attained at the supporting point `x`. -/

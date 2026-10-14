@@ -23,7 +23,7 @@ The primitive data are only the ambient norm and the existing Huber owner. The E
 `ℝ^n` reading is a specialization of this intrinsic real inner-product-space statement, so the
 main public theorem is stated at that owner level rather than through a separate Euclidean
 bridge. -/
-recall huber_function
+#check huber_function
 
 -- Proof sketch: apply the general Moreau-envelope smooth-approximation theorem to `x ↦ ‖x‖`,
 -- using `convexOn_univ_norm` and `lipschitzWith_one_norm`, then rewrite the resulting Moreau

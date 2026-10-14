@@ -18,6 +18,6 @@ directly rather than introducing local wrappers or a separate regularity package
 
 /- Definition 15.9: the finite-sum linear-composite objective `x ↦ ∑ i, g_i (A_i x)` is the
 Chapter 8 finite-sum owner specialized to the family `fun i x ↦ g_i (A_i x)`. -/
-recall finite_sum_objective
-recall finite_sum_objective_apply
-recall isMinOn_finite_sum_objective_iff
+#check finite_sum_objective
+#check finite_sum_objective_apply
+#check isMinOn_finite_sum_objective_iff

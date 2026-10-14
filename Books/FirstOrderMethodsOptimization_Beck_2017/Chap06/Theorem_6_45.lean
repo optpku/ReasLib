@@ -42,17 +42,17 @@ Derived API: the scaled conjugate rewrite and the proximal transport needed to e
 
 The textbook writes a single-valued identity, so the canonical chapter-level rendering is the
 singleton identity for the pointwise sum set. -/
-recall conjugate_function_primal
-recall fenchel_inequality
-recall conjugate_function_primal_pos_real_mul
-recall pairing_eq_add_conjugate_iff_mem_subdifferential
-recall isProperExtendedRealFunction_conjugate_function
-recall proximal_mapping_smul_precompose_inv_smul
-recall scaled_function_proper_closed_convex_of_pos
-recall prox_eq_singleton_of_proper_closed_convex
-recall prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
-recall prox_singleton_implies_effective_domain_and_inner_support
-recall prox_eq_singleton_of_effective_domain_and_inner_support
+#check conjugate_function_primal
+#check fenchel_inequality
+#check conjugate_function_primal_pos_real_mul
+#check pairing_eq_add_conjugate_iff_mem_subdifferential
+#check isProperExtendedRealFunction_conjugate_function
+#check proximal_mapping_smul_precompose_inv_smul
+#check scaled_function_proper_closed_convex_of_pos
+#check prox_eq_singleton_of_proper_closed_convex
+#check prox_eq_singleton_iff_toDualMap_sub_mem_strongDualSubdifferential
+#check prox_singleton_implies_effective_domain_and_inner_support
+#check prox_eq_singleton_of_effective_domain_and_inner_support
 
 /-- Helper for Theorem 6.45: the primal-space Fenchel conjugate of a proper convex function is
 again proper. -/

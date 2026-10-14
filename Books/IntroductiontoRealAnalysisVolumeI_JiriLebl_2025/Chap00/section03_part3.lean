@@ -1,6 +1,16 @@
-import Mathlib
+module
 
-open scoped BigOperators
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Set.Prod
+public import Mathlib.Order.BooleanAlgebra.Set
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 section Chap00
 section Section03
@@ -349,3 +359,5 @@ theorem functionComposition_apply (g : β → γ) (f : α → β) (x : α) :
 
 end Section03
 end Chap00
+
+end

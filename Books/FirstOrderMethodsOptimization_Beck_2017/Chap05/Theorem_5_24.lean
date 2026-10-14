@@ -24,7 +24,7 @@ extended-real convex-analysis owners it uses are already upstream: `effective_do
 `subdifferential` from Definition 3.2. This file keeps only the new strong-convexity predicates
 and equivalence theorem built on top of those owners. -/
 
-recall subdifferential
+#check subdifferential
 
 /-- The first-order lower quadratic support inequality for an extended-real-valued convex
 function. This is the source clause (ii), written with dual pairings `g (y - x)` instead of the
