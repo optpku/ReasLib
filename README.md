@@ -21,7 +21,7 @@ ReasLib hosts the evolving shared library. Independent textbook completion proje
 | Sources | **3 books**, 100 selected items per book |
 | Shared library | **22 Lean modules** in `ReasLib/` |
 | Latest acceptance | **300/300 items**; **400 dependency modules** independently recompiled |
-| Accepted code | [`f123035`](https://github.com/wl-ma/ReasLib/commit/f123035ea71ea5ff48f1706cb0b69831fa8078cd), 2026-10-14 |
+| Accepted code | [`63f46bf`](https://github.com/wl-ma/ReasLib/commit/63f46bf6bfbc403c800e1faa5a1839b23e7cb774), 2026-10-14 |
 
 Acceptance covers the selected items and their dependency closure. It does not certify complete textbook coverage or mean that 300 new shared theorems were added.
 

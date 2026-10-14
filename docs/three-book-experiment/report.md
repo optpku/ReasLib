@@ -1,6 +1,6 @@
 # 三书并行构建 ReasLib：结果与证明
 
-2026-10-14。本批次已通过最终独立审计，并合入共同 ReasLib 的 `main`。验收提交为 [`f123035`](https://github.com/wl-ma/ReasLib/commit/f123035ea71ea5ff48f1706cb0b69831fa8078cd)。本仓库保持私有，供协作者共享。
+2026-10-14。本批次已通过最终独立审计，并合入共同 ReasLib 的 `main`。验收提交为 [`63f46bf`](https://github.com/wl-ma/ReasLib/commit/63f46bf6bfbc403c800e1faa5a1839b23e7cb774)。本仓库保持私有，供协作者共享。
 
 ## 实验做了什么
 

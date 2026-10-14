@@ -4,7 +4,7 @@
   "title": "三书并行构建同一个 ReasLib",
   "accepted_items": 300,
   "input_sha256": "3504d344b2cdbb684c3b710464b54032002f8fdaec6328bd203675682f49f05c",
-  "accepted_commit": "f123035ea71ea5ff48f1706cb0b69831fa8078cd",
+  "accepted_commit": "63f46bf6bfbc403c800e1faa5a1839b23e7cb774",
   "m2f_commit": "96e20bd662787b8bb83776cc502fd44e8c3044cf",
   "source_commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
   "lean_version": "4.30.0",

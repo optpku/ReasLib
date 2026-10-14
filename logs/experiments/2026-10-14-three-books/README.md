@@ -43,7 +43,7 @@ Using recorded response timestamps gives **$236.569063940** for the three-book b
 - In the three-book batch, 23,620 responses have model confirmation by upstream response ID and 1,364 by a unique usage/time match. Another 1,687 use the requested model as an assumption.
 - Recorded and assumed models are Pro. There are no verified Flash responses to price. An unverified fallback is not silently assigned the price of the current Flash model.
 - `model_basis` in the response log preserves the distinction between observed and assumed models. Upstream verification labels describe evidence, not transport-provider identities.
-- Old provider-specific presentation fields have been removed from current repository files; this is a normal commit, not a rewrite of Git history.
+- Provider identities and endpoint addresses have been scrubbed from both current files and rewritten branch history. Token counters remain unchanged; see ../../security/history-cleanup-2026-10-14.md.
 
 ## 中文说明
 
