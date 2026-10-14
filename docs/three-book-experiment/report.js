@@ -3,7 +3,6 @@ const data = window.EXPERIMENT;
 const summary = data.summary;
 const labels = {keep_source:"保留教材声明",keep_item_local:"保留局部辅助声明",reuse_existing:"复用现有库",promote:"提升到 ReasLib",remove:"移除冗余"};
 const format = new Intl.NumberFormat("zh-CN");
-const money = value => `$${value.toFixed(2)}`;
 const byId = new Map(data.items.map(item => [item.id,item]));
 const bookNames = new Map(summary.books.map(book => [book.id,book.name]));
 const buttons = new Map();
@@ -22,7 +21,7 @@ function element(tag,text,css) {
 function showItem(item) {
   const panel = document.querySelector("#item-detail");
   panel.replaceChildren(element("h3",`${bookNames.get(item.book)} · 最终通过`),element("p",item.original_declaration),element("pre",item.statement));
-  panel.append(element("p",`最终处理：${item.actions.map(action => labels[action] || action).join("、")}；该条目已记录估算费用 ${money(item.usage.estimated_usd || 0)}。`));
+  panel.append(element("p",`最终处理：${item.actions.map(action => labels[action] || action).join("、")}。`));
   const link = element("a","查看当前 Lean 源码 ↗");
   link.href = `../../${item.source}`; panel.append(link);
   const names = item.declarations.filter(entry => entry.final_name && entry.final_name !== entry.source_name);
@@ -67,15 +66,6 @@ document.querySelector("#play").addEventListener("click",() => {
 slider.addEventListener("input",() => {stop();renderTime();});
 document.querySelector("#latest").addEventListener("click",() => {stop();slider.value=maximum;renderTime();});
 renderTime();
-for(const book of summary.books) {
-  const label = element("div",undefined,"bar-label");label.append(element("span",book.name),element("strong",money(book.usage.estimated_usd)));
-  const track=element("div",undefined,"bar-track");const fill=element("div",undefined,"bar-fill");fill.style.width=`${book.usage.estimated_usd/60*100}%`;track.append(fill);
-  document.querySelector("#cost-bars").append(label,track);
-}
-const usage=summary.billing.batch300.usage;
-for(const [name,key] of [["输入 token","input_tokens"],["其中缓存输入","cached_input_tokens"],["输出 token","output_tokens"],["其中推理输出","reasoning_output_tokens"]]) {
-  const row=element("div");row.append(element("dt",name),element("dd",format.format(usage[key])));document.querySelector("#tokens").append(row);
-}
 for(const [action,count] of Object.entries(summary.item_action_counts)) document.querySelector("#actions").append(element("span",`${labels[action] || action} · ${count} 项`));
 function renderTable() {
   const query=document.querySelector("#search").value.toLowerCase();

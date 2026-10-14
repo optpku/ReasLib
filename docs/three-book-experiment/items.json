@@ -17,15 +17,6 @@
         "source_name": "principle_of_induction"
       }
     ],
-    "usage": {
-      "input_tokens": 3637930,
-      "cached_input_tokens": 3335168,
-      "output_tokens": 85078,
-      "reasoning_output_tokens": 61827,
-      "total_tokens": 3723008,
-      "responses": 78,
-      "estimated_usd": 0.441651056
-    },
     "source_sha256": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb"
   },
   {
@@ -65,15 +56,6 @@
         "source_name": "mem_coordinateHalfSpace_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 7694293,
-      "cached_input_tokens": 7265280,
-      "output_tokens": 178729,
-      "reasoning_output_tokens": 134757,
-      "total_tokens": 7873022,
-      "responses": 157,
-      "estimated_usd": 0.7968681599999999
-    },
     "source_sha256": "7f8d1c6e6f24b7eb22dbb7ed706853601827bc624547810cb1ccb016e2555941"
   },
   {
@@ -94,15 +76,6 @@
         "source_name": "sum_neg_mul_eq_neg_sum_mul"
       }
     ],
-    "usage": {
-      "input_tokens": 5363805,
-      "cached_input_tokens": 5011456,
-      "output_tokens": 123938,
-      "reasoning_output_tokens": 79159,
-      "total_tokens": 5487743,
-      "responses": 113,
-      "estimated_usd": 0.5881996119999999
-    },
     "source_sha256": "12120a83d5ab000115811a55b7aac5f97860e4edb40b6f5ea949c208e14687a4"
   },
   {
@@ -123,15 +96,6 @@
         "source_name": "OrderedSet.toStrictTotalOrder"
       }
     ],
-    "usage": {
-      "input_tokens": 6736981,
-      "cached_input_tokens": 6284288,
-      "output_tokens": 162567,
-      "reasoning_output_tokens": 123881,
-      "total_tokens": 6899548,
-      "responses": 136,
-      "estimated_usd": 0.7589143759999994
-    },
     "source_sha256": "78fa0683bd451124738bd08de78e74256438ed4e1e60dff63aa06964cb7cb090"
   },
   {
@@ -152,15 +116,6 @@
         "source_name": "continuous_real_isClosed"
       }
     ],
-    "usage": {
-      "input_tokens": 2632165,
-      "cached_input_tokens": 2395008,
-      "output_tokens": 69924,
-      "reasoning_output_tokens": 46878,
-      "total_tokens": 2702089,
-      "responses": 70,
-      "estimated_usd": 0.347663316
-    },
     "source_sha256": "3cf5eef31a46084acb70b92a454c9e8fa95a468442ffe660de634eee01c3b60d"
   },
   {
@@ -181,15 +136,6 @@
         "source_name": "continuous_sq_of_continuous"
       }
     ],
-    "usage": {
-      "input_tokens": 6919754,
-      "cached_input_tokens": 6489088,
-      "output_tokens": 133106,
-      "reasoning_output_tokens": 92365,
-      "total_tokens": 7052860,
-      "responses": 138,
-      "estimated_usd": 0.6905493759999999
-    },
     "source_sha256": "a22c22ca78a35866d0b8aabccd1b3b36ae2489fa60d2131f7afb68634e4fc876"
   },
   {
@@ -210,15 +156,6 @@
         "source_name": "real_mem_closedBall_0_iff_abs_le"
       }
     ],
-    "usage": {
-      "input_tokens": 13264303,
-      "cached_input_tokens": 12613504,
-      "output_tokens": 232929,
-      "reasoning_output_tokens": 156308,
-      "total_tokens": 13497232,
-      "responses": 261,
-      "estimated_usd": 1.1682238479999993
-    },
     "source_sha256": "2037da629daee559c100a137adc1cb4ac959476b111a298af0948e34d76e5767"
   },
   {
@@ -239,15 +176,6 @@
         "source_name": "convex_function_exists_pos_lipschitzOnWith_toReal_of_isCompact_subset_interior"
       }
     ],
-    "usage": {
-      "input_tokens": 7287366,
-      "cached_input_tokens": 6817792,
-      "output_tokens": 168071,
-      "reasoning_output_tokens": 110724,
-      "total_tokens": 7455437,
-      "responses": 165,
-      "estimated_usd": 0.7926908439999999
-    },
     "source_sha256": "59098260d0f11add60e77300ec6d75c53ae1b5096c4c4777737a7bad73692881"
   },
   {
@@ -268,15 +196,6 @@
         "source_name": "Analysis2_Tao_2022.Chap03.section01.helperForProp_3_1_unpuncturedEpsDelta_iff_punctured"
       }
     ],
-    "usage": {
-      "input_tokens": 6172311,
-      "cached_input_tokens": 5743616,
-      "output_tokens": 135346,
-      "reasoning_output_tokens": 95971,
-      "total_tokens": 6307657,
-      "responses": 124,
-      "estimated_usd": 0.6772833319999999
-    },
     "source_sha256": "8888b422e479a5a2c044c89c7da51633ef181504215540a5a1c7e0edcbbe0085"
   },
   {
@@ -303,15 +222,6 @@
         "source_name": "isClusterPoint_iff_mem_closure_diff"
       }
     ],
-    "usage": {
-      "input_tokens": 4805569,
-      "cached_input_tokens": 4477952,
-      "output_tokens": 121378,
-      "reasoning_output_tokens": 86220,
-      "total_tokens": 4926947,
-      "responses": 108,
-      "estimated_usd": 0.555070604
-    },
     "source_sha256": "e316ff9f053a4b228fe4e3f84c3fa11c32bcd11f29d74ef48d68fbf1d4d268c5"
   },
   {
@@ -332,15 +242,6 @@
         "source_name": "conjugate_function_apply"
       }
     ],
-    "usage": {
-      "input_tokens": 7108822,
-      "cached_input_tokens": 6707200,
-      "output_tokens": 152271,
-      "reasoning_output_tokens": 96965,
-      "total_tokens": 7261093,
-      "responses": 136,
-      "estimated_usd": 0.7141254999999997
-    },
     "source_sha256": "a25f0a788b7ce957cab7b83371b54b7e0e4964b60ccc1aa3c64a40f3c2a2c12d"
   },
   {
@@ -361,15 +262,6 @@
         "source_name": "FormalPowerSeriesCenteredAt.radiusOfConvergence_eq_ofScalarsRadius"
       }
     ],
-    "usage": {
-      "input_tokens": 7761300,
-      "cached_input_tokens": 7381888,
-      "output_tokens": 123995,
-      "reasoning_output_tokens": 90477,
-      "total_tokens": 7885295,
-      "responses": 141,
-      "estimated_usd": 0.6583235559999998
-    },
     "source_sha256": "f0c9f779fb90ed273b9dd34d44eb2e21ff8296f13e480f3bb9179591f55404cc"
   },
   {
@@ -402,15 +294,6 @@
         "source_name": "differenceQuotient"
       }
     ],
-    "usage": {
-      "input_tokens": 5932576,
-      "cached_input_tokens": 5487616,
-      "output_tokens": 169791,
-      "reasoning_output_tokens": 123911,
-      "total_tokens": 6102367,
-      "responses": 140,
-      "estimated_usd": 0.750587332
-    },
     "source_sha256": "b289af6a9233a071d50cc58eaf38ff5e6b9836d0ff6fee4cdbf899fe648eab30"
   },
   {
@@ -449,15 +332,6 @@
         "source_name": "conjugateFunctionStrongDual_closedConvex"
       }
     ],
-    "usage": {
-      "input_tokens": 1082841,
-      "cached_input_tokens": 1001472,
-      "output_tokens": 27967,
-      "reasoning_output_tokens": 22613,
-      "total_tokens": 1110808,
-      "responses": 22,
-      "estimated_usd": 0.131110584
-    },
     "source_sha256": "47e5d035002ad815ebe1ad8cb8b3786bf63dfe07ef877ce9eff6c648abc799cc"
   },
   {
@@ -478,15 +352,6 @@
         "source_name": "helperForExample_5_1_2_realToComplex_periodic"
       }
     ],
-    "usage": {
-      "input_tokens": 6244718,
-      "cached_input_tokens": 5888000,
-      "output_tokens": 111930,
-      "reasoning_output_tokens": 71341,
-      "total_tokens": 6356648,
-      "responses": 114,
-      "estimated_usd": 0.5865912799999999
-    },
     "source_sha256": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79"
   },
   {
@@ -730,15 +595,6 @@
         "source_name": "reciprocal_integrable_on_interval"
       }
     ],
-    "usage": {
-      "input_tokens": 36545584,
-      "cached_input_tokens": 35104768,
-      "output_tokens": 581298,
-      "reasoning_output_tokens": 374785,
-      "total_tokens": 37126882,
-      "responses": 511,
-      "estimated_usd": 2.8742134959999985
-    },
     "source_sha256": "95a7d65344983d55b10f9dc5c9ef9f4220a9781126d973fe1eba9cce7cb03c31"
   },
   {
@@ -759,15 +615,6 @@
         "source_name": "mem_hyperplane_ones_iff_sum_eq_one"
       }
     ],
-    "usage": {
-      "input_tokens": 645644,
-      "cached_input_tokens": 568320,
-      "output_tokens": 24591,
-      "reasoning_output_tokens": 19883,
-      "total_tokens": 670235,
-      "responses": 17,
-      "estimated_usd": 0.11222705999999999
-    },
     "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694"
   },
   {
@@ -788,15 +635,6 @@
         "source_name": "helperForLemma_6_1_additiveGroupIdentities"
       }
     ],
-    "usage": {
-      "input_tokens": 3268785,
-      "cached_input_tokens": 3013632,
-      "output_tokens": 81212,
-      "reasoning_output_tokens": 52413,
-      "total_tokens": 3349997,
-      "responses": 77,
-      "estimated_usd": 0.39550064399999973
-    },
     "source_sha256": "85f4136a480780c9c874780b45cf03e4a4725865e8c8d0069f372b8c8dd52ed3"
   },
   {
@@ -823,15 +661,6 @@
         "source_name": "pointwiseConverges"
       }
     ],
-    "usage": {
-      "input_tokens": 7123986,
-      "cached_input_tokens": 6786048,
-      "output_tokens": 99222,
-      "reasoning_output_tokens": 65081,
-      "total_tokens": 7223208,
-      "responses": 122,
-      "estimated_usd": 0.5687916960000001
-    },
     "source_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980"
   },
   {
@@ -864,15 +693,6 @@
         "source_name": "symmetric_eigenvalue_function_antitone"
       }
     ],
-    "usage": {
-      "input_tokens": 3074066,
-      "cached_input_tokens": 2816896,
-      "output_tokens": 96251,
-      "reasoning_output_tokens": 65155,
-      "total_tokens": 3170317,
-      "responses": 84,
-      "estimated_usd": 0.42228089199999996
-    },
     "source_sha256": "0aadd5135b77e77c45acf26d98675cc1e0344ef1a5d388e9201614117ad0ae8c"
   },
   {
@@ -893,15 +713,6 @@
         "source_name": "exists_notMeasurableSet_real"
       }
     ],
-    "usage": {
-      "input_tokens": 6674578,
-      "cached_input_tokens": 6281088,
-      "output_tokens": 127486,
-      "reasoning_output_tokens": 87803,
-      "total_tokens": 6802064,
-      "responses": 132,
-      "estimated_usd": 0.650309616
-    },
     "source_sha256": "2f50743d1ec0ad4da5a7f49194ee06cac17a8ef2b933c83eacff76bfbf8fb001"
   },
   {
@@ -934,15 +745,6 @@
         "source_name": "metricSpace_metricAxioms"
       }
     ],
-    "usage": {
-      "input_tokens": 5308811,
-      "cached_input_tokens": 4962176,
-      "output_tokens": 112740,
-      "reasoning_output_tokens": 74532,
-      "total_tokens": 5421551,
-      "responses": 119,
-      "estimated_usd": 0.5611721720000006
-    },
     "source_sha256": "4b9c8e093d6ba548005b90fe750e9f6196dd2da7e24581be39ac184f28d9acc2"
   },
   {
@@ -975,15 +777,6 @@
         "source_name": "gradient_method_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 2849180,
-      "cached_input_tokens": 2568192,
-      "output_tokens": 67698,
-      "reasoning_output_tokens": 45516,
-      "total_tokens": 2916878,
-      "responses": 68,
-      "estimated_usd": 0.3759943439999999
-    },
     "source_sha256": "85da7f32d8e7fa11ddf8d34493fed95139c75074a41cc8bcd978d477dd0149ac"
   },
   {
@@ -1004,15 +797,6 @@
         "source_name": "helperForLemma_8_1_range_add_subset_image_prod"
       }
     ],
-    "usage": {
-      "input_tokens": 5059086,
-      "cached_input_tokens": 4750336,
-      "output_tokens": 82448,
-      "reasoning_output_tokens": 61056,
-      "total_tokens": 5141534,
-      "responses": 99,
-      "estimated_usd": 0.47152943199999997
-    },
     "source_sha256": "f069a598eee02369116852c6c0c1ec964c6a0fb735f39e1ad203d69d17c885f2"
   },
   {
@@ -1039,15 +823,6 @@
         "source_name": "cartesianProductElementCollection"
       }
     ],
-    "usage": {
-      "input_tokens": 4254778,
-      "cached_input_tokens": 3956736,
-      "output_tokens": 90243,
-      "reasoning_output_tokens": 60194,
-      "total_tokens": 4345021,
-      "responses": 89,
-      "estimated_usd": 0.462437052
-    },
     "source_sha256": "2961a9426b3b65e29e4b4d638f7bd205f9b66cf1a0fdcb7cb2b94d7b54ed27bd"
   },
   {
@@ -1117,15 +892,6 @@
         "source_name": "toRealAddIndicator_eqOn"
       }
     ],
-    "usage": {
-      "input_tokens": 3041341,
-      "cached_input_tokens": 2895872,
-      "output_tokens": 60934,
-      "reasoning_output_tokens": 51443,
-      "total_tokens": 3102275,
-      "responses": 47,
-      "estimated_usd": 0.2803680440000001
-    },
     "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35"
   },
   {
@@ -1146,15 +912,6 @@
         "source_name": "swapEndpointsOnUnitInterval_apply_simp"
       }
     ],
-    "usage": {
-      "input_tokens": 2170755,
-      "cached_input_tokens": 2004992,
-      "output_tokens": 53792,
-      "reasoning_output_tokens": 37017,
-      "total_tokens": 2224547,
-      "responses": 49,
-      "estimated_usd": 0.26002156400000004
-    },
     "source_sha256": "81c2a525892050c711d88522a307540d9037a9f2977ed4103f9cb806697994f7"
   },
   {
@@ -1182,15 +939,6 @@
         "source_name": "real_unique_complete_ordered_field"
       }
     ],
-    "usage": {
-      "input_tokens": 8247566,
-      "cached_input_tokens": 7784448,
-      "output_tokens": 176303,
-      "reasoning_output_tokens": 134374,
-      "total_tokens": 8423869,
-      "responses": 145,
-      "estimated_usd": 0.825995676
-    },
     "source_sha256": "6cf5f40c43ee9e68e0801ca4ce5aae974881cb1f9704a9992dd6a91bf6671d75"
   },
   {
@@ -1241,15 +989,6 @@
         "source_name": "proximal_gradient_trajectory_iterate"
       }
     ],
-    "usage": {
-      "input_tokens": 1632174,
-      "cached_input_tokens": 1462272,
-      "output_tokens": 42729,
-      "reasoning_output_tokens": 27103,
-      "total_tokens": 1674903,
-      "responses": 45,
-      "estimated_usd": 0.22890872400000004
-    },
     "source_sha256": "0a2c409e2f9534feaa1c89cddbb8de49529a97b6bd9c760c6b2aa40b8aad0898"
   },
   {
@@ -1276,15 +1015,6 @@
         "source_name": "continuousAt_and_continuous_pairing_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 5943724,
-      "cached_input_tokens": 5582848,
-      "output_tokens": 109024,
-      "reasoning_output_tokens": 64515,
-      "total_tokens": 6052748,
-      "responses": 102,
-      "estimated_usd": 0.5768683360000001
-    },
     "source_sha256": "e81b6fd332874938946be030e082635c7364d77df8add902da91e0e1ec1ab6a1"
   },
   {
@@ -1305,15 +1035,6 @@
         "source_name": "squeeze_converges"
       }
     ],
-    "usage": {
-      "input_tokens": 6130397,
-      "cached_input_tokens": 5834752,
-      "output_tokens": 88442,
-      "reasoning_output_tokens": 65595,
-      "total_tokens": 6218839,
-      "responses": 96,
-      "estimated_usd": 0.49860540400000003
-    },
     "source_sha256": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4"
   },
   {
@@ -1346,15 +1067,6 @@
         "source_name": "stochastic_projected_subgradient_method_one_step_mem"
       }
     ],
-    "usage": {
-      "input_tokens": 1795866,
-      "cached_input_tokens": 1658880,
-      "output_tokens": 40699,
-      "reasoning_output_tokens": 29088,
-      "total_tokens": 1836565,
-      "responses": 41,
-      "estimated_usd": 0.20749013999999996
-    },
     "source_sha256": "848b219212adbae901330b783598de85d17dae5f74efda0f9e59046fb710f96f"
   },
   {
@@ -1375,15 +1087,6 @@
         "source_name": "tendsto_const_div_nat_atTop"
       }
     ],
-    "usage": {
-      "input_tokens": 13085050,
-      "cached_input_tokens": 12400640,
-      "output_tokens": 260812,
-      "reasoning_output_tokens": 182964,
-      "total_tokens": 13345862,
-      "responses": 241,
-      "estimated_usd": 1.2409324400000008
-    },
     "source_sha256": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c"
   },
   {
@@ -1410,15 +1113,6 @@
         "source_name": "continuousAtInSet_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 7741303,
-      "cached_input_tokens": 7231488,
-      "output_tokens": 167235,
-      "reasoning_output_tokens": 118483,
-      "total_tokens": 7908538,
-      "responses": 144,
-      "estimated_usd": 0.8266959360000002
-    },
     "source_sha256": "d9052abe9a7387f1416e02fc17f60e4ceabe9c73d9d7e2d27496a8a5b2dc82a1"
   },
   {
@@ -1511,15 +1205,6 @@
         "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter"
       }
     ],
-    "usage": {
-      "input_tokens": 613845,
-      "cached_input_tokens": 532480,
-      "output_tokens": 24693,
-      "reasoning_output_tokens": 19322,
-      "total_tokens": 638538,
-      "responses": 13,
-      "estimated_usd": 0.11430760000000001
-    },
     "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d"
   },
   {
@@ -1540,15 +1225,6 @@
         "source_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree"
       }
     ],
-    "usage": {
-      "input_tokens": 34574186,
-      "cached_input_tokens": 33170432,
-      "output_tokens": 586149,
-      "reasoning_output_tokens": 428812,
-      "total_tokens": 35160335,
-      "responses": 511,
-      "estimated_usd": 2.816802163999999
-    },
     "source_sha256": "57cab1a650fda2d844e6adf46aebb3043158ed1b48a86e15424d016e5ddba3e7"
   },
   {
@@ -1575,15 +1251,6 @@
         "source_name": "relativeMaxOn_iff_isLocalMaxOn"
       }
     ],
-    "usage": {
-      "input_tokens": 5246140,
-      "cached_input_tokens": 4932608,
-      "output_tokens": 107995,
-      "reasoning_output_tokens": 71536,
-      "total_tokens": 5354135,
-      "responses": 105,
-      "estimated_usd": 0.5292785959999999
-    },
     "source_sha256": "2563ce198c38c9f41db8792463ac8677725d714c3d74bef090e75b235e4da6bf"
   },
   {
@@ -1616,15 +1283,6 @@
         "source_name": "is_conditional_gradient_trajectory_step"
       }
     ],
-    "usage": {
-      "input_tokens": 1417407,
-      "cached_input_tokens": 1271808,
-      "output_tokens": 51385,
-      "reasoning_output_tokens": 38440,
-      "total_tokens": 1468792,
-      "responses": 36,
-      "estimated_usd": 0.22581741600000005
-    },
     "source_sha256": "b5caf7b814cdbb1b77f438c53fed389ab1d5727c65dadd643eb01ba6e66f89d6"
   },
   {
@@ -1645,15 +1303,6 @@
         "source_name": "continuous_periodic_constOne"
       }
     ],
-    "usage": {
-      "input_tokens": 4232365,
-      "cached_input_tokens": 3958784,
-      "output_tokens": 89074,
-      "reasoning_output_tokens": 64209,
-      "total_tokens": 4321439,
-      "responses": 95,
-      "estimated_usd": 0.4440232279999999
-    },
     "source_sha256": "244e91061511c82f51c476af7040bce5a10999c301059a84cfe11e21f2c2536d"
   },
   {
@@ -1674,15 +1323,6 @@
         "source_name": "intervalPartition_three_points"
       }
     ],
-    "usage": {
-      "input_tokens": 6951491,
-      "cached_input_tokens": 6634496,
-      "output_tokens": 107643,
-      "reasoning_output_tokens": 78016,
-      "total_tokens": 7059134,
-      "responses": 119,
-      "estimated_usd": 0.5683087520000001
-    },
     "source_sha256": "421be30faa5cc8478c8525b1aa19b48cba049e3874930cf9ee0066f4965870e5"
   },
   {
@@ -1757,15 +1397,6 @@
         "source_name": "is_alternating_minimization_trajectory_step"
       }
     ],
-    "usage": {
-      "input_tokens": 2019892,
-      "cached_input_tokens": 1842176,
-      "output_tokens": 64838,
-      "reasoning_output_tokens": 46690,
-      "total_tokens": 2084730,
-      "responses": 47,
-      "estimated_usd": 0.2861996719999999
-    },
     "source_sha256": "4e6c7ea82775b71a6a5024adae334ec59d9b2304f306eb4e789283094bd0fd83"
   },
   {
@@ -1786,15 +1417,6 @@
         "source_name": "helperForLemma_6_4_pointwise_absErrorRatio_eq_absQuotientSub"
       }
     ],
-    "usage": {
-      "input_tokens": 2840926,
-      "cached_input_tokens": 2622464,
-      "output_tokens": 64067,
-      "reasoning_output_tokens": 44864,
-      "total_tokens": 2904993,
-      "responses": 59,
-      "estimated_usd": 0.328731788
-    },
     "source_sha256": "d8b76ed481cbebcb0ff970becf218b9f465c9892e4258e28bc973f96fcec78f6"
   },
   {
@@ -1815,15 +1437,6 @@
         "source_name": "example6_2_1_fn_continuous"
       }
     ],
-    "usage": {
-      "input_tokens": 9895836,
-      "cached_input_tokens": 9499648,
-      "output_tokens": 123339,
-      "reasoning_output_tokens": 89101,
-      "total_tokens": 10019175,
-      "responses": 148,
-      "estimated_usd": 0.7146875560000002
-    },
     "source_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2"
   },
   {
@@ -1880,15 +1493,6 @@
         "source_name": "mem_admm_dual_update_iff_source_formula"
       }
     ],
-    "usage": {
-      "input_tokens": 609596,
-      "cached_input_tokens": 557056,
-      "output_tokens": 19483,
-      "reasoning_output_tokens": 14927,
-      "total_tokens": 629079,
-      "responses": 14,
-      "estimated_usd": 0.085507972
-    },
     "source_sha256": "4c9f490ef788c2f3ab5a4302989269e1ee14a5a89eb61b069f1c273f18cc6824"
   },
   {
@@ -1915,15 +1519,6 @@
         "source_name": "exists_lebesgue_measure_axioms"
       }
     ],
-    "usage": {
-      "input_tokens": 4960317,
-      "cached_input_tokens": 4623360,
-      "output_tokens": 155828,
-      "reasoning_output_tokens": 109111,
-      "total_tokens": 5116145,
-      "responses": 113,
-      "estimated_usd": 0.6326449800000004
-    },
     "source_sha256": "2ec63cd09d86729fc3ead201666c624074840d73511546d067bf71898de0a252"
   },
   {
@@ -1950,15 +1545,6 @@
         "source_name": "openBall"
       }
     ],
-    "usage": {
-      "input_tokens": 16730317,
-      "cached_input_tokens": 16234496,
-      "output_tokens": 179130,
-      "reasoning_output_tokens": 104733,
-      "total_tokens": 16909447,
-      "responses": 247,
-      "estimated_usd": 1.039078172
-    },
     "source_sha256": "1dd778f0828a6167caf899b8d6c80585b2c3c5079d42ff13cab705247c5a1a38"
   },
   {
@@ -1979,15 +1565,6 @@
         "source_name": "euclideanSpace_inner_eq_sum_mul"
       }
     ],
-    "usage": {
-      "input_tokens": 2638933,
-      "cached_input_tokens": 2412544,
-      "output_tokens": 88075,
-      "reasoning_output_tokens": 63121,
-      "total_tokens": 2727008,
-      "responses": 66,
-      "estimated_usd": 0.376881208
-    },
     "source_sha256": "2988f1b38bc3106cc055518d44fdfe7e24e57e83a07c67592215b38a85d1844f"
   },
   {
@@ -2092,15 +1669,6 @@
         "source_name": "Chap08.Section01.proposition_8_2_lintegral_eq_zero_iff_holdsForAlmostEverywhereOn"
       }
     ],
-    "usage": {
-      "input_tokens": 6544087,
-      "cached_input_tokens": 6200320,
-      "output_tokens": 144345,
-      "reasoning_output_tokens": 89645,
-      "total_tokens": 6688432,
-      "responses": 118,
-      "estimated_usd": 0.6490963599999997
-    },
     "source_sha256": "03a380f7de2e0fe5fc6b91c70ae394c8738cbd1fdda5988b9cbb584056af22a3"
   },
   {
@@ -2121,15 +1689,6 @@
         "source_name": "example_relation_membership"
       }
     ],
-    "usage": {
-      "input_tokens": 2786855,
-      "cached_input_tokens": 2589696,
-      "output_tokens": 61456,
-      "reasoning_output_tokens": 41737,
-      "total_tokens": 2848311,
-      "responses": 71,
-      "estimated_usd": 0.30878113199999996
-    },
     "source_sha256": "b6715b097555c7098980cc59b64f105724c0dc2ae85ad2137ece3e0428d32349"
   },
   {
@@ -2150,15 +1709,6 @@
         "source_name": "support_function_finset_eq_sup'"
       }
     ],
-    "usage": {
-      "input_tokens": 1262783,
-      "cached_input_tokens": 1167360,
-      "output_tokens": 36495,
-      "reasoning_output_tokens": 28561,
-      "total_tokens": 1299278,
-      "responses": 35,
-      "estimated_usd": 0.16092119999999996
-    },
     "source_sha256": "0780604641d7a6f6d136ea7611b4ec0b05e906930a628f7093e369927b8636b3"
   },
   {
@@ -2185,15 +1735,6 @@
         "source_name": "IsInteriorPoint"
       }
     ],
-    "usage": {
-      "input_tokens": 8784004,
-      "cached_input_tokens": 8459264,
-      "output_tokens": 100244,
-      "reasoning_output_tokens": 70421,
-      "total_tokens": 8884248,
-      "responses": 122,
-      "estimated_usd": 0.5989153280000001
-    },
     "source_sha256": "f6ba059d6f92a47a922ff217b699292b9ecf2bf0f290d02a3c066a42dbe334e1"
   },
   {
@@ -2214,15 +1755,6 @@
         "source_name": "abs_basic_properties"
       }
     ],
-    "usage": {
-      "input_tokens": 4704203,
-      "cached_input_tokens": 4338688,
-      "output_tokens": 110303,
-      "reasoning_output_tokens": 73428,
-      "total_tokens": 4814506,
-      "responses": 102,
-      "estimated_usd": 0.5550909759999999
-    },
     "source_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e"
   },
   {
@@ -2243,15 +1775,6 @@
         "source_name": "isMinOn_iff_exists_subgradient_nonneg_on_convex_set"
       }
     ],
-    "usage": {
-      "input_tokens": 1796878,
-      "cached_input_tokens": 1668096,
-      "output_tokens": 34545,
-      "reasoning_output_tokens": 23883,
-      "total_tokens": 1831423,
-      "responses": 41,
-      "estimated_usd": 0.19009333199999998
-    },
     "source_sha256": "427875cff0559e264a53de68c9b02f43223d83326c9c0252e79a18cd68eb4c3a"
   },
   {
@@ -2272,15 +1795,6 @@
         "source_name": "continuous_maps_preserve_compactness"
       }
     ],
-    "usage": {
-      "input_tokens": 11991201,
-      "cached_input_tokens": 11559936,
-      "output_tokens": 138030,
-      "reasoning_output_tokens": 96435,
-      "total_tokens": 12129231,
-      "responses": 158,
-      "estimated_usd": 0.8122528920000001
-    },
     "source_sha256": "79f57cd48e74d1dd568699266941b35bcf2fc3a0e5525d9269a7609c6a03d23d"
   },
   {
@@ -2301,15 +1815,6 @@
         "source_name": "limsup_liminf_properties"
       }
     ],
-    "usage": {
-      "input_tokens": 5586075,
-      "cached_input_tokens": 5289984,
-      "output_tokens": 93763,
-      "reasoning_output_tokens": 66681,
-      "total_tokens": 5679838,
-      "responses": 101,
-      "estimated_usd": 0.4974504479999999
-    },
     "source_sha256": "3d7216668656ced0f007d25cacc0d78a4fd0cf4602f8b5c31ba79e05ad102dda"
   },
   {
@@ -2336,15 +1841,6 @@
         "source_name": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_2.biconjugate_function_apply"
       }
     ],
-    "usage": {
-      "input_tokens": 786836,
-      "cached_input_tokens": 718848,
-      "output_tokens": 19358,
-      "reasoning_output_tokens": 14407,
-      "total_tokens": 806194,
-      "responses": 18,
-      "estimated_usd": 0.099015576
-    },
     "source_sha256": "3cf3b56511b1109b1e752936a88d816588d5093e04aa01647282d8845655ca7c"
   },
   {
@@ -2365,15 +1861,6 @@
         "source_name": "uniformLimit_continuousAt"
       }
     ],
-    "usage": {
-      "input_tokens": 8655069,
-      "cached_input_tokens": 8267776,
-      "output_tokens": 106936,
-      "reasoning_output_tokens": 76102,
-      "total_tokens": 8762005,
-      "responses": 142,
-      "estimated_usd": 0.6492377319999999
-    },
     "source_sha256": "3dcec1fa4a8bf6e2594c4bc33410c6c5068c21c401c9597f5e08c0624a95fe36"
   },
   {
@@ -2394,15 +1881,6 @@
         "source_name": "lemma_3_3_1"
       }
     ],
-    "usage": {
-      "input_tokens": 8931744,
-      "cached_input_tokens": 8410112,
-      "output_tokens": 175431,
-      "reasoning_output_tokens": 120648,
-      "total_tokens": 9107175,
-      "responses": 182,
-      "estimated_usd": 0.8766529640000003
-    },
     "source_sha256": "a5307c7f81fd9629d6d09d6171ce79226c2a985739fb5a70c388e5a69adf56b9"
   },
   {
@@ -2429,15 +1907,6 @@
         "source_name": "hessian_matrix"
       }
     ],
-    "usage": {
-      "input_tokens": 950082,
-      "cached_input_tokens": 878592,
-      "output_tokens": 23142,
-      "reasoning_output_tokens": 18272,
-      "total_tokens": 973224,
-      "responses": 18,
-      "estimated_usd": 0.11233358400000003
-    },
     "source_sha256": "a96c013e4b9842807944c5096363d01537ddf79f3c354868abef764d02ce445d"
   },
   {
@@ -2476,15 +1945,6 @@
         "source_name": "helperForTheorem_4_2_2_iteratedDerivativeSub_eq_intervalRestriction_at_center"
       }
     ],
-    "usage": {
-      "input_tokens": 6495771,
-      "cached_input_tokens": 6158336,
-      "output_tokens": 121069,
-      "reasoning_output_tokens": 85558,
-      "total_tokens": 6616840,
-      "responses": 119,
-      "estimated_usd": 0.5979071120000002
-    },
     "source_sha256": "e61dd6339086b85512adc6c62444456bf6dd44d72eaebcb082bf58cc2fdfe112"
   },
   {
@@ -2505,15 +1965,6 @@
         "source_name": "iteratedDerivWithin_eq_iteratedDeriv_Icc"
       }
     ],
-    "usage": {
-      "input_tokens": 7225872,
-      "cached_input_tokens": 6844416,
-      "output_tokens": 138569,
-      "reasoning_output_tokens": 91490,
-      "total_tokens": 7364441,
-      "responses": 137,
-      "estimated_usd": 0.6767047319999998
-    },
     "source_sha256": "2bfb520627862601ce1a1e0c151efd8b148b0cecd39946c0f2654f9cd58ce465"
   },
   {
@@ -2534,15 +1985,6 @@
         "source_name": "isMinOn_univ_iff_prox_eq_singleton_self"
       }
     ],
-    "usage": {
-      "input_tokens": 2642220,
-      "cached_input_tokens": 2396160,
-      "output_tokens": 74693,
-      "reasoning_output_tokens": 50538,
-      "total_tokens": 2716913,
-      "responses": 62,
-      "estimated_usd": 0.36300725999999994
-    },
     "source_sha256": "fcdc0a70689625dc43a09f11bf68cc06ea48d9ac68a45e222e14912b92013027"
   },
   {
@@ -2563,15 +2005,6 @@
         "source_name": "periodicInnerProduct_linearity_first"
       }
     ],
-    "usage": {
-      "input_tokens": 6546385,
-      "cached_input_tokens": 6148096,
-      "output_tokens": 146771,
-      "reasoning_output_tokens": 95279,
-      "total_tokens": 6693156,
-      "responses": 120,
-      "estimated_usd": 0.6887354319999998
-    },
     "source_sha256": "15818676e6b3108cf2a0191ac1bf795d64beafc9706c42193e4e6948f97e940e"
   },
   {
@@ -2592,15 +2025,6 @@
         "source_name": "darbouxIntegral_add"
       }
     ],
-    "usage": {
-      "input_tokens": 1568817,
-      "cached_input_tokens": 1410048,
-      "output_tokens": 45831,
-      "reasoning_output_tokens": 32371,
-      "total_tokens": 1614648,
-      "responses": 38,
-      "estimated_usd": 0.22655397600000002
-    },
     "source_sha256": "fb1f9cd2db8dfe8ec0ea8ed20057a4563aad736ab2b17e3b32a58f98aea8e0e0"
   },
   {
@@ -2621,15 +2045,6 @@
         "source_name": "symmetricSubtype_isHermitian"
       }
     ],
-    "usage": {
-      "input_tokens": 2201235,
-      "cached_input_tokens": 2013184,
-      "output_tokens": 73976,
-      "reasoning_output_tokens": 57557,
-      "total_tokens": 2275211,
-      "responses": 55,
-      "estimated_usd": 0.314876188
-    },
     "source_sha256": "a28b5f9bba95b40c22af0fb2fcff0f6d004e1f47076644daacb9a16ee783d092"
   },
   {
@@ -2650,15 +2065,6 @@
         "source_name": "helperForLemma_6_6_zero_mem_directionConstraint"
       }
     ],
-    "usage": {
-      "input_tokens": 33364266,
-      "cached_input_tokens": 31988736,
-      "output_tokens": 534568,
-      "reasoning_output_tokens": 379311,
-      "total_tokens": 33898834,
-      "responses": 478,
-      "estimated_usd": 2.6700466319999987
-    },
     "source_sha256": "590886ea16d852e78cbcfbb698c9190f823afee438e4fe73d46ce9fd2a116d52"
   },
   {
@@ -2679,15 +2085,6 @@
         "source_name": "tendsto_subtype_coord_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 5938895,
-      "cached_input_tokens": 5670912,
-      "output_tokens": 93429,
-      "reasoning_output_tokens": 58140,
-      "total_tokens": 6032324,
-      "responses": 87,
-      "estimated_usd": 0.4866182640000001
-    },
     "source_sha256": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d"
   },
   {
@@ -2708,15 +2105,6 @@
         "source_name": "stochastic_projected_subgradient_method_zero"
       }
     ],
-    "usage": {
-      "input_tokens": 1609295,
-      "cached_input_tokens": 1479680,
-      "output_tokens": 45999,
-      "reasoning_output_tokens": 30629,
-      "total_tokens": 1655294,
-      "responses": 42,
-      "estimated_usd": 0.20917687999999998
-    },
     "source_sha256": "373f75e5d9dd55c902a833b0a4c5dc9fe55a80c2a93ac3b7b202b1f50d6ffbde"
   },
   {
@@ -2737,15 +2125,6 @@
         "source_name": "boxOuterMeasureCoverCost_empty"
       }
     ],
-    "usage": {
-      "input_tokens": 4742724,
-      "cached_input_tokens": 4408320,
-      "output_tokens": 127798,
-      "reasoning_output_tokens": 89087,
-      "total_tokens": 4870522,
-      "responses": 86,
-      "estimated_usd": 0.5707297200000001
-    },
     "source_sha256": "37c098e301f559cb48b6feb4adce7fdf16da71a1874951bdcbc0b2518ce42bac"
   },
   {
@@ -2766,15 +2145,6 @@
         "source_name": "range_subset_closedBall_of_boundedSequence"
       }
     ],
-    "usage": {
-      "input_tokens": 5259206,
-      "cached_input_tokens": 4866048,
-      "output_tokens": 130424,
-      "reasoning_output_tokens": 97159,
-      "total_tokens": 5389630,
-      "responses": 119,
-      "estimated_usd": 0.624776856
-    },
     "source_sha256": "7f4704980287b3cf947bbf8e568c17ebcb58f25071070454aad16c1fa249355e"
   },
   {
@@ -2843,15 +2213,6 @@
         "source_name": "is_mirror_descent_trajectory.isMinOn"
       }
     ],
-    "usage": {
-      "input_tokens": 949696,
-      "cached_input_tokens": 877568,
-      "output_tokens": 22202,
-      "reasoning_output_tokens": 17968,
-      "total_tokens": 971898,
-      "responses": 19,
-      "estimated_usd": 0.11087093599999999
-    },
     "source_sha256": "5e1e71124497dd73d0e5256c838a11e22c3cfe3f276c0f1ec4f7e05649036aec"
   },
   {
@@ -2872,15 +2233,6 @@
         "source_name": "helperForProposition_8_3_1_integralOver_eq_setLIntegral"
       }
     ],
-    "usage": {
-      "input_tokens": 8455087,
-      "cached_input_tokens": 7990272,
-      "output_tokens": 154761,
-      "reasoning_output_tokens": 118327,
-      "total_tokens": 8609848,
-      "responses": 152,
-      "estimated_usd": 0.7889906640000001
-    },
     "source_sha256": "d7a13e210eb87218af179a7f813d95ce857a62c9642f7c375d5e2abe512bdc5e"
   },
   {
@@ -2901,15 +2253,6 @@
         "source_name": "sameCardinality_iff_cardinal_eq"
       }
     ],
-    "usage": {
-      "input_tokens": 2903055,
-      "cached_input_tokens": 2695168,
-      "output_tokens": 81639,
-      "reasoning_output_tokens": 61597,
-      "total_tokens": 2984694,
-      "responses": 58,
-      "estimated_usd": 0.35814433599999995
-    },
     "source_sha256": "5080caa342d2b7100a3135895c7492163d3cfbb8907aa66176d22873c7633e91"
   },
   {
@@ -2984,15 +2327,6 @@
         "source_name": "IsFastProximalGradientProblem.IsMfistaTrajectory"
       }
     ],
-    "usage": {
-      "input_tokens": 3432651,
-      "cached_input_tokens": 3292160,
-      "output_tokens": 48039,
-      "reasoning_output_tokens": 27982,
-      "total_tokens": 3480690,
-      "responses": 44,
-      "estimated_usd": 0.2602688000000001
-    },
     "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4"
   },
   {
@@ -3013,15 +2347,6 @@
         "source_name": "helperForProposition_1_18_preimage_inter_eq"
       }
     ],
-    "usage": {
-      "input_tokens": 3704441,
-      "cached_input_tokens": 3449856,
-      "output_tokens": 101212,
-      "reasoning_output_tokens": 68168,
-      "total_tokens": 3805653,
-      "responses": 86,
-      "estimated_usd": 0.44432269200000013
-    },
     "source_sha256": "4e711116ac126eea970d3ec91649b069de137261cf6010f6bf339b0271a66ad3"
   },
   {
@@ -3042,15 +2367,6 @@
         "source_name": "interval_real_iff_two_points_and_between"
       }
     ],
-    "usage": {
-      "input_tokens": 3103293,
-      "cached_input_tokens": 2811904,
-      "output_tokens": 97186,
-      "reasoning_output_tokens": 70590,
-      "total_tokens": 3200479,
-      "responses": 75,
-      "estimated_usd": 0.44660690799999997
-    },
     "source_sha256": "b80d04dcf28eff6d3d14606e93acf0ecad3d6fe6ac24f71afbc9f21be27e3817"
   },
   {
@@ -3089,15 +2405,6 @@
         "source_name": "block_proximal_gradient_update_eq_update"
       }
     ],
-    "usage": {
-      "input_tokens": 15753395,
-      "cached_input_tokens": 15192064,
-      "output_tokens": 242266,
-      "reasoning_output_tokens": 171652,
-      "total_tokens": 15995661,
-      "responses": 215,
-      "estimated_usd": 1.1843905480000008
-    },
     "source_sha256": "fb1388fb832447ca99e02873e7cbffbb3d2e61aaf5855501bedcf89bf4d687bd"
   },
   {
@@ -3118,15 +2425,6 @@
         "source_name": "helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ"
       }
     ],
-    "usage": {
-      "input_tokens": 8506933,
-      "cached_input_tokens": 8058880,
-      "output_tokens": 152663,
-      "reasoning_output_tokens": 97466,
-      "total_tokens": 8659596,
-      "responses": 161,
-      "estimated_usd": 0.7752830799999999
-    },
     "source_sha256": "e89070217a56d79b95dc53dc7f552f18dc7f08f153ae8f335d28f4cf3eee7b36"
   },
   {
@@ -3201,15 +2499,6 @@
         "source_name": "cauchySequence_iff_convergentSequence"
       }
     ],
-    "usage": {
-      "input_tokens": 2764472,
-      "cached_input_tokens": 2579456,
-      "output_tokens": 45491,
-      "reasoning_output_tokens": 24631,
-      "total_tokens": 2809963,
-      "responses": 61,
-      "estimated_usd": 0.268930772
-    },
     "source_sha256": "f4778433a0c58160029a2b8e1ca48ad1058a168af9016b5593620b1f35f66f02"
   },
   {
@@ -3278,15 +2567,6 @@
         "source_name": "one_dimensional_total_variation_dpg_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 5898558,
-      "cached_input_tokens": 5472256,
-      "output_tokens": 157439,
-      "reasoning_output_tokens": 107081,
-      "total_tokens": 6055997,
-      "responses": 124,
-      "estimated_usd": 0.713478172
-    },
     "source_sha256": "a69417d62afb9d3cc06a0136f1d4eb1921a8f152d005bdeab4d83cb5f7fb9c38"
   },
   {
@@ -3307,15 +2587,6 @@
         "source_name": "doubleOnUnitInterval_bounded"
       }
     ],
-    "usage": {
-      "input_tokens": 2815870,
-      "cached_input_tokens": 2608128,
-      "output_tokens": 67667,
-      "reasoning_output_tokens": 45176,
-      "total_tokens": 2883537,
-      "responses": 70,
-      "estimated_usd": 0.328469196
-    },
     "source_sha256": "899e231d27e67bb3d01cb51eafdf5c34d82c0862243b604d333f75f64c979432"
   },
   {
@@ -3342,15 +2613,6 @@
         "source_name": "book_uniformContinuous_iff_uniformContinuous"
       }
     ],
-    "usage": {
-      "input_tokens": 7924530,
-      "cached_input_tokens": 7503872,
-      "output_tokens": 157140,
-      "reasoning_output_tokens": 112686,
-      "total_tokens": 8081670,
-      "responses": 145,
-      "estimated_usd": 0.7538566640000003
-    },
     "source_sha256": "69c374d4cca8d0e854c6f9486ad4356d76945a1e18997ff218a3b5997db84185"
   },
   {
@@ -3389,15 +2651,6 @@
         "source_name": "is_generalized_conditional_gradient_trajectory_step"
       }
     ],
-    "usage": {
-      "input_tokens": 620957,
-      "cached_input_tokens": 559104,
-      "output_tokens": 18732,
-      "reasoning_output_tokens": 14972,
-      "total_tokens": 639689,
-      "responses": 14,
-      "estimated_usd": 0.09021262800000002
-    },
     "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df"
   },
   {
@@ -3418,15 +2671,6 @@
         "source_name": "helperForProposition_4_2_6_contDiff_shiftedMonomial_constMul"
       }
     ],
-    "usage": {
-      "input_tokens": 675749,
-      "cached_input_tokens": 610304,
-      "output_tokens": 18166,
-      "reasoning_output_tokens": 15134,
-      "total_tokens": 693915,
-      "responses": 16,
-      "estimated_usd": 0.09258906799999998
-    },
     "source_sha256": "3cf09464fcd18ff1d2b9401701846df6acebfbfbba14759e08087541ac31cb75"
   },
   {
@@ -3453,15 +2697,6 @@
         "source_name": "inverse_contDiff_on"
       }
     ],
-    "usage": {
-      "input_tokens": 8510758,
-      "cached_input_tokens": 8119296,
-      "output_tokens": 115572,
-      "reasoning_output_tokens": 74575,
-      "total_tokens": 8626330,
-      "responses": 129,
-      "estimated_usd": 0.6658219919999996
-    },
     "source_sha256": "89da167120a6aa7fb8aa8252f1e27168bc77f58f32d9f174dc28ec549fa3d64e"
   },
   {
@@ -3555,15 +2790,6 @@
         "source_name": "is_alternating_minimization_alternative_trajectory_toTrajectory"
       }
     ],
-    "usage": {
-      "input_tokens": 2187780,
-      "cached_input_tokens": 1925120,
-      "output_tokens": 82512,
-      "reasoning_output_tokens": 57552,
-      "total_tokens": 2270292,
-      "responses": 58,
-      "estimated_usd": 0.379082
-    },
     "source_sha256": "210847e36ffd8478a8f856dd8c99679bc1ec1bf113597ee9dbb1db265823ca40"
   },
   {
@@ -3584,15 +2810,6 @@
         "source_name": "fourierCharacter_formula_continuous_periodic"
       }
     ],
-    "usage": {
-      "input_tokens": 4773863,
-      "cached_input_tokens": 4405248,
-      "output_tokens": 126945,
-      "reasoning_output_tokens": 97294,
-      "total_tokens": 4900808,
-      "responses": 107,
-      "estimated_usd": 0.5915524559999998
-    },
     "source_sha256": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944"
   },
   {
@@ -3613,15 +2830,6 @@
         "source_name": "riemannIntegral_linearity"
       }
     ],
-    "usage": {
-      "input_tokens": 1881673,
-      "cached_input_tokens": 1713152,
-      "output_tokens": 59397,
-      "reasoning_output_tokens": 42406,
-      "total_tokens": 1941070,
-      "responses": 46,
-      "estimated_usd": 0.2665192639999999
-    },
     "source_sha256": "cbd65276146ae762471caf3f2980b90d28d50629afa2c49e813e242f3084e4ed"
   },
   {
@@ -3642,15 +2850,6 @@
         "source_name": "ad_lpmm_alpha_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 15871669,
-      "cached_input_tokens": 15039488,
-      "output_tokens": 355084,
-      "reasoning_output_tokens": 268113,
-      "total_tokens": 16226753,
-      "responses": 227,
-      "estimated_usd": 1.583174516
-    },
     "source_sha256": "54c78890698d1d26be88b0e5cd0684bd560da6cb216a55038cd0d28f6f94080c"
   },
   {
@@ -3671,15 +2870,6 @@
         "source_name": "helperForLemma_6_6_target_tendsto_of_zero_directionalValue"
       }
     ],
-    "usage": {
-      "input_tokens": 5017968,
-      "cached_input_tokens": 4733952,
-      "output_tokens": 90680,
-      "reasoning_output_tokens": 63490,
-      "total_tokens": 5108648,
-      "responses": 104,
-      "estimated_usd": 0.471143904
-    },
     "source_sha256": "06722dbcd9eaf0b5d9796183342c4c999e08143f2ea641317c9ae36e30b363d2"
   },
   {
@@ -3700,15 +2890,6 @@
         "source_name": "pointwiseConverges_pow_even"
       }
     ],
-    "usage": {
-      "input_tokens": 1611407,
-      "cached_input_tokens": 1430528,
-      "output_tokens": 70671,
-      "reasoning_output_tokens": 26816,
-      "total_tokens": 1682078,
-      "responses": 38,
-      "estimated_usd": 0.2907803359999999
-    },
     "source_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980"
   },
   {
@@ -3742,15 +2923,6 @@
         "source_name": "qInner_eq_dotProduct_mulVec_of_posDef"
       }
     ],
-    "usage": {
-      "input_tokens": 8133252,
-      "cached_input_tokens": 7649280,
-      "output_tokens": 208851,
-      "reasoning_output_tokens": 154472,
-      "total_tokens": 8342103,
-      "responses": 181,
-      "estimated_usd": 0.90123066
-    },
     "source_sha256": "71dab1f490d3bad293e5097cb6652dcd1d8644bd371b96c2a9c4d7dc89758673"
   },
   {
@@ -3771,15 +2943,6 @@
         "source_name": "helperForProposition_7_2_closedBox_outer_le_thickened"
       }
     ],
-    "usage": {
-      "input_tokens": 16108835,
-      "cached_input_tokens": 15427584,
-      "output_tokens": 211416,
-      "reasoning_output_tokens": 152724,
-      "total_tokens": 16320251,
-      "responses": 252,
-      "estimated_usd": 1.2076361880000006
-    },
     "source_sha256": "718ebd82d86e4a4ed0051159ebc9085b26814cd0bde26bda4e3c129ad6db0f92"
   },
   {
@@ -3806,15 +2969,6 @@
         "source_name": "metricCauchySequence_iff_cauchySeq"
       }
     ],
-    "usage": {
-      "input_tokens": 8823739,
-      "cached_input_tokens": 8250368,
-      "output_tokens": 231310,
-      "reasoning_output_tokens": 165161,
-      "total_tokens": 9055049,
-      "responses": 192,
-      "estimated_usd": 1.0179267559999994
-    },
     "source_sha256": "033bf07b3aaccd678986e10df5e14459b9aa764e930a5c86c278bbbdbb77f5eb"
   },
   {
@@ -3854,15 +3008,6 @@
         "source_name": "mem_toSubMulAction"
       }
     ],
-    "usage": {
-      "input_tokens": 10943432,
-      "cached_input_tokens": 10319872,
-      "output_tokens": 260375,
-      "reasoning_output_tokens": 181290,
-      "total_tokens": 11203807,
-      "responses": 209,
-      "estimated_usd": 1.1541292839999995
-    },
     "source_sha256": "cfa1a614ce5cc94795faeff9e156b5179c42f49f5c318732c4f8ef868c040408"
   },
   {
@@ -3961,15 +3106,6 @@
         "source_name": "proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series"
       }
     ],
-    "usage": {
-      "input_tokens": 4812875,
-      "cached_input_tokens": 4453376,
-      "output_tokens": 207023,
-      "reasoning_output_tokens": 74862,
-      "total_tokens": 5019898,
-      "responses": 92,
-      "estimated_usd": 0.745149152
-    },
     "source_sha256": "cb6fe3cb2525ed3e649d24efa6e4ac87b4ee2122db5ccebfb7fbd172e4ac0ed7"
   },
   {
@@ -3996,15 +3132,6 @@
         "source_name": "pow_two_pred_le_factorial"
       }
     ],
-    "usage": {
-      "input_tokens": 3107944,
-      "cached_input_tokens": 2885632,
-      "output_tokens": 77963,
-      "reasoning_output_tokens": 60950,
-      "total_tokens": 3185907,
-      "responses": 62,
-      "estimated_usd": 0.364576564
-    },
     "source_sha256": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb"
   },
   {
@@ -4025,15 +3152,6 @@
         "source_name": "isMinOn_stdSimplex_iff_exists_subgradient_vector_and_multiplier"
       }
     ],
-    "usage": {
-      "input_tokens": 1907676,
-      "cached_input_tokens": 1771520,
-      "output_tokens": 40626,
-      "reasoning_output_tokens": 27359,
-      "total_tokens": 1948302,
-      "responses": 39,
-      "estimated_usd": 0.20927588000000005
-    },
     "source_sha256": "fc28ae681c9203ee7155cf3f5b3166a7300366a986cf84294de5774de9b6e46c"
   },
   {
@@ -4054,15 +3172,6 @@
         "source_name": "tendsto_subseq_of_tendsto"
       }
     ],
-    "usage": {
-      "input_tokens": 34477549,
-      "cached_input_tokens": 33236992,
-      "output_tokens": 407035,
-      "reasoning_output_tokens": 273624,
-      "total_tokens": 34884584,
-      "responses": 510,
-      "estimated_usd": 2.355910743999998
-    },
     "source_sha256": "e8dd357d3c9d7cb0bb86cfdb7df49a0068f66f2758d90369f8562a7b9a10541f"
   },
   {
@@ -4083,15 +3192,6 @@
         "source_name": "decimalPrefix_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 5382503,
-      "cached_input_tokens": 5105664,
-      "output_tokens": 90018,
-      "reasoning_output_tokens": 62730,
-      "total_tokens": 5472521,
-      "responses": 107,
-      "estimated_usd": 0.47327398800000003
-    },
     "source_sha256": "4a345c5fb5c15fd21cda41c3cd23154527627a38a9956c6dd6f850c49a240a2b"
   },
   {
@@ -4112,15 +3212,6 @@
         "source_name": "quadraticAffineObjective_rewrite"
       }
     ],
-    "usage": {
-      "input_tokens": 7335160,
-      "cached_input_tokens": 6882048,
-      "output_tokens": 136471,
-      "reasoning_output_tokens": 89537,
-      "total_tokens": 7471631,
-      "responses": 130,
-      "estimated_usd": 0.7206715559999998
-    },
     "source_sha256": "7cc72d690dfb742fbda28b248605232ded41ab08e10209272cddcdacf9290114"
   },
   {
@@ -4165,15 +3256,6 @@
         "source_name": "cocountableTopology"
       }
     ],
-    "usage": {
-      "input_tokens": 14396409,
-      "cached_input_tokens": 13599744,
-      "output_tokens": 320539,
-      "reasoning_output_tokens": 208213,
-      "total_tokens": 14716948,
-      "responses": 249,
-      "estimated_usd": 1.4596604879999997
-    },
     "source_sha256": "5943260995bcaa0322589e1757078c280d12a82c1f143031fdd420e50098c002"
   },
   {
@@ -4194,15 +3276,6 @@
         "source_name": "partialSumsFromOne_eq_sum_range_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 6453982,
-      "cached_input_tokens": 6174720,
-      "output_tokens": 82745,
-      "reasoning_output_tokens": 50479,
-      "total_tokens": 6536727,
-      "responses": 115,
-      "estimated_usd": 0.48399186
-    },
     "source_sha256": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f"
   },
   {
@@ -4241,15 +3314,6 @@
         "source_name": "is_l_smooth_on_iff_forall_norm_sub_le"
       }
     ],
-    "usage": {
-      "input_tokens": 8133291,
-      "cached_input_tokens": 7731200,
-      "output_tokens": 153452,
-      "reasoning_output_tokens": 103530,
-      "total_tokens": 8286743,
-      "responses": 121,
-      "estimated_usd": 0.7393014200000001
-    },
     "source_sha256": "4a3763c077bcf137f19dd25682b137a9f73609636a335d9060bbaf5be41d01d7"
   },
   {
@@ -4288,15 +3352,6 @@
         "source_name": "finiteSumRealFunctions"
       }
     ],
-    "usage": {
-      "input_tokens": 2363611,
-      "cached_input_tokens": 2184192,
-      "output_tokens": 61193,
-      "reasoning_output_tokens": 43968,
-      "total_tokens": 2424804,
-      "responses": 62,
-      "estimated_usd": 0.287630904
-    },
     "source_sha256": "b25df87cc90ea10824f60d1a293b50c18b341c1ff47f1dc34a2490217447f826"
   },
   {
@@ -4323,15 +3378,6 @@
         "source_name": "book_clusterPoint_atTop_iff_not_bddAbove"
       }
     ],
-    "usage": {
-      "input_tokens": 11926723,
-      "cached_input_tokens": 11440128,
-      "output_tokens": 148220,
-      "reasoning_output_tokens": 105185,
-      "total_tokens": 12074943,
-      "responses": 189,
-      "estimated_usd": 0.8663111160000003
-    },
     "source_sha256": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d"
   },
   {
@@ -4352,15 +3398,6 @@
         "source_name": "moreau_quadratic_kernel_ne_bot"
       }
     ],
-    "usage": {
-      "input_tokens": 6887861,
-      "cached_input_tokens": 6386688,
-      "output_tokens": 181055,
-      "reasoning_output_tokens": 130931,
-      "total_tokens": 7068916,
-      "responses": 141,
-      "estimated_usd": 0.8297702160000001
-    },
     "source_sha256": "1b39dd48beb49bbbf43c4aa9b7d555dd3845fcff4cce3b06ca156a508e35b1ee"
   },
   {
@@ -4381,15 +3418,6 @@
         "source_name": "shifted_coefficients_norm_le_of_subradius"
       }
     ],
-    "usage": {
-      "input_tokens": 2222966,
-      "cached_input_tokens": 2103296,
-      "output_tokens": 51153,
-      "reasoning_output_tokens": 33661,
-      "total_tokens": 2274119,
-      "responses": 33,
-      "estimated_usd": 0.22653765199999992
-    },
     "source_sha256": "f8d059fe190658b95b980dc103306077adbbc80e534f85e422cf224ae81e7813"
   },
   {
@@ -4410,15 +3438,6 @@
         "source_name": "hasDerivAt_sq"
       }
     ],
-    "usage": {
-      "input_tokens": 1903535,
-      "cached_input_tokens": 1700864,
-      "output_tokens": 81564,
-      "reasoning_output_tokens": 63987,
-      "total_tokens": 1985099,
-      "responses": 47,
-      "estimated_usd": 0.33267858799999994
-    },
     "source_sha256": "b289af6a9233a071d50cc58eaf38ff5e6b9836d0ff6fee4cdbf899fe648eab30"
   },
   {
@@ -4445,15 +3464,6 @@
         "source_name": "mem_spectahedron_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 4626518,
-      "cached_input_tokens": 4325376,
-      "output_tokens": 109082,
-      "reasoning_output_tokens": 73822,
-      "total_tokens": 4735600,
-      "responses": 102,
-      "estimated_usd": 0.5098943519999999
-    },
     "source_sha256": "adb89778d23fcf11b12ac32e914c4d56f81e9064b5f15ef1fd423d11999a448a"
   },
   {
@@ -4474,15 +3484,6 @@
         "source_name": "helperForTheorem_5_4_1_dense_span_witness"
       }
     ],
-    "usage": {
-      "input_tokens": 7728948,
-      "cached_input_tokens": 7461888,
-      "output_tokens": 86255,
-      "reasoning_output_tokens": 64036,
-      "total_tokens": 7815203,
-      "responses": 95,
-      "estimated_usd": 0.5112060359999998
-    },
     "source_sha256": "8c80c63c026b8a1b7827feb4ead6f7db95c5d42ff76e485f5f3d14788c544d0c"
   },
   {
@@ -4533,15 +3534,6 @@
         "source_name": "riemannIntegral_congr_on_Icc"
       }
     ],
-    "usage": {
-      "input_tokens": 8104061,
-      "cached_input_tokens": 7715840,
-      "output_tokens": 151125,
-      "reasoning_output_tokens": 100199,
-      "total_tokens": 8255186,
-      "responses": 147,
-      "estimated_usd": 0.7252018399999997
-    },
     "source_sha256": "f78628c64cc8f860dc8c189d75f0791db31e3d76bd4f1e0c7c563ed1019a101e"
   },
   {
@@ -4605,15 +3597,6 @@
         "source_name": "finite_sum_projected_subgradient_method_aggregate_ne_zero"
       }
     ],
-    "usage": {
-      "input_tokens": 1182025,
-      "cached_input_tokens": 1070080,
-      "output_tokens": 37330,
-      "reasoning_output_tokens": 23073,
-      "total_tokens": 1219355,
-      "responses": 33,
-      "estimated_usd": 0.17133885999999995
-    },
     "source_sha256": "cd2ea87e7b80e7df8c38912e4509a74a257d6aaea0c2709eee086e2a6e0cdc31"
   },
   {
@@ -4634,15 +3617,6 @@
         "source_name": "helperForTheorem_6_1_candidateFDeriv_apply"
       }
     ],
-    "usage": {
-      "input_tokens": 778623,
-      "cached_input_tokens": 704512,
-      "output_tokens": 18209,
-      "reasoning_output_tokens": 13401,
-      "total_tokens": 796832,
-      "responses": 17,
-      "estimated_usd": 0.10046634399999997
-    },
     "source_sha256": "61e64ad86bd7b5336afcefbd43c18691b713dd414b527508341875124bf94cc7"
   },
   {
@@ -4663,15 +3637,6 @@
         "source_name": "tendsto_example6_2_1_fn_of_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 1634365,
-      "cached_input_tokens": 1435648,
-      "output_tokens": 61027,
-      "reasoning_output_tokens": 46429,
-      "total_tokens": 1695392,
-      "responses": 41,
-      "estimated_usd": 0.28357093600000005
-    },
     "source_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2"
   },
   {
@@ -4752,15 +3717,6 @@
         "source_name": "is_mirror_c_trajectory.isMinOn"
       }
     ],
-    "usage": {
-      "input_tokens": 973903,
-      "cached_input_tokens": 891904,
-      "output_tokens": 23419,
-      "reasoning_output_tokens": 17246,
-      "total_tokens": 997322,
-      "responses": 19,
-      "estimated_usd": 0.12011084799999999
-    },
     "source_sha256": "05e9528978b7e5f9627e08af4bf6dd18a8f69fef08276a107dd98506ec6ef8db"
   },
   {
@@ -4806,15 +3762,6 @@
         "source_name": "helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox"
       }
     ],
-    "usage": {
-      "input_tokens": 2756928,
-      "cached_input_tokens": 2518016,
-      "output_tokens": 84853,
-      "reasoning_output_tokens": 52642,
-      "total_tokens": 2841781,
-      "responses": 68,
-      "estimated_usd": 0.38108721199999995
-    },
     "source_sha256": "4fb8400d3f8fce7c6c44eb148d2232d3359f1bdde1a8e932514c9a2a3a87fbb5"
   },
   {
@@ -4997,15 +3944,6 @@
         "source_name": "Chap07.Section05.metricLimitWithin_iff_tendsto_seq"
       }
     ],
-    "usage": {
-      "input_tokens": 6430730,
-      "cached_input_tokens": 6013952,
-      "output_tokens": 154824,
-      "reasoning_output_tokens": 112372,
-      "total_tokens": 6585554,
-      "responses": 129,
-      "estimated_usd": 0.7139319440000003
-    },
     "source_sha256": "c20ef3d99f318802b6a36c19adc9bb7ef31229aaa26c4e614aaf8fb136a123f3"
   },
   {
@@ -5038,15 +3976,6 @@
         "source_name": "add_one_half_le_fista_momentum_update"
       }
     ],
-    "usage": {
-      "input_tokens": 11046803,
-      "cached_input_tokens": 10430464,
-      "output_tokens": 295503,
-      "reasoning_output_tokens": 201118,
-      "total_tokens": 11342306,
-      "responses": 180,
-      "estimated_usd": 1.2213498879999998
-    },
     "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823"
   },
   {
@@ -5067,15 +3996,6 @@
         "source_name": "helperForProposition_8_9_posPart_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 5502536,
-      "cached_input_tokens": 5249024,
-      "output_tokens": 90391,
-      "reasoning_output_tokens": 65475,
-      "total_tokens": 5592927,
-      "responses": 102,
-      "estimated_usd": 0.46177062800000007
-    },
     "source_sha256": "7cd8fdcf2b4dc4f4c193c5bac6135be11a9f6e05212c1dd59fff6ab61b97263d"
   },
   {
@@ -5102,15 +4022,6 @@
         "source_name": "cartesianProductElementCollection"
       }
     ],
-    "usage": {
-      "input_tokens": 1794077,
-      "cached_input_tokens": 1618432,
-      "output_tokens": 43155,
-      "reasoning_output_tokens": 32601,
-      "total_tokens": 1837232,
-      "responses": 40,
-      "estimated_usd": 0.23697810400000002
-    },
     "source_sha256": "2961a9426b3b65e29e4b4d638f7bd205f9b66cf1a0fdcb7cb2b94d7b54ed27bd"
   },
   {
@@ -5131,15 +4042,6 @@
         "source_name": "cyclic_block_proximal_gradient_prefix_fold_eq_inner_iterate"
       }
     ],
-    "usage": {
-      "input_tokens": 1309899,
-      "cached_input_tokens": 1160192,
-      "output_tokens": 46646,
-      "reasoning_output_tokens": 32657,
-      "total_tokens": 1356545,
-      "responses": 33,
-      "estimated_usd": 0.216689924
-    },
     "source_sha256": "2e43b6168aff674e1c864050657df405a21a6848088a382cd94b8b993683cb89"
   },
   {
@@ -5160,15 +4062,6 @@
         "source_name": "helperForTheorem_1_4_subseq_tendsto"
       }
     ],
-    "usage": {
-      "input_tokens": 2797040,
-      "cached_input_tokens": 2534400,
-      "output_tokens": 83577,
-      "reasoning_output_tokens": 64883,
-      "total_tokens": 2880617,
-      "responses": 65,
-      "estimated_usd": 0.3945816600000001
-    },
     "source_sha256": "7fe9bf6571ccaf809a85a080c192feb1f36f2181dae6803b6bfebd1d19eb2b27"
   },
   {
@@ -5519,15 +4412,6 @@
         "source_name": "infimum_exists_of_bddBelow"
       }
     ],
-    "usage": {
-      "input_tokens": 5052669,
-      "cached_input_tokens": 4680704,
-      "output_tokens": 130960,
-      "reasoning_output_tokens": 103525,
-      "total_tokens": 5183629,
-      "responses": 96,
-      "estimated_usd": 0.6077731879999996
-    },
     "source_sha256": "78fa0683bd451124738bd08de78e74256438ed4e1e60dff63aa06964cb7cb090"
   },
   {
@@ -5590,15 +4474,6 @@
         "source_name": "one_dimensional_total_variation_fdpg_w_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 1928253,
-      "cached_input_tokens": 1691648,
-      "output_tokens": 73013,
-      "reasoning_output_tokens": 45773,
-      "total_tokens": 2001266,
-      "responses": 49,
-      "estimated_usd": 0.3379412960000001
-    },
     "source_sha256": "4561218aac7a7f49ab28e8a05e85d991cae6318b83da8ad9c03c6a32f244f93c"
   },
   {
@@ -5619,15 +4494,6 @@
         "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt"
       }
     ],
-    "usage": {
-      "input_tokens": 1446830,
-      "cached_input_tokens": 1257472,
-      "output_tokens": 38495,
-      "reasoning_output_tokens": 26896,
-      "total_tokens": 1485325,
-      "responses": 31,
-      "estimated_usd": 0.22886076400000002
-    },
     "source_sha256": "a22c22ca78a35866d0b8aabccd1b3b36ae2489fa60d2131f7afb68634e4fc876"
   },
   {
@@ -5648,15 +4514,6 @@
         "source_name": "limsup_nonneg_of_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 9015607,
-      "cached_input_tokens": 8480768,
-      "output_tokens": 179539,
-      "reasoning_output_tokens": 118983,
-      "total_tokens": 9195146,
-      "responses": 171,
-      "estimated_usd": 0.8950578560000002
-    },
     "source_sha256": "333f4bd831c8214206d018bc54ced17871cb781420170678eb262f4f5a04b951"
   },
   {
@@ -5695,15 +4552,6 @@
         "source_name": "self_polytope_quadratic_conditional_gradient_one_step_of_nonneg_directional_derivative"
       }
     ],
-    "usage": {
-      "input_tokens": 19276766,
-      "cached_input_tokens": 18232320,
-      "output_tokens": 469855,
-      "reasoning_output_tokens": 356519,
-      "total_tokens": 19746621,
-      "responses": 344,
-      "estimated_usd": 2.0207582999999993
-    },
     "source_sha256": "8fdb4318638b291fd9da24f4f22a1b375306e440f70e87602fe748645a4ede9b"
   },
   {
@@ -5724,15 +4572,6 @@
         "source_name": "helperForTheorem_3_6_eventually_norm_sub_le_on_uIoc"
       }
     ],
-    "usage": {
-      "input_tokens": 2582395,
-      "cached_input_tokens": 2367488,
-      "output_tokens": 59822,
-      "reasoning_output_tokens": 35003,
-      "total_tokens": 2642217,
-      "responses": 59,
-      "estimated_usd": 0.31237091599999994
-    },
     "source_sha256": "8d150dc1fd8643d5bb80b277a49448e5e41d3ff556da4c121c6da7ba8b21d75e"
   },
   {
@@ -5753,15 +4592,6 @@
         "source_name": "increasingOn_iff_monotoneOn_real"
       }
     ],
-    "usage": {
-      "input_tokens": 7300620,
-      "cached_input_tokens": 6974464,
-      "output_tokens": 108405,
-      "reasoning_output_tokens": 74487,
-      "total_tokens": 7409025,
-      "responses": 122,
-      "estimated_usd": 0.5833430679999998
-    },
     "source_sha256": "7c7b9603db946f9cd0a874c3ca8c101ac9df0907e12792cb365020df27b3e175"
   },
   {
@@ -5957,15 +4787,6 @@
         "source_name": "is_alternating_minimization_trajectory_two_block_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 2693590,
-      "cached_input_tokens": 2451456,
-      "output_tokens": 66434,
-      "reasoning_output_tokens": 43399,
-      "total_tokens": 2760024,
-      "responses": 60,
-      "estimated_usd": 0.3452797920000001
-    },
     "source_sha256": "f06edcff8439a55901323d81bcf4879a433c02d73d72e7b2f6052e091ed9360c"
   },
   {
@@ -5998,15 +4819,6 @@
         "source_name": "helperForLemma_4_3_1_explicitWeightedForwardDifference_partialSums_tendsto"
       }
     ],
-    "usage": {
-      "input_tokens": 15447999,
-      "cached_input_tokens": 14653952,
-      "output_tokens": 288168,
-      "reasoning_output_tokens": 211165,
-      "total_tokens": 15736167,
-      "responses": 282,
-      "estimated_usd": 1.417030604000001
-    },
     "source_sha256": "c5d93b75d914f823b6c3ebc5e13cc8bb5506802fa75f1bd24338408acd954374"
   },
   {
@@ -6033,15 +4845,6 @@
         "source_name": "relativeMinOn_iff_isLocalMinOn"
       }
     ],
-    "usage": {
-      "input_tokens": 2354077,
-      "cached_input_tokens": 2132992,
-      "output_tokens": 67681,
-      "reasoning_output_tokens": 52311,
-      "total_tokens": 2421758,
-      "responses": 53,
-      "estimated_usd": 0.32685030400000004
-    },
     "source_sha256": "2563ce198c38c9f41db8792463ac8677725d714c3d74bef090e75b235e4da6bf"
   },
   {
@@ -6104,15 +4907,6 @@
         "source_name": "is_admm_soft_threshold_trajectory_v1_step"
       }
     ],
-    "usage": {
-      "input_tokens": 3077146,
-      "cached_input_tokens": 2780160,
-      "output_tokens": 114847,
-      "reasoning_output_tokens": 76236,
-      "total_tokens": 3191993,
-      "responses": 86,
-      "estimated_usd": 0.48457133999999996
-    },
     "source_sha256": "9a6af765a7c87545cea49e9f98b624d526302b756bfdc4295cfdcce379998909"
   },
   {
@@ -6139,15 +4933,6 @@
         "source_name": "helperForLemma_5_4_6_fejerPolynomial"
       }
     ],
-    "usage": {
-      "input_tokens": 4069828,
-      "cached_input_tokens": 3834880,
-      "output_tokens": 72727,
-      "reasoning_output_tokens": 41411,
-      "total_tokens": 4142555,
-      "responses": 81,
-      "estimated_usd": 0.3834325
-    },
     "source_sha256": "6c244e196e06a630b99b9eb58277d92fd882afca0e178126965df9433c6afb38"
   },
   {
@@ -6168,15 +4953,6 @@
         "source_name": "bounded_of_eq_off_finite"
       }
     ],
-    "usage": {
-      "input_tokens": 2712229,
-      "cached_input_tokens": 2534400,
-      "output_tokens": 43101,
-      "reasoning_output_tokens": 29801,
-      "total_tokens": 2755330,
-      "responses": 56,
-      "estimated_usd": 0.2584639199999999
-    },
     "source_sha256": "184204ab0fa03701b1663afefd8965c5eae4a664e8d8390a3a5df20032bb3341"
   },
   {
@@ -6215,15 +4991,6 @@
         "source_name": "qNorm_sq_eq_qInner_self"
       }
     ],
-    "usage": {
-      "input_tokens": 3920554,
-      "cached_input_tokens": 3577856,
-      "output_tokens": 149225,
-      "reasoning_output_tokens": 106336,
-      "total_tokens": 4069779,
-      "responses": 85,
-      "estimated_usd": 0.6003590120000001
-    },
     "source_sha256": "79356c98d16f896a5cc92df5204182667505a5fc9570a1fe06d65ea3b8e2c065"
   },
   {
@@ -6269,15 +5036,6 @@
         "source_name": "directionalDerivWithinAt_eq_sum_partialDeriv_of_continuousAt"
       }
     ],
-    "usage": {
-      "input_tokens": 2242194,
-      "cached_input_tokens": 2122752,
-      "output_tokens": 63483,
-      "reasoning_output_tokens": 53455,
-      "total_tokens": 2305677,
-      "responses": 45,
-      "estimated_usd": 0.251228604
-    },
     "source_sha256": "28195358a55d309a4ab2efa2a6f5295034cbf564d07594104db79c5c6559b42a"
   },
   {
@@ -6322,15 +5080,6 @@
         "source_name": "sequentialContinuous_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 886922,
-      "cached_input_tokens": 806912,
-      "output_tokens": 21373,
-      "reasoning_output_tokens": 15893,
-      "total_tokens": 908295,
-      "responses": 18,
-      "estimated_usd": 0.112877204
-    },
     "source_sha256": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d"
   },
   {
@@ -6363,15 +5112,6 @@
         "source_name": "polar_cone_eq_neg_dual"
       }
     ],
-    "usage": {
-      "input_tokens": 5158387,
-      "cached_input_tokens": 4724096,
-      "output_tokens": 156634,
-      "reasoning_output_tokens": 113164,
-      "total_tokens": 5315021,
-      "responses": 117,
-      "estimated_usd": 0.7006974920000001
-    },
     "source_sha256": "20db4f6aa961148a57b2394ccb61ca07412f2bb3596976b84ae61570f288fed6"
   },
   {
@@ -6392,15 +5132,6 @@
         "source_name": "proposition_7_8"
       }
     ],
-    "usage": {
-      "input_tokens": 4449285,
-      "cached_input_tokens": 4133888,
-      "output_tokens": 118988,
-      "reasoning_output_tokens": 89752,
-      "total_tokens": 4568273,
-      "responses": 98,
-      "estimated_usd": 0.5347037960000001
-    },
     "source_sha256": "7f6d0ef61ac434824e22b125be011c347e2143934261d1f883c661ba29c901c5"
   },
   {
@@ -6427,15 +5158,6 @@
         "source_name": "fixedPoint"
       }
     ],
-    "usage": {
-      "input_tokens": 3635760,
-      "cached_input_tokens": 3377152,
-      "output_tokens": 90067,
-      "reasoning_output_tokens": 64567,
-      "total_tokens": 3725827,
-      "responses": 73,
-      "estimated_usd": 0.42331128399999995
-    },
     "source_sha256": "855e68d41c050526e1af81417404bb9c3ccff48635116a149cc21fd066e66aa7"
   },
   {
@@ -6468,15 +5190,6 @@
         "source_name": "is_subgradient_at_coe_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 754474,
-      "cached_input_tokens": 694272,
-      "output_tokens": 16825,
-      "reasoning_output_tokens": 11457,
-      "total_tokens": 771299,
-      "responses": 16,
-      "estimated_usd": 0.088320804
-    },
     "source_sha256": "8101b706900148a7c03a02f7c1b545789542cdac2acd9a127f5f4737e8b974d2"
   },
   {
@@ -6497,15 +5210,6 @@
         "source_name": "helperForProposition_8_13_integrableOn_of_riemann"
       }
     ],
-    "usage": {
-      "input_tokens": 1960624,
-      "cached_input_tokens": 1772544,
-      "output_tokens": 61463,
-      "reasoning_output_tokens": 43302,
-      "total_tokens": 2022087,
-      "responses": 50,
-      "estimated_usd": 0.28482550799999995
-    },
     "source_sha256": "5f4b006659e0e22b7e0332a784b4b150159db6ea79cd97af973d5a250425d229"
   },
   {
@@ -6532,15 +5236,6 @@
         "source_name": "ReflexiveRelationOn"
       }
     ],
-    "usage": {
-      "input_tokens": 1690972,
-      "cached_input_tokens": 1495040,
-      "output_tokens": 44927,
-      "reasoning_output_tokens": 34305,
-      "total_tokens": 1735899,
-      "responses": 40,
-      "estimated_usd": 0.25116146000000006
-    },
     "source_sha256": "b6715b097555c7098980cc59b64f105724c0dc2ae85ad2137ece3e0428d32349"
   },
   {
@@ -6573,15 +5268,6 @@
         "source_name": "fenchel_split_lagrangian_eq_neg_conjugate_integrands"
       }
     ],
-    "usage": {
-      "input_tokens": 3027912,
-      "cached_input_tokens": 2796544,
-      "output_tokens": 71395,
-      "reasoning_output_tokens": 54530,
-      "total_tokens": 3099307,
-      "responses": 53,
-      "estimated_usd": 0.35558894799999996
-    },
     "source_sha256": "1d928fc08028271e26babd3eb49d584ac238dfbe4a0d0904722e373d14800703"
   },
   {
@@ -6602,15 +5288,6 @@
         "source_name": "isSequentiallyCompact_iff_isSeqCompact"
       }
     ],
-    "usage": {
-      "input_tokens": 6237212,
-      "cached_input_tokens": 5942272,
-      "output_tokens": 98660,
-      "reasoning_output_tokens": 68581,
-      "total_tokens": 6335872,
-      "responses": 103,
-      "estimated_usd": 0.520737184
-    },
     "source_sha256": "507c7e16a2ad581b375abf879466c1b906566f9a938298eac54bac7a1fd1956b"
   },
   {
@@ -6631,15 +5308,6 @@
         "source_name": "real_unique_complete_ordered_field"
       }
     ],
-    "usage": {
-      "input_tokens": 2497360,
-      "cached_input_tokens": 2263040,
-      "output_tokens": 74380,
-      "reasoning_output_tokens": 58219,
-      "total_tokens": 2571740,
-      "responses": 43,
-      "estimated_usd": 0.35171047999999994
-    },
     "source_sha256": "6cf5f40c43ee9e68e0801ca4ce5aae974881cb1f9704a9992dd6a91bf6671d75"
   },
   {
@@ -6709,15 +5377,6 @@
         "source_name": "is_strongly_convex_function.convex_effective_domain"
       }
     ],
-    "usage": {
-      "input_tokens": 1150831,
-      "cached_input_tokens": 1064960,
-      "output_tokens": 32148,
-      "reasoning_output_tokens": 27246,
-      "total_tokens": 1182979,
-      "responses": 20,
-      "estimated_usd": 0.14375702
-    },
     "source_sha256": "67e69d4e8d687a7c847562e67662bafad42f663365668cd4f0c32822cfc0643d"
   },
   {
@@ -6738,15 +5397,6 @@
         "source_name": "continuous_real_operations_and_scalar_mul"
       }
     ],
-    "usage": {
-      "input_tokens": 1688677,
-      "cached_input_tokens": 1560576,
-      "output_tokens": 35289,
-      "reasoning_output_tokens": 26418,
-      "total_tokens": 1723966,
-      "responses": 38,
-      "estimated_usd": 0.18875155200000002
-    },
     "source_sha256": "e81b6fd332874938946be030e082635c7364d77df8add902da91e0e1ec1ab6a1"
   },
   {
@@ -6773,15 +5423,6 @@
         "source_name": "real_mem_closedBall_0_iff_abs_le"
       }
     ],
-    "usage": {
-      "input_tokens": 1319310,
-      "cached_input_tokens": 1214464,
-      "output_tokens": 22965,
-      "reasoning_output_tokens": 18221,
-      "total_tokens": 1342275,
-      "responses": 30,
-      "estimated_usd": 0.14138726799999995
-    },
     "source_sha256": "2037da629daee559c100a137adc1cb4ac959476b111a298af0948e34d76e5767"
   },
   {
@@ -6802,15 +5443,6 @@
         "source_name": "scaled_scaled_function_eq_sum_scale"
       }
     ],
-    "usage": {
-      "input_tokens": 16236349,
-      "cached_input_tokens": 15430656,
-      "output_tokens": 249343,
-      "reasoning_output_tokens": 181282,
-      "total_tokens": 16485692,
-      "responses": 298,
-      "estimated_usd": 1.3649309520000004
-    },
     "source_sha256": "32b1b3159676d5987aea1b212acbf7433d48271f49c6937dc127610224b0f6f3"
   },
   {
@@ -6831,15 +5463,6 @@
         "source_name": "helperForProposition_3_19_eventually_inv_sqrt_lt"
       }
     ],
-    "usage": {
-      "input_tokens": 3875526,
-      "cached_input_tokens": 3561472,
-      "output_tokens": 115037,
-      "reasoning_output_tokens": 80477,
-      "total_tokens": 3990563,
-      "responses": 88,
-      "estimated_usd": 0.5134012840000003
-    },
     "source_sha256": "3f6755e9ea21f285801171224ba3cc6464381701c137d3e6ea86f826d8136b52"
   },
   {
@@ -6860,15 +5483,6 @@
         "source_name": "isClusterPoint_iff_exists_seq_tendsto"
       }
     ],
-    "usage": {
-      "input_tokens": 4116342,
-      "cached_input_tokens": 3906560,
-      "output_tokens": 61039,
-      "reasoning_output_tokens": 44396,
-      "total_tokens": 4177381,
-      "responses": 62,
-      "estimated_usd": 0.34525765999999997
-    },
     "source_sha256": "e316ff9f053a4b228fe4e3f84c3fa11c32bcd11f29d74ef48d68fbf1d4d268c5"
   },
   {
@@ -6913,15 +5527,6 @@
         "source_name": "symmetric_schatten_one_norm_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 1593607,
-      "cached_input_tokens": 1467392,
-      "output_tokens": 44251,
-      "reasoning_output_tokens": 27452,
-      "total_tokens": 1637858,
-      "responses": 46,
-      "estimated_usd": 0.20320150400000006
-    },
     "source_sha256": "e0e826ae743d210343d2b8c4fd7627096d634178636d9adeadb3b001173c76c5"
   },
   {
@@ -6942,15 +5547,6 @@
         "source_name": "helperForTheorem_4_4_1_absSummable_seriesTerm_at_point"
       }
     ],
-    "usage": {
-      "input_tokens": 2968028,
-      "cached_input_tokens": 2760704,
-      "output_tokens": 79298,
-      "reasoning_output_tokens": 55942,
-      "total_tokens": 3047326,
-      "responses": 73,
-      "estimated_usd": 0.354579368
-    },
     "source_sha256": "b8e3c6e53d59fd4fbe1969668daf0facb24d51c1529f163cfe516cb755507251"
   },
   {
@@ -6971,15 +5567,6 @@
         "source_name": "taylorWithinEval_eq_taylorPolynomial"
       }
     ],
-    "usage": {
-      "input_tokens": 948205,
-      "cached_input_tokens": 893952,
-      "output_tokens": 16435,
-      "reasoning_output_tokens": 12956,
-      "total_tokens": 964640,
-      "responses": 23,
-      "estimated_usd": 0.08801522399999999
-    },
     "source_sha256": "2bfb520627862601ce1a1e0c151efd8b148b0cecd39946c0f2654f9cd58ce465"
   },
   {
@@ -7000,15 +5587,6 @@
         "source_name": "set_nonempty_of_mem"
       }
     ],
-    "usage": {
-      "input_tokens": 1765514,
-      "cached_input_tokens": 1599488,
-      "output_tokens": 53722,
-      "reasoning_output_tokens": 40258,
-      "total_tokens": 1819236,
-      "responses": 38,
-      "estimated_usd": 0.251135456
-    },
     "source_sha256": "909ca382c7714d181668ca556d4007d467316da86c7c688c58f27619805d1a6b"
   },
   {
@@ -7029,15 +5607,6 @@
         "source_name": "helperForTheorem_5_5_1_hasSum_fourier_series_toLp"
       }
     ],
-    "usage": {
-      "input_tokens": 4463193,
-      "cached_input_tokens": 4107264,
-      "output_tokens": 122151,
-      "reasoning_output_tokens": 90342,
-      "total_tokens": 4585344,
-      "responses": 98,
-      "estimated_usd": 0.5671319279999998
-    },
     "source_sha256": "4d236cc7a47b936b2bb4387ad6e414a95dc7bf7131e78a526bd2ccde22e09617"
   },
   {
@@ -7058,15 +5627,6 @@
         "source_name": "upper_lower_gap_degenerate_interval"
       }
     ],
-    "usage": {
-      "input_tokens": 2267380,
-      "cached_input_tokens": 2089984,
-      "output_tokens": 47744,
-      "reasoning_output_tokens": 34936,
-      "total_tokens": 2315124,
-      "responses": 57,
-      "estimated_usd": 0.25759412800000003
-    },
     "source_sha256": "90d43bb9c467b99e7b950528c9e9d00085fe443d1128b909e9c3b588d519e917"
   },
   {
@@ -7093,15 +5653,6 @@
         "source_name": "mirrorDescentLinearIndicatorData"
       }
     ],
-    "usage": {
-      "input_tokens": 768634,
-      "cached_input_tokens": 690176,
-      "output_tokens": 16306,
-      "reasoning_output_tokens": 12524,
-      "total_tokens": 784940,
-      "responses": 16,
-      "estimated_usd": 0.099252032
-    },
     "source_sha256": "d16eb2869f5fe944c3a3848c6af539c8375629e7a13b8bc39b4f817f12c0950b"
   },
   {
@@ -7296,15 +5847,6 @@
         "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity"
       }
     ],
-    "usage": {
-      "input_tokens": 19382537,
-      "cached_input_tokens": 18305024,
-      "output_tokens": 513274,
-      "reasoning_output_tokens": 348324,
-      "total_tokens": 19895811,
-      "responses": 286,
-      "estimated_usd": 2.1301516279999992
-    },
     "source_sha256": "cf4725a0ddf66bfe2546ed395869670f95b96ba40dd007017620542ca6cc6917"
   },
   {
@@ -7325,15 +5867,6 @@
         "source_name": "tendsto_partialSums_geometric_of_abs_lt_one"
       }
     ],
-    "usage": {
-      "input_tokens": 1387858,
-      "cached_input_tokens": 1276928,
-      "output_tokens": 20637,
-      "reasoning_output_tokens": 16818,
-      "total_tokens": 1408495,
-      "responses": 28,
-      "estimated_usd": 0.142167476
-    },
     "source_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980"
   },
   {
@@ -7403,15 +5936,6 @@
         "source_name": "vfista_y_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 10411386,
-      "cached_input_tokens": 9830400,
-      "output_tokens": 174301,
-      "reasoning_output_tokens": 119160,
-      "total_tokens": 10585687,
-      "responses": 200,
-      "estimated_usd": 0.9448355399999994
-    },
     "source_sha256": "1e48109a7850a1e7f3f4ef7bb1d32d1f5f5f76d6c84d770da1ba7ea48f9d464d"
   },
   {
@@ -7432,15 +5956,6 @@
         "source_name": "helperForProposition_7_12_nullMeasurable_implies_isCaratheodory"
       }
     ],
-    "usage": {
-      "input_tokens": 42563073,
-      "cached_input_tokens": 41036800,
-      "output_tokens": 638556,
-      "reasoning_output_tokens": 406381,
-      "total_tokens": 43201629,
-      "responses": 489,
-      "estimated_usd": 3.174490660000003
-    },
     "source_sha256": "5b52a08ff87f75e1928436efec346223568db0e102bcb776e45c430a1fb2ea77"
   },
   {
@@ -7461,15 +5976,6 @@
         "source_name": "metricAxioms_iff_metricSpace"
       }
     ],
-    "usage": {
-      "input_tokens": 2224709,
-      "cached_input_tokens": 2075648,
-      "output_tokens": 54092,
-      "reasoning_output_tokens": 36837,
-      "total_tokens": 2278801,
-      "responses": 44,
-      "estimated_usd": 0.25114667599999996
-    },
     "source_sha256": "4b9c8e093d6ba548005b90fe750e9f6196dd2da7e24581be39ac184f28d9acc2"
   },
   {
@@ -7502,15 +6008,6 @@
         "source_name": "randomized_block_proximal_gradient_method_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 8387086,
-      "cached_input_tokens": 7775232,
-      "output_tokens": 206687,
-      "reasoning_output_tokens": 146572,
-      "total_tokens": 8593773,
-      "responses": 171,
-      "estimated_usd": 0.9841190040000005
-    },
     "source_sha256": "bda80843d05eea0b406224daa46f50ca31ad51faa7742b9f8fd8e1751ed64a97"
   },
   {
@@ -7531,15 +6028,6 @@
         "source_name": "helperForTheorem_8_6_integrable_of_absIntegrable"
       }
     ],
-    "usage": {
-      "input_tokens": 5467565,
-      "cached_input_tokens": 5109760,
-      "output_tokens": 114455,
-      "reasoning_output_tokens": 78355,
-      "total_tokens": 5582020,
-      "responses": 124,
-      "estimated_usd": 0.5751869199999999
-    },
     "source_sha256": "10b0aba7ac5f68fd0ddcc1924c97241c4baf1c932f549d553a9eed06fe7641f9"
   },
   {
@@ -7572,15 +6060,6 @@
         "source_name": "finiteElementCollection_iff_setFinite"
       }
     ],
-    "usage": {
-      "input_tokens": 1980066,
-      "cached_input_tokens": 1879040,
-      "output_tokens": 32412,
-      "reasoning_output_tokens": 24590,
-      "total_tokens": 2012478,
-      "responses": 36,
-      "estimated_usd": 0.1721918
-    },
     "source_sha256": "5080caa342d2b7100a3135895c7492163d3cfbb8907aa66176d22873c7633e91"
   },
   {
@@ -7601,15 +6080,6 @@
         "source_name": "two_dimensional_tv_l1_fdpg_state_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 451616,
-      "cached_input_tokens": 392192,
-      "output_tokens": 11152,
-      "reasoning_output_tokens": 8662,
-      "total_tokens": 462768,
-      "responses": 11,
-      "estimated_usd": 0.069929024
-    },
     "source_sha256": "c1112dffe4b9f96c4ccd4d45da48813de362d48e8b6cf08237fc9c193725236c"
   },
   {
@@ -7630,15 +6100,6 @@
         "source_name": "sum_neg_sq_eq_sum_sq"
       }
     ],
-    "usage": {
-      "input_tokens": 614865,
-      "cached_input_tokens": 508288,
-      "output_tokens": 18421,
-      "reasoning_output_tokens": 15759,
-      "total_tokens": 633286,
-      "responses": 13,
-      "estimated_usd": 0.117996736
-    },
     "source_sha256": "12120a83d5ab000115811a55b7aac5f97860e4edb40b6f5ea949c208e14687a4"
   },
   {
@@ -7659,15 +6120,6 @@
         "source_name": "real_abs_add_le"
       }
     ],
-    "usage": {
-      "input_tokens": 1924317,
-      "cached_input_tokens": 1778688,
-      "output_tokens": 39863,
-      "reasoning_output_tokens": 27156,
-      "total_tokens": 1964180,
-      "responses": 42,
-      "estimated_usd": 0.21417501600000005
-    },
     "source_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e"
   },
   {
@@ -7731,15 +6183,6 @@
         "source_name": "algorithm_13_6_initialization.mem_feasible_set"
       }
     ],
-    "usage": {
-      "input_tokens": 1729767,
-      "cached_input_tokens": 1575936,
-      "output_tokens": 51926,
-      "reasoning_output_tokens": 38354,
-      "total_tokens": 1781693,
-      "responses": 36,
-      "estimated_usd": 0.23901253200000003
-    },
     "source_sha256": "b074258056c0b362406c21cea47d421a41dffaabd5af408a8735e2ce9e103792"
   },
   {
@@ -7760,15 +6203,6 @@
         "source_name": "helperForProposition_2_15_abs_bound"
       }
     ],
-    "usage": {
-      "input_tokens": 2337312,
-      "cached_input_tokens": 2163712,
-      "output_tokens": 71515,
-      "reasoning_output_tokens": 57663,
-      "total_tokens": 2408827,
-      "responses": 50,
-      "estimated_usd": 0.30377736399999994
-    },
     "source_sha256": "79f57cd48e74d1dd568699266941b35bcf2fc3a0e5525d9269a7609c6a03d23d"
   },
   {
@@ -7789,15 +6223,6 @@
         "source_name": "squeeze_convergentSequence"
       }
     ],
-    "usage": {
-      "input_tokens": 1084164,
-      "cached_input_tokens": 1007616,
-      "output_tokens": 21425,
-      "reasoning_output_tokens": 16197,
-      "total_tokens": 1105589,
-      "responses": 24,
-      "estimated_usd": 0.115110732
-    },
     "source_sha256": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4"
   },
   {
@@ -7818,15 +6243,6 @@
         "source_name": "joint_convex_split_objective_is_convex_function"
       }
     ],
-    "usage": {
-      "input_tokens": 1625069,
-      "cached_input_tokens": 1503232,
-      "output_tokens": 41747,
-      "reasoning_output_tokens": 29240,
-      "total_tokens": 1666816,
-      "responses": 36,
-      "estimated_usd": 0.19614258400000006
-    },
     "source_sha256": "6ad8c8df032dc3a8734b3db1a6af9d3e298afda436fd2c2150be7fd51b16e6b4"
   },
   {
@@ -7847,15 +6263,6 @@
         "source_name": "uniformLimit_of_summable_deriv_supNorm"
       }
     ],
-    "usage": {
-      "input_tokens": 4395829,
-      "cached_input_tokens": 4202496,
-      "output_tokens": 63577,
-      "reasoning_output_tokens": 37576,
-      "total_tokens": 4459406,
-      "responses": 73,
-      "estimated_usd": 0.3459371519999998
-    },
     "source_sha256": "2ec4c04563b5af211307b0414a23c8c547d64f85defd9395883f64861961626a"
   },
   {
@@ -7876,15 +6283,6 @@
         "source_name": "continuousOnSet_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 1204890,
-      "cached_input_tokens": 1121280,
-      "output_tokens": 25162,
-      "reasoning_output_tokens": 16496,
-      "total_tokens": 1230052,
-      "responses": 25,
-      "estimated_usd": 0.12967151999999998
-    },
     "source_sha256": "d9052abe9a7387f1416e02fc17f60e4ceabe9c73d9d7e2d27496a8a5b2dc82a1"
   },
   {
@@ -7905,15 +6303,6 @@
         "source_name": "admmLinearCompositeV2_xResolvent_isInvertible"
       }
     ],
-    "usage": {
-      "input_tokens": 15475081,
-      "cached_input_tokens": 14660608,
-      "output_tokens": 308161,
-      "reasoning_output_tokens": 211722,
-      "total_tokens": 15783242,
-      "responses": 255,
-      "estimated_usd": 1.4702443360000004
-    },
     "source_sha256": "03666bd54e797f62cb477cca74f60e9f2559f4ec36b4dcb14a566d5b4abef68e"
   },
   {
@@ -7971,15 +6360,6 @@
         "source_name": "helperForProposition_4_5_2_target_conjunction_forces_unique_limit_log_two"
       }
     ],
-    "usage": {
-      "input_tokens": 20849077,
-      "cached_input_tokens": 19871744,
-      "output_tokens": 304635,
-      "reasoning_output_tokens": 204537,
-      "total_tokens": 21153712,
-      "responses": 319,
-      "estimated_usd": 1.685395448000001
-    },
     "source_sha256": "24830efa8ea96612111e28807a3f06ba72eb4d91ee4b52eb7c73b948ed72007c"
   },
   {
@@ -8000,15 +6380,6 @@
         "source_name": "inverse_contDiff_on"
       }
     ],
-    "usage": {
-      "input_tokens": 1306571,
-      "cached_input_tokens": 1185792,
-      "output_tokens": 26973,
-      "reasoning_output_tokens": 20923,
-      "total_tokens": 1333544,
-      "responses": 23,
-      "estimated_usd": 0.15920810399999996
-    },
     "source_sha256": "89da167120a6aa7fb8aa8252f1e27168bc77f58f32d9f174dc28ec549fa3d64e"
   },
   {
@@ -8029,15 +6400,6 @@
         "source_name": "norm_toLp_eq_sum_abs_rpow"
       }
     ],
-    "usage": {
-      "input_tokens": 5266298,
-      "cached_input_tokens": 4912128,
-      "output_tokens": 106148,
-      "reasoning_output_tokens": 73754,
-      "total_tokens": 5372446,
-      "responses": 107,
-      "estimated_usd": 0.551992056
-    },
     "source_sha256": "cf7d7a8eaf3069a66f781a7caa2f36f13a4957dd8442844bfac2dd82880d4691"
   },
   {
@@ -8058,15 +6420,6 @@
         "source_name": "helperForExample_5_1_2_base_periodic_trig_exp"
       }
     ],
-    "usage": {
-      "input_tokens": 1172909,
-      "cached_input_tokens": 1077248,
-      "output_tokens": 29999,
-      "reasoning_output_tokens": 23544,
-      "total_tokens": 1202908,
-      "responses": 20,
-      "estimated_usd": 0.146233736
-    },
     "source_sha256": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79"
   },
   {
@@ -8087,15 +6440,6 @@
         "source_name": "intervalIntegral_deriv_eq_sub"
       }
     ],
-    "usage": {
-      "input_tokens": 11574859,
-      "cached_input_tokens": 11048960,
-      "output_tokens": 176137,
-      "reasoning_output_tokens": 129235,
-      "total_tokens": 11750996,
-      "responses": 190,
-      "estimated_usd": 0.9389217200000004
-    },
     "source_sha256": "df505c3d5d90951392872b379a7739dca4058be76d3d6ca5532e99ece2446b65"
   },
   {
@@ -8122,15 +6466,6 @@
         "source_name": "extendedIndicator_eq_indicator_compl"
       }
     ],
-    "usage": {
-      "input_tokens": 4507478,
-      "cached_input_tokens": 4165632,
-      "output_tokens": 157991,
-      "reasoning_output_tokens": 130367,
-      "total_tokens": 4665469,
-      "responses": 119,
-      "estimated_usd": 0.6300844439999997
-    },
     "source_sha256": "b9c100a1484ff8d2338cbe8e1c862d6c634aa63e4a96dfcc85f87edcd8740f35"
   },
   {
@@ -8151,15 +6486,6 @@
         "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_assumedCanonicity"
       }
     ],
-    "usage": {
-      "input_tokens": 13705416,
-      "cached_input_tokens": 12947456,
-      "output_tokens": 297193,
-      "reasoning_output_tokens": 197907,
-      "total_tokens": 14002609,
-      "responses": 242,
-      "estimated_usd": 1.3735397720000002
-    },
     "source_sha256": "0c335455f9ec6df9decd8c0edd685c16d0060db3b77649efc3b80bc2df2eccb0"
   },
   {
@@ -8180,15 +6506,6 @@
         "source_name": "tendsto_example6_2_1_fn_zero"
       }
     ],
-    "usage": {
-      "input_tokens": 1097861,
-      "cached_input_tokens": 930816,
-      "output_tokens": 38733,
-      "reasoning_output_tokens": 30450,
-      "total_tokens": 1136594,
-      "responses": 29,
-      "estimated_usd": 0.20741899200000002
-    },
     "source_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2"
   },
   {
@@ -8233,15 +6550,6 @@
         "source_name": "is_differentiable_at_iff_exists_hasFDerivAt"
       }
     ],
-    "usage": {
-      "input_tokens": 714343,
-      "cached_input_tokens": 647168,
-      "output_tokens": 21639,
-      "reasoning_output_tokens": 14880,
-      "total_tokens": 735982,
-      "responses": 17,
-      "estimated_usd": 0.101418416
-    },
     "source_sha256": "61a17fed2fd05ac1d41cf13e9e9ad05d13334a078a3495a1f7fede8a67990722"
   },
   {
@@ -8262,15 +6570,6 @@
         "source_name": "helperForProposition_7_12_exists_strictSplitWitness_for_volumeOuterMeasure_of_exists_fixedIcc_strictSplitWitness"
       }
     ],
-    "usage": {
-      "input_tokens": 2222324,
-      "cached_input_tokens": 2086912,
-      "output_tokens": 57416,
-      "reasoning_output_tokens": 44792,
-      "total_tokens": 2279740,
-      "responses": 47,
-      "estimated_usd": 0.248967664
-    },
     "source_sha256": "242b21a7a7ac4269fe78691c147e59a4c01f65f5b2806db3679c614f8576670f"
   },
   {
@@ -8297,15 +6596,6 @@
         "source_name": "closedBall_eq_metric_closedBall"
       }
     ],
-    "usage": {
-      "input_tokens": 856931,
-      "cached_input_tokens": 790528,
-      "output_tokens": 16459,
-      "reasoning_output_tokens": 12850,
-      "total_tokens": 873390,
-      "responses": 17,
-      "estimated_usd": 0.09380641599999999
-    },
     "source_sha256": "1dd778f0828a6167caf899b8d6c80585b2c3c5079d42ff13cab705247c5a1a38"
   },
   {
@@ -8326,15 +6616,6 @@
         "source_name": "biconjugate_function_apply_le"
       }
     ],
-    "usage": {
-      "input_tokens": 1707250,
-      "cached_input_tokens": 1572864,
-      "output_tokens": 47110,
-      "reasoning_output_tokens": 39845,
-      "total_tokens": 1754360,
-      "responses": 37,
-      "estimated_usd": 0.216575568
-    },
     "source_sha256": "236d3dbcbfa28bfcfadd21e75a40576affdbebdb3de6e6bc44ff3344f5568184"
   },
   {
@@ -8355,15 +6636,6 @@
         "source_name": "helperForLemma_8_1_range_add_finite"
       }
     ],
-    "usage": {
-      "input_tokens": 792398,
-      "cached_input_tokens": 731136,
-      "output_tokens": 19263,
-      "reasoning_output_tokens": 14112,
-      "total_tokens": 811661,
-      "responses": 17,
-      "estimated_usd": 0.09465865200000001
-    },
     "source_sha256": "f069a598eee02369116852c6c0c1ec964c6a0fb735f39e1ad203d69d17c885f2"
   },
   {
@@ -8384,15 +6656,6 @@
         "source_name": "pow_two_pred_le_factorial"
       }
     ],
-    "usage": {
-      "input_tokens": 2929066,
-      "cached_input_tokens": 2742272,
-      "output_tokens": 50944,
-      "reasoning_output_tokens": 35432,
-      "total_tokens": 2980010,
-      "responses": 54,
-      "estimated_usd": 0.28448314399999997
-    },
     "source_sha256": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb"
   },
   {
@@ -8432,15 +6695,6 @@
         "source_name": "is_strongly_convex_function_add_of_is_convex_function"
       }
     ],
-    "usage": {
-      "input_tokens": 1322626,
-      "cached_input_tokens": 1245184,
-      "output_tokens": 28271,
-      "reasoning_output_tokens": 22231,
-      "total_tokens": 1350897,
-      "responses": 27,
-      "estimated_usd": 0.134482348
-    },
     "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592"
   },
   {
@@ -8461,15 +6715,6 @@
         "source_name": "oneOverNatSeqInUnitInterval_coe_succ_and_interior"
       }
     ],
-    "usage": {
-      "input_tokens": 3824331,
-      "cached_input_tokens": 3602816,
-      "output_tokens": 63978,
-      "reasoning_output_tokens": 48411,
-      "total_tokens": 3888309,
-      "responses": 67,
-      "estimated_usd": 0.352138292
-    },
     "source_sha256": "81c2a525892050c711d88522a307540d9037a9f2977ed4103f9cb806697994f7"
   },
   {
@@ -8490,15 +6735,6 @@
         "source_name": "cantor_real_uncountable"
       }
     ],
-    "usage": {
-      "input_tokens": 487025,
-      "cached_input_tokens": 436224,
-      "output_tokens": 20940,
-      "reasoning_output_tokens": 18111,
-      "total_tokens": 507965,
-      "responses": 12,
-      "estimated_usd": 0.084586788
-    },
     "source_sha256": "b80d04dcf28eff6d3d14606e93acf0ecad3d6fe6ac24f71afbc9f21be27e3817"
   },
   {
@@ -8549,15 +6785,6 @@
         "source_name": "prox_add_const"
       }
     ],
-    "usage": {
-      "input_tokens": 17774943,
-      "cached_input_tokens": 16937344,
-      "output_tokens": 268093,
-      "reasoning_output_tokens": 173213,
-      "total_tokens": 18043036,
-      "responses": 249,
-      "estimated_usd": 1.4562610480000004
-    },
     "source_sha256": "0be49b17e953e03ed0d93a2253d2a9bb1abf1c2013976e528caf04e69826af19"
   },
   {
@@ -8578,15 +6805,6 @@
         "source_name": "helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ"
       }
     ],
-    "usage": {
-      "input_tokens": 466047,
-      "cached_input_tokens": 410624,
-      "output_tokens": 13037,
-      "reasoning_output_tokens": 9394,
-      "total_tokens": 479084,
-      "responses": 13,
-      "estimated_usd": 0.071426168
-    },
     "source_sha256": "e89070217a56d79b95dc53dc7f552f18dc7f08f153ae8f335d28f4cf3eee7b36"
   },
   {
@@ -8631,15 +6849,6 @@
         "source_name": "limsup_liminf_def_via_tail_extrema"
       }
     ],
-    "usage": {
-      "input_tokens": 4058896,
-      "cached_input_tokens": 3864576,
-      "output_tokens": 67659,
-      "reasoning_output_tokens": 51514,
-      "total_tokens": 4126555,
-      "responses": 76,
-      "estimated_usd": 0.34723669199999996
-    },
     "source_sha256": "3d7216668656ced0f007d25cacc0d78a4fd0cf4602f8b5c31ba79e05ad102dda"
   },
   {
@@ -8685,15 +6894,6 @@
         "source_name": "extendedIndicator_isSymmetricSpectralFunction_of_isSymmetricSpectralSet"
       }
     ],
-    "usage": {
-      "input_tokens": 1524023,
-      "cached_input_tokens": 1381376,
-      "output_tokens": 43444,
-      "reasoning_output_tokens": 28490,
-      "total_tokens": 1567467,
-      "responses": 41,
-      "estimated_usd": 0.21055641200000003
-    },
     "source_sha256": "ba16dc1f80e20dace8c3d024a140327a47f6f49bd68ec1e21ab8c61020349d84"
   },
   {
@@ -8714,15 +6914,6 @@
         "source_name": "helperForExample_3_8_2_eval_witness"
       }
     ],
-    "usage": {
-      "input_tokens": 6824743,
-      "cached_input_tokens": 6394880,
-      "output_tokens": 124231,
-      "reasoning_output_tokens": 87149,
-      "total_tokens": 6948974,
-      "responses": 145,
-      "estimated_usd": 0.6703743200000002
-    },
     "source_sha256": "f25cced6c31d2ec2eaca5803179e144d41145c5f55f8cc20c284617eca665059"
   },
   {
@@ -8743,15 +6934,6 @@
         "source_name": "theorem_3_3_2_min_helper"
       }
     ],
-    "usage": {
-      "input_tokens": 560645,
-      "cached_input_tokens": 494592,
-      "output_tokens": 17546,
-      "reasoning_output_tokens": 12293,
-      "total_tokens": 578191,
-      "responses": 13,
-      "estimated_usd": 0.089217084
-    },
     "source_sha256": "a5307c7f81fd9629d6d09d6171ce79226c2a985739fb5a70c388e5a69adf56b9"
   },
   {
@@ -8832,15 +7014,6 @@
         "source_name": "incremental_projected_subgradient_method_component_mem"
       }
     ],
-    "usage": {
-      "input_tokens": 1595773,
-      "cached_input_tokens": 1499136,
-      "output_tokens": 21883,
-      "reasoning_output_tokens": 13406,
-      "total_tokens": 1617656,
-      "responses": 26,
-      "estimated_usd": 0.140089752
-    },
     "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50"
   },
   {
@@ -8861,15 +7034,6 @@
         "source_name": "helperForProposition_4_5_3_factorial_lower_bound_nat"
       }
     ],
-    "usage": {
-      "input_tokens": 6955854,
-      "cached_input_tokens": 6500352,
-      "output_tokens": 158591,
-      "reasoning_output_tokens": 107092,
-      "total_tokens": 7114445,
-      "responses": 144,
-      "estimated_usd": 0.7576492440000001
-    },
     "source_sha256": "86fa91c6367f8fa8955448b82f87f416d0bed28708a8df0cdc15aed22c09e91a"
   },
   {
@@ -8890,15 +7054,6 @@
         "source_name": "hasDerivAt_affine"
       }
     ],
-    "usage": {
-      "input_tokens": 505604,
-      "cached_input_tokens": 444416,
-      "output_tokens": 16617,
-      "reasoning_output_tokens": 13424,
-      "total_tokens": 522221,
-      "responses": 12,
-      "estimated_usd": 0.083062892
-    },
     "source_sha256": "b289af6a9233a071d50cc58eaf38ff5e6b9836d0ff6fee4cdbf899fe648eab30"
   },
   {
@@ -8919,15 +7074,6 @@
         "source_name": "positiveStepsizePrefixSum_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 477794,
-      "cached_input_tokens": 362240,
-      "output_tokens": 14216,
-      "reasoning_output_tokens": 9862,
-      "total_tokens": 492010,
-      "responses": 11,
-      "estimated_usd": 0.11238259999999999
-    },
     "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44"
   },
   {
@@ -8948,15 +7094,6 @@
         "source_name": "continuous_periodic_expTwoPiI"
       }
     ],
-    "usage": {
-      "input_tokens": 747066,
-      "cached_input_tokens": 694272,
-      "output_tokens": 16160,
-      "reasoning_output_tokens": 13143,
-      "total_tokens": 763226,
-      "responses": 18,
-      "estimated_usd": 0.08211482399999999
-    },
     "source_sha256": "244e91061511c82f51c476af7040bce5a10999c301059a84cfe11e21f2c2536d"
   },
   {
@@ -8977,15 +7114,6 @@
         "source_name": "log_satisfies_LogAxioms"
       }
     ],
-    "usage": {
-      "input_tokens": 5958666,
-      "cached_input_tokens": 5576704,
-      "output_tokens": 133659,
-      "reasoning_output_tokens": 89355,
-      "total_tokens": 6092325,
-      "responses": 122,
-      "estimated_usd": 0.6394272279999996
-    },
     "source_sha256": "44649b9d21be0f3dad5297f137dc92eb46dd40f3fadcef8ed1eea31210d54552"
   },
   {
@@ -9072,15 +7200,6 @@
         "source_name": "uses_proximal_gradient_backtracking_B1_rule"
       }
     ],
-    "usage": {
-      "input_tokens": 1809638,
-      "cached_input_tokens": 1640448,
-      "output_tokens": 54220,
-      "reasoning_output_tokens": 32808,
-      "total_tokens": 1863858,
-      "responses": 45,
-      "estimated_usd": 0.255110856
-    },
     "source_sha256": "eb8db075315c6d35d0a1c41194b1fbcd380f060b8b98712e0d6fb48324ae61ed"
   },
   {
@@ -9101,15 +7220,6 @@
         "source_name": "helperForProposition_6_10_gradientProduct_pointwiseIdentity"
       }
     ],
-    "usage": {
-      "input_tokens": 11131228,
-      "cached_input_tokens": 10532864,
-      "output_tokens": 228920,
-      "reasoning_output_tokens": 151435,
-      "total_tokens": 11360148,
-      "responses": 196,
-      "estimated_usd": 1.079904848
-    },
     "source_sha256": "e0ce917921375e1ffdaa7761d31637029907a4450bf1271d5a9842139c96e8f2"
   },
   {
@@ -9155,15 +7265,6 @@
         "source_name": "sequentialContinuous_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 430036,
-      "cached_input_tokens": 377856,
-      "output_tokens": 16783,
-      "reasoning_output_tokens": 13567,
-      "total_tokens": 446819,
-      "responses": 10,
-      "estimated_usd": 0.07598197200000001
-    },
     "source_sha256": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d"
   },
   {
@@ -9203,15 +7304,6 @@
         "source_name": "BlockProximalGradientAssumptions.toRandomizedBlockProximalGradientAssumptions"
       }
     ],
-    "usage": {
-      "input_tokens": 9358009,
-      "cached_input_tokens": 8782848,
-      "output_tokens": 207938,
-      "reasoning_output_tokens": 148803,
-      "total_tokens": 9565947,
-      "responses": 175,
-      "estimated_usd": 0.9845461560000001
-    },
     "source_sha256": "feaff81d92c16307a98bb207faba44bc6b3f29a31781e167fbfcc012255aa9be"
   },
   {
@@ -9239,15 +7331,6 @@
         "source_name": "lastCoordinateIndex"
       }
     ],
-    "usage": {
-      "input_tokens": 9052423,
-      "cached_input_tokens": 8491008,
-      "output_tokens": 199540,
-      "reasoning_output_tokens": 130933,
-      "total_tokens": 9251963,
-      "responses": 182,
-      "estimated_usd": 0.9524252759999997
-    },
     "source_sha256": "bcbef659b3e96fb6c5b4a6a77845f04c6ee3c3bb7a26f2b5b9e2fa40ac381345"
   },
   {
@@ -9280,15 +7363,6 @@
         "source_name": "metricBoundedSequence_of_isBounded_range"
       }
     ],
-    "usage": {
-      "input_tokens": 1753452,
-      "cached_input_tokens": 1654784,
-      "output_tokens": 39916,
-      "reasoning_output_tokens": 36117,
-      "total_tokens": 1793368,
-      "responses": 32,
-      "estimated_usd": 0.180559808
-    },
     "source_sha256": "7f4704980287b3cf947bbf8e568c17ebcb58f25071070454aad16c1fa249355e"
   },
   {
@@ -9309,15 +7383,6 @@
         "source_name": "dual_block_proximal_gradient_stepsize_parameter_lower_bound"
       }
     ],
-    "usage": {
-      "input_tokens": 1548833,
-      "cached_input_tokens": 1470464,
-      "output_tokens": 26456,
-      "reasoning_output_tokens": 18864,
-      "total_tokens": 1575289,
-      "responses": 29,
-      "estimated_usd": 0.13645662799999997
-    },
     "source_sha256": "aa0fd6ce6e24b22b0a260de5c792432091bde6eebf948412808bd3e5ec175e85"
   },
   {
@@ -9344,15 +7409,6 @@
         "source_name": "lebesgueIntegralNonnegSimple_constMul"
       }
     ],
-    "usage": {
-      "input_tokens": 858168,
-      "cached_input_tokens": 723328,
-      "output_tokens": 18114,
-      "reasoning_output_tokens": 12523,
-      "total_tokens": 876282,
-      "responses": 17,
-      "estimated_usd": 0.140773336
-    },
     "source_sha256": "03a380f7de2e0fe5fc6b91c70ae394c8738cbd1fdda5988b9cbb584056af22a3"
   },
   {
@@ -9373,15 +7429,6 @@
         "source_name": "functionGraphToSubtypeFun_mem"
       }
     ],
-    "usage": {
-      "input_tokens": 804609,
-      "cached_input_tokens": 732160,
-      "output_tokens": 19485,
-      "reasoning_output_tokens": 14624,
-      "total_tokens": 824094,
-      "responses": 18,
-      "estimated_usd": 0.10250416000000001
-    },
     "source_sha256": "2961a9426b3b65e29e4b4d638f7bd205f9b66cf1a0fdcb7cb2b94d7b54ed27bd"
   },
   {
@@ -9420,15 +7467,6 @@
         "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory_step"
       }
     ],
-    "usage": {
-      "input_tokens": 1194196,
-      "cached_input_tokens": 1035264,
-      "output_tokens": 46869,
-      "reasoning_output_tokens": 32000,
-      "total_tokens": 1241065,
-      "responses": 31,
-      "estimated_usd": 0.22047154800000002
-    },
     "source_sha256": "48eaafa6137a10d15218ffe2e0d4c7725e3eb774c9b6359b582abef6c039ccb9"
   },
   {
@@ -9467,15 +7505,6 @@
         "source_name": "isInteriorPoint_iff_mem_interior"
       }
     ],
-    "usage": {
-      "input_tokens": 723531,
-      "cached_input_tokens": 659456,
-      "output_tokens": 18879,
-      "reasoning_output_tokens": 14886,
-      "total_tokens": 742410,
-      "responses": 15,
-      "estimated_usd": 0.09417795199999998
-    },
     "source_sha256": "f6ba059d6f92a47a922ff217b699292b9ecf2bf0f290d02a3c066a42dbe334e1"
   },
   {
@@ -9502,15 +7531,6 @@
         "source_name": "decimalPrefix_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 741442,
-      "cached_input_tokens": 685056,
-      "output_tokens": 21796,
-      "reasoning_output_tokens": 17432,
-      "total_tokens": 763238,
-      "responses": 17,
-      "estimated_usd": 0.09544207200000002
-    },
     "source_sha256": "4a345c5fb5c15fd21cda41c3cd23154527627a38a9956c6dd6f850c49a240a2b"
   },
   {
@@ -9537,15 +7557,6 @@
         "source_name": "IsAlternatingMinimizationCompositeModel.instIsProperExtendedRealFunctionOfIsAlternatingMinimizationCompositeModel"
       }
     ],
-    "usage": {
-      "input_tokens": 4577595,
-      "cached_input_tokens": 4284416,
-      "output_tokens": 105924,
-      "reasoning_output_tokens": 83993,
-      "total_tokens": 4683519,
-      "responses": 100,
-      "estimated_usd": 0.49748481199999983
-    },
     "source_sha256": "f81d2240196bc89dece95fe78b4dafbf9a719d99bae886f8f71a519b9a8a9984"
   },
   {
@@ -9566,15 +7577,6 @@
         "source_name": "cocountable_isOpen_inter"
       }
     ],
-    "usage": {
-      "input_tokens": 547129,
-      "cached_input_tokens": 485376,
-      "output_tokens": 16995,
-      "reasoning_output_tokens": 9813,
-      "total_tokens": 564124,
-      "responses": 13,
-      "estimated_usd": 0.08508535200000002
-    },
     "source_sha256": "5943260995bcaa0322589e1757078c280d12a82c1f143031fdd420e50098c002"
   },
   {
@@ -9595,15 +7597,6 @@
         "source_name": "example_242_one_div_nat_cauchy"
       }
     ],
-    "usage": {
-      "input_tokens": 3186402,
-      "cached_input_tokens": 2981888,
-      "output_tokens": 81279,
-      "reasoning_output_tokens": 63509,
-      "total_tokens": 3267681,
-      "responses": 60,
-      "estimated_usd": 0.361513196
-    },
     "source_sha256": "f4778433a0c58160029a2b8e1ca48ad1058a168af9016b5593620b1f35f66f02"
   },
   {
@@ -9624,15 +7617,6 @@
         "source_name": "ad_lpmm_l1_residual_alpha_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 5304333,
-      "cached_input_tokens": 4950016,
-      "output_tokens": 133621,
-      "reasoning_output_tokens": 93380,
-      "total_tokens": 5437954,
-      "responses": 105,
-      "estimated_usd": 0.607319152
-    },
     "source_sha256": "dc3c2a3ccf416a43735d9349498a56a1232a81fa93533f199f5c5fc1eb0a6eb8"
   },
   {
@@ -9653,15 +7637,6 @@
         "source_name": "helperForProp_3_1_continuousAt_iff_punctured"
       }
     ],
-    "usage": {
-      "input_tokens": 2844005,
-      "cached_input_tokens": 2596864,
-      "output_tokens": 95403,
-      "reasoning_output_tokens": 77848,
-      "total_tokens": 2939408,
-      "responses": 64,
-      "estimated_usd": 0.40914200799999983
-    },
     "source_sha256": "8888b422e479a5a2c044c89c7da51633ef181504215540a5a1c7e0edcbbe0085"
   },
   {
@@ -9682,15 +7657,6 @@
         "source_name": "abs_sq_sub_sq_le_two_abs_sub"
       }
     ],
-    "usage": {
-      "input_tokens": 556306,
-      "cached_input_tokens": 504832,
-      "output_tokens": 13452,
-      "reasoning_output_tokens": 9697,
-      "total_tokens": 569758,
-      "responses": 13,
-      "estimated_usd": 0.071714104
-    },
     "source_sha256": "69c374d4cca8d0e854c6f9486ad4356d76945a1e18997ff218a3b5997db84185"
   },
   {
@@ -9711,15 +7677,6 @@
         "source_name": "mem_nonnegativeOrthant_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 4375934,
-      "cached_input_tokens": 4061184,
-      "output_tokens": 94320,
-      "reasoning_output_tokens": 66987,
-      "total_tokens": 4470254,
-      "responses": 92,
-      "estimated_usd": 0.48383464800000003
-    },
     "source_sha256": "da945a03ebdcc8a36199ef835f55ac1a251a6725e7a81835137288a67a37f09e"
   },
   {
@@ -9740,15 +7697,6 @@
         "source_name": "complexNumbers_exists_real_imag"
       }
     ],
-    "usage": {
-      "input_tokens": 4625326,
-      "cached_input_tokens": 4269056,
-      "output_tokens": 111134,
-      "reasoning_output_tokens": 72264,
-      "total_tokens": 4736460,
-      "responses": 95,
-      "estimated_usd": 0.5491027519999999
-    },
     "source_sha256": "3cfa3b4d0a6e9d882c73f74388be291e98a78df20f6742a00fb22e9ae204a714"
   },
   {
@@ -9781,15 +7729,6 @@
         "source_name": "RelativeMinOn"
       }
     ],
-    "usage": {
-      "input_tokens": 1227546,
-      "cached_input_tokens": 1138688,
-      "output_tokens": 23367,
-      "reasoning_output_tokens": 18267,
-      "total_tokens": 1250913,
-      "responses": 24,
-      "estimated_usd": 0.12996407599999998
-    },
     "source_sha256": "2563ce198c38c9f41db8792463ac8677725d714c3d74bef090e75b235e4da6bf"
   },
   {
@@ -9810,15 +7749,6 @@
         "source_name": "continuousOn_effective_domain_iff_subtype_seq_tendsto"
       }
     ],
-    "usage": {
-      "input_tokens": 236040,
-      "cached_input_tokens": 186368,
-      "output_tokens": 12263,
-      "reasoning_output_tokens": 10005,
-      "total_tokens": 248303,
-      "responses": 7,
-      "estimated_usd": 0.061164355999999996
-    },
     "source_sha256": "5a61b83d1ce7e0108b9bdf174a17fb6626295932207a968d669d78cb64da0409"
   },
   {
@@ -9839,15 +7769,6 @@
         "source_name": "helperForLemma_5_2_5d_star_swap"
       }
     ],
-    "usage": {
-      "input_tokens": 627401,
-      "cached_input_tokens": 498048,
-      "output_tokens": 16456,
-      "reasoning_output_tokens": 13103,
-      "total_tokens": 643857,
-      "responses": 15,
-      "estimated_usd": 0.12891291600000002
-    },
     "source_sha256": "15818676e6b3108cf2a0191ac1bf795d64beafc9706c42193e4e6948f97e940e"
   },
   {
@@ -9868,15 +7789,6 @@
         "source_name": "integrableOn_Icc_one_div_rpow"
       }
     ],
-    "usage": {
-      "input_tokens": 6703956,
-      "cached_input_tokens": 6300672,
-      "output_tokens": 117848,
-      "reasoning_output_tokens": 85726,
-      "total_tokens": 6821804,
-      "responses": 131,
-      "estimated_usd": 0.6381212639999997
-    },
     "source_sha256": "182bdb27286c32ec23e8099db83c80614719e0a06ff8743a7e1bd19a76f86067"
   },
   {
@@ -9915,15 +7827,6 @@
         "source_name": "affine_constrained_dual_problem_value_eq_sSup_image_effective_domain"
       }
     ],
-    "usage": {
-      "input_tokens": 6878189,
-      "cached_input_tokens": 6393856,
-      "output_tokens": 203933,
-      "reasoning_output_tokens": 151552,
-      "total_tokens": 7082122,
-      "responses": 150,
-      "estimated_usd": 0.8641119520000001
-    },
     "source_sha256": "b919043bb5f64f1ada6f897ac5e4facea8868c6f1e874ebf996624ec411a554c"
   },
   {
@@ -9951,15 +7854,6 @@
         "source_name": "IsTwiceContinuouslyDifferentiableOn"
       }
     ],
-    "usage": {
-      "input_tokens": 7574881,
-      "cached_input_tokens": 7001088,
-      "output_tokens": 205411,
-      "reasoning_output_tokens": 129724,
-      "total_tokens": 7780292,
-      "responses": 150,
-      "estimated_usd": 0.9394410960000001
-    },
     "source_sha256": "a314680ca448f2ec094e5aaae42e6678188610d91ce5469c15f2b4672e0e5995"
   },
   {
@@ -9980,15 +7874,6 @@
         "source_name": "tendsto_sin_nat_mul_zero"
       }
     ],
-    "usage": {
-      "input_tokens": 541896,
-      "cached_input_tokens": 477056,
-      "output_tokens": 12476,
-      "reasoning_output_tokens": 7429,
-      "total_tokens": 554372,
-      "responses": 13,
-      "estimated_usd": 0.077992112
-    },
     "source_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980"
   },
   {
@@ -10015,15 +7900,6 @@
         "source_name": "conjugate_function_extendedIndicator_apply_eq_support_function"
       }
     ],
-    "usage": {
-      "input_tokens": 723684,
-      "cached_input_tokens": 652288,
-      "output_tokens": 17992,
-      "reasoning_output_tokens": 13870,
-      "total_tokens": 741676,
-      "responses": 14,
-      "estimated_usd": 0.09709585600000002
-    },
     "source_sha256": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39"
   },
   {
@@ -10044,15 +7920,6 @@
         "source_name": "continuous_preimage_borel_nullMeasurable"
       }
     ],
-    "usage": {
-      "input_tokens": 8300616,
-      "cached_input_tokens": 7896064,
-      "output_tokens": 125379,
-      "reasoning_output_tokens": 86100,
-      "total_tokens": 8425995,
-      "responses": 153,
-      "estimated_usd": 0.6889681479999998
-    },
     "source_sha256": "b8cbee6ae7b330bc72e9e3828a7e39883ba6bcac448a26d427a2f91f34cf547b"
   },
   {
@@ -10085,15 +7952,6 @@
         "source_name": "metricCauchySequence_iff_cauchySeq"
       }
     ],
-    "usage": {
-      "input_tokens": 765913,
-      "cached_input_tokens": 707584,
-      "output_tokens": 19576,
-      "reasoning_output_tokens": 15578,
-      "total_tokens": 785489,
-      "responses": 17,
-      "estimated_usd": 0.09282446800000001
-    },
     "source_sha256": "033bf07b3aaccd678986e10df5e14459b9aa764e930a5c86c278bbbdbb77f5eb"
   },
   {
@@ -10114,15 +7972,6 @@
         "source_name": "real_slope_mem_euclideanSubdifferential_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 1551990,
-      "cached_input_tokens": 1453056,
-      "output_tokens": 36079,
-      "reasoning_output_tokens": 28411,
-      "total_tokens": 1588069,
-      "responses": 26,
-      "estimated_usd": 0.168700092
-    },
     "source_sha256": "1eedeb6af6e10d29b0ef8cd8c86f8dd0e7ca0895c524909d90dea07496dc23a3"
   },
   {
@@ -10143,15 +7992,6 @@
         "source_name": "helperForProposition_8_3_1_setLIntegral_eq_zero_iff_aeOn"
       }
     ],
-    "usage": {
-      "input_tokens": 1643023,
-      "cached_input_tokens": 1509376,
-      "output_tokens": 47315,
-      "reasoning_output_tokens": 32554,
-      "total_tokens": 1690338,
-      "responses": 38,
-      "estimated_usd": 0.21509699200000001
-    },
     "source_sha256": "d7a13e210eb87218af179a7f813d95ce857a62c9642f7c375d5e2abe512bdc5e"
   },
   {
@@ -10178,15 +8018,6 @@
         "source_name": "symmetricRelationOn_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 590340,
-      "cached_input_tokens": 530432,
-      "output_tokens": 17428,
-      "reasoning_output_tokens": 12812,
-      "total_tokens": 607768,
-      "responses": 15,
-      "estimated_usd": 0.085716224
-    },
     "source_sha256": "b6715b097555c7098980cc59b64f105724c0dc2ae85ad2137ece3e0428d32349"
   },
   {
@@ -10207,15 +8038,6 @@
         "source_name": "scaled_function_proper_of_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 2753189,
-      "cached_input_tokens": 2505728,
-      "output_tokens": 68343,
-      "reasoning_output_tokens": 46072,
-      "total_tokens": 2821532,
-      "responses": 59,
-      "estimated_usd": 0.35376941600000006
-    },
     "source_sha256": "393b560d36d905d9e18530523863a35a28c0f69e63735ffd4465152c6614985c"
   },
   {
@@ -10236,15 +8058,6 @@
         "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq"
       }
     ],
-    "usage": {
-      "input_tokens": 1234409,
-      "cached_input_tokens": 1138688,
-      "output_tokens": 39254,
-      "reasoning_output_tokens": 33227,
-      "total_tokens": 1273663,
-      "responses": 30,
-      "estimated_usd": 0.16594991599999998
-    },
     "source_sha256": "4e711116ac126eea970d3ec91649b069de137261cf6010f6bf339b0271a66ad3"
   },
   {
@@ -10295,15 +8108,6 @@
         "source_name": "OrderedSet.infimum_spec"
       }
     ],
-    "usage": {
-      "input_tokens": 2559902,
-      "cached_input_tokens": 2420736,
-      "output_tokens": 45878,
-      "reasoning_output_tokens": 30131,
-      "total_tokens": 2605780,
-      "responses": 37,
-      "estimated_usd": 0.23594419199999994
-    },
     "source_sha256": "78fa0683bd451124738bd08de78e74256438ed4e1e60dff63aa06964cb7cb090"
   },
   {
@@ -10342,15 +8146,6 @@
         "source_name": "singular_value_function_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 3435535,
-      "cached_input_tokens": 3176448,
-      "output_tokens": 95741,
-      "reasoning_output_tokens": 62951,
-      "total_tokens": 3531276,
-      "responses": 82,
-      "estimated_usd": 0.4304464559999998
-    },
     "source_sha256": "e47bbf286c0e3565da5e0aeb7ae53a2d1fe77cdca4b409e769f15e1ad896d6d2"
   },
   {
@@ -10377,15 +8172,6 @@
         "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt"
       }
     ],
-    "usage": {
-      "input_tokens": 631574,
-      "cached_input_tokens": 517120,
-      "output_tokens": 29686,
-      "reasoning_output_tokens": 22550,
-      "total_tokens": 661260,
-      "responses": 13,
-      "estimated_usd": 0.14569456000000003
-    },
     "source_sha256": "a22c22ca78a35866d0b8aabccd1b3b36ae2489fa60d2131f7afb68634e4fc876"
   },
   {
@@ -10406,15 +8192,6 @@
         "source_name": "seriesConvergesTo_iff_hasSum_shift"
       }
     ],
-    "usage": {
-      "input_tokens": 1320158,
-      "cached_input_tokens": 1244160,
-      "output_tokens": 24193,
-      "reasoning_output_tokens": 17469,
-      "total_tokens": 1344351,
-      "responses": 26,
-      "estimated_usd": 0.12543234
-    },
     "source_sha256": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f"
   },
   {
@@ -10507,15 +8284,6 @@
         "source_name": "dual_projected_subgradient_primal_iterate_isMinOn"
       }
     ],
-    "usage": {
-      "input_tokens": 4591898,
-      "cached_input_tokens": 4237312,
-      "output_tokens": 123336,
-      "reasoning_output_tokens": 81711,
-      "total_tokens": 4715234,
-      "responses": 99,
-      "estimated_usd": 0.5714529039999998
-    },
     "source_sha256": "f7071563f5ce5ed762d6d5e2fee7bdcf6cf162205836f9d23424884f00f3b0a5"
   },
   {
@@ -10536,15 +8304,6 @@
         "source_name": "helperForExample_3_2_4_abs_lt_one_of_nonneg_of_lt_one"
       }
     ],
-    "usage": {
-      "input_tokens": 645326,
-      "cached_input_tokens": 594944,
-      "output_tokens": 15504,
-      "reasoning_output_tokens": 11366,
-      "total_tokens": 660830,
-      "responses": 15,
-      "estimated_usd": 0.077038808
-    },
     "source_sha256": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c"
   },
   {
@@ -10565,15 +8324,6 @@
         "source_name": "book_clusterPoint_atBot_iff_not_bddBelow"
       }
     ],
-    "usage": {
-      "input_tokens": 640398,
-      "cached_input_tokens": 583680,
-      "output_tokens": 13181,
-      "reasoning_output_tokens": 8851,
-      "total_tokens": 653579,
-      "responses": 14,
-      "estimated_usd": 0.07637321999999999
-    },
     "source_sha256": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d"
   },
   {
@@ -10655,15 +8405,6 @@
         "source_name": "fixed_iteration_objective_uniform_step_value"
       }
     ],
-    "usage": {
-      "input_tokens": 2555687,
-      "cached_input_tokens": 2283520,
-      "output_tokens": 76196,
-      "reasoning_output_tokens": 51963,
-      "total_tokens": 2631883,
-      "responses": 60,
-      "estimated_usd": 0.3807357399999999
-    },
     "source_sha256": "7fa0f302e150547aa4fed287cdcda41ab5808742d06cc831520b1c7ff7af810f"
   },
   {
@@ -10684,15 +8425,6 @@
         "source_name": "complex_trigonometric_function_definitions"
       }
     ],
-    "usage": {
-      "input_tokens": 7004258,
-      "cached_input_tokens": 6609920,
-      "output_tokens": 134406,
-      "reasoning_output_tokens": 99437,
-      "total_tokens": 7138664,
-      "responses": 129,
-      "estimated_usd": 0.6718052000000001
-    },
     "source_sha256": "97025d47f74bd78ba5c543369652d48e485661e6b56679ebd5be2cf22052822f"
   },
   {
@@ -10763,15 +8495,6 @@
         "source_name": "iteratedDerivWithin_eq_iteratedDeriv_Icc"
       }
     ],
-    "usage": {
-      "input_tokens": 1023164,
-      "cached_input_tokens": 949248,
-      "output_tokens": 17671,
-      "reasoning_output_tokens": 13548,
-      "total_tokens": 1040835,
-      "responses": 22,
-      "estimated_usd": 0.104656596
-    },
     "source_sha256": "2bfb520627862601ce1a1e0c151efd8b148b0cecd39946c0f2654f9cd58ce465"
   },
   {
@@ -10852,15 +8575,6 @@
         "source_name": "uses_proximal_gradient_backtracking_B2_rule_accepts"
       }
     ],
-    "usage": {
-      "input_tokens": 1938054,
-      "cached_input_tokens": 1789952,
-      "output_tokens": 48261,
-      "reasoning_output_tokens": 33666,
-      "total_tokens": 1986315,
-      "responses": 43,
-      "estimated_usd": 0.232683044
-    },
     "source_sha256": "cf617e42b326cd2ae0888a4ff5543a81b0b88263fbf600daa3c096270c58a5a0"
   },
   {
@@ -10887,15 +8601,6 @@
         "source_name": "fourierCharacter"
       }
     ],
-    "usage": {
-      "input_tokens": 1809001,
-      "cached_input_tokens": 1686528,
-      "output_tokens": 37456,
-      "reasoning_output_tokens": 27074,
-      "total_tokens": 1846457,
-      "responses": 35,
-      "estimated_usd": 0.192098676
-    },
     "source_sha256": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944"
   },
   {
@@ -10928,15 +8633,6 @@
         "source_name": "realRationals"
       }
     ],
-    "usage": {
-      "input_tokens": 357825,
-      "cached_input_tokens": 311296,
-      "output_tokens": 15883,
-      "reasoning_output_tokens": 12343,
-      "total_tokens": 373708,
-      "responses": 9,
-      "estimated_usd": 0.06900599199999999
-    },
     "source_sha256": "95a7d65344983d55b10f9dc5c9ef9f4220a9781126d973fe1eba9cce7cb03c31"
   },
   {
@@ -10969,15 +8665,6 @@
         "source_name": "currentFromSingletonTuple"
       }
     ],
-    "usage": {
-      "input_tokens": 24018216,
-      "cached_input_tokens": 23147008,
-      "output_tokens": 348577,
-      "reasoning_output_tokens": 282157,
-      "total_tokens": 24366793,
-      "responses": 276,
-      "estimated_usd": 1.774413916
-    },
     "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e"
   },
   {
@@ -11017,15 +8704,6 @@
         "source_name": "definition_6_13"
       }
     ],
-    "usage": {
-      "input_tokens": 16760426,
-      "cached_input_tokens": 16000000,
-      "output_tokens": 271037,
-      "reasoning_output_tokens": 201882,
-      "total_tokens": 17031463,
-      "responses": 276,
-      "estimated_usd": 1.3905344199999998
-    },
     "source_sha256": "4d441c476b9661af60fc1bea709b74deb2dd2f95596da2f660cd98046f71dc22"
   },
   {
@@ -11077,15 +8755,6 @@
         "source_name": "example6_2_1_limit_not_continuous"
       }
     ],
-    "usage": {
-      "input_tokens": 1805058,
-      "cached_input_tokens": 1671168,
-      "output_tokens": 58599,
-      "reasoning_output_tokens": 46187,
-      "total_tokens": 1863657,
-      "responses": 38,
-      "estimated_usd": 0.24115911599999998
-    },
     "source_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2"
   },
   {
@@ -11106,15 +8775,6 @@
         "source_name": "mem_dual_primal_x_argmax_duplication_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 1403199,
-      "cached_input_tokens": 1278976,
-      "output_tokens": 40197,
-      "reasoning_output_tokens": 28881,
-      "total_tokens": 1443396,
-      "responses": 30,
-      "estimated_usd": 0.189714712
-    },
     "source_sha256": "8505ca8e2b16b471b5bc86d9cb0cb1b532d06eb5056fedb4ddf0e596915d0f24"
   },
   {
@@ -11237,15 +8897,6 @@
         "source_name": "helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_coordinateHypothesis"
       }
     ],
-    "usage": {
-      "input_tokens": 12428085,
-      "cached_input_tokens": 11909120,
-      "output_tokens": 188842,
-      "reasoning_output_tokens": 120861,
-      "total_tokens": 12616927,
-      "responses": 193,
-      "estimated_usd": 0.9784247000000003
-    },
     "source_sha256": "3daf33ab1b04e0be5f820e0ce22e20df3f58f577e58474950fc68a6675b571af"
   },
   {
@@ -11266,15 +8917,6 @@
         "source_name": "continuousAt_iff_tendsto_seq"
       }
     ],
-    "usage": {
-      "input_tokens": 3431449,
-      "cached_input_tokens": 3198976,
-      "output_tokens": 92423,
-      "reasoning_output_tokens": 65109,
-      "total_tokens": 3523872,
-      "responses": 75,
-      "estimated_usd": 0.4068071919999999
-    },
     "source_sha256": "c20ef3d99f318802b6a36c19adc9bb7ef31229aaa26c4e614aaf8fb136a123f3"
   },
   {
@@ -11301,15 +8943,6 @@
         "source_name": "generalized_conditional_gradient_optimal_value_eq_sInf"
       }
     ],
-    "usage": {
-      "input_tokens": 4152427,
-      "cached_input_tokens": 3820544,
-      "output_tokens": 125347,
-      "reasoning_output_tokens": 93141,
-      "total_tokens": 4277774,
-      "responses": 101,
-      "estimated_usd": 0.5512818079999999
-    },
     "source_sha256": "2feb6fa8323c930e1538822bc034bf7ad65b6f6ebe968f3a4c3b533448cdc5a1"
   },
   {
@@ -11330,15 +8963,6 @@
         "source_name": "helperForTheorem_8_3_rat_mem_complement"
       }
     ],
-    "usage": {
-      "input_tokens": 1112106,
-      "cached_input_tokens": 978176,
-      "output_tokens": 22850,
-      "reasoning_output_tokens": 12248,
-      "total_tokens": 1134956,
-      "responses": 23,
-      "estimated_usd": 0.155156672
-    },
     "source_sha256": "cb6fe3cb2525ed3e649d24efa6e4ac87b4ee2122db5ccebfb7fbd172e4ac0ed7"
   },
   {
@@ -11359,15 +8983,6 @@
         "source_name": "infiniteElementCollection_iff_setInfinite"
       }
     ],
-    "usage": {
-      "input_tokens": 1481949,
-      "cached_input_tokens": 1406976,
-      "output_tokens": 24585,
-      "reasoning_output_tokens": 15447,
-      "total_tokens": 1506534,
-      "responses": 29,
-      "estimated_usd": 0.129113952
-    },
     "source_sha256": "5080caa342d2b7100a3135895c7492163d3cfbb8907aa66176d22873c7633e91"
   },
   {
@@ -11388,15 +9003,6 @@
         "source_name": "ereal_coe_finset_sum_aux"
       }
     ],
-    "usage": {
-      "input_tokens": 2559007,
-      "cached_input_tokens": 2363392,
-      "output_tokens": 67951,
-      "reasoning_output_tokens": 46090,
-      "total_tokens": 2626958,
-      "responses": 64,
-      "estimated_usd": 0.315643504
-    },
     "source_sha256": "2ff31b58973f799e62d4c03945474836f67ff1441b5d8c434295e25e58bf23ca"
   },
   {
@@ -11417,15 +9023,6 @@
         "source_name": "isLimitPointSeqFrom_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 617243,
-      "cached_input_tokens": 561152,
-      "output_tokens": 20559,
-      "reasoning_output_tokens": 16825,
-      "total_tokens": 637802,
-      "responses": 14,
-      "estimated_usd": 0.09007222399999999
-    },
     "source_sha256": "e8dd357d3c9d7cb0bb86cfdb7df49a0068f66f2758d90369f8562a7b9a10541f"
   },
   {
@@ -11446,15 +9043,6 @@
         "source_name": "real_le_zero_of_le_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 1069434,
-      "cached_input_tokens": 1006592,
-      "output_tokens": 22421,
-      "reasoning_output_tokens": 14040,
-      "total_tokens": 1091855,
-      "responses": 25,
-      "estimated_usd": 0.10801432400000002
-    },
     "source_sha256": "6cf5f40c43ee9e68e0801ca4ce5aae974881cb1f9704a9992dd6a91bf6671d75"
   },
   {
@@ -11583,15 +9171,6 @@
         "source_name": "ad_lpmm_basis_pursuit_trajectory"
       }
     ],
-    "usage": {
-      "input_tokens": 464948,
-      "cached_input_tokens": 409600,
-      "output_tokens": 16572,
-      "reasoning_output_tokens": 10486,
-      "total_tokens": 481520,
-      "responses": 11,
-      "estimated_usd": 0.07835344
-    },
     "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b"
   },
   {
@@ -11612,15 +9191,6 @@
         "source_name": "helperForTheorem_2_4_continuousAt_const_mul"
       }
     ],
-    "usage": {
-      "input_tokens": 469329,
-      "cached_input_tokens": 409600,
-      "output_tokens": 16724,
-      "reasoning_output_tokens": 13953,
-      "total_tokens": 486053,
-      "responses": 12,
-      "estimated_usd": 0.08154586
-    },
     "source_sha256": "e81b6fd332874938946be030e082635c7364d77df8add902da91e0e1ec1ab6a1"
   },
   {
@@ -11641,15 +9211,6 @@
         "source_name": "rpow_inv_natCast_le_pow"
       }
     ],
-    "usage": {
-      "input_tokens": 1031382,
-      "cached_input_tokens": 961536,
-      "output_tokens": 21670,
-      "reasoning_output_tokens": 17543,
-      "total_tokens": 1053052,
-      "responses": 21,
-      "estimated_usd": 0.11015875200000003
-    },
     "source_sha256": "333f4bd831c8214206d018bc54ced17871cb781420170678eb262f4f5a04b951"
   },
   {
@@ -11676,15 +9237,6 @@
         "source_name": "mem_positiveOrthant_iff"
       }
     ],
-    "usage": {
-      "input_tokens": 6044288,
-      "cached_input_tokens": 5627904,
-      "output_tokens": 147635,
-      "reasoning_output_tokens": 105239,
-      "total_tokens": 6191923,
-      "responses": 151,
-      "estimated_usd": 0.6909446279999998
-    },
     "source_sha256": "5828e14640a15b5ea70069d0f7c0d902d53775d0a8982aae5b8759014c1aaec6"
   },
   {
@@ -11705,15 +9257,6 @@
         "source_name": "uniformLimit_continuous"
       }
     ],
-    "usage": {
-      "input_tokens": 1088174,
-      "cached_input_tokens": 1022976,
-      "output_tokens": 21195,
-      "reasoning_output_tokens": 16083,
-      "total_tokens": 1109369,
-      "responses": 24,
-      "estimated_usd": 0.107502252
-    },
     "source_sha256": "3dcec1fa4a8bf6e2594c4bc33410c6c5068c21c401c9597f5e08c0624a95fe36"
   },
   {
@@ -11734,15 +9277,6 @@
         "source_name": "strictlyIncreasingOn_iff_strictMonoOn_real"
       }
     ],
-    "usage": {
-      "input_tokens": 1574310,
-      "cached_input_tokens": 1478656,
-      "output_tokens": 35679,
-      "reasoning_output_tokens": 24752,
-      "total_tokens": 1609989,
-      "responses": 37,
-      "estimated_usd": 0.16630649200000006
-    },
     "source_sha256": "7c7b9603db946f9cd0a874c3ca8c101ac9df0907e12792cb365020df27b3e175"
   },
   {
@@ -11782,15 +9316,6 @@
         "source_name": "instFactTendstoTopCocompact"
       }
     ],
-    "usage": {
-      "input_tokens": 3936920,
-      "cached_input_tokens": 3668992,
-      "output_tokens": 98812,
-      "reasoning_output_tokens": 61571,
-      "total_tokens": 4035732,
-      "responses": 84,
-      "estimated_usd": 0.4531980639999999
-    },
     "source_sha256": "b420d9eb86dcaa729a287ea1e5e3a9896ed86db63c4a341f53cc3a72f4935aa4"
   },
   {
@@ -11835,15 +9360,6 @@
         "source_name": "helperForProposition_4_7_11_not_firstPositiveSineZero_eq_four_mul_tsum_alternating_inv_odd"
       }
     ],
-    "usage": {
-      "input_tokens": 4244159,
-      "cached_input_tokens": 3990528,
-      "output_tokens": 72095,
-      "reasoning_output_tokens": 51165,
-      "total_tokens": 4316254,
-      "responses": 83,
-      "estimated_usd": 0.397936176
-    },
     "source_sha256": "77a05fba7722de75954632ae406d414b6b28a08b2293fb03378660945d861c2b"
   },
   {
@@ -11864,15 +9380,6 @@
         "source_name": "exists_Ioo_subset_of_mem"
       }
     ],
-    "usage": {
-      "input_tokens": 3007760,
-      "cached_input_tokens": 2817024,
-      "output_tokens": 56844,
-      "reasoning_output_tokens": 41661,
-      "total_tokens": 3064604,
-      "responses": 50,
-      "estimated_usd": 0.300411408
-    },
     "source_sha256": "89da167120a6aa7fb8aa8252f1e27168bc77f58f32d9f174dc28ec549fa3d64e"
   },
   {
@@ -11960,15 +9467,6 @@
         "source_name": "card_image_eq_card_of_strictMono"
       }
     ],
-    "usage": {
-      "input_tokens": 7538896,
-      "cached_input_tokens": 7033856,
-      "output_tokens": 175804,
-      "reasoning_output_tokens": 111931,
-      "total_tokens": 7714700,
-      "responses": 150,
-      "estimated_usd": 0.8361631519999999
-    },
     "source_sha256": "7eb3673602bb9d2b98dcd745e21cb785168374cb12c62238103fa771714a498b"
   },
   {
@@ -11989,15 +9487,6 @@
         "source_name": "helperForTheorem_5_4_1_span_element_has_finsupp_expansion"
       }
     ],
-    "usage": {
-      "input_tokens": 763650,
-      "cached_input_tokens": 646144,
-      "output_tokens": 19628,
-      "reasoning_output_tokens": 14151,
-      "total_tokens": 783278,
-      "responses": 16,
-      "estimated_usd": 0.13063256800000003
-    },
     "source_sha256": "8c80c63c026b8a1b7827feb4ead6f7db95c5d42ff76e485f5f3d14788c544d0c"
   },
   {
@@ -12018,15 +9507,6 @@
         "source_name": "intervalPartition_refine_with_point"
       }
     ],
-    "usage": {
-      "input_tokens": 1471590,
-      "cached_input_tokens": 1345536,
-      "output_tokens": 41285,
-      "reasoning_output_tokens": 34505,
-      "total_tokens": 1512875,
-      "responses": 30,
-      "estimated_usd": 0.19454173199999997
-    },
     "source_sha256": "421be30faa5cc8478c8525b1aa19b48cba049e3874930cf9ee0066f4965870e5"
   },
   {
@@ -12047,15 +9527,6 @@
         "source_name": "powerAbsoluteObjective_le_conjugateValue"
       }
     ],
-    "usage": {
-      "input_tokens": 1734596,
-      "cached_input_tokens": 1615872,
-      "output_tokens": 34701,
-      "reasoning_output_tokens": 28250,
-      "total_tokens": 1769297,
-      "responses": 36,
-      "estimated_usd": 0.18261500400000003
-    },
     "source_sha256": "f5fe356f711d851d7c859d9c585b963512215cc227ed028af09212f00315a030"
   },
   {
@@ -12076,15 +9547,6 @@
         "source_name": "origin_mem_ball_origin_of_pos"
       }
     ],
-    "usage": {
-      "input_tokens": 1664363,
-      "cached_input_tokens": 1520640,
-      "output_tokens": 40483,
-      "reasoning_output_tokens": 28303,
-      "total_tokens": 1704846,
-      "responses": 40,
-      "estimated_usd": 0.20846760000000006
-    },
     "source_sha256": "bdf277b6197b37fb19dd2d87a58d5a9ec5ea8abf70b34e3b2f8a63a7e244031e"
   },
   {
@@ -12105,15 +9567,6 @@
         "source_name": "picard_existence_uniqueness"
       }
     ],
-    "usage": {
-      "input_tokens": 791879,
-      "cached_input_tokens": 724992,
-      "output_tokens": 20592,
-      "reasoning_output_tokens": 16824,
-      "total_tokens": 812471,
-      "responses": 16,
-      "estimated_usd": 0.100867404
-    },
     "source_sha256": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d"
   },
   {
@@ -12134,15 +9587,6 @@
         "source_name": "Convex.combo_intrinsicInterior_closure_mem_intrinsicInterior"
       }
     ],
-    "usage": {
-      "input_tokens": 7816691,
-      "cached_input_tokens": 7352320,
-      "output_tokens": 177303,
-      "reasoning_output_tokens": 121622,
-      "total_tokens": 7993994,
-      "responses": 163,
-      "estimated_usd": 0.8192958399999998
-    },
     "source_sha256": "36f79df373b2dfdb3c5933ff6794cb8957e188483581cbaa567599b5d17a9242"
   },
   {
@@ -12163,15 +9607,6 @@
         "source_name": "helperForLemma_7_12_isOpen_image_preimage_subtypeVal"
       }
     ],
-    "usage": {
-      "input_tokens": 424531,
-      "cached_input_tokens": 363520,
-      "output_tokens": 16922,
-      "reasoning_output_tokens": 13033,
-      "total_tokens": 441453,
-      "responses": 11,
-      "estimated_usd": 0.08177025999999998
-    },
     "source_sha256": "24279e787d486379281e6a27600a44eb88a3103c86dde813d61066340c477eab"
   },
   {
@@ -12210,15 +9645,6 @@
         "source_name": "contraction_unique_fixedPoint"
       }
     ],
-    "usage": {
-      "input_tokens": 2685133,
-      "cached_input_tokens": 2488320,
-      "output_tokens": 86386,
-      "reasoning_output_tokens": 66817,
-      "total_tokens": 2771519,
-      "responses": 54,
-      "estimated_usd": 0.3556839
-    },
     "source_sha256": "855e68d41c050526e1af81417404bb9c3ccff48635116a149cc21fd066e66aa7"
   },
   {
@@ -12269,15 +9695,6 @@
         "source_name": "quadratic_over_linear_of_nonpos_of_ne_origin"
       }
     ],
-    "usage": {
-      "input_tokens": 6830603,
-      "cached_input_tokens": 6429696,
-      "output_tokens": 145315,
-      "reasoning_output_tokens": 101190,
-      "total_tokens": 6975918,
-      "responses": 138,
-      "estimated_usd": 0.6937756319999998
-    },
     "source_sha256": "47de9a5e46a91b95aa9aabc67de7c1a84a996fcbc9a475301ea951830ea722d2"
   },
   {
@@ -12298,15 +9715,6 @@
         "source_name": "helperForProposition_8_9_negPart_nonneg"
       }
     ],
-    "usage": {
-      "input_tokens": 375464,
-      "cached_input_tokens": 335872,
-      "output_tokens": 12896,
-      "reasoning_output_tokens": 9639,
-      "total_tokens": 388360,
-      "responses": 10,
-      "estimated_usd": 0.059053984
-    },
     "source_sha256": "7cd8fdcf2b4dc4f4c193c5bac6135be11a9f6e05212c1dd59fff6ab61b97263d"
   },
   {
@@ -12334,15 +9742,6 @@
         "source_name": "geometric_sum_closed_form"
       }
     ],
-    "usage": {
-      "input_tokens": 1275200,
-      "cached_input_tokens": 1142656,
-      "output_tokens": 42793,
-      "reasoning_output_tokens": 31631,
-      "total_tokens": 1317993,
-      "responses": 31,
-      "estimated_usd": 0.19734761199999998
-    },
     "source_sha256": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb"
   },
   {
@@ -12369,15 +9768,6 @@
         "source_name": "Matrix.isGeneralizedDiag_iff_isDiag"
       }
     ],
-    "usage": {
-      "input_tokens": 2628626,
-      "cached_input_tokens": 2421760,
-      "output_tokens": 71729,
-      "reasoning_output_tokens": 49980,
-      "total_tokens": 2700355,
-      "responses": 65,
-      "estimated_usd": 0.33183369999999995
-    },
     "source_sha256": "db1b2ccde1b0148b407ebc8cf6c60a35193f960fe448cd9ad3c044233f3ab799"
   },
   {
@@ -12495,15 +9885,6 @@
         "source_name": "exists_completion_metricSpace"
       }
     ],
-    "usage": {
-      "input_tokens": 4757391,
-      "cached_input_tokens": 4464128,
-      "output_tokens": 67504,
-      "reasoning_output_tokens": 41866,
-      "total_tokens": 4824895,
-      "responses": 73,
-      "estimated_usd": 0.425422316
-    },
     "source_sha256": "7fe9bf6571ccaf809a85a080c192feb1f36f2181dae6803b6bfebd1d19eb2b27"
   },
   {
@@ -12524,15 +9905,6 @@
         "source_name": "real_abs_abs_sub_abs_le"
       }
     ],
-    "usage": {
-      "input_tokens": 2466505,
-      "cached_input_tokens": 2322432,
-      "output_tokens": 42902,
-      "reasoning_output_tokens": 31605,
-      "total_tokens": 2509407,
-      "responses": 52,
-      "estimated_usd": 0.23112764400000005
-    },
     "source_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e"
   },
   {
@@ -12553,15 +9925,6 @@
         "source_name": "dual_projected_subgradient_lp_method_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 2365897,
-      "cached_input_tokens": 2142208,
-      "output_tokens": 66477,
-      "reasoning_output_tokens": 43774,
-      "total_tokens": 2432374,
-      "responses": 59,
-      "estimated_usd": 0.326387776
-    },
     "source_sha256": "64c199895b679b6e479676ff6eceaeb6615728fb2caaaa173eb96985b516b026"
   },
   {
@@ -12582,15 +9945,6 @@
         "source_name": "helperForProposition_2_15_exists_argmax_argmin"
       }
     ],
-    "usage": {
-      "input_tokens": 1631930,
-      "cached_input_tokens": 1486848,
-      "output_tokens": 39532,
-      "reasoning_output_tokens": 27441,
-      "total_tokens": 1671462,
-      "responses": 32,
-      "estimated_usd": 0.20673813600000004
-    },
     "source_sha256": "79f57cd48e74d1dd568699266941b35bcf2fc3a0e5525d9269a7609c6a03d23d"
   },
   {
@@ -12611,15 +9965,6 @@
         "source_name": "boundedSequence_iff_isBounded_range"
       }
     ],
-    "usage": {
-      "input_tokens": 854822,
-      "cached_input_tokens": 777216,
-      "output_tokens": 23367,
-      "reasoning_output_tokens": 15933,
-      "total_tokens": 878189,
-      "responses": 19,
-      "estimated_usd": 0.11458537199999999
-    },
     "source_sha256": "2037da629daee559c100a137adc1cb4ac959476b111a298af0948e34d76e5767"
   },
   {
@@ -12749,15 +10094,6 @@
         "source_name": "mirror_c_best_value_gap_le"
       }
     ],
-    "usage": {
-      "input_tokens": 929162,
-      "cached_input_tokens": 849920,
-      "output_tokens": 23385,
-      "reasoning_output_tokens": 15766,
-      "total_tokens": 952547,
-      "responses": 20,
-      "estimated_usd": 0.11730025999999999
-    },
     "source_sha256": "4d81ce952cd82e3df6306cfdfb86e0b86c4e52e6da7764ccf942abcbeb47e183"
   },
   {
@@ -12778,15 +10114,6 @@
         "source_name": "tripleOnUnitInterval_bounded"
       }
     ],
-    "usage": {
-      "input_tokens": 926057,
-      "cached_input_tokens": 834560,
-      "output_tokens": 28210,
-      "reasoning_output_tokens": 24049,
-      "total_tokens": 954267,
-      "responses": 25,
-      "estimated_usd": 0.13460413999999998
-    },
     "source_sha256": "899e231d27e67bb3d01cb51eafdf5c34d82c0862243b604d333f75f64c979432"
   },
   {
@@ -12807,15 +10134,6 @@
         "source_name": "exists_mem_near_cluster"
       }
     ],
-    "usage": {
-      "input_tokens": 2941062,
-      "cached_input_tokens": 2781184,
-      "output_tokens": 55167,
-      "reasoning_output_tokens": 42114,
-      "total_tokens": 2996229,
-      "responses": 62,
-      "estimated_usd": 0.27593618799999997
-    },
     "source_sha256": "e316ff9f053a4b228fe4e3f84c3fa11c32bcd11f29d74ef48d68fbf1d4d268c5"
   },
   {
@@ -12932,15 +10250,6 @@
         "source_name": "constrained_s_fista_y_succ"
       }
     ],
-    "usage": {
-      "input_tokens": 818128,
-      "cached_input_tokens": 755712,
-      "output_tokens": 23539,
-      "reasoning_output_tokens": 18677,
-      "total_tokens": 841667,
-      "responses": 19,
-      "estimated_usd": 0.10442744400000001
-    },
     "source_sha256": "8f25707c9bc305c129bf5a2bdc47af3f36c50b4f86be5d32138380eb1b3a57c1"
   },
   {
@@ -12961,15 +10270,6 @@
         "source_name": "helperForProposition_4_7_14_gridBracket_by_floor"
       }
     ],
-    "usage": {
-      "input_tokens": 769309,
-      "cached_input_tokens": 700416,
-      "output_tokens": 15243,
-      "reasoning_output_tokens": 12198,
-      "total_tokens": 784552,
-      "responses": 17,
-      "estimated_usd": 0.09105967200000001
-    },
     "source_sha256": "912d747f25034b96ae42b3c8d649c08198c24d5cf31c5314ca6f207fe28e8972"
   }
 ]

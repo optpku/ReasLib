@@ -10,7 +10,6 @@ Private, incrementally extensible Lean library built from existing textbook form
 - Both complete source trees are retained in Books/. A comment-aware lexical scan found no sorry, sorryAx, admit, or axiom in either selected tree.
 - The initial frozen batch contains two named declarations per book. It tests parallel integration into one target, not full-textbook acceptance.
 - Selected source modules passed individual Lean 4.30.0 compilation before launch.
-- Provider: existing authorized configured-provider Responses proxy, actual smoke model deepseek-v4-pro-0813; dedicated task state. Default configured-provider endpoint was unreachable from Tokyo and was not used for the batch.
 - Source completion percentages in upstream README files are claims; this pilot does not independently audit every original textbook item.
 
 ## Boundaries

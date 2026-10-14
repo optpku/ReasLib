@@ -1,12 +1,10 @@
 # Beck · 一阶优化方法
 
-[返回仓库首页](../../README.md#教材目录) · [三书实验报告](../three-book-experiment/report.md)
+[返回仓库首页](../../README.zh-CN.md#教材目录) · [三书实验报告](../three-book-experiment/report.md)
 
 [整合后的教材源码](../../Books/FirstOrderMethodsOptimization_Beck_2017) · [固定上游来源](https://github.com/optpku/ReasBook/tree/f9674e6420188b5921fdbff7917aaf0e10cfa8a0/ReasBook/Books/FirstOrderMethodsOptimization_Beck_2017)
 
 本批次选取 **100 项，100 项通过**；Lean 4.30.0。表格来自最终验收记录，不代表整本教材的完整覆盖率。
-
-已记录 token：**434,821,477**；已知估算费用：**$46.33**。费用存在历史缺口，详见[统一计费口径](../three-book-experiment/report.md#用量与计费口径)。
 
 验收提交：[`f123035`](https://github.com/wl-ma/ReasLib/commit/f123035ea71ea5ff48f1706cb0b69831fa8078cd)。源码链接浏览当前仓库版本；历史验收状态以固定提交和审计记录为准。
 
@@ -16,7 +14,7 @@
 
 ## 条目与来源
 
-点击原声明查看教材文件；最终名称旁有文件链接时，表示记录了明确的归属文件。未记录归属文件的名称保持文本形式，不推断其位置。完整陈述、校验值及用量见 [items.json](../three-book-experiment/items.json)。
+点击原声明查看教材文件；最终名称旁有文件链接时，表示记录了明确的归属文件。未记录归属文件的名称保持文本形式，不推断其位置。完整陈述、校验值见 [items.json](../three-book-experiment/items.json)。
 
 | 条目编号 | 原声明与教材源码 | 处理方式 | 最终声明与归属 |
 |---|---|---|---|

@@ -1,0 +1,83 @@
+{
+  "other": {
+    "responses": 599,
+    "estimated_usd": "5.280683936",
+    "input_tokens": 28385796,
+    "cached_input_tokens": 26656768,
+    "output_tokens": 689412,
+    "reasoning_output_tokens": 493339,
+    "total_tokens": 29075208
+  },
+  "other/off_peak": {
+    "responses": 169,
+    "estimated_usd": "0.904602336",
+    "input_tokens": 7919886,
+    "cached_input_tokens": 7369728,
+    "output_tokens": 191598,
+    "reasoning_output_tokens": 137566,
+    "total_tokens": 8111484
+  },
+  "other/peak": {
+    "responses": 430,
+    "estimated_usd": "4.376081600",
+    "input_tokens": 20465910,
+    "cached_input_tokens": 19287040,
+    "output_tokens": 497814,
+    "reasoning_output_tokens": 355773,
+    "total_tokens": 20963724
+  },
+  "batch300": {
+    "responses": 26671,
+    "estimated_usd": "236.569063940",
+    "input_tokens": 1453159836,
+    "cached_input_tokens": 1368152064,
+    "output_tokens": 29676778,
+    "reasoning_output_tokens": 20769602,
+    "total_tokens": 1482836614
+  },
+  "batch300/off_peak": {
+    "responses": 9755,
+    "estimated_usd": "53.359926796",
+    "input_tokens": 524447160,
+    "cached_input_tokens": 492525568,
+    "output_tokens": 10836421,
+    "reasoning_output_tokens": 7450654,
+    "total_tokens": 535283581
+  },
+  "book/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025": {
+    "responses": 7614,
+    "estimated_usd": "63.277180384",
+    "input_tokens": 406846541,
+    "cached_input_tokens": 383002624,
+    "output_tokens": 7996385,
+    "reasoning_output_tokens": 5639174,
+    "total_tokens": 414842926
+  },
+  "batch300/peak": {
+    "responses": 16916,
+    "estimated_usd": "183.209137144",
+    "input_tokens": 928712676,
+    "cached_input_tokens": 875626496,
+    "output_tokens": 18840357,
+    "reasoning_output_tokens": 13318948,
+    "total_tokens": 947553033
+  },
+  "book/FirstOrderMethodsOptimization_Beck_2017": {
+    "responses": 8243,
+    "estimated_usd": "77.602048392",
+    "input_tokens": 424984244,
+    "cached_input_tokens": 397554176,
+    "output_tokens": 9837233,
+    "reasoning_output_tokens": 6988552,
+    "total_tokens": 434821477
+  },
+  "book/Analysis2_Tao_2022": {
+    "responses": 10814,
+    "estimated_usd": "95.689835164",
+    "input_tokens": 621329051,
+    "cached_input_tokens": 587595264,
+    "output_tokens": 11843160,
+    "reasoning_output_tokens": 8141876,
+    "total_tokens": 633172211
+  }
+}

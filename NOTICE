@@ -1,0 +1,15 @@
+ReasLib
+
+This project includes mathematical formalizations derived from optpku/ReasBook,
+source revision f9674e6420188b5921fdbff7917aaf0e10cfa8a0 (Lean 4.30.0).
+Upstream repository: https://github.com/optpku/ReasBook
+The upstream Apache-2.0 license is retained in experiment/SOURCE_LICENSE.
+Existing source attribution and notices remain applicable.
+
+Integration and compatibility changes are recorded in this repository's Git
+history and docs/three-book-experiment. Textbook authorship is separate from
+formalization and integration authorship.
+
+Related tools: https://github.com/imathwy/M2F and https://github.com/wl-ma/LIFT
+Dependency packages retain their own licenses. This notice does not grant
+rights to the original textbooks.
