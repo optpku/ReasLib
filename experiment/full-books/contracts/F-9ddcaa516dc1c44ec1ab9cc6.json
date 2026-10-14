@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+  "source_sha256": "95101808f99e40a0b2c34c027d16ee5e850bfaccf5feacd94d082d7505499972",
+  "units": [
+    {
+      "item_key": "C-4aaf7a85d88bf0f463940fd2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+      "chapter": "Chap01",
+      "source_name": "hyperplane",
+      "kind": "def",
+      "line": 17,
+      "original_header": "noncomputable def hyperplane (a : E) (b : ℝ) : AffineSubspace ℝ E",
+      "natural_language_context": "Definition 1.10: for a nonzero normal vector `a`, the hyperplane with normal vector `a` and\noffset `b` is the affine subspace of points whose inner product with `a` is `b`. The defining\nformula is canonical and extends to arbitrary `a`.",
+      "source_sha256": "95101808f99e40a0b2c34c027d16ee5e850bfaccf5feacd94d082d7505499972",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4761711b1f96aacc8da14bb0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+      "chapter": "Chap01",
+      "source_name": "mem_hyperplane_iff",
+      "kind": "theorem",
+      "line": 23,
+      "original_header": "@[simp] theorem mem_hyperplane_iff (a : E) (b : ℝ) (x : E) :\n    x ∈ hyperplane a b ↔ ⟪a, x⟫ = b",
+      "natural_language_context": "A point `x` lies in `hyperplane a b` exactly when its inner product with `a` is `b`.",
+      "source_sha256": "95101808f99e40a0b2c34c027d16ee5e850bfaccf5feacd94d082d7505499972",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24261b08a0a7360846457bcf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+      "chapter": "Chap01",
+      "source_name": "coordinateHyperplane",
+      "kind": "def",
+      "line": 35,
+      "original_header": "noncomputable def coordinateHyperplane (a : ι → ℝ) (b : ℝ) : Set (ι → ℝ)",
+      "natural_language_context": "The Chapter 1 hyperplane owner transported to the coordinate model `ι → ℝ` through the\ncanonical `L²` equivalence `toLp 2`.",
+      "source_sha256": "95101808f99e40a0b2c34c027d16ee5e850bfaccf5feacd94d082d7505499972",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aee4e76badee5cb2163715b3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+      "chapter": "Chap01",
+      "source_name": "mem_coordinateHyperplane_iff",
+      "kind": "theorem",
+      "line": 43,
+      "original_header": "@[simp] theorem mem_coordinateHyperplane_iff (a x : ι → ℝ) (b : ℝ) :\n    x ∈ coordinateHyperplane a b ↔ dotProduct a x = b",
+      "natural_language_context": "A coordinate vector `x` lies in `coordinateHyperplane a b` exactly when\n`dotProduct a x = b`.",
+      "source_sha256": "95101808f99e40a0b2c34c027d16ee5e850bfaccf5feacd94d082d7505499972",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

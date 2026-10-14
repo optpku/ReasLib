@@ -1,0 +1,160 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+  "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+  "units": [
+    {
+      "item_key": "C-5bb5849f172330c4d85bedeb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "principle_of_induction",
+      "kind": "theorem",
+      "line": 14,
+      "original_header": "theorem principle_of_induction (P : ℕ → Prop) (h₁ : P 1)\n    (hstep : ∀ n, P n → P (n + 1)) : ∀ n : ℕ, P (n + 1)",
+      "natural_language_context": "Theorem 0.3.6 (principle of induction). Let `P : ℕ → Prop`. If (i) the basis\nstatement `P 1` holds and (ii) the induction step says `P n → P (n + 1)` for each `n`,\nthen `P (n + 1)` holds for every natural number `n`.",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "principle_of_induction",
+          "owner_file": null,
+          "source_name": "principle_of_induction"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f9be80a1fc7e004e8f3c21d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "pow_two_le_factorial_succ",
+      "kind": "lemma",
+      "line": 26,
+      "original_header": "lemma pow_two_le_factorial_succ : ∀ n : ℕ, 2 ^ n ≤ Nat.factorial (n + 1)",
+      "natural_language_context": "Example 0.3.7: For all natural numbers `n`, the inequality `2^(n - 1) ≤ n!` holds,\nproved by induction on `n`.",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "pow_two_le_factorial_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "pow_two_pred_le_factorial"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b21f16bdae9ca1a128107ba9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "pow_two_pred_le_factorial",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem pow_two_pred_le_factorial : ∀ n : ℕ, 2 ^ (n - 1) ≤ Nat.factorial n",
+      "natural_language_context": "",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "pow_two_pred_le_factorial"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae39536e6004927932b19d61",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "rewrite_neg_ratio",
+      "kind": "lemma",
+      "line": 53,
+      "original_header": "lemma rewrite_neg_ratio (c : ℝ) (m : ℕ) :\n    (c ^ m - 1) / (c - 1) = (1 - c ^ m) / (1 - c)",
+      "natural_language_context": "Example 0.3.8: For any real `c ≠ 1` and any natural number `n`, the finite geometric\nsum satisfies `1 + c + c^2 + ⋯ + c^n = (1 - c^(n+1)) / (1 - c)`.",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "rewrite_neg_ratio"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "geometric_sum_closed_form"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-78220102e2976788922953c2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "geometric_sum_closed_form",
+      "kind": "theorem",
+      "line": 63,
+      "original_header": "theorem geometric_sum_closed_form {c : ℝ} (hc : c ≠ 1) (n : ℕ) :\n    (Finset.sum (Finset.range (n + 1)) fun i => c ^ i) = (1 - c ^ (n + 1)) / (1 - c)",
+      "natural_language_context": "",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f0e04f360b06ac19c40df63",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+      "chapter": "Chap00",
+      "source_name": "principle_of_strong_induction",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "theorem principle_of_strong_induction (P : ℕ → Prop) (h₁ : P 1)\n    (hstep : ∀ n, (∀ k, 1 ≤ k → k ≤ n → P k) → P (n + 1)) :\n    ∀ n : ℕ, P (n + 1)",
+      "natural_language_context": "Theorem 0.3.9 (principle of strong induction). Let `P : ℕ → Prop`. (i) The basis\nstatem/ent `P 1` is true. (ii) If `P k` holds for all `k = 1, 2, …, n`, then `P (n + 1)`\nis true. Then `P n` holds for all natural numbers `n`.",
+      "source_sha256": "94886ba154dc6ef3489d3154cfa919c5fd114d633d9f8928edb050d0809a9673",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

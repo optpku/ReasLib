@@ -1,0 +1,106 @@
+{
+  "baseline_commit": "a89cfbc665caf5bbee62ca5ccdf6ff309c10437f",
+  "source_commit": "f9674e6420188b5921fdbff7917aaf0e10cfa8a0",
+  "books": [
+    {
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "source_files": 57,
+      "declarations": 1204,
+      "kinds": {
+        "abbrev": 28,
+        "theorem": 244,
+        "def": 210,
+        "lemma": 710,
+        "structure": 6,
+        "instance": 6
+      },
+      "previously_accepted": 100,
+      "pending_integration": 965,
+      "declarations_with_debt": 0,
+      "chapters": {
+        "Chap00": 137,
+        "Chap01": 120,
+        "Chap02": 197,
+        "Chap03": 218,
+        "Chap04": 81,
+        "Chap05": 169,
+        "Chap06": 92,
+        "Chap07": 190
+      },
+      "previous_decisions_reused_additionally": 139
+    },
+    {
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "source_files": 875,
+      "declarations": 7472,
+      "kinds": {
+        "def": 775,
+        "theorem": 3525,
+        "abbrev": 173,
+        "lemma": 2702,
+        "instance": 208,
+        "class": 73,
+        "inductive": 3,
+        "structure": 13
+      },
+      "previously_accepted": 100,
+      "pending_integration": 7002,
+      "declarations_with_debt": 0,
+      "chapters": {
+        "Chap01": 149,
+        "Chap02": 279,
+        "Chap03": 600,
+        "Chap04": 306,
+        "Chap05": 370,
+        "Chap06": 682,
+        "Chap07": 564,
+        "Chap08": 689,
+        "Chap09": 299,
+        "Chap10": 979,
+        "Chap11": 373,
+        "Chap12": 898,
+        "Chap13": 451,
+        "Chap14": 427,
+        "Chap15": 406
+      },
+      "previous_decisions_reused_additionally": 370
+    },
+    {
+      "book": "Analysis2_Tao_2022",
+      "source_files": 100,
+      "declarations": 2361,
+      "kinds": {
+        "lemma": 1615,
+        "theorem": 443,
+        "def": 256,
+        "abbrev": 36,
+        "structure": 3,
+        "instance": 7,
+        "inductive": 1
+      },
+      "previously_accepted": 100,
+      "pending_integration": 2146,
+      "declarations_with_debt": 0,
+      "chapters": {
+        "Chap01": 293,
+        "Chap02": 128,
+        "Chap03": 296,
+        "Chap04": 453,
+        "Chap05": 196,
+        "Chap06": 297,
+        "Chap07": 478,
+        "Chap08": 220
+      },
+      "previous_decisions_reused_additionally": 115
+    }
+  ],
+  "prior_accepted_reused": 300,
+  "scope": "All declarations recognized by the source scanner; not yet a textbook-to-source completeness certificate.",
+  "missing_proofs_excluded": false,
+  "new_book_pilots": "not_started",
+  "previous_decisions_reused_additionally": 624,
+  "pending_integration_declarations": 10113,
+  "first_batch_files": 6,
+  "first_batch_pending_declarations": 151,
+  "recovery_required_for_all_units": true
+}
