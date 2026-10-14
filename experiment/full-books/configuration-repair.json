@@ -1,0 +1,11 @@
+{
+  "change": "Separate source recovery from integration write sets; resume with six dispatcher threads and one active task per book.",
+  "input_v1_sha256": "b53d69bf51c2d99afba4624369edf7335f4106843ecfb8a18daa1070c9e9d177",
+  "input_v2_sha256": "ccca03d5035489b77c31d2d5ad8b4d71b34cc077c045491959f181b9da2cf197",
+  "old_inputs_and_logs_preserved": true,
+  "previously_accepted_file_reused": "F-a4228e94ced14195ee7fc461",
+  "old_beck_candidate_preserved": true,
+  "m2f_code_changed": false,
+  "recovery_gate": "External original/final compilation and declaration/axiom comparison; differences require semantic review or explicit recovery proofs. No automatic acceptance from integration success alone.",
+  "final_regression_required": true
+}
