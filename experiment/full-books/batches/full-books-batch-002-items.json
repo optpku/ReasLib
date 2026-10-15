@@ -1,0 +1,5515 @@
+[
+  {
+    "changed_files": [
+      {
+        "after_sha256": "4283bbac64ee80783999583b564ab94069d8b025d3cee9eab75fd500b1465b4f",
+        "before_sha256": "1d48f368d190c60a1276d6f380f83013c15f8707d0cf34bd98aaf9c5736ab8b8",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "promote",
+        "final_name": "OrderedSet",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.le",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.le"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.toStrictTotalOrder",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.toStrictTotalOrder"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.ofStrictTotalOrder",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.ofStrictTotalOrder"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.IsUpperBound",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.IsUpperBound"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.IsLowerBound",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.IsLowerBound"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.BoundedAbove",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.BoundedAbove"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.BoundedBelow",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.BoundedBelow"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.IsLeastUpperBound",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.IsLeastUpperBound"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.IsGreatestLowerBound",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.IsGreatestLowerBound"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.Bounded",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.Bounded"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.supremum",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.supremum"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.infimum",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.infimum"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.supremum_spec",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.supremum_spec"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.infimum_spec",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.infimum_spec"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.LeastUpperBoundProperty",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.LeastUpperBoundProperty"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.boundedAbove_iff_bddAbove",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.boundedAbove_iff_bddAbove"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.boundedBelow_iff_bddBelow",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.boundedBelow_iff_bddBelow"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.leastUpperBound_iff_isLUB",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.leastUpperBound_iff_isLUB"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.greatestLowerBound_iff_isGLB",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.greatestLowerBound_iff_isGLB"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedSet.leastUpperBoundProperty_iff",
+        "owner_file": "ReasLib/Order/OrderedSet.lean",
+        "source_name": "OrderedSet.leastUpperBoundProperty_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rat_sq_lt_two_has_no_sup"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rational_sq_eq_two_absurd"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms"
+      },
+      {
+        "action": "promote",
+        "final_name": "field_axioms_of_field",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "field_axioms_of_field"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms.add_zero",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms.add_zero"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms.mul_one",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms.mul_one"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms.right_distrib",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms.right_distrib"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms.mul_zero",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms.mul_zero"
+      },
+      {
+        "action": "promote",
+        "final_name": "FieldAxioms.zero_mul",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "FieldAxioms.zero_mul"
+      },
+      {
+        "action": "promote",
+        "final_name": "field_structure_from_axioms",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "field_structure_from_axioms"
+      },
+      {
+        "action": "promote",
+        "final_name": "field_of_field_axioms",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "field_of_field_axioms"
+      },
+      {
+        "action": "promote",
+        "final_name": "field_iff_field_axioms",
+        "owner_file": "ReasLib/Algebra/Field/Axioms.lean",
+        "source_name": "field_iff_field_axioms"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rationals_field"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "two_mul_eq_one_int_absurd"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Int.not_isField",
+        "owner_file": null,
+        "source_name": "integers_not_field"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedFieldAxioms",
+        "owner_file": "ReasLib/Algebra/Order/OrderedField.lean",
+        "source_name": "OrderedFieldAxioms"
+      },
+      {
+        "action": "promote",
+        "final_name": "OrderedFieldAxioms.of",
+        "owner_file": "ReasLib/Algebra/Order/OrderedField.lean",
+        "source_name": "OrderedFieldAxioms.of"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isPositive"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isNegative"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isNonnegative"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isNonpositive"
+      },
+      {
+        "action": "promote",
+        "final_name": "orderedFieldAxioms_of_isStrictOrderedRing",
+        "owner_file": "ReasLib/Algebra/Order/OrderedField.lean",
+        "source_name": "orderedFieldAxioms_of_isStrictOrderedRing"
+      },
+      {
+        "action": "promote",
+        "final_name": "orderedField_iff_isStrictOrderedRing",
+        "owner_file": "ReasLib/Algebra/Order/OrderedField.lean",
+        "source_name": "orderedField_iff_isStrictOrderedRing"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_neg_of_pos_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_mul_lt_mul_left_of_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_mul_gt_mul_left_of_neg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_sq_pos_of_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_inv_bounds_of_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_sq_lt_sq_of_pos_of_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "orderedField_add_le_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pos_mul_same_sign"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "complex_field"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "complex_I_square_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "complex_not_linearOrderedField"
+      },
+      {
+        "action": "promote",
+        "final_name": "infimum_exists_of_bddBelow",
+        "owner_file": "ReasLib/Algebra/Order/OrderedField.lean",
+        "source_name": "infimum_exists_of_bddBelow"
+      }
+    ],
+    "item_key": "F-207eade1ac781099bc166d4f",
+    "plan_version": 3,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "4283bbac64ee80783999583b564ab94069d8b025d3cee9eab75fd500b1465b4f",
+    "source_digest_before": "1d48f368d190c60a1276d6f380f83013c15f8707d0cf34bd98aaf9c5736ab8b8",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean",
+        "ReasLib/Algebra/Field/Axioms.lean",
+        "ReasLib/Algebra/Order/OrderedField.lean",
+        "ReasLib/Order/OrderedSet.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e",
+        "before_sha256": "d44534aab8ad3e12d5fb9780e43b5defa21d553e00fc40dacec79579e83c8c9a",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "real_abs_sub_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "real_abs_sum_le_sum_abs"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_x_le_five_of_mem_interval"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_quad_le_linear_in_abs"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "poly_bound_at_abs_le_five"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_quadratic_bound_on_interval"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isBoundedOnReal"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sup_inf_monotone_on_nonempty"
+      }
+    ],
+    "item_key": "F-88e7a230f86e60330ed55b27",
+    "plan_version": 3,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e",
+    "source_digest_before": "d44534aab8ad3e12d5fb9780e43b5defa21d553e00fc40dacec79579e83c8c9a",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "f102c26d72753058e4e5a6d008a5fd94a262afaffe2327a4bd0d6ace1724a0c0",
+        "before_sha256": "75a06bccc3b151aaafe59505a947c53ff5efd1acf998b3ccd8ab607b8c1f586d",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "interval_real_iff_two_points_and_between"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "cantor_real_uncountable"
+      }
+    ],
+    "item_key": "F-8bf0b01b0c7c9cc02924388f",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "f102c26d72753058e4e5a6d008a5fd94a262afaffe2327a4bd0d6ace1724a0c0",
+    "source_digest_before": "75a06bccc3b151aaafe59505a947c53ff5efd1acf998b3ccd8ab607b8c1f586d",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "ed3494642af7b68e32b03686af8aa48851a2d168c2074bca8986994e00e470fa",
+        "before_sha256": "519dd4ec879133ba0affcf0d08047e2607bb03135eb9f4705cd9e18069370957",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalBounds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalBoundsStrict"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_le_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_monotone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_tail_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_le_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalPrefix_le_prefix_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "one_div_pow_ten_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_sup_decimalBounds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalBounds_value_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalBounds_strict_of_pos_digits"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagonal_digits_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_digits_decimalBoundsStrict"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalBoundsStrict_digits_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimal_expansion_properties"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagonal_not_in_enumeration"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "cantor_uncountable_Ioc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rational_decimal_digits_eventually_periodic"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Nat.triangle"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Nat.triangle_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Nat.triangle_succ'"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "digitsInc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "digitsInc_triangle"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "digitsInc_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "digitsInc_le_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "triangle_strictMono"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "le_triangle_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "digitsInc_nonperiodic_gap"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalWithIncreasingZeroBlocks"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "decimalWithIncreasingZeroBlocks_bounds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "irrational_decimalWithIncreasingZeroBlocks"
+      }
+    ],
+    "item_key": "F-8571f323a4ef949949ac6a77",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "ed3494642af7b68e32b03686af8aa48851a2d168c2074bca8986994e00e470fa",
+    "source_digest_before": "519dd4ec879133ba0affcf0d08047e2607bb03135eb9f4705cd9e18069370957",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "63f44856fe0f5a1879690c8142c0480fc1f990e2c6d650117ae242f9700b62a6",
+        "before_sha256": "bc1ee7c83ee52d046a43018866f70797cd5d27aa696c81674b68bfbe14f1fcbb",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "RealSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "BoundedSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "BoundedBelowSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "BoundedAboveSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "boundedAboveSequence_iff_bddAbove_range"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "boundedBelowSequence_iff_bddBelow_range"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ConvergesTo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ConvergentSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constant_seq_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constant_one_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_inv_nat_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "inv_nat_converges_to_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternating_signs_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergentSequence_bounded"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "quadratic_fraction_abs_sub_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "quadratic_fraction_abs_le_inv"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "quadratic_fraction_converges_to_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "MonotoneIncreasingSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "MonotoneDecreasingSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "MonotoneSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "monotoneIncreasingSequence_tendsto_sup"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "monotoneDecreasingSequence_tendsto_inf"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "monotone_sequence_bounded_iff_convergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "monotoneIncreasingSequence_iff_monotone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "monotoneDecreasingSequence_iff_antitone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "inv_sqrt_sequence_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "harmonic_partial_sums_unbounded"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_monotone_sequences_tendsto_sup_inf"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sequenceTail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_tail_of_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_of_tail_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergentSequence_iff_all_tails_converge"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergentSequence_iff_exists_tail_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_tail_limit_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "RealSubsequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "subsequence_indices_ge_self"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "RealSubsequence.asSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsRealSubsequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convergesTo_subsequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternatingZeroOneSequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternatingZeroOne_subsequences_converge"
+      }
+    ],
+    "item_key": "F-ac3b0532907311266ce33351",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "63f44856fe0f5a1879690c8142c0480fc1f990e2c6d650117ae242f9700b62a6",
+    "source_digest_before": "bc1ee7c83ee52d046a43018866f70797cd5d27aa696c81674b68bfbe14f1fcbb",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f",
+        "before_sha256": "ae01c69b287503fef56d5538eef1fc64735a6c98366840b40a63e8536881fecc",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partialSumsFromOne"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesConvergesTo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesConvergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesDivergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesCauchy"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seriesConvergent_iff_summable"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_limit_eq_tsum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_iff_convergent_tail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_series_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_half_partial_sum_closed_form"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_half_partial_sum_closed_form_inv"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_half_partial_sum_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_half_series_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partialSumsFromOne_add_tail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partialSumsFromOne_sub_eq_tail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dist_partialSums_eq_norm_tail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_cauchy_iff_tail_norm_small"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_tendsto_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_ge_one_not_norm_lt_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_series_diverges_of_abs_ge_one"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "harmonic_shift_not_summable"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "harmonic_series_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergesTo_smul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergesTo_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_nonneg_iff_bddAbove"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesAbsolutelyConvergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesConditionallyConvergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_of_abs_convergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_of_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_divergent_of_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "p_series_converges_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_convergent_one_div_sq_add_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ratio_test_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ratio_test_diverges"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "summable_pow_div_factorial"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "summable_shift_pow_div_factorial"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "summable_norm_shift_pow_div_factorial"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "series_abs_convergent_two_pow_div_factorial"
+      }
+    ],
+    "item_key": "F-0b46fe6f65fc64c8af6a37bc",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f",
+    "source_digest_before": "ae01c69b287503fef56d5538eef1fc64735a6c98366840b40a63e8536881fecc",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "1df3b55ffced0840d840d91ae94b97dca84d14f6ddf3ac089d6e0baf62310428",
+        "before_sha256": "e2eb2b2f2ad991161e4807983bf680338198e750f1cb95fa1745a759e25731f2",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section06.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rpow_inv_natCast_le_pow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "root_test_abs_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rpow_inv_natCast_lt_pow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_zero_eventually_abs_lt_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "root_test_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternating_series_converges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "absolute_convergence_rearrangement"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mertens_convolution"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "cauchy_product_conditional_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exp_series_abs_convergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "harmonic_power_series_behavior"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternating_harmonic_conditional"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_perm_tsum_eq_of_conditional"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "alternating_harmonic_rearrangement_any"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "power_series_nn_pow_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rpow_pow_div_eq_rpow_const"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_nat_div_add_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "root_const_pow_tendsto_const"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limsup_mul_const_rpow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limsup_scaled_power_series"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limsup_scaled_real"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "summable_limsup_ne_top"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limsup_infinite_not_summable"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_mul_toReal_lt_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_mul_toReal_gt_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "power_series_radius_by_limsup"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "power_series_real_radius"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "power_series_algebra"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "x_over_square_power_series"
+      }
+    ],
+    "item_key": "F-350d6f1a66b2a741a914d5b6",
+    "plan_version": 3,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "1df3b55ffced0840d840d91ae94b97dca84d14f6ddf3ac089d6e0baf62310428",
+    "source_digest_before": "e2eb2b2f2ad991161e4807983bf680338198e750f1cb95fa1745a759e25731f2",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section06.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section06.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "52ebf785832d45d4c78d8f0e31adef27096c91e4d070645aae5b7f98fcb55350",
+        "before_sha256": "6d6e97978198cfbafa84fcb332de40d4271d21e1cec5e431dad1adc563d1d6b5",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "LimitWithin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sub_lt_of_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_diff_singleton_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_to_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_to_limitWithin_epsdelta"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_le_of_abs_sub_lt_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sq_sub_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_sq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitValueDiff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitValueDiff_of_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitValueDiff_eq_self_of_mem_Ioo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_limitValueDiff_eq_of_mem_Ioo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_limitValueDiff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitValueDiff_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_iff_seq_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinInvSeq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinInvSeq_den_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinInvSeq_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinInvSeq_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinInvSeq_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sin_inv_seq_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sin_inv_seq_values"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sin_inv_seq_values'"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pow_neg_one_not_convergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seq_mul_sin_inv_tendsto_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sin_inv_no_limit"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limit_mul_sin_inv"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seq_limit_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_le_of_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_mem_interval"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_squeeze"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_sub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_mul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_div"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_abs"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "restrictToSubset"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "clusterPoint_iff_of_local_agree"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_imp_of_local_agree"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_iff_of_local_agree"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "RightLimitWithin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "LeftLimitWithin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "rightLimitWithin_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "leftLimitWithin_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limitWithin_iff_left_right"
+      }
+    ],
+    "item_key": "F-cd1b60da37c8f7bea365875a",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "52ebf785832d45d4c78d8f0e31adef27096c91e4d070645aae5b7f98fcb55350",
+    "source_digest_before": "6d6e97978198cfbafa84fcb332de40d4271d21e1cec5e431dad1adc563d1d6b5",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "d887265dc6df2104f7612ee9901134e488807b18857886f44eb824d8942a88f8",
+        "before_sha256": "66e917c1e277f6e6dc5f2484d8433e9effec41fcc2477a888dcb89161960064c",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section02.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousAtInSet"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousOnSet"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousAtInSet_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousOnSet_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_2_2"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "subtype_pos_ne_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousAt_inv_subtype"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_2_3"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "polynomial_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_2_5"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sin_is_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "cos_is_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_2_6"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "comp_continuousAt_helper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "composition_continuousAt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousOn_inv_Ioi"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousOn_sin_inv"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_2_8"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_2_9"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "neg_one_pow_even_real"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "neg_one_pow_odd_real"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity_of_neg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity_of_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity_left_sequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity_right_sequence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "jumpDiscontinuity_alternating_sequence_diverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_2_10"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dirichlet"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dirichlet_value_rational"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dirichlet_value_irrational"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dirichlet_irrational_seq_at_rational"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dirichlet_rational_seq_at_irrational"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_2_11"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "popcorn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "popcorn_value_rational"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "popcorn_value_irrational"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "finite_rat_interval_small_denom"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "finite_small_denom_rationals"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "popcorn_discontinuous_at_rational"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "popcorn_continuous_at_irrational"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample_not_continuous_at_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample_continuous_away_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample_limit"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample_restrict_singleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "removableDiscontinuityExample_continuous_on_complement"
+      }
+    ],
+    "item_key": "F-7058c6c2217c95ff0352962b",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d887265dc6df2104f7612ee9901134e488807b18857886f44eb824d8942a88f8",
+    "source_digest_before": "66e917c1e277f6e6dc5f2484d8433e9effec41fcc2477a888dcb89161960064c",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section02.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section02.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "641f89928584c6a4110a58374fdf86c29145ec5f49797f7cbadc8b54d0174b1d",
+        "before_sha256": "999384eb5fb3fd807d72ab2aad34ae46710c5a5ba0190657c5c0ff6eeb724320",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "theorem_3_3_2_max_helper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "theorem_3_3_2"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_3_min_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_3_sq_le_4"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_3_sq_le_100"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_3"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_4"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_5"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6_function_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6_not_cont"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6_no_max_point"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6_unbounded"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_6"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lemma_3_3_7"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "theorem_3_3_8"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_9"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_3_10"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_11_pow_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_11"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_function_of_ne"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_function_neg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_abs_le_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_continuous_on_nonzero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_hits_pm_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_between_bounds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_not_cont"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12_IVT_cross_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_3_12"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "corollary_3_3_13_image_subset"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "corollary_3_3_13_Icc_subset_image"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "corollary_3_3_13"
+      }
+    ],
+    "item_key": "F-509ffac913c5fbd0c0590543",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "641f89928584c6a4110a58374fdf86c29145ec5f49797f7cbadc8b54d0174b1d",
+    "source_digest_before": "999384eb5fb3fd807d72ab2aad34ae46710c5a5ba0190657c5c0ff6eeb724320",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "b1d7f29919831bb830ccf0302722f2c84d2b8779b8c0a22c3e565aea917245b8",
+        "before_sha256": "b89df05c5ce82bebdb7ed874c566348de3773f5373ec73fdeb41b40c3e0c73a8",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "book_uniformContinuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "book_uniformContinuous_iff_uniformContinuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sq_sub_sq_le_two_abs_sub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuous_sq_on_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "not_uniformContinuous_sq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "min_half_delta_mem_Ioo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "inv_gap_for_double"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "not_uniformContinuous_inv_on_Ioo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuousOn_Icc_of_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuous.cauchySeq_image"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuousOn.cauchySeq_image"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "cauchySeq_of_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "inclusion_Ioo_Icc_subset"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "denseInducing_subtype_Ioo_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformInducing_subtype_Ioo_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuousOn_extend_to_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuousOn_Ioo_iff_limits_extend"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "book_lipschitzOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "book_lipschitzOn_iff_lipschitzWith"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuous_of_book_lipschitzOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lipschitzWith_one_real_sin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lipschitzWith_one_real_cos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sqrt_sub_le_sqrt_sub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sqrt_sub_le_sqrt_abs"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "book_lipschitzOn_sqrt_Ici_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "not_book_lipschitzOn_sqrt_Ici_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformContinuous_sqrt_Ici_zero"
+      }
+    ],
+    "item_key": "F-9cfd5bee6c41fdd049762953",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "b1d7f29919831bb830ccf0302722f2c84d2b8779b8c0a22c3e565aea917245b8",
+    "source_digest_before": "b89df05c5ce82bebdb7ed874c566348de3773f5373ec73fdeb41b40c3e0c73a8",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d",
+        "before_sha256": "74e823e91bb0c57e1a91664a3a4b4424cd8a3030e3aebb7815b4d77e13ee9b79",
+        "operation": "edit",
+        "path": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "book_clusterPoint_atTop",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_clusterPoint_atTop"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_clusterPoint_atBot",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_clusterPoint_atBot"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_clusterPoint_atTop_iff_not_bddAbove",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_clusterPoint_atTop_iff_not_bddAbove"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_clusterPoint_atBot_iff_not_bddBelow",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_clusterPoint_atBot_iff_not_bddBelow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atTop",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atTop"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atBot",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atBot"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atTop_iff_tendsto",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atTop_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atBot_iff_tendsto",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atBot_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "limit_atTop_unique",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "limit_atTop_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "limit_atBot_unique",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "limit_atBot_unique"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_3",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_3"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "tendsto_linear_shift_atTop",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "tendsto_linear_shift_atTop"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sin_pi_two_n_add_half",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "sin_pi_two_n_add_half"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sin_pi_two_n_add_three_halves",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "sin_pi_two_n_add_three_halves"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_4_limit_does_not_exist",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_4_limit_does_not_exist"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_4_sequence_limit",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_4_sequence_limit"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "lemma_3_5_5",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "lemma_3_5_5"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atTop_top",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atTop_top"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "book_tendsto_atTop_top_iff_tendsto",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "book_tendsto_atTop_top_iff_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_7_lower_bound",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_7_lower_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_7_half_eventually",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_7_half_eventually"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_7",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_7"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "proposition_3_5_8",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "proposition_3_5_8"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "neg_quad_eventually_le",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "neg_quad_eventually_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "tendsto_neg_quad_atTop_atBot",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "tendsto_neg_quad_atTop_atBot"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "example_3_5_9",
+        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+        "source_name": "example_3_5_9"
+      }
+    ],
+    "item_key": "F-fd476c35ebb34e1dedb0a9e7",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d",
+    "source_digest_before": "74e823e91bb0c57e1a91664a3a4b4424cd8a3030e3aebb7815b4d77e13ee9b79",
+    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "halfSpace",
+        "owner_file": "ReasLib/Analysis/InnerProductSpace/Halfspace.lean",
+        "source_name": "halfSpace"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_halfSpace_iff",
+        "owner_file": "ReasLib/Analysis/InnerProductSpace/Halfspace.lean",
+        "source_name": "mem_halfSpace_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "coordinateHalfSpace"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_coordinateHalfSpace_iff"
+      }
+    ],
+    "item_key": "F-6cc8f09ac60ee2a02b309474",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7f8d1c6e6f24b7eb22dbb7ed706853601827bc624547810cb1ccb016e2555941",
+    "source_digest_before": "7f8d1c6e6f24b7eb22dbb7ed706853601827bc624547810cb1ccb016e2555941",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_13.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_13.lean",
+        "ReasLib/Analysis/InnerProductSpace/Halfspace.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "c6af73fd9c76761f1e9018a144dd41a4734d5db8f6d4b62e75f6cca09458fdef",
+        "before_sha256": "fda82dcde2901e0bb250c7b6f774f8b1da16d5049da55ee9a0212c6362e6a57d",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_16.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "euclideanSpace_inner_eq_sum_mul"
+      }
+    ],
+    "item_key": "F-9703c6568dd8f615978fcb88",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "c6af73fd9c76761f1e9018a144dd41a4734d5db8f6d4b62e75f6cca09458fdef",
+    "source_digest_before": "fda82dcde2901e0bb250c7b6f774f8b1da16d5049da55ee9a0212c6362e6a57d",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_16.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_16.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "aeb9cffc4c33c962e1ad8f3782d9769053741c6cfa88247885302581a0d2c81a",
+        "before_sha256": "e7990486a2b4639d7521775cbf2ba7460ee6a134b71b988b4f719a144f375700",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "Matrix.inner_eq_dotProduct_mulVec_of_posDef",
+        "owner_file": "ReasLib/Analysis/Matrix/PosDef.lean",
+        "source_name": "inner_eq_dotProduct_mulVec_of_posDef"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.qInner",
+        "owner_file": null,
+        "source_name": "qInner"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.qInner_eq_dotProduct_mulVec_of_posDef",
+        "owner_file": null,
+        "source_name": "qInner_eq_dotProduct_mulVec_of_posDef"
+      }
+    ],
+    "item_key": "F-5b85346fddb6e3a3bba7ff1f",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "aeb9cffc4c33c962e1ad8f3782d9769053741c6cfa88247885302581a0d2c81a",
+    "source_digest_before": "e7990486a2b4639d7521775cbf2ba7460ee6a134b71b988b4f719a144f375700",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean",
+        "ReasLib/Analysis/Matrix/PosDef.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "3bb6f7fcd504b97a5f203bd5c7f9e61affa3ce9c5e5983c54448eb38052fa3c3",
+        "before_sha256": "1c8b131f98f6cd1db714e63e632f1723d2604294ca15b47a281c6495e564a8ea",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_19.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "WithLp.norm_toLp_eq_sum_abs_rpow",
+        "owner_file": "ReasLib/Analysis/Normed/Lp/PiLp.lean",
+        "source_name": "norm_toLp_eq_sum_abs_rpow"
+      }
+    ],
+    "item_key": "F-b90014071e94f69bc0c60773",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "3bb6f7fcd504b97a5f203bd5c7f9e61affa3ce9c5e5983c54448eb38052fa3c3",
+    "source_digest_before": "1c8b131f98f6cd1db714e63e632f1723d2604294ca15b47a281c6495e564a8ea",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_19.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_19.lean",
+        "ReasLib/Analysis/Normed/Lp/PiLp.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "0a1738230758c5ded01f20a5bc4a9e892939a5d6ae33e3d67b92106f0a0f1000",
+        "before_sha256": "805b9abcca5db7779837b9fe6be595f0dd0e1b489392db60347097a23d05d751",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_nonnegativeOrthant_iff",
+        "owner_file": "ReasLib/Analysis/Order/NonnegativeOrthant.lean",
+        "source_name": "mem_nonnegativeOrthant_iff"
+      }
+    ],
+    "item_key": "F-fffa2526eb0cd0d2548cb661",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "0a1738230758c5ded01f20a5bc4a9e892939a5d6ae33e3d67b92106f0a0f1000",
+    "source_digest_before": "805b9abcca5db7779837b9fe6be595f0dd0e1b489392db60347097a23d05d751",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean",
+        "ReasLib/Analysis/Order/NonnegativeOrthant.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "7366ec7a18b66c530899e3e5c26e13c67c2b569ce4876aba15f0c325f444a297",
+        "before_sha256": "eedcb6c6bf9abcc25a03456326deba25524aa936cc620f2b329d4383c6f6e74b",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_22.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "positiveOrthant",
+        "owner_file": "ReasLib/Analysis/Order/PositiveOrthant.lean",
+        "source_name": "positiveOrthant"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_positiveOrthant_iff",
+        "owner_file": "ReasLib/Analysis/Order/PositiveOrthant.lean",
+        "source_name": "mem_positiveOrthant_iff"
+      }
+    ],
+    "item_key": "F-e61ee95c2760ec944de710a0",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7366ec7a18b66c530899e3e5c26e13c67c2b569ce4876aba15f0c325f444a297",
+    "source_digest_before": "eedcb6c6bf9abcc25a03456326deba25524aa936cc620f2b329d4383c6f6e74b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_22.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_22.lean",
+        "ReasLib/Analysis/Order/PositiveOrthant.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "370ce5ce57383829fc34c34b32520816a67fc2551d3aacf411994746cf12591b",
+        "before_sha256": "99a03108bc3a252366d281ec836ba781ba2f2036b2b855644a16b4418ca2d5fa",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sgn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sgn_apply"
+      }
+    ],
+    "item_key": "F-1775d941d06ae16ecbbf5f57",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "370ce5ce57383829fc34c34b32520816a67fc2551d3aacf411994746cf12591b",
+    "source_digest_before": "99a03108bc3a252366d281ec836ba781ba2f2036b2b855644a16b4418ca2d5fa",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518",
+        "before_sha256": "0c0b3fea3da70642187d69b5404ef605e288556085e6cb1ce95d51f7d23d8055",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+        "source_name": "Matrix.frobeniusToLp"
+      },
+      {
+        "action": "promote",
+        "final_name": "Matrix.frobeniusInnerProductSpace",
+        "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+        "source_name": "Matrix.frobeniusInnerProductSpace"
+      },
+      {
+        "action": "promote",
+        "final_name": "trace_transpose_mul_eq_sum_entrywise_mul",
+        "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+        "source_name": "trace_transpose_mul_eq_sum_entrywise_mul"
+      },
+      {
+        "action": "promote",
+        "final_name": "Matrix.inner_eq_trace_transpose_mul",
+        "owner_file": "ReasLib/Analysis/Matrix/Frobenius.lean",
+        "source_name": "Matrix.inner_eq_trace_transpose_mul"
+      }
+    ],
+    "item_key": "F-dbcbab22aa996f5f76b3c42e",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518",
+    "source_digest_before": "0c0b3fea3da70642187d69b5404ef605e288556085e6cb1ce95d51f7d23d8055",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+        "ReasLib/Analysis/Matrix/Frobenius.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "fcc51ce0aa2f32cde732d12c92b444a797b3d46339857b5016eab5e150c37e44",
+        "before_sha256": "1be2822702b6afddacbc37a69cfab3accb2a3da36b08a53835dc5697565b43ef",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one",
+        "owner_file": null,
+        "source_name": "mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one"
+      }
+    ],
+    "item_key": "F-776a8ac016a9f1e81662bb50",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "fcc51ce0aa2f32cde732d12c92b444a797b3d46339857b5016eab5e150c37e44",
+    "source_digest_before": "1be2822702b6afddacbc37a69cfab3accb2a3da36b08a53835dc5697565b43ef",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "c9e0390790a1ffd64d11a28840dc53b6d93e6ba4f539ffe19eeabd858cddca59",
+        "before_sha256": "c2771ff70fb731fc85a8979087c0db309bfcce05541e907806ed854e894b1cd0",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.norm_mulVec_le_opNorm_toLpLin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.exists_norm_le_one_eq_opNorm_toLpLin"
+      }
+    ],
+    "item_key": "F-380d384253b73f5f0c2dd8ff",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "c9e0390790a1ffd64d11a28840dc53b6d93e6ba4f539ffe19eeabd858cddca59",
+    "source_digest_before": "c2771ff70fb731fc85a8979087c0db309bfcce05541e907806ed854e894b1cd0",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "ed8b16012c8d077dd05a0ac1ef9deb48a9009c8f080e5ab32c320b95e4835d64",
+        "before_sha256": "193a2a39487f1b81f5ccc866e95a47c4a613a84b53b699b7d44b3a717f6a9f49",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "WithLp.norm_toLp_eq_sum_component_norm_rpow",
+        "owner_file": "ReasLib/Analysis/Normed/Lp/PiLp.lean",
+        "source_name": "norm_toLp_eq_sum_component_norm_rpow"
+      }
+    ],
+    "item_key": "F-7c954ed489d921bbf59fdc26",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "ed8b16012c8d077dd05a0ac1ef9deb48a9009c8f080e5ab32c320b95e4835d64",
+    "source_digest_before": "193a2a39487f1b81f5ccc866e95a47c4a613a84b53b699b7d44b3a717f6a9f49",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+        "ReasLib/Analysis/Normed/Lp/PiLp.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "95d4ec943a6dcc4f3cfb7fd08e4ba014f824be9cb2b218fa66e9cd68c628d686",
+        "before_sha256": "f83df2be447ede2449a8cbe7763b0952eafb18cad9570444cedf348e2af5f8fe",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.compositeWeightedL2Norm",
+        "owner_file": null,
+        "source_name": "compositeWeightedL2Norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.compositeWeightedL2LinearEquivToPiLp",
+        "owner_file": null,
+        "source_name": "compositeWeightedL2LinearEquivToPiLp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.norm_compositeWeightedL2LinearEquivToPiLp_eq",
+        "owner_file": null,
+        "source_name": "norm_compositeWeightedL2LinearEquivToPiLp_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.rescaledComponentNormSq",
+        "owner_file": null,
+        "source_name": "rescaledComponentNormSq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.compositeWeightedL2Norm_def",
+        "owner_file": null,
+        "source_name": "compositeWeightedL2Norm_def"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.compositeWeightedL2Norm_linearEquivToPiLp_symm_eq",
+        "owner_file": null,
+        "source_name": "compositeWeightedL2Norm_linearEquivToPiLp_symm_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37.compositeWeightedL2Norm_eq_zero_iff",
+        "owner_file": null,
+        "source_name": "compositeWeightedL2Norm_eq_zero_iff"
+      }
+    ],
+    "item_key": "F-d8ea8d2faa228212dfef9d9b",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "95d4ec943a6dcc4f3cfb7fd08e4ba014f824be9cb2b218fa66e9cd68c628d686",
+    "source_digest_before": "f83df2be447ede2449a8cbe7763b0952eafb18cad9570444cedf348e2af5f8fe",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "ff1623e0922db95d78492401f79191f60100ca8488ad99cf4c586f96aca72a12",
+        "before_sha256": "1d3128ad03738eea83f5ba33a47e07d799fb5522dd2ef38718e581107e556cca",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap02/section02.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pairing"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousAt_and_continuous_pairing_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_real_operations_and_scalar_mul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_2_4_continuousAt_const_mul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_2_4_continuous_const_mul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_operations_at_and_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_abs_comp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_projections_and_coordinate_comp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_8_continuous_monomial"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_8_continuous_double_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_8_continuous_comp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_polynomial_two_variables"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_9_continuous_pairing"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_pairing_euclidean"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_10_continuous_monomial"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_10_continuous_weighted_monomial"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_polynomial_multi_index"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prodSumDist"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_11_prodSumDist_self"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_11_prodSumDist_comm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_11_prodSumDist_triangle"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_11_eq_of_prodSumDist_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "metricSpace_prod_sum_dist"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_12_eventually_Ioo_of_continuousAt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_12_tendsto_outer_limsup_inner_nhds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_12_tendsto_outer_liminf_inner_nhds"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_12_tendsto_nhds_forces_value_at_point"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_12_limUnder_section_at_point_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "iterated_limsup_liminf_eq_of_continuousAt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_in_each_variable_of_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "separateContinuityExample"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_continuous_rational_fix_left"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_continuous_rational_fix_right"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_simp_section_of_left_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_simp_section_of_right_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_section_left_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_2_14_section_right_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_in_each_variable_separateContinuityExample"
+      }
+    ],
+    "item_key": "F-868bafb0bbb9bb0e4bd0e84d",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "ff1623e0922db95d78492401f79191f60100ca8488ad99cf4c586f96aca72a12",
+    "source_digest_before": "1d3128ad03738eea83f5ba33a47e07d799fb5522dd2ef38718e581107e556cca",
+    "source_target": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap02/section02.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "8726b255df2f66b430c07f19ebc5c03703bf83598a19f662e9f8bd3286a0de62",
+        "before_sha256": "2db23f3f405c520b9005c2405f3b1f820650c9382971ab2e39b8c3262ffed7b9",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap02/section03.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "IsCompact.image",
+        "owner_file": null,
+        "source_name": "IsCompact.image"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_15_abs_bound",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_15_abs_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_15_exists_argmax_argmin",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_15_exists_argmax_argmin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "maximum_principle",
+        "owner_file": null,
+        "source_name": "maximum_principle"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "IsUniformlyContinuous",
+        "owner_file": null,
+        "source_name": "IsUniformlyContinuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "isUniformlyContinuous_iff_uniformContinuous",
+        "owner_file": null,
+        "source_name": "isUniformlyContinuous_iff_uniformContinuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "continuous_iff_uniformlyContinuous_of_compact",
+        "owner_file": null,
+        "source_name": "continuous_iff_uniformlyContinuous_of_compact"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "uniformlyContinuous_comp",
+        "owner_file": null,
+        "source_name": "uniformlyContinuous_comp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_17_dist_finTwo_pair_le_add",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_17_dist_finTwo_pair_le_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_17_dist_pair_le_add_coords",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_17_dist_pair_le_add_coords"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "uniformlyContinuous_pair",
+        "owner_file": null,
+        "source_name": "uniformlyContinuous_pair"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "coordAdd",
+        "owner_file": null,
+        "source_name": "coordAdd"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "coordSub",
+        "owner_file": null,
+        "source_name": "coordSub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "coordMul",
+        "owner_file": null,
+        "source_name": "coordMul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_18_dist_coord0_coord1_le_dist",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_18_dist_coord0_coord1_le_dist"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_18_uniformlyContinuous_coordAdd",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_18_uniformlyContinuous_coordAdd"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_18_uniformlyContinuous_coordSub",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_18_uniformlyContinuous_coordSub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "helperForProposition_2_18_not_uniformlyContinuous_coordMul",
+        "owner_file": null,
+        "source_name": "helperForProposition_2_18_not_uniformlyContinuous_coordMul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "uniformlyContinuous_add_sub_not_mul",
+        "owner_file": null,
+        "source_name": "uniformlyContinuous_add_sub_not_mul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "uniformlyContinuous_add_sub",
+        "owner_file": null,
+        "source_name": "uniformlyContinuous_add_sub"
+      }
+    ],
+    "item_key": "F-6df0807128b7de7758c411b8",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "8726b255df2f66b430c07f19ebc5c03703bf83598a19f662e9f8bd3286a0de62",
+    "source_digest_before": "2db23f3f405c520b9005c2405f3b1f820650c9382971ab2e39b8c3262ffed7b9",
+    "source_target": "Books/Analysis2_Tao_2022/Chap02/section03.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap02/section03.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "bbe6cb48daedb796cab2ba4cee96e88da58e8bc8742f28193d74c9ddcee363f5",
+        "before_sha256": "fb37382e4d963413fadf9da2b278ddf543c5a092c378b39d57c034c434a059ec",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap02/section05.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "TopologicalSpacePair",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "TopologicalSpacePair"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsNeighborhood",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsNeighborhood"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "TopologicalConvergesFrom",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "TopologicalConvergesFrom"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsInteriorPointTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsInteriorPointTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsExteriorPointTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsExteriorPointTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsBoundaryPointTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsBoundaryPointTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsAdherentPointTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsAdherentPointTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "closureSetTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "closureSetTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsClosed",
+        "owner_file": null,
+        "source_name": "IsClosedTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "relativeTopology",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "relativeTopology"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsContinuousAtTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsContinuousAtTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsContinuousTopological",
+        "owner_file": "ReasLib/Topology/Neighborhood.lean",
+        "source_name": "IsContinuousTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "IsCompact",
+        "owner_file": null,
+        "source_name": "IsCompactTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "CompactSpace",
+        "owner_file": null,
+        "source_name": "IsCompactSpaceTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "T2Space",
+        "owner_file": null,
+        "source_name": "IsHausdorffTopological"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Preorder.topology",
+        "owner_file": null,
+        "source_name": "orderTopology"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "TopologicalSpace.cofinite",
+        "owner_file": null,
+        "source_name": "cofiniteTopology"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "metric_ball_isNeighborhood",
+        "owner_file": null,
+        "source_name": "metric_ball_isNeighborhood"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot",
+        "owner_file": null,
+        "source_name": "tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "exists_topology_only_empty_univ",
+        "owner_file": null,
+        "source_name": "exists_topology_only_empty_univ"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "FirstCountableTopology",
+        "owner_file": null,
+        "source_name": "IsFirstCountableTopological"
+      }
+    ],
+    "item_key": "F-62463051a2f27b189c0e6dcb",
+    "plan_version": 5,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "bbe6cb48daedb796cab2ba4cee96e88da58e8bc8742f28193d74c9ddcee363f5",
+    "source_digest_before": "fb37382e4d963413fadf9da2b278ddf543c5a092c378b39d57c034c434a059ec",
+    "source_target": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+        "ReasLib/Topology/Neighborhood.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "08dcb4909e2c2108e4fb7e3f21621e330ea3b274e11ee3f09ffeba0ce553272a",
+        "before_sha256": "1c098024740bc42249aa41a470a4977df79e42dd4d223362acf1a6cf17559a74",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section01.lean"
+      },
+      {
+        "after_sha256": "35924e0150542748ef94ad084471939129b27c623a47e5318c5d7ce26e4f3455",
+        "before_sha256": null,
+        "operation": "create",
+        "path": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.IsLimitAlong",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "IsLimitAlong"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_1_unpuncturedEpsDelta_iff_punctured"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_1_continuousAt_iff_punctured"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuousAt_iff_limit_and_continuous_iff_limit_all"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_1_1_continuousAt_quadraticMinusFour"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "limit_quadratic_minus_four_at_one"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.IsLimitAlongPunctured",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "IsLimitAlongPunctured"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.mem_of_mem_union_singleton_ne",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "helperForProposition_3_2_mem_of_mem_union_singleton_ne"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_isLimitPunctured_of_subset_singleton"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_seqCondition_of_subset_singleton"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_openCondition_of_subset_singleton"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.limitExtension",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "limitExtension"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_eq_x0_of_mem_union_singleton"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.limitExtension_eq_L_of_eq",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "helperForProposition_3_2_limitExtension_eq_L_of_eq"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.mem_union_singleton_self",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "mem_union_singleton_self"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_continuousAt_limitExtension_of_subset_singleton"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.IsLimitAlongPunctured_iff_sequence",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "helperForProposition_3_2_punctured_iff_sequence"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.IsLimitAlongPunctured_iff_open",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "helperForProposition_3_2_punctured_iff_open"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_2_counterexample_isolated_point"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.value_eq_of_puncturedLimit_and_continuousAt",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "value_eq_of_puncturedLimit_and_continuousAt"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.limit_along_equiv_sequence_open_continuous",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "limit_along_equiv_sequence_open_continuous"
+      },
+      {
+        "action": "promote",
+        "final_name": "LimitAlongSet.limit_along_unique",
+        "owner_file": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "source_name": "limit_along_unique"
+      }
+    ],
+    "item_key": "F-6271fdfd1ac229747e77e7c0",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "08dcb4909e2c2108e4fb7e3f21621e330ea3b274e11ee3f09ffeba0ce553272a",
+    "source_digest_before": "1c098024740bc42249aa41a470a4977df79e42dd4d223362acf1a6cf17559a74",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section01.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section01.lean",
+        "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c",
+        "before_sha256": "24df7914b1f029ab0a91c53e369054e7538eabd1ecf9717078f516f0d39a8cfa",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section02.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_2_4_eq_one_of_le_one_of_not_lt_one"
+      }
+    ],
+    "item_key": "F-f6ab7697be3214514f8b5567",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c",
+    "source_digest_before": "24df7914b1f029ab0a91c53e369054e7538eabd1ecf9717078f516f0d39a8cfa",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section02.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section02.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "c0424320aea5ecdea95a342924e96ca59a54f520daf73f97fd44ce200ad1698e",
+        "before_sha256": "8c66bdc007204f6bf522256be9f076febdbbab8dea9395594dc69241dace045d",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section03.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_3_comap_neBot"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_3_eventually_dist_lt_of_hlim"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_3_cauchySeq_ell"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_3_tendsto_f_limit"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_interchange_limits"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_4_unif_dist_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_4_dist_triangle5"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_eval_tendsto"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsBoundedFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProp_3_3_5_isBounded_of_uniform_dist_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_bounded"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_boundedness"
+      }
+    ],
+    "item_key": "F-222394d2206f5d8293116cac",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "c0424320aea5ecdea95a342924e96ca59a54f520daf73f97fd44ce200ad1698e",
+    "source_digest_before": "8c66bdc007204f6bf522256be9f076febdbbab8dea9395594dc69241dace045d",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section03.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section03.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "2aa5275fdf3e17d56d825041f96a4be0e273dfcd7409e7c0d7c740bb75359c25",
+        "before_sha256": "9b367c978db8240d5bfb27d966915c6c529877a8abe3907f788a5b196866f187",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section04.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "boundedFunctionSpace"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformSupMetric"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "boundedContinuousFunctionSpace"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "unitIntervalSubtype"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "doubleOnUnitInterval"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tripleOnUnitInterval"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "doubleOnUnitInterval_bounded"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tripleOnUnitInterval_bounded"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_4_3_not_isEmpty_unitIntervalSubtype"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_4_3_dist_double_triple"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_4_3_range_coe_unitIntervalSubtype"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformSupMetric_double_triple_unitInterval"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_4_4_bddAbove_dist_range"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_4_4_dist_le_uniformSupMetric"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_4_4_uniformSupMetric_le_of_forall_dist_le"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_4_4_uniformSupMetric_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_uniformSupMetric_iff_uniformlyConvergent"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "boundedContinuousFunctionSpace_subset_boundedFunctionSpace"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "completeSpace_boundedContinuousFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_of_tendstoUniformly"
+      }
+    ],
+    "item_key": "F-9b86ac329d7baa0c24b0c4d6",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "2aa5275fdf3e17d56d825041f96a4be0e273dfcd7409e7c0d7c740bb75359c25",
+    "source_digest_before": "9b367c978db8240d5bfb27d966915c6c529877a8abe3907f788a5b196866f187",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section04.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section04.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "de7ac302762d386c422be3c975d1a5bebca1e3645e8fe964ce4668acc9d3f6b6",
+        "before_sha256": "1c366c8688946ec0ed7c982b9d88ba615063953ebc730f146c95d25af43227ea",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section05.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_2_chooseData"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_2_dist_le_maxBound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_2_dist_sum_sum_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_2_sum_dist_le_sum_max"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "finiteSum_boundedFunctions"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "finiteSum_continuousFunctions"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "SeriesConvergenceMode"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seriesPartialSum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seriesConverges"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsBoundedRealFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "supNorm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_4_bddAbove_range_abs"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_5_4_abs_le_supNorm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "supNorm_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_5_seriesPartialSum_eq_sum_range_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_5_norm_le_supNorm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_5_tendstoUniformly_seriesPartialSum_tsum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_5_seriesPartialSum_continuous"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrass_M_test"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometricSeriesTermOnIoo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometricSeriesSumOnIoo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_seriesPartialSum_closedForm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_dist_to_limit_closedForm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_pointwiseConvergence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_xNValue"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_xN_ge_half"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_xN_mem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_2_counterexample_large_error"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example352_pointwise_not_uniform"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "seriesConverges_pointwise_of_uniform"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_X"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_f"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_f_bounded"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_f_boundedSubtype"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_abs_value_le_four"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_delta_point_mem_Ioo"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_exists_abs_gt_of_lt_four"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_supNorm_le_four"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example356_supNorm_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometricSeriesTermOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometricSeriesSumOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_8_abs_coe_le_r"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_8_abs_pow_le_r_pow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_8_supNorm_term_eq_r_pow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_5_8_tsum_pow_succ_eq_div"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example358_uniform_convergence_geometric_on_Icc"
+      }
+    ],
+    "item_key": "F-a38213f00c41b851f98928fc",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "de7ac302762d386c422be3c975d1a5bebca1e3645e8fe964ce4668acc9d3f6b6",
+    "source_digest_before": "1c366c8688946ec0ed7c982b9d88ba615063953ebc730f146c95d25af43227ea",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section05.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section05.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "90d2e3305d4bfbf126f8c827b633f54c39e13e61e5b5d790a9529296d96607f6",
+        "before_sha256": "3c5dee84141eea31d4fc611ec1cf654462b9159e15b36f388bede1702cf941ef",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section06.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_6_eventually_norm_sub_le_on_uIoc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_6_ae_tendsto_on_uIoc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_6_intervalIntegrable_limit"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_6_tendsto_intervalIntegral"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_intervalIntegral"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_intervalIntegral_interchange"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_intervalIntegrable_partialSums"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_intervalIntegral_partialSums"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_tendsto_integral_partials"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_hasSumConditional_of_tendsto_range"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_intervalIntegral_hasSumConditional"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_8_hasSum_of_summable_unconditional"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformSeries_intervalIntegral"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_6_3_hasSum_power_div"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_6_3_tsum_shift_pow_div"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "log_one_sub_eq_tsum_power_div"
+      }
+    ],
+    "item_key": "F-2f45253df3bef1ea5762c9f0",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "90d2e3305d4bfbf126f8c827b633f54c39e13e61e5b5d790a9529296d96607f6",
+    "source_digest_before": "3c5dee84141eea31d4fc611ec1cf654462b9159e15b36f388bede1702cf941ef",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section06.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section06.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "d3ba1b688d99080718e5e9532701404bf0cce03bcb2020d0007d51cbaa5a4009",
+        "before_sha256": "c89084e279af8ed6c9959d1f2066f0f6b941767a17f30320dd525177c3c78cbf",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinScaledSeq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sinScaledLimit"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_19_norm_sinScaledSeq_le_inv_sqrt"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_19_deriv_sinScaledSeq"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_19_not_tendsto_deriv_at_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_19"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sqrtShiftedSeq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "absFun"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_sqrtShiftedSeq_zero_eq_absFun"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_not_differentiableAt_absFun_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_Icc_mem_nhds_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_not_differentiableOn_absFun_Icc"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_not_forall_differentiableOn"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_eventually_inv_lt"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_eventually_inv_succ_lt"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_norm_sqrtShiftedSeq_sub_absFun_le_inv"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_inner_ne_zero_of_one_le"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_differentiableAt_sqrtShiftedSeq_of_one_le"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proposition_3_20"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_9_continuousOn_g_Icc"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_9_abs_sub_le_interval_length"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_9_sub_eq_integral_deriv"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_9_integral_error_bound_on_uIcc"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_9_dist_bound_fn_to_flim"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "uniformLimit_of_uniformlyConvergentDerivatives"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "supNormOn"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_norm_deriv_le_supNormOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_tendstoUniformlyOn_derivSeries"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_liftedPartialSum"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_continuous_subtype_derivPartialSum"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_hasDerivAt_liftedPartialSum"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_deriv_liftedPartialSum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_differentiableOn_liftedPartialSum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc"
+      }
+    ],
+    "item_key": "F-60243eaa653e53698a1f3070",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d3ba1b688d99080718e5e9532701404bf0cce03bcb2020d0007d51cbaa5a4009",
+    "source_digest_before": "c89084e279af8ed6c9959d1f2066f0f6b941767a17f30320dd525177c3c78cbf",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "eec66d276e6d95347b6bfc5b0d1a8de38d1e4e48acfb8725c29ff97fe1613a35",
+        "before_sha256": "91693b58aaa588200d44f5e50b3ce8dfe9258f07488b9513bc62d96c010fe23f",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap03/section08.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsPolynomialOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsPolynomialDegreeOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "examplePolynomialFunctionOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_8_2_eval_witness"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_8_2_natDegree_witness"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForExample_3_8_2_coeff4_witness_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "example_3_8_2"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "polynomialFunctionsOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_1_polynomial_bcf_mem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_1_dist_mkOfCompact_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_1_exists_polynomial_in_ball"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "polynomialFunctionsOnIcc_dense"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_2_eventually_halfExp_le_absDiff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_2_eventually_gt_anyBound_absDiff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_2_iSup_eq_top_absDiff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "failure_uniform_polynomial_approximation_real_exp"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_11_polynomial_near_bundled_map"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_11_pointwise_lt_of_supnorm_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_11_eval_form_and_weakening"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrassApproximationOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsSupportedOnIcc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_12_restrict_continuousOnIcc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_12_exists_polynomial_onIcc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForTheorem_3_12_rewrite_restricted_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrassApproximation_supportedOnIcc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsCompactlySupported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "compactSupportIntegral"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_1_leftEndpoint_zero_of_supported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_1_rightEndpoint_zero_of_supported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_1_support_subset_Ioc_of_supported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "integral_eq_of_supported_on_two_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsApproximationToIdentity"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_polynomial_approximate_identity"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "realConvolution"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "realConvolutionFun"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convolution_polynomial_on_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convolution_approx_identity_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_23_realConvolutionFun_eq_star"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_23_supportSubsetIcc_of_IsCompactlySupported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_23_hasCompactSupport_of_IsCompactlySupported"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_23_isCompactlySupported_convolutionFun"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForProposition_3_23_convolution_add_right"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convolution_basic_properties"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ConvolutionDefined"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diracDelta"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_diracDelta_ae_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_diracDelta_shift_ae_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_integrable_diracDelta"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_integrable_diracDelta_shift"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_diracDelta_identity_counterexample"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_convolutionDefined_constOne_diracDelta"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_convolutionDefined_diracDelta_constOne"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagnostic_counterexample_data_for_convolution_associativity_derivative_identity"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convolution_associativity_derivative_identity"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "zero_mem_Icc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "one_mem_Icc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_5_notMem_Icc01_split"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_5_IccExtend_zero_outside"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_5_IccExtend_eq_ifExtension"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_3_5_continuous_IccExtend"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "continuous_extension_by_zero_Icc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrassApproximationOnIcc01_zeroEndpoints"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrassApproximationOnIcc01"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weierstrassApproximationOnIcc_sup"
+      }
+    ],
+    "item_key": "F-197fbd59c54b2657b99ee997",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "eec66d276e6d95347b6bfc5b0d1a8de38d1e4e48acfb8725c29ff97fe1613a35",
+    "source_digest_before": "91693b58aaa588200d44f5e50b3ce8dfe9258f07488b9513bc62d96c010fe23f",
+    "source_target": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap03/section08.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "9c629fcc4a21bc4d65cf50c526af2ba548798402c3dd272ea3d964f8286a32f3",
+        "before_sha256": "91e31c93d951b9841ede1fe94950ab7e372787e6cea218bdaa1794f217dbcd0f",
+        "operation": "edit",
+        "path": "Books/Analysis2_Tao_2022/Chap04/section01.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.radiusOfConvergence"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.radiusOfConvergence_eq_ofScalarsRadius"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "reciprocalOneSub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ne_one_of_mem_Ioo_neg_one_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "reciprocalOneSub_ext"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "reciprocalOneSub_ext_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "geometric_series_eq_reciprocalOneSub_and_analyticAt_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ne_one_of_mem_Ioo_one_three"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "shifted_geometric_series_eq_reciprocalOneSub_and_analyticAt_two"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.diverges_outside_radius"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.converges_absolutely_inside_radius"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.uniformly_converges_on_compact_subintervals"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.term_by_term_differentiation_of_power_series"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.term_by_term_integration_of_power_series"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_4_1_2_abs_shift_lt_one"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_4_1_2_alternating_term_as_neg_geometric"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_4_1_2_tsum_identity"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "helperForLemma_4_1_2_analyticAt_two"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_3_shiftedHasFPowerSeriesOnBall"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_3_existsStrictIntermediateRadius"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_3_Icc_subset_ball"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_3_rewriteSeriesForms"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_3_continuousAt_inside_radius"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_1_radius_eq_ofScalarsRadius"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_1_tendsto_weightedNorm_zero_of_summable"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_1_ofRealAbs_le_radius_of_summable"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_4_ball_eq_insideRadiusSet"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_4_derivHasFPowerSeriesOnBall"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_4_rewriteDerivedPartialSums"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_4_differentiableOn_insideRadius"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_endpoint_radius_bounds"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_abs_sub_le_maxEndpoint"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_term_continuous"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_termContinuousMap"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_summable_restrictedTermNorms"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "FormalPowerSeriesCenteredAt.helperForTheorem_4_1_5_intervalIntegral_term_formula"
+      }
+    ],
+    "item_key": "F-0f3c9872c41e5b766da4fe8d",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "9c629fcc4a21bc4d65cf50c526af2ba548798402c3dd272ea3d964f8286a32f3",
+    "source_digest_before": "91e31c93d951b9841ede1fe94950ab7e372787e6cea218bdaa1794f217dbcd0f",
+    "source_target": "Books/Analysis2_Tao_2022/Chap04/section01.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/Analysis2_Tao_2022/Chap04/section01.lean"
+      ],
+      "static_gates": "passed"
+    }
+  }
+]

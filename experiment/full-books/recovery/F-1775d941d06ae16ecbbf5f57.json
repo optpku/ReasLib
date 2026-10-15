@@ -1,0 +1,27 @@
+{
+  "item_key": "F-1775d941d06ae16ecbbf5f57",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sgn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sgn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "sgn_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.sgn_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7d5ac612b9c686b306e03afa843f1cfea09eccf318a52c30b3e54f87af30e900",
+  "source_target_sha256": "370ce5ce57383829fc34c34b32520816a67fc2551d3aacf411994746cf12591b",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "item_key": "F-868bafb0bbb9bb0e4bd0e84d",
+  "file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "pairing",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.pairing",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "continuousAt_and_continuous_pairing_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.continuousAt_and_continuous_pairing_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_real_operations_and_scalar_mul",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.continuous_real_operations_and_scalar_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_2_4_continuousAt_const_mul",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_2_4_continuousAt_const_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_2_4_continuous_const_mul",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForTheorem_2_4_continuous_const_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_operations_at_and_continuous",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.continuous_operations_at_and_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_abs_comp",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.continuous_abs_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_projections_and_coordinate_comp",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.continuous_projections_and_coordinate_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_8_continuous_monomial",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_2_8_continuous_monomial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_8_continuous_double_sum",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForProposition_2_8_continuous_double_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_8_continuous_comp",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_2_8_continuous_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_polynomial_two_variables",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.continuous_polynomial_two_variables",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_9_continuous_pairing",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_2_9_continuous_pairing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_pairing_euclidean",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.continuous_pairing_euclidean",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_10_continuous_monomial",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_2_10_continuous_monomial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_10_continuous_weighted_monomial",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_2_10_continuous_weighted_monomial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_polynomial_multi_index",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.continuous_polynomial_multi_index",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prodSumDist",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.prodSumDist",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_2_11_prodSumDist_self",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_self",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_11_prodSumDist_comm",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_comm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_11_prodSumDist_triangle",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_triangle",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_11_eq_of_prodSumDist_eq_zero",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_2_11_eq_of_prodSumDist_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricSpace_prod_sum_dist",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.metricSpace_prod_sum_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_12_eventually_Ioo_of_continuousAt",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_2_12_eventually_Ioo_of_continuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_12_tendsto_outer_limsup_inner_nhds",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForProposition_2_12_tendsto_outer_limsup_inner_nhds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_12_tendsto_outer_liminf_inner_nhds",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForProposition_2_12_tendsto_outer_liminf_inner_nhds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_12_tendsto_nhds_forces_value_at_point",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForProposition_2_12_tendsto_nhds_forces_value_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_12_limUnder_section_at_point_eq",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForProposition_2_12_limUnder_section_at_point_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "iterated_limsup_liminf_eq_of_continuousAt",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.iterated_limsup_liminf_eq_of_continuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_in_each_variable_of_continuous",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.continuous_in_each_variable_of_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "separateContinuityExample",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.separateContinuityExample",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_continuous_rational_fix_left",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForProposition_2_14_continuous_rational_fix_left",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_continuous_rational_fix_right",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForProposition_2_14_continuous_rational_fix_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_simp_section_of_left_ne_zero",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForProposition_2_14_simp_section_of_left_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_simp_section_of_right_ne_zero",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.helperForProposition_2_14_simp_section_of_right_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_section_left_zero",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.helperForProposition_2_14_section_left_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_14_section_right_zero",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.helperForProposition_2_14_section_right_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_in_each_variable_separateContinuityExample",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.continuous_in_each_variable_separateContinuityExample",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d4f0c90812737c4a1efb10ade76859de59174ac06c3eb00dd7135320f4b1703f",
+  "source_target_sha256": "ff1623e0922db95d78492401f79191f60100ca8488ad99cf4c586f96aca72a12",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

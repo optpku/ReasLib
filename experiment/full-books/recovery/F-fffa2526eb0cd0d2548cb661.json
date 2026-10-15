@@ -1,0 +1,21 @@
+{
+  "item_key": "F-fffa2526eb0cd0d2548cb661",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_nonnegativeOrthant_iff",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_nonnegativeOrthant_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c3b2e088395173824166d902366505b73d0d58138690e3330b86d3ada42b4b92",
+  "source_target_sha256": "0a1738230758c5ded01f20a5bc4a9e892939a5d6ae33e3d67b92106f0a0f1000",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

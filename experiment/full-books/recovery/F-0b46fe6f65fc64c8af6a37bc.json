@@ -1,0 +1,255 @@
+{
+  "item_key": "F-0b46fe6f65fc64c8af6a37bc",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "partialSumsFromOne",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.partialSumsFromOne",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "partialSumsFromOne_eq_sum_range_succ",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.partialSumsFromOne_eq_sum_range_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SeriesConvergesTo",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.SeriesConvergesTo",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SeriesConvergent",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.SeriesConvergent",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SeriesDivergent",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.SeriesDivergent",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SeriesCauchy",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.SeriesCauchy",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "seriesConvergesTo_iff_hasSum_shift",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.seriesConvergesTo_iff_hasSum_shift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "seriesConvergent_iff_summable",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.seriesConvergent_iff_summable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_limit_eq_tsum",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.series_limit_eq_tsum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergent_iff_convergent_tail",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.series_convergent_iff_convergent_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_series_sum",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.geometric_series_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_half_partial_sum_closed_form",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.geometric_half_partial_sum_closed_form",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_half_partial_sum_closed_form_inv",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.geometric_half_partial_sum_closed_form_inv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_half_partial_sum_eq",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.geometric_half_partial_sum_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_half_series_converges",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.geometric_half_series_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialSumsFromOne_add_tail",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.partialSumsFromOne_add_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialSumsFromOne_sub_eq_tail",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.partialSumsFromOne_sub_eq_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dist_partialSums_eq_norm_tail",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.dist_partialSums_eq_norm_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_cauchy_iff_tail_norm_small",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.series_cauchy_iff_tail_norm_small",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergent_tendsto_zero",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.series_convergent_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_ge_one_not_norm_lt_one",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.abs_ge_one_not_norm_lt_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "geometric_series_diverges_of_abs_ge_one",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.geometric_series_diverges_of_abs_ge_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "harmonic_shift_not_summable",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.harmonic_shift_not_summable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "harmonic_series_diverges",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.harmonic_series_diverges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergesTo_smul",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.series_convergesTo_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergesTo_add",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.series_convergesTo_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergent_nonneg_iff_bddAbove",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.series_convergent_nonneg_iff_bddAbove",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SeriesAbsolutelyConvergent",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.SeriesAbsolutelyConvergent",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SeriesConditionallyConvergent",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.SeriesConditionallyConvergent",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "series_convergent_of_abs_convergent",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.series_convergent_of_abs_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergent_of_le",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.series_convergent_of_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_divergent_of_le",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.series_divergent_of_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "p_series_converges_iff",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.p_series_converges_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_convergent_one_div_sq_add_one",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.series_convergent_one_div_sq_add_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ratio_test_converges",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.ratio_test_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ratio_test_diverges",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.ratio_test_diverges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "summable_pow_div_factorial",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.summable_pow_div_factorial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "summable_shift_pow_div_factorial",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.summable_shift_pow_div_factorial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "summable_norm_shift_pow_div_factorial",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.summable_norm_shift_pow_div_factorial",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "series_abs_convergent_two_pow_div_factorial",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.series_abs_convergent_two_pow_div_factorial",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9f1d682fa5b7d725355ec2af4116d1cd9a3e8a3b396df50bad28f649126dde90",
+  "source_target_sha256": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

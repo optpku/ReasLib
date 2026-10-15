@@ -1,0 +1,27 @@
+{
+  "item_key": "F-380d384253b73f5f0c2dd8ff",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.norm_mulVec_le_opNorm_toLpLin",
+      "certificate": "Matrix.recovered_0",
+      "public_reference": "_root_.Matrix.norm_mulVec_le_opNorm_toLpLin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.exists_norm_le_one_eq_opNorm_toLpLin",
+      "certificate": "Matrix.recovered_1",
+      "public_reference": "_root_.Matrix.exists_norm_le_one_eq_opNorm_toLpLin",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c2c4596717ca6734e5321deaa433d163f3a89f9eeb7208d8ba888ae8bb624ea4",
+  "source_target_sha256": "c9e0390790a1ffd64d11a28840dc53b6d93e6ba4f539ffe19eeabd858cddca59",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

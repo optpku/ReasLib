@@ -1,0 +1,135 @@
+{
+  "item_key": "F-9b86ac329d7baa0c24b0c4d6",
+  "file": "Books/Analysis2_Tao_2022/Chap03/section04.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "boundedFunctionSpace",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.boundedFunctionSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uniformSupMetric",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.uniformSupMetric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "boundedContinuousFunctionSpace",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.boundedContinuousFunctionSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "unitIntervalSubtype",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.unitIntervalSubtype",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "doubleOnUnitInterval_bounded",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.doubleOnUnitInterval_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tripleOnUnitInterval_bounded",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.tripleOnUnitInterval_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "doubleOnUnitInterval",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.doubleOnUnitInterval",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "tripleOnUnitInterval",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.tripleOnUnitInterval",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExample_3_4_3_not_isEmpty_unitIntervalSubtype",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForExample_3_4_3_not_isEmpty_unitIntervalSubtype",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_3_4_3_dist_double_triple",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForExample_3_4_3_dist_double_triple",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_3_4_3_range_coe_unitIntervalSubtype",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForExample_3_4_3_range_coe_unitIntervalSubtype",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformSupMetric_double_triple_unitInterval",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.uniformSupMetric_double_triple_unitInterval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_4_4_bddAbove_dist_range",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_3_4_4_bddAbove_dist_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_4_4_dist_le_uniformSupMetric",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_3_4_4_dist_le_uniformSupMetric",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_4_4_uniformSupMetric_le_of_forall_dist_le",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_3_4_4_uniformSupMetric_le_of_forall_dist_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_4_4_uniformSupMetric_nonneg",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_3_4_4_uniformSupMetric_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_uniformSupMetric_iff_uniformlyConvergent",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.tendsto_uniformSupMetric_iff_uniformlyConvergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedContinuousFunctionSpace_subset_boundedFunctionSpace",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.boundedContinuousFunctionSpace_subset_boundedFunctionSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completeSpace_boundedContinuousFunction",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.completeSpace_boundedContinuousFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_of_tendstoUniformly",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.continuous_of_tendstoUniformly",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "bb7b35bef2707e0f757985c63214b486c8e574100080d1ec6f831f029170b99c",
+  "source_target_sha256": "2aa5275fdf3e17d56d825041f96a4be0e273dfcd7409e7c0d7c740bb75359c25",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "item_key": "F-6df0807128b7de7758c411b8",
+  "file": "Books/Analysis2_Tao_2022/Chap02/section03.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "continuous_maps_preserve_compactness",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsCompact.image",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_15_abs_bound",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_2_15_abs_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_15_exists_argmax_argmin",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProposition_2_15_exists_argmax_argmin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "maximum_principle",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.maximum_principle",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsUniformlyContinuous",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.IsUniformlyContinuous",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isUniformlyContinuous_iff_uniformContinuous",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.isUniformlyContinuous_iff_uniformContinuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_iff_uniformlyContinuous_of_compact",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.continuous_iff_uniformlyContinuous_of_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformlyContinuous_comp",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.uniformlyContinuous_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_17_dist_finTwo_pair_le_add",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_2_17_dist_finTwo_pair_le_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_17_dist_pair_le_add_coords",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_2_17_dist_pair_le_add_coords",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformlyContinuous_pair",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.uniformlyContinuous_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordAdd",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.coordAdd",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "coordSub",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.coordSub",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "coordMul",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.coordMul",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_2_18_dist_coord0_coord1_le_dist",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_2_18_dist_coord0_coord1_le_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_18_uniformlyContinuous_coordAdd",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_2_18_uniformlyContinuous_coordAdd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_18_uniformlyContinuous_coordSub",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_2_18_uniformlyContinuous_coordSub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_18_not_uniformlyContinuous_coordMul",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForProposition_2_18_not_uniformlyContinuous_coordMul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformlyContinuous_add_sub_not_mul",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.uniformlyContinuous_add_sub_not_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformlyContinuous_add_sub",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.uniformlyContinuous_add_sub",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d0adb4aa0cb364b9fa89721612f0cdddbbb3ff5e783fb45f01d679f09adc5197",
+  "source_target_sha256": "8726b255df2f66b430c07f19ebc5c03703bf83598a19f662e9f8bd3286a0de62",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

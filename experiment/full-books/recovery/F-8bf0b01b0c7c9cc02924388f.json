@@ -1,0 +1,27 @@
+{
+  "item_key": "F-8bf0b01b0c7c9cc02924388f",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "interval_real_iff_two_points_and_between",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.interval_real_iff_two_points_and_between",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cantor_real_uncountable",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.cantor_real_uncountable",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dcc2f9e64b7e6bd3c7f5f107be3a1c071c46dd12a17729fc30d8487cb7cb0164",
+  "source_target_sha256": "f102c26d72753058e4e5a6d008a5fd94a262afaffe2327a4bd0d6ace1724a0c0",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

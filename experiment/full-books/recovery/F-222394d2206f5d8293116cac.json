@@ -1,0 +1,99 @@
+{
+  "item_key": "F-222394d2206f5d8293116cac",
+  "file": "Books/Analysis2_Tao_2022/Chap03/section03.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "uniformLimit_continuousAt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.uniformLimit_continuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_continuous",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.uniformLimit_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_3_comap_neBot",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProp_3_3_3_comap_neBot",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_3_eventually_dist_lt_of_hlim",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProp_3_3_3_eventually_dist_lt_of_hlim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_3_cauchySeq_ell",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProp_3_3_3_cauchySeq_ell",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_3_tendsto_f_limit",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForProp_3_3_3_tendsto_f_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_interchange_limits",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.uniformLimit_interchange_limits",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_4_unif_dist_lt",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProp_3_3_4_unif_dist_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProp_3_3_4_dist_triangle5",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProp_3_3_4_dist_triangle5",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_eval_tendsto",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.uniformLimit_eval_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBoundedFunction",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.IsBoundedFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProp_3_3_5_isBounded_of_uniform_dist_lt",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProp_3_3_5_isBounded_of_uniform_dist_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_bounded",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.uniformLimit_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_boundedness",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.uniformLimit_boundedness",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "db1498b05b7d0dddec97ebf9a31dabd7a700fcf7609b5409b3d8f676ae973022",
+  "source_target_sha256": "c0424320aea5ecdea95a342924e96ca59a54f520daf73f97fd44ce200ad1698e",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

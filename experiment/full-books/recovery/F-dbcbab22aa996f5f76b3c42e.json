@@ -1,0 +1,39 @@
+{
+  "item_key": "F-dbcbab22aa996f5f76b3c42e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.frobeniusToLp",
+      "certificate": "Matrix.recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Frobenius.0.Matrix.frobeniusToLp\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Matrix.frobeniusInnerProductSpace",
+      "certificate": "Matrix.recovered_1",
+      "public_reference": "_root_.Matrix.frobeniusInnerProductSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "trace_transpose_mul_eq_sum_entrywise_mul",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.trace_transpose_mul_eq_sum_entrywise_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.inner_eq_trace_transpose_mul",
+      "certificate": "Matrix.recovered_3",
+      "public_reference": "_root_.Matrix.inner_eq_trace_transpose_mul",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d14746ee7cf2e5d12d5ab008dd5ffc4da6cff8c8fc6f83ba3577c888e4a445e5",
+  "source_target_sha256": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

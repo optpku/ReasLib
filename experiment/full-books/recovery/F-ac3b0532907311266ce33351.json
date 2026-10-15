@@ -1,0 +1,289 @@
+{
+  "item_key": "F-ac3b0532907311266ce33351",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "RealSequence",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.RealSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BoundedSequence",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.BoundedSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BoundedBelowSequence",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.BoundedBelowSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BoundedAboveSequence",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.BoundedAboveSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "real_mem_closedBall_0_iff_abs_le",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.real_mem_closedBall_0_iff_abs_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "range_subset_closedBall_iff_abs_bound",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.range_subset_closedBall_iff_abs_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedSequence_iff_isBounded_range",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.boundedSequence_iff_isBounded_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedAboveSequence_iff_bddAbove_range",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.boundedAboveSequence_iff_bddAbove_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedBelowSequence_iff_bddBelow_range",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.boundedBelowSequence_iff_bddBelow_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ConvergesTo",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.ConvergesTo",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ConvergentSequence",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.ConvergentSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "convergesTo_iff_tendsto",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.convergesTo_iff_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constant_seq_converges",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.constant_seq_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constant_one_converges",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.constant_one_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_inv_nat_succ",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.tendsto_inv_nat_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inv_nat_converges_to_zero",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.inv_nat_converges_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_signs_diverges",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.alternating_signs_diverges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergesTo_unique",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.convergesTo_unique",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergentSequence_bounded",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.convergentSequence_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_fraction_abs_sub_eq",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.quadratic_fraction_abs_sub_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_fraction_abs_le_inv",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.quadratic_fraction_abs_le_inv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_fraction_converges_to_one",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.quadratic_fraction_converges_to_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "MonotoneIncreasingSequence",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.MonotoneIncreasingSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MonotoneDecreasingSequence",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.MonotoneDecreasingSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MonotoneSequence",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.MonotoneSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "monotoneIncreasingSequence_tendsto_sup",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.monotoneIncreasingSequence_tendsto_sup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "monotoneDecreasingSequence_tendsto_inf",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.monotoneDecreasingSequence_tendsto_inf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "monotone_sequence_bounded_iff_convergent",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.monotone_sequence_bounded_iff_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "monotoneIncreasingSequence_iff_monotone",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.monotoneIncreasingSequence_iff_monotone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "monotoneDecreasingSequence_iff_antitone",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.monotoneDecreasingSequence_iff_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inv_sqrt_sequence_converges",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.inv_sqrt_sequence_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "harmonic_partial_sums_unbounded",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.harmonic_partial_sums_unbounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_monotone_sequences_tendsto_sup_inf",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.exists_monotone_sequences_tendsto_sup_inf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sequenceTail",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.sequenceTail",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "convergesTo_tail_of_converges",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.convergesTo_tail_of_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergesTo_of_tail_converges",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.convergesTo_of_tail_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergentSequence_iff_all_tails_converge",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.convergentSequence_iff_all_tails_converge",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergentSequence_iff_exists_tail_converges",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.convergentSequence_iff_exists_tail_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergesTo_tail_limit_eq",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.convergesTo_tail_limit_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "RealSubsequence",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "subsequence_indices_ge_self",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.subsequence_indices_ge_self",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "RealSubsequence.asSequence",
+      "certificate": "RealSubsequence.recovered_41",
+      "public_reference": "_root_.RealSubsequence.asSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsRealSubsequence",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.IsRealSubsequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "convergesTo_subsequence",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.convergesTo_subsequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternatingZeroOneSequence",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.alternatingZeroOneSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "alternatingZeroOne_subsequences_converge",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.alternatingZeroOne_subsequences_converge",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "378e5707c0982de655ab5cd4f658d9fba453a2415006b02709ed0d2f276d5825",
+  "source_target_sha256": "63f44856fe0f5a1879690c8142c0480fc1f990e2c6d650117ae242f9700b62a6",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "item_key": "F-776a8ac016a9f1e81662bb50",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_orthogonalGroup_iff_mul_transpose_eq_one_and_transpose_mul_eq_one",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8c4ba004407c8c54886639534516e2c3fc5e72d09f4e82c603cb08b00ce1869e",
+  "source_target_sha256": "fcc51ce0aa2f32cde732d12c92b444a797b3d46339857b5016eab5e150c37e44",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "item_key": "F-d8ea8d2faa228212dfef9d9b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "compositeWeightedL2Norm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.compositeWeightedL2Norm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "compositeWeightedL2LinearEquivToPiLp",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.compositeWeightedL2LinearEquivToPiLp",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "norm_compositeWeightedL2LinearEquivToPiLp_eq",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.norm_compositeWeightedL2LinearEquivToPiLp_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rescaledComponentNormSq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.rescaledComponentNormSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compositeWeightedL2Norm_def",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.compositeWeightedL2Norm_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compositeWeightedL2Norm_linearEquivToPiLp_symm_eq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.compositeWeightedL2Norm_linearEquivToPiLp_symm_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compositeWeightedL2Norm_eq_zero_iff",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.compositeWeightedL2Norm_eq_zero_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5b015987caa0f1cd94d5f2d733e7b697f4ca08a56cd22b874558426006a5c64e",
+  "source_target_sha256": "95d4ec943a6dcc4f3cfb7fd08e4ba014f824be9cb2b218fa66e9cd68c628d686",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

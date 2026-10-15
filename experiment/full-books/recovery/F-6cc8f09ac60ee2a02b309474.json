@@ -1,0 +1,39 @@
+{
+  "item_key": "F-6cc8f09ac60ee2a02b309474",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "halfSpace",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.halfSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_halfSpace_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_halfSpace_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordinateHalfSpace",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.coordinateHalfSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_coordinateHalfSpace_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_coordinateHalfSpace_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d3432ff0f8442974fbef3a2b3b8713a8735444a9a48b648d5365658bc1a7fa75",
+  "source_target_sha256": "7f8d1c6e6f24b7eb22dbb7ed706853601827bc624547810cb1ccb016e2555941",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

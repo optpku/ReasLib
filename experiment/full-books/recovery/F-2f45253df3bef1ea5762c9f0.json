@@ -1,0 +1,111 @@
+{
+  "item_key": "F-2f45253df3bef1ea5762c9f0",
+  "file": "Books/Analysis2_Tao_2022/Chap03/section06.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_3_6_eventually_norm_sub_le_on_uIoc",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_3_6_eventually_norm_sub_le_on_uIoc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_6_ae_tendsto_on_uIoc",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_3_6_ae_tendsto_on_uIoc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_6_intervalIntegrable_limit",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_3_6_intervalIntegrable_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_6_tendsto_intervalIntegral",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_3_6_tendsto_intervalIntegral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_intervalIntegral",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.uniformLimit_intervalIntegral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformLimit_intervalIntegral_interchange",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.uniformLimit_intervalIntegral_interchange",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_intervalIntegrable_partialSums",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForTheorem_3_8_intervalIntegrable_partialSums",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_intervalIntegral_partialSums",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForTheorem_3_8_intervalIntegral_partialSums",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_tendsto_integral_partials",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_3_8_tendsto_integral_partials",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_hasSumConditional_of_tendsto_range",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForTheorem_3_8_hasSumConditional_of_tendsto_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_intervalIntegral_hasSumConditional",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForTheorem_3_8_intervalIntegral_hasSumConditional",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_3_8_hasSum_of_summable_unconditional",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForTheorem_3_8_hasSum_of_summable_unconditional",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformSeries_intervalIntegral",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.uniformSeries_intervalIntegral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_3_6_3_hasSum_power_div",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForExample_3_6_3_hasSum_power_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_3_6_3_tsum_shift_pow_div",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForExample_3_6_3_tsum_shift_pow_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "log_one_sub_eq_tsum_power_div",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.log_one_sub_eq_tsum_power_div",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1986c448e9f3159b45a58f18b8829201f81982143169108a3d5ab9b6d4e8f329",
+  "source_target_sha256": "90d2e3305d4bfbf126f8c827b633f54c39e13e61e5b5d790a9529296d96607f6",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

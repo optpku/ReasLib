@@ -1,0 +1,339 @@
+{
+  "item_key": "F-207eade1ac781099bc166d4f",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "OrderedSet",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "OrderedSet.le",
+      "certificate": "OrderedSet.recovered_1",
+      "public_reference": "_root_.OrderedSet.le",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.toStrictTotalOrder",
+      "certificate": "OrderedSet.recovered_2",
+      "public_reference": "_root_.OrderedSet.toStrictTotalOrder",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.ofStrictTotalOrder",
+      "certificate": "OrderedSet.recovered_3",
+      "public_reference": "_root_.OrderedSet.ofStrictTotalOrder",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.IsUpperBound",
+      "certificate": "OrderedSet.recovered_4",
+      "public_reference": "_root_.OrderedSet.IsUpperBound",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.IsLowerBound",
+      "certificate": "OrderedSet.recovered_5",
+      "public_reference": "_root_.OrderedSet.IsLowerBound",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.BoundedAbove",
+      "certificate": "OrderedSet.recovered_6",
+      "public_reference": "_root_.OrderedSet.BoundedAbove",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.BoundedBelow",
+      "certificate": "OrderedSet.recovered_7",
+      "public_reference": "_root_.OrderedSet.BoundedBelow",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.IsLeastUpperBound",
+      "certificate": "OrderedSet.recovered_8",
+      "public_reference": "_root_.OrderedSet.IsLeastUpperBound",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.IsGreatestLowerBound",
+      "certificate": "OrderedSet.recovered_9",
+      "public_reference": "_root_.OrderedSet.IsGreatestLowerBound",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.Bounded",
+      "certificate": "OrderedSet.recovered_10",
+      "public_reference": "_root_.OrderedSet.Bounded",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.supremum",
+      "certificate": "OrderedSet.recovered_11",
+      "public_reference": "_root_.OrderedSet.supremum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.infimum",
+      "certificate": "OrderedSet.recovered_12",
+      "public_reference": "_root_.OrderedSet.infimum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.supremum_spec",
+      "certificate": "OrderedSet.recovered_13",
+      "public_reference": "_root_.OrderedSet.supremum_spec",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.infimum_spec",
+      "certificate": "OrderedSet.recovered_14",
+      "public_reference": "_root_.OrderedSet.infimum_spec",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.LeastUpperBoundProperty",
+      "certificate": "OrderedSet.recovered_15",
+      "public_reference": "_root_.OrderedSet.LeastUpperBoundProperty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "OrderedSet.boundedAbove_iff_bddAbove",
+      "certificate": "OrderedSet.recovered_16",
+      "public_reference": "_root_.OrderedSet.boundedAbove_iff_bddAbove",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.boundedBelow_iff_bddBelow",
+      "certificate": "OrderedSet.recovered_17",
+      "public_reference": "_root_.OrderedSet.boundedBelow_iff_bddBelow",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.leastUpperBound_iff_isLUB",
+      "certificate": "OrderedSet.recovered_18",
+      "public_reference": "_root_.OrderedSet.leastUpperBound_iff_isLUB",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.greatestLowerBound_iff_isGLB",
+      "certificate": "OrderedSet.recovered_19",
+      "public_reference": "_root_.OrderedSet.greatestLowerBound_iff_isGLB",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedSet.leastUpperBoundProperty_iff",
+      "certificate": "OrderedSet.recovered_20",
+      "public_reference": "_root_.OrderedSet.leastUpperBoundProperty_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rat_sq_lt_two_has_no_sup",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.rat_sq_lt_two_has_no_sup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rational_sq_eq_two_absurd",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.rational_sq_eq_two_absurd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "field_axioms_of_field",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.field_axioms_of_field",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms.add_zero",
+      "certificate": "FieldAxioms.recovered_25",
+      "public_reference": "_root_.FieldAxioms.add_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms.mul_one",
+      "certificate": "FieldAxioms.recovered_26",
+      "public_reference": "_root_.FieldAxioms.mul_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms.right_distrib",
+      "certificate": "FieldAxioms.recovered_27",
+      "public_reference": "_root_.FieldAxioms.right_distrib",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms.mul_zero",
+      "certificate": "FieldAxioms.recovered_28",
+      "public_reference": "_root_.FieldAxioms.mul_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "FieldAxioms.zero_mul",
+      "certificate": "FieldAxioms.recovered_29",
+      "public_reference": "_root_.FieldAxioms.zero_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "field_structure_from_axioms",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.field_structure_from_axioms",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "field_of_field_axioms",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.field_of_field_axioms",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "field_iff_field_axioms",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.field_iff_field_axioms",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rationals_field",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.rationals_field",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_mul_eq_one_int_absurd",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.two_mul_eq_one_int_absurd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integers_not_field",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.Int.not_isField",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "OrderedFieldAxioms",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "isPositive",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.isPositive",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isNegative",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.isNegative",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isNonnegative",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.isNonnegative",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isNonpositive",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.isNonpositive",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orderedFieldAxioms_of_isStrictOrderedRing",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.orderedFieldAxioms_of_isStrictOrderedRing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_iff_isStrictOrderedRing",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.orderedField_iff_isStrictOrderedRing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_neg_of_pos_iff",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.orderedField_neg_of_pos_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_mul_lt_mul_left_of_pos",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.orderedField_mul_lt_mul_left_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_mul_gt_mul_left_of_neg",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.orderedField_mul_gt_mul_left_of_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_sq_pos_of_ne_zero",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.orderedField_sq_pos_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_inv_bounds_of_lt",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.orderedField_inv_bounds_of_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_sq_lt_sq_of_pos_of_lt",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.orderedField_sq_lt_sq_of_pos_of_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orderedField_add_le_add",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.orderedField_add_le_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pos_mul_same_sign",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.pos_mul_same_sign",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_field",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.complex_field",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_I_square_pos",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.complex_I_square_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_not_linearOrderedField",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.complex_not_linearOrderedField",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimum_exists_of_bddBelow",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.infimum_exists_of_bddBelow",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e3f2e378716b7ca55fae6e3f745a33b6b0c20b8554f751b6b07c78080f099b17",
+  "source_target_sha256": "4283bbac64ee80783999583b564ab94069d8b025d3cee9eab75fd500b1465b4f",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}
