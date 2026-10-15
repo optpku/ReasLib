@@ -1,0 +1,744 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+  "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+  "units": [
+    {
+      "item_key": "C-68091191e815acf1d3009545",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "tailSupSequence",
+      "kind": "def",
+      "line": 9,
+      "original_header": "noncomputable def tailSupSequence (x : RealSequence) (n : ℕ) : ℝ",
+      "natural_language_context": "The upper tail supremum sequence `a_n = sup { x_k | k ≥ n }` attached to a\nreal sequence `x`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2acdf98ebf8ed091a7e2ae32",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "tailInfSequence",
+      "kind": "def",
+      "line": 14,
+      "original_header": "noncomputable def tailInfSequence (x : RealSequence) (n : ℕ) : ℝ",
+      "natural_language_context": "The lower tail infimum sequence `b_n = inf { x_k | k ≥ n }` attached to a\nreal sequence `x`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-43c49faf0789930da1ba6f27",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupSequence",
+      "kind": "def",
+      "line": 19,
+      "original_header": "noncomputable def limsupSequence (x : RealSequence) : ℝ",
+      "natural_language_context": "The limit superior of a real sequence, realized as the infimum of the tail\nsuprema.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6adea1f5859dd10fd77bfb96",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "liminfSequence",
+      "kind": "def",
+      "line": 24,
+      "original_header": "noncomputable def liminfSequence (x : RealSequence) : ℝ",
+      "natural_language_context": "The limit inferior of a real sequence, realized as the supremum of the tail\ninfima.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73eb58a8e9571ec88317f472",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsup_liminf_properties",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "theorem limsup_liminf_properties (x : RealSequence) (hx : BoundedSequence x) :\n    MonotoneDecreasingSequence (tailSupSequence x) ∧\n      MonotoneIncreasingSequence (tailInfSequence x) ∧\n        ConvergentSequence (tailSupSequence x) ∧\n          ConvergentSequence (tailInfSequence x) ∧\n            limsupSequence x = sInf (Set.range (tailSupSequence x)) ∧\n              liminfSequence x = sSup (Set.range (tailInfSequence x)) ∧\n                liminfSequence x ≤ limsupSequence x",
+      "natural_language_context": "Proposition 2.3.2: For a bounded sequence `{x_n}`, with `a_n` the tail\nsuprema and `b_n` the tail infima as above: (i) `{a_n}` is bounded and\nmonotone decreasing while `{b_n}` is bounded and monotone increasing, so\n`liminf_{n → ∞} x_n` and `limsup_{n → ∞} x_n` exist; (ii)\n`limsup_{n → ∞} x_n = inf { a_n : n ∈ ℕ }` and\n`liminf_{n → ∞} x_n = sup { b_n : n ∈ ℕ }`; (iii)\n`liminf_{n → ∞} x_n ≤ limsup_{n → ∞} x_n`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "limsup_liminf_properties"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c61b3295cd7f75d5f42a94cb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsup_liminf_def_via_tail_extrema",
+      "kind": "lemma",
+      "line": 167,
+      "original_header": "lemma limsup_liminf_def_via_tail_extrema {x : RealSequence} (hx : BoundedSequence x)\n    {L_sup L_inf : ℝ}\n    (h_sup : ConvergesTo (tailSupSequence x) L_sup)\n    (h_inf : ConvergesTo (tailInfSequence x) L_inf) :\n    limsupSequence x = L_sup ∧ liminfSequence x = L_inf",
+      "natural_language_context": "Definition 2.3.1: For a bounded real sequence `{x_n}`, define the tail\nsuprema `a_n = sup { x_k | k ≥ n }` and tail infima `b_n = inf { x_k | k ≥ n }`.\nWhen the limits of these tails exist, set\n`limsup_{n → ∞} x_n = lim_{n → ∞} a_n` and\n`liminf_{n → ∞} x_n = lim_{n → ∞} b_n`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "tailSupSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "tailInfSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "limsupSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "liminfSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "limsup_liminf_def_via_tail_extrema"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f32da6af97a60f09a85c209",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExampleSequence",
+      "kind": "def",
+      "line": 203,
+      "original_header": "noncomputable def limsupLiminfExampleSequence : RealSequence",
+      "natural_language_context": "Example 2.3.3: For the sequence defined by\n`xₙ = (n + 1) / n` when `n` is odd and `xₙ = 0` when `n` is even, the limit\ninferior is `0`, the limit superior is `1`, and the sequence does not\nconverge.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c3ded561e412106eca0399f1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExampleSequence_bounds",
+      "kind": "lemma",
+      "line": 208,
+      "original_header": "lemma limsupLiminfExampleSequence_bounds :\n    ∀ n, 0 ≤ limsupLiminfExampleSequence n ∧\n      limsupLiminfExampleSequence n ≤ 2",
+      "natural_language_context": "The terms of the sequence in Example 2.3.3 are nonnegative and bounded by\n`2`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc11cc4f536fa60712303038",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExample_tailInf_zero",
+      "kind": "lemma",
+      "line": 241,
+      "original_header": "lemma limsupLiminfExample_tailInf_zero (n : ℕ) :\n    tailInfSequence limsupLiminfExampleSequence n = 0",
+      "natural_language_context": "Every tail infimum of the sequence in Example 2.3.3 equals `0`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed5f1d6befd14b8e52850090",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExample_tailSup_formula",
+      "kind": "lemma",
+      "line": 266,
+      "original_header": "lemma limsupLiminfExample_tailSup_formula (n : ℕ) :\n    tailSupSequence limsupLiminfExampleSequence n =\n      if Odd n.succ then ((n.succ + 1 : ℝ) / n.succ)\n      else ((n.succ + 2 : ℝ) / (n.succ + 1))",
+      "natural_language_context": "The tail supremum of the sequence in Example 2.3.3 admits a closed\nformula matching the textbook description.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-35a899f9b9ee8f115c5b86a5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExample_tailSup_tendsto_one",
+      "kind": "lemma",
+      "line": 402,
+      "original_header": "lemma limsupLiminfExample_tailSup_tendsto_one :\n    ConvergesTo (tailSupSequence limsupLiminfExampleSequence) 1",
+      "natural_language_context": "The tail supremum sequence in Example 2.3.3 converges to `1`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f804234acbaa98a6f47e51c6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupLiminfExample_values",
+      "kind": "lemma",
+      "line": 499,
+      "original_header": "lemma limsupLiminfExample_values :\n    liminfSequence limsupLiminfExampleSequence = 0 ∧\n      limsupSequence limsupLiminfExampleSequence = 1 ∧\n        ¬ ConvergentSequence limsupLiminfExampleSequence",
+      "natural_language_context": "Example 2.3.3, continued: the sequence above has `liminf = 0`, `limsup = 1`\nand is divergent.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-afd8d599964317e96a8ff2d4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "subsequence_converging_to_limsup_liminf",
+      "kind": "theorem",
+      "line": 632,
+      "original_header": "theorem subsequence_converging_to_limsup_liminf {x : RealSequence}\n    (hx : BoundedSequence x) :\n    (∃ s : RealSubsequence x, ConvergesTo (s.asSequence) (limsupSequence x)) ∧\n      ∃ s : RealSubsequence x, ConvergesTo (s.asSequence) (liminfSequence x)",
+      "natural_language_context": "Theorem 2.3.4: For a bounded sequence `{x_n}`, there is a subsequence whose\nlimit equals `limsup_{n → ∞} x_n`, and (possibly another) subsequence whose\nlimit equals `liminf_{n → ∞} x_n`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4db2f0a2da20f9d43a9760d5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "convergent_iff_liminf_eq_limsup",
+      "kind": "lemma",
+      "line": 1022,
+      "original_header": "lemma convergent_iff_liminf_eq_limsup {x : RealSequence} (hx : BoundedSequence x) :\n    ConvergentSequence x ↔ liminfSequence x = limsupSequence x",
+      "natural_language_context": "Proposition 2.3.5: A bounded sequence `{x_n}` converges if and only if its\nlimit inferior and limit superior coincide. Moreover, when `{x_n}` converges\nto `L`, this common value equals `L`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c8fae1b604956193cebf9f75",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "convergent_limit_eq_limsup_liminf",
+      "kind": "lemma",
+      "line": 1129,
+      "original_header": "lemma convergent_limit_eq_limsup_liminf {x : RealSequence} {L : ℝ}\n    (hx : BoundedSequence x) (hconv : ConvergesTo x L) :\n    liminfSequence x = L ∧ limsupSequence x = L",
+      "natural_language_context": "See Proposition 2.3.5: for a bounded sequence that converges to `L`, the\nlimit equals both the limit inferior and the limit superior.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-10964330bc3e25a9e8202b18",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsup_liminf_subsequence_bounds",
+      "kind": "lemma",
+      "line": 1151,
+      "original_header": "lemma limsup_liminf_subsequence_bounds {x : RealSequence} (hx : BoundedSequence x)\n    (s : RealSubsequence x) :\n    liminfSequence x ≤ liminfSequence (s.asSequence) ∧\n      liminfSequence (s.asSequence) ≤ limsupSequence (s.asSequence) ∧\n        limsupSequence (s.asSequence) ≤ limsupSequence x",
+      "natural_language_context": "Proposition 2.3.6: For a bounded sequence `{x_n}` and any subsequence\n`{x_{n_k}}`, the limit inferior of the original sequence bounds below the\nsubsequence's limit inferior, which in turn does not exceed its limit\nsuperior, and this limit superior is bounded above by the limit superior of\nthe original sequence.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d8e46e7992b224901fb6a2d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "bolzanoWeierstrass_real_sequence",
+      "kind": "theorem",
+      "line": 1284,
+      "original_header": "theorem bolzanoWeierstrass_real_sequence {x : RealSequence}\n    (hx : BoundedSequence x) :\n    ∃ s : RealSubsequence x, ConvergentSequence (s.asSequence)",
+      "natural_language_context": "Theorem 2.3.8 (Bolzano--Weierstrass): Every bounded real sequence\n`{x_n}` admits a convergent subsequence `{x_{n_i}}`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-64bdc0550358d8fb903340f2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "converges_iff_convergent_subsequences_converge",
+      "kind": "lemma",
+      "line": 1308,
+      "original_header": "lemma converges_iff_convergent_subsequences_converge\n    {x : RealSequence} {l : ℝ} (hx : BoundedSequence x) :\n    ConvergesTo x l ↔\n      ∀ s : RealSubsequence x,\n        ConvergentSequence (s.asSequence) → ConvergesTo (s.asSequence) l",
+      "natural_language_context": "Proposition 2.3.7: A bounded sequence `{x_n}` converges to `x` if and only if\nevery convergent subsequence `{x_{n_k}}` converges to the same limit `x`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c794534e777a6aea01b08bb2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "DivergesToInfinitySequence",
+      "kind": "def",
+      "line": 1401,
+      "original_header": "def DivergesToInfinitySequence (x : RealSequence) : Prop",
+      "natural_language_context": "Definition 2.3.9: A real sequence `{x_n}` diverges to `+∞` if for every\n`K : ℝ` there exists `M : ℕ` such that `x n > K` for all `n ≥ M`; we then\nwrite `lim_{n → ∞} x_n = ∞`. It diverges to `-∞` if for every `K : ℝ` there\nis `M : ℕ` with `x n < K` for all `n ≥ M`, written `lim_{n → ∞} x_n = -∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-761e9d2535afc1f90b0f66b6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "DivergesToMinusInfinitySequence",
+      "kind": "def",
+      "line": 1406,
+      "original_header": "def DivergesToMinusInfinitySequence (x : RealSequence) : Prop",
+      "natural_language_context": "A real sequence diverges to negative infinity when its terms eventually\nstay below every real threshold.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36ad77c83a4f87b5fe8fe2da",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "monotone_unbounded_diverges_to_infinity",
+      "kind": "lemma",
+      "line": 1413,
+      "original_header": "lemma monotone_unbounded_diverges_to_infinity {x : RealSequence}\n    (hx : MonotoneIncreasingSequence x) (h_unbounded : ¬ BoundedAboveSequence x) :\n    DivergesToInfinitySequence x",
+      "natural_language_context": "Proposition 2.3.10: A monotone unbounded sequence diverges to an infinite\nlimit. If `{x_n}` is monotone increasing and unbounded above, then\n`lim_{n → ∞} x_n = ∞`; if it is monotone decreasing and unbounded below, then\n`lim_{n → ∞} x_n = -∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-95d91b0a81e287eb594b1db4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "monotone_unbounded_diverges_to_minus_infinity",
+      "kind": "lemma",
+      "line": 1435,
+      "original_header": "lemma monotone_unbounded_diverges_to_minus_infinity {x : RealSequence}\n    (hx : MonotoneDecreasingSequence x) (h_unbounded : ¬ BoundedBelowSequence x) :\n    DivergesToMinusInfinitySequence x",
+      "natural_language_context": "See Proposition 2.3.10: a monotone decreasing sequence without a lower\nbound diverges to `-∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4cb441e94dccaa3d0fd790b3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "divergesToInfinity_iff_tendsto_atTop",
+      "kind": "lemma",
+      "line": 1458,
+      "original_header": "lemma divergesToInfinity_iff_tendsto_atTop (x : RealSequence) :\n    DivergesToInfinitySequence x ↔\n      Filter.Tendsto x Filter.atTop Filter.atTop",
+      "natural_language_context": "The book's notion of divergence to `+∞` agrees with `Filter.Tendsto` to\n`Filter.atTop`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a773198cb2b2df8e6c708214",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "divergesToMinusInfinity_iff_tendsto_atBot",
+      "kind": "lemma",
+      "line": 1481,
+      "original_header": "lemma divergesToMinusInfinity_iff_tendsto_atBot (x : RealSequence) :\n    DivergesToMinusInfinitySequence x ↔\n      Filter.Tendsto x Filter.atTop Filter.atBot",
+      "natural_language_context": "The book's notion of divergence to `-∞` agrees with `Filter.Tendsto` to\n`Filter.atBot`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-94a59c5180c7fdaa8ba6e02a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "example_2311_limits",
+      "kind": "lemma",
+      "line": 1504,
+      "original_header": "lemma example_2311_limits :\n    DivergesToInfinitySequence (fun n : ℕ => (n : ℝ)) ∧\n      DivergesToInfinitySequence (fun n : ℕ => (n : ℝ) ^ 2) ∧\n        DivergesToMinusInfinitySequence (fun n : ℕ => - (n : ℝ))",
+      "natural_language_context": "Example 2.3.11: the sequences `n` and `n^2` diverge to `+∞`, while the\nsequence `-n` diverges to `-∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fbe98b74a0534b34875ea4e2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "tailSupSequenceEReal",
+      "kind": "def",
+      "line": 1557,
+      "original_header": "noncomputable def tailSupSequenceEReal (x : RealSequence) (n : ℕ) : EReal",
+      "natural_language_context": "Definition 2.3.12: For an unbounded real sequence `{xₙ}`, set\n`aₙ = sup { x_k | k ≥ n }` and `bₙ = inf { x_k | k ≥ n }`, where the suprema and\ninfima are taken in the extended real numbers. The limit superior is\n`inf { aₙ : n ∈ ℕ }` and the limit inferior is `sup { bₙ : n ∈ ℕ }`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7314faf610080d75b6d265b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "tailInfSequenceEReal",
+      "kind": "def",
+      "line": 1561,
+      "original_header": "noncomputable def tailInfSequenceEReal (x : RealSequence) (n : ℕ) : EReal",
+      "natural_language_context": "See the preceding comment: the lower tail infimum in the extended reals.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d1d0e25b60155e7219f093b5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupSequenceEReal",
+      "kind": "def",
+      "line": 1565,
+      "original_header": "noncomputable def limsupSequenceEReal (x : RealSequence) : EReal",
+      "natural_language_context": "The limit superior of a (possibly unbounded) real sequence, valued in `ℝ∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e1666325110ad8b421f34467",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "liminfSequenceEReal",
+      "kind": "def",
+      "line": 1569,
+      "original_header": "noncomputable def liminfSequenceEReal (x : RealSequence) : EReal",
+      "natural_language_context": "The limit inferior of a (possibly unbounded) real sequence, valued in `ℝ∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e3643d0ed18368e83742f311",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsupSequenceEReal_eq_filter_limsup",
+      "kind": "lemma",
+      "line": 1574,
+      "original_header": "lemma limsupSequenceEReal_eq_filter_limsup (x : RealSequence) :\n    limsupSequenceEReal x =\n      Filter.limsup (fun n => (x n : EReal)) Filter.atTop",
+      "natural_language_context": "The extended-real limsup defined via tail suprema coincides with the\n`Filter.limsup` of the sequence viewed in `ℝ∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cc9b6f4c4881361802fbd8f2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "liminfSequenceEReal_eq_filter_liminf",
+      "kind": "lemma",
+      "line": 1612,
+      "original_header": "lemma liminfSequenceEReal_eq_filter_liminf (x : RealSequence) :\n    liminfSequenceEReal x =\n      Filter.liminf (fun n => (x n : EReal)) Filter.atTop",
+      "natural_language_context": "The extended-real liminf defined via tail infima coincides with the\n`Filter.liminf` of the sequence viewed in `ℝ∞`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-56921a52791ee6a532aa70cb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "limsup_liminf_unbounded_properties",
+      "kind": "lemma",
+      "line": 1663,
+      "original_header": "lemma limsup_liminf_unbounded_properties (x : RealSequence)\n    (_hx : ¬ BoundedSequence x) :\n    Antitone (tailSupSequenceEReal x) ∧\n      Monotone (tailInfSequenceEReal x) ∧\n        (∀ _hfinite : ∀ n, ∃ r : ℝ, tailSupSequenceEReal x n = (r : EReal),\n          ∃ l : EReal,\n            Filter.Tendsto (fun n => tailSupSequenceEReal x n)\n              Filter.atTop (nhds l) ∧\n              limsupSequenceEReal x = l) ∧\n        (∀ _hfinite : ∀ n, ∃ r : ℝ, tailInfSequenceEReal x n = (r : EReal),\n          ∃ l : EReal,\n            Filter.Tendsto (fun n => tailInfSequenceEReal x n)\n              Filter.atTop (nhds l) ∧\n              liminfSequenceEReal x = l)",
+      "natural_language_context": "Proposition 2.3.13: For an unbounded sequence `{x_n}` with tail suprema\n`a_n = sup { x_k | k ≥ n }` and tail infima `b_n = inf { x_k | k ≥ n }`\nformed in the extended reals, the sequence `{a_n}` is decreasing and `{b_n}`\nis increasing. If every `a_n` is a (finite) real number, then\n`limsup_{n → ∞} x_n = lim_{n → ∞} a_n`; if every `b_n` is real, then\n`liminf_{n → ∞} x_n = lim_{n → ∞} b_n`.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a823f05cec76f192e144808",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "example2314Sequence",
+      "kind": "def",
+      "line": 1707,
+      "original_header": "def example2314Sequence : RealSequence",
+      "natural_language_context": "Example 2.3.14: For `xₙ = 0` when `n` is odd and `xₙ = n` when `n` is\neven, each tail supremum `aₙ` equals `∞` because even indices keep growing,\nwhile each tail infimum `bₙ` is `0` thanks to the odd indices. Consequently,\n`limsup_{n → ∞} xₙ = ∞`, `liminf_{n → ∞} xₙ = 0`, and the sequence is\ndivergent.",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4af1adbda3ee102a0e4dfe51",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "example2314_tailSup_tailInf",
+      "kind": "lemma",
+      "line": 1709,
+      "original_header": "lemma example2314_tailSup_tailInf :\n    (∀ n, tailSupSequenceEReal example2314Sequence n = (⊤ : EReal)) ∧\n      (∀ n, tailInfSequenceEReal example2314Sequence n = (0 : EReal))",
+      "natural_language_context": "",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-773141037ba08bad2750cfdf",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+      "chapter": "Chap02",
+      "source_name": "example2314_limsup_liminf",
+      "kind": "lemma",
+      "line": 1782,
+      "original_header": "lemma example2314_limsup_liminf :\n    limsupSequenceEReal example2314Sequence = (⊤ : EReal) ∧\n      liminfSequenceEReal example2314Sequence = (0 : EReal) ∧\n        ¬ ConvergentSequence example2314Sequence",
+      "natural_language_context": "",
+      "source_sha256": "fe4f70753bc8f613de3ec7f087b03a57c158f9fa14d0961c0233b53be850d9e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Analysis.SpecificLimits.Normed
 

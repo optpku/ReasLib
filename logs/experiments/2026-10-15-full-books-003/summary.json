@@ -1,0 +1,20 @@
+{
+  "updated_at": "2026-10-15T21:49:15.698592+00:00",
+  "sessions": 336,
+  "responses": 4484,
+  "usage": {
+    "input_tokens": 222758213,
+    "cached_input_tokens": 204837888,
+    "output_tokens": 5611659,
+    "reasoning_output_tokens": 3637362,
+    "total_tokens": 228369872
+  },
+  "known_estimated_usd": 45.86313652799972,
+  "unpriced_responses": 0,
+  "official_pricing_source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "pricing_as_of": "2026-10-14",
+  "pricing_basis": "Reference prices using response timestamps; not an invoice.",
+  "model_verification": {
+    "upstream_response_id": 4484
+  }
+}

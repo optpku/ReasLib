@@ -1,0 +1,93 @@
+{
+  "item_key": "F-1047aa97f8a39da00c3172e2",
+  "file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsContinuousAt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsContinuousAt",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsContinuous",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.IsContinuous",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "continuous_sq_of_continuous",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.continuous_sq_of_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_2_1_openImage_iff_continuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuity_preserves_convergence",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.continuity_preserves_convergence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isContinuous_inclusion_subtype",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.isContinuous_inclusion_subtype",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_2_2_isContinuous_iff_continuous",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForTheorem_2_2_isContinuous_iff_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_iff_sequential_iff_preimage_open_iff_preimage_closed",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.continuous_iff_sequential_iff_preimage_open_iff_preimage_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_3_restrict_isContinuousAt",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_2_3_restrict_isContinuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_2_3_restrict_isContinuous",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_2_3_restrict_isContinuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_restrict_of_continuous",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.continuous_restrict_of_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuity_preserved_by_composition",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.continuity_preserved_by_composition",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuousAt_codomainRestrict_iff",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.continuousAt_codomainRestrict_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d42a91e81c234ff8c4509edcae40ddc359180f55acb88e8d47cb12c26fc3663c",
+  "source_target_sha256": "ba521f82d60cba788a95f5cff1d092e08f62bf7c158897ca3691441f5e2fdad1",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

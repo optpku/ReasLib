@@ -1,0 +1,539 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+  "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+  "units": [
+    {
+      "item_key": "C-ffa1e9c448d7931cda513102",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "book_uniformContinuous",
+      "kind": "def",
+      "line": 11,
+      "original_header": "def book_uniformContinuous (S : Set ℝ) (f : S → ℝ) : Prop",
+      "natural_language_context": "Definition 3.4.1. A function `f : S → ℝ` is uniformly continuous if for every `ε > 0`\nthere exists `δ > 0` such that whenever `x, c ∈ S` with `|x - c| < δ`, then\n`|f x - f c| < ε`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5957830a50f045f4d94bb76f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "book_uniformContinuous_iff_uniformContinuous",
+      "kind": "lemma",
+      "line": 16,
+      "original_header": "lemma book_uniformContinuous_iff_uniformContinuous {S : Set ℝ} {f : S → ℝ} :\n    book_uniformContinuous S f ↔ UniformContinuous f",
+      "natural_language_context": "The book definition of uniform continuity on a subset of `ℝ` is equivalent to the standard\n`UniformContinuous` predicate for functions on the subtype.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "book_uniformContinuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "book_uniformContinuous_iff_uniformContinuous"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d2715a8b7759458ae73414b9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_sq_sub_sq_le_two_abs_sub",
+      "kind": "lemma",
+      "line": 39,
+      "original_header": "lemma abs_sq_sub_sq_le_two_abs_sub\n    {x y : {t // t ∈ Set.Icc (0 : ℝ) 1}} :\n    |(x : ℝ) ^ 2 - (y : ℝ) ^ 2| ≤ 2 * |(x : ℝ) - (y : ℝ)|",
+      "natural_language_context": "Helper lemma for Example 3.4.2: on `[0, 1]`, the square function has Lipschitz constant `2`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "abs_sq_sub_sq_le_two_abs_sub"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c660f75ac6c5c33f220753b2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuous_sq_on_Icc",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "lemma uniformContinuous_sq_on_Icc :\n    UniformContinuous (fun x : {x // x ∈ Set.Icc (0 : ℝ) 1} => (x : ℝ) ^ 2)",
+      "natural_language_context": "Example 3.4.2. The square function is uniformly continuous on the closed interval `[0, 1]`,\nbut it is not uniformly continuous on the whole real line.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-937f861604a8e1ad694750f2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "not_uniformContinuous_sq",
+      "kind": "lemma",
+      "line": 93,
+      "original_header": "lemma not_uniformContinuous_sq : ¬ UniformContinuous (fun x : ℝ => x ^ 2)",
+      "natural_language_context": "Example 3.4.2. The square function `ℝ → ℝ` is not uniformly continuous on the entire real\nline.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-12080aaba2d544e204588cdb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "min_half_delta_mem_Ioo",
+      "kind": "lemma",
+      "line": 153,
+      "original_header": "lemma min_half_delta_mem_Ioo {δ : ℝ} (hδ : 0 < δ) :\n    min (δ / 2) (1 / 3) ∈ Set.Ioo (0 : ℝ) 1",
+      "natural_language_context": "Example 3.4.3 helper: the point `min (δ/2) (1/3)` lies in `(0,1)`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f46a5ff6007f2f5aef45b58b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "inv_gap_for_double",
+      "kind": "lemma",
+      "line": 162,
+      "original_header": "lemma inv_gap_for_double {t : ℝ} (ht : 0 < t) (hle : t ≤ 1 / 3) :\n    |t⁻¹ - (2 * t)⁻¹| ≥ (3 : ℝ) / 2",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8826d3b851c0ea2b3d3b7430",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "not_uniformContinuous_inv_on_Ioo",
+      "kind": "lemma",
+      "line": 191,
+      "original_header": "lemma not_uniformContinuous_inv_on_Ioo :\n    ¬ UniformContinuous (fun x : {x // x ∈ Set.Ioo (0 : ℝ) 1} => (x : ℝ)⁻¹)",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe0f5e9ebd1be8c291830b2d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuousOn_Icc_of_continuous",
+      "kind": "lemma",
+      "line": 249,
+      "original_header": "lemma uniformContinuousOn_Icc_of_continuous {a b : ℝ} {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) : UniformContinuousOn f (Set.Icc a b)",
+      "natural_language_context": "Theorem 3.4.4. If `f : ℝ → ℝ` is continuous on the closed interval `[a, b]`, then `f` is\nuniformly continuous on `[a, b]`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a2f2eb66bf6768fa8182f32a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuous.cauchySeq_image",
+      "kind": "lemma",
+      "line": 255,
+      "original_header": "lemma uniformContinuous.cauchySeq_image {S : Set ℝ} {f : S → ℝ} (hf : UniformContinuous f)\n    {x : ℕ → S} (hx : CauchySeq x) : CauchySeq fun n => f (x n)",
+      "natural_language_context": "Lemma 3.4.5. If `f : S → ℝ` is uniformly continuous and `(x_n)` is a Cauchy sequence in `S`,\nthen `(f x_n)` is also Cauchy.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9cf621e1f7bbaa1e28e1d469",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuousOn.cauchySeq_image",
+      "kind": "lemma",
+      "line": 266,
+      "original_header": "lemma uniformContinuousOn.cauchySeq_image {S : Set ℝ} {f : ℝ → ℝ}\n    (hf : UniformContinuousOn f S) {x : ℕ → ℝ}\n    (hx : ∀ n, x n ∈ S) (hxC : CauchySeq x) :\n    CauchySeq fun n => f (x n)",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d22f7df064d8b8c4069bfb1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "cauchySeq_of_tendsto",
+      "kind": "lemma",
+      "line": 282,
+      "original_header": "lemma cauchySeq_of_tendsto {x : ℕ → ℝ} {l : ℝ}\n    (hx : Tendsto x atTop (nhds l)) : CauchySeq x",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-067f38a49ee09826f9165f6f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "inclusion_Ioo_Icc_subset",
+      "kind": "lemma",
+      "line": 306,
+      "original_header": "private lemma inclusion_Ioo_Icc_subset {a b : ℝ} :\n    Set.Ioo a b ⊆ Set.Icc a b",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af4cb3ec108f175e67274526",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "denseInducing_subtype_Ioo_Icc",
+      "kind": "lemma",
+      "line": 311,
+      "original_header": "lemma denseInducing_subtype_Ioo_Icc {a b : ℝ} (h : a < b) :\n    IsDenseInducing\n      (Set.inclusion (inclusion_Ioo_Icc_subset : Set.Ioo a b ⊆ Set.Icc a b))",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d6b4bd4a0fd11f85b281002",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformInducing_subtype_Ioo_Icc",
+      "kind": "lemma",
+      "line": 342,
+      "original_header": "lemma uniformInducing_subtype_Ioo_Icc {a b : ℝ} :\n    IsUniformInducing\n      (Set.inclusion (inclusion_Ioo_Icc_subset : Set.Ioo a b ⊆ Set.Icc a b))",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cfbbfbf006865dda68cf8c7f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuousOn_extend_to_Icc",
+      "kind": "lemma",
+      "line": 360,
+      "original_header": "lemma uniformContinuousOn_extend_to_Icc {a b : ℝ} {f : ℝ → ℝ}\n    (h : a < b) (hf : UniformContinuousOn f (Set.Ioo a b)) :\n    ∃ g : ℝ → ℝ,\n      ContinuousOn g (Set.Icc a b) ∧\n      Set.EqOn g f (Set.Ioo a b) ∧\n      Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (g a)) ∧\n      Tendsto f (nhdsWithin b (Set.Iio b)) (nhds (g b))",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5a2878f4cef335d532ffc63d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuousOn_Ioo_iff_limits_extend",
+      "kind": "lemma",
+      "line": 518,
+      "original_header": "lemma uniformContinuousOn_Ioo_iff_limits_extend {a b : ℝ} (h : a < b) (f : ℝ → ℝ) :\n    UniformContinuousOn f (Set.Ioo a b) ↔\n      ∃ L_a L_b : ℝ,\n        Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds L_a) ∧\n        Filter.Tendsto f (nhdsWithin b (Set.Iio b)) (nhds L_b) ∧\n        ∃ g : ℝ → ℝ,\n          ContinuousOn g (Set.Icc a b) ∧\n          (∀ x ∈ Set.Ioo a b, g x = f x) ∧\n          g a = L_a ∧ g b = L_b",
+      "natural_language_context": "Proposition 3.4.6. Suppose `a < b`. A function `f : (a, b) → ℝ` is uniformly continuous if\nand only if the limits `L_a = lim_{x → a} f x`, `L_b = lim_{x → b} f x` exist and an extension to\nthe closed interval sending `a` to `L_a`, `b` to `L_b`, and agreeing with `f` on `(a, b)` is\ncontinuous.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d3670b4bc774bd5e82019e4a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "book_lipschitzOn",
+      "kind": "def",
+      "line": 545,
+      "original_header": "def book_lipschitzOn (S : Set ℝ) (f : S → ℝ) : Prop",
+      "natural_language_context": "Definition 3.4.7. A function `f : S → ℝ` is Lipschitz continuous if there exists\n`K ∈ ℝ` such that `|f x - f y| ≤ K * |x - y|` for all `x, y ∈ S`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a35a5eb17c30cb760d37efa9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "book_lipschitzOn_iff_lipschitzWith",
+      "kind": "lemma",
+      "line": 550,
+      "original_header": "lemma book_lipschitzOn_iff_lipschitzWith {S : Set ℝ} {f : S → ℝ} :\n    book_lipschitzOn S f ↔ ∃ K : NNReal, LipschitzWith K f",
+      "natural_language_context": "The book definition of Lipschitz continuity on a subset of `ℝ` coincides with the\nexistence of some `ℝ≥0` Lipschitz constant for the subtype.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f0d6cc9bfb4fdaf6381fbf3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuous_of_book_lipschitzOn",
+      "kind": "lemma",
+      "line": 565,
+      "original_header": "lemma uniformContinuous_of_book_lipschitzOn {S : Set ℝ} {f : S → ℝ}\n    (hf : book_lipschitzOn S f) : UniformContinuous f",
+      "natural_language_context": "Proposition 3.4.8. A Lipschitz continuous function is uniformly continuous.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6f2d574758b7f743041724c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "lipschitzWith_one_real_sin",
+      "kind": "lemma",
+      "line": 572,
+      "original_header": "lemma lipschitzWith_one_real_sin :\n    LipschitzWith (1 : NNReal) fun x : ℝ => Real.sin x",
+      "natural_language_context": "Example 3.4.9. The sine function `ℝ → ℝ` is Lipschitz continuous with constant `1`, as\n`|sin x - sin y| ≤ |x - y|` for all real `x, y`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd119ae89af6733fad6f9e47",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "lipschitzWith_one_real_cos",
+      "kind": "lemma",
+      "line": 580,
+      "original_header": "lemma lipschitzWith_one_real_cos :\n    LipschitzWith (1 : NNReal) fun x : ℝ => Real.cos x",
+      "natural_language_context": "Example 3.4.9. The cosine function `ℝ → ℝ` is Lipschitz continuous with constant `1`, since\n`|cos x - cos y| ≤ |x - y|` for all real `x, y`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-788942358d1a6788193d651d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "sqrt_sub_le_sqrt_sub",
+      "kind": "lemma",
+      "line": 586,
+      "original_header": "lemma sqrt_sub_le_sqrt_sub {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :\n    Real.sqrt y - Real.sqrt x ≤ Real.sqrt (y - x)",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a1cac3079785ab4d019c8ea9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_sqrt_sub_le_sqrt_abs",
+      "kind": "lemma",
+      "line": 652,
+      "original_header": "lemma abs_sqrt_sub_le_sqrt_abs {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :\n    |Real.sqrt x - Real.sqrt y| ≤ Real.sqrt |x - y|",
+      "natural_language_context": "",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-efb0888fdd740b9c0afc08a0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "book_lipschitzOn_sqrt_Ici_one",
+      "kind": "lemma",
+      "line": 687,
+      "original_header": "lemma book_lipschitzOn_sqrt_Ici_one :\n    book_lipschitzOn (Set.Ici (1 : ℝ)) (fun x : Set.Ici (1 : ℝ) => Real.sqrt x)",
+      "natural_language_context": "Example 3.4.10. The square root function `f(x) = √x` is Lipschitz continuous on\n`[1, ∞)` with constant `1/2`, as `|√x - √y| ≤ (1/2) |x - y|` for `x, y ≥ 1`.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f59f820d045b8e4dd4ac749e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "not_book_lipschitzOn_sqrt_Ici_zero",
+      "kind": "lemma",
+      "line": 762,
+      "original_header": "lemma not_book_lipschitzOn_sqrt_Ici_zero :\n    ¬ book_lipschitzOn (Set.Ici (0 : ℝ)) (fun x : Set.Ici (0 : ℝ) => Real.sqrt x)",
+      "natural_language_context": "Example 3.4.10. The square root function `g(x) = √x` on `[0, ∞)` is not Lipschitz\ncontinuous; no global constant `K` can satisfy `|√x - √y| ≤ K |x - y|` on the whole domain.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d71826720f33851538eec8ea",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformContinuous_sqrt_Ici_zero",
+      "kind": "lemma",
+      "line": 814,
+      "original_header": "lemma uniformContinuous_sqrt_Ici_zero :\n    UniformContinuous (fun x : Set.Ici (0 : ℝ) => Real.sqrt x)",
+      "natural_language_context": "Example 3.4.10. Although not Lipschitz on `[0, ∞)`, the square root function is uniformly\ncontinuous on that domain.",
+      "source_sha256": "51f892512a01f91e82d10598405d7d64b73aff18211caed0263d80d0d76fad24",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

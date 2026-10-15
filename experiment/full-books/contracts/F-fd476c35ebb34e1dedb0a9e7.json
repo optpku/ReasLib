@@ -1,0 +1,520 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+  "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+  "units": [
+    {
+      "item_key": "C-0bc6bc8cdfdaa9ff54571d4c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_clusterPoint_atTop",
+      "kind": "def",
+      "line": 13,
+      "original_header": "def book_clusterPoint_atTop (S : Set ℝ) : Prop",
+      "natural_language_context": "Definition 3.5.1. `∞` is a cluster point of `S ⊆ ℝ` if for every real `M` there exists\n`x ∈ S` with `x ≥ M`; similarly `-∞` is a cluster point if for every `M` there is `x ∈ S` with\n`x ≤ M`. For a function `f : S → ℝ` with `∞` (resp. `-∞`) a cluster point of `S`, the limit\n`lim_{x → ∞} f = L` (resp. `lim_{x → -∞} f = L`) means that for every `ε > 0` there exists\n`M ∈ ℝ` such that for all `x ∈ S` with `x ≥ M` (resp. `x ≤ M`) one has `|f x - L| < ε`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-799a87e48c8a81bec0753182",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_clusterPoint_atBot",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def book_clusterPoint_atBot (S : Set ℝ) : Prop",
+      "natural_language_context": "Definition 3.5.1. `-∞` is a cluster point of `S ⊆ ℝ` if every real bound is exceeded below\nby some `x ∈ S`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8942adf8c4cfe87dc501eeed",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_clusterPoint_atTop_iff_not_bddAbove",
+      "kind": "lemma",
+      "line": 23,
+      "original_header": "lemma book_clusterPoint_atTop_iff_not_bddAbove {S : Set ℝ} :\n    book_clusterPoint_atTop S ↔ ¬ BddAbove S",
+      "natural_language_context": "The book notion that `∞` is a cluster point of a subset of `ℝ` is equivalent to the set being\nunbounded above.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "book_clusterPoint_atTop"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "book_clusterPoint_atTop_iff_not_bddAbove"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd8da15295b501a5f35e1168",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_clusterPoint_atBot_iff_not_bddBelow",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "lemma book_clusterPoint_atBot_iff_not_bddBelow {S : Set ℝ} :\n    book_clusterPoint_atBot S ↔ ¬ BddBelow S",
+      "natural_language_context": "The book notion that `-∞` is a cluster point of a subset of `ℝ` is equivalent to the set being\nunbounded below.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "book_clusterPoint_atBot_iff_not_bddBelow"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d234fd400b5981dd37ab0897",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atTop",
+      "kind": "def",
+      "line": 59,
+      "original_header": "def book_tendsto_atTop (S : Set ℝ) (f : S → ℝ) (L : ℝ) : Prop",
+      "natural_language_context": "Definition 3.5.1. A function `f : S → ℝ` converges to `L` as `x → ∞` if for every `ε > 0`\nthere exists `M ∈ ℝ` such that whenever `x ∈ S` satisfies `x ≥ M`, then `|f x - L| < ε`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e3afaa9130bfdb3da47ddd2c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atBot",
+      "kind": "def",
+      "line": 64,
+      "original_header": "def book_tendsto_atBot (S : Set ℝ) (f : S → ℝ) (L : ℝ) : Prop",
+      "natural_language_context": "Definition 3.5.1. A function `f : S → ℝ` converges to `L` as `x → -∞` if for every `ε > 0`\nthere exists `M ∈ ℝ` such that whenever `x ∈ S` satisfies `x ≤ M`, then `|f x - L| < ε`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d94c04505cb4fab5987618e4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atTop_iff_tendsto",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "lemma book_tendsto_atTop_iff_tendsto {S : Set ℝ} {f : S → ℝ} {L : ℝ}\n    (hS : book_clusterPoint_atTop S) :\n    book_tendsto_atTop S f L ↔ Tendsto f atTop (nhds L)",
+      "natural_language_context": "Assuming `∞` is a cluster point of `S`, the book limit at `∞` coincides with the standard\n`Tendsto` formulation along `Filter.atTop` for functions on the subtype domain.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c4759556f3af9af6db97de65",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atBot_iff_tendsto",
+      "kind": "lemma",
+      "line": 106,
+      "original_header": "lemma book_tendsto_atBot_iff_tendsto {S : Set ℝ} {f : S → ℝ} {L : ℝ}\n    (hS : book_clusterPoint_atBot S) :\n    book_tendsto_atBot S f L ↔ Tendsto f atBot (nhds L)",
+      "natural_language_context": "The book limit at `-∞` coincides with the standard `Tendsto` formulation along `Filter.atBot`\nfor functions on the subtype domain.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eae728ee79d4fd0ff7ee71d1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "limit_atTop_unique",
+      "kind": "lemma",
+      "line": 143,
+      "original_header": "lemma limit_atTop_unique {S : Set ℝ} {f : S → ℝ} {L₁ L₂ : ℝ}\n    (hS : book_clusterPoint_atTop S)\n    (h₁ : book_tendsto_atTop S f L₁) (h₂ : book_tendsto_atTop S f L₂) : L₁ = L₂",
+      "natural_language_context": "Proposition 3.5.2. If a function has a limit at `∞` (resp. `-∞`) in the sense above, that\nlimit value is unique.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23d837060f2a3f4e63a19361",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "limit_atBot_unique",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma limit_atBot_unique {S : Set ℝ} {f : S → ℝ} {L₁ L₂ : ℝ}\n    (hS : book_clusterPoint_atBot S)\n    (h₁ : book_tendsto_atBot S f L₁) (h₂ : book_tendsto_atBot S f L₂) : L₁ = L₂",
+      "natural_language_context": "Proposition 3.5.2. If a function has a limit at `-∞` in the sense above, that limit value is\nunique.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f1313aa17235b5fa317772a9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_3",
+      "kind": "lemma",
+      "line": 171,
+      "original_header": "lemma example_3_5_3 :\n    Tendsto (fun x : ℝ => (1 : ℝ) / (|x| + 1)) atTop (nhds 0) ∧\n      Tendsto (fun x : ℝ => (1 : ℝ) / (|x| + 1)) atBot (nhds 0)",
+      "natural_language_context": "Example 3.5.3. The function `f x = 1 / (|x| + 1)` satisfies\n`lim_{x → ∞} f x = 0` and `lim_{x → -∞} f x = 0`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11bdf37074374484b9b3c961",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "tendsto_linear_shift_atTop",
+      "kind": "lemma",
+      "line": 199,
+      "original_header": "lemma tendsto_linear_shift_atTop (c : ℝ) :\n    Tendsto (fun n : ℕ => (2 : ℝ) * (n : ℝ) + c) atTop atTop",
+      "natural_language_context": "The affine sequence `n ↦ 2n + c` diverges to `∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b236d079d9e399a0aecf3ff",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_pi_two_n_add_half",
+      "kind": "lemma",
+      "line": 221,
+      "original_header": "lemma sin_pi_two_n_add_half (n : ℕ) :\n    Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2)) = 1",
+      "natural_language_context": "Exact value of `sin (π (2n + 1/2))`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-be290a9ca6f2e5a51a439367",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_pi_two_n_add_three_halves",
+      "kind": "lemma",
+      "line": 253,
+      "original_header": "lemma sin_pi_two_n_add_three_halves (n : ℕ) :\n    Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2)) = -1",
+      "natural_language_context": "Exact value of `sin (π (2n + 3/2))`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5b8b9baadb77844b3fcfcbc9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_4_limit_does_not_exist",
+      "kind": "lemma",
+      "line": 306,
+      "original_header": "lemma example_3_5_4_limit_does_not_exist :\n    ¬ ∃ L : ℝ, Tendsto (fun x : ℝ => Real.sin (Real.pi * x)) atTop (nhds L)",
+      "natural_language_context": "Example 3.5.4. For `f x = sin (π x)`, the limit `lim_{x → ∞} f x` does not exist, while the\nsequence limit `lim_{n → ∞} sin (π n)` equals `0`; this illustrates the distinction between limits\nof continuous variables and limits of sequences.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fb13e181bf95fa4f461c3134",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_4_sequence_limit",
+      "kind": "lemma",
+      "line": 348,
+      "original_header": "lemma example_3_5_4_sequence_limit :\n    Tendsto (fun n : ℕ => Real.sin (Real.pi * n)) atTop (nhds 0)",
+      "natural_language_context": "Example 3.5.4. The sequence `sin (π n)` converges to `0` as `n → ∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1503c1a80b1d9d8383ff1d10",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "lemma_3_5_5",
+      "kind": "lemma",
+      "line": 360,
+      "original_header": "lemma lemma_3_5_5 {S : Set ℝ} {f : S → ℝ} {L : ℝ}\n    (_hS : book_clusterPoint_atTop S) :\n    book_tendsto_atTop S f L ↔\n      ∀ x : ℕ → S, Tendsto (fun n => (x n : ℝ)) atTop atTop →\n        Tendsto (fun n => f (x n)) atTop (nhds L)",
+      "natural_language_context": "Lemma 3.5.5. If `f : S → ℝ`, `∞` is a cluster point of `S ⊆ ℝ`, and `L ∈ ℝ`, then\n`lim_{x → ∞} f x = L` if and only if for every sequence `xₙ ∈ S` with `xₙ → ∞` one has\n`lim_{n → ∞} f (xₙ) = L`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-879af26bc5be595fb23c5d6a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atTop_top",
+      "kind": "def",
+      "line": 417,
+      "original_header": "def book_tendsto_atTop_top (S : Set ℝ) (f : S → ℝ) : Prop",
+      "natural_language_context": "Definition 3.5.6. If `S ⊆ ℝ` has `∞` as a cluster point, a function `f : S → ℝ` is said to\ndiverge to `∞` as `x → ∞` provided that for every real bound `N` there is some `M` such that\nwhenever `x ∈ S` with `x ≥ M`, we have `f x > N`; this is written as `lim_{x → ∞} f x = ∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-611e5c2d38729c220722eb20",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "book_tendsto_atTop_top_iff_tendsto",
+      "kind": "lemma",
+      "line": 422,
+      "original_header": "lemma book_tendsto_atTop_top_iff_tendsto {S : Set ℝ} {f : S → ℝ}\n    (hS : book_clusterPoint_atTop S) :\n    book_tendsto_atTop_top S f ↔ Tendsto f atTop (atTop : Filter ℝ)",
+      "natural_language_context": "The book notion that a function diverges to `∞` agrees with the standard `Tendsto` formulation\nto the filter `atTop` on `ℝ`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2bae75ff37f97016f4df554a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_7_lower_bound",
+      "kind": "lemma",
+      "line": 449,
+      "original_header": "lemma example_3_5_7_lower_bound {x : ℝ} (hx : 1 ≤ x) :\n    (1 + x ^ 2) / (1 + x) ≥ x / 2",
+      "natural_language_context": "Helper for Example 3.5.7: for `x ≥ 1`, `(1 + x^2) / (1 + x)` dominates `x / 2`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b3a05e63ad468a7b3466f33b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_7_half_eventually",
+      "kind": "lemma",
+      "line": 473,
+      "original_header": "lemma example_3_5_7_half_eventually (N : ℝ) :\n    (∀ᶠ x : ℝ in atTop, N < x / 2)",
+      "natural_language_context": "Helper for Example 3.5.7: `x / 2` diverges to `∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-02ff1780f8b5b4c0ac75f67b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_7",
+      "kind": "lemma",
+      "line": 489,
+      "original_header": "lemma example_3_5_7 :\n    Tendsto (fun x : ℝ => (1 + x ^ 2) / (1 + x)) atTop (atTop : Filter ℝ)",
+      "natural_language_context": "Example 3.5.7. The limit of `(1 + x^2) / (1 + x)` as `x → ∞` diverges to `∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f27b5676a418c3a8c9c9934d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_5_8",
+      "kind": "lemma",
+      "line": 511,
+      "original_header": "lemma proposition_3_5_8 {A B : Set ℝ} {f : ℝ → ℝ} {g : ℝ → EReal}\n    {a b : ℝ} {c : EReal}\n    (_ha : ClusterPt a (Filter.principal A)) (_hb : ClusterPt b (Filter.principal B))\n    (hf_map : Set.MapsTo f A B)\n    (hf : Tendsto f (nhdsWithin a A) (nhds b))\n    (hg : Tendsto g (nhdsWithin b B) (nhds c))\n    (_hbmem : b ∈ B → g b = c) :\n    Tendsto (fun x => g (f x)) (nhdsWithin a A) (nhds c)",
+      "natural_language_context": "Proposition 3.5.8. Let `f : A → B` and `g : B → ℝ` with `A, B ⊆ ℝ`, where `a` is a cluster\npoint of `A` and `b` is a cluster point of `B`. Assume `lim_{x → a} f x = b` and\n`lim_{y → b} g y = c` for some `c ∈ ℝ ∪ {±∞}`; if moreover `b ∈ B`, suppose `g b = c`. Then\n`lim_{x → a} g (f x) = c`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-78dbb759def494b67edb45ca",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "neg_quad_eventually_le",
+      "kind": "lemma",
+      "line": 534,
+      "original_header": "lemma neg_quad_eventually_le (M : ℝ) :\n    (∀ᶠ x : ℝ in atTop, -x ^ 2 + x ≤ M)",
+      "natural_language_context": "For any real bound `M`, the quadratic expression `-x^2 + x` is eventually below `M`\nalong `Filter.atTop`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-033fba452d42c07c227bf586",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "tendsto_neg_quad_atTop_atBot",
+      "kind": "lemma",
+      "line": 572,
+      "original_header": "lemma tendsto_neg_quad_atTop_atBot :\n    Tendsto (fun x : ℝ => -x ^ 2 + x) atTop atBot",
+      "natural_language_context": "The quadratic polynomial `-x^2 + x` tends to `-∞` along `Filter.atTop`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b99cb88af15fdcb43c82fcf7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_5_9",
+      "kind": "lemma",
+      "line": 580,
+      "original_header": "lemma example_3_5_9 :\n    Tendsto (fun x : ℝ => Real.exp (-x ^ 2 + x)) atTop (nhds 0)",
+      "natural_language_context": "Example 3.5.9. For `h x = e ^ (-x^2 + x)`, we have `lim_{x → ∞} h x = 0`, using that\n`-x^2 + x → -∞` and `e^y → 0` as `y → -∞`.",
+      "source_sha256": "dc376345c6445e9e3d8557ced8241fa23b039a663b323fa96ee1c46eb1b5f70a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

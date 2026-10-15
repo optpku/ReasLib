@@ -1,5 +1,4 @@
 module
-
 public import ReasLib.Analysis.Order.NonnegativeOrthant
 
 @[expose] public section

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -34,5 +38,7 @@ transpose matrix. -/
 theorem matrix_transpose_toEuclideanLin_eq_adjoint (A : Matrix (Fin m) (Fin n) ℝ) :
     A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint := by
   simpa using Matrix.toEuclideanLin_conjTranspose_eq_adjoint A
+
+end
 
 end

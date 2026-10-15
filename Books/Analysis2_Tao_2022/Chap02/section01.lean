@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Sequences
 

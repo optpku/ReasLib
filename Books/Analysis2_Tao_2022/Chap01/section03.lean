@@ -1,4 +1,8 @@
 module
+public import Mathlib.Data.Set.Image
+public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Order
+
 
 public import Mathlib.Topology.MetricSpace.Basic
 

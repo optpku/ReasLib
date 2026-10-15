@@ -1,0 +1,685 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+  "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+  "units": [
+    {
+      "item_key": "C-05294e49ba4cf4e5ac7972c7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "lemma_3_3_1",
+      "kind": "lemma",
+      "line": 9,
+      "original_header": "lemma lemma_3_3_1 {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M",
+      "natural_language_context": "Lemma 3.3.1. A continuous function `f : [a, b] → ℝ` is bounded.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "lemma_3_3_1"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40093a08789f4968577d0c54",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "theorem_3_3_2_min_helper",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma theorem_3_3_2_min_helper {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    ∃ c ∈ Set.Icc a b, ∀ x ∈ Set.Icc a b, f c ≤ f x",
+      "natural_language_context": "Helper lemma for Theorem 3.3.2: a continuous function reaches its minimum on `[a, b]`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "theorem_3_3_2_min_helper"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3c22e80d3c47fedff914f0a7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "theorem_3_3_2_max_helper",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "lemma theorem_3_3_2_max_helper {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    ∃ d ∈ Set.Icc a b, ∀ x ∈ Set.Icc a b, f x ≤ f d",
+      "natural_language_context": "Helper lemma for Theorem 3.3.2: a continuous function reaches its maximum on `[a, b]`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8e10a1a75c03020eaaddd51",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "theorem_3_3_2",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem theorem_3_3_2 {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    (∃ c ∈ Set.Icc a b, ∀ x ∈ Set.Icc a b, f c ≤ f x) ∧\n      (∃ d ∈ Set.Icc a b, ∀ x ∈ Set.Icc a b, f x ≤ f d)",
+      "natural_language_context": "Theorem 3.3.2 (Minimum-maximum theorem / Extreme value theorem). A continuous function\n`f : [a, b] → ℝ` attains an absolute minimum and an absolute maximum on `[a, b]`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-42c409fd4c5b6f9dcf6f5720",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_3_min_bound",
+      "kind": "lemma",
+      "line": 58,
+      "original_header": "lemma example_3_3_3_min_bound (x : ℝ) :\n    (fun x : ℝ => x ^ 2 + 1) 0 ≤ (fun x : ℝ => x ^ 2 + 1) x",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e207277f20101f4eaab07eeb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_3_sq_le_4",
+      "kind": "lemma",
+      "line": 63,
+      "original_header": "lemma example_3_3_3_sq_le_4 {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 2) : x ^ 2 ≤ 4",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-164d213855ec2dabcc6ea91f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_3_sq_le_100",
+      "kind": "lemma",
+      "line": 71,
+      "original_header": "lemma example_3_3_3_sq_le_100 {x : ℝ} (hx : x ∈ Set.Icc (-10 : ℝ) 10) : x ^ 2 ≤ 100",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c114977a20df22b8305796a2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_3",
+      "kind": "lemma",
+      "line": 82,
+      "original_header": "lemma example_3_3_3 :\n    (∀ x ∈ Set.Icc (-1 : ℝ) 2,\n        (fun x : ℝ => x ^ 2 + 1) 0 ≤ (fun x : ℝ => x ^ 2 + 1) x) ∧\n      (fun x : ℝ => x ^ 2 + 1) 0 = 1 ∧\n      (∀ x ∈ Set.Icc (-1 : ℝ) 2,\n        (fun x : ℝ => x ^ 2 + 1) x ≤ (fun x : ℝ => x ^ 2 + 1) 2) ∧\n      (fun x : ℝ => x ^ 2 + 1) 2 = 5 ∧\n      (∀ x ∈ Set.Icc (-10 : ℝ) 10,\n        (fun x : ℝ => x ^ 2 + 1) x ≤ (fun x : ℝ => x ^ 2 + 1) 10) ∧\n      (∀ x ∈ Set.Icc (-10 : ℝ) 10,\n        (fun x : ℝ => x ^ 2 + 1) x ≤ (fun x : ℝ => x ^ 2 + 1) (-10))",
+      "natural_language_context": "Example 3.3.3. For `f x = x ^ 2 + 1` on `[-1, 2]`, the minimum is achieved at `x = 0`\nwith value `f 0 = 1` and the maximum at `x = 2` with value `f 2 = 5`. On the larger interval\n`[-10, 10]`, the maximum occurs at the endpoints `x = 10` or `x = -10`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-02bbd35a3c0d675ba980bec8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_4",
+      "kind": "lemma",
+      "line": 125,
+      "original_header": "lemma example_3_3_4 :\n    (¬ ∃ c : ℝ, ∀ x : ℝ, (fun x : ℝ => x) c ≤ (fun x : ℝ => x) x) ∧\n      (¬ ∃ d : ℝ, ∀ x : ℝ, (fun x : ℝ => x) x ≤ (fun x : ℝ => x) d)",
+      "natural_language_context": "Example 3.3.4. The identity function `f : ℝ → ℝ`, given by `f x = x`, achieves neither\na minimum nor a maximum on `ℝ`, illustrating that bounded intervals are required to guarantee\nextrema.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b98741717b03e4f681f64079",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_5",
+      "kind": "lemma",
+      "line": 147,
+      "original_header": "lemma example_3_3_5 :\n    ContinuousOn (fun x : ℝ => (1 : ℝ) / x) (Set.Ioo 0 1) ∧\n      (¬ ∃ c ∈ Set.Ioo 0 1, ∀ x ∈ Set.Ioo 0 1,\n        (fun x : ℝ => (1 : ℝ) / x) c ≤ (fun x : ℝ => (1 : ℝ) / x) x) ∧\n      (¬ ∃ d ∈ Set.Ioo 0 1, ∀ x ∈ Set.Ioo 0 1,\n        (fun x : ℝ => (1 : ℝ) / x) x ≤ (fun x : ℝ => (1 : ℝ) / x) d) ∧\n      (∀ M : ℝ, ∃ x ∈ Set.Ioo 0 1, M ≤ (fun x : ℝ => (1 : ℝ) / x) x) ∧\n      (∀ x ∈ Set.Ioo 0 1, 1 < (fun x : ℝ => (1 : ℝ) / x) x) ∧\n      (∀ ε > 0, ∃ x ∈ Set.Ioo 0 1,\n        |(fun x : ℝ => (1 : ℝ) / x) x - 1| < ε)",
+      "natural_language_context": "Example 3.3.5. The function `f : (0, 1) → ℝ` given by `f x = 1 / x` is continuous on the\nopen interval but achieves neither a minimum nor a maximum. The values are unbounded as `x`\napproaches `0`, while as `x → 1` the values tend to `1` with `f x > 1` for all `x ∈ (0, 1)`, so\nno point of the domain yields the value `1`. This shows the need for a closed interval in the\nextreme value theorem.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-189f3c008ff7410b2d86ecf3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6_function",
+      "kind": "def",
+      "line": 312,
+      "original_header": "noncomputable def example_3_3_6_function (x : ℝ) : ℝ",
+      "natural_language_context": "Example 3.3.6. On the closed, bounded interval `[0, 1]`, consider\n`f : [0, 1] → ℝ` given by `f x = 1 / x` for `x > 0` and `f 0 = 0`. The function is not\ncontinuous at `0`, and because the values blow up near `0`, it fails to attain a maximum\non `[0, 1]` despite the domain being compact.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-61963b3e87fc97dead731519",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6_function_pos",
+      "kind": "lemma",
+      "line": 314,
+      "original_header": "lemma example_3_3_6_function_pos {x : ℝ} (hx : 0 < x) :\n    example_3_3_6_function x = (1 : ℝ) / x",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68ae412f764c174328aaba15",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6_not_cont",
+      "kind": "lemma",
+      "line": 320,
+      "original_header": "lemma example_3_3_6_not_cont :\n    ¬ ContinuousAt example_3_3_6_function 0",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a3db4bbef90d9452baa370c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6_no_max_point",
+      "kind": "lemma",
+      "line": 375,
+      "original_header": "lemma example_3_3_6_no_max_point :\n    ∀ {d : ℝ}, d ∈ Set.Icc (0 : ℝ) 1 →\n      ∃ x ∈ Set.Icc (0 : ℝ) 1,\n        example_3_3_6_function d < example_3_3_6_function x",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b922570cb0010ea57ce80d74",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6_unbounded",
+      "kind": "lemma",
+      "line": 429,
+      "original_header": "lemma example_3_3_6_unbounded :\n    ∀ M : ℝ, ∃ x ∈ Set.Icc (0 : ℝ) 1, M ≤ example_3_3_6_function x",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4ab8e11c33ab39097698062",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_6",
+      "kind": "lemma",
+      "line": 440,
+      "original_header": "lemma example_3_3_6 :\n    (¬ ContinuousAt example_3_3_6_function 0) ∧\n      (¬ ∃ d ∈ Set.Icc (0 : ℝ) 1, ∀ x ∈ Set.Icc (0 : ℝ) 1,\n        example_3_3_6_function x ≤ example_3_3_6_function d) ∧\n      (∀ M : ℝ, ∃ x ∈ Set.Icc (0 : ℝ) 1, M ≤ example_3_3_6_function x)",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cd4f5ad4bdb22e8d6f692129",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "lemma_3_3_7",
+      "kind": "lemma",
+      "line": 454,
+      "original_header": "lemma lemma_3_3_7 {a b : ℝ} (hab : a < b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) (ha : f a < 0) (hb : 0 < f b) :\n    ∃ c ∈ Set.Ioo a b, f c = 0",
+      "natural_language_context": "Lemma 3.3.7 (Bolzano's intermediate value theorem). For a continuous function\n`f : [a, b] → ℝ` with `f a < 0` and `0 < f b`, there exists a point `c` strictly between\n`a` and `b` such that `f c = 0`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f8e745a9a253d26367ecf874",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "theorem_3_3_8",
+      "kind": "theorem",
+      "line": 477,
+      "original_header": "theorem theorem_3_3_8 {a b y : ℝ} (hab : a < b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b))\n    (hy : (f a < y ∧ y < f b) ∨ (f a > y ∧ y > f b)) :\n    ∃ c ∈ Set.Ioo a b, f c = y",
+      "natural_language_context": "Theorem 3.3.8 (Bolzano's intermediate value theorem). Let `f : [a, b] → ℝ` be\ncontinuous. If a real number `y` satisfies `f a < y < f b` or `f a > y > f b`, then there is\nsome `c` strictly between `a` and `b` such that `f c = y`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-72d02fe664ea9804336be417",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_9",
+      "kind": "lemma",
+      "line": 517,
+      "original_header": "lemma example_3_3_9 :\n    (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) 1 = -1 ∧\n      (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) 2 = 1 ∧\n      (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) ((3 : ℝ) / 2) < 0 ∧\n      (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) ((7 : ℝ) / 4) < 0 ∧\n      0 < (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) ((15 : ℝ) / 8) ∧\n      ContinuousOn (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) (Set.Icc (1 : ℝ) 2) ∧\n      ∃ c ∈ Set.Ioo (1 : ℝ) 2, (fun x : ℝ => x ^ 3 - 2 * x ^ 2 + x - 1) c = 0",
+      "natural_language_context": "Example 3.3.9 (Bisection method). For `f x = x ^ 3 - 2 x ^ 2 + x - 1`, we have\n`f 1 = -1` and `f 2 = 1`, so by the intermediate value theorem there is a root\n`c ∈ (1, 2)`. Evaluating at midpoints shows sign changes on nested intervals:\n`f (3/2) < 0`, `f (7/4) < 0`, and `0 < f (15/8)`, so the root lies in\n`(7/4, 15/8)`, numerically near `1.7549`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5418b7c70e7dab0dbf79eb00",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_3_10",
+      "kind": "theorem",
+      "line": 573,
+      "original_header": "theorem proposition_3_3_10 {p : Polynomial ℝ} (hodd : Odd p.natDegree)\n    (h₀ : p.leadingCoeff ≠ 0) : ∃ x : ℝ, p.eval x = 0",
+      "natural_language_context": "Proposition 3.3.10. A real polynomial of odd degree has a real root.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9d891b681d5bf7dfeda94382",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_11_pow_pos",
+      "kind": "lemma",
+      "line": 661,
+      "original_header": "lemma example_3_3_11_pow_pos {k : ℕ} (hk : 1 < k) {y : ℝ} (hy : 1 < y) :\n    0 < y ^ k - y",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a992e3acf4e4e2b997d7da68",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_11",
+      "kind": "lemma",
+      "line": 699,
+      "original_header": "lemma example_3_3_11 {k : ℕ} (hk : 0 < k) {y : ℝ} (hy : 0 < y) :\n    ∃ x : ℝ, 0 < x ∧ x ^ k = y",
+      "natural_language_context": "Example 3.3.11. For any natural number `k > 0` and any `y > 0`, there exists `x > 0`\nsuch that `x ^ k = y`, which follows from Bolzano's intermediate value theorem applied to\n`x ↦ x ^ k - y`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83f11d316e7fac4665e21906",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_function",
+      "kind": "def",
+      "line": 750,
+      "original_header": "noncomputable def example_3_3_12_function (x : ℝ) : ℝ",
+      "natural_language_context": "Example 3.3.12. The function\n`f x = sin (1 / x)` for `x ≠ 0` and `f 0 = 0` is discontinuous at `0`, yet it still\nhas the intermediate value property: whenever `a < b` and `y` lies strictly between\n`f a` and `f b` (in either order), there exists some `c ∈ (a, b)` with `f c = y`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2c2c955f3111e84a6badeb7e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_function_of_ne",
+      "kind": "lemma",
+      "line": 752,
+      "original_header": "lemma example_3_3_12_function_of_ne {x : ℝ} (hx : x ≠ 0) :\n    example_3_3_12_function x = Real.sin (1 / x)",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5087c253b3f2b7a4b1a1edab",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_function_neg",
+      "kind": "lemma",
+      "line": 756,
+      "original_header": "lemma example_3_3_12_function_neg (x : ℝ) :\n    example_3_3_12_function (-x) = -example_3_3_12_function x",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-078fffceb885012375dfa80b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_abs_le_one",
+      "kind": "lemma",
+      "line": 763,
+      "original_header": "lemma example_3_3_12_abs_le_one (x : ℝ) :\n    |example_3_3_12_function x| ≤ 1",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4a173de6ae66e26b036cad73",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_continuous_on_nonzero",
+      "kind": "lemma",
+      "line": 770,
+      "original_header": "lemma example_3_3_12_continuous_on_nonzero {a b : ℝ}\n    (hzero : 0 ∉ Set.Icc a b) :\n    ContinuousOn example_3_3_12_function (Set.Icc a b)",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da4b9047bc2525fa48ebdaec",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_hits_pm_one",
+      "kind": "lemma",
+      "line": 791,
+      "original_header": "lemma example_3_3_12_hits_pm_one :\n    ∀ ε > 0, ∃ t₁ t₂,\n        0 < t₁ ∧ t₁ < t₂ ∧ t₂ < ε ∧\n          example_3_3_12_function t₁ = -1 ∧\n            example_3_3_12_function t₂ = 1",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0439f6fdcf6254cf9f310d78",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_between_bounds",
+      "kind": "lemma",
+      "line": 884,
+      "original_header": "lemma example_3_3_12_between_bounds {a b y : ℝ}\n    (hy :\n      (example_3_3_12_function a < y ∧ y < example_3_3_12_function b) ∨\n        (example_3_3_12_function a > y ∧ y > example_3_3_12_function b)) :\n    -1 < y ∧ y < 1",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c80c3c9640c6d83f9d3cb85c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_not_cont",
+      "kind": "lemma",
+      "line": 897,
+      "original_header": "lemma example_3_3_12_not_cont :\n    ¬ ContinuousAt example_3_3_12_function 0",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31bc06483bba51316a909bec",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12_IVT_cross_zero",
+      "kind": "lemma",
+      "line": 916,
+      "original_header": "lemma example_3_3_12_IVT_cross_zero {a b y : ℝ}\n    (ha : a < 0) (hb : 0 < b)\n    (hy :\n      (example_3_3_12_function a < y ∧ y < example_3_3_12_function b) ∨\n        (example_3_3_12_function a > y ∧ y > example_3_3_12_function b)) :\n    ∃ c ∈ Set.Ioo a b, example_3_3_12_function c = y",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-414c78d5632f77f1a32d6bd0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_3_12",
+      "kind": "lemma",
+      "line": 944,
+      "original_header": "lemma example_3_3_12 :\n    (¬ ContinuousAt example_3_3_12_function 0) ∧\n      (∀ {a b y : ℝ}, a < b →\n        ((example_3_3_12_function a < y ∧ y < example_3_3_12_function b) ∨\n          (example_3_3_12_function a > y ∧ y > example_3_3_12_function b)) →\n          ∃ c ∈ Set.Ioo a b, example_3_3_12_function c = y)",
+      "natural_language_context": "",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3cfa8869cbed12b42798c70e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "corollary_3_3_13_image_subset",
+      "kind": "lemma",
+      "line": 1014,
+      "original_header": "lemma corollary_3_3_13_image_subset {a b : ℝ} {f : ℝ → ℝ} {xmin xmax : ℝ}\n    (_hxmin : xmin ∈ Set.Icc a b) (_hxmax : xmax ∈ Set.Icc a b)\n    (hmin : ∀ x ∈ Set.Icc a b, f xmin ≤ f x)\n    (hmax : ∀ x ∈ Set.Icc a b, f x ≤ f xmax) :\n    f '' Set.Icc a b ⊆ Set.Icc (f xmin) (f xmax)",
+      "natural_language_context": "If `f` has a minimum at `xmin` and a maximum at `xmax` on `[a, b]`, then the image lies\nbetween the endpoint values.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a4f204fc916760ce9c3a58b4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "corollary_3_3_13_Icc_subset_image",
+      "kind": "lemma",
+      "line": 1025,
+      "original_header": "lemma corollary_3_3_13_Icc_subset_image {a b : ℝ} {f : ℝ → ℝ} {xmin xmax : ℝ}\n    (hxmin : xmin ∈ Set.Icc a b) (hxmax : xmax ∈ Set.Icc a b)\n    (hf : ContinuousOn f (Set.Icc a b))\n    (_hmin : ∀ x ∈ Set.Icc a b, f xmin ≤ f x)\n    (_hmax : ∀ x ∈ Set.Icc a b, f x ≤ f xmax)\n    (hcd : f xmin < f xmax) :\n    Set.Icc (f xmin) (f xmax) ⊆ f '' Set.Icc a b",
+      "natural_language_context": "If the minimum and maximum values are distinct, then every value between them is\nachieved on `[a, b]`.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8110b31b5d999cea3a21b87e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+      "chapter": "Chap03",
+      "source_name": "corollary_3_3_13",
+      "kind": "lemma",
+      "line": 1071,
+      "original_header": "lemma corollary_3_3_13 {a b : ℝ} (hle : a ≤ b) {f : ℝ → ℝ}\n    (hf : ContinuousOn f (Set.Icc a b)) :\n    (∃ c d : ℝ, c ≤ d ∧ f '' Set.Icc a b = Set.Icc c d) ∨\n      ∃ c : ℝ, f '' Set.Icc a b = {c}",
+      "natural_language_context": "Corollary 3.3.13. If `f : [a, b] → ℝ` is continuous, then the image `f '' [a, b]` is\neither a closed and bounded interval or a single point.",
+      "source_sha256": "162ede1acc5d352f88e380b4c0487e1af80e97ead1d0d1e95357bcabca91d1a7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

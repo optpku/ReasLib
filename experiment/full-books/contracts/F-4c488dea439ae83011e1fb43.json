@@ -1,0 +1,733 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+  "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+  "units": [
+    {
+      "item_key": "C-245f888445c38310d75a9c0a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricContinuousAt",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def metricContinuousAt (f : X → Y) (c : X) : Prop",
+      "natural_language_context": "Definition 7.5.1. A function `f : X → Y` between metric spaces is\ncontinuous at `c` if for every `ε > 0` there is `δ > 0` such that\n`dist x c < δ` implies `dist (f x) (f c) < ε`. When this holds for every\n`c`, the function is continuous.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e0e8dd3ab1aa46a0c4b5ce5d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricContinuousAt_iff_continuousAt",
+      "kind": "theorem",
+      "line": 23,
+      "original_header": "theorem metricContinuousAt_iff_continuousAt (f : X → Y) (c : X) :\n    metricContinuousAt (X",
+      "natural_language_context": "The book's ε-δ continuity at a point agrees with mathlib's `ContinuousAt`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricContinuousAt"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricContinuousAt_iff_continuousAt"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricContinuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricContinuous_iff_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.polynomial_two_vars_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.polynomial_finite_vars_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.continuousAt_complex_iff_real_im"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.compact_image_of_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.continuous_on_compact_real_extrema"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.continuousAt_iff_preimage_open_nhds"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.continuous_iff_preimage_open"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.preimage_closed_of_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.zero_set_closed_of_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.nonneg_preimage_closed_of_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.pos_preimage_open_of_continuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricUniformContinuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricUniformContinuous_iff_uniformContinuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.continuous_uniformContinuous_of_compact"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.intervalIntegral_continuous_on_rectangle"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.lipschitz_uniformContinuous"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.sqrt_uniformContinuous_on_Icc"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.sqrt_not_Lipschitz_on_Icc"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricClusterPoint"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricClusterPoint_iff_mem_closure_diff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricLimitWithin"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricLimitWithin_iff_tendsto"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricLimitWithin_unique"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Chap07.Section05.metricLimitWithin_iff_tendsto_seq"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8aed085cd42b6a3af7b3c1f6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuousAt_iff_tendsto_seq",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "theorem continuousAt_iff_tendsto_seq {f : X → Y} {c : X} :\n    ContinuousAt f c ↔\n      ∀ x : ℕ → X, Tendsto x atTop (𝓝 c) →\n        Tendsto (fun n => f (x n)) atTop (𝓝 (f c))",
+      "natural_language_context": "Proposition 7.5.2. A map between metric spaces is continuous at `c` if and\nonly if every sequence converging to `c` has image sequence converging to\n`f c`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "tendsto_nhds_iff_seq_tendsto",
+          "owner_file": null,
+          "source_name": "continuousAt_iff_tendsto_seq"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-530e9959ad51e4d6c827275d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricContinuous",
+      "kind": "def",
+      "line": 39,
+      "original_header": "def metricContinuous (f : X → Y) : Prop",
+      "natural_language_context": "A function is (globally) continuous when it is continuous at every point.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3966ca2977404950577a6117",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricContinuous_iff_continuous",
+      "kind": "theorem",
+      "line": 43,
+      "original_header": "theorem metricContinuous_iff_continuous (f : X → Y) :\n    metricContinuous (X",
+      "natural_language_context": "The book's notion of a continuous function coincides with `Continuous`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ba94a828f82bb24a0d4f74a0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "polynomial_two_vars_continuous",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem polynomial_two_vars_continuous (p : MvPolynomial (Fin 2) ℝ) :\n    Continuous (fun x : Fin 2 → ℝ => MvPolynomial.eval x p)",
+      "natural_language_context": "Example 7.5.3. A polynomial on `ℝ × ℝ` (and more generally on finitely many\nvariables) defines a continuous function.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-676ca2e1f14545ac0d624fb0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "polynomial_finite_vars_continuous",
+      "kind": "theorem",
+      "line": 60,
+      "original_header": "theorem polynomial_finite_vars_continuous {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :\n    Continuous (fun x : Fin n → ℝ => MvPolynomial.eval x p)",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8a7a0aaed34e0ac61ee4211f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuousAt_complex_iff_real_im",
+      "kind": "theorem",
+      "line": 66,
+      "original_header": "theorem continuousAt_complex_iff_real_im {X : Type u} [PseudoMetricSpace X]\n    {f : X → ℂ} {c : X} :\n    ContinuousAt f c ↔\n      ContinuousAt (fun x => Complex.re (f x)) c ∧\n      ContinuousAt (fun x => Complex.im (f x)) c",
+      "natural_language_context": "Example 7.5.4. A complex-valued function on a metric space is continuous at\n`c` exactly when its real and imaginary parts are continuous at `c`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2bdfefd87bdf694d72768580",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "compact_image_of_continuous",
+      "kind": "lemma",
+      "line": 91,
+      "original_header": "lemma compact_image_of_continuous {X : Type u} [PseudoMetricSpace X]\n    {Y : Type v} [PseudoMetricSpace Y] {f : X → Y} (hf : Continuous f)\n    {K : Set X} (hK : IsCompact K) : IsCompact (f '' K)",
+      "natural_language_context": "Lemma 7.5.5. A continuous function maps compact sets to compact sets.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6ba61a5207d667817332ef52",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuous_on_compact_real_extrema",
+      "kind": "theorem",
+      "line": 98,
+      "original_header": "theorem continuous_on_compact_real_extrema {X : Type u} [PseudoMetricSpace X]\n    [CompactSpace X] [Nonempty X] {f : X → ℝ} (hf : Continuous f) :\n    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max",
+      "natural_language_context": "Theorem 7.5.6. A continuous real-valued function on a nonempty compact\nmetric space is bounded and attains both its absolute minimum and maximum.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0e654305c7f112e735ed8ff3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuousAt_iff_preimage_open_nhds",
+      "kind": "lemma",
+      "line": 122,
+      "original_header": "lemma continuousAt_iff_preimage_open_nhds {f : X → Y} {c : X} :\n    ContinuousAt f c ↔\n      ∀ ⦃U : Set Y⦄, IsOpen U → f c ∈ U →\n        ∃ V : Set X, IsOpen V ∧ c ∈ V ∧ V ⊆ f ⁻¹' U",
+      "natural_language_context": "Lemma 7.5.7. A function between metric spaces is continuous at a point\nexactly when every open neighborhood of its value has a preimage that is an\nopen neighborhood of the point.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9bdaf812ecedd81b04ece620",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuous_iff_preimage_open",
+      "kind": "theorem",
+      "line": 144,
+      "original_header": "theorem continuous_iff_preimage_open {f : X → Y} :\n    Continuous f ↔ ∀ U : Set Y, IsOpen U → IsOpen (f ⁻¹' U)",
+      "natural_language_context": "Theorem 7.5.8. A function between metric spaces is continuous if and only if\nfor every open set in the codomain, its preimage is open in the domain.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1b909ae4f2ecc5e8468c3a25",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "preimage_closed_of_continuous",
+      "kind": "theorem",
+      "line": 160,
+      "original_header": "theorem preimage_closed_of_continuous {f : X → Y} (hf : Continuous f)\n    {E : Set Y} (hE : IsClosed E) : IsClosed (f ⁻¹' E)",
+      "natural_language_context": "Example 7.5.9. For a continuous function, closed sets pull back to closed\nsets. In particular, if `f : X → ℝ` is continuous, then its zero set and its\nnonnegative set are closed, while the positive set is open.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b6519fd0b95bb62a85328ab",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "zero_set_closed_of_continuous",
+      "kind": "theorem",
+      "line": 164,
+      "original_header": "theorem zero_set_closed_of_continuous {f : X → ℝ} (hf : Continuous f) :\n    IsClosed {x : X | f x = 0}",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5487ec299222ab04099c575",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "nonneg_preimage_closed_of_continuous",
+      "kind": "theorem",
+      "line": 170,
+      "original_header": "theorem nonneg_preimage_closed_of_continuous {f : X → ℝ} (hf : Continuous f) :\n    IsClosed {x : X | 0 ≤ f x}",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e941b830fc50d04397805316",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "pos_preimage_open_of_continuous",
+      "kind": "theorem",
+      "line": 176,
+      "original_header": "theorem pos_preimage_open_of_continuous {f : X → ℝ} (hf : Continuous f) :\n    IsOpen {x : X | 0 < f x}",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11e6014b24a1c500a780ae29",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricUniformContinuous",
+      "kind": "def",
+      "line": 184,
+      "original_header": "def metricUniformContinuous (f : X → Y) : Prop",
+      "natural_language_context": "Definition 7.5.10. A function between metric spaces is uniformly continuous\nif for every `ε > 0` there exists `δ > 0` such that `dist p q < δ` implies\n`dist (f p) (f q) < ε`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-337d5b3e1494d22e40125899",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricUniformContinuous_iff_uniformContinuous",
+      "kind": "theorem",
+      "line": 189,
+      "original_header": "theorem metricUniformContinuous_iff_uniformContinuous (f : X → Y) :\n    metricUniformContinuous (X",
+      "natural_language_context": "The book's notion of uniform continuity agrees with mathlib's\n`UniformContinuous`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c3dec0d1430792584a96fcd",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "continuous_uniformContinuous_of_compact",
+      "kind": "theorem",
+      "line": 196,
+      "original_header": "theorem continuous_uniformContinuous_of_compact [CompactSpace X] {f : X → Y}\n    (hf : Continuous f) : UniformContinuous f",
+      "natural_language_context": "Theorem 7.5.11. A continuous function from a compact metric space to another\nmetric space is uniformly continuous.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5a6d8183deb87df2483dcce5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "intervalIntegral_continuous_on_rectangle",
+      "kind": "theorem",
+      "line": 203,
+      "original_header": "theorem intervalIntegral_continuous_on_rectangle {a b c d : ℝ}\n    (f : ℝ → ℝ → ℝ)\n    (hf : Continuous fun p : ℝ × ℝ => f p.1 p.2) :\n    Continuous (fun y : Set.Icc c d => ∫ x in a..b, f x y)",
+      "natural_language_context": "Proposition 7.5.12. If `f : [a,b] × [c,d] → ℝ` is continuous, then\n`g : [c,d] → ℝ` defined by `g y = ∫ x in a..b, f (x,y)` is continuous.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ab886571d3e53906cf9f11a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "lipschitz_uniformContinuous",
+      "kind": "theorem",
+      "line": 225,
+      "original_header": "theorem lipschitz_uniformContinuous {K : NNReal} {f : X → Y}\n    (hf : LipschitzWith K f) : UniformContinuous f",
+      "natural_language_context": "Example 7.5.13. A `K`-Lipschitz map between metric spaces is uniformly\ncontinuous. Conversely, the square root on `[0,1]` is uniformly continuous but\nfails to be Lipschitz.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85f8ad705df31f9d53a7656f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "sqrt_uniformContinuous_on_Icc",
+      "kind": "theorem",
+      "line": 229,
+      "original_header": "theorem sqrt_uniformContinuous_on_Icc :\n    UniformContinuous (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x)",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f4d632d5c9964750126e7bb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "sqrt_not_Lipschitz_on_Icc",
+      "kind": "theorem",
+      "line": 237,
+      "original_header": "theorem sqrt_not_Lipschitz_on_Icc :\n    ¬ ∃ K : NNReal, LipschitzWith K (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x)",
+      "natural_language_context": "",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0ade0b0322e4e6e85913fb77",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricClusterPoint",
+      "kind": "def",
+      "line": 287,
+      "original_header": "def metricClusterPoint (p : X) (S : Set X) : Prop",
+      "natural_language_context": "Definition 7.5.14. In a metric space `(X, d)` and subset `S`, a point `p`\nis a cluster point of `S` if every open ball around `p` meets `S` at some point\nother than `p`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b25e0cd6df5fcf473258e0e6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricClusterPoint_iff_mem_closure_diff",
+      "kind": "theorem",
+      "line": 292,
+      "original_header": "theorem metricClusterPoint_iff_mem_closure_diff (p : X) (S : Set X) :\n    metricClusterPoint (X",
+      "natural_language_context": "The book's notion of cluster point agrees with the topological description\nas belonging to the closure of `S \\ {p}`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7683536efcbe2c4b2521b67",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricLimitWithin",
+      "kind": "def",
+      "line": 314,
+      "original_header": "def metricLimitWithin (f : X → Y) (S : Set X) (p : X) (L : Y) : Prop",
+      "natural_language_context": "Definition 7.5.15. For metric spaces `(X, d_X)`, `(Y, d_Y)`, subset `S`,\nand cluster point `p` of `S`, a function `f : X → Y` has limit `L` at `p`\nalong `S` when every punctured neighborhood of `p` in `S` is sent within any\n`ε`-ball around `L`. If the limit is unique we write `lim_{x → p} f x = L`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f8915418b2c5489c24143720",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricLimitWithin_iff_tendsto",
+      "kind": "theorem",
+      "line": 319,
+      "original_header": "theorem metricLimitWithin_iff_tendsto (f : X → Y) (S : Set X) (p : X) (L : Y) :\n    metricLimitWithin (X",
+      "natural_language_context": "The ε-δ limit within a set agrees with mathlib's `Tendsto` along the\npunctured neighborhood filter.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4cff943b30a67da1ba321174",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricLimitWithin_unique",
+      "kind": "theorem",
+      "line": 344,
+      "original_header": "theorem metricLimitWithin_unique {S : Set X} {p : X} {f : X → Y} {L₁ L₂ : Y}\n    [T2Space Y]\n    (hp : metricClusterPoint (X",
+      "natural_language_context": "Proposition 7.5.16. If `p` is a cluster point of `S` and a function has a\nlimit along `S` at `p`, that limit is unique.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0472fb258bdaf0b5e2d9a44",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+      "chapter": "Chap07",
+      "source_name": "metricLimitWithin_iff_tendsto_seq",
+      "kind": "lemma",
+      "line": 365,
+      "original_header": "lemma metricLimitWithin_iff_tendsto_seq {S : Set X} {p : X} {f : X → Y} {L : Y}\n    (hp : metricClusterPoint (X",
+      "natural_language_context": "Lemma 7.5.17. A function on a subset of a metric space has limit `L` at a\ncluster point `p` of the subset exactly when every sequence in the subset\navoiding `p` and converging to `p` has image sequence converging to `L`.",
+      "source_sha256": "2fe3967ae3a929ce3aecf6c0c89ed6960153653718996f784e6cb99516f70546",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

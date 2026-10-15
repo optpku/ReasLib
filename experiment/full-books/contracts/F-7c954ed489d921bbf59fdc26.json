@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+  "source_sha256": "a67563719c04236425b3eaac7e97a02341b86118428622099b96f3fd7d112d6f",
+  "units": [
+    {
+      "item_key": "C-7c5d6a65615ec6ab72111bca",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+      "chapter": "Chap01",
+      "source_name": "norm_toLp_eq_sum_component_norm_rpow",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "theorem norm_toLp_eq_sum_component_norm_rpow (hp : 1 ≤ p) (u : ∀ i : Fin m, E i) :\n    ‖WithLp.toLp (ENNReal.ofReal p) u‖ = (∑ i, ‖u i‖ ^ p) ^ (1 / p)",
+      "natural_language_context": "The canonical `PiLp` norm on a finite family of normed spaces is the textbook composite `l_p`\nnorm formula.",
+      "source_sha256": "a67563719c04236425b3eaac7e97a02341b86118428622099b96f3fd7d112d6f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

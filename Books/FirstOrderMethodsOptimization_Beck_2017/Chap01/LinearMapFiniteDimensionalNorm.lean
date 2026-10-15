@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Normed.Module.FiniteDimension
+module
+
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
+@[expose] public section
 
 noncomputable section
 

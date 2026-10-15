@@ -1,0 +1,44 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_8.lean",
+  "source_sha256": "d283e5f4870280ad65c35b624b1c28b3b7ae4ab9d169000bbb3c9183027c4e01",
+  "units": [
+    {
+      "item_key": "C-6acaf4e0f41c07fc989c5b3c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_8.lean",
+      "chapter": "Chap02",
+      "source_name": "infimal_convolution",
+      "kind": "def",
+      "line": 13,
+      "original_header": "noncomputable def infimal_convolution (h1 h2 : E → EReal) : E → EReal",
+      "natural_language_context": "Definition 2.8: the infimal convolution of two extended-real-valued functions is the\npointwise infimum of the translates `u ↦ h1 u + h2 (x - u)`.",
+      "source_sha256": "d283e5f4870280ad65c35b624b1c28b3b7ae4ab9d169000bbb3c9183027c4e01",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bbd968c93d2647a16444031f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_8.lean",
+      "chapter": "Chap02",
+      "source_name": "infimal_convolution_apply",
+      "kind": "lemma",
+      "line": 23,
+      "original_header": "lemma infimal_convolution_apply (h1 h2 : E → EReal) (x : E) :\n    (h1 □ h2) x = ⨅ u : E, h1 u + h2 (x - u)",
+      "natural_language_context": "Evaluating the infimal convolution at `x` gives the infimum of `h1 u + h2 (x - u)` over\nall `u : E`.",
+      "source_sha256": "d283e5f4870280ad65c35b624b1c28b3b7ae4ab9d169000bbb3c9183027c4e01",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

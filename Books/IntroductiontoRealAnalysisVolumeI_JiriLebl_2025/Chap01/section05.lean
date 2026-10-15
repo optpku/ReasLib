@@ -1,7 +1,7 @@
 module
-
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Data.Set.Countable
 
 open Filter
 open scoped BigOperators

@@ -1,0 +1,780 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+  "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+  "units": [
+    {
+      "item_key": "C-59bd20fdd668591abb768d08",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "partialSumsFromOne",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def partialSumsFromOne [AddCommMonoid α] (x : ℕ → α) (k : ℕ) : α",
+      "natural_language_context": "Definition 2.5.1: For a sequence `x : ℕ → α`, the expression\n`∑_{n=1}^{∞} x n` denotes the formal series. Its `k`-th partial sum is\n`s k = ∑_{n=1}^k x n`. The series converges to `ℓ` when the partial sums\n`s k` converge to `ℓ` as `k → ∞`; otherwise the series is divergent. When the\nseries converges we identify its value with this limit.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-742ff573c4b270b19bdbd0c8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "partialSumsFromOne_eq_sum_range_succ",
+      "kind": "lemma",
+      "line": 19,
+      "original_header": "lemma partialSumsFromOne_eq_sum_range_succ {β : Type*} [AddCommMonoid β]\n    (x : ℕ → β) (k : ℕ) :\n    partialSumsFromOne x k =\n      (Finset.range k).sum (fun n => x (n + 1))",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "partialSumsFromOne_eq_sum_range_succ"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-912a56422f03c9a6a58519c7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesConvergesTo",
+      "kind": "def",
+      "line": 45,
+      "original_header": "def SeriesConvergesTo (x : ℕ → α) (ℓ : α) : Prop",
+      "natural_language_context": "Convergence of the series `∑_{n=1}^{∞} x n` to a limit `ℓ`, expressed via\nthe convergence of the partial sums `∑_{n=1}^k x n` as `k → ∞`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3bf3cc34a10995b51d1a79bc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesConvergent",
+      "kind": "def",
+      "line": 50,
+      "original_header": "def SeriesConvergent (x : ℕ → α) : Prop",
+      "natural_language_context": "The series `∑_{n=1}^{∞} x n` is convergent if its partial sums admit some\nlimit.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8e4d503c38247bab21229170",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesDivergent",
+      "kind": "def",
+      "line": 54,
+      "original_header": "def SeriesDivergent (x : ℕ → α) : Prop",
+      "natural_language_context": "A divergent series is one whose partial sums do not converge.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3633d8cbb7cf36491851cd60",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesCauchy",
+      "kind": "def",
+      "line": 60,
+      "original_header": "def SeriesCauchy (x : ℕ → α) : Prop",
+      "natural_language_context": "Definition 2.5.7: A series `∑_{n=1}^{∞} x n` is called Cauchy (a Cauchy\nseries) when its sequence of partial sums `∑_{n=1}^k x n` forms a Cauchy\nsequence.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2fb74acc996bde35a58bb821",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "seriesConvergesTo_iff_hasSum_shift",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "lemma seriesConvergesTo_iff_hasSum_shift (x : ℕ → α) (ℓ : α) :\n    SeriesConvergesTo x ℓ ↔ HasSum (fun n => x (n + 1)) ℓ",
+      "natural_language_context": "Bridge to mathlib's `HasSum`: using the shift starting at `1` our notion of\nconverging series agrees with `HasSum`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "seriesConvergesTo_iff_hasSum_shift",
+          "owner_file": null,
+          "source_name": "seriesConvergesTo_iff_hasSum_shift"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-05f5272aea8238b3026da52f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "seriesConvergent_iff_summable",
+      "kind": "lemma",
+      "line": 71,
+      "original_header": "lemma seriesConvergent_iff_summable (x : ℕ → α) :\n    SeriesConvergent x ↔ Summable (fun n => x (n + 1))",
+      "natural_language_context": "The book's notion of a convergent series agrees with mathlib's `Summable`\nfor the shifted sequence starting at index `1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-33f1bb1940d48e8e93f9ea95",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_limit_eq_tsum",
+      "kind": "lemma",
+      "line": 77,
+      "original_header": "lemma series_limit_eq_tsum {x : ℕ → α} {ℓ : α} :\n    SeriesConvergesTo x ℓ ↔\n      Summable (fun n => x (n + 1)) ∧ tsum (fun n => x (n + 1)) = ℓ",
+      "natural_language_context": "When the series `∑_{n=1}^{∞} x n` converges to `ℓ`, the limit equals the\n`tsum` of the underlying sequence indexed from `1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-721914c561e673ef9ca422d3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_iff_convergent_tail",
+      "kind": "lemma",
+      "line": 90,
+      "original_header": "lemma series_convergent_iff_convergent_tail (x : ℕ → α) (M : ℕ) :\n    SeriesConvergent x ↔ SeriesConvergent (fun n => x (n + (M - 1)))",
+      "natural_language_context": "Proposition 2.5.6: For a series `∑_{n=1}^{∞} x n` and any `M ∈ ℕ`,\nconvergence is unchanged by discarding the first `M - 1` terms; equivalently\n`∑_{n=1}^{∞} x n` converges if and only if the tail `∑_{n=M}^{∞} x n`\nconverges.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-14be26c172710a9be11db762",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_series_sum",
+      "kind": "lemma",
+      "line": 103,
+      "original_header": "lemma geometric_series_sum {r : ℝ} (h₁ : -1 < r) (h₂ : r < 1) :\n    Summable (fun n : ℕ => r ^ n) ∧ tsum (fun n => r ^ n) = 1 / (1 - r)",
+      "natural_language_context": "Proposition 2.5.5: For a real number `r` with `-1 < r < 1`, the geometric\nseries `∑_{n=0}^{∞} r^n` converges and its sum equals `1 / (1 - r)`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ac51dfc89c5a6ba04d20a7f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_half_partial_sum_closed_form",
+      "kind": "lemma",
+      "line": 117,
+      "original_header": "lemma geometric_half_partial_sum_closed_form (k : ℕ) :\n    partialSumsFromOne (fun n : ℕ => (1 / 2 : ℝ) ^ n) k =\n      1 - (1 / 2 : ℝ) ^ k",
+      "natural_language_context": "A closed form for the partial sums of the geometric series with ratio `1/2`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-950c9e9d72a6b7e9aa456691",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_half_partial_sum_closed_form_inv",
+      "kind": "lemma",
+      "line": 140,
+      "original_header": "lemma geometric_half_partial_sum_closed_form_inv (k : ℕ) :\n    partialSumsFromOne (fun n : ℕ => ((2 : ℝ) ^ n)⁻¹) k =\n      1 - ((2 : ℝ) ^ k)⁻¹",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0d1f73cf17e9209da5b88e59",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_half_partial_sum_eq",
+      "kind": "lemma",
+      "line": 148,
+      "original_header": "lemma geometric_half_partial_sum_eq (k : ℕ) (hk : 1 ≤ k) :\n    partialSumsFromOne (fun n : ℕ => (1 / 2 : ℝ) ^ n) k + (1 / 2 : ℝ) ^ k = 1",
+      "natural_language_context": "Example 2.5.4: The geometric series `∑_{n=1}^{∞} (1/2)^n` converges to `1`.\nFor each `k ≥ 1`, the partial sum satisfies\n`∑_{n=1}^k (1/2)^n + (1/2)^k = 1`, so the sequence of partial sums tends to `1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9896c885a05d703471e3a21a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_half_series_converges",
+      "kind": "lemma",
+      "line": 161,
+      "original_header": "lemma geometric_half_series_converges :\n    SeriesConvergesTo (fun n : ℕ => (1 / 2 : ℝ) ^ n) (1 : ℝ)",
+      "natural_language_context": "Example 2.5.4: Consequently, the series `∑_{n=1}^{∞} (1/2)^n` converges and\nits sum equals `1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d065e341971dfdfda729d909",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "partialSumsFromOne_add_tail",
+      "kind": "lemma",
+      "line": 177,
+      "original_header": "lemma partialSumsFromOne_add_tail {β : Type*} [AddCommMonoid β]\n    (x : ℕ → β) {n k : ℕ} (hnk : n ≤ k) :\n    partialSumsFromOne x k =\n      partialSumsFromOne x n + (Finset.Icc (n + 1) k).sum (fun i => x i)",
+      "natural_language_context": "Split partial sums into an initial segment plus a tail over `Icc (n+1) k`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eeba17d057558cee74103493",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "partialSumsFromOne_sub_eq_tail",
+      "kind": "lemma",
+      "line": 215,
+      "original_header": "lemma partialSumsFromOne_sub_eq_tail {β : Type*} [AddCommGroup β]\n    (x : ℕ → β) {n k : ℕ} (hnk : n ≤ k) :\n    partialSumsFromOne x k - partialSumsFromOne x n =\n      (Finset.Icc (n + 1) k).sum (fun i => x i)",
+      "natural_language_context": "The difference of partial sums is the tail sum over `Icc (n+1) k`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df77057a4cf54788305e0a1b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "dist_partialSums_eq_norm_tail",
+      "kind": "lemma",
+      "line": 224,
+      "original_header": "lemma dist_partialSums_eq_norm_tail (x : ℕ → α) {n k : ℕ} (hnk : n ≤ k) :\n    dist (partialSumsFromOne x n) (partialSumsFromOne x k) =\n      ‖(Finset.Icc (n + 1) k).sum (fun i => x i)‖",
+      "natural_language_context": "Distance between partial sums equals the norm of the corresponding tail sum.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eca84941c2d412c06a89a9dc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_cauchy_iff_tail_norm_small",
+      "kind": "lemma",
+      "line": 240,
+      "original_header": "lemma series_cauchy_iff_tail_norm_small (x : ℕ → α) :\n    SeriesCauchy x ↔\n      ∀ ε > (0 : ℝ), ∃ M : ℕ, ∀ ⦃n k : ℕ⦄, M ≤ n → n < k →\n        ‖(Finset.Icc (n + 1) k).sum (fun i => x i)‖ < ε",
+      "natural_language_context": "Proposition 2.5.8: The series `∑_{n=1}^{∞} x n` is Cauchy if and only if\nfor every `ε > 0` there exists `M ∈ ℕ` such that for all `n ≥ M` and `k > n`,\nthe tail sum `∑_{i=n+1}^k x i` has norm less than `ε`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-189875a1a7cae6c60d9426e0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_tendsto_zero",
+      "kind": "lemma",
+      "line": 298,
+      "original_header": "lemma series_convergent_tendsto_zero {x : ℕ → α} (hx : SeriesConvergent x) :\n    Filter.Tendsto (fun n => x n) Filter.atTop (𝓝 (0 : α))",
+      "natural_language_context": "Proposition 2.5.9: If the series `∑_{n=1}^{∞} x n` converges, then the\nunderlying sequence converges and its limit is `0`; equivalently,\n`lim_{n→∞} x n = 0`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8b466106e7b729b107be7943",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "abs_ge_one_not_norm_lt_one",
+      "kind": "lemma",
+      "line": 307,
+      "original_header": "lemma abs_ge_one_not_norm_lt_one {r : ℝ} (h : 1 ≤ |r|) : ¬ (‖r‖ < 1)",
+      "natural_language_context": "If `|r| ≥ 1`, then `‖r‖` is not less than `1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23c7bace8d8fdd0628ea1dc6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "geometric_series_diverges_of_abs_ge_one",
+      "kind": "lemma",
+      "line": 315,
+      "original_header": "lemma geometric_series_diverges_of_abs_ge_one {r : ℝ} (h : 1 ≤ |r|) :\n    ¬ Summable (fun n : ℕ => r ^ n)",
+      "natural_language_context": "Example 2.5.10: If `r ≥ 1` or `r ≤ -1`, the geometric series\n`∑_{n=0}^{∞} r^n` diverges since the terms have absolute value at least `1` and\ndo not tend to zero.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-423e4d8e8f71673fabd101bf",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "harmonic_shift_not_summable",
+      "kind": "lemma",
+      "line": 323,
+      "original_header": "lemma harmonic_shift_not_summable :\n    ¬ Summable (fun n : ℕ => (1 : ℝ) / (↑n + 1 + 1))",
+      "natural_language_context": "A shifted tail of the harmonic series is not summable.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fedae0ead1102e1331937998",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "harmonic_series_diverges",
+      "kind": "lemma",
+      "line": 342,
+      "original_header": "lemma harmonic_series_diverges :\n    SeriesDivergent (fun n : ℕ => (1 : ℝ) / (n + 1))",
+      "natural_language_context": "Example 2.5.11: The harmonic series `∑_{n=1}^{∞} 1/n` diverges even though\nits terms tend to `0`. Grouping the terms in blocks of length `2^{k-1}` shows\nthat the partial sums `s_{2^k}` satisfy `s_{2^k} ≥ 1 + k/2`, which is\nunbounded by the Archimedean property; hence the whole sequence of partial\nsums is unbounded and the series diverges.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-97f015239720a2d745be2035",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergesTo_smul",
+      "kind": "lemma",
+      "line": 353,
+      "original_header": "lemma series_convergesTo_smul {x : ℕ → ℝ} {α s : ℝ}\n    (hx : SeriesConvergesTo x s) :\n    SeriesConvergesTo (fun n => α * x n) (α * s)",
+      "natural_language_context": "Proposition 2.5.12 (linearity of series). Let `α : ℝ` and suppose the\nseries `∑_{n=1}^{∞} x n` and `∑_{n=1}^{∞} y n` converge. Then\n(i) the series `∑_{n=1}^{∞} α * x n` converges and its value is\n`α * ∑_{n=1}^{∞} x n`; and\n(ii) the series `∑_{n=1}^{∞} (x n + y n)` converges and its value is the sum of\nthe two series.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b33d537497cd904107c0f05",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergesTo_add",
+      "kind": "lemma",
+      "line": 358,
+      "original_header": "lemma series_convergesTo_add {x y : ℕ → ℝ} {sx sy : ℝ}\n    (hx : SeriesConvergesTo x sx) (hy : SeriesConvergesTo y sy) :\n    SeriesConvergesTo (fun n => x n + y n) (sx + sy)",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a299e1ab37f87f9db498bac4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_nonneg_iff_bddAbove",
+      "kind": "lemma",
+      "line": 366,
+      "original_header": "lemma series_convergent_nonneg_iff_bddAbove {x : ℕ → ℝ} (hx : ∀ n, 0 ≤ x n) :\n    SeriesConvergent x ↔\n      BddAbove (Set.range fun k : ℕ => partialSumsFromOne x k)",
+      "natural_language_context": "Proposition 2.5.13: For a sequence of nonnegative real numbers, the series\n`∑_{n=1}^{∞} x n` converges if and only if the sequence of partial sums is\nbounded above.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f46e9b45a773b047845acce4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesAbsolutelyConvergent",
+      "kind": "def",
+      "line": 396,
+      "original_header": "def SeriesAbsolutelyConvergent (x : ℕ → α) : Prop",
+      "natural_language_context": "Definition 2.5.14: A series `∑_{n=1}^{∞} x n` converges absolutely if the\nseries of norms `∑_{n=1}^{∞} ‖x n‖` converges. If the original series converges\nbut does not converge absolutely, it is conditionally convergent.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e1b20a4e7d77a04558cd7688",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "SeriesConditionallyConvergent",
+      "kind": "def",
+      "line": 399,
+      "original_header": "def SeriesConditionallyConvergent (x : ℕ → α) : Prop",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e7ca19f06593df546c5640c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_of_abs_convergent",
+      "kind": "lemma",
+      "line": 404,
+      "original_header": "lemma series_convergent_of_abs_convergent [CompleteSpace α] {x : ℕ → α}\n    (h : SeriesAbsolutelyConvergent x) :\n    SeriesConvergent x",
+      "natural_language_context": "Proposition 2.5.15: An absolutely convergent series `∑_{n=1}^{∞} x n`\nnecessarily converges.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da01a1faa7346ac8bb46a53d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_of_le",
+      "kind": "lemma",
+      "line": 417,
+      "original_header": "lemma series_convergent_of_le {x y : ℕ → ℝ}\n    (hxy : ∀ n, 0 ≤ x n ∧ x n ≤ y n) (hy : SeriesConvergent y) :\n    SeriesConvergent x",
+      "natural_language_context": "Proposition 2.5.16 (comparison test). Let `∑_{n=1}^{∞} x n` and\n`∑_{n=1}^{∞} y n` be series with `0 ≤ x n ≤ y n` for all `n ∈ ℕ`.\n(i) If `∑_{n=1}^{∞} y n` converges, then `∑_{n=1}^{∞} x n` converges.\n(ii) If `∑_{n=1}^{∞} x n` diverges, then `∑_{n=1}^{∞} y n` diverges.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-97ef9c13f821caa31a3fa658",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_divergent_of_le",
+      "kind": "lemma",
+      "line": 428,
+      "original_header": "lemma series_divergent_of_le {x y : ℕ → ℝ}\n    (hxy : ∀ n, 0 ≤ x n ∧ x n ≤ y n) (hx : SeriesDivergent x) :\n    SeriesDivergent y",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c48afac39d09aac89a4e0c07",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "p_series_converges_iff",
+      "kind": "lemma",
+      "line": 437,
+      "original_header": "lemma p_series_converges_iff (p : ℝ) :\n    SeriesConvergent (fun n => 1 / (Nat.succ n : ℝ) ^ p) ↔ 1 < p",
+      "natural_language_context": "Proposition 2.5.17 ($p$-series or the $p$-test). For `p ∈ ℝ`, the series\n`∑_{n=1}^{∞} 1 / n^p` converges if and only if `p > 1`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0702e651e42e82f7fa4556b0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_convergent_one_div_sq_add_one",
+      "kind": "lemma",
+      "line": 456,
+      "original_header": "lemma series_convergent_one_div_sq_add_one :\n    SeriesConvergent (fun n : ℕ => 1 / ((n : ℝ) ^ 2 + 1))",
+      "natural_language_context": "Example 2.5.18: The series `∑_{n=1}^{∞} 1 / (n^2 + 1)` converges, for instance\nby comparison with the $p$-series `∑_{n=1}^{∞} 1 / n^2`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f9f5e9dc8f1f7b72032faadc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "ratio_test_converges",
+      "kind": "lemma",
+      "line": 497,
+      "original_header": "lemma ratio_test_converges {x : ℕ → ℝ} (hx : ∀ n, x n ≠ 0) {L : ℝ}\n    (hlim : Filter.Tendsto (fun n => |x (n + 1)| / |x n|) Filter.atTop (𝓝 L))\n    (hL : L < 1) :\n    SeriesAbsolutelyConvergent x",
+      "natural_language_context": "Proposition 2.5.19 (ratio test). Let `∑_{n=1}^{∞} x n` be a real series with\n`x n ≠ 0` for all `n`, and suppose the limit\n`L = lim_{n→∞} |x (n+1)| / |x n|` exists. (i) If `L < 1`, the series converges\nabsolutely. (ii) If `L > 1`, the series diverges.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-33680a006dc7d34708d4f828",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "ratio_test_diverges",
+      "kind": "lemma",
+      "line": 525,
+      "original_header": "lemma ratio_test_diverges {x : ℕ → ℝ} (_hx : ∀ n, x n ≠ 0) {L : ℝ}\n    (hlim : Filter.Tendsto (fun n => |x (n + 1)| / |x n|) Filter.atTop (𝓝 L))\n    (hL : 1 < L) :\n    SeriesDivergent x",
+      "natural_language_context": "",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bf70fe308a2e728d47e61ac6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "summable_pow_div_factorial",
+      "kind": "lemma",
+      "line": 542,
+      "original_header": "lemma summable_pow_div_factorial :\n    Summable (fun n : ℕ => (2 : ℝ) ^ n / Nat.factorial n)",
+      "natural_language_context": "The base series with terms `2^n / n!` is summable.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e0e0e63f8bb4bd5916c8a9b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "summable_shift_pow_div_factorial",
+      "kind": "lemma",
+      "line": 547,
+      "original_header": "lemma summable_shift_pow_div_factorial :\n    Summable (fun n : ℕ => (2 : ℝ) ^ (n + 1) / Nat.factorial (n + 1))",
+      "natural_language_context": "Shifting the index preserves summability for `2^n / n!`.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4548ba8ae2ed0b41b1bef908",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "summable_norm_shift_pow_div_factorial",
+      "kind": "lemma",
+      "line": 555,
+      "original_header": "lemma summable_norm_shift_pow_div_factorial :\n    Summable (fun n : ℕ => ‖(2 : ℝ) ^ (n + 1) / Nat.factorial (n + 1)‖)",
+      "natural_language_context": "The series of norms of the shifted terms is summable.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7df85a67e0462e49bdce9726",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "series_abs_convergent_two_pow_div_factorial",
+      "kind": "lemma",
+      "line": 561,
+      "original_header": "lemma series_abs_convergent_two_pow_div_factorial :\n    SeriesAbsolutelyConvergent (fun n : ℕ => (2 : ℝ) ^ n / Nat.factorial n)",
+      "natural_language_context": "Example 2.5.20: The series `∑_{n=1}^{∞} 2^n / n!` converges absolutely.\nThe ratio of successive terms tends to `0`, so the ratio test applies.",
+      "source_sha256": "6ebc57d256b7b20c50d503ad48c74447719b045281b5879758edd6cf5f737dcd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

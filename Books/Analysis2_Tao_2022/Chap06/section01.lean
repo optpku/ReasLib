@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Fin.VecNotation

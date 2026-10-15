@@ -1,4 +1,6 @@
 module
+public import Mathlib
+
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.Filter.Extr
 public import Mathlib.Data.NNReal.Defs

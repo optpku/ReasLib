@@ -1,6 +1,12 @@
 module
-
 public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.UniformSpace.HeineCantor
+public import Mathlib.Analysis.Normed.Group.Bounded
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic
 
 @[expose] public section
 

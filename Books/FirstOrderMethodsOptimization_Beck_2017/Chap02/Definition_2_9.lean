@@ -1,5 +1,8 @@
-import Mathlib.Data.EReal.Basic
-import Mathlib.LinearAlgebra.Dual.Defs
+module
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

@@ -1,0 +1,1286 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+  "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+  "units": [
+    {
+      "item_key": "C-b2de0620e29f56acbdd949e8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "IsPolynomialOn",
+      "kind": "def",
+      "line": 13,
+      "original_header": "def IsPolynomialOn (a b : ℝ) (f : Set.Icc a b → ℝ) : Prop",
+      "natural_language_context": "Definition 3.12: Let `a,b ∈ ℝ` with `a ≤ b`. A polynomial on `[a,b]` is a function\n`f : [a,b] → ℝ` for which there exist `n ≥ 0` and coefficients `c₀, …, cₙ ∈ ℝ` such that\n`f(x) = ∑_{i=0}^n cᵢ x^i` for all `x ∈ [a,b]`. If `f` is a polynomial and `n` is the\nlargest index with `cₙ ≠ 0`, then `n` is called the degree of `f`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f32ba2341e4c29fbaa0d151",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "IsPolynomialDegreeOn",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def IsPolynomialDegreeOn (a b : ℝ) (f : Set.Icc a b → ℝ) (n : ℕ) : Prop",
+      "natural_language_context": "A natural number `n` is the degree of `f` on `[a,b]` if `f` agrees on `[a,b]`\nwith a nonzero real polynomial of natDegree `n`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a8101c441207004b774c110",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "examplePolynomialFunctionOnIcc",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def examplePolynomialFunctionOnIcc : Set.Icc (1 : ℝ) 2 → ℝ",
+      "natural_language_context": "The specific function `x ↦ 3x^4 + 2x^3 - 4x + 5` on `[1,2]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3772b27316f4628269694141",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForExample_3_8_2_eval_witness",
+      "kind": "lemma",
+      "line": 28,
+      "original_header": "lemma helperForExample_3_8_2_eval_witness (x : Set.Icc (1 : ℝ) 2) :\n    examplePolynomialFunctionOnIcc x =\n      (3 * (Polynomial.X : Polynomial ℝ) ^ 4 + 2 * Polynomial.X ^ 3 - 4 * Polynomial.X + 5).eval x.1",
+      "natural_language_context": "Helper for Example 3.8.2: evaluation of the witness polynomial equals the given function.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForExample_3_8_2_eval_witness"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0fe884b2dca9bf0ad63c0061",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForExample_3_8_2_natDegree_witness",
+      "kind": "lemma",
+      "line": 34,
+      "original_header": "lemma helperForExample_3_8_2_natDegree_witness :\n    (3 * (Polynomial.X : Polynomial ℝ) ^ 4 + 2 * Polynomial.X ^ 3 - 4 * Polynomial.X + 5).natDegree = 4",
+      "natural_language_context": "Helper for Example 3.8.2: the witness polynomial has natDegree `4`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6e9a375e947eafda71ce5a75",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForExample_3_8_2_coeff4_witness_ne_zero",
+      "kind": "lemma",
+      "line": 39,
+      "original_header": "lemma helperForExample_3_8_2_coeff4_witness_ne_zero :\n    (3 * (Polynomial.X : Polynomial ℝ) ^ 4 + 2 * Polynomial.X ^ 3 - 4 * Polynomial.X + 5).coeff 4 ≠ 0",
+      "natural_language_context": "Helper for Example 3.8.2: the witness polynomial has nonzero coefficient at index `4`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-14fce2af505ac3860096eae9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "example_3_8_2",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem example_3_8_2 :\n    IsPolynomialDegreeOn (1 : ℝ) 2 examplePolynomialFunctionOnIcc 4",
+      "natural_language_context": "Example 3.8.2: The function `f(x) = 3x^4 + 2x^3 - 4x + 5` on `[1,2]` is a polynomial\nof degree `4`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e8a66a00dcb6d688e5b4619d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "polynomialFunctionsOnIcc",
+      "kind": "def",
+      "line": 59,
+      "original_header": "def polynomialFunctionsOnIcc (a b : ℝ) :\n    Set (BoundedContinuousFunction (Set.Icc a b) ℝ)",
+      "natural_language_context": "The set of bounded continuous functions on `[a,b]` that are polynomial on `[a,b]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c702fd944d7c6e1a43f8fcd9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_1_polynomial_bcf_mem",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "lemma helperForText_3_8_1_polynomial_bcf_mem\n    (a b : ℝ) (h : a ≤ b) (p : Polynomial ℝ) :\n    BoundedContinuousFunction.mkOfCompact (p.toContinuousMapOn (Set.Icc a b)) ∈\n      polynomialFunctionsOnIcc a b",
+      "natural_language_context": "Helper for Text 3.8.1: a polynomial bundled as a bounded continuous function belongs to\n`polynomialFunctionsOnIcc`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6fd23d362f171895ecb6a7af",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_1_dist_mkOfCompact_lt",
+      "kind": "lemma",
+      "line": 78,
+      "original_header": "lemma helperForText_3_8_1_dist_mkOfCompact_lt\n    (a b ε : ℝ) (f : BoundedContinuousFunction (Set.Icc a b) ℝ) (p : Polynomial ℝ)\n    (hnorm : ‖p.toContinuousMapOn (Set.Icc a b) - f.toContinuousMap‖ < ε) :\n    dist (BoundedContinuousFunction.mkOfCompact (p.toContinuousMapOn (Set.Icc a b))) f < ε",
+      "natural_language_context": "Helper for Text 3.8.1: a sup-norm estimate in `C([a,b], ℝ)` transfers to a distance\nestimate in `BoundedContinuousFunction (Set.Icc a b) ℝ`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f9d2086493502a468904ef6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_1_exists_polynomial_in_ball",
+      "kind": "lemma",
+      "line": 92,
+      "original_header": "lemma helperForText_3_8_1_exists_polynomial_in_ball\n    (a b : ℝ) (h : a ≤ b) (f : BoundedContinuousFunction (Set.Icc a b) ℝ)\n    (ε : ℝ) (hε : 0 < ε) :\n    ∃ g ∈ polynomialFunctionsOnIcc a b, dist g f < ε",
+      "natural_language_context": "Helper for Text 3.8.1: every open ball around a bounded continuous function on `[a,b]`\ncontains a polynomial function.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-53545074824cd36c6efdead5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "polynomialFunctionsOnIcc_dense",
+      "kind": "theorem",
+      "line": 104,
+      "original_header": "theorem polynomialFunctionsOnIcc_dense\n    (a b : ℝ) (h : a ≤ b) :\n    Dense (polynomialFunctionsOnIcc a b)",
+      "natural_language_context": "Text 3.8.1: (Weierstrass approximation in closure form) For a closed interval `[a,b]`,\nthe set of polynomial functions on `[a,b]` is dense (with respect to the uniform norm) in\nthe space of continuous functions on `[a,b]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d3b9b2f7ccaa83dc584ffeb2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_2_eventually_halfExp_le_absDiff",
+      "kind": "lemma",
+      "line": 115,
+      "original_header": "lemma helperForText_3_8_2_eventually_halfExp_le_absDiff\n    (p : Polynomial ℝ) :\n    ∀ᶠ x : ℝ in Filter.atTop, Real.exp x / 2 ≤ |Real.exp x - p.eval x|",
+      "natural_language_context": "Helper for Text 3.8.2: for each polynomial, eventually `|exp x - p(x)|` is at least\n`exp x / 2`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af33d3fcc85754d3e4956205",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_2_eventually_gt_anyBound_absDiff",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma helperForText_3_8_2_eventually_gt_anyBound_absDiff\n    (p : Polynomial ℝ) (M : ℝ) :\n    ∀ᶠ x : ℝ in Filter.atTop, M < |Real.exp x - p.eval x|",
+      "natural_language_context": "Helper for Text 3.8.2: for each polynomial and each real bound `M`, eventually\n`|exp x - p(x)|` is larger than `M`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-647fca3008f82859c7deab20",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_2_iSup_eq_top_absDiff",
+      "kind": "lemma",
+      "line": 173,
+      "original_header": "lemma helperForText_3_8_2_iSup_eq_top_absDiff\n    (p : Polynomial ℝ) :\n    (⨆ x : ℝ, ((|Real.exp x - p.eval x| : ℝ) : WithTop ℝ)) = ⊤",
+      "natural_language_context": "Helper for Text 3.8.2: the `WithTop` supremum of `|exp x - p(x)|` over `ℝ`\nis `⊤`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-036ac630c636d15aa89af44d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound",
+      "kind": "lemma",
+      "line": 198,
+      "original_header": "lemma helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound\n    (p : ℕ → Polynomial ℝ)\n    (hConv : TendstoUniformly (fun n x => (p n).eval x) Real.exp atTop) :\n    ∃ N : ℕ, ∀ x : ℝ, |Real.exp x - (p N).eval x| < 1",
+      "natural_language_context": "Helper for Text 3.8.2: uniform convergence of a polynomial sequence to `exp`\nforces one polynomial in the sequence to be globally within `1`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d8898f9dcdfe5af3e76ad34",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "failure_uniform_polynomial_approximation_real_exp",
+      "kind": "theorem",
+      "line": 218,
+      "original_header": "theorem failure_uniform_polynomial_approximation_real_exp :\n    (∀ p : Polynomial ℝ,\n      (⨆ x : ℝ, ((|Real.exp x - p.eval x| : ℝ) : WithTop ℝ)) = ⊤) ∧\n    ¬ ∃ p : ℕ → Polynomial ℝ,\n        TendstoUniformly (fun n x => (p n).eval x) Real.exp atTop",
+      "natural_language_context": "Text 3.8.2: [Failure of uniform polynomial approximation on `ℝ`] Continuous\nfunctions on `ℝ` cannot, in general, be uniformly approximated by polynomials. In\nparticular, for `f(x)=e^x` and for every polynomial `p`, one has\n`sup_{x∈ℝ} |e^x - p(x)| = +∞`; hence there is no sequence of polynomials `(p_n)`\nsuch that `p_n → e^x` uniformly on `ℝ`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1c907cb5f6928c514b32f8a9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_11_polynomial_near_bundled_map",
+      "kind": "lemma",
+      "line": 247,
+      "original_header": "lemma helperForTheorem_3_11_polynomial_near_bundled_map\n    (a b ε : ℝ) (f : Set.Icc a b → ℝ) (hf : Continuous f) (hε : 0 < ε) :\n    ∃ p : Polynomial ℝ,\n      ‖p.toContinuousMapOn (Set.Icc a b) - (⟨f, hf⟩ : C(Set.Icc a b, ℝ))‖ < ε",
+      "natural_language_context": "Helper for Theorem 3.11: obtain a polynomial whose bundled map is within `ε` in sup norm.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-02431e16986f851730ae55cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_11_pointwise_lt_of_supnorm_lt",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma helperForTheorem_3_11_pointwise_lt_of_supnorm_lt\n    (a b ε : ℝ) (F G : C(Set.Icc a b, ℝ))\n    (hFG : ‖F - G‖ < ε) :\n    ∀ x : Set.Icc a b, |F x - G x| < ε",
+      "natural_language_context": "Helper for Theorem 3.11: a sup-norm bound between bundled maps implies pointwise bounds.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f829db39448ca338d141f29d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_11_eval_form_and_weakening",
+      "kind": "lemma",
+      "line": 264,
+      "original_header": "lemma helperForTheorem_3_11_eval_form_and_weakening\n    (a b ε : ℝ) (f : Set.Icc a b → ℝ) (hf : Continuous f)\n    (p : Polynomial ℝ)\n    (hpoint :\n      ∀ x : Set.Icc a b,\n        |(p.toContinuousMapOn (Set.Icc a b) - (⟨f, hf⟩ : C(Set.Icc a b, ℝ)) ) x| < ε) :\n    ∀ x : Set.Icc a b, |p.eval x.1 - f x| ≤ ε",
+      "natural_language_context": "Helper for Theorem 3.11: rewrite evaluation form and weaken `< ε` to `≤ ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-014bf655482dea6b29aa16eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassApproximationOnIcc",
+      "kind": "theorem",
+      "line": 279,
+      "original_header": "theorem weierstrassApproximationOnIcc\n    (a b : ℝ) (h : a < b) (f : Set.Icc a b → ℝ) (hf : Continuous f) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ, ∀ x : Set.Icc a b, |p.eval x.1 - f x| ≤ ε",
+      "natural_language_context": "Theorem 3.11 (Weierstrass approximation theorem): Let `a < b` and let\n`f : [a,b] → ℝ` be continuous. For every `ε > 0` there exists a real polynomial `P`\nsuch that `|P(x) - f(x)| ≤ ε` for all `x ∈ [a,b]`. Equivalently, the closure of the\npolynomial functions on `[a,b]` in the uniform metric is the set of all continuous\nfunctions on `[a,b]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e2e8562bd2cbc96ef5810d03",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "IsSupportedOnIcc",
+      "kind": "def",
+      "line": 292,
+      "original_header": "def IsSupportedOnIcc (a b : ℝ) (f : ℝ → ℝ) : Prop",
+      "natural_language_context": "A function `f : ℝ → ℝ` is supported on `[a,b]` if `a ≤ b` and `f(x) = 0` for all\n`x ∈ ℝ \\ [a,b]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-287430492e204b8fb589156f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_12_restrict_continuousOnIcc01",
+      "kind": "lemma",
+      "line": 297,
+      "original_header": "lemma helperForTheorem_3_12_restrict_continuousOnIcc01\n    (f : ℝ → ℝ) (hf : Continuous f) :\n    Continuous (fun x : Set.Icc (0 : ℝ) 1 => f x.1)",
+      "natural_language_context": "Helper for Theorem 3.12: the restriction of a continuous real function to `[0,1]`\nis continuous.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2211743a84a86945ec69b772",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_12_exists_polynomial_onIcc01",
+      "kind": "lemma",
+      "line": 304,
+      "original_header": "lemma helperForTheorem_3_12_exists_polynomial_onIcc01\n    (f : ℝ → ℝ) (hf : Continuous f) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ,\n      ∀ x : Set.Icc (0 : ℝ) 1,\n        |p.eval x.1 - (fun y : Set.Icc (0 : ℝ) 1 => f y.1) x| ≤ ε",
+      "natural_language_context": "Helper for Theorem 3.12: instantiate Weierstrass approximation on `[0,1]` for the\nrestricted function.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f97b6caf5708445ff07c912e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_12_rewrite_restricted_value",
+      "kind": "lemma",
+      "line": 320,
+      "original_header": "lemma helperForTheorem_3_12_rewrite_restricted_value\n    (f : ℝ → ℝ) (p : Polynomial ℝ) (x : Set.Icc (0 : ℝ) 1) :\n    |p.eval x.1 - (fun y : Set.Icc (0 : ℝ) 1 => f y.1) x| = |p.eval x.1 - f x.1|",
+      "natural_language_context": "Helper for Theorem 3.12: simplify the restricted-function value at a point of\n`[0,1]` in the approximation expression.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d0c88ed86809d3dc8fc51965",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassApproximation_supportedOnIcc01",
+      "kind": "theorem",
+      "line": 329,
+      "original_header": "theorem weierstrassApproximation_supportedOnIcc01\n    (f : ℝ → ℝ) (hf : Continuous f) (hfs : IsSupportedOnIcc 0 1 f) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ, ∀ x : Set.Icc (0 : ℝ) 1,\n      |p.eval x.1 - f x.1| ≤ ε",
+      "natural_language_context": "Theorem 3.12: [Weierstrass approximation theorem I] Let `f : ℝ → ℝ` be continuous\nand supported on `[0,1]`, i.e. `f(x)=0` for all `x ∉ [0,1]`. Then for every `ε > 0`\nthere exists a polynomial `p ∈ ℝ[x]` such that `|p(x) - f(x)| ≤ ε` for all\n`x ∈ [0,1]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c25b08e2f44f15a249e68f88",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "IsCompactlySupported",
+      "kind": "def",
+      "line": 350,
+      "original_header": "def IsCompactlySupported (f : ℝ → ℝ) : Prop",
+      "natural_language_context": "Definition 3.13: [Compactly supported functions] A function `f : ℝ → ℝ` is supported\non a closed interval `[a,b]` if it vanishes outside `[a,b]`; it is compactly supported if\nthere exist real numbers `a ≤ b` such that `f` is supported on `[a,b]`. If `f` is\ncontinuous and supported on `[a,b]`, define `∫_{-∞}^{∞} f(x) dx := ∫_a^b f(x) dx`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-33b44fce945f9d3aa73cd9ee",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "compactSupportIntegral",
+      "kind": "def",
+      "line": 355,
+      "original_header": "noncomputable def compactSupportIntegral (a b : ℝ) (f : ℝ → ℝ) : ℝ",
+      "natural_language_context": "The integral over `ℝ` of a function supported on `[a,b]`, defined as the interval\nintegral over `[a,b]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74391c807330db5770fbf646",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_1_leftEndpoint_zero_of_supported",
+      "kind": "lemma",
+      "line": 359,
+      "original_header": "lemma helperForLemma_3_1_leftEndpoint_zero_of_supported\n    {f : ℝ → ℝ} (hf : Continuous f) {a b : ℝ}\n    (hab : IsSupportedOnIcc a b f) :\n    f a = 0",
+      "natural_language_context": "Helper for Lemma 3.1: a continuous function supported on `[a,b]` vanishes at `a`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c9e6fe4cdb1b7f8e808806cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_1_rightEndpoint_zero_of_supported",
+      "kind": "lemma",
+      "line": 376,
+      "original_header": "lemma helperForLemma_3_1_rightEndpoint_zero_of_supported\n    {f : ℝ → ℝ} (hf : Continuous f) {a b : ℝ}\n    (hab : IsSupportedOnIcc a b f) :\n    f b = 0",
+      "natural_language_context": "Helper for Lemma 3.1: a continuous function supported on `[a,b]` vanishes at `b`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-657b6d31c1583e3e17f4a539",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_1_support_subset_Ioc_of_supported",
+      "kind": "lemma",
+      "line": 394,
+      "original_header": "lemma helperForLemma_3_1_support_subset_Ioc_of_supported\n    {f : ℝ → ℝ} (hf : Continuous f) {a b : ℝ}\n    (hab : IsSupportedOnIcc a b f) :\n    Function.support f ⊆ Set.Ioc a b",
+      "natural_language_context": "Helper for Lemma 3.1: support of a continuous function supported on `[a,b]`\nlies in `Set.Ioc a b`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1b4ddc93e9b128bf14bedf34",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "integral_eq_of_supported_on_two_Icc",
+      "kind": "lemma",
+      "line": 422,
+      "original_header": "lemma integral_eq_of_supported_on_two_Icc\n    (f : ℝ → ℝ) (hf : Continuous f) (a b c d : ℝ)\n    (hab : IsSupportedOnIcc a b f) (hcd : IsSupportedOnIcc c d f) :\n    ∫ x in a..b, f x = ∫ x in c..d, f x",
+      "natural_language_context": "Lemma 3.1: If a continuous function is supported on both `[a,b]` and `[c,d]`\n(i.e. it vanishes outside each interval), then the interval integrals agree.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-69d604d45a4d8e7ff6fc7ef6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "IsApproximationToIdentity",
+      "kind": "def",
+      "line": 442,
+      "original_header": "def IsApproximationToIdentity (ε δ : ℝ) (f : ℝ → ℝ) : Prop",
+      "natural_language_context": "Definition 3.14: [Approximation to the identity] Let `ε > 0` and `0 < δ < 1`.\nA function `f : ℝ → ℝ` is an `(ε,δ)`-approximation to the identity if\n(1) `supp f ⊆ [-1,1]` and `f(x) ≥ 0` for all `x`, (2) `f` is continuous on `ℝ` and\n`∫_{-∞}^{∞} f(x) dx = 1`, and (3) for `δ ≤ |x| ≤ 1`, one has `|f(x)| ≤ ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ff003f4b8997b2a512025493",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "exists_polynomial_approximate_identity",
+      "kind": "lemma",
+      "line": 454,
+      "original_header": "lemma exists_polynomial_approximate_identity\n    (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hδ' : δ < 1) :\n    ∃ p : Polynomial ℝ, ∀ x : ℝ,\n      x ∈ Set.Icc (-1 : ℝ) (-δ) ∪ Set.Icc δ 1 → |p.eval x - x| ≤ ε",
+      "natural_language_context": "Lemma 3.2: [Polynomials can approximate the identity] For every `ε > 0` and\nevery `δ` with `0 < δ < 1`, there exists a real polynomial `P` such that\n`|P(x) - x| ≤ ε` for all `x ∈ [-1,-δ] ∪ [δ,1]`; in particular, such `P` gives an\n`(ε,δ)`-approximation to the identity on `[-1,1]`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1542ab10ae703f4eedb8a732",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "realConvolution",
+      "kind": "def",
+      "line": 466,
+      "original_header": "noncomputable def realConvolution\n    (f g : {f : ℝ → ℝ // Continuous f ∧ IsCompactlySupported f}) : ℝ → ℝ",
+      "natural_language_context": "Definition 3.15: [Convolution] Let `f,g : ℝ → ℝ` be continuous with compact support.\nThe convolution `f*g` is the function `x ↦ ∫ y, f y * g (x - y)`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dd8c40a5daa4f54630c4b1e8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "realConvolutionFun",
+      "kind": "def",
+      "line": 471,
+      "original_header": "noncomputable def realConvolutionFun (f g : ℝ → ℝ) : ℝ → ℝ",
+      "natural_language_context": "Convolution of two real functions, defined by `(f*g)(x) = ∫ t, f (x - t) * g t`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-438379b0f21cbe8b2608a73b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "convolution_polynomial_on_Icc",
+      "kind": "lemma",
+      "line": 479,
+      "original_header": "lemma convolution_polynomial_on_Icc\n    (f g : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g)\n    (hfs : IsSupportedOnIcc 0 1 f) (hgs : IsSupportedOnIcc (-1) 1 g)\n    (hgp : ∃ n : ℕ, ∃ p : Polynomial ℝ,\n      p.natDegree ≤ n ∧ ∀ x ∈ Set.Icc (-1 : ℝ) 1, g x = p.eval x) :\n    ∃ n : ℕ, ∃ q : Polynomial ℝ,\n      q.natDegree ≤ n ∧\n        ∀ x ∈ Set.Icc (0 : ℝ) 1, realConvolutionFun f g x = q.eval x",
+      "natural_language_context": "Lemma 3.3: Let `f : ℝ → ℝ` be continuous with support in `[0,1]` and let\n`g : ℝ → ℝ` be continuous with support in `[-1,1]`. If there exist `n ≥ 0` and real\ncoefficients so that `g` agrees with a polynomial of degree at most `n` on `[-1,1]`,\nthen the convolution `f*g` is a polynomial of degree at most `n` on `[0,1]`\n(in particular, it is a polynomial on `[0,1]`).",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bcef908cfc4d3d4a02116b9a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "convolution_approx_identity_bound",
+      "kind": "lemma",
+      "line": 658,
+      "original_header": "lemma convolution_approx_identity_bound\n    (f g : ℝ → ℝ) (hf : Continuous f) (hfs : IsSupportedOnIcc 0 1 f)\n    (M : ℝ) (hM : 0 < M) (hbound : ∀ x : ℝ, |f x| ≤ M)\n    (ε δ : ℝ) (hε : 0 < ε) (hδ : 0 < δ) (hδ' : δ < 1)\n    (hmod : ∀ x y : ℝ, |x - y| < δ → |f x - f y| < ε)\n    (hg_integrable : MeasureTheory.Integrable g)\n    (hg_one : ∫ t, g t = 1)\n    (hg_nonneg : ∀ t : ℝ, 0 ≤ g t)\n    (hg_tail : ∫ t in {t : ℝ | |t| ≥ δ}, |g t| < ε) :\n    ∀ x ∈ Set.Icc (0 : ℝ) 1,\n      |realConvolutionFun f g x - f x| ≤ (1 + 4 * M) * ε",
+      "natural_language_context": "Lemma 3.4: Let `f : ℝ → ℝ` be continuous, supported on `[0,1]`, and bounded by\n`M > 0`, with `|f x| ≤ M` for all `x`. Let `ε > 0` and `0 < δ < 1` be such that\n`|f x - f y| < ε` whenever `|x - y| < δ`. Let `g` satisfy (1) `g` is integrable and\n`∫ t, g t = 1`, (2) `g` is nonnegative, and\n(3) `∫ t in {t | |t| ≥ δ}, |g t| < ε`. Then for every `x ∈ [0,1]`,\n`|(f*g)(x) - f(x)| ≤ (1 + 4M) ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e983cb7d7c668c83c5c3cf52",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_23_realConvolutionFun_eq_star",
+      "kind": "lemma",
+      "line": 863,
+      "original_header": "lemma helperForProposition_3_23_realConvolutionFun_eq_star\n    (u v : ℝ → ℝ) :\n    realConvolutionFun u v =\n      MeasureTheory.convolution u v (ContinuousLinearMap.mul ℝ ℝ) MeasureTheory.MeasureSpace.volume",
+      "natural_language_context": "Helper for Proposition 3.23: rewrite `realConvolutionFun` as a mathlib convolution.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-190453501f4ec23a4c617889",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_23_supportSubsetIcc_of_IsCompactlySupported",
+      "kind": "lemma",
+      "line": 874,
+      "original_header": "lemma helperForProposition_3_23_supportSubsetIcc_of_IsCompactlySupported\n    (u : ℝ → ℝ) (hu : IsCompactlySupported u) :\n    ∃ a b : ℝ, a ≤ b ∧ Function.support u ⊆ Set.Icc a b",
+      "natural_language_context": "Helper for Proposition 3.23: extract interval support bounds from compact support.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e7ec939c86a1a6e9b3e95bf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_23_hasCompactSupport_of_IsCompactlySupported",
+      "kind": "lemma",
+      "line": 882,
+      "original_header": "lemma helperForProposition_3_23_hasCompactSupport_of_IsCompactlySupported\n    (u : ℝ → ℝ) (hu : IsCompactlySupported u) :\n    HasCompactSupport u",
+      "natural_language_context": "Helper for Proposition 3.23: custom compact support implies `HasCompactSupport`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd054f2b521f2095d0d59771",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_23_isCompactlySupported_convolutionFun",
+      "kind": "lemma",
+      "line": 891,
+      "original_header": "lemma helperForProposition_3_23_isCompactlySupported_convolutionFun\n    (u v : ℝ → ℝ) (hu : IsCompactlySupported u) (hv : IsCompactlySupported v) :\n    IsCompactlySupported (realConvolutionFun u v)",
+      "natural_language_context": "Helper for Proposition 3.23: convolution of compactly supported functions is compactly\nsupported in the textbook interval-support sense.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7463abc481474e62e61c8f9b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_23_convolution_add_right",
+      "kind": "lemma",
+      "line": 926,
+      "original_header": "lemma helperForProposition_3_23_convolution_add_right\n    (u v w : ℝ → ℝ) (hu : Continuous u) (hv : Continuous v) (hw : Continuous w)\n    (hvs : IsCompactlySupported v) (hws : IsCompactlySupported w) :\n    ∀ x : ℝ,\n      realConvolutionFun u (fun t => v t + w t) x =\n        realConvolutionFun u v x + realConvolutionFun u w x",
+      "natural_language_context": "Helper for Proposition 3.23: right-additivity of convolution under continuity and compact\nsupport hypotheses.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3ffa70a1ab83428ae6004aa0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "convolution_basic_properties",
+      "kind": "theorem",
+      "line": 955,
+      "original_header": "theorem convolution_basic_properties\n    (f g h : ℝ → ℝ) (hf : Continuous f) (hg : Continuous g) (hh : Continuous h)\n    (hfs : IsCompactlySupported f) (hgs : IsCompactlySupported g)\n    (hhs : IsCompactlySupported h) :\n    (Continuous (realConvolutionFun f g) ∧ IsCompactlySupported (realConvolutionFun f g)) ∧\n      (∀ x : ℝ, realConvolutionFun f g x = realConvolutionFun g f x) ∧\n        (∀ x : ℝ,\n          realConvolutionFun f (fun t => g t + h t) x =\n            realConvolutionFun f g x + realConvolutionFun f h x) ∧\n          (∀ c x : ℝ,\n            realConvolutionFun f (fun t => c * g t) x =\n              realConvolutionFun (fun t => c * f t) g x ∧\n            realConvolutionFun f (fun t => c * g t) x =\n              c * realConvolutionFun f g x)",
+      "natural_language_context": "Proposition 3.23: (Basic properties of convolution) Let `f,g,h : ℝ → ℝ` be continuous\nfunctions with compact support, and define `(f*g)(x) = ∫ t, f (x - t) * g t`. Then:\n(1) `f*g` is continuous and has compact support; (2) (Commutativity) for all `x`,\n`(f*g)(x) = (g*f)(x)`; (3) (Linearity) for all `x`, `(f*(g+h))(x) = (f*g)(x) + (f*h)(x)`,\nand for any `c` and all `x`, `(f*(c g))(x) = ((c f)*g)(x) = c (f*g)(x)`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-318e909124348f34b737c16d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "ConvolutionDefined",
+      "kind": "def",
+      "line": 1024,
+      "original_header": "def ConvolutionDefined (f g : ℝ → ℝ) : Prop",
+      "natural_language_context": "The convolution of `f` and `g` is absolutely convergent at every point.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8b8756d8b1c634210e1c22b0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diracDelta",
+      "kind": "def",
+      "line": 1028,
+      "original_header": "noncomputable def diracDelta : ℝ → ℝ",
+      "natural_language_context": "A formal Dirac delta distribution, treated as a function for convolution statements.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-046ce78337e29a63d875e713",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_diracDelta_ae_zero",
+      "kind": "lemma",
+      "line": 1031,
+      "original_header": "lemma diagnostic_diracDelta_ae_zero :\n    (fun t : ℝ => diracDelta t) =ᵐ[MeasureTheory.MeasureSpace.volume] fun _ => 0",
+      "natural_language_context": "`diracDelta` is equal almost everywhere to `0` for Lebesgue measure on `ℝ`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-54c90855dfac43cc11c794b9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_diracDelta_shift_ae_zero",
+      "kind": "lemma",
+      "line": 1037,
+      "original_header": "lemma diagnostic_diracDelta_shift_ae_zero (x : ℝ) :\n    (fun t : ℝ => diracDelta (x - t)) =ᵐ[MeasureTheory.MeasureSpace.volume] fun _ => 0",
+      "natural_language_context": "Every translate `t ↦ diracDelta (x - t)` is equal almost everywhere to `0`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da96b34735ce7d9c24989cc4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_integrable_diracDelta",
+      "kind": "lemma",
+      "line": 1049,
+      "original_header": "lemma diagnostic_integrable_diracDelta : MeasureTheory.Integrable diracDelta",
+      "natural_language_context": "The kernel `diracDelta` is integrable because it is almost everywhere zero.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d773db38414cc91fac574a53",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_integrable_diracDelta_shift",
+      "kind": "lemma",
+      "line": 1057,
+      "original_header": "lemma diagnostic_integrable_diracDelta_shift (x : ℝ) :\n    MeasureTheory.Integrable (fun t : ℝ => diracDelta (x - t))",
+      "natural_language_context": "Every translate `t ↦ diracDelta (x - t)` is integrable.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-453629caaea13d4d6b034d14",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero",
+      "kind": "lemma",
+      "line": 1066,
+      "original_header": "lemma diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero (x : ℝ) :\n    realConvolutionFun (fun _ : ℝ => (1 : ℝ)) diracDelta x = 0",
+      "natural_language_context": "Convolution of the constant-one function with `diracDelta` is identically `0`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe54bc3fc5b34590f55c1e43",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero",
+      "kind": "lemma",
+      "line": 1074,
+      "original_header": "lemma diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero (x : ℝ) :\n    realConvolutionFun diracDelta (fun _ : ℝ => (1 : ℝ)) x = 0",
+      "natural_language_context": "Convolution of `diracDelta` with the constant-one function is identically `0`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67e883a04fb7e3df62cd57de",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_diracDelta_identity_counterexample",
+      "kind": "lemma",
+      "line": 1082,
+      "original_header": "lemma diagnostic_diracDelta_identity_counterexample :\n    ¬ (∀ x : ℝ,\n        realConvolutionFun (fun _ : ℝ => (1 : ℝ)) diracDelta x = (1 : ℝ) ∧\n        realConvolutionFun diracDelta (fun _ : ℝ => (1 : ℝ)) x = (1 : ℝ))",
+      "natural_language_context": "The identity claim `(f*δ)(x) = (δ*f)(x) = f(x)` fails for `f ≡ 1`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-085d14411889ce94d574d960",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_convolutionDefined_constOne_diracDelta",
+      "kind": "lemma",
+      "line": 1095,
+      "original_header": "lemma diagnostic_convolutionDefined_constOne_diracDelta :\n    ConvolutionDefined (fun _ : ℝ => (1 : ℝ)) diracDelta",
+      "natural_language_context": "`ConvolutionDefined` holds for `f ≡ 1` with the formal `diracDelta` kernel.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-22204a21ae84e6385398e9a0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_convolutionDefined_diracDelta_constOne",
+      "kind": "lemma",
+      "line": 1101,
+      "original_header": "lemma diagnostic_convolutionDefined_diracDelta_constOne :\n    ConvolutionDefined diracDelta (fun _ : ℝ => (1 : ℝ))",
+      "natural_language_context": "`ConvolutionDefined` holds for `diracDelta` convolved with `f ≡ 1`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c8e638107c62e5e7e25e6d8e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "diagnostic_counterexample_data_for_convolution_associativity_derivative_identity",
+      "kind": "lemma",
+      "line": 1107,
+      "original_header": "lemma diagnostic_counterexample_data_for_convolution_associativity_derivative_identity :\n    ∃ f g h : ℝ → ℝ,\n      ConvolutionDefined f g ∧\n      ConvolutionDefined g h ∧\n      ConvolutionDefined (realConvolutionFun f g) h ∧\n      ConvolutionDefined f (realConvolutionFun g h) ∧\n      ConvolutionDefined f diracDelta ∧\n      ConvolutionDefined diracDelta f ∧\n      ¬ (∀ x : ℝ,\n          realConvolutionFun f diracDelta x = f x ∧\n          realConvolutionFun diracDelta f x = f x)",
+      "natural_language_context": "There are explicit `f,g,h` satisfying all assumptions while the Dirac identity clause fails.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-39426fc999c7ecf28487c017",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "convolution_associativity_derivative_identity",
+      "kind": "theorem",
+      "line": 1135,
+      "original_header": "theorem convolution_associativity_derivative_identity\n    (f g h : ℝ → ℝ)\n    (hfg : ConvolutionDefined f g)\n    (hgh : ConvolutionDefined g h)\n    (hfg_h : ConvolutionDefined (realConvolutionFun f g) h)\n    (hf_gh : ConvolutionDefined f (realConvolutionFun g h))\n    (hfd : ConvolutionDefined f diracDelta)\n    (hdf : ConvolutionDefined diracDelta f)\n    (hassoc : ∀ x : ℝ,\n      realConvolutionFun (realConvolutionFun f g) h x =\n        realConvolutionFun f (realConvolutionFun g h) x)\n    (hderiv :\n      (Differentiable ℝ f ∧ Differentiable ℝ g ∧\n          ConvolutionDefined (deriv f) g ∧ ConvolutionDefined f (deriv g)) →\n        (Differentiable ℝ (realConvolutionFun f g) ∧\n          (∀ x : ℝ,\n            deriv (realConvolutionFun f g) x =\n              realConvolutionFun (deriv f) g x) ∧\n          (∀ x : ℝ,\n            deriv (realConvolutionFun f g) x =\n              realConvolutionFun f (deriv g) x))) :\n    (∀ x : ℝ,\n      realConvolutionFun (realConvolutionFun f g) h x =\n        realConvolutionFun f (realConvolutionFun g h) x) ∧\n      ((Differentiable ℝ f ∧ Differentiable ℝ g ∧\n          ConvolutionDefined (deriv f) g ∧ ConvolutionDefined f (deriv g)) →\n        (Differentiable ℝ (realConvolutionFun f g) ∧\n          (∀ x : ℝ,\n            deriv (realConvolutionFun f g) x =\n              realConvolutionFun (deriv f) g x) ∧\n          (∀ x : ℝ,\n            deriv (realConvolutionFun f g) x =\n              realConvolutionFun f (deriv g) x))) ∧\n      (∀ x : ℝ,\n        realConvolutionFun f diracDelta x = 0 ∧\n        realConvolutionFun diracDelta f x = 0)",
+      "natural_language_context": "Proposition 3.24 packaged with explicit analytic assumptions: besides the basic\n`ConvolutionDefined` hypotheses, we assume associativity and derivative-commutation as\nseparate premises. Under these assumptions and the present function-level `diracDelta`,\nconvolution with `δ` vanishes pointwise.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0a68547897998c64510ec5ac",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "zero_mem_Icc01",
+      "kind": "lemma",
+      "line": 1190,
+      "original_header": "lemma zero_mem_Icc01 : (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1",
+      "natural_language_context": "The left endpoint `0` belongs to `[0,1]` as an element of `Set.Icc`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b361b64dabce1c0dbe0d8940",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "one_mem_Icc01",
+      "kind": "lemma",
+      "line": 1194,
+      "original_header": "lemma one_mem_Icc01 : (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1",
+      "natural_language_context": "The right endpoint `1` belongs to `[0,1]` as an element of `Set.Icc`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0448f30eed3bc1af23af3ca1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_5_notMem_Icc01_split",
+      "kind": "lemma",
+      "line": 1198,
+      "original_header": "lemma helperForLemma_3_5_notMem_Icc01_split {x : ℝ}\n    (hx : x ∉ Set.Icc (0 : ℝ) 1) : x < 0 ∨ 1 < x",
+      "natural_language_context": "Helper for Lemma 3.5: points outside `[0,1]` satisfy `x < 0 ∨ 1 < x`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-690dd3682b15a7ae80474a25",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_5_IccExtend_zero_outside",
+      "kind": "lemma",
+      "line": 1213,
+      "original_header": "lemma helperForLemma_3_5_IccExtend_zero_outside\n    (h01 : (0 : ℝ) ≤ 1)\n    (f : Set.Icc (0 : ℝ) 1 → ℝ)\n    (hf0 : f ⟨0, zero_mem_Icc01⟩ = 0)\n    (hf1 : f ⟨1, one_mem_Icc01⟩ = 0)\n    {x : ℝ} (hx : x ∉ Set.Icc (0 : ℝ) 1) :\n    Set.IccExtend h01 f x = 0",
+      "natural_language_context": "Helper for Lemma 3.5: the `Icc` extension is zero outside `[0,1]`\nusing the endpoint hypotheses.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7d6e8f59c97ab07a411653c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_5_IccExtend_eq_ifExtension",
+      "kind": "lemma",
+      "line": 1233,
+      "original_header": "lemma helperForLemma_3_5_IccExtend_eq_ifExtension\n    (h01 : (0 : ℝ) ≤ 1)\n    (f : Set.Icc (0 : ℝ) 1 → ℝ)\n    (hf0 : f ⟨0, zero_mem_Icc01⟩ = 0)\n    (hf1 : f ⟨1, one_mem_Icc01⟩ = 0) :\n    Set.IccExtend h01 f =\n      (fun x => if h : x ∈ Set.Icc (0 : ℝ) 1 then f ⟨x, h⟩ else 0)",
+      "natural_language_context": "Helper for Lemma 3.5: the `Icc` extension agrees with the `if`-defined function.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-33887833a6f684885cc8d730",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForLemma_3_5_continuous_IccExtend",
+      "kind": "lemma",
+      "line": 1248,
+      "original_header": "lemma helperForLemma_3_5_continuous_IccExtend\n    (h01 : (0 : ℝ) ≤ 1)\n    (f : Set.Icc (0 : ℝ) 1 → ℝ)\n    (hf : Continuous f) :\n    Continuous (Set.IccExtend h01 f)",
+      "natural_language_context": "Helper for Lemma 3.5: continuity of the clamped extension `Set.IccExtend`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-20090809dca921f18823bc07",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "continuous_extension_by_zero_Icc01",
+      "kind": "lemma",
+      "line": 1258,
+      "original_header": "lemma continuous_extension_by_zero_Icc01\n    (f : Set.Icc (0 : ℝ) 1 → ℝ) (hf : Continuous f)\n    (hf0 : f ⟨0, zero_mem_Icc01⟩ = 0)\n    (hf1 : f ⟨1, one_mem_Icc01⟩ = 0) :\n    let F : ℝ → ℝ",
+      "natural_language_context": "Lemma 3.5: Let `f : [0,1] → ℝ` be continuous with `f(0)=f(1)=0`. Define\n`F : ℝ → ℝ` by `F(x)=f(x)` for `x ∈ [0,1]` and `F(x)=0` for `x ∉ [0,1]`.\nThen `F` is continuous on `ℝ`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-432e02493c2d2083c151ab5f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassApproximationOnIcc01_zeroEndpoints",
+      "kind": "theorem",
+      "line": 1278,
+      "original_header": "theorem weierstrassApproximationOnIcc01_zeroEndpoints\n    (f : Set.Icc (0 : ℝ) 1 → ℝ) (hf : Continuous f)\n    (hf0 : f ⟨0, zero_mem_Icc01⟩ = 0)\n    (hf1 : f ⟨1, one_mem_Icc01⟩ = 0) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ, ∀ x : Set.Icc (0 : ℝ) 1,\n      |p.eval x.1 - f x| ≤ ε",
+      "natural_language_context": "Theorem 3.13: (Weierstrass approximation theorem II) Let `f : [0,1] → ℝ` be\ncontinuous and satisfy `f(0)=f(1)=0`. Then for every `ε > 0` there exists a polynomial\n`P` such that `sup_{x ∈ [0,1]} |P(x) - f(x)| ≤ ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-250029da42ac3d12b690e4db",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassApproximationOnIcc01",
+      "kind": "theorem",
+      "line": 1294,
+      "original_header": "theorem weierstrassApproximationOnIcc01\n    (f : Set.Icc (0 : ℝ) 1 → ℝ) (hf : Continuous f) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ, ∀ x : Set.Icc (0 : ℝ) 1,\n      |p.eval x.1 - f x| ≤ ε",
+      "natural_language_context": "Theorem 3.14: [Weierstrass approximation theorem III] Let `f : [0,1] → ℝ` be\ncontinuous. For every `ε > 0` there exists a polynomial `P : [0,1] → ℝ` such that\n`sup_{x ∈ [0,1]} |P(x) - f(x)| ≤ ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-93e151794414c5875be90d3d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassApproximationOnIcc_sup",
+      "kind": "theorem",
+      "line": 1306,
+      "original_header": "theorem weierstrassApproximationOnIcc_sup\n    (a b : ℝ) (hab : a < b) (f : Set.Icc a b → ℝ) (hf : Continuous f) :\n    ∀ ε > 0, ∃ p : Polynomial ℝ, ∀ y : Set.Icc a b, |p.eval y.1 - f y| ≤ ε",
+      "natural_language_context": "Theorem 3.15: [Weierstrass approximation theorem on `[a,b]`] Let `a < b` and let\n`f : [a,b] → ℝ` be continuous. For every `ε > 0` there exists a polynomial `P` such that\n`sup_{y ∈ [a,b]} |P(y) - f(y)| ≤ ε`.",
+      "source_sha256": "b54bfb9754091cb1edb7a3675cfaf01dbe1551568c956b551baf2967213f7a7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

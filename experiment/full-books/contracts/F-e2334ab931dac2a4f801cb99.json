@@ -1,0 +1,44 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_44.lean",
+  "source_sha256": "1fdc85f2d853ad6ebe4b7a0b34a2ae979b5db33b8d920e31a2a2b923d0bd81df",
+  "units": [
+    {
+      "item_key": "C-ebbe533d5dfc366d7911fe20",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_44.lean",
+      "chapter": "Chap01",
+      "source_name": "adjoint_transformation_inner_eq",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "theorem adjoint_transformation_inner_eq (A : V →ₗ[ℝ] E) (x : V) (y : E) :\n    inner ℝ y (A x) = inner ℝ (A.adjoint y) x",
+      "natural_language_context": "The adjoint transformation satisfies the defining inner-product relation.",
+      "source_sha256": "1fdc85f2d853ad6ebe4b7a0b34a2ae979b5db33b8d920e31a2a2b923d0bd81df",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-72a0e0756c50ecaff4e6c8c4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_44.lean",
+      "chapter": "Chap01",
+      "source_name": "matrix_transpose_toEuclideanLin_eq_adjoint",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "theorem matrix_transpose_toEuclideanLin_eq_adjoint (A : Matrix (Fin m) (Fin n) ℝ) :\n    A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint",
+      "natural_language_context": "For a real matrix acting on Euclidean spaces, the adjoint linear map is represented by the\ntranspose matrix.",
+      "source_sha256": "1fdc85f2d853ad6ebe4b7a0b34a2ae979b5db33b8d920e31a2a2b923d0bd81df",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

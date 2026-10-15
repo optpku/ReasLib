@@ -1,6 +1,10 @@
-import Mathlib.Analysis.CStarAlgebra.Matrix
-import Mathlib.Analysis.InnerProductSpace.SingularValues
-import Mathlib.Analysis.Matrix.Spectrum
+module
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.SingularValues
+public import Mathlib.Analysis.Matrix.Spectrum
+
+@[expose] public section
+
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

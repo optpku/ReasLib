@@ -1,7 +1,12 @@
 module
 
+public import Mathlib.Data.Real.Pointwise
+
+
 public import Mathlib.Algebra.Order.CompleteField
 public import Mathlib.Data.Real.Sqrt
+public import ReasLib.Analysis.Real.SqrtTwo
+public import ReasLib.Analysis.Real.ExtendedSupInf
 
 universe u v
 
@@ -41,39 +46,19 @@ theorem real_le_zero_of_le_pos {x : ℝ} (h : ∀ ε > 0, x ≤ ε) : x ≤ 0 :=
   have : x < x := lt_of_le_of_lt h' (half_lt_self hxpos)
   exact (lt_irrefl _ this)
 
-/-- Example 1.2.3: There exists a unique positive real number `r` such that
+/- Example 1.2.3: There exists a unique positive real number `r` such that
 `r ^ 2 = 2`; this number is denoted `√2`. -/
-theorem exists_unique_pos_sq_eq_two : ∃! r : ℝ, 0 < r ∧ r ^ 2 = (2 : ℝ) := by
-  refine ⟨Real.sqrt 2, ?_, ?_⟩
-  · constructor
-    · exact Real.sqrt_pos.2 (by norm_num)
-    · simp
-  · intro r hr
-    rcases hr with ⟨hrpos, hrpow⟩
-    have h := congrArg Real.sqrt hrpow
-    have h_abs : |r| = Real.sqrt 2 := by
-      simpa [Real.sqrt_sq_eq_abs] using h
-    have hr_abs : r = |r| := (abs_of_pos hrpos).symm
-    calc
-      r = |r| := hr_abs
-      _ = Real.sqrt 2 := h_abs
+#check (exists_unique_pos_sq_eq_two : ∃! r : ℝ, 0 < r ∧ r ^ 2 = (2 : ℝ))
 
-/-- The book's notation `√2` realized via the mathlib square root. -/
-noncomputable def sqrtTwo : ℝ := Real.sqrt 2
+/- The book's notation `√2` realized via the mathlib square root. -/
+#check (sqrtTwo : ℝ)
 
-/-- The element `sqrtTwo` is positive and squares to `2`, matching the defining
+/- The element `sqrtTwo` is positive and squares to `2`, matching the defining
 property of `√2`. -/
-lemma sqrtTwo_spec : 0 < sqrtTwo ∧ sqrtTwo ^ 2 = (2 : ℝ) := by
-  constructor
-  · exact Real.sqrt_pos.2 (by norm_num)
-  · simp [sqrtTwo]
+#check (sqrtTwo_spec : 0 < sqrtTwo ∧ sqrtTwo ^ 2 = (2 : ℝ))
 
-/-- Uniqueness of the positive square root of `2`. -/
-lemma sqrtTwo_unique {r : ℝ} (hr : 0 < r ∧ r ^ 2 = (2 : ℝ)) : r = sqrtTwo := by
-  obtain ⟨r₀, hr₀, huniq⟩ := exists_unique_pos_sq_eq_two
-  have hr_eq : r = r₀ := huniq _ hr
-  have hsqrt_eq : sqrtTwo = r₀ := huniq _ sqrtTwo_spec
-  exact hr_eq.trans hsqrt_eq.symm
+/- Uniqueness of the positive square root of `2`. -/
+#check (sqrtTwo_unique : ∀ {r : ℝ}, 0 < r ∧ r ^ 2 = (2 : ℝ) → r = sqrtTwo)
 
 /-- Theorem 1.2.4:
 (i) (Archimedean property) If `x, y ∈ ℝ` with `x > 0`, then there exists
@@ -246,84 +231,27 @@ lemma exists_mem_between_sub_sup {S : Set ℝ} (hS : S.Nonempty) (hSb : BddAbove
   have hxle : x ≤ sSup S := le_csSup hSb hxS
   exact ⟨x, hxS, hx, hxle⟩
 
-/-- Definition 1.2.9: For a subset `A ⊆ ℝ`, extend `sup` and `inf` to the extended
+/- Definition 1.2.9: For a subset `A ⊆ ℝ`, extend `sup` and `inf` to the extended
 reals so that (i) `sup ∅ = -∞`, (ii) if `A` is unbounded above then `sup A = ∞`,
 (iii) `inf ∅ = ∞`, and (iv) if `A` is unbounded below then `inf A = -∞`. These
 agree with `sSup` and `sInf` on `EReal` when we view `A` as a set of extended real
 numbers. -/
-noncomputable def extendedSup (A : Set ℝ) : EReal :=
-  sSup (Set.image (fun x : ℝ => (x : EReal)) A)
+#check (extendedSup : Set ℝ → EReal)
 
-/-- (i) The extended supremum of the empty set is `-∞`. -/
-lemma extendedSup_empty : extendedSup (∅ : Set ℝ) = (⊥ : EReal) := by
-  simp [extendedSup]
+/- (i) The extended supremum of the empty set is `-∞`. -/
+#check (extendedSup_empty : extendedSup (∅ : Set ℝ) = (⊥ : EReal))
 
-/-- (ii) If a set of reals is not bounded above, its extended supremum is `∞`. -/
-lemma extendedSup_not_bddAbove {A : Set ℝ} (hA : ¬ BddAbove A) :
-    extendedSup A = (⊤ : EReal) := by
-  classical
-  have h_unbounded : ∀ n : ℕ, ∃ x ∈ A, (n : ℝ) < x := by
-    have h := not_bddAbove_iff.1 hA
-    intro n
-    rcases h (n : ℝ) with ⟨x, hxA, hx⟩
-    exact ⟨x, hxA, hx⟩
-  have h_nat_le : ∀ n : ℕ, (n : EReal) ≤ extendedSup A := by
-    intro n
-    obtain ⟨x, hxA, hxgt⟩ := h_unbounded n
-    have htop : BddAbove (Set.image (fun x : ℝ => (x : EReal)) A) :=
-      ⟨⊤, by intro y hy; exact le_top⟩
-    have hxle : (x : EReal) ≤ extendedSup A := by
-      have hxmem : (x : EReal) ∈ Set.image (fun x : ℝ => (x : EReal)) A :=
-        ⟨x, hxA, rfl⟩
-      simpa [extendedSup] using le_csSup htop hxmem
-    exact (EReal.coe_le_coe_iff.mpr (le_of_lt hxgt)).trans hxle
-  by_contra hne
-  have hlt : extendedSup A < (⊤ : EReal) := lt_top_iff_ne_top.mpr hne
-  obtain ⟨r, hSup_lt, hr_lt_top⟩ := (EReal.lt_iff_exists_real_btwn).1 hlt
-  obtain ⟨n, hn⟩ := exists_nat_gt r
-  have hchain : extendedSup A < extendedSup A :=
-    lt_of_lt_of_le (lt_trans hSup_lt (by exact_mod_cast hn)) (h_nat_le n)
-  exact lt_irrefl _ hchain
+/- (ii) If a set of reals is not bounded above, its extended supremum is `∞`. -/
+#check (extendedSup_not_bddAbove : ∀ {A : Set ℝ}, ¬ BddAbove A → extendedSup A = (⊤ : EReal))
 
-/-- The extended infimum of a set of reals, computed in `EReal`. -/
-noncomputable def extendedInf (A : Set ℝ) : EReal :=
-  sInf (Set.image (fun x : ℝ => (x : EReal)) A)
+/- The extended infimum of a set of reals, computed in `EReal`. -/
+#check (extendedInf : Set ℝ → EReal)
 
-/-- (iii) The extended infimum of the empty set is `∞`. -/
-lemma extendedInf_empty : extendedInf (∅ : Set ℝ) = (⊤ : EReal) := by
-  simp [extendedInf]
+/- (iii) The extended infimum of the empty set is `∞`. -/
+#check (extendedInf_empty : extendedInf (∅ : Set ℝ) = (⊤ : EReal))
 
-/-- (iv) If a set of reals is not bounded below, its extended infimum is `-∞`. -/
-lemma extendedInf_not_bddBelow {A : Set ℝ} (hA : ¬ BddBelow A) :
-    extendedInf A = (⊥ : EReal) := by
-  classical
-  have h_unbounded : ∀ n : ℕ, ∃ x ∈ A, x < -(n : ℝ) := by
-    have h := not_bddBelow_iff.1 hA
-    intro n
-    rcases h (-(n : ℝ)) with ⟨x, hxA, hx⟩
-    exact ⟨x, hxA, hx⟩
-  have h_lt : ∀ n : ℕ, extendedInf A < (-(n : ℝ) : EReal) := by
-    intro n
-    obtain ⟨x, hxA, hxlt⟩ := h_unbounded n
-    have hbot : BddBelow (Set.image (fun x : ℝ => (x : EReal)) A) :=
-      ⟨⊥, by intro y hy; exact bot_le⟩
-    have hle : extendedInf A ≤ (x : EReal) := by
-      have hxmem : (x : EReal) ∈ Set.image (fun x : ℝ => (x : EReal)) A :=
-        ⟨x, hxA, rfl⟩
-      simpa [extendedInf] using csInf_le hbot hxmem
-    exact lt_of_le_of_lt hle (by exact_mod_cast hxlt)
-  by_contra hne
-  have hbot_lt : (⊥ : EReal) < extendedInf A :=
-    lt_of_le_of_ne bot_le (Ne.symm hne)
-  obtain ⟨r, hr_bot, hr⟩ := (EReal.lt_iff_exists_real_btwn).1 hbot_lt
-  obtain ⟨n, hn⟩ := exists_nat_gt (-r)
-  have hneg : (-(n : ℝ) : EReal) < (r : EReal) := by
-    have hn' : -(n : ℝ) < r := by
-      simpa [neg_neg] using (neg_lt_neg hn)
-    exact_mod_cast hn'
-  have hchain : (r : EReal) < (r : EReal) :=
-    lt_trans (lt_trans hr (h_lt n)) hneg
-  exact lt_irrefl _ hchain
+/- (iv) If a set of reals is not bounded below, its extended infimum is `-∞`. -/
+#check (extendedInf_not_bddBelow : ∀ {A : Set ℝ}, ¬ BddBelow A → extendedInf A = (⊥ : EReal))
 
 end Section02
 end Chap01

@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
 @[expose] public section

@@ -1,0 +1,166 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+  "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+  "units": [
+    {
+      "item_key": "C-69c2404bf3f68a5ec6421133",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "inverse_derivative_at",
+      "kind": "lemma",
+      "line": 14,
+      "original_header": "lemma inverse_derivative_at {I J : Set ℝ} {f : ℝ → ℝ} {x0 f'x0 : ℝ}\n    (hI : Set.OrdConnected I) (hJ : Set.OrdConnected J)\n    (hmono : StrictMonoOn f I) (hmap : Set.MapsTo f I J) (hsurj : Set.SurjOn f I J)\n    (hx0 : x0 ∈ I)\n    (hdiff : HasDerivWithinAt f f'x0 I x0) (hzero : f'x0 ≠ 0) :\n    HasDerivWithinAt (fun y => Function.invFunOn f I y) (f'x0)⁻¹ J (f x0)",
+      "natural_language_context": "Lemma 4.4.1: If `I, J ⊆ ℝ` are intervals and `f : ℝ → ℝ` is strictly\nmonotone on `I`, maps `I` onto `J`, is differentiable at `x₀ ∈ I`, and\n`f' x₀ ≠ 0`, then the inverse satisfies\n`(f ⁻¹)' (f x₀) = 1 / f' x₀`. If moreover `f` is continuously differentiable\nwith derivative never zero on `I`, then the inverse is continuously\ndifferentiable on `J`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "inverse_derivative_at"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "inverse_contDiff_on"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83cfc34540d6292288843172",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "inverse_contDiff_on",
+      "kind": "lemma",
+      "line": 115,
+      "original_header": "lemma inverse_contDiff_on {I J : Set ℝ} {f : ℝ → ℝ} (hI : Set.OrdConnected I)\n    (hJ : Set.OrdConnected J) (hmono : StrictMonoOn f I) (hmap : Set.MapsTo f I J)\n    (hsurj : Set.SurjOn f I J) (hcont : ContDiffOn ℝ 1 f I)\n    (hzero : ∀ x ∈ I, derivWithin f I x ≠ 0) :\n    ContDiffOn ℝ 1 (fun y => Function.invFunOn f I y) J",
+      "natural_language_context": "Lemma 4.4.1 (smoothness of the inverse): If `f : ℝ → ℝ` is continuously\n`C¹`, strictly monotone on an interval `I`, maps `I` onto another interval `J`,\nand `derivWithin f I x ≠ 0` for every `x ∈ I`, then the inverse function is\ncontinuously differentiable on `J`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "inverse_contDiff_on"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73659eb65bd508eb040f2d22",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "exists_Ioo_subset_of_mem",
+      "kind": "lemma",
+      "line": 262,
+      "original_header": "lemma exists_Ioo_subset_of_mem {a b x₀ : ℝ} (hx₀ : x₀ ∈ Set.Ioo a b) :\n    ∃ δ > 0, Set.Ioo (x₀ - δ) (x₀ + δ) ⊆ Set.Ioo a b",
+      "natural_language_context": "If `x₀ ∈ (a, b)` then there is a small open interval around `x₀` contained in `(a, b)`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "exists_Ioo_subset_of_mem"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f2b28df800b5486106de343d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "inverse_function_open_interval",
+      "kind": "theorem",
+      "line": 297,
+      "original_header": "theorem inverse_function_open_interval {a b x0 : ℝ} (f : ℝ → ℝ)\n    (hx0 : x0 ∈ Set.Ioo a b) (hcont : ContDiffOn ℝ 1 f (Set.Ioo a b))\n    (hderiv : derivWithin f (Set.Ioo a b) x0 ≠ 0) :\n    ∃ I J : Set ℝ, IsOpen I ∧ x0 ∈ I ∧ I ⊆ Set.Ioo a b ∧ J = f '' I ∧\n      Set.InjOn f I ∧ Set.SurjOn f I J ∧\n        ∃ g : ℝ → ℝ, Set.MapsTo g J I ∧ Set.SurjOn g J I ∧\n          (∀ x ∈ I, g (f x) = x) ∧ (∀ y ∈ J, f (g y) = y) ∧\n          ContDiffOn ℝ 1 g J ∧ ∀ y ∈ J, derivWithin g J y =\n            (derivWithin f (Set.Ioo a b) (g y))⁻¹",
+      "natural_language_context": "Theorem 4.4.2 (inverse function theorem). Given a continuously\n`C¹` function `f : ℝ → ℝ` on `(a, b)` with `derivWithin f (Set.Ioo a b) x₀ ≠ 0`\nat some `x₀ ∈ (a, b)`, there exists an open interval `I ⊆ (a, b)` containing\n`x₀` such that `f` restricts to an injective map on `I` with a continuously\ndifferentiable inverse `g : J → I` on `J = f '' I`, and for every `y ∈ J` we have\n`derivWithin g J y = (derivWithin f (Set.Ioo a b) (g y))⁻¹`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e6fa981955f558c9dea56733",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "nth_root_exists_unique_and_deriv",
+      "kind": "theorem",
+      "line": 574,
+      "original_header": "theorem nth_root_exists_unique_and_deriv (n : ℕ) (hn : 0 < n) (x : ℝ)\n    (hx : 0 ≤ x) :\n    (∃! y : ℝ, 0 ≤ y ∧ y ^ n = x) ∧\n      ∃ g : ℝ → ℝ, g = (fun t => t ^ (1 / (n : ℝ))) ∧\n        ContDiffOn ℝ 1 g (Set.Ioi 0) ∧\n        ∀ t ∈ Set.Ioi (0 : ℝ),\n          derivWithin g (Set.Ioi 0) t =\n            (1 / (n : ℝ)) * t ^ (((1 : ℝ) - (n : ℝ)) / (n : ℝ))",
+      "natural_language_context": "Corollary 4.4.3: For `n ∈ ℕ` and `x ≥ 0` there is a unique `y ≥ 0`\nwith `y ^ n = x`. The function `g x = x^{1/n}` on `(0, ∞)` is continuously\ndifferentiable with derivative `g' x = (1 / n) * x ^ ((1 - n) / n)`,\nwhere fractional powers use the convention `x ^ (m / n) = (x ^ (1 / n)) ^ m`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3ca6ce7d83019797dfd88670",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "inverse_function_example_square",
+      "kind": "theorem",
+      "line": 635,
+      "original_header": "theorem inverse_function_example_square {x0 : ℝ} (hx0 : 0 < x0) :\n    derivWithin (fun x : ℝ => x ^ 2) (Set.Ioi 0) x0 ≠ 0 ∧\n      Set.InjOn (fun x : ℝ => x ^ 2) (Set.Ioi 0) ∧\n        (∀ I : Set ℝ, IsOpen I → Set.OrdConnected I → x0 ∈ I →\n          Set.InjOn (fun x : ℝ => x ^ 2) I → I ⊆ Set.Ioi 0)",
+      "natural_language_context": "Example 4.4.4: For `f x = x^2`, the derivative at `x₀ ≠ 0` is nonzero.\nAt a positive point `x₀`, the inverse function theorem applies on the maximal\nopen interval `(0, ∞)` where `f` is injective; any open set on which `f` is\ninjective and contains `x₀` must lie in `(0, ∞)`.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a391654bde7e28a873f97164",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+      "chapter": "Chap04",
+      "source_name": "cube_inverse_not_differentiable_at_zero",
+      "kind": "theorem",
+      "line": 711,
+      "original_header": "theorem cube_inverse_not_differentiable_at_zero :\n    ContDiff ℝ 1 (fun x : ℝ => x ^ 3) ∧\n      StrictMono (fun x : ℝ => x ^ 3) ∧ Function.Surjective (fun x : ℝ => x ^ 3) ∧\n        deriv (fun x : ℝ => x ^ 3) 0 = 0 ∧\n          ∃ g : ℝ → ℝ, Function.LeftInverse g (fun x : ℝ => x ^ 3) ∧\n            Function.RightInverse g (fun x : ℝ => x ^ 3) ∧\n              ¬ DifferentiableAt ℝ g 0",
+      "natural_language_context": "Example 4.4.5: The cubic `f x = x^3 : ℝ → ℝ` is bijective with a\ncontinuous derivative, so it has a set-theoretic inverse `g y = y^{1/3}` on\nall of `ℝ`. Nevertheless the inverse fails to be differentiable at `0`\nbecause `f' 0 = 0`, and the graph of the cube root has a vertical tangent at\nthe origin.",
+      "source_sha256": "953b863b14d607adedb6773291174c0dbf4bc52c3670fe2598031476506e9e64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

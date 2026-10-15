@@ -1,0 +1,1324 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+  "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+  "units": [
+    {
+      "item_key": "C-6fcff5966e81a5686d8730e3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralRight",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def ImproperIntegralRight (f : ℝ → ℝ) (a b l : ℝ) : Prop",
+      "natural_language_context": "Definition 5.5.1. For a function `f : [a, b) → ℝ` that is Riemann integrable\non every `[a, c]` with `c < b`, we define `∫ a^b f` as the limit\n`lim_{c → b⁻} ∫ a^c f` when it exists. For `f : [a, ∞) → ℝ`, integrable on\nevery `[a, c]`, we define `∫ a^∞ f` as `lim_{c → ∞} ∫ a^c f`. The improper\nintegral converges if the relevant limit exists and diverges otherwise. The\nanalogous definitions for a left-hand endpoint are similar.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-deb7d3805a2e88b56d9f2c8f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralAtTop",
+      "kind": "def",
+      "line": 21,
+      "original_header": "def ImproperIntegralAtTop (f : ℝ → ℝ) (a l : ℝ) : Prop",
+      "natural_language_context": "Improper integral over `[a, ∞)` converging to `l`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-db4b83585e43a9f2a5f8a447",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralRightConverges",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def ImproperIntegralRightConverges (f : ℝ → ℝ) (a b : ℝ) : Prop",
+      "natural_language_context": "Convergence of an improper integral on `[a, b)`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-645e7935c4cb680d529c5572",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralAtTopConverges",
+      "kind": "def",
+      "line": 30,
+      "original_header": "def ImproperIntegralAtTopConverges (f : ℝ → ℝ) (a : ℝ) : Prop",
+      "natural_language_context": "Convergence of an improper integral on `[a, ∞)`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1fa29c9b1efc5ec762452fcc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_Icc_one_div_rpow",
+      "kind": "lemma",
+      "line": 34,
+      "original_header": "lemma integrableOn_Icc_one_div_rpow (p c : ℝ) :\n    MeasureTheory.IntegrableOn (fun x : ℝ => 1 / x ^ p) (Set.Icc (1 : ℝ) c)",
+      "natural_language_context": "Helper: `x ↦ 1 / x^p` is integrable on any interval `[1, c]`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "integrableOn_Icc_one_div_rpow"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-88f91f43ed5d1a66972083ad",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_p_test_integral_formula",
+      "kind": "lemma",
+      "line": 60,
+      "original_header": "lemma improperIntegral_p_test_integral_formula {a b p : ℝ}\n    (ha : 0 < a) (hb : 0 < b) (hp : p ≠ 1) :\n    ∫ x in a..b, 1 / x ^ p = (b ^ (1 - p) - a ^ (1 - p)) / (1 - p)",
+      "natural_language_context": "Helper: explicit interval integral for `x ↦ 1 / x^p` on positive bounds.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-20003bb7e48ef16bb5a91818",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_p_test",
+      "kind": "theorem",
+      "line": 98,
+      "original_header": "theorem improperIntegral_p_test (p : ℝ) :\n    (p > 1 → ImproperIntegralAtTop (fun x : ℝ => 1 / x ^ p) 1 (1 / (p - 1))) ∧\n      (0 < p → p ≤ 1 → ¬ ImproperIntegralAtTopConverges (fun x : ℝ => 1 / x ^ p) 1) ∧\n      (0 < p → p < 1 →\n        Tendsto (fun c : ℝ => ∫ x in c..(1 : ℝ), 1 / x ^ p)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 / (1 - p)))) ∧\n      (p ≥ 1 → ¬ ∃ l : ℝ,\n        Tendsto (fun c : ℝ => ∫ x in c..(1 : ℝ), 1 / x ^ p)\n          (nhdsWithin 0 (Set.Ioi 0)) (nhds l))",
+      "natural_language_context": "Proposition 5.5.2 (`p`-test for integrals). The improper integral\n`∫₁^∞ x^{-p}` converges to `1 / (p - 1)` for `p > 1` and diverges for\n`0 < p ≤ 1`. The improper integral `∫₀^1 x^{-p}` converges to\n`1 / (1 - p)` for `0 < p < 1` and diverges for `p ≥ 1`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2c144d01cd799ceaec9dc73d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_Icc_all",
+      "kind": "lemma",
+      "line": 274,
+      "original_header": "lemma integrableOn_Icc_all {f : ℝ → ℝ} {a b : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c)) :\n    ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c78cd4ced51ff4975fb25b4f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "eventually_eq_integral_split",
+      "kind": "lemma",
+      "line": 288,
+      "original_header": "lemma eventually_eq_integral_split {f : ℝ → ℝ} {a b : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c)) :\n    (fun c : ℝ => ∫ x in a..c, f x) =ᶠ[atTop]\n      fun c => (∫ x in a..b, f x) + ∫ x in b..c, f x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5698e2cb337b8e0e59fea734",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegralAtTop_of_tail",
+      "kind": "lemma",
+      "line": 311,
+      "original_header": "lemma improperIntegralAtTop_of_tail {f : ℝ → ℝ} {a b l : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hbConv : ImproperIntegralAtTop f b l) :\n    ImproperIntegralAtTop f a ((∫ x in a..b, f x) + l)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-205f6f57fad68c77cdbd8ff3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegralAtTop_tail_of",
+      "kind": "lemma",
+      "line": 324,
+      "original_header": "lemma improperIntegralAtTop_tail_of {f : ℝ → ℝ} {a b l : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (ha : ImproperIntegralAtTop f a l) :\n    ImproperIntegralAtTop f b (l - ∫ x in a..b, f x)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0ecbf950719d3f1c48637ab",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_tail_convergence",
+      "kind": "theorem",
+      "line": 374,
+      "original_header": "theorem improperIntegral_tail_convergence {f : ℝ → ℝ} {a b : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c)) :\n    ImproperIntegralAtTopConverges f b ↔ ImproperIntegralAtTopConverges f a",
+      "natural_language_context": "Proposition 5.5.3. If `f : [a, ∞) → ℝ` is Riemann integrable on every\n`[a, c]` with `c > a`, then for any `b > a` the improper integral `∫ b^∞ f`\nconverges if and only if `∫ a^∞ f` converges, and in the convergent case\n`∫ a^∞ f = ∫ a..b, f + ∫ b^∞ f`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9c1634e0bc28cb8616b8df9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_tail_value",
+      "kind": "theorem",
+      "line": 392,
+      "original_header": "theorem improperIntegral_tail_value {f : ℝ → ℝ} {a b l₁ l₂ : ℝ}\n    (hb : b > a) (hInt : ∀ c > a, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (ha : ImproperIntegralAtTop f a l₁) (hbConv : ImproperIntegralAtTop f b l₂) :\n    l₁ = (∫ x in a..b, f x) + l₂",
+      "natural_language_context": "Proposition 5.5.3 (value identity). Under the same hypotheses as\n`improperIntegral_tail_convergence`, if the improper integrals from `a` and\nfrom `b` both converge, then the value from `a` splits as the sum of the\nintegral over `[a, b]` and the improper integral from `b` to `∞`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d319cfd348c692abc016a757",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_mono_upper",
+      "kind": "lemma",
+      "line": 403,
+      "original_header": "lemma intervalIntegral_mono_upper {f : ℝ → ℝ} {a s t : ℝ}\n    (hInt : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hpos : ∀ x, a ≤ x → 0 ≤ f x)\n    (has : a ≤ s) (hst : s ≤ t) :\n    ∫ x in a..s, f x ≤ ∫ x in a..t, f x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4c6b6df677dd6274af76f885",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "monotone_integral_max",
+      "kind": "lemma",
+      "line": 423,
+      "original_header": "lemma monotone_integral_max {f : ℝ → ℝ} {a : ℝ}\n    (hInt : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hpos : ∀ x, a ≤ x → 0 ≤ f x) :\n    Monotone (fun t : ℝ => ∫ x in a..max t a, f x)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6e2341cca208f172115468f5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_integral_max",
+      "kind": "lemma",
+      "line": 434,
+      "original_header": "lemma tendsto_integral_max {f : ℝ → ℝ} {a l : ℝ}\n    (hconv : ImproperIntegralAtTop f a l) :\n    Tendsto (fun t : ℝ => ∫ x in a..max t a, f x) atTop (nhds l)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51f68c06b1422a74bf31e183",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "range_integral_max_eq_image",
+      "kind": "lemma",
+      "line": 447,
+      "original_header": "lemma range_integral_max_eq_image {f : ℝ → ℝ} {a : ℝ} :\n    Set.range (fun t : ℝ => ∫ x in a..max t a, f x) =\n      (fun t : ℝ => ∫ x in a..t, f x) '' {t : ℝ | a ≤ t}",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-305839957672be6529780ce7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_integral_comp_seq",
+      "kind": "lemma",
+      "line": 460,
+      "original_header": "lemma tendsto_integral_comp_seq {f : ℝ → ℝ} {a l : ℝ} {x : ℕ → ℝ}\n    (hconv : ImproperIntegralAtTop f a l) (hx : Tendsto x atTop atTop) :\n    Tendsto (fun n => ∫ t in a..x n, f t) atTop (nhds l)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-10fc01d5605cb58ffd06b03c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_nonneg_sup_and_seq",
+      "kind": "theorem",
+      "line": 471,
+      "original_header": "theorem improperIntegral_nonneg_sup_and_seq {f : ℝ → ℝ} {a l : ℝ}\n    (hInt : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hpos : ∀ x, a ≤ x → 0 ≤ f x)\n    (hconv : ImproperIntegralAtTop f a l) :\n    l = sSup ((fun t : ℝ => ∫ x in a..t, f x) '' {t : ℝ | a ≤ t}) ∧\n      ∀ x : ℕ → ℝ,\n        Tendsto x atTop atTop →\n          (ImproperIntegralAtTop f a l ↔\n            Tendsto (fun n => ∫ t in a..x n, f t) atTop (nhds l))",
+      "natural_language_context": "Proposition 5.5.4. Let `f : [a, ∞) → ℝ` be nonnegative and Riemann\nintegrable on every interval `[a, b]` with `b > a`.\n(i) If the improper integral `∫ a^∞ f` converges to `l`, then\n`l = sup {∫ a..x, f x | x ≥ a}`.\n(ii) For any sequence `xₙ → ∞`, the improper integral converges if and only if\n`lim_{n → ∞} ∫ a^{xₙ} f` exists, and in that case the two limits agree.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-14438c1f86aa06b642cb3043",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "comparison_nonneg_g",
+      "kind": "lemma",
+      "line": 503,
+      "original_header": "lemma comparison_nonneg_g {a : ℝ} {f g : ℝ → ℝ}\n    (hbound : ∀ x, a ≤ x → |f x| ≤ g x) :\n    ∀ x, a ≤ x → 0 ≤ g x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ba0d6089db1d3ac835c835d9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integral_diff_eq_interval",
+      "kind": "lemma",
+      "line": 510,
+      "original_header": "lemma integral_diff_eq_interval {a b c : ℝ} {f : ℝ → ℝ}\n    (hIntf : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hb : a ≤ b) (hbc : b ≤ c) :\n    (∫ x in a..c, f x) - (∫ x in a..b, f x) = ∫ x in b..c, f x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-16b35fa7afb31f9b828b668b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "abs_integral_le_of_bound",
+      "kind": "lemma",
+      "line": 529,
+      "original_header": "lemma abs_integral_le_of_bound {a : ℝ} {f g : ℝ → ℝ}\n    (hIntg : ∀ c, MeasureTheory.IntegrableOn g (Set.Icc a c))\n    (hbound : ∀ x, a ≤ x → |f x| ≤ g x) :\n    ∀ {c}, a ≤ c → |∫ x in a..c, f x| ≤ ∫ x in a..c, g x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ec262488f472f07e64c8cd90",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "abs_integral_diff_le",
+      "kind": "lemma",
+      "line": 551,
+      "original_header": "lemma abs_integral_diff_le {a : ℝ} {f g : ℝ → ℝ}\n    (hIntf : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hIntg : ∀ c, MeasureTheory.IntegrableOn g (Set.Icc a c))\n    (hbound : ∀ x, a ≤ x → |f x| ≤ g x) :\n    ∀ {b c}, a ≤ b → b ≤ c →\n      |(∫ x in a..c, f x) - (∫ x in a..b, f x)| ≤ ∫ x in b..c, g x",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c30f92b16ae6524bfaff6c2e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "cauchy_partial_integrals_of_comparison",
+      "kind": "lemma",
+      "line": 574,
+      "original_header": "lemma cauchy_partial_integrals_of_comparison {a : ℝ} {f g : ℝ → ℝ} {lg : ℝ}\n    (hIntf : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hIntg : ∀ c, MeasureTheory.IntegrableOn g (Set.Icc a c))\n    (hbound : ∀ x, a ≤ x → |f x| ≤ g x)\n    (hconv : ImproperIntegralAtTop g a lg) :\n    Cauchy (Filter.map (fun c : ℝ => ∫ x in a..c, f x) atTop)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af336c995b9769d6cef91029",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "limit_abs_le",
+      "kind": "lemma",
+      "line": 665,
+      "original_header": "lemma limit_abs_le {F G : ℝ → ℝ} {lf lg : ℝ}\n    (hF : Tendsto F atTop (nhds lf))\n    (hG : Tendsto G atTop (nhds lg))\n    (hbound : ∀ᶠ x in atTop, |F x| ≤ G x) :\n    |lf| ≤ lg",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4e34e792490f0eec647e76f5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_comparison",
+      "kind": "theorem",
+      "line": 679,
+      "original_header": "theorem improperIntegral_comparison {a : ℝ} {f g : ℝ → ℝ}\n    (hIntf : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc a c))\n    (hIntg : ∀ c, MeasureTheory.IntegrableOn g (Set.Icc a c))\n    (hbound : ∀ x, a ≤ x → |f x| ≤ g x) :\n    (∀ {lg : ℝ}, ImproperIntegralAtTop g a lg →\n      ∃ lf : ℝ, ImproperIntegralAtTop f a lf ∧ |lf| ≤ lg) ∧\n      (¬ ImproperIntegralAtTopConverges f a → ¬ ImproperIntegralAtTopConverges g a)",
+      "natural_language_context": "Proposition 5.5.5 (comparison test for improper integrals). Let\n`f g : [a, ∞) → ℝ` be Riemann integrable on every `[a, b]` with `b > a` and\nassume `|f x| ≤ g x` for all `x ≥ a`.\n(i) If `∫ a^∞ g` converges, then `∫ a^∞ f` converges and\n`|∫ a^∞ f| ≤ ∫ a^∞ g`.\n(ii) If `∫ a^∞ f` diverges, then `∫ a^∞ g` diverges.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0e77758d671117dae3940d1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_sin_sq_over_cubic_Icc",
+      "kind": "lemma",
+      "line": 719,
+      "original_header": "lemma integrableOn_sin_sq_over_cubic_Icc {a c : ℝ} (ha : 0 ≤ a) :\n    MeasureTheory.IntegrableOn\n      (fun x : ℝ => (Real.sin (x ^ 2) * (x + 2)) / (x ^ 3 + 1))\n      (Set.Icc a c)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24cd0a1866107ff13ef2e96b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "bound_sin_sq_over_cubic",
+      "kind": "lemma",
+      "line": 740,
+      "original_header": "lemma bound_sin_sq_over_cubic {x : ℝ} (hx : 1 ≤ x) :\n    |(Real.sin (x ^ 2) * (x + 2)) / (x ^ 3 + 1)| ≤ 3 / x ^ 2",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f61471420eb7d7000ecdae9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegralAtTop_three_over_x_sq",
+      "kind": "lemma",
+      "line": 774,
+      "original_header": "lemma improperIntegralAtTop_three_over_x_sq :\n    ImproperIntegralAtTop (fun x : ℝ => 3 / x ^ 2) 1 3",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b1e8fdb3ae385d8e073285e5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_sin_sq_over_cubic_converges",
+      "kind": "theorem",
+      "line": 799,
+      "original_header": "theorem improperIntegral_sin_sq_over_cubic_converges :\n    ImproperIntegralAtTopConverges\n      (fun x : ℝ => (Real.sin (x ^ 2) * (x + 2)) / (x ^ 3 + 1)) 0",
+      "natural_language_context": "Example 5.5.6. The improper integral\n`∫₀^∞ (sin (x^2) * (x + 2)) / (x^3 + 1)` converges, for instance by comparing\nits tail to `3 / x^2` on `[1, ∞)` and using the tail test.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c2ea12546e9bf522458348a1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_add_const_atTop",
+      "kind": "lemma",
+      "line": 831,
+      "original_header": "lemma tendsto_add_const_atTop (k : ℝ) :\n    Tendsto (fun x : ℝ => x + k) atTop atTop",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f4e52769b697d1b79693784b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_one_div_sub",
+      "kind": "lemma",
+      "line": 840,
+      "original_header": "lemma intervalIntegral_one_div_sub {c : ℝ} (hc : 2 < c) :\n    ∫ x in 2..c, 1 / (x - 1) = Real.log (c - 1)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-25a161140603626c6faf2740",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_one_div_add",
+      "kind": "lemma",
+      "line": 858,
+      "original_header": "lemma intervalIntegral_one_div_add {c : ℝ} (hc : 2 < c) :\n    ∫ x in 2..c, 1 / (x + 1) = Real.log (c + 1) - Real.log 3",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-672838fd87bcc5a7719ad3b6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegrable_one_div_sub",
+      "kind": "lemma",
+      "line": 879,
+      "original_header": "lemma intervalIntegrable_one_div_sub {c : ℝ} (hc : 2 < c) :\n    IntervalIntegrable (fun x : ℝ => 1 / (x - 1)) MeasureTheory.volume 2 c",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da3fc7a83687eb3c2bb8774c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegrable_one_div_add",
+      "kind": "lemma",
+      "line": 896,
+      "original_header": "lemma intervalIntegrable_one_div_add {c : ℝ} (hc : 2 < c) :\n    IntervalIntegrable (fun x : ℝ => 1 / (x + 1)) MeasureTheory.volume 2 c",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7055e8dcbc0ad1982fe99924",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_two_over_x_sq_sub_one",
+      "kind": "lemma",
+      "line": 913,
+      "original_header": "lemma intervalIntegral_two_over_x_sq_sub_one {c : ℝ} (hc : 2 < c) :\n    ∫ x in 2..c, 2 / (x ^ 2 - 1) =\n      Real.log (c - 1) - Real.log (c + 1) + Real.log 3",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ced51aa298c57117b9a6a404",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_log_sub_log_zero",
+      "kind": "lemma",
+      "line": 956,
+      "original_header": "lemma tendsto_log_sub_log_zero :\n    Tendsto (fun c : ℝ => Real.log (c - 1) - Real.log (c + 1)) atTop (nhds 0)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cbd777ae82bd1baa7cd44d91",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "divergence_shifted_one_div",
+      "kind": "lemma",
+      "line": 968,
+      "original_header": "lemma divergence_shifted_one_div :\n    ¬ ImproperIntegralAtTopConverges (fun x : ℝ => 1 / (x - 1)) 2 ∧\n      ¬ ImproperIntegralAtTopConverges (fun x : ℝ => 1 / (x + 1)) 2",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-114a1ee7dfe29601ac678395",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_two_over_x_sq_sub_one_Icc",
+      "kind": "lemma",
+      "line": 1009,
+      "original_header": "lemma integrableOn_two_over_x_sq_sub_one_Icc (c : ℝ) :\n    MeasureTheory.IntegrableOn (fun x : ℝ => 2 / (x ^ 2 - 1)) (Set.Icc 2 c)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f5d6c1705bcd3bb74a7b62b2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_partial_fraction_counterexample",
+      "kind": "theorem",
+      "line": 1030,
+      "original_header": "theorem improperIntegral_partial_fraction_counterexample :\n    ImproperIntegralAtTop (fun x : ℝ => 2 / (x ^ 2 - 1)) 2 (Real.log (3 : ℝ)) ∧\n      ¬ ImproperIntegralAtTopConverges (fun x : ℝ => 1 / (x - 1)) 2 ∧\n      ¬ ImproperIntegralAtTopConverges (fun x : ℝ => 1 / (x + 1)) 2",
+      "natural_language_context": "Example 5.5.7. The improper integral `∫₂^∞ 2 / (x^2 - 1)` converges (in\nfact to `log 3`), but writing `2 / (x^2 - 1) = 1 / (x - 1) - 1 / (x + 1)` does\nnot allow splitting the improper integral, since both pieces diverge\nseparately.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a51dd32e8f481bd8473d18a1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralOpenInterval",
+      "kind": "def",
+      "line": 1062,
+      "original_header": "def ImproperIntegralOpenInterval (f : ℝ → ℝ) (a b l : ℝ) : Prop",
+      "natural_language_context": "Definition 5.5.8. For a function `f : (a, b) → ℝ` that is Riemann\nintegrable on every closed subinterval `[c, d]` with `a < c < d < b`, the\nimproper integral `∫ a^b f` is defined as the iterated limit\n`lim_{c → a⁺} lim_{d → b⁻} ∫_{c}^{d} f` when this limit exists.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-612a5681e61aa57bee005a04",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "ImproperIntegralRealLine",
+      "kind": "def",
+      "line": 1070,
+      "original_header": "def ImproperIntegralRealLine (f : ℝ → ℝ) (l : ℝ) : Prop",
+      "natural_language_context": "Definition 5.5.8 (whole line). If `f : ℝ → ℝ` is Riemann integrable on\nevery bounded interval `[a, b]`, then the improper integral `∫_{-∞}^{∞} f` is\ndefined as `lim_{c → -∞} lim_{d → ∞} ∫_{c}^{d} f`, when this limit exists.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f3477f8f02bba029521472f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_inv_one_plus_sq_Icc",
+      "kind": "lemma",
+      "line": 1075,
+      "original_header": "lemma integrableOn_inv_one_plus_sq_Icc (a b : ℝ) :\n    MeasureTheory.IntegrableOn (fun x : ℝ => 1 / (1 + x ^ 2)) (Set.Icc a b)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-add52349a79603dea8c4366e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_inv_one_add_sq_eq_arctan",
+      "kind": "lemma",
+      "line": 1080,
+      "original_header": "lemma intervalIntegral_inv_one_add_sq_eq_arctan (a b : ℝ) :\n    (∫ x in a..b, 1 / (1 + x ^ 2)) = arctan b - arctan a",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a75694324fed18b09a1cef56",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_arctan_diff_atBot_atTop",
+      "kind": "lemma",
+      "line": 1085,
+      "original_header": "lemma tendsto_arctan_diff_atBot_atTop :\n    Tendsto (fun p : ℝ × ℝ => arctan p.2 - arctan p.1) (Filter.atBot ×ˢ Filter.atTop)\n      (nhds (π : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-415c9dcd012597cd4dc609b9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_real_line_inv_one_plus_sq",
+      "kind": "theorem",
+      "line": 1106,
+      "original_header": "theorem improperIntegral_real_line_inv_one_plus_sq :\n    ImproperIntegralRealLine (fun x : ℝ => 1 / (1 + x ^ 2)) Real.pi",
+      "natural_language_context": "Example 5.5.9. The improper integral of `1 / (1 + x^2)` over the entire real\nline converges and has value `π`, computed via the antiderivative `x ↦ arctan x`\nand the limits at `±∞`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a780e8e221cef0325bd4350b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegrable_of_integrableOn_Icc",
+      "kind": "lemma",
+      "line": 1125,
+      "original_header": "lemma intervalIntegrable_of_integrableOn_Icc {f : ℝ → ℝ}\n    (hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn f (Set.Icc a b)) (a b : ℝ) :\n    IntervalIntegrable f MeasureTheory.volume a b",
+      "natural_language_context": "Helper: integrability on all closed intervals implies interval integrability.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a3567f89d03e8a34c2a59d3f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_eq_sub_base",
+      "kind": "lemma",
+      "line": 1140,
+      "original_header": "lemma intervalIntegral_eq_sub_base {f : ℝ → ℝ}\n    (hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn f (Set.Icc a b)) (a b : ℝ) :\n    (∫ x in a..b, f x) = (∫ x in 0..b, f x) - (∫ x in 0..a, f x)",
+      "natural_language_context": "Helper: express an interval integral via the basepoint `0`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e28fc5791174c269251aa976",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_intervalIntegral_atBot_of_base",
+      "kind": "lemma",
+      "line": 1153,
+      "original_header": "lemma tendsto_intervalIntegral_atBot_of_base {f : ℝ → ℝ}\n    (hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn f (Set.Icc a b)) {Lminus : ℝ}\n    (hbot : Tendsto (fun t : ℝ => ∫ x in 0..t, f x) atBot (nhds Lminus)) (b : ℝ) :\n    Tendsto (fun a : ℝ => ∫ x in a..b, f x) atBot (nhds ((∫ x in 0..b, f x) - Lminus))",
+      "natural_language_context": "Helper: convergence of base integrals at `-∞` gives left partial limits.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74e5b8fb8aee383658ca9ee8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tendsto_intervalIntegral_atBot_atTop_of_base",
+      "kind": "lemma",
+      "line": 1170,
+      "original_header": "lemma tendsto_intervalIntegral_atBot_atTop_of_base {f : ℝ → ℝ}\n    (hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn f (Set.Icc a b))\n    {Lminus Lplus : ℝ}\n    (hbot : Tendsto (fun t : ℝ => ∫ x in 0..t, f x) atBot (nhds Lminus))\n    (htop : Tendsto (fun t : ℝ => ∫ x in 0..t, f x) atTop (nhds Lplus)) :\n    Tendsto (fun p : ℝ × ℝ => ∫ x in p.1..p.2, f x) (Filter.atBot ×ˢ Filter.atTop)\n      (nhds (Lplus - Lminus))",
+      "natural_language_context": "Helper: base limits at `±∞` yield the two-variable limit.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2be3e49dc752027f577a518b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_iterated_limits_symm",
+      "kind": "theorem",
+      "line": 1201,
+      "original_header": "theorem improperIntegral_iterated_limits_symm {f : ℝ → ℝ}\n    (hInt : ∀ a b : ℝ, MeasureTheory.IntegrableOn f (Set.Icc a b)) :\n    ((∃ g l,\n        (∀ a, Tendsto (fun b : ℝ => ∫ x in a..b, f x) atTop (nhds (g a))) ∧\n        Tendsto g atBot (nhds l)) ↔\n      (∃ h l,\n        (∀ b, Tendsto (fun a : ℝ => ∫ x in a..b, f x) atBot (nhds (h b))) ∧\n        Tendsto h atTop (nhds l)))\n    ∧\n      (∀ g h l₁ l₂,\n        (∀ a, Tendsto (fun b : ℝ => ∫ x in a..b, f x) atTop (nhds (g a))) →\n        Tendsto g atBot (nhds l₁) →\n        (∀ b, Tendsto (fun a : ℝ => ∫ x in a..b, f x) atBot (nhds (h b))) →\n        Tendsto h atTop (nhds l₂) →\n        l₁ = l₂)\n    ∧\n      ((∃ g l,\n        (∀ a, Tendsto (fun b : ℝ => ∫ x in a..b, f x) atTop (nhds (g a))) ∧\n        Tendsto g atBot (nhds l)) →\n        ∃ l,\n          ImproperIntegralRealLine f l ∧\n            Tendsto (fun a : ℝ => ∫ x in (-a)..a, f x) atTop (nhds l))",
+      "natural_language_context": "Proposition 5.5.10. If `f : ℝ → ℝ` is Riemann integrable on every bounded\ninterval `[a, b]`, then the iterated limits\n`lim_{a → -∞} lim_{b → ∞} ∫_{a}^{b} f` and\n`lim_{b → ∞} lim_{a → -∞} ∫_{a}^{b} f` converge together and have the same\nvalue. If either iterated limit exists, then the improper integral over the\nwhole line converges to the same value and agrees with the limit of the\nsymmetric integrals `∫_{-a}^{a} f` as `a → ∞`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-152c2bb67b9d114747a4bd65",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_sign_diverges_but_symmetric_zero",
+      "kind": "theorem",
+      "line": 1412,
+      "original_header": "theorem improperIntegral_sign_diverges_but_symmetric_zero :\n    (∀ a : ℝ, a < 0 →\n      ¬ ImproperIntegralAtTopConverges (fun x : ℝ => if x = 0 then 0 else x / |x|) a) ∧\n      Tendsto (fun a : ℝ => ∫ x in (-a)..a, (if x = 0 then 0 else x / |x|)) atTop (nhds 0)",
+      "natural_language_context": "Example 5.5.11. For the function `f(x) = x / |x|` with `f(0) = 0`,\nintegrable on every bounded interval, the improper integral over the whole\nline does not converge because for any fixed `a < 0` the limit\n`lim_{b → ∞} ∫_{a}^{b} f` diverges. However, the symmetric partial integrals\n`∫_{-a}^{a} f` are all zero for `a > 0`, so\n`lim_{a → ∞} ∫_{-a}^{a} f = 0`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-473439f6e803d2f7218fdb7d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "sinc",
+      "kind": "def",
+      "line": 1538,
+      "original_header": "noncomputable def sinc (x : ℝ) : ℝ",
+      "natural_language_context": "Example 5.5.12. The sinc function is defined by\n`sinc x = sin x / x` for `x ≠ 0` and `sinc 0 = 1`. Its improper integral over\nthe whole real line converges to `π`, while the improper integral of its\nabsolute value diverges.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-869fc2d437b58b4c936d00fa",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "sinc_tail_bound",
+      "kind": "lemma",
+      "line": 1541,
+      "original_header": "lemma sinc_tail_bound {s t : ℝ} (hs : (1 : ℝ) ≤ s) (hst : s ≤ t) :\n    |∫ x in s..t, _root_.sinc x| ≤ 3 / s",
+      "natural_language_context": "Tail bound for the sinc primitive on positive intervals.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d8195a6e3df7195f8633a09",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "sinc_primitive_tendsto_atTop_exists",
+      "kind": "lemma",
+      "line": 1667,
+      "original_header": "lemma sinc_primitive_tendsto_atTop_exists :\n    ∃ L : ℝ, Tendsto (fun t : ℝ => ∫ x in (0 : ℝ)..t, _root_.sinc x) atTop (nhds L)",
+      "natural_language_context": "The primitive `t ↦ ∫_0^t sinc` has a finite limit at `+∞`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-92e815409c30af52eb3718ec",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "sinc_eq_integral_cos_mul",
+      "kind": "lemma",
+      "line": 1720,
+      "original_header": "lemma sinc_eq_integral_cos_mul (x : ℝ) :\n    _root_.sinc x = ∫ t in (0 : ℝ)..1, Real.cos (t * x)",
+      "natural_language_context": "Integral representation `sinc x = ∫_0^1 cos (t x) dt`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a825ab69cac74044b71941b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "muA",
+      "kind": "def",
+      "line": 1738,
+      "original_header": "noncomputable def muA (a : ℝ) : MeasureTheory.Measure ℝ",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f6a0c5a656e547ebdf991a8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "charFun_muA",
+      "kind": "lemma",
+      "line": 1742,
+      "original_header": "lemma charFun_muA (a t : ℝ) (ha : 0 < a) :\n    MeasureTheory.charFun (muA a) t = (1 : ℂ) / (a - t * Complex.I)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fce6cb84f6be34a73903378d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "damped_sinc_integral_eq_arctan",
+      "kind": "lemma",
+      "line": 1786,
+      "original_header": "lemma damped_sinc_integral_eq_arctan (a : ℝ) (ha : 0 < a) :\n    (∫ x in Set.Ioi (0 : ℝ), Real.exp (-a * x) * Real.sinc x) = Real.arctan (a⁻¹)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-761c46554d06412f0abed908",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integrableOn_exp_mul_comp_of_tendsto",
+      "kind": "lemma",
+      "line": 1917,
+      "original_header": "lemma integrableOn_exp_mul_comp_of_tendsto\n    (F : ℝ → ℝ) (hFcont : Continuous F) {L : ℝ} (hL : Tendsto F atTop (nhds L))\n    (a : ℝ) (ha : 0 ≤ a) :\n    MeasureTheory.IntegrableOn (fun x : ℝ => Real.exp (-x) * F (a * x)) (Set.Ioi (0 : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9fbf468c2579aaf78313aa99",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "abel_weighted_tendsto_of_tendsto",
+      "kind": "lemma",
+      "line": 1968,
+      "original_header": "lemma abel_weighted_tendsto_of_tendsto (F : ℝ → ℝ) (L : ℝ)\n    (hFcont : Continuous F) (hL : Tendsto F atTop (nhds L)) :\n    Tendsto (fun n : ℕ => ∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))\n      atTop (nhds L)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ff1448b9b336b27d6163dec3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "weighted_primitive_eval",
+      "kind": "lemma",
+      "line": 2055,
+      "original_header": "lemma weighted_primitive_eval\n    (F : ℝ → ℝ) (hF0 : F 0 = 0)\n    (hFderiv : ∀ x : ℝ, HasDerivAt F (Real.sinc x) x)\n    {L : ℝ} (hL : Tendsto F atTop (nhds L)) (n : ℕ) :\n    (∫ x in Set.Ioi (0 : ℝ), Real.exp (-x) * F (((n : ℝ) + 1) * x))\n      = Real.arctan ((n : ℝ) + 1)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4f9ecc7308555766e577bc0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "improperIntegral_sinc_conditional",
+      "kind": "theorem",
+      "line": 2216,
+      "original_header": "theorem improperIntegral_sinc_conditional :\n    ImproperIntegralRealLine _root_.sinc Real.pi ∧\n      ¬ ∃ l : ℝ, ImproperIntegralRealLine (fun x : ℝ => |_root_.sinc x|) l",
+      "natural_language_context": "Example 5.5.12. The improper integral of the sinc function over the real\nline converges and equals `π`, but the integral of its absolute value diverges,\nso the convergence is not absolute.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b04b7776b450e9d7bf356efb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "integral_test_for_series",
+      "kind": "theorem",
+      "line": 2562,
+      "original_header": "theorem integral_test_for_series {f : ℝ → ℝ} {k : ℕ}\n    (hmono : AntitoneOn f (Set.Ici (k : ℝ)))\n    (hpos : ∀ x, (k : ℝ) ≤ x → 0 ≤ f x)\n    (hInt : ∀ c, MeasureTheory.IntegrableOn f (Set.Icc (k : ℝ) c)) :\n    (Summable (fun n : ℕ => f (n + k)) ↔ ImproperIntegralAtTopConverges f k) ∧\n      (∀ {l}, ImproperIntegralAtTop f k l →\n        Summable (fun n : ℕ => f (n + k)) →\n          l ≤ tsum (fun n : ℕ => f (n + k)) ∧\n            tsum (fun n : ℕ => f (n + k)) ≤ f k + l)",
+      "natural_language_context": "Proposition 5.5.13 (integral test for series). If `f : [k, ∞) → ℝ` is\nnonnegative and decreasing for some integer `k`, then the series\n`∑_{n = k}^{∞} f n` converges if and only if the improper integral `∫ k^∞ f`\nconverges. In the convergent case,\n`∫ k^∞ f ≤ ∑_{n = k}^{∞} f n ≤ f k + ∫ k^∞ f`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-39832ee5d46ed438bf7ea39a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "sum_range_sub_telescope",
+      "kind": "lemma",
+      "line": 2748,
+      "original_header": "lemma sum_range_sub_telescope (u : ℕ → ℝ) :\n    ∀ N, (Finset.sum (Finset.range N) fun n => u n - u (n + 1)) = u 0 - u N",
+      "natural_language_context": "Telescoping sum for successive differences.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9eb232487342882b40a51f63",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "inv_sq_ge_sub_inv_succ",
+      "kind": "lemma",
+      "line": 2766,
+      "original_header": "lemma inv_sq_ge_sub_inv_succ {m : ℕ} (hm : 1 ≤ m) :\n    (1 : ℝ) / (m : ℝ) ^ 2 ≥ 1 / (m : ℝ) - 1 / (m.succ : ℝ)",
+      "natural_language_context": "For `m ≥ 1`, the term `1 / m^2` dominates the telescoping difference\n`1 / m - 1 / (m + 1)`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85aa4050cca1e9ea4d47e058",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "inv_sq_succ_le_sub_inv",
+      "kind": "lemma",
+      "line": 2796,
+      "original_header": "lemma inv_sq_succ_le_sub_inv {m : ℕ} (hm : 1 ≤ m) :\n    (1 : ℝ) / (m.succ : ℝ) ^ 2 ≤ 1 / (m : ℝ) - 1 / (m.succ : ℝ)",
+      "natural_language_context": "For `m ≥ 1`, the next term `1 / (m + 1)^2` is bounded above by the same\ntelescoping difference `1 / m - 1 / (m + 1)`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d9b9bb79bc0b28daa242817c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "tail_bounds_one_div_nat_sq",
+      "kind": "lemma",
+      "line": 2828,
+      "original_header": "lemma tail_bounds_one_div_nat_sq {k : ℕ} (hk : 1 ≤ k) :\n    1 / (k : ℝ) ≤ tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) ∧\n      tsum (fun n : ℕ => (1 : ℝ) / ((n + k : ℕ) : ℝ) ^ 2) ≤\n        1 / (k : ℝ) ^ 2 + 1 / (k : ℝ)",
+      "natural_language_context": "",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-43c90160d2f0153f1ae008b4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "series_one_div_nat_sq_bounds",
+      "kind": "theorem",
+      "line": 2933,
+      "original_header": "theorem series_one_div_nat_sq_bounds {k : ℕ} (hk : 1 ≤ k) :\n    Summable (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ∧\n      ((Finset.sum (Finset.range (k - 1))\n            (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) + 1 / (k : ℝ) ≤\n        tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2)) ∧\n      (tsum (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) ≤\n        Finset.sum (Finset.range (k - 1))\n    (fun n : ℕ => (1 : ℝ) / (n.succ : ℝ) ^ 2) + 1 / (k : ℝ) +\n          1 / ((k : ℝ) ^ 2)))",
+      "natural_language_context": "Example 5.5.14. Using the integral test with `f x = 1 / x^2` gives explicit\nbounds on the Basel series. For any integer `k ≥ 1`,\n`∑_{n=1}^{k-1} 1 / n^2 + 1 / k ≤ ∑_{n=1}^{∞} 1 / n^2 ≤\n∑_{n=1}^{k-1} 1 / n^2 + 1 / k + 1 / k^2`. Numerically, taking `k = 10`\nshows the sum lies between `1.6397…` and `1.6497…`, while the exact value is\n`π^2 / 6 ≈ 1.6449…`.",
+      "source_sha256": "13e6982f70e5f8eda666c11451dd09a5af33f51e9bbbe59a51c5c9c744e8b624",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

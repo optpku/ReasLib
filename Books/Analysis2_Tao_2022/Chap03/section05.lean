@@ -1,6 +1,8 @@
 module
-
 public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Tactic
 
 @[expose] public section

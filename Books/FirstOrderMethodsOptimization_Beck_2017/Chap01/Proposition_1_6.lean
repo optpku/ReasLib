@@ -1,9 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.Data.Real.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open scoped Matrix
 
+@[expose] public section
 section
 
 variable {m n k : ℕ}
@@ -53,4 +58,5 @@ theorem exists_matrix_trace_representation
         simp [Matrix.trace, Matrix.mul_apply]]
       rw [Finset.sum_comm]
 
+end
 end

@@ -1,0 +1,538 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+  "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+  "units": [
+    {
+      "item_key": "C-9410b758d8245051e100745a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "TopologicalSpacePair",
+      "kind": "abbrev",
+      "line": 13,
+      "original_header": "abbrev TopologicalSpacePair : Type (u + 1)",
+      "natural_language_context": "Definition 2.12: A topological space is a pair `(X, O)` consisting of a set `X` and a collection\n`O` subset `2^X` such that (1) the empty set and `X` are in `O`, (2) finite intersections of members of\n`O` are in `O`, and (3) arbitrary unions of members of `O` are in `O`; the members of `O` are\ncalled open sets and `O` is called a topology on `X`. In Lean we bundle this as a type equipped with a\n`TopologicalSpace` structure.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-05df22841ca8d920c828e775",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsNeighborhood",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def IsNeighborhood {X : Type u} [TopologicalSpace X] (x : X) (U : Set X) : Prop",
+      "natural_language_context": "Definition 2.13: A set `U ⊆ X` is a neighborhood of `x` in a topological space if `U` is open\nand `x ∈ U`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0e5fa14c6b705da84b85344",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "TopologicalConvergesFrom",
+      "kind": "def",
+      "line": 25,
+      "original_header": "def TopologicalConvergesFrom {X : Type u} [TopologicalSpace X] (m : ℤ) (xseq : ℤ → X) (x : X) :\n    Prop",
+      "natural_language_context": "Definition 2.14: [Topological convergence] Let `(X, 𝓕)` be a topological space, let `m ∈ ℤ`,\nand let `(x^{(n)})_{n=m}^{∞}` be a sequence in `X`. For `x ∈ X`, the sequence converges to `x` iff\nfor every neighborhood `V` of `x` there exists an integer `N ≥ m` such that `x^{(n)} ∈ V` for all\nintegers `n ≥ N`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5e9e3c28efbef56a54f14076",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsInteriorPointTopological",
+      "kind": "def",
+      "line": 35,
+      "original_header": "def IsInteriorPointTopological {X : Type u} [TopologicalSpace X] (E : Set X) (x0 : X) : Prop",
+      "natural_language_context": "Definition 2.15: [Interior point, exterior point, boundary point] Let `(X, 𝓕)` be a\ntopological space, let `E ⊆ X`, and let `x0 ∈ X`. (1) `x0` is an interior point of `E` iff there\nexists a neighborhood `V` of `x0` with `V ⊆ E`. (2) `x0` is an exterior point of `E` iff there\nexists a neighborhood `V` of `x0` with `V ∩ E = ∅`. (3) `x0` is a boundary point of `E` iff it is\nneither interior nor exterior; equivalently, for every neighborhood `V` of `x0`, both `V ∩ E ≠ ∅`\nand `V ∩ (X \\ E) ≠ ∅`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c68adcb334b29c5c0accabbe",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsExteriorPointTopological",
+      "kind": "def",
+      "line": 39,
+      "original_header": "def IsExteriorPointTopological {X : Type u} [TopologicalSpace X] (E : Set X) (x0 : X) : Prop",
+      "natural_language_context": "A point is an exterior point of `E` if some neighborhood of it misses `E`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73392db775222a68c2186e58",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsBoundaryPointTopological",
+      "kind": "def",
+      "line": 43,
+      "original_header": "def IsBoundaryPointTopological {X : Type u} [TopologicalSpace X] (E : Set X) (x0 : X) : Prop",
+      "natural_language_context": "A point is a boundary point of `E` if it is neither interior nor exterior.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7ba60368134abbdcd89c4e05",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsAdherentPointTopological",
+      "kind": "def",
+      "line": 48,
+      "original_header": "def IsAdherentPointTopological {X : Type u} [TopologicalSpace X] (E : Set X) (x0 : X) : Prop",
+      "natural_language_context": "A point is adherent to `E` if every neighborhood containing an open neighborhood of it meets `E`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e796e43608a00f07956ef91c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "closureSetTopological",
+      "kind": "def",
+      "line": 55,
+      "original_header": "def closureSetTopological {X : Type u} [TopologicalSpace X] (E : Set X) : Set X",
+      "natural_language_context": "Definition 2.16 (Closure point): Let `(X, 𝓕)` be a topological space and `E ⊆ X`. (1) A point\n`x0 ∈ X` is an adherent point of `E` iff for every neighborhood `V` of `x0` (i.e., `V` contains an\nopen set containing `x0`), one has `V ∩ E ≠ ∅`. (2) The closure `\\overline{E}` is the set of all\nadherent points of `E`: `\\overline{E} = {x ∈ X : for every neighborhood V of x, V ∩ E ≠ ∅}`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-38c4a30e40bc972a47a1d428",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsClosedTopological",
+      "kind": "abbrev",
+      "line": 60,
+      "original_header": "abbrev IsClosedTopological {X : Type u} [TopologicalSpace X] (K : Set X) : Prop",
+      "natural_language_context": "Definition 2.17: Let `(X, 𝓕)` be a topological space and `K ⊆ X`. The set `K` is closed iff\nits complement `X \\ K` is open (i.e. `X \\ K ∈ 𝓕`).",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-08b0183692ca2850424dcfc0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "relativeTopology",
+      "kind": "def",
+      "line": 66,
+      "original_header": "def relativeTopology {X : Type u} [TopologicalSpace X] (Y : Set X) : Set (Set X)",
+      "natural_language_context": "Definition 2.18: [Relative topology] Let `(X, 𝓕)` be a topological space and `Y ⊆ X`. Define\n`𝓕_Y := {V ∩ Y : V ∈ 𝓕}`; this collection is the relative (subspace) topology on `Y`, and the\npair `(Y, 𝓕_Y)` is a topological subspace of `(X, 𝓕)`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e362798d664ef7a80ae4c041",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsContinuousAtTopological",
+      "kind": "def",
+      "line": 73,
+      "original_header": "def IsContinuousAtTopological {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]\n    (f : X → Y) (x0 : X) : Prop",
+      "natural_language_context": "Definition 2.19: (Continuous functions) Let `(X, 𝓕_X)` and `(Y, 𝓕_Y)` be topological spaces\nand let `f : X → Y`. For `x0 ∈ X`, the function `f` is continuous at `x0` iff for every\nneighborhood `V` of `f x0` there exists a neighborhood `U` of `x0` such that `f '' U ⊆ V`.\nThe function `f` is continuous iff it is continuous at every point `x ∈ X`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fc2607c176ecb7f00b086167",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsContinuousTopological",
+      "kind": "def",
+      "line": 78,
+      "original_header": "def IsContinuousTopological {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]\n    (f : X → Y) : Prop",
+      "natural_language_context": "A function is continuous if it is continuous at every point.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d0439982569047f632507281",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsCompactTopological",
+      "kind": "abbrev",
+      "line": 85,
+      "original_header": "abbrev IsCompactTopological {X : Type u} [TopologicalSpace X] (Y : Set X) : Prop",
+      "natural_language_context": "Definition 2.20: (1) A topological space is compact if every open cover has a finite subcover.\n(2) A subset `Y ⊆ X` is compact if the subspace topology on `Y` is compact; in Lean we use\n`IsCompact Y`, and the space is compact iff `IsCompact (Set.univ : Set X)`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-37a98176a9c2e2d1902a7fa9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsCompactSpaceTopological",
+      "kind": "abbrev",
+      "line": 89,
+      "original_header": "abbrev IsCompactSpaceTopological {X : Type u} [TopologicalSpace X] : Prop",
+      "natural_language_context": "A topological space is compact if its underlying set is compact.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae62049d578e574f4c375fa6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsHausdorffTopological",
+      "kind": "abbrev",
+      "line": 94,
+      "original_header": "abbrev IsHausdorffTopological (X : Type u) [TopologicalSpace X] : Prop",
+      "natural_language_context": "Definition 2.22 (Hausdorff topological space): A topological space is Hausdorff if for any\ndistinct points `x, y` there exist neighborhoods `V` of `x` and `W` of `y` with `V ∩ W = ∅`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-877495f18b040b40266c4b68",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "orderTopology",
+      "kind": "abbrev",
+      "line": 101,
+      "original_header": "abbrev orderTopology (X : Type u) [LinearOrder X] : TopologicalSpace X",
+      "natural_language_context": "Definition 2.23: [Order topology] Let `(X, ≤)` be a totally ordered set. A set `V ⊆ X` is open\nif for every `x ∈ V` there exists a set `I` with `x ∈ I ⊆ V`, where `I` is an interval\n`{y : X | a < y ∧ y < b}`, a ray `{y : X | a < y}` or `{y : X | y < b}`, or the whole space `X`;\nthe collection of such open sets defines the order topology on `X`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d47918e832d7e1506d8d9d23",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "cofiniteTopology",
+      "kind": "abbrev",
+      "line": 108,
+      "original_header": "abbrev cofiniteTopology (X : Type u) : TopologicalSpace X",
+      "natural_language_context": "Definition 2.24 (Cofinite topology): Let `X` be a set and define\n`𝓕 := {E ⊆ X | E = ∅ or X \\ E` is finite}. The pair `(X, 𝓕)` is called the cofinite topology on\n`X`. In Lean this is the `TopologicalSpace` structure induced by the `CofiniteTopology` type\nsynonym.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6093996c13f760293538eae8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsCocountableOpen",
+      "kind": "def",
+      "line": 112,
+      "original_header": "def IsCocountableOpen (X : Type u) (E : Set X) : Prop",
+      "natural_language_context": "A set is cocountable-open if it is empty or its complement is countable.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f5362bb764e78b979803338",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "cocountable_isOpen_univ",
+      "kind": "lemma",
+      "line": 116,
+      "original_header": "lemma cocountable_isOpen_univ (X : Type u) : IsCocountableOpen X (Set.univ : Set X)",
+      "natural_language_context": "The whole space is cocountable-open.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "promote",
+          "final_name": "IsCocountableOpen",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "IsCocountableOpen"
+        },
+        {
+          "action": "promote",
+          "final_name": "cocountable_isOpen_univ",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "cocountable_isOpen_univ"
+        },
+        {
+          "action": "promote",
+          "final_name": "cocountable_isOpen_inter",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "cocountable_isOpen_inter"
+        },
+        {
+          "action": "promote",
+          "final_name": "cocountable_isOpen_sUnion",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "cocountable_isOpen_sUnion"
+        },
+        {
+          "action": "promote",
+          "final_name": "cocountableTopology",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "cocountableTopology"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-762e90e509b2036d1cdbfb93",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "cocountable_isOpen_inter",
+      "kind": "lemma",
+      "line": 121,
+      "original_header": "lemma cocountable_isOpen_inter (X : Type u) (s t : Set X) :\n    IsCocountableOpen X s → IsCocountableOpen X t → IsCocountableOpen X (s ∩ t)",
+      "natural_language_context": "Intersections of cocountable-open sets are cocountable-open.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "cocountable_isOpen_inter",
+          "owner_file": "ReasLib/Topology/Cocountable.lean",
+          "source_name": "cocountable_isOpen_inter"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fdf86c38ac68394029055976",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "cocountable_isOpen_sUnion",
+      "kind": "lemma",
+      "line": 134,
+      "original_header": "lemma cocountable_isOpen_sUnion (X : Type u) (S : Set (Set X)) :\n    (∀ t ∈ S, IsCocountableOpen X t) → IsCocountableOpen X (⋃₀ S)",
+      "natural_language_context": "Arbitrary unions of cocountable-open sets are cocountable-open.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6d386c56596991db60a0e99",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "cocountableTopology",
+      "kind": "def",
+      "line": 166,
+      "original_header": "@[reducible] def cocountableTopology (X : Type u) : TopologicalSpace X",
+      "natural_language_context": "Definition 2.25 (Cocountable topology): Let `X` be a set. Define\n`𝓕 := {E ⊆ X | E = ∅ or X \\ E is at most countable}`. The pair `(X, 𝓕)` is called the\ncocountable topology on `X`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-47d3ae28e328717ebee2dfa1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "metric_ball_isNeighborhood",
+      "kind": "theorem",
+      "line": 174,
+      "original_header": "theorem metric_ball_isNeighborhood {X : Type u} [MetricSpace X] (x : X) {r : ℝ} (hr : 0 < r) :\n    IsNeighborhood x (Metric.ball x r)",
+      "natural_language_context": "Proposition 2.23: In a metric space, the open ball `Metric.ball x r` with `r > 0` is a\nneighborhood of `x`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5236376cf15ef4f34ed6ce44",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot",
+      "kind": "theorem",
+      "line": 184,
+      "original_header": "theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot\n    (x : ℕ → ℝ) :\n    (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊤ : EReal)) ↔\n        Filter.liminf (fun n => (x n : EReal)) Filter.atTop = (⊤ : EReal)) ∧\n      (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊥ : EReal)) ↔\n        Filter.limsup (fun n => (x n : EReal)) Filter.atTop = (⊥ : EReal))",
+      "natural_language_context": "Proposition 2.24: Let `(x_n)` be a sequence in `ℝ`, viewed in the extended real line `EReal`.\nThen `x_n → +∞` iff `liminf_{n→∞} x_n = +∞`. Similarly, `x_n → -∞` iff\n`limsup_{n→∞} x_n = -∞`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d45be3eede70c40b6278595",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "exists_topology_only_empty_univ",
+      "kind": "theorem",
+      "line": 212,
+      "original_header": "theorem exists_topology_only_empty_univ (X : Type u) :\n    ∃ T : TopologicalSpace X, ∀ U : Set X, @IsOpen X T U ↔ U = ∅ ∨ U = Set.univ",
+      "natural_language_context": "Proposition 2.25: Let `X` be a set and define `𝓕 := {∅, X}`. Then `(X, 𝓕)` is a topology on\n`X`, i.e. there is a topological structure whose open sets are exactly `∅` and `Set.univ`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3122d1ed9211656292f07a18",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+      "chapter": "Chap02",
+      "source_name": "IsFirstCountableTopological",
+      "kind": "abbrev",
+      "line": 222,
+      "original_header": "abbrev IsFirstCountableTopological (X : Type u) [TopologicalSpace X] : Prop",
+      "natural_language_context": "Definition 2.26: [First countable topological space] A topological space `(X, F)` is first\ncountable if for every `x in X` there exists a countable collection of neighborhoods\n`V_1, V_2, ...` of `x` such that every neighborhood of `x` contains at least one `V_n`. In Lean\nthis is the predicate `FirstCountableTopology`.",
+      "source_sha256": "20c90c7e2c137965d0e48e9f2c2978a2321bb1a44e04d2c27dd3a02b690ab762",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

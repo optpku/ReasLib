@@ -2,6 +2,11 @@ module
 
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 
 @[expose] public section
 

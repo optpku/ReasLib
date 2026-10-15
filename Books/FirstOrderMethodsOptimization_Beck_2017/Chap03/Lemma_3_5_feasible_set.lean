@@ -1,6 +1,10 @@
-import Mathlib.Data.Real.Basic
+module
+
+public import Mathlib.Data.Real.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 

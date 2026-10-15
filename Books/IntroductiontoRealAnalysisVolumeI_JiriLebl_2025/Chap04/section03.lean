@@ -1,5 +1,6 @@
 module
 
+
 public import Mathlib.Analysis.Calculus.Taylor
 public import Mathlib.Analysis.Calculus.DerivativeTest
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
@@ -21,7 +22,7 @@ noncomputable def taylorPolynomial (f : ℝ → ℝ) (x0 : ℝ) (n : ℕ) :
     Polynomial.C ((iteratedDeriv k f x0) / (Nat.factorial k)) *
       (Polynomial.X - Polynomial.C x0) ^ k
 
-/- On an interior point of `Icc x₀ x`, within-iterated derivatives agree with ordinary ones. -/
+/- iteratedDerivWithin_eq_iteratedDeriv_Icc. On an interior point of `Icc x₀ x`, within-iterated derivatives agree with ordinary ones. -/
 #check (iteratedDerivWithin_eq_iteratedDeriv_Icc : ∀ {f : ℝ → ℝ} {x0 x c : ℝ} {k n : ℕ}, x0 < x → c ∈ Set.Ioo x0 x → ContDiffOn ℝ (n + 1) f (Set.Icc x0 x) → k ≤ n + 1 → iteratedDerivWithin k f (Set.Icc x0 x) c = iteratedDeriv k f c)
 
 /-- Identify `taylorWithinEval` on an interval with the explicit Taylor polynomial. -/

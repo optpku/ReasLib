@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Module.LinearMap.Defs
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -38,5 +43,7 @@ theorem isLinearMap_iff_map_linear_combination :
       simpa using hf x y (1 : ℝ) (1 : ℝ)
     · intro α x
       simpa using hf x (0 : E) α (0 : ℝ)
+
+end
 
 end

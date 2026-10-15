@@ -1,0 +1,944 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+  "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+  "units": [
+    {
+      "item_key": "C-48079efa3c1028b6725aaca1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "RelativeMaxOn",
+      "kind": "def",
+      "line": 12,
+      "original_header": "def RelativeMaxOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop",
+      "natural_language_context": "Definition 4.2.1: A function `f : S → ℝ` has a relative maximum at `c ∈ S`\nif some `δ > 0` satisfies `f x ≤ f c` whenever `x ∈ S` and `|x - c| < δ`.\nThe notion of relative minimum reverses the inequality.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5f41b7ed3aee384a947584c7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "RelativeMinOn",
+      "kind": "def",
+      "line": 15,
+      "original_header": "def RelativeMinOn (S : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-00d494bc53c116b0eb0b15b1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "relativeMaxOn_iff_isLocalMaxOn",
+      "kind": "lemma",
+      "line": 20,
+      "original_header": "lemma relativeMaxOn_iff_isLocalMaxOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :\n    RelativeMaxOn S f c ↔ IsLocalMaxOn f S c",
+      "natural_language_context": "The relative maximum defined via punctured-`δ` neighborhoods matches\n`IsLocalMaxOn` from mathlib.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RelativeMaxOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "relativeMaxOn_iff_isLocalMaxOn"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ab9e1814a7714a05758e3dd",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "relativeMinOn_iff_isLocalMinOn",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma relativeMinOn_iff_isLocalMinOn {S : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :\n    RelativeMinOn S f c ↔ IsLocalMinOn f S c",
+      "natural_language_context": "The relative minimum defined via punctured-`δ` neighborhoods matches\n`IsLocalMinOn` from mathlib.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RelativeMinOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "relativeMinOn_iff_isLocalMinOn"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-01e897b74cb83945ddee2888",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_eq_zero_of_relative_extremum",
+      "kind": "lemma",
+      "line": 72,
+      "original_header": "lemma deriv_eq_zero_of_relative_extremum\n    {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)\n    (hf : DifferentiableAt ℝ f c)\n    (hExt : RelativeMaxOn (Set.Ioo a b) f c ∨ RelativeMinOn (Set.Ioo a b) f c) :\n    deriv f c = 0",
+      "natural_language_context": "Lemma 4.2.2: If `f : (a, b) → ℝ` is differentiable at `c ∈ (a, b)`\nand has a relative minimum or maximum at `c`, then `deriv f c = 0`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "deriv_eq_zero_of_relative_extremum"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RelativeMaxOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RelativeMinOn"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fb494f2503fd8f598bbb062c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "rolle",
+      "kind": "theorem",
+      "line": 98,
+      "original_header": "theorem rolle\n    {f : ℝ → ℝ} {a b : ℝ} (h₁ : a < b)\n    (hcont : ContinuousOn f (Set.Icc a b))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))\n    (hend : f a = f b) :\n    ∃ c ∈ Set.Ioo a b, deriv f c = 0",
+      "natural_language_context": "Theorem 4.2.3 (Rolle): If `f : [a, b] → ℝ` is continuous on the closed\ninterval, differentiable on the open interval, and satisfies `f a = f b`,\nthen there exists some `c ∈ (a, b)` with `deriv f c = 0`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6922be26ea10111c7e28bcc4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "mean_value_theorem",
+      "kind": "theorem",
+      "line": 197,
+      "original_header": "theorem mean_value_theorem\n    {f : ℝ → ℝ} {a b : ℝ} (h₁ : a < b)\n    (hcont : ContinuousOn f (Set.Icc a b))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo a b)) :\n    ∃ c ∈ Set.Ioo a b, f b - f a = deriv f c * (b - a)",
+      "natural_language_context": "Theorem 4.2.4 (Mean value theorem): If `f : [a, b] → ℝ` is continuous on\nthe closed interval and differentiable on the open interval, then some\n`c ∈ (a, b)` satisfies `f b - f a = deriv f c * (b - a)`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6aeac99163435e41d55cd1c1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "cauchy_mean_value_theorem",
+      "kind": "theorem",
+      "line": 261,
+      "original_header": "theorem cauchy_mean_value_theorem\n    {f φ : ℝ → ℝ} {a b : ℝ} (hab : a < b)\n    (hcont_f : ContinuousOn f (Set.Icc a b))\n    (hcont_φ : ContinuousOn φ (Set.Icc a b))\n    (hdiff_f : DifferentiableOn ℝ f (Set.Ioo a b))\n    (hdiff_φ : DifferentiableOn ℝ φ (Set.Ioo a b)) :\n    ∃ c ∈ Set.Ioo a b,\n      (f b - f a) * deriv φ c = deriv f c * (φ b - φ a)",
+      "natural_language_context": "Theorem 4.2.5 (Cauchy's mean value theorem): If `f, φ : [a, b] → ℝ` are\ncontinuous on the closed interval and differentiable on the open interval,\nthen some `c ∈ (a, b)` satisfies\n`(f b - f a) * deriv φ c = deriv f c * (φ b - φ a)`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-186c7f26c8b9b1b82ad7bc8d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_zero_on_interval_const",
+      "kind": "lemma",
+      "line": 324,
+      "original_header": "lemma deriv_zero_on_interval_const {I : Set ℝ} (hI : Set.OrdConnected I) {f : ℝ → ℝ}\n    (hdiff : DifferentiableOn ℝ f I) (hderiv : ∀ x ∈ I, deriv f x = 0) :\n    ∀ {x y}, x ∈ I → y ∈ I → f x = f y",
+      "natural_language_context": "Proposition 4.2.6: If `I` is an interval and `f : I → ℝ` is differentiable\nwith `deriv f x = 0` for every `x ∈ I`, then `f` is constant on `I`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ed6cc7f92d3301d38292044",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "increasingOn_iff_deriv_nonneg",
+      "kind": "lemma",
+      "line": 351,
+      "original_header": "lemma increasingOn_iff_deriv_nonneg {I : Set ℝ} (hI : Set.OrdConnected I)\n    (hInt : (interior I).Nonempty) {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I) :\n    (MonotoneOn f I ↔ ∀ x ∈ I, 0 ≤ deriv f x)",
+      "natural_language_context": "Proposition 4.2.7: For a differentiable real function on a nondegenerate\ninterval, the derivative is nonnegative everywhere exactly when the function is\nincreasing, and nonpositive everywhere exactly when the function is decreasing.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a0a6f0c34d622786b4d581c8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "decreasingOn_iff_deriv_nonpos",
+      "kind": "lemma",
+      "line": 376,
+      "original_header": "lemma decreasingOn_iff_deriv_nonpos {I : Set ℝ} (hI : Set.OrdConnected I)\n    (hInt : (interior I).Nonempty) {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I) :\n    (AntitoneOn f I ↔ ∀ x ∈ I, deriv f x ≤ 0)",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ab0f92a743ac32b7811ba15e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "strictMonoOn_of_deriv_pos'",
+      "kind": "lemma",
+      "line": 404,
+      "original_header": "lemma strictMonoOn_of_deriv_pos' {I : Set ℝ} (hI : Set.OrdConnected I)\n    {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I)\n    (hpos : ∀ x ∈ I, 0 < deriv f x) :\n    StrictMonoOn f I",
+      "natural_language_context": "Proposition 4.2.8:\n* (i) If `I` is an interval and `f : I → ℝ` is differentiable with\n  `deriv f x > 0` for every `x ∈ I`, then `f` is strictly increasing.\n* (ii) If `I` is an interval and `f : I → ℝ` is differentiable with\n  `deriv f x < 0` for every `x ∈ I`, then `f` is strictly decreasing.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e2d2ebc8134a6c5c912bc9a0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "strictAntiOn_of_deriv_neg'",
+      "kind": "lemma",
+      "line": 413,
+      "original_header": "lemma strictAntiOn_of_deriv_neg' {I : Set ℝ} (hI : Set.OrdConnected I)\n    {f : ℝ → ℝ} (hdiff : DifferentiableOn ℝ f I)\n    (hneg : ∀ x ∈ I, deriv f x < 0) :\n    StrictAntiOn f I",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f35494b293f48271bae535b6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "mvt_le_of_deriv_nonpos",
+      "kind": "lemma",
+      "line": 422,
+      "original_header": "lemma mvt_le_of_deriv_nonpos {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)\n    (hcont : ContinuousOn f (Set.Icc x y))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo x y))\n    (hderiv : ∀ z ∈ Set.Ioo x y, deriv f z ≤ 0) :\n    f y ≤ f x",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e3b45a3119e553928edea14a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "mvt_ge_of_deriv_nonneg",
+      "kind": "lemma",
+      "line": 436,
+      "original_header": "lemma mvt_ge_of_deriv_nonneg {f : ℝ → ℝ} {x y : ℝ} (hxy : x < y)\n    (hcont : ContinuousOn f (Set.Icc x y))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo x y))\n    (hderiv : ∀ z ∈ Set.Ioo x y, 0 ≤ deriv f z) :\n    f x ≤ f y",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-55d77fa77ca90fb5c76bdd1e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "absMinOf_deriv_nonpos_left_nonneg_right",
+      "kind": "theorem",
+      "line": 456,
+      "original_header": "theorem absMinOf_deriv_nonpos_left_nonneg_right\n    {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)\n    (hcont : ContinuousOn f (Set.Ioo a b))\n    (hdiff₁ : DifferentiableOn ℝ f (Set.Ioo a c))\n    (hdiff₂ : DifferentiableOn ℝ f (Set.Ioo c b))\n    (hle : ∀ x ∈ Set.Ioo a c, deriv f x ≤ 0)\n    (hge : ∀ x ∈ Set.Ioo c b, 0 ≤ deriv f x) :\n    IsMinOn f (Set.Ioo a b) c",
+      "natural_language_context": "Proposition 4.2.9: Let `f : (a, b) → ℝ` be continuous, let `c ∈ (a, b)`,\nand assume `f` is differentiable on `(a, c)` and `(c, b)`.\n* (i) If `deriv f x ≤ 0` for `x ∈ (a, c)` and `deriv f x ≥ 0` for `x ∈ (c, b)`,\nthen `f` has an absolute minimum at `c`.\n* (ii) If `deriv f x ≥ 0` for `x ∈ (a, c)` and `deriv f x ≤ 0` for `x ∈ (c, b)`,\nthen `f` has an absolute maximum at `c`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9ff50cf7a97c53e0eb324f27",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "absMaxOf_deriv_nonneg_left_nonpos_right",
+      "kind": "theorem",
+      "line": 497,
+      "original_header": "theorem absMaxOf_deriv_nonneg_left_nonpos_right\n    {f : ℝ → ℝ} {a b c : ℝ} (hc : c ∈ Set.Ioo a b)\n    (hcont : ContinuousOn f (Set.Ioo a b))\n    (hdiff₁ : DifferentiableOn ℝ f (Set.Ioo a c))\n    (hdiff₂ : DifferentiableOn ℝ f (Set.Ioo c b))\n    (hge : ∀ x ∈ Set.Ioo a c, 0 ≤ deriv f x)\n    (hle : ∀ x ∈ Set.Ioo c b, deriv f x ≤ 0) :\n    IsMaxOn f (Set.Ioo a b) c",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0cdd24d8185b1b474437fce2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_at_left_endpoint_of_tendsto",
+      "kind": "theorem",
+      "line": 543,
+      "original_header": "theorem deriv_at_left_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)\n    (hcont : ContinuousOn f (Set.Icc a b))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))\n    (hlim : Tendsto (fun x => deriv f x) (𝓝[>] a) (𝓝 L)) :\n    DifferentiableWithinAt ℝ f (Set.Icc a b) a ∧\n      derivWithin f (Set.Icc a b) a = L",
+      "natural_language_context": "Proposition 4.2.10:\n* (i) If `f : [a, b) → ℝ` is continuous, differentiable on `(a, b)`, and\n  `lim_{x → a} f' x = L`, then `f` is differentiable at `a` with `deriv f a = L`.\n* (ii) If `f : (a, b] → ℝ` is continuous, differentiable on `(a, b)`, and\n  `lim_{x → b} f' x = L`, then `f` is differentiable at `b` with `deriv f b = L`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73541c80628709705c6c0033",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_at_right_endpoint_of_tendsto",
+      "kind": "theorem",
+      "line": 565,
+      "original_header": "theorem deriv_at_right_endpoint_of_tendsto {f : ℝ → ℝ} {a b L : ℝ} (hab : a < b)\n    (hcont : ContinuousOn f (Set.Icc a b))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))\n    (hlim : Tendsto (fun x => deriv f x) (𝓝[<] b) (𝓝 L)) :\n    DifferentiableWithinAt ℝ f (Set.Icc a b) b ∧\n      derivWithin f (Set.Icc a b) b = L",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aa4b2f80f4d738b56b945a9f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "derivWithin_left_eq_deriv",
+      "kind": "lemma",
+      "line": 589,
+      "original_header": "lemma derivWithin_left_eq_deriv {f : ℝ → ℝ} {a b : ℝ}\n    (hfa : DifferentiableAt ℝ f a) (h₁ : a < b) :\n    derivWithin f (Set.Icc a b) a = deriv f a",
+      "natural_language_context": "The derivative within the closed interval at the left endpoint equals the usual\nderivative when `f` is differentiable there.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-18c52a145522947e3bc7196a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "derivWithin_right_eq_deriv",
+      "kind": "lemma",
+      "line": 602,
+      "original_header": "lemma derivWithin_right_eq_deriv {f : ℝ → ℝ} {a b : ℝ}\n    (hfb : DifferentiableAt ℝ f b) (h₁ : a < b) :\n    derivWithin f (Set.Icc a b) b = deriv f b",
+      "natural_language_context": "The derivative within the closed interval at the right endpoint equals the usual\nderivative when `f` is differentiable there.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbf4c494f51d487b5f87c1b2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "darboux_deriv",
+      "kind": "theorem",
+      "line": 616,
+      "original_header": "theorem darboux_deriv\n    {f : ℝ → ℝ} {a b y : ℝ} (h₁ : a < b)\n    (hdiff : DifferentiableOn ℝ f (Set.Icc a b))\n    (ha : DifferentiableAt ℝ f a) (hb : DifferentiableAt ℝ f b)\n    (hy : (deriv f a < y ∧ y < deriv f b) ∨ (deriv f a > y ∧ y > deriv f b)) :\n    ∃ c ∈ Set.Ioo a b, deriv f c = y",
+      "natural_language_context": "Theorem 4.2.11 (Darboux): If `f : [a, b] → ℝ` is differentiable and `y`\nlies strictly between `deriv f a` and `deriv f b`, then some `c ∈ (a, b)`\nhas `deriv f c = y`.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8730180817f789d01982b305",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscillatorySquared",
+      "kind": "def",
+      "line": 678,
+      "original_header": "noncomputable def oscillatorySquared (x : ℝ) : ℝ",
+      "natural_language_context": "Example 4.2.12: the function `x ↦ (x * sin (1/x))^2` is differentiable on `ℝ`,\nhas derivative `0` at the origin, but its derivative is not continuous there.",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-de9c21166457b9e5cc946689",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscillatorySquared_abs_le_square",
+      "kind": "lemma",
+      "line": 681,
+      "original_header": "lemma oscillatorySquared_abs_le_square (x : ℝ) :\n    |oscillatorySquared x| ≤ x ^ 2",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-312a362acd82892f4e3e037c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_oscillatorySquared_zero",
+      "kind": "lemma",
+      "line": 696,
+      "original_header": "lemma hasDerivAt_oscillatorySquared_zero :\n    HasDerivAt oscillatorySquared 0 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7cecff7c02a2f4701ba22fb8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_oscillatorySquared_of_ne_zero",
+      "kind": "lemma",
+      "line": 726,
+      "original_header": "lemma hasDerivAt_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :\n    HasDerivAt oscillatorySquared\n      (2 * Real.sin x⁻¹ *\n        (x * Real.sin x⁻¹ - Real.cos x⁻¹)) x",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfd80c046834497ba8c40d58",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "differentiable_oscillatorySquared",
+      "kind": "lemma",
+      "line": 786,
+      "original_header": "lemma differentiable_oscillatorySquared : Differentiable ℝ oscillatorySquared",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a067f29cf8147ccd87f5e8c9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_of_ne_zero",
+      "kind": "lemma",
+      "line": 795,
+      "original_header": "lemma deriv_oscillatorySquared_of_ne_zero {x : ℝ} (hx : x ≠ 0) :\n    deriv oscillatorySquared x =\n      2 * Real.sin x⁻¹ * (x * Real.sin x⁻¹ - Real.cos x⁻¹)",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51fedabe065c6e80f692d3c9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_at_zero",
+      "kind": "lemma",
+      "line": 802,
+      "original_header": "lemma deriv_oscillatorySquared_at_zero : deriv oscillatorySquared 0 = 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-65db95dfe83e7fd6d51a2332",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscillatorySquared_isGlobalMin",
+      "kind": "lemma",
+      "line": 806,
+      "original_header": "lemma oscillatorySquared_isGlobalMin : IsMinOn oscillatorySquared Set.univ 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c8e29c49cddd126a2d66ce55",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₁",
+      "kind": "def",
+      "line": 814,
+      "original_header": "noncomputable def oscSeq₁ (n : ℕ) : ℝ",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ffefaf3e32c72125730f1336",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₂",
+      "kind": "def",
+      "line": 817,
+      "original_header": "noncomputable def oscSeq₂ (n : ℕ) : ℝ",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c2f20efe315afd36ed5ad84c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₁_pos",
+      "kind": "lemma",
+      "line": 820,
+      "original_header": "lemma oscSeq₁_pos (n : ℕ) : 0 < oscSeq₁ n",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a420e8020736b79060efcad",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₂_pos",
+      "kind": "lemma",
+      "line": 829,
+      "original_header": "lemma oscSeq₂_pos (n : ℕ) : 0 < oscSeq₂ n",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1d490177fd6830da9d4f7807",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "tendsto_nat_mul_add_const_atTop",
+      "kind": "lemma",
+      "line": 838,
+      "original_header": "lemma tendsto_nat_mul_add_const_atTop {a b : ℝ} (ha : 0 < a) :\n    Tendsto (fun n : ℕ => (n : ℝ) * a + b) atTop atTop",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2d11eef88c15071e86b04e18",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₁_tendsto_zero",
+      "kind": "lemma",
+      "line": 858,
+      "original_header": "lemma oscSeq₁_tendsto_zero :\n    Tendsto oscSeq₁ atTop (𝓝 (0 : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6a313fb9837c5a30a768c3ee",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₂_tendsto_zero",
+      "kind": "lemma",
+      "line": 875,
+      "original_header": "lemma oscSeq₂_tendsto_zero :\n    Tendsto oscSeq₂ atTop (𝓝 (0 : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d89010cd81379ebbb5de14d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "sin_inv_oscSeq₁",
+      "kind": "lemma",
+      "line": 892,
+      "original_header": "lemma sin_inv_oscSeq₁ (n : ℕ) :\n    Real.sin (oscSeq₁ n)⁻¹ = Real.sqrt 2 / 2",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cd0053d6b49eb3e549cd17d5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "cos_inv_oscSeq₁",
+      "kind": "lemma",
+      "line": 899,
+      "original_header": "lemma cos_inv_oscSeq₁ (n : ℕ) :\n    Real.cos (oscSeq₁ n)⁻¹ = Real.sqrt 2 / 2",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e9a86e5b4e19901fa86cc3ef",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "sin_inv_oscSeq₂",
+      "kind": "lemma",
+      "line": 906,
+      "original_header": "lemma sin_inv_oscSeq₂ (n : ℕ) :\n    Real.sin (oscSeq₂ n)⁻¹ = Real.sqrt 2 / 2",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a3d8f4c62c86f9b8c97b423",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "cos_inv_oscSeq₂",
+      "kind": "lemma",
+      "line": 923,
+      "original_header": "lemma cos_inv_oscSeq₂ (n : ℕ) :\n    Real.cos (oscSeq₂ n)⁻¹ = -Real.sin (oscSeq₂ n)⁻¹",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3bd11b899dbd2e4b92ef259c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_oscSeq₁",
+      "kind": "lemma",
+      "line": 949,
+      "original_header": "lemma deriv_oscillatorySquared_oscSeq₁ (n : ℕ) :\n    deriv oscillatorySquared (oscSeq₁ n) = oscSeq₁ n - 1",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d14c009e99c7e936084c24d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_oscSeq₂",
+      "kind": "lemma",
+      "line": 995,
+      "original_header": "lemma deriv_oscillatorySquared_oscSeq₂ (n : ℕ) :\n    deriv oscillatorySquared (oscSeq₂ n) = oscSeq₂ n + 1",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48bdaf1b4bff6851599a2c7d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_not_continuous_at_zero",
+      "kind": "lemma",
+      "line": 1040,
+      "original_header": "lemma deriv_oscillatorySquared_not_continuous_at_zero :\n    ¬ ContinuousAt (fun x => deriv oscillatorySquared x) 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-52b41e34ba02cf16f1b3a5ef",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_oscillatorySquared_sign_changes",
+      "kind": "lemma",
+      "line": 1071,
+      "original_header": "lemma deriv_oscillatorySquared_sign_changes :\n    ∀ ε > 0, ∃ x₁ x₂,\n      x₁ ∈ Set.Ioo (-ε) ε ∧ x₂ ∈ Set.Ioo (-ε) ε ∧\n      deriv oscillatorySquared x₁ < 0 ∧ deriv oscillatorySquared x₂ > 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0f7fc2c57659ba89b3a57c2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₁_ne_zero",
+      "kind": "lemma",
+      "line": 1129,
+      "original_header": "lemma oscSeq₁_ne_zero (n : ℕ) : oscSeq₁ n ≠ 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d9531ec7a6ec2b29657cd1f1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+      "chapter": "Chap04",
+      "source_name": "oscSeq₂_ne_zero",
+      "kind": "lemma",
+      "line": 1132,
+      "original_header": "lemma oscSeq₂_ne_zero (n : ℕ) : oscSeq₂ n ≠ 0",
+      "natural_language_context": "",
+      "source_sha256": "f98873f9980f3b0a5b92e668f70e4732880117c7c94289743b5b4dafa9e9e64a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

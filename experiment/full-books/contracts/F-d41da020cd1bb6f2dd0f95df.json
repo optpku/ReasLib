@@ -1,0 +1,367 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+  "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+  "units": [
+    {
+      "item_key": "C-368d7a8f08010a6a4a0520e7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "IsContDiffImplicitAt.implicitFunctionData",
+      "kind": "def",
+      "line": 10,
+      "original_header": "def implicitFunctionData\n    {𝕜 : Type*} [RCLike 𝕜]\n    {E F G : Type*}\n    [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]\n    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]\n    [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]\n    {n : WithTop ℕ∞} {f : E × F → G} {f' : E × F →L[𝕜] G} {a : E × F}\n    (h : IsContDiffImplicitAt n f f' a) :\n    ImplicitFunctionData 𝕜 (E × F) E G where\n  leftFun",
+      "natural_language_context": "Compatibility reconstruction of the pre-4.30 implicit-function data, preserving the\n`(x, f x)` target-coordinate order used by this chapter.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d9250606ce3a21fe134b9a8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "graphOfFunction",
+      "kind": "def",
+      "line": 47,
+      "original_header": "def graphOfFunction {n : ℕ} (f : (Fin n → ℝ) → ℝ) : Set (Fin (n + 1) → ℝ)",
+      "natural_language_context": "Definition 6.16 (Graph of a function): for `f : ℝ^n → ℝ`, the graph of `f` is\nthe subset `{(x, f x) : x ∈ ℝ^n}` of `ℝ^(n+1)`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a1a7466bfdd79be70e5e393",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "verticalLineTest",
+      "kind": "theorem",
+      "line": 53,
+      "original_header": "theorem verticalLineTest (S : Set (ℝ × ℝ)) :\n    (∃ f : ℝ → ℝ, S = Set.range (fun x => (x, f x))) ↔\n      ∀ x : ℝ, ∃! y : ℝ, (x, y) ∈ S",
+      "natural_language_context": "Definition 6.17 (Vertical line test): a subset `S ⊆ ℝ²` is the graph of some\nfunction `f : ℝ → ℝ` if and only if for every `x : ℝ` there exists a unique\n`y : ℝ` such that `(x, y) ∈ S`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51379409805db7cde731fd0c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "hypersurfaceDefinedBy",
+      "kind": "def",
+      "line": 87,
+      "original_header": "def hypersurfaceDefinedBy (n : ℕ) (g : (Fin n → ℝ) → ℝ) : Set (Fin n → ℝ)",
+      "natural_language_context": "Definition 6.18 (Hypersurface defined by an equation): for g : ℝ^n → ℝ,\nthe hypersurface (level set) defined by g is Z(g) = {x ∈ ℝ^n | g x = 0}.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-58bfba8526a45caf97d1ec6f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "IsCriticalPoint",
+      "kind": "def",
+      "line": 94,
+      "original_header": "def IsCriticalPoint {n : ℕ} (f : (Fin n → ℝ) → ℝ) (x₀ : Fin n → ℝ) : Prop",
+      "natural_language_context": "Definition 6.19 (Critical point): for a differentiable function\n`f : ℝ^n → ℝ`, a point `x₀` is a critical point of `f` when `∇ f(x₀) = 0`.\nIn finite-dimensional coordinates, this is expressed as differentiability at `x₀`\nand vanishing Fréchet derivative there.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-947827d45005f57ad5866049",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "partialDerivWithin",
+      "kind": "def",
+      "line": 98,
+      "original_header": "noncomputable def partialDerivWithin {n : ℕ} (f : (Fin n → ℝ) → ℝ) (s : Set (Fin n → ℝ))\n    (x : Fin n → ℝ) (i : Fin n) : ℝ",
+      "natural_language_context": "The coordinate-direction derivative of a scalar function on `ℝ^n` within a set.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-057fd184f964b3a06027c48b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_11_realLinearMap_bijective_of_map_one_ne_zero",
+      "kind": "lemma",
+      "line": 104,
+      "original_header": "lemma helperForTheorem_6_11_realLinearMap_bijective_of_map_one_ne_zero\n    (L : ℝ →L[ℝ] ℝ) (hL : L 1 ≠ 0) : Function.Bijective L",
+      "natural_language_context": "Helper for Theorem 6.11: a continuous linear map `ℝ →L[ℝ] ℝ` is bijective if it is nonzero\nat `1`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2107fc17d2f47a51e491152a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_11_lastPartial_ne_zero_fderiv",
+      "kind": "lemma",
+      "line": 127,
+      "original_header": "lemma helperForTheorem_6_11_lastPartial_ne_zero_fderiv\n    {n : ℕ}\n    {E : Set (Fin (n + 1) → ℝ)}\n    {f : (Fin (n + 1) → ℝ) → ℝ}\n    {y' : Fin n → ℝ}\n    {yLast : ℝ}\n    (hEopen : IsOpen E)\n    (hf : ContDiffOn ℝ 1 f E)\n    (hy : Fin.snoc y' yLast ∈ E)\n    (hpartial : partialDerivWithin f E (Fin.snoc y' yLast) (Fin.last n) ≠ 0) :\n    (fderiv ℝ f (Fin.snoc y' yLast)) (Pi.single (Fin.last n) 1) ≠ 0",
+      "natural_language_context": "Helper for Theorem 6.11: convert the nonvanishing within-partial at the base point to the\nambient Fréchet derivative coordinate being nonzero.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f193fc7ab05c47fe8ec4038",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_11_uniqueness_from_graph_equality",
+      "kind": "lemma",
+      "line": 145,
+      "original_header": "lemma helperForTheorem_6_11_uniqueness_from_graph_equality\n    {n : ℕ}\n    {f : (Fin (n + 1) → ℝ) → ℝ}\n    {U : Set (Fin n → ℝ)}\n    {V : Set (Fin (n + 1) → ℝ)}\n    {g g2 : (Fin n → ℝ) → ℝ}\n    (hA : {x | x ∈ V ∧ f x = 0} = (fun x' => Fin.snoc x' (g x')) '' U)\n    (hA2 : {x | x ∈ V ∧ f x = 0} = (fun x' => Fin.snoc x' (g2 x')) '' U) :\n    ∀ x' ∈ U, g2 x' = g x'",
+      "natural_language_context": "Helper for Theorem 6.11: graph equality determines the implicit function uniquely on `U`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-394439b49a6245ed2ecc538f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "implicitFunctionTheorem",
+      "kind": "theorem",
+      "line": 173,
+      "original_header": "theorem implicitFunctionTheorem\n    (n : ℕ)\n    (E : Set (Fin (n + 1) → ℝ))\n    (f : (Fin (n + 1) → ℝ) → ℝ)\n    (y' : Fin n → ℝ)\n    (yLast : ℝ)\n    (hEopen : IsOpen E)\n    (hf : ContDiffOn ℝ 1 f E)\n    (hy : Fin.snoc y' yLast ∈ E)\n    (hyZero : f (Fin.snoc y' yLast) = 0)\n    (hpartial : partialDerivWithin f E (Fin.snoc y' yLast) (Fin.last n) ≠ 0) :\n    ∃ U : Set (Fin n → ℝ),\n      IsOpen U ∧ y' ∈ U ∧\n        ∃ V : Set (Fin (n + 1) → ℝ),\n          IsOpen V ∧ Fin.snoc y' yLast ∈ V ∧ V ⊆ E ∧\n            let A : ((Fin n → ℝ) → ℝ) → Prop",
+      "natural_language_context": "Theorem 6.11 (Implicit function theorem): in ambient coordinates\n`(x', x_{n+1}) ∈ ℝ^(n+1)` (corresponding to the book's `ℝ^n` after reindexing), if\n`E ⊆ ℝ^(n+1)` is open, `f` is continuously differentiable on `E`,\n`f (y', yLast) = 0`, and `∂f/∂x_{n+1} (y', yLast) ≠ 0`, then there are open sets `U, V`\nwith `(y', yLast) ∈ V`, `y' ∈ U`, and a `C^1` function `g` whose graph over `U` cuts out\nthe zero set of `f` in `V`; moreover this `g` is unique on `U` and satisfies the usual\nderivative quotient formula in each `x'`-direction.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f77bc45b6fd160cd163ba8a8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_constraintEventuallyEqZero",
+      "kind": "lemma",
+      "line": 763,
+      "original_header": "lemma helperForProposition_6_17_constraintEventuallyEqZero\n    {m : ℕ}\n    {V : Set (Fin m → ℝ)}\n    {f : (Fin (m + 1) → ℝ) → ℝ}\n    {g : (Fin m → ℝ) → ℝ}\n    {x : Fin m → ℝ}\n    (hconstraint : ∀ z ∈ V, f (Fin.snoc z (g z)) = 0) :\n    (fun z : Fin m → ℝ => f (Fin.snoc z (g z))) =ᶠ[nhdsWithin x V] (fun _ => (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 6.17: turn the pointwise constraint on `V` into an eventual\nequality with the constant zero function within `V`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90f61c6e2c2b6a947aead431",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_DGx",
+      "kind": "def",
+      "line": 778,
+      "original_header": "noncomputable def helperForProposition_6_17_DGx\n    {m : ℕ}\n    (g : (Fin m → ℝ) → ℝ)\n    (V : Set (Fin m → ℝ))\n    (x : Fin m → ℝ) :\n    (Fin m → ℝ) →L[ℝ] (Fin (m + 1) → ℝ)",
+      "natural_language_context": "Helper for Proposition 6.17: the derivative of the map `z ↦ (z, g z)` within `V`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4b37cf7374b14eafecd5873e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_compositionHasFDerivWithinAt",
+      "kind": "lemma",
+      "line": 789,
+      "original_header": "lemma helperForProposition_6_17_compositionHasFDerivWithinAt\n    {m : ℕ}\n    {U : Set (Fin (m + 1) → ℝ)}\n    {V : Set (Fin m → ℝ)}\n    {f : (Fin (m + 1) → ℝ) → ℝ}\n    {g : (Fin m → ℝ) → ℝ}\n    {x : Fin m → ℝ}\n    (hx : x ∈ V)\n    (hf : DifferentiableOn ℝ f U)\n    (hg : DifferentiableOn ℝ g V)\n    (hgraph : ∀ z ∈ V, Fin.snoc z (g z) ∈ U) :\n    HasFDerivWithinAt (fun z : Fin m → ℝ => f (Fin.snoc z (g z)))\n      ((fderivWithin ℝ f U (Fin.snoc x (g x))).comp (helperForProposition_6_17_DGx g V x)) V x",
+      "natural_language_context": "Helper for Proposition 6.17: chain-rule derivative for the constrained composition\n`z ↦ f (z, g z)` within `V`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-35000488268fdb6e8999e340",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_DGxApplyBasis",
+      "kind": "lemma",
+      "line": 825,
+      "original_header": "lemma helperForProposition_6_17_DGxApplyBasis\n    {m : ℕ}\n    {V : Set (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → ℝ}\n    {x : Fin m → ℝ}\n    (j : Fin m) :\n    helperForProposition_6_17_DGx g V x (Pi.single j (1 : ℝ)) =\n      Fin.snoc (Pi.single j (1 : ℝ)) (partialDerivWithin g V x j)",
+      "natural_language_context": "Helper for Proposition 6.17: evaluate `DGx` on the `j`th basis vector.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40b39e426cb3d5c9799e0105",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_snocBasisDecomposition",
+      "kind": "lemma",
+      "line": 841,
+      "original_header": "lemma helperForProposition_6_17_snocBasisDecomposition\n    {m : ℕ}\n    {V : Set (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → ℝ}\n    {x : Fin m → ℝ}\n    (j : Fin m) :\n    Fin.snoc (Pi.single j (1 : ℝ)) (partialDerivWithin g V x j) =\n      ((Pi.single (Fin.castSucc j) (1 : ℝ) : Fin (m + 1) → ℝ)) +\n        (partialDerivWithin g V x j) •\n          (Pi.single (Fin.last m) (1 : ℝ) : Fin (m + 1) → ℝ)",
+      "natural_language_context": "Helper for Proposition 6.17: decompose `Fin.snoc` of a basis direction into the\n`castSucc` and `last` coordinate basis vectors.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9a046525a2d333f6ef1e9771",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_linearIdentity",
+      "kind": "lemma",
+      "line": 864,
+      "original_header": "lemma helperForProposition_6_17_linearIdentity\n    {m : ℕ}\n    {U : Set (Fin (m + 1) → ℝ)}\n    {V : Set (Fin m → ℝ)}\n    {f : (Fin (m + 1) → ℝ) → ℝ}\n    {g : (Fin m → ℝ) → ℝ}\n    (hVopen : IsOpen V)\n    (hf : DifferentiableOn ℝ f U)\n    (hg : DifferentiableOn ℝ g V)\n    (hgraph : ∀ z ∈ V, Fin.snoc z (g z) ∈ U)\n    (hconstraint : ∀ z ∈ V, f (Fin.snoc z (g z)) = 0)\n    (j : Fin m)\n    (x : Fin m → ℝ)\n    (hx : x ∈ V) :\n    partialDerivWithin f U (Fin.snoc x (g x)) (Fin.castSucc j) +\n        partialDerivWithin f U (Fin.snoc x (g x)) (Fin.last m) * partialDerivWithin g V x j =\n      0",
+      "natural_language_context": "Helper for Proposition 6.17: linear identity obtained by differentiating the\nconstraint `f (x, g x) = 0` within `V`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0ed7f545bb4a6186badf59eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_17_solveForPartialG",
+      "kind": "lemma",
+      "line": 938,
+      "original_header": "lemma helperForProposition_6_17_solveForPartialG\n    (A B C : ℝ)\n    (hLinear : A + B * C = 0)\n    (hB : B ≠ 0) :\n    C = -A / B",
+      "natural_language_context": "Helper for Proposition 6.17: solve `A + B*C = 0` for `C` when `B ≠ 0`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0a0b0e0c060c1af9dd105493",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "implicitDifferentiationForImplicitConstraint",
+      "kind": "theorem",
+      "line": 958,
+      "original_header": "theorem implicitDifferentiationForImplicitConstraint\n    (m : ℕ)\n    (U : Set (Fin (m + 1) → ℝ))\n    (f : (Fin (m + 1) → ℝ) → ℝ)\n    (V : Set (Fin m → ℝ))\n    (g : (Fin m → ℝ) → ℝ)\n    (hf : DifferentiableOn ℝ f U)\n    (hVopen : IsOpen V)\n    (hg : DifferentiableOn ℝ g V)\n    (hgraph : ∀ x ∈ V, Fin.snoc x (g x) ∈ U)\n    (hconstraint : ∀ x ∈ V, f (Fin.snoc x (g x)) = 0) :\n    (∀ j : Fin m, ∀ x ∈ V,\n      partialDerivWithin f U (Fin.snoc x (g x)) (Fin.castSucc j) +\n          partialDerivWithin f U (Fin.snoc x (g x)) (Fin.last m) *\n            partialDerivWithin g V x j =\n        0) ∧\n      ∀ j : Fin m, ∀ x ∈ V,\n        partialDerivWithin f U (Fin.snoc x (g x)) (Fin.last m) ≠ 0 →\n          partialDerivWithin g V x j =\n            -(partialDerivWithin f U (Fin.snoc x (g x)) (Fin.castSucc j)) /\n              partialDerivWithin f U (Fin.snoc x (g x)) (Fin.last m)",
+      "natural_language_context": "Proposition 6.17 (Implicit differentiation for an implicit constraint):\nin ambient coordinates with `m` free variables and one dependent coordinate\n(`book's n = m + 1`), if `f : ℝ^(m+1) → ℝ` and `g : ℝ^m → ℝ` are differentiable on\nopen sets `U` and `V`, `a ∈ U` satisfies `f a = 0` and nonvanishing last partial\nderivative at `a`, and `f (x, g x) = 0` for all `x ∈ V` with `(x, g x) ∈ U`, then for\neach coordinate `j` and each `x ∈ V` one has\n`∂ⱼ f(x, g x) + ∂ₘ₊₁ f(x, g x) * ∂ⱼ g(x) = 0`; equivalently,\n`∂ⱼ g(x) = -(∂ⱼ f(x, g x)) / (∂ₘ₊₁ f(x, g x))` whenever `∂ₘ₊₁ f(x, g x) ≠ 0`.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5df4549d481bac9fb9fafe7e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+      "chapter": "Chap06",
+      "source_name": "regularLevelSetAsLocalGraph",
+      "kind": "theorem",
+      "line": 1000,
+      "original_header": "theorem regularLevelSetAsLocalGraph\n    (m : ℕ)\n    (f : (Fin (m + 1) → ℝ) → ℝ)\n    (x₀ : Fin (m + 1) → ℝ)\n    (hf : ContDiff ℝ 1 f)\n    (hx₀ : f x₀ = 0) :\n    (∃ j : Fin (m + 1), partialDerivWithin f Set.univ x₀ j ≠ 0) →\n      ∃ j : Fin (m + 1),\n        partialDerivWithin f Set.univ x₀ j ≠ 0 ∧\n          ∃ U : Set (Fin m → ℝ),\n            IsOpen U ∧\n              ∃ W : Set (Fin (m + 1) → ℝ),\n                IsOpen W ∧ x₀ ∈ W ∧\n                  ∃ g : (Fin m → ℝ) → ℝ,\n                    DifferentiableOn ℝ g U ∧\n                      {x | x ∈ W ∧ f x = 0} = (fun x' => j.insertNth (g x') x') '' U",
+      "natural_language_context": "Definition 6.20 (Regular level set as a local graph): with ambient coordinates\n`ℝ^(m+1)` (so the book's ambient dimension parameter is `n = m + 1`), let\n`f : ℝ^(m+1) → ℝ` be continuously differentiable and let `x₀` satisfy `f x₀ = 0`.\nIf some coordinate partial derivative of `f` at `x₀` is nonzero, then locally\nnear `x₀` the zero level set `{x | f x = 0}` is the graph of a differentiable\nfunction `g : ℝ^m → ℝ`, matching the book's `ℝ^(n-1)` parameter space.",
+      "source_sha256": "397a73a5d6c0af518abc13793192c47f1299d44f740e2f68e49c58264bd8aa60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

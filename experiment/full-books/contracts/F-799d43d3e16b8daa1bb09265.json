@@ -1,0 +1,1723 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+  "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+  "units": [
+    {
+      "item_key": "C-7344272c6c1d9493324e36cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "OpenBox",
+      "kind": "structure",
+      "line": 10,
+      "original_header": "structure OpenBox (n : ℕ) where\n  lower : Fin n → ℝ\n  upper : Fin n → ℝ\n  lower_le_upper : ∀ i, lower i ≤ upper i\n\n/-- The subset of `ℝ^n` represented by an open box. -/",
+      "natural_language_context": "Definition 7.2 (Open box and volume): an open box in `ℝ^n` is specified by coordinate\nbounds `a_i ≤ b_i`, corresponding to the product set `∏ i, (a_i, b_i)`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7827e11b87dd6d268ed2de1a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "OpenBox.toSet",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def OpenBox.toSet {n : ℕ} (B : OpenBox n) : Set (Fin n → ℝ)",
+      "natural_language_context": "The subset of `ℝ^n` represented by an open box.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ebdd7b0277912b75236e321c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "OpenBox.volume",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def OpenBox.volume {n : ℕ} (B : OpenBox n) : ℝ",
+      "natural_language_context": "The volume of an open box, defined as the product of side lengths.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5a135ef8735bf2233413b573",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "IsCoveredByBoxes",
+      "kind": "def",
+      "line": 25,
+      "original_header": "def IsCoveredByBoxes {n : ℕ} (Ω : Set (Fin n → ℝ)) {J : Type*} (B : J → OpenBox n) : Prop",
+      "natural_language_context": "Definition 7.3 (Covering by boxes): a family `(B_j)_{j ∈ J}` of boxes in `ℝ^n` covers\n`Ω` when `Ω ⊆ ⋃ j, B_j`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67424b882061d2a46aff081a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "boxOuterMeasureCoverCost",
+      "kind": "def",
+      "line": 30,
+      "original_header": "noncomputable def boxOuterMeasureCoverCost (d : ℕ) (Ω : Set (Fin d → ℝ)) : ENNReal",
+      "natural_language_context": "The raw cover-cost functional used to build `boxOuterMeasure`, normalized so that the\nempty set has cost `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a570e93cc60ecafbf5a3fc5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "boxOuterMeasureCoverCost_empty",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "lemma boxOuterMeasureCoverCost_empty (d : ℕ) :\n    boxOuterMeasureCoverCost d ∅ = 0",
+      "natural_language_context": "The normalized cover-cost functional vanishes on the empty set.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "boxOuterMeasureCoverCost_empty"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbf91e96fd44aee43b4120fd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "boxOuterMeasureCoverCost_eq_rawInf_of_nonempty",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma boxOuterMeasureCoverCost_eq_rawInf_of_nonempty\n    {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : Ω.Nonempty) :\n    boxOuterMeasureCoverCost d Ω =\n      sInf\n        {r : ENNReal |\n          ∃ C : ℕ → OpenBox d,\n            IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)}",
+      "natural_language_context": "On nonempty sets, the normalized cover-cost agrees with the raw cover infimum.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c41851e0ea02420969f4bc6b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "boxOuterMeasure",
+      "kind": "def",
+      "line": 57,
+      "original_header": "noncomputable def boxOuterMeasure (d : ℕ) : MeasureTheory.OuterMeasure (Fin d → ℝ)",
+      "natural_language_context": "Definition 7.4 (Outer measure): for `Ω ⊆ ℝ^d`, `boxOuterMeasure d Ω` is the extended\nreal infimum of `∑ j, vol(B_j)` over all at-most-countable box covers `(B_j)` of `Ω`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-235aa47d5b0bc3a00993985a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "boxOuterMeasure_apply",
+      "kind": "lemma",
+      "line": 63,
+      "original_header": "lemma boxOuterMeasure_apply (d : ℕ) (Ω : Set (Fin d → ℝ)) :\n    boxOuterMeasure d Ω =\n      ⨅ (t : ℕ → Set (Fin d → ℝ)) (_ : Ω ⊆ ⋃ i, t i),\n        ∑' n, boxOuterMeasureCoverCost d (t n)",
+      "natural_language_context": "Defining infimum formula for `boxOuterMeasure` evaluated on a set `Ω`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8e58c79d17590e1bdd2537c3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_coverMonotone",
+      "kind": "lemma",
+      "line": 74,
+      "original_header": "lemma helperForProposition_7_1_coverMonotone\n    {d : ℕ} {Ω : Set (Fin d → ℝ)} (B : ℕ → OpenBox d)\n    (hcover : IsCoveredByBoxes Ω B) :\n    boxOuterMeasure d Ω ≤ boxOuterMeasure d (⋃ j, (B j).toSet)",
+      "natural_language_context": "Helper for Proposition 7.1: monotonicity of `boxOuterMeasure` under a box cover.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51e3529bca6858efe1c883a4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_coverSubadditive",
+      "kind": "lemma",
+      "line": 81,
+      "original_header": "lemma helperForProposition_7_1_coverSubadditive\n    {d : ℕ} (B : ℕ → OpenBox d) :\n    boxOuterMeasure d (⋃ j, (B j).toSet) ≤ ∑' j, boxOuterMeasure d ((B j).toSet)",
+      "natural_language_context": "Helper for Proposition 7.1: countable subadditivity on a `ℕ`-indexed union of boxes.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7649a8e127059c1589f030a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_openBoxVolume_eqMeasureVolume",
+      "kind": "lemma",
+      "line": 89,
+      "original_header": "lemma helperForProposition_7_1_openBoxVolume_eqMeasureVolume\n    {d : ℕ} (B : OpenBox d) :\n    MeasureTheory.volume (B.toSet) = ENNReal.ofReal (B.volume)",
+      "natural_language_context": "Helper for Proposition 7.1: identify `OpenBox.volume` with Lebesgue volume on `B.toSet`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d4d45f3095c3f1cf7bc63a9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost",
+      "kind": "lemma",
+      "line": 103,
+      "original_header": "lemma helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost\n    {d : ℕ} (Ω : Set (Fin d → ℝ)) :\n    MeasureTheory.volume Ω ≤ boxOuterMeasureCoverCost d Ω",
+      "natural_language_context": "The cover-cost dominates Lebesgue volume on all sets.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7a0845590d1865e9bb16143",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_volume_le_boxOuterMeasure",
+      "kind": "lemma",
+      "line": 125,
+      "original_header": "lemma helperForProposition_7_1_volume_le_boxOuterMeasure\n    {d : ℕ} (Ω : Set (Fin d → ℝ)) :\n    MeasureTheory.volume Ω ≤ boxOuterMeasure d Ω",
+      "natural_language_context": "Lebesgue volume is bounded above by `boxOuterMeasure`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83f5cf74309aced868930a5c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_openBoxCoverVolumeLowerBound",
+      "kind": "lemma",
+      "line": 143,
+      "original_header": "lemma helperForProposition_7_1_openBoxCoverVolumeLowerBound\n    {d : ℕ} (B : OpenBox d) (C : ℕ → OpenBox d)\n    (hcover : IsCoveredByBoxes (B.toSet) C) :\n    ENNReal.ofReal (B.volume) ≤ ∑' j, ENNReal.ofReal ((C j).volume)",
+      "natural_language_context": "Helper for Proposition 7.1: any countable open-box cover of a box has total volume at\nleast the covered box volume.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c56fea37edf5613a3230fe52",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_zeroVolumeOpenBox",
+      "kind": "def",
+      "line": 164,
+      "original_header": "def helperForProposition_7_1_zeroVolumeOpenBox (d : ℕ) : OpenBox (d + 1) where\n  lower",
+      "natural_language_context": "Helper for Proposition 7.1: a canonical zero-volume open box in positive dimension.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e2a1ddc4341c188895bf66eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_zeroVolumeOpenBox_volume",
+      "kind": "lemma",
+      "line": 170,
+      "original_header": "lemma helperForProposition_7_1_zeroVolumeOpenBox_volume (d : ℕ) :\n    (helperForProposition_7_1_zeroVolumeOpenBox d).volume = 0",
+      "natural_language_context": "Helper for Proposition 7.1: the canonical positive-dimensional zero box has volume `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31535dbdee5fc8c32364edcc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_openBoxOuterEqVolume",
+      "kind": "lemma",
+      "line": 176,
+      "original_header": "lemma helperForProposition_7_1_openBoxOuterEqVolume\n    (d : ℕ) (B : OpenBox (d + 1)) :\n    boxOuterMeasure (d + 1) (B.toSet) = ENNReal.ofReal (B.volume)",
+      "natural_language_context": "Helper for Proposition 7.1: in positive dimension, each open box has outer measure equal\nto its box volume.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-94367c502dcdb4591da08fb2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty",
+      "kind": "lemma",
+      "line": 217,
+      "original_header": "lemma helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty\n    {Ω : Set (Fin 0 → ℝ)} (hΩ : Ω.Nonempty) :\n    boxOuterMeasureCoverCost 0 Ω = (⊤ : ENNReal)",
+      "natural_language_context": "Any nonempty subset of `ℝ^0` has infinite normalized cover-cost.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-357701b9ec5fa513b018cb60",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top",
+      "kind": "lemma",
+      "line": 232,
+      "original_header": "lemma helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top :\n    boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) = ⊤",
+      "natural_language_context": "Helper for Proposition 7.1: in dimension `0`, the outer measure of `univ` is `⊤` for this\nbox-cover model using `ℕ`-indexed covers.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d5cd24fb6ae64c1f2ff3281",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim",
+      "kind": "lemma",
+      "line": 253,
+      "original_header": "lemma helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim\n    (B : ℕ → OpenBox 0) :\n    (∑' j, boxOuterMeasure 0 ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume)",
+      "natural_language_context": "Helper for Proposition 7.1: the tsum identity `∑ m(B_j) = ∑ vol(B_j)` in dimension `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-102bd78f65e021b94afcffbe",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_tsumOuterEqTsumVolume",
+      "kind": "lemma",
+      "line": 270,
+      "original_header": "lemma helperForProposition_7_1_tsumOuterEqTsumVolume\n    {d : ℕ} (B : ℕ → OpenBox d) :\n    (∑' j, boxOuterMeasure d ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume)",
+      "natural_language_context": "Helper for Proposition 7.1: rewrite the tsum of outer measures of covering boxes\nas the tsum of their volumes.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9b41b72c94fbbcff074e9600",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_1_infimumBound",
+      "kind": "lemma",
+      "line": 283,
+      "original_header": "lemma helperForProposition_7_1_infimumBound\n    {d : ℕ} (Ω : Set (Fin d → ℝ)) :\n    boxOuterMeasure d Ω ≤\n      sInf\n        {r : ENNReal |\n          ∃ C : ℕ → OpenBox d,\n            IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)}",
+      "natural_language_context": "Helper for Proposition 7.1: `boxOuterMeasure d Ω` is bounded above by the defining infimum\nover countable box covers.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4e31545ab1e9022396c6aeda",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "proposition_7_1",
+      "kind": "theorem",
+      "line": 311,
+      "original_header": "theorem proposition_7_1\n    (d : ℕ) (Ω : Set (Fin d → ℝ)) (B : ℕ → OpenBox d) :\n    (IsCoveredByBoxes Ω B →\n      boxOuterMeasure d Ω ≤ boxOuterMeasure d (⋃ j, (B j).toSet) ∧\n        boxOuterMeasure d (⋃ j, (B j).toSet) ≤ ∑' j, boxOuterMeasure d ((B j).toSet) ∧\n          (∑' j, boxOuterMeasure d ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume)) ∧\n      boxOuterMeasure d Ω ≤\n        sInf\n          {r : ENNReal |\n          ∃ C : ℕ → OpenBox d,\n              IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)}",
+      "natural_language_context": "Proposition 7.1: for a box cover of `Ω` indexed by `ℕ` (encoding an at most countable\nfamily), the associated outer measure satisfies\n`m(Ω) ≤ m(⋃ j, B_j) ≤ ∑' j, m(B_j) = ∑' j, vol(B_j)`, and in particular `m(Ω)` is bounded by\nthe infimum of all such covering sums.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae23368a03dcd5d00a33b9b7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForLemma_7_1_rangeBounds",
+      "kind": "lemma",
+      "line": 331,
+      "original_header": "lemma helperForLemma_7_1_rangeBounds\n    {n : ℕ} (m : MeasureTheory.OuterMeasure (Fin n → ℝ))\n    (Ω : Set (Fin n → ℝ)) :\n    0 ≤ m Ω ∧ m Ω ≤ ⊤",
+      "natural_language_context": "Helper for Lemma 7.1: every outer-measure value lies between `0` and `⊤`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5dcacdd79a98be4427ab683c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForLemma_7_1_monotone",
+      "kind": "lemma",
+      "line": 340,
+      "original_header": "lemma helperForLemma_7_1_monotone\n    {n : ℕ} (m : MeasureTheory.OuterMeasure (Fin n → ℝ))\n    {A B : Set (Fin n → ℝ)} (hAB : A ⊆ B) :\n    m A ≤ m B",
+      "natural_language_context": "Helper for Lemma 7.1: outer measures are monotone under set inclusion.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c0787d205e4ef6cd4d04d2ad",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForLemma_7_1_finiteSubadditivity",
+      "kind": "lemma",
+      "line": 347,
+      "original_header": "lemma helperForLemma_7_1_finiteSubadditivity\n    {n : ℕ} (m : MeasureTheory.OuterMeasure (Fin n → ℝ))\n    {J : Type*} (s : Finset J) (A : J → Set (Fin n → ℝ)) :\n    m (⋃ j ∈ s, A j) ≤ Finset.sum s (fun j => m (A j))",
+      "natural_language_context": "Helper for Lemma 7.1: finite subadditivity over a finite-indexed union.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73074ebbf33595b23303022b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForLemma_7_1_countableSubadditivity",
+      "kind": "lemma",
+      "line": 354,
+      "original_header": "lemma helperForLemma_7_1_countableSubadditivity\n    {n : ℕ} (m : MeasureTheory.OuterMeasure (Fin n → ℝ))\n    {J : Type*} [Countable J] (A : J → Set (Fin n → ℝ)) :\n    m (⋃ j, A j) ≤ ∑' j, m (A j)",
+      "natural_language_context": "Helper for Lemma 7.1: countable subadditivity over countable-indexed unions.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c1a4ef8d6055e149f7c9480d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForLemma_7_1_translationInvariant_passthrough",
+      "kind": "lemma",
+      "line": 362,
+      "original_header": "lemma helperForLemma_7_1_translationInvariant_passthrough\n    {n : ℕ} (m : MeasureTheory.OuterMeasure (Fin n → ℝ)) :\n    ((∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),\n        m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω) →\n      ∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),\n        m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω)",
+      "natural_language_context": "Helper for Lemma 7.1: translation invariance implication is the identity map on that\nproperty.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4edcfa1c9aa974267b6239a3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "outerMeasure_properties",
+      "kind": "theorem",
+      "line": 376,
+      "original_header": "theorem outerMeasure_properties\n    (n : ℕ) (m : MeasureTheory.OuterMeasure (Fin n → ℝ)) :\n    m ∅ = 0 ∧\n      (∀ Ω : Set (Fin n → ℝ), 0 ≤ m Ω ∧ m Ω ≤ ⊤) ∧\n      (∀ ⦃A B : Set (Fin n → ℝ)⦄, A ⊆ B → m A ≤ m B) ∧\n      (∀ {J : Type*} (s : Finset J) (A : J → Set (Fin n → ℝ)),\n        m (⋃ j ∈ s, A j) ≤ Finset.sum s (fun j => m (A j))) ∧\n      (∀ {J : Type*} [Countable J] (A : J → Set (Fin n → ℝ)),\n        m (⋃ j, A j) ≤ ∑' j, m (A j)) ∧\n      ((∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),\n          m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω) →\n        ∀ (Ω : Set (Fin n → ℝ)) (x : Fin n → ℝ),\n          m ((fun y : Fin n → ℝ => x + y) '' Ω) = m Ω)",
+      "natural_language_context": "Lemma 7.1 (Properties of outer measure): for an outer measure `m*` on `ℝ^n`,\n(v) `m*(∅)=0`; (vi) for every `Ω`, `0 ≤ m*(Ω) ≤ +∞`; (vii) monotonicity under inclusion;\n(viii) finite subadditivity over a finite family; (x) countable subadditivity over a countable\nfamily; and (xiii) if `m*` is translation invariant (`m*(x + Ω) = m*(Ω)`), then this\ntranslation-invariance property holds.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfc814158f9977a2c766029f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_Icc_eq_univ",
+      "kind": "lemma",
+      "line": 406,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_Icc_eq_univ (a b : Fin 0 → ℝ) :\n    (Set.Icc a b : Set (Fin 0 → ℝ)) = Set.univ",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, every closed box is all of `Set.univ`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1b84e231cc4259e669497e69",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_Icc_measure_eq_top",
+      "kind": "lemma",
+      "line": 413,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_Icc_measure_eq_top (a b : Fin 0 → ℝ) :\n    boxOuterMeasure 0 (Set.Icc a b) = (⊤ : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, every closed box has box outer measure `⊤`\nin the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d7cf426362ed69bfd8916de",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_rhs_eq_one",
+      "kind": "lemma",
+      "line": 419,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_rhs_eq_one (a b : Fin 0 → ℝ) :\n    ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) = 1",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, the right-hand side product is `1`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-238f17fda59d343c42fc902e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_canonical_payload",
+      "kind": "lemma",
+      "line": 425,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_canonical_payload :\n    (∀ i : Fin 0, (Fin.elim0 i : ℝ) ≤ Fin.elim0 i) ∧\n      boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) = (⊤ : ENNReal) ∧\n      ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i)) = (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: the canonical zero-dimensional data\n`a = b = Fin.elim0` has vacuous bounds, left side `⊤`, and right side `1`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9973da4a29b14c4fa20cc517",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_rhs_ne_top",
+      "kind": "lemma",
+      "line": 436,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_rhs_ne_top (a b : Fin 0 → ℝ) :\n    ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) ≠ (⊤ : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, the right-hand-side product term is not `⊤`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e998af0f0d008672cbffa548",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_vacuous_bounds",
+      "kind": "lemma",
+      "line": 443,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_vacuous_bounds (a b : Fin 0 → ℝ) :\n    ∀ i, a i ≤ b i",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, the coordinate-wise bounds hypothesis\nis vacuous.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d3d27b99fe1cd7e62f709874",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_top_ne_rhs",
+      "kind": "lemma",
+      "line": 450,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_top_ne_rhs (a b : Fin 0 → ℝ) :\n    (⊤ : ENNReal) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, `⊤` cannot equal the right-hand-side\nproduct term.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfc246b66ceeebd3f21b49bc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_univ_measure_ne_one",
+      "kind": "lemma",
+      "line": 457,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_univ_measure_ne_one :\n    boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) ≠ (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, the outer measure of `Set.univ` is not `1`\nfor the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a277ff95ca4da1ee769a4d5d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_Icc_measure_ne_one",
+      "kind": "lemma",
+      "line": 469,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_Icc_measure_ne_one (a b : Fin 0 → ℝ) :\n    boxOuterMeasure 0 (Set.Icc a b) ≠ (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, every closed box has outer measure\ndifferent from `1` in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-387d2865c96916ef6737aef3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_formula_false",
+      "kind": "lemma",
+      "line": 476,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_formula_false (a b : Fin 0 → ℝ) :\n    boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: the closed-box identity is false in dimension `0`\nfor the current `boxOuterMeasure` model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-81a02303e2460eea3780e0e1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_bounds_instance_false",
+      "kind": "lemma",
+      "line": 487,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_bounds_instance_false\n    (a b : Fin 0 → ℝ) (_h : ∀ i, a i ≤ b i) :\n    boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: even after adding the coordinate-wise bounds hypothesis,\nthe dimension-`0` closed-box identity remains false in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-553873c34c6ee1bea9af28f9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_implication_shape_iff_false",
+      "kind": "lemma",
+      "line": 495,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_implication_shape_iff_false (a b : Fin 0 → ℝ) :\n    ((∀ i, a i ≤ b i) →\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) ↔ False",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, even the implication-shaped form\n`(∀ i, a i ≤ b i) → m*(Icc a b) = ...` is equivalent to `False` because the\nbounds premise is vacuous.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8bef9392ac46389dcb3cec97",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_no_bounded_solution",
+      "kind": "lemma",
+      "line": 508,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_no_bounded_solution :\n    ¬ ∃ (a b : Fin 0 → ℝ), (∀ i, a i ≤ b i) ∧\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, no bounded closed box can satisfy\nthe claimed closed-box outer-measure identity in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3c85f6d34f5967c1ffb36e70",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_instance_implies_false",
+      "kind": "lemma",
+      "line": 517,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_instance_implies_false\n    (a b : Fin 0 → ℝ) (_h : ∀ i, a i ≤ b i)\n    (hEq :\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: any claimed closed-box formula instance in dimension `0`\nimmediately yields `False` in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5f70bc94afd77aa872477c05",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_equality_implies_false",
+      "kind": "lemma",
+      "line": 526,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_equality_implies_false\n    (a b : Fin 0 → ℝ)\n    (hEq :\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the dimension-`0` closed-box equality is contradictory,\neven without using any bounds hypothesis.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7cf7ad62eab32448cfd443e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_counterexample",
+      "kind": "lemma",
+      "line": 535,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_counterexample :\n    ∃ (a b : Fin 0 → ℝ), (∀ i, a i ≤ b i) ∧\n      boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: there is an explicit `n = 0` closed-box\ncounterexample with vacuous coordinate-wise bounds.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ddbc8c773c11830eb0b71e31",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_exists_dimensionwise_counterexample",
+      "kind": "lemma",
+      "line": 544,
+      "original_header": "lemma helperForProposition_7_2_exists_dimensionwise_counterexample :\n    ∃ (n : ℕ) (a b : Fin n → ℝ), (∀ i, a i ≤ b i) ∧\n      boxOuterMeasure n (Set.Icc a b) ≠ ENNReal.ofReal (∏ i, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: the universal closed-box identity has a concrete\ncounterexample in the family of all dimensions (again witnessed at `n = 0`).",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5250ba8c2f3c3b1a616f4a03",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_specialization_forces_top_eq_one",
+      "kind": "lemma",
+      "line": 553,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_specialization_forces_top_eq_one\n    (hEq :\n      boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) =\n        ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i))) :\n    (⊤ : ENNReal) = (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: the concrete `n = 0` specialization of the target equality\nforces the impossible identity `⊤ = 1`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f10664d516e49c5d663299bb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_specialization_contradiction",
+      "kind": "lemma",
+      "line": 569,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_specialization_contradiction\n    (hEq :\n      boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) =\n        ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i))) : False",
+      "natural_language_context": "Helper for Proposition 7.2: the specific `n = 0`, `a = b = Fin.elim0` specialization\nof the closed-box identity is contradictory in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a292b6ec913f924129918d3b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_family_false",
+      "kind": "lemma",
+      "line": 578,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_family_false :\n    ¬ (∀ (a b : Fin 0 → ℝ), (∀ i, a i ≤ b i) →\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: even when restricted to dimension `0`, the closed-box\nformula cannot hold for all boxes in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b98843e8067b665b0d16029",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_family_explicitBounds_false",
+      "kind": "lemma",
+      "line": 589,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_family_explicitBounds_false :\n    ¬ (∀ (a b : Fin 0 → ℝ) (h : ∀ i, a i ≤ b i),\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: in dimension `0`, the family statement written with an\nexplicit bounds argument (matching the target binder order) is also impossible.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-daca7b019143fdde5bbdd694",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_universal_formula_false",
+      "kind": "lemma",
+      "line": 604,
+      "original_header": "lemma helperForProposition_7_2_universal_formula_false :\n    ¬ (∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the fully universal closed-box formula is inconsistent\nwith the current zero-dimensional model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e0982d778241b7c78d4b185a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_universal_formula_implies_false",
+      "kind": "lemma",
+      "line": 614,
+      "original_header": "lemma helperForProposition_7_2_universal_formula_implies_false\n    (hAll :\n      ∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: any universal proof object for the closed-box formula\nimmediately yields a contradiction in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83bb4d0f8a7617cb851b9b04",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_universalImplicationShape_isEmpty",
+      "kind": "lemma",
+      "line": 623,
+      "original_header": "lemma helperForProposition_7_2_universalImplicationShape_isEmpty :\n    IsEmpty (∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the implication-shaped universal family\nhas no inhabitant in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e92c37ac53c0dfd93007b9d6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_universalImplicationShape_iff_false",
+      "kind": "lemma",
+      "line": 632,
+      "original_header": "lemma helperForProposition_7_2_universalImplicationShape_iff_false :\n    ((∀ n (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) ↔ False)",
+      "natural_language_context": "Helper for Proposition 7.2: equivalently, the implication-shaped universal family\nis logically `False` in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fc4a43eca387209d06aee2d1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_fixedDimension_family_forces_nonzero",
+      "kind": "lemma",
+      "line": 643,
+      "original_header": "lemma helperForProposition_7_2_fixedDimension_family_forces_nonzero\n    (n : ℕ)\n    (hAtDim :\n      ∀ (a b : Fin n → ℝ), (∀ i, a i ≤ b i) →\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    n ≠ 0",
+      "natural_language_context": "Helper for Proposition 7.2: if the closed-box formula holds for all boxes in a fixed\ndimension `n`, then necessarily `n ≠ 0` in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6a996248180610463f6f4342",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_zero_ne_zero",
+      "kind": "lemma",
+      "line": 662,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_zero_ne_zero\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    (0 : ℕ) ≠ 0",
+      "natural_language_context": "Helper for Proposition 7.2: any proof object of the target quantifier shape forces the\nimpossible conclusion `(0 : ℕ) ≠ 0` via the fixed-dimension obstruction at `n = 0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73c94a7317bf93b40a5f7eee",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_zeroDim_specialization",
+      "kind": "lemma",
+      "line": 673,
+      "original_header": "lemma helperForProposition_7_2_targetShape_zeroDim_specialization\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) =\n      ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i))",
+      "natural_language_context": "Helper for Proposition 7.2: the exact quantifier shape of the target theorem\nstill specializes to a contradiction in dimension `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8894d38a7ca02b991e487db5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_top_eq_one",
+      "kind": "lemma",
+      "line": 688,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_top_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    (⊤ : ENNReal) = (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape forces `⊤ = 1` by the\ndimension-`0` specialization in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-670f2344e5dbff3eeebc0145",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_top_eq_one",
+      "kind": "lemma",
+      "line": 708,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_top_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape directly contradicts\n`ENNReal.top_ne_one` through the dimension-`0` specialization.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e60493fcde070bdd6cd8725",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_implies_false",
+      "kind": "lemma",
+      "line": 718,
+      "original_header": "lemma helperForProposition_7_2_targetShape_implies_false\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the exact quantifier shape of the target theorem\nstill specializes to a contradiction in dimension `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a05bb014d918ea4df76e4138",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_not_satisfiable",
+      "kind": "lemma",
+      "line": 727,
+      "original_header": "lemma helperForProposition_7_2_targetShape_not_satisfiable :\n    ¬ (∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape is not satisfiable in the\ncurrent model because it implies the zero-dimensional contradiction.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b5877e4b822fdb5868ca41ba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_not_nonempty",
+      "kind": "lemma",
+      "line": 735,
+      "original_header": "lemma helperForProposition_7_2_targetShape_not_nonempty :\n    ¬ Nonempty (∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the exact target quantifier shape has no inhabitant in the\ncurrent model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-594455464c0f1a31f2e741ed",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_isEmpty",
+      "kind": "lemma",
+      "line": 744,
+      "original_header": "lemma helperForProposition_7_2_targetShape_isEmpty :\n    IsEmpty (∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: equivalently, the target quantifier-shape type is empty in\nthe current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-776b9a7c43e00be7dbfaaece",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_iff_false",
+      "kind": "lemma",
+      "line": 753,
+      "original_header": "lemma helperForProposition_7_2_targetShape_iff_false :\n    ((∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) ↔ False)",
+      "natural_language_context": "Helper for Proposition 7.2: in the current model, the exact target quantifier shape is\nequivalent to `False`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c05f7ae39cd5891c7bb547a4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_singleInstance_with_zero_dimension_contradiction",
+      "kind": "lemma",
+      "line": 764,
+      "original_header": "lemma helperForProposition_7_2_singleInstance_with_zero_dimension_contradiction\n    {n : ℕ} {a b : Fin n → ℝ}\n    (hn : n = 0)\n    (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: any single closed-box equality instance in a dimension\nidentified with `0` is contradictory in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c05eb5acc5e2b1a7014be192",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_singleInstance_forces_positive_dimension",
+      "kind": "lemma",
+      "line": 774,
+      "original_header": "lemma helperForProposition_7_2_singleInstance_forces_positive_dimension\n    {n : ℕ} {a b : Fin n → ℝ}\n    (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    ∃ d : ℕ, n = d + 1",
+      "natural_language_context": "Helper for Proposition 7.2: any single closed-box equality instance in this model\nforces the ambient dimension to be positive.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8273c3b5f0638acb269a782a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_singleInstance_forces_nonzero",
+      "kind": "lemma",
+      "line": 788,
+      "original_header": "lemma helperForProposition_7_2_singleInstance_forces_nonzero\n    {n : ℕ} {a b : Fin n → ℝ}\n    (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    n ≠ 0",
+      "natural_language_context": "Helper for Proposition 7.2: any single closed-box equality instance in this model\nalready forces the ambient dimension to be nonzero.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-09eb97a6059aabf02edf1700",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_zero_eq_succ",
+      "kind": "lemma",
+      "line": 802,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_zero_eq_succ\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    ∃ d : ℕ, (0 : ℕ) = d + 1",
+      "natural_language_context": "Helper for Proposition 7.2: the full target quantifier shape yields the impossible\nidentity `0 = d + 1` for some natural `d`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3efd56af98c3b8e1b8813162",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_all_dimensions_nonzero",
+      "kind": "lemma",
+      "line": 821,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_all_dimensions_nonzero\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    ∀ n : ℕ, n ≠ 0",
+      "natural_language_context": "Helper for Proposition 7.2: a proof object of the full target quantifier shape would\nforce every natural number to be nonzero, by specializing at each dimension.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9677fbc4d8fe5e6da7085127",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_two_contradiction_routes",
+      "kind": "lemma",
+      "line": 841,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_two_contradiction_routes\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    (⊤ = (1 : ENNReal)) ∧ ((0 : ℕ) ≠ 0)",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape simultaneously forces two\nincompatible consequences (`⊤ = 1` and `0 ≠ 0`) under the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-986204ccd6cc12ffef664a57",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_zero_eq_one",
+      "kind": "lemma",
+      "line": 852,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_zero_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    (0 : ℕ) = 1",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape is contradictory because\n`0` cannot be the successor of a natural number.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-79e015d9349b0494261d563c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_zero_eq_one",
+      "kind": "lemma",
+      "line": 863,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_zero_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape implies `False` because it\nwould force the absurd natural-number identity `0 = 1`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8244304ff45a2bb376124f1e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_nat",
+      "kind": "lemma",
+      "line": 872,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_nat\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape is contradictory because\n`0` cannot be the successor of a natural number.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5b13f75454acf2a869c99dd5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_all_dimensions_positive",
+      "kind": "lemma",
+      "line": 881,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_all_dimensions_positive\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    ∀ n : ℕ, 0 < n",
+      "natural_language_context": "Helper for Proposition 7.2: any proof object of the full target quantifier shape\nforces every natural dimension to be strictly positive.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cb279e8fef47d550b6caa96e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_zero_lt_zero",
+      "kind": "lemma",
+      "line": 892,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_zero_lt_zero\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    (0 : ℕ) < 0",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape forces the absurd strict\ninequality `0 < 0` by specialization at dimension `0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-42385b0312a83bdf9d0fef2b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_lt_irrefl",
+      "kind": "lemma",
+      "line": 901,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_lt_irrefl\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape implies `False` because\n`Nat.lt_irrefl 0` rules out the forced inequality `0 < 0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bc7796ed99f2acb96697bc34",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_implies_zeroDim_family",
+      "kind": "lemma",
+      "line": 911,
+      "original_header": "lemma helperForProposition_7_2_targetShape_implies_zeroDim_family\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    ∀ (a b : Fin 0 → ℝ) (h : ∀ i, a i ≤ b i),\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))",
+      "natural_language_context": "Helper for Proposition 7.2: a proof object of the exact target quantifier shape\nspecializes to the explicit dimension-`0` family statement with bounds as parameters.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d4cd40d8f8a9b25845abae81",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family",
+      "kind": "lemma",
+      "line": 922,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: reducing the exact target quantifier shape to the\ndimension-`0` family immediately yields `False` in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-db6d1a8cb75d984319cf747d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_canonical_equality_ne",
+      "kind": "lemma",
+      "line": 935,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_canonical_equality_ne :\n    boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) ≠\n      ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i))",
+      "natural_language_context": "Helper for Proposition 7.2: the canonical dimension-`0` closed-box equality is\nfalse in the current model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-96e5905af0b370af30b50e9b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_canonical_zeroDim_ne",
+      "kind": "lemma",
+      "line": 943,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_canonical_zeroDim_ne\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape\ncontradicts the canonical dimension-`0` inequality witness.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ac0453724c3778da9f4ad125",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_zeroDim_univ_measure_eq_one",
+      "kind": "lemma",
+      "line": 954,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_zeroDim_univ_measure_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) = (1 : ENNReal)",
+      "natural_language_context": "Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape forces\n`boxOuterMeasure 0 Set.univ = 1` by specializing to `a = b = Fin.elim0`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a53ee3682fd9720fc0fbcee5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_eq_one",
+      "kind": "lemma",
+      "line": 977,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_eq_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape implies `False` because its\ndimension-`0` specialization forces `boxOuterMeasure 0 Set.univ = 1`, contradicting\n`boxOuterMeasure 0 Set.univ = ⊤`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1f0740fccf6b50287c730b8e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_ne_one",
+      "kind": "lemma",
+      "line": 997,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_univ_ne_one\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: the target quantifier shape implies `False` because its\ndimension-`0` specialization forces `boxOuterMeasure 0 Set.univ = 1`, contradicting the\nalready established `boxOuterMeasure 0 Set.univ ≠ 1`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a166abfc2a3abb880c9cb47d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_zeroDim_family_isEmpty",
+      "kind": "lemma",
+      "line": 1009,
+      "original_header": "lemma helperForProposition_7_2_zeroDim_family_isEmpty :\n    IsEmpty (∀ (a b : Fin 0 → ℝ) (h : ∀ i, a i ≤ b i),\n      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the full dimension-`0` implication family is empty in the\ncurrent model.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f2d29d05bbd111f29d1c3b8c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family_isEmpty",
+      "kind": "lemma",
+      "line": 1018,
+      "original_header": "lemma helperForProposition_7_2_targetShape_forces_false_via_zeroDim_family_isEmpty\n    (hTarget :\n      ∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n        boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :\n    False",
+      "natural_language_context": "Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape yields\nan inhabitant of an empty dimension-`0` family type, hence `False`.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8e50763b47b83956e89e817d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_targetShape_negated",
+      "kind": "lemma",
+      "line": 1031,
+      "original_header": "lemma helperForProposition_7_2_targetShape_negated :\n    ¬ (∀ (n : ℕ) (a b : Fin n → ℝ) (_h : ∀ i, a i ≤ b i),\n      boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)))",
+      "natural_language_context": "Helper for Proposition 7.2: the full target quantifier shape is refuted in the\ncurrent model, expressed directly as a negated proposition.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5c6c6d60fcd78ecca430dfd7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_positiveDim_eq_succ",
+      "kind": "lemma",
+      "line": 1038,
+      "original_header": "lemma helperForProposition_7_2_positiveDim_eq_succ\n    {n : ℕ} (hn : 0 < n) :\n    ∃ d : ℕ, n = d + 1",
+      "natural_language_context": "Helper for Proposition 7.2: every positive natural number is a successor.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2216fa5a0a7830a03d3cf280",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_closedBox_volume_le_coverSum",
+      "kind": "lemma",
+      "line": 1046,
+      "original_header": "lemma helperForProposition_7_2_closedBox_volume_le_coverSum\n    {d : ℕ} (a b : Fin (d + 1) → ℝ) (h : ∀ i, a i ≤ b i)\n    (C : ℕ → OpenBox (d + 1))\n    (hcover : IsCoveredByBoxes (Set.Icc a b) C) :\n    ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) ≤\n      ∑' j, ENNReal.ofReal ((C j).volume)",
+      "natural_language_context": "Helper for Proposition 7.2: any countable open-box cover of a closed box has total\ncovering volume at least the closed-box volume term.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a067f3bc1e109fed005c423e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_2_closedBox_outer_ge_volume",
+      "kind": "lemma",
+      "line": 1087,
+      "original_header": "lemma helperForProposition_7_2_closedBox_outer_ge_volume\n    {d : ℕ} (a b : Fin (d + 1) → ℝ) (h : ∀ i, a i ≤ b i) :\n    ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) ≤\n      boxOuterMeasure (d + 1) (Set.Icc a b)",
+      "natural_language_context": "Helper for Proposition 7.2: the closed-box volume term is a lower bound for\n`boxOuterMeasure` in positive dimension.",
+      "source_sha256": "22e5401de56e59927097a6748945dc5d7e770504f5c1f1b63cde01ce4965987e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "item_key": "F-eab8d18a7dbaeb28f0d0fd00",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "BinaryRelationOn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.BinaryRelationOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "binaryRelationOn_equiv_relation",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.binaryRelationOn_equiv_relation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finiteExampleSet",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.finiteExampleSet",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exampleLtRelationPairs",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.exampleLtRelationPairs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exampleEqRelationPairs",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.exampleEqRelationPairs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "daggerRelationPairs",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.daggerRelationPairs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example_relation_membership",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.example_relation_membership",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ReflexiveRelationOn",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.ReflexiveRelationOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "reflexiveRelationOn_iff",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.reflexiveRelationOn_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SymmetricRelationOn",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.SymmetricRelationOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetricRelationOn_iff",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.symmetricRelationOn_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "TransitiveRelationOn",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.TransitiveRelationOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "transitiveRelationOn_iff",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.transitiveRelationOn_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "equivalenceRelationOn",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.equivalenceRelationOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "equivalenceRelationOn_iff_equivalence",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.equivalenceRelationOn_iff_equivalence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exampleRelationLtOnA",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.exampleRelationLtOnA",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exampleRelationLeOnA",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.exampleRelationLeOnA",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exampleStarRelation",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.exampleStarRelation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finiteExampleSet_le2_or_eq3",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.finiteExampleSet_le2_or_eq3",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exampleRelationLt_properties",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.exampleRelationLt_properties",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exampleRelationLe_properties",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.exampleRelationLe_properties",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exampleStarRelation_equivalence",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.exampleStarRelation_equivalence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "equivalenceClass",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.equivalenceClass",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "equivalenceClass_eq_setoid_r",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.equivalenceClass_eq_setoid_r",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "equivalenceClass_unique",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.equivalenceClass_unique",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "related_iff_equivalenceClass_eq",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.related_iff_equivalenceClass_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "RatPair",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.RatPair",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ratPairRel",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.ratPairRel",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ratPairRel_equivalence",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.ratPairRel_equivalence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ratPairSetoid",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.ratPairSetoid",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rationalNumbersQuot",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.rationalNumbersQuot",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ratPairToRat",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.ratPairToRat",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ratPairRel_iff_toRat_eq",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.ratPairRel_iff_toRat_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rationalNumbersQuot_equiv_rat",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.rationalNumbersQuot_equiv_rat",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5220591a5f5982cfd1a17ea6627b8ef96cc638c5e7a47bc51eecb25ac9a26860",
+  "source_target_sha256": "8f2d9e9a13de8c83c8132c9c9a84eb4ce5120df0242959b634ad1f60965a21ee",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

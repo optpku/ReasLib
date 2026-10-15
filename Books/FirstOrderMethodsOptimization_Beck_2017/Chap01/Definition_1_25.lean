@@ -1,6 +1,13 @@
-import Mathlib
+module
+
+
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Order.Group.PosPart
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 section
 
@@ -19,5 +26,7 @@ variable {n : ℕ}
 theorem posPart_apply (x : Fin n → ℝ) (i : Fin n) :
     x⁺ i = max (x i) 0 := by
   rfl
+
+end
 
 end

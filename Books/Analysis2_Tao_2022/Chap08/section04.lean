@@ -1,4 +1,6 @@
 module
+public import Mathlib
+
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.Haar.OfBasis

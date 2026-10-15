@@ -1,0 +1,21 @@
+{
+  "item_key": "F-3416a2b275385395678a6ac7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "convex_iff_smul_add_sub_mem",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.convex_iff_smul_add_sub_mem",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "82abd2b536123781fb359e4e01492f67156197ae16c143793d5b8768b54f3dc2",
+  "source_target_sha256": "abf279d4f3bf6f0965cc74bc15b0c114db5285ab3c79af931f37ac298805ca0a",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

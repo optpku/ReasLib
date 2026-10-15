@@ -1,0 +1,1002 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+  "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+  "units": [
+    {
+      "item_key": "C-0335598bc846870a3d8cb4fc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "IsClusterPoint",
+      "kind": "def",
+      "line": 11,
+      "original_header": "def IsClusterPoint (S : Set ℝ) (x : ℝ) : Prop",
+      "natural_language_context": "Definition 3.1.1: For a set `S ⊆ ℝ`, a real number `x` is a cluster point of\n`S` if for every `ε > 0` the punctured neighborhood `(x - ε, x + ε) ∩ S \\ {x}`\nis nonempty.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26a78c0123bed26b151699f3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "isClusterPoint_iff_mem_closure_diff",
+      "kind": "lemma",
+      "line": 16,
+      "original_header": "lemma isClusterPoint_iff_mem_closure_diff (S : Set ℝ) (x : ℝ) :\n    IsClusterPoint S x ↔ x ∈ closure (S \\ {x})",
+      "natural_language_context": "Mathlib expresses cluster points via closure of punctured sets.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsClusterPoint"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "isClusterPoint_iff_mem_closure_diff"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9853a170786acd1c2475ff4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "isClusterPoint_iff_exists_seq_tendsto",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "lemma isClusterPoint_iff_exists_seq_tendsto (S : Set ℝ) (x : ℝ) :\n    IsClusterPoint S x ↔\n      ∃ u : ℕ → ℝ,\n        (∀ n, u n ∈ S ∧ u n ≠ x) ∧ Tendsto u atTop (𝓝 x)",
+      "natural_language_context": "Proposition 3.1.2: A real number `x` is a cluster point of `S ⊆ ℝ` iff\nthere exists a sequence `(xₙ)` with each `xₙ ∈ S`, `xₙ ≠ x`, and\n`xₙ → x`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "isClusterPoint_iff_exists_seq_tendsto"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-42dc368193038ae78e46b965",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "LimitWithin",
+      "kind": "def",
+      "line": 132,
+      "original_header": "def LimitWithin (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) : Prop",
+      "natural_language_context": "Definition 3.1.3: A function `f : ℝ → ℝ` converges to `L` as `x` approaches\n`c` within a set `S` if `c` is a cluster point of `S` and for every `ε > 0`\nthere is `δ > 0` such that for all `x ∈ S` with `x ≠ c` and `|x - c| < δ` we\nhave `|f x - L| < ε`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7eabbe8a4fbb2f2838b993aa",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "exists_mem_near_cluster",
+      "kind": "lemma",
+      "line": 139,
+      "original_header": "lemma exists_mem_near_cluster {S : Set ℝ} {c δ : ℝ}\n    (hc : IsClusterPoint S c) (hδ : 0 < δ) :\n    ∃ x ∈ S, x ≠ c ∧ |x - c| < δ",
+      "natural_language_context": "Given a cluster point and a radius, we can find a point of the set that\nlies within that radius yet differs from the center.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "exists_mem_near_cluster"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-099bb6ed1b5c4bcba8da7094",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_sub_lt_of_add",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma abs_sub_lt_of_add {a b c ε : ℝ} (h₁ : |a - b| < ε / 2)\n    (h₂ : |b - c| < ε / 2) : |a - c| < ε",
+      "natural_language_context": "A quantitative triangle inequality specialized to halving an epsilon.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-02f35098ae17d8e50fee894a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_diff_singleton_iff",
+      "kind": "lemma",
+      "line": 169,
+      "original_header": "lemma mem_diff_singleton_iff {S : Set ℝ} {x c : ℝ} :\n    x ∈ S \\ {c} ↔ x ∈ S ∧ x ≠ c",
+      "natural_language_context": "Membership in `S \\ {c}` means membership in `S` and inequality to `c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1f6cd89539da65b30a75f48c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_to_tendsto",
+      "kind": "lemma",
+      "line": 174,
+      "original_header": "lemma limitWithin_to_tendsto {S : Set ℝ} {f : ℝ → ℝ} {c L : ℝ} :\n    LimitWithin S f c L → Tendsto f (𝓝[S \\ {c}] c) (𝓝 L)",
+      "natural_language_context": "Convert `LimitWithin` to a `Tendsto` statement on `S \\ {c}`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b187ddd9c305a29a042324a8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "tendsto_to_limitWithin_epsdelta",
+      "kind": "lemma",
+      "line": 189,
+      "original_header": "lemma tendsto_to_limitWithin_epsdelta {S : Set ℝ} {f : ℝ → ℝ} {c L : ℝ} :\n    Tendsto f (𝓝[S \\ {c}] c) (𝓝 L) →\n      ∀ ⦃ε : ℝ⦄, 0 < ε →\n        ∃ δ > 0, ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → |x - c| < δ → |f x - L| < ε",
+      "natural_language_context": "Repackage a `Tendsto` statement on `S \\ {c}` into eps-delta form.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1c22cd7af5eaf2e0fac910f7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_iff_tendsto",
+      "kind": "lemma",
+      "line": 205,
+      "original_header": "lemma limitWithin_iff_tendsto (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) :\n    LimitWithin S f c L ↔ IsClusterPoint S c ∧ Tendsto f (𝓝[S \\ {c}] c) (𝓝 L)",
+      "natural_language_context": "Mathlib expresses this limit as a `Tendsto` statement toward the `nhdsWithin`\nfilter that omits the point `c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b5346fd2b73bff893010abf6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_unique",
+      "kind": "lemma",
+      "line": 216,
+      "original_header": "lemma limitWithin_unique (S : Set ℝ) (f : ℝ → ℝ) (c L₁ L₂ : ℝ)\n    (h₁ : LimitWithin S f c L₁) (h₂ : LimitWithin S f c L₂) : L₁ = L₂",
+      "natural_language_context": "Proposition 3.1.4: If `c` is a cluster point of `S ⊆ ℝ` and a function\n`f : ℝ → ℝ` converges to some real number as `x` approaches `c` within `S`,\nthen that limit value is unique.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-99090713488b1fca490e12b0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_le_of_abs_sub_lt_one",
+      "kind": "lemma",
+      "line": 243,
+      "original_header": "lemma abs_le_of_abs_sub_lt_one {x c : ℝ} (h : |x - c| < 1) : |x| ≤ |c| + 1",
+      "natural_language_context": "Bounding `|x|` when `x` lies within `1` of `c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-13a15627f3ac74ac4eeb7de7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_sq_sub_bound",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma abs_sq_sub_bound {x c : ℝ} (h : |x - c| < 1) :\n    |x ^ 2 - c ^ 2| ≤ (2 * |c| + 1) * |x - c|",
+      "natural_language_context": "Bounding `|x^2 - c^2|` by `|x - c|` when `x` is within `1` of `c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e8045b5e4702821cbd6f60b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "tendsto_sq",
+      "kind": "lemma",
+      "line": 282,
+      "original_header": "lemma tendsto_sq (c : ℝ) : Tendsto (fun x : ℝ => x ^ 2) (𝓝 c) (𝓝 (c ^ 2))",
+      "natural_language_context": "Example 3.1.5: For the function `f x = x^2` and any real `c`, the limit\nas `x → c` is `c^2`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd7501fa14c2cb43c7d4ac68",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitValueDiff",
+      "kind": "def",
+      "line": 325,
+      "original_header": "noncomputable def limitValueDiff (x : ℝ) : ℝ",
+      "natural_language_context": "Example 3.1.6: The piecewise function on `[0, 1)` given by `f x = x` for\n`x > 0` and `f 0 = 1` satisfies `f ⟶ 0` as `x → 0` within `[0, 1)`, even though\n`f 0 = 1`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4148852eeea06e2ab7524a3e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitValueDiff_of_ne_zero",
+      "kind": "lemma",
+      "line": 328,
+      "original_header": "lemma limitValueDiff_of_ne_zero {x : ℝ} (hx : x ≠ 0) :\n    limitValueDiff x = x",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eb27af50ebbf85a1d1917835",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitValueDiff_eq_self_of_mem_Ioo",
+      "kind": "lemma",
+      "line": 333,
+      "original_header": "lemma limitValueDiff_eq_self_of_mem_Ioo {x : ℝ}\n    (hx : x ∈ Set.Ioo (0 : ℝ) 1) : limitValueDiff x = x",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df7b0c4c1a01af7739411ca6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_limitValueDiff_eq_of_mem_Ioo",
+      "kind": "lemma",
+      "line": 338,
+      "original_header": "lemma abs_limitValueDiff_eq_of_mem_Ioo {x : ℝ}\n    (hx : x ∈ Set.Ioo (0 : ℝ) 1) : |limitValueDiff x| = x",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31308c20cd673608e54c5c2f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "tendsto_limitValueDiff",
+      "kind": "lemma",
+      "line": 346,
+      "original_header": "lemma tendsto_limitValueDiff :\n    Tendsto limitValueDiff (𝓝[Set.Ioo 0 1] 0) (𝓝 (0 : ℝ))",
+      "natural_language_context": "The limit of `limitValueDiff` at `0` within `(0, 1)` (the punctured part of `[0, 1)`)\nis `0`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-32658cdd12ea489304d4704f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitValueDiff_zero",
+      "kind": "lemma",
+      "line": 366,
+      "original_header": "lemma limitValueDiff_zero : limitValueDiff 0 = (1 : ℝ)",
+      "natural_language_context": "The value of `limitValueDiff` at `0` is `1`, differing from the limit.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8c0c78eebcba2d51c2dd110",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_iff_seq_tendsto",
+      "kind": "lemma",
+      "line": 373,
+      "original_header": "lemma limitWithin_iff_seq_tendsto (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) :\n    LimitWithin S f c L ↔\n      IsClusterPoint S c ∧\n        ∀ u : ℕ → ℝ,\n          (∀ n, u n ∈ S \\ {c}) →\n          Tendsto u atTop (𝓝 c) →\n          Tendsto (fun n => f (u n)) atTop (𝓝 L)",
+      "natural_language_context": "Lemma 3.1.7: For `S ⊆ ℝ`, a cluster point `c` of `S`, a function `f : S → ℝ`,\nand `L : ℝ`, we have `f(x) → L` as `x → c` iff for every sequence `(xₙ)` with\n`xₙ ∈ S \\ {c}` and `xₙ → c`, the sequence `(f xₙ)` converges to `L`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-84c664cab18b5e2bb8480dbc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sinInvSeq",
+      "kind": "def",
+      "line": 491,
+      "original_header": "noncomputable def sinInvSeq (n : ℕ) : ℝ",
+      "natural_language_context": "The sequence `uₙ = 1 / (π n + π / 2)` used in Example 3.1.8.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-79bc676d8fef60d3cf4b0c5b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sinInvSeq_den_pos",
+      "kind": "lemma",
+      "line": 494,
+      "original_header": "lemma sinInvSeq_den_pos (n : ℕ) :\n    0 < Real.pi * (n : ℝ) + Real.pi / 2",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f3e0eb5275109c8852a81609",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sinInvSeq_pos",
+      "kind": "lemma",
+      "line": 505,
+      "original_header": "lemma sinInvSeq_pos (n : ℕ) : 0 < sinInvSeq n",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-433f1eca8810b85ae7db3256",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sinInvSeq_ne_zero",
+      "kind": "lemma",
+      "line": 508,
+      "original_header": "lemma sinInvSeq_ne_zero (n : ℕ) : sinInvSeq n ≠ 0",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bdbf15f15a02547d371c7896",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sinInvSeq_eq",
+      "kind": "lemma",
+      "line": 511,
+      "original_header": "lemma sinInvSeq_eq (n : ℕ) :\n    sinInvSeq n = (1 / Real.pi) * (1 / ((n : ℝ) + (1 / 2 : ℝ)))",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d51c166ab619b5c8eed5bbd8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_inv_seq_tendsto",
+      "kind": "lemma",
+      "line": 529,
+      "original_header": "lemma sin_inv_seq_tendsto :\n    Tendsto sinInvSeq atTop (𝓝 (0 : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2688996227e2693565fb7fde",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_inv_seq_values",
+      "kind": "lemma",
+      "line": 555,
+      "original_header": "lemma sin_inv_seq_values (n : ℕ) :\n    Real.sin (1 / sinInvSeq n) = (-1 : ℝ) ^ n",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-47271a4e475343a56b28d302",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_inv_seq_values'",
+      "kind": "lemma",
+      "line": 568,
+      "original_header": "lemma sin_inv_seq_values' (n : ℕ) :\n    Real.sin ((sinInvSeq n)⁻¹) = (-1 : ℝ) ^ n",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a6d067ec265de8d451d4430b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "pow_neg_one_not_convergent",
+      "kind": "lemma",
+      "line": 572,
+      "original_header": "lemma pow_neg_one_not_convergent :\n    ¬ ∃ L : ℝ,\n        Tendsto (fun n : ℕ => (-1 : ℝ) ^ n) atTop (𝓝 L)",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f6ea762168732e5d34a9ab3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "seq_mul_sin_inv_tendsto_zero",
+      "kind": "lemma",
+      "line": 623,
+      "original_header": "lemma seq_mul_sin_inv_tendsto_zero {v : ℕ → ℝ}\n    (hv_zero : Tendsto v atTop (𝓝 (0 : ℝ))) :\n    Tendsto (fun n => v n * Real.sin (1 / v n)) atTop (𝓝 (0 : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-25018f659f76770406ea39d5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "sin_inv_no_limit",
+      "kind": "lemma",
+      "line": 651,
+      "original_header": "lemma sin_inv_no_limit :\n    ¬ ∃ L : ℝ, LimitWithin Set.univ (fun x : ℝ => Real.sin (1 / x)) 0 L",
+      "natural_language_context": "Example 3.1.8: The limit of `sin (1 / x)` as `x → 0` does not exist, but the\nlimit of `x * sin (1 / x)` as `x → 0` equals `0`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9935deb40e44f569e69ae7c1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limit_mul_sin_inv",
+      "kind": "lemma",
+      "line": 666,
+      "original_header": "lemma limit_mul_sin_inv :\n    LimitWithin Set.univ (fun x : ℝ => x * Real.sin (1 / x)) 0 0",
+      "natural_language_context": "The product `x * sin (1 / x)` converges to `0` as `x → 0`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c583cd34ccc901b499a33be5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "seq_limit_le",
+      "kind": "lemma",
+      "line": 692,
+      "original_header": "lemma seq_limit_le {a b : ℕ → ℝ} {L₁ L₂ : ℝ}\n    (ha : Tendsto a atTop (𝓝 L₁)) (hb : Tendsto b atTop (𝓝 L₂))\n    (hmono : ∀ n, a n ≤ b n) :\n    L₁ ≤ L₂",
+      "natural_language_context": "If two real sequences converge and one bounds the other termwise,\nthen their limits respect the same inequality.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2e3642ed77667775e644f862",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_le_of_le",
+      "kind": "lemma",
+      "line": 744,
+      "original_header": "lemma limitWithin_le_of_le {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}\n    (hf : LimitWithin S f c Lf) (hg : LimitWithin S g c Lg)\n    (hfg : ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → f x ≤ g x) :\n    Lf ≤ Lg",
+      "natural_language_context": "Corollary 3.1.9: If `c` is a cluster point of `S ⊆ ℝ`, `f, g : ℝ → ℝ`\nhave limits `L_f, L_g` as `x → c` within `S`, and `f x ≤ g x` for all\n`x ∈ S \\ {c}`, then `L_f ≤ L_g`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f28e02209b4143d6ab523b3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_mem_interval",
+      "kind": "lemma",
+      "line": 765,
+      "original_header": "lemma limitWithin_mem_interval {S : Set ℝ} {c L a b : ℝ} {f : ℝ → ℝ}\n    (hlim : LimitWithin S f c L)\n    (hbounds : ∀ ⦃x : ℝ⦄, x ∈ S \\ {c} → a ≤ f x ∧ f x ≤ b) :\n    a ≤ L ∧ L ≤ b",
+      "natural_language_context": "Corollary 3.1.10: If `c` is a cluster point of `S ⊆ ℝ`, `f : ℝ → ℝ` has a\nlimit `L` as `x → c` within `S`, and `a ≤ f x ≤ b` for all `x ∈ S \\ {c}`, then\n`a ≤ L ≤ b`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-acdfbebb5167e1f237b45ca9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_squeeze",
+      "kind": "lemma",
+      "line": 794,
+      "original_header": "lemma limitWithin_squeeze {S : Set ℝ} {c L : ℝ} {f g h : ℝ → ℝ}\n    (hf : LimitWithin S f c L) (hh : LimitWithin S h c L)\n    (hfg : ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → f x ≤ g x)\n    (hgh : ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → g x ≤ h x) :\n    LimitWithin S g c L",
+      "natural_language_context": "Corollary 3.1.11 (squeeze theorem): Let `S ⊆ ℝ` and `c` be a cluster point\nof `S`. If `f, g, h : ℝ → ℝ` satisfy `f x ≤ g x ≤ h x` for all `x ∈ S \\ {c}`\nand `f` and `h` both have limit `L` as `x → c` within `S`, then `g` also has\nlimit `L` as `x → c` within `S`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cd06cf621d90005ce5e3ef33",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_add",
+      "kind": "lemma",
+      "line": 829,
+      "original_header": "lemma limitWithin_add {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}\n    (hf : LimitWithin S f c Lf) (hg : LimitWithin S g c Lg) :\n    LimitWithin S (fun x => f x + g x) c (Lf + Lg)",
+      "natural_language_context": "Corollary 3.1.12: Let `S ⊆ ℝ` and `c` be a cluster point of `S`. If\n`f, g : ℝ → ℝ` have limits as `x → c` within `S`, then (i) the limit of\n`f + g` equals the sum of the limits, (ii) the limit of `f - g` equals the\ndifference of the limits, (iii) the limit of `f * g` equals the product of the\nlimits, and (iv) if the limit of `g` is nonzero and `g x ≠ 0` for all\n`x ∈ S \\ {c}`, then the limit of `f / g` equals the quotient of the limits.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7997c7400fce4637a45d4c1a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_sub",
+      "kind": "lemma",
+      "line": 840,
+      "original_header": "lemma limitWithin_sub {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}\n    (hf : LimitWithin S f c Lf) (hg : LimitWithin S g c Lg) :\n    LimitWithin S (fun x => f x - g x) c (Lf - Lg)",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-44e8e36ddad05b6c9c20ee9a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_mul",
+      "kind": "lemma",
+      "line": 855,
+      "original_header": "lemma limitWithin_mul {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}\n    (hf : LimitWithin S f c Lf) (hg : LimitWithin S g c Lg) :\n    LimitWithin S (fun x => f x * g x) c (Lf * Lg)",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-29058512cb4a3de1290cb87c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_div",
+      "kind": "lemma",
+      "line": 866,
+      "original_header": "lemma limitWithin_div {S : Set ℝ} {c Lf Lg : ℝ} {f g : ℝ → ℝ}\n    (hf : LimitWithin S f c Lf) (hg : LimitWithin S g c Lg)\n    (hg0 : ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → g x ≠ 0) (hL0 : Lg ≠ 0) :\n    LimitWithin S (fun x => f x / g x) c (Lf / Lg)",
+      "natural_language_context": "",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66e51aaff4974d4776663116",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_abs",
+      "kind": "lemma",
+      "line": 882,
+      "original_header": "lemma limitWithin_abs {S : Set ℝ} {c L : ℝ} {f : ℝ → ℝ}\n    (hlim : LimitWithin S f c L) :\n    LimitWithin S (fun x => |f x|) c |L|",
+      "natural_language_context": "Corollary 3.1.13: If `S ⊆ ℝ`, `c` is a cluster point of `S`, and the limit\n`lim_{x → c, x ∈ S} f x` exists for a function `f : ℝ → ℝ`, then the limit of\n`|f x|` as `x → c` within `S` equals the absolute value of the limit of `f`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5c08570986f7eddfbf24b819",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "restrictToSubset",
+      "kind": "def",
+      "line": 896,
+      "original_header": "def restrictToSubset {S A : Set ℝ} (f : S → ℝ) (hAS : A ⊆ S) : A → ℝ",
+      "natural_language_context": "Definition 3.1.14: For a function `f : S → ℝ` and a subset `A ⊆ S`, the\nrestriction `f|_A : A → ℝ` is given by `f|_A x = f x` for `x ∈ A`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b781c76cdb8e575ae2b67483",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "clusterPoint_iff_of_local_agree",
+      "kind": "lemma",
+      "line": 903,
+      "original_header": "lemma clusterPoint_iff_of_local_agree\n    {S A : Set ℝ} {c α : ℝ}\n    (hα : 0 < α)\n    (hA : (A \\ {c}) ∩ Set.Ioo (c - α) (c + α) =\n          (S \\ {c}) ∩ Set.Ioo (c - α) (c + α)) :\n    IsClusterPoint A c ↔ IsClusterPoint S c",
+      "natural_language_context": "Proposition 3.1.15(i): If `A ⊆ S ⊆ ℝ` agree with `S` on a punctured\nneighborhood of `c` (i.e., there exists `α > 0` with `(A \\ {c}) ∩ (c-α, c+α) =\n(S \\ {c}) ∩ (c-α, c+α)`), then `c` is a cluster point of `A` iff it is a cluster\npoint of `S`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-87d035e0dc8c7501ced5d1f7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_imp_of_local_agree",
+      "kind": "lemma",
+      "line": 988,
+      "original_header": "lemma limitWithin_imp_of_local_agree\n    {S A : Set ℝ} {c α L : ℝ} {f : ℝ → ℝ}\n    (hα : 0 < α)\n    (hA : (A \\ {c}) ∩ Set.Ioo (c - α) (c + α) =\n          (S \\ {c}) ∩ Set.Ioo (c - α) (c + α))\n    (hlim : ∀ ⦃ε : ℝ⦄, 0 < ε →\n        ∃ δ > 0,\n          ∀ ⦃x : ℝ⦄, x ∈ S → x ≠ c → |x - c| < δ → |f x - L| < ε) :\n    ∀ ⦃ε : ℝ⦄, 0 < ε →\n      ∃ δ > 0,\n        ∀ ⦃x : ℝ⦄, x ∈ A → x ≠ c → |x - c| < δ → |f x - L| < ε",
+      "natural_language_context": "The ε–δ condition for the limit within `S` implies the corresponding\ncondition within `A` provided the sets coincide on a punctured neighborhood of\n`c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-08e46f16aaaf0a6e2ee31782",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_iff_of_local_agree",
+      "kind": "lemma",
+      "line": 1037,
+      "original_header": "lemma limitWithin_iff_of_local_agree\n    {S A : Set ℝ} {c α L : ℝ} {f : ℝ → ℝ}\n    (hα : 0 < α)\n    (hA : (A \\ {c}) ∩ Set.Ioo (c - α) (c + α) =\n          (S \\ {c}) ∩ Set.Ioo (c - α) (c + α))\n    (_ : IsClusterPoint S c) :\n    LimitWithin S f c L ↔ LimitWithin A f c L",
+      "natural_language_context": "Proposition 3.1.15(ii): Under the same local agreement near `c` and assuming\n`c` is a cluster point of `S`, the limit of `f` along `S` at `c` equals that of\nits restriction to `A`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed04b94efc82cf09e57376d7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "RightLimitWithin",
+      "kind": "def",
+      "line": 1060,
+      "original_header": "def RightLimitWithin (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) : Prop",
+      "natural_language_context": "Definition 3.1.16: For a function `f : ℝ → ℝ`, the right-hand limit of `f`\nat `c` along a set `S` is the limit of the restriction of `f` to `S ∩ (c, ∞)`\nas `x → c`. The left-hand limit is defined analogously using `S ∩ (-∞, c)`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d5956e736f48eaa6dce4be80",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "LeftLimitWithin",
+      "kind": "def",
+      "line": 1065,
+      "original_header": "def LeftLimitWithin (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) : Prop",
+      "natural_language_context": "The left-hand limit of `f` at `c` along `S`, given by restricting to\n`S ∩ (-∞, c)` and taking the limit as `x → c`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9178382331de3e83d25c936",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "rightLimitWithin_iff_tendsto",
+      "kind": "lemma",
+      "line": 1070,
+      "original_header": "lemma rightLimitWithin_iff_tendsto (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) :\n    RightLimitWithin S f c L ↔\n      IsClusterPoint (S ∩ Set.Ioi c) c ∧\n        Tendsto f (𝓝[S ∩ Set.Ioi c] c) (𝓝 L)",
+      "natural_language_context": "Right-hand limits coincide with mathlib's `Tendsto` along the `𝓝` within\nthe right half-neighborhood.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11c6cad6d142f4e1d4c56904",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "leftLimitWithin_iff_tendsto",
+      "kind": "lemma",
+      "line": 1079,
+      "original_header": "lemma leftLimitWithin_iff_tendsto (S : Set ℝ) (f : ℝ → ℝ) (c L : ℝ) :\n    LeftLimitWithin S f c L ↔\n      IsClusterPoint (S ∩ Set.Iio c) c ∧\n        Tendsto f (𝓝[S ∩ Set.Iio c] c) (𝓝 L)",
+      "natural_language_context": "Left-hand limits coincide with mathlib's `Tendsto` along the `𝓝` within\nthe left half-neighborhood.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-669a8aacfa28624d9b01da1e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+      "chapter": "Chap03",
+      "source_name": "limitWithin_iff_left_right",
+      "kind": "lemma",
+      "line": 1089,
+      "original_header": "lemma limitWithin_iff_left_right {S : Set ℝ} {c L : ℝ} {f : ℝ → ℝ}\n    (hleft : IsClusterPoint (S ∩ Set.Iio c) c)\n    (hright : IsClusterPoint (S ∩ Set.Ioi c) c) :\n    IsClusterPoint S c ∧\n      (LimitWithin S f c L ↔\n        LeftLimitWithin S f c L ∧ RightLimitWithin S f c L)",
+      "natural_language_context": "Proposition 3.1.17: If `c` is a cluster point of both `S ∩ (-∞, c)` and\n`S ∩ (c, ∞)`, then `c` is a cluster point of `S`, and `f(x) → L` as `x → c`\nwithin `S` iff both the left-hand and right-hand limits along `S` equal `L`.",
+      "source_sha256": "48121bb1e5babe7eddc32ce68548a009f304533b8d313ee0a78cbe4b7930eb7a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

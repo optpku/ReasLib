@@ -1,0 +1,564 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+  "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+  "units": [
+    {
+      "item_key": "C-c411f48fd9a011b6c6891e6c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IsRealAnalyticAt",
+      "kind": "def",
+      "line": 9,
+      "original_header": "def IsRealAnalyticAt (E : Set ℝ) (f : E → ℝ) (a : E) : Prop",
+      "natural_language_context": "Definition 4.2.1 (Real analytic at a point): let `E ⊆ ℝ`, `f : E → ℝ`, and `a ∈ E` be an interior point of `E`. The function `f` is real analytic at `a` if there exist `r > 0` and coefficients `c : ℕ → ℝ` such that `(a-r, a+r) ⊆ E`, the power series `∑ c n (x-a)^n` converges for every `x ∈ (a-r, a+r)` (encoding radius of convergence at least `r`), and `f x` equals that series on `(a-r, a+r)`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0fff45ed064411d7145e2ed0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IsRealAnalyticOn",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def IsRealAnalyticOn (E : Set ℝ) (f : E → ℝ) : Prop",
+      "natural_language_context": "A function on `E` is real analytic on `E` when `E` is open and the function is real analytic at each point of `E`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ba1e0246e1c4fddc05fda91",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "HasNoIsolatedPoints",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def HasNoIsolatedPoints (E : Set ℝ) : Prop",
+      "natural_language_context": "A set of real numbers has no isolated points if every `x ∈ E` is a limit point of `E`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1f51fe15694f2b50ae2422b5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "SubtypeExtension",
+      "kind": "def",
+      "line": 28,
+      "original_header": "noncomputable def SubtypeExtension (E : Set ℝ) (f : E → ℝ) : ℝ → ℝ",
+      "natural_language_context": "Canonical extension of `f : E → ℝ` to `ℝ`, taking value `0` off `E`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-70ac043819497193a2b761bb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "FirstDerivativeSub",
+      "kind": "def",
+      "line": 32,
+      "original_header": "noncomputable def FirstDerivativeSub (E : Set ℝ) (f : E → ℝ) : E → ℝ",
+      "natural_language_context": "The first derivative `f' : E → ℝ`, defined by the within-set derivative on `E`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c834f74f8f65cb96a40db097",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IteratedDerivativeSub",
+      "kind": "def",
+      "line": 36,
+      "original_header": "noncomputable def IteratedDerivativeSub (E : Set ℝ) (f : E → ℝ) : ℕ → E → ℝ\n  | 0 => f\n  | n + 1 => FirstDerivativeSub E (IteratedDerivativeSub E f n)\n\n/-- A function `f : E → ℝ` is once differentiable on `E` when it is differentiable within `E` at every point of `E`. -/",
+      "natural_language_context": "Iterated derivatives on `E`: `f^(0)=f` and `f^(n+1)` is the first derivative of `f^(n)`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-684ed77cc914de830868d8d2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IsOnceDifferentiableSub",
+      "kind": "def",
+      "line": 41,
+      "original_header": "def IsOnceDifferentiableSub (E : Set ℝ) (f : E → ℝ) : Prop",
+      "natural_language_context": "A function `f : E → ℝ` is once differentiable on `E` when it is differentiable within `E` at every point of `E`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ab7123a5fc8ec2a83adf3016",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IsKTimesDifferentiableSub",
+      "kind": "def",
+      "line": 54,
+      "original_header": "def IsKTimesDifferentiableSub (E : Set ℝ) (f : E → ℝ) : ℕ → Prop",
+      "natural_language_context": "Definition 4.2.2 (`k`-times differentiability on a set).\n\n(i) once differentiable means differentiable at every point of `E`;\n(ii) for `k ≥ 2`, `k`-times differentiable is defined recursively via the derivative;\n(iii) iterated derivatives are `f^(0)=f`, `f^(1)=f'`, `f^(k)=((f^(k-1))')`;\n(iv) infinitely differentiable (smooth) means `k`-times differentiable for every `k ≥ 0`.\n\nThe standing hypothesis that every point of `E` is a limit point of `E` is recorded by\n`HasNoIsolatedPoints E` as part of the definition.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f47a1b03124319795751191b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "IsSmoothSub",
+      "kind": "def",
+      "line": 61,
+      "original_header": "def IsSmoothSub (E : Set ℝ) (f : E → ℝ) : Prop",
+      "natural_language_context": "A function on `E` is smooth when it is `k`-times differentiable for every `k : ℕ`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cf4a12c397af95557953396f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "absCube",
+      "kind": "def",
+      "line": 65,
+      "original_header": "def absCube : ℝ → ℝ",
+      "natural_language_context": "The function `x ↦ |x|^3` on `ℝ`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b8a8ed48974a4b0e46e7b283",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "lemma helperForProposition_4_2_1_absCube_eq_absRpowThree :\n    absCube = fun x : ℝ => |x| ^ (3 : ℝ)",
+      "natural_language_context": "Helper for Proposition 4.2.1: rewrite `absCube` using real powers.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree",
+          "owner_file": null,
+          "source_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8404d2c44e25bd4df01c4408",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_absCube",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma helperForProposition_4_2_1_hasDerivAt_absCube (x : ℝ) :\n    HasDerivAt absCube (3 * x * |x|) x",
+      "natural_language_context": "Helper for Proposition 4.2.1: derivative formula for `x ↦ |x|^3`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aef54abed312659c1d72bf56",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_xMulAbs",
+      "kind": "lemma",
+      "line": 88,
+      "original_header": "lemma helperForProposition_4_2_1_hasDerivAt_xMulAbs (x : ℝ) :\n    HasDerivAt (fun y : ℝ => y * |y|) (2 * |x|) x",
+      "natural_language_context": "Helper for Proposition 4.2.1: derivative formula for `x ↦ x|x|`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cdd1646af69d7ad21abb49aa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_derivAbsCube",
+      "kind": "lemma",
+      "line": 129,
+      "original_header": "lemma helperForProposition_4_2_1_hasDerivAt_derivAbsCube (x : ℝ) :\n    HasDerivAt (deriv absCube) (6 * |x|) x",
+      "natural_language_context": "Helper for Proposition 4.2.1: derivative formula for `deriv absCube`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e9fd33d3702bc4633790d26",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv",
+      "kind": "lemma",
+      "line": 141,
+      "original_header": "lemma helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv :\n    ¬DifferentiableAt ℝ (fun x : ℝ => 6 * |x|) 0",
+      "natural_language_context": "Helper for Proposition 4.2.1: the second derivative `x ↦ 6|x|` is not differentiable at `0`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0528dc0bd842f0e2001de5a1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
+      "kind": "theorem",
+      "line": 152,
+      "original_header": "theorem absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero :\n    Differentiable ℝ absCube ∧\n      Differentiable ℝ (deriv absCube) ∧\n        (∀ x : ℝ, deriv absCube x = 3 * x * |x|) ∧\n          (∀ x : ℝ, deriv (deriv absCube) x = 6 * |x|) ∧\n            ¬DifferentiableAt ℝ (deriv (deriv absCube)) 0",
+      "natural_language_context": "Proposition 4.2.1: for `f(x) = |x|^3`, one has\n`f'(x) = 3x|x|` and `f''(x) = 6|x|` for all `x ∈ ℝ`; hence `f` is twice\ndifferentiable on `ℝ`, while `f''` is not differentiable at `0`\n(equivalently, `f` is not three times differentiable at `0`).",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d6b2ee7dc03f634bd63f8a5d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_interval_hasNoIsolatedPoints",
+      "kind": "lemma",
+      "line": 184,
+      "original_header": "lemma helperForProposition_4_2_2_interval_hasNoIsolatedPoints (a r : ℝ) :\n    HasNoIsolatedPoints (Set.Ioo (a - r) (a + r))",
+      "natural_language_context": "Helper for Proposition 4.2.2: open intervals in `ℝ` have no isolated points.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9b2640d9cdd20d4ed07071a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_kZero_seriesTerm_eq",
+      "kind": "lemma",
+      "line": 220,
+      "original_header": "lemma helperForProposition_4_2_2_kZero_seriesTerm_eq\n    (c : ℕ → ℝ) (a x : ℝ) :\n    (fun n : ℕ =>\n      c (n + 0) *\n        ((Nat.factorial (n + 0) : ℝ) / (Nat.factorial n : ℝ)) *\n          (x - a) ^ n) =\n      (fun n : ℕ => c n * (x - a) ^ n)",
+      "natural_language_context": "Helper for Proposition 4.2.2: the `k = 0` termwise coefficient factor is `1`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cdbe2013b668fbb1201356be",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_seriesFormula_kZero",
+      "kind": "lemma",
+      "line": 240,
+      "original_header": "lemma helperForProposition_4_2_2_seriesFormula_kZero\n    {a r : ℝ} (f : Set.Ioo (a - r) (a + r) → ℝ) (c : ℕ → ℝ)\n    (hc :\n      ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n        Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n          f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) :\n    ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n      Summable\n          (fun n : ℕ =>\n            c (n + 0) *\n              ((Nat.factorial (n + 0) : ℝ) / (Nat.factorial n : ℝ)) *\n                (x - a) ^ n) ∧\n        IteratedDerivativeSub (Set.Ioo (a - r) (a + r)) f 0 ⟨x, hx⟩ =\n          ∑' n : ℕ,\n            c (n + 0) *\n              ((Nat.factorial (n + 0) : ℝ) / (Nat.factorial n : ℝ)) *\n                (x - a) ^ n",
+      "natural_language_context": "Helper for Proposition 4.2.2: the target series identity for `k = 0`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-61bc54de6df67f318d1ec912",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_iteratedDerivativeSub_eq_iteratedDerivWithin",
+      "kind": "lemma",
+      "line": 303,
+      "original_header": "lemma helperForProposition_4_2_2_iteratedDerivativeSub_eq_iteratedDerivWithin\n    (E : Set ℝ) (f : E → ℝ) :\n    ∀ k x (hx : x ∈ E),\n      IteratedDerivativeSub E f k ⟨x, hx⟩ =\n        iteratedDerivWithin k (SubtypeExtension E f) E x",
+      "natural_language_context": "Helper for Proposition 4.2.2: `IteratedDerivativeSub` agrees pointwise with\n`iteratedDerivWithin` on the underlying set.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-848e2117cb97d2fa0ec143c3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn",
+      "kind": "lemma",
+      "line": 339,
+      "original_header": "lemma helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn\n    {E : Set ℝ} (f : E → ℝ)\n    (hcont : ContDiffOn ℝ ⊤ (SubtypeExtension E f) E)\n    (hunique : UniqueDiffOn ℝ E) :\n    ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n)",
+      "natural_language_context": "Helper for Proposition 4.2.2: smoothness of the ambient extension implies that every\niterated subtype derivative is once differentiable on the set.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7d215963ac511e9d252f496",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable",
+      "kind": "lemma",
+      "line": 366,
+      "original_header": "lemma helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable\n    {E : Set ℝ} (f : E → ℝ) (hNoIso : HasNoIsolatedPoints E)\n    (hOnce : ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n)) :\n    ∀ k : ℕ, IsKTimesDifferentiableSub E f k",
+      "natural_language_context": "Helper for Proposition 4.2.2: if all iterated derivatives are once differentiable,\nthen the recursive notion of `k`-times differentiability holds for every `k`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-193a3156e854f329dc1a2acd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_hasFPowerSeriesWithinOnBall_of_seriesData",
+      "kind": "lemma",
+      "line": 380,
+      "original_header": "lemma helperForProposition_4_2_2_hasFPowerSeriesWithinOnBall_of_seriesData\n    {a r : ℝ} (hr : 0 < r) (f : Set.Ioo (a - r) (a + r) → ℝ) (c : ℕ → ℝ)\n    (hc :\n      ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n        Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n          f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) :\n    HasFPowerSeriesWithinOnBall\n      (SubtypeExtension (Set.Ioo (a - r) (a + r)) f)\n      (FormalMultilinearSeries.ofScalars ℝ c)\n      (Set.Ioo (a - r) (a + r)) a (ENNReal.ofReal r)",
+      "natural_language_context": "Helper for Proposition 4.2.2: the interval series data gives\n`HasFPowerSeriesWithinOnBall` for the canonical extension.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c0e341334d6102eae1be1c8b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step",
+      "kind": "lemma",
+      "line": 443,
+      "original_header": "lemma helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step\n    (c : ℕ → ℝ) (k n : ℕ) :\n    (((FormalMultilinearSeries.ofScalars ℝ c).iteratedFDerivSeries (k + 1)).coeff n)\n      (fun _ : Fin (k + 1) => (1 : ℝ))\n      =\n    (n + 1 : ℝ) *\n      (((FormalMultilinearSeries.ofScalars ℝ c).iteratedFDerivSeries k).coeff (n + 1))\n        (fun _ : Fin k => (1 : ℝ))",
+      "natural_language_context": "Helper for Proposition 4.2.2: one-step coefficient recursion for\n`iteratedFDerivSeries` evaluated at all-ones.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dcf175787e04454f5cfcbdd3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm",
+      "kind": "lemma",
+      "line": 463,
+      "original_header": "lemma helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm\n    (c : ℕ → ℝ) (k n : ℕ) :\n    (((FormalMultilinearSeries.ofScalars ℝ c).iteratedFDerivSeries k).coeff n)\n      (fun _ : Fin k => (1 : ℝ))\n      =\n    c (n + k) * ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ))",
+      "natural_language_context": "Helper for Proposition 4.2.2: closed-form coefficients for\n`iteratedFDerivSeries` of `ofScalars`, evaluated at all-ones.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-13a3c3d9be94bce4def444eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeries_term_formula",
+      "kind": "lemma",
+      "line": 515,
+      "original_header": "lemma helperForProposition_4_2_2_iteratedFDerivSeries_term_formula\n    (c : ℕ → ℝ) (k n : ℕ) (y : ℝ) :\n    (((FormalMultilinearSeries.ofScalars ℝ c).iteratedFDerivSeries k n)\n      (fun _ : Fin n => y))\n      (fun _ : Fin k => (1 : ℝ))\n      = c (n + k) * ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) * y ^ n",
+      "natural_language_context": "Helper for Proposition 4.2.2: explicit term formula for\n`iteratedFDerivSeries` of `ofScalars`.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d77efad259be2d06045c3d91",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_iteratedDerivWithin_series_formula",
+      "kind": "lemma",
+      "line": 536,
+      "original_header": "lemma helperForProposition_4_2_2_iteratedDerivWithin_series_formula\n    {a r : ℝ} (hr : 0 < r) (f : Set.Ioo (a - r) (a + r) → ℝ) (c : ℕ → ℝ)\n    (hc :\n      ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n        Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n          f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) :\n    ∀ k x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n      Summable\n          (fun n : ℕ =>\n            c (n + k) * ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) * (x - a) ^ n) ∧\n        iteratedDerivWithin k (SubtypeExtension (Set.Ioo (a - r) (a + r)) f)\n          (Set.Ioo (a - r) (a + r)) x =\n          ∑' n : ℕ,\n            c (n + k) * ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) * (x - a) ^ n",
+      "natural_language_context": "Helper for Proposition 4.2.2: series formula for `iteratedDerivWithin` on the interval.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6af272416b6bb283c9acde1c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic",
+      "kind": "lemma",
+      "line": 620,
+      "original_header": "lemma helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic\n    {a r : ℝ} (hr : 0 < r) (f : Set.Ioo (a - r) (a + r) → ℝ) (c : ℕ → ℝ)\n    (hc :\n      ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n        Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n          f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) :\n    ∀ n : ℕ,\n      IsOnceDifferentiableSub (Set.Ioo (a - r) (a + r))\n        (IteratedDerivativeSub (Set.Ioo (a - r) (a + r)) f n)",
+      "natural_language_context": "Helper for Proposition 4.2.2: the interval power-series representation implies that all\niterated subtype derivatives are once differentiable.",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a6caafee6859c0dfd5a7da1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+      "chapter": "Chap04",
+      "source_name": "realAnalyticOnInterval_iteratedDerivative_eq_powerSeries",
+      "kind": "theorem",
+      "line": 663,
+      "original_header": "theorem realAnalyticOnInterval_iteratedDerivative_eq_powerSeries\n    {a r : ℝ} (hr : 0 < r) (f : Set.Ioo (a - r) (a + r) → ℝ)\n    (hseries :\n      ∃ c : ℕ → ℝ,\n        ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n          Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n            f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) :\n    ∃ c : ℕ → ℝ,\n      (∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n        Summable (fun n : ℕ => c n * (x - a) ^ n) ∧\n          f ⟨x, hx⟩ = ∑' n : ℕ, c n * (x - a) ^ n) ∧\n      ∀ k : ℕ,\n        IsKTimesDifferentiableSub (Set.Ioo (a - r) (a + r)) f k ∧\n          ∀ x (hx : x ∈ Set.Ioo (a - r) (a + r)),\n            Summable\n              (fun n : ℕ =>\n                c (n + k) *\n                  ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) *\n                    (x - a) ^ n) ∧\n              IteratedDerivativeSub (Set.Ioo (a - r) (a + r)) f k ⟨x, hx⟩ =\n                ∑' n : ℕ,\n                  c (n + k) *\n                    ((Nat.factorial (n + k) : ℝ) / (Nat.factorial n : ℝ)) *\n                      (x - a) ^ n",
+      "natural_language_context": "Proposition 4.2.2 (Real analytic functions are `k`-times differentiable):\nif `f : (a-r, a+r) → ℝ` has a convergent power-series representation\n`f(x) = ∑' n, c n * (x-a)^n` on `(a-r, a+r)`, then for every `k : ℕ`,\n`f` is `k`-times differentiable on `(a-r, a+r)`, and the `k`-th iterated derivative\nhas the termwise differentiated series\n`∑' n, c (n+k) * ((n+k)! / n!) * (x-a)^n` (equivalently using\n`(n+1)(n+2)...(n+k)`, with empty product `1` when `k = 0`).",
+      "source_sha256": "d85eba16f34f0ffea60021fd525d1e5c84699b7ec1e2cf4d6358783ad53337e2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

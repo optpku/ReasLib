@@ -1,6 +1,10 @@
-import Mathlib.Analysis.Calculus.Gradient.Basic
-import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

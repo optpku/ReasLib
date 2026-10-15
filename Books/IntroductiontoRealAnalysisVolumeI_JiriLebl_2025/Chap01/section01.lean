@@ -1,60 +1,40 @@
 module
 
-public import Mathlib.Algebra.Lie.OfAssociative
-public import Mathlib.Algebra.Order.Ring.Star
-public import Mathlib.Algebra.Ring.MinimalAxioms
-public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Data.Rat.Star
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.Order.Ring.Defs
+public import Mathlib.Algebra.Field.Rat
+public import Mathlib.Algebra.Ring.Int.Field
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Real.Sqrt
 public import Mathlib.NumberTheory.Real.Irrational
-public import Mathlib.RingTheory.Henselian
-public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Mathlib.RingTheory.SimpleRing.Principal
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.Data.Rat.Cast.Order
+
+public import ReasLib.Order.OrderedSet
+public import ReasLib.Algebra.Field.Axioms
+public import ReasLib.Algebra.Order.OrderedField
 
 @[expose] public section Chap01
 section Section01
 
 universe u
 
-/-- Definition 1.1.1: An ordered set is a set `S` with a relation `<` such that
+/- Definition 1.1.1: An ordered set is a set `S` with a relation `<` such that
 (i) (trichotomy) for all `x y ∈ S`, exactly one of `x < y`, `x = y`, or `y < x`
 holds, and (ii) (transitivity) if `x < y` and `y < z` then `x < z`. We write
 `x ≤ y` if `x < y` or `x = y`, and define `>`, `≥` analogously. -/
-structure OrderedSet (α : Type u) where
-  lt : α → α → Prop
-  trichotomous : ∀ x y, lt x y ∨ x = y ∨ lt y x
-  irrefl : ∀ x, ¬ lt x x
-  trans : ∀ {x y z}, lt x y → lt y z → lt x z
+#check (OrderedSet : Type u → Type u)
 
-/-- The weak order associated to an ordered set. -/
-def OrderedSet.le {α : Type u} (S : OrderedSet α) (x y : α) : Prop :=
-  S.lt x y ∨ x = y
+/- The weak order associated to an ordered set. -/
+#check (OrderedSet.le : ∀ {α : Type u}, OrderedSet α → α → α → Prop)
 
-/-- The axioms of an ordered set give a strict total order in mathlib's sense. -/
-theorem OrderedSet.toStrictTotalOrder {α : Type u} (S : OrderedSet α) :
-    IsStrictTotalOrder α S.lt := by
-  refine { trichotomous := ?_, irrefl := S.irrefl, trans := ?_ }
-  · intro a b hab hba
-    rcases S.trichotomous a b with h | h | h
-    · exact (hab h).elim
-    · exact h
-    · exact (hba h).elim
-  intro a b c h1 h2
-  exact S.trans h1 h2
+/- The axioms of an ordered set give a strict total order in mathlib's sense. -/
+#check (OrderedSet.toStrictTotalOrder : ∀ {α : Type u} (S : OrderedSet α), IsStrictTotalOrder α S.lt)
 
-/-- A strict total order in mathlib yields the ordered-set structure described
+/- A strict total order in mathlib yields the ordered-set structure described
 in Definition 1.1.1. -/
-def OrderedSet.ofStrictTotalOrder {α : Type u} {lt : α → α → Prop}
-    (h : IsStrictTotalOrder α lt) : OrderedSet α := by
-  refine { lt := lt, trichotomous := ?_, irrefl := ?_, trans := ?_ }
-  · intro a b
-    by_cases hab : lt a b
-    · exact Or.inl hab
-    by_cases hba : lt b a
-    · exact Or.inr (Or.inr hba)
-    · exact Or.inr (Or.inl (h.trichotomous a b hab hba))
-  · exact h.irrefl
-  · intro x y z hxy hyz
-    exact h.trans x y z hxy hyz
+#check (OrderedSet.ofStrictTotalOrder : ∀ {α : Type u} {lt : α → α → Prop}, IsStrictTotalOrder α lt → OrderedSet α)
 
 /-! Definition 1.1.2: For a subset `E` of an ordered set `S`, (i) `E` is
 bounded above if there is `b` with `x ≤ b` for all `x ∈ E`, and such a `b` is an
@@ -64,164 +44,60 @@ upper bound (supremum) if `b₀ ≤ b` for all upper bounds `b`, written
 `sup E = b₀`; (iv) a lower bound `b₀` is a greatest lower bound (infimum) if
 `b ≤ b₀` for all lower bounds `b`, written `inf E = b₀`. A set bounded above and
 below is called bounded. -/
-namespace OrderedSet
 
-variable {α : Type u} (S : OrderedSet α) (E : Set α)
+/- An element bounding every member of `E` above. -/
+#check (OrderedSet.IsUpperBound : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), α → Prop)
 
-/-- An element bounding every member of `E` above. -/
-def IsUpperBound (b : α) : Prop :=
-  ∀ ⦃x⦄, x ∈ E → S.le x b
+/- An element bounding every member of `E` below. -/
+#check (OrderedSet.IsLowerBound : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), α → Prop)
 
-/-- An element bounding every member of `E` below. -/
-def IsLowerBound (b : α) : Prop :=
-  ∀ ⦃x⦄, x ∈ E → S.le b x
+/- Existence of an upper bound for `E`. -/
+#check (OrderedSet.BoundedAbove : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), Prop)
 
-/-- Existence of an upper bound for `E`. -/
-def BoundedAbove : Prop :=
-  ∃ b, IsUpperBound (S := S) (E := E) b
+/- Existence of a lower bound for `E`. -/
+#check (OrderedSet.BoundedBelow : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), Prop)
 
-/-- Existence of a lower bound for `E`. -/
-def BoundedBelow : Prop :=
-  ∃ b, IsLowerBound (S := S) (E := E) b
+/- An upper bound that is minimal among all upper bounds. -/
+#check (OrderedSet.IsLeastUpperBound : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), α → Prop)
 
-/-- An upper bound that is minimal among all upper bounds. -/
-def IsLeastUpperBound (b₀ : α) : Prop :=
-  IsUpperBound (S := S) (E := E) b₀ ∧
-    ∀ b, IsUpperBound (S := S) (E := E) b → S.le b₀ b
+/- A lower bound that is maximal among all lower bounds. -/
+#check (OrderedSet.IsGreatestLowerBound : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), α → Prop)
 
-/-- A lower bound that is maximal among all lower bounds. -/
-def IsGreatestLowerBound (b₀ : α) : Prop :=
-  IsLowerBound (S := S) (E := E) b₀ ∧
-    ∀ b, IsLowerBound (S := S) (E := E) b → S.le b b₀
+/- A set that is both bounded above and bounded below. -/
+#check (OrderedSet.Bounded : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), Prop)
 
-/-- A set that is both bounded above and bounded below. -/
-def Bounded : Prop :=
-  BoundedAbove (S := S) (E := E) ∧ BoundedBelow (S := S) (E := E)
+/- Definition 1.1.2: the least upper bound is called the supremum. -/
+#check (OrderedSet.supremum : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), (∃ b₀, OrderedSet.IsLeastUpperBound (S := S) (E := E) b₀) → α)
 
-noncomputable def supremum (h : ∃ b₀, IsLeastUpperBound (S := S) (E := E) b₀) :
-    α :=
-  Classical.choose h
+/- Definition 1.1.2: the greatest lower bound is called the infimum. -/
+#check (OrderedSet.infimum : ∀ {α : Type u} (S : OrderedSet α) (E : Set α), (∃ b₀, OrderedSet.IsGreatestLowerBound (S := S) (E := E) b₀) → α)
 
-noncomputable def infimum (h : ∃ b₀, IsGreatestLowerBound (S := S) (E := E) b₀) :
-    α :=
-  Classical.choose h
+/- Definition 1.1.2: the chosen supremum is a least upper bound. -/
+#check (OrderedSet.supremum_spec : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) (h : ∃ b₀, OrderedSet.IsLeastUpperBound (S := S) (E := E) b₀), OrderedSet.IsLeastUpperBound (S := S) (E := E) (OrderedSet.supremum (S := S) (E := E) h))
 
-lemma supremum_spec (h : ∃ b₀, IsLeastUpperBound (S := S) (E := E) b₀) :
-    IsLeastUpperBound (S := S) (E := E) (supremum (S := S) (E := E) h) := by
-  classical
-  simpa [supremum] using Classical.choose_spec h
+/- Definition 1.1.2: the chosen infimum is a greatest lower bound. -/
+#check (OrderedSet.infimum_spec : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) (h : ∃ b₀, OrderedSet.IsGreatestLowerBound (S := S) (E := E) b₀), OrderedSet.IsGreatestLowerBound (S := S) (E := E) (OrderedSet.infimum (S := S) (E := E) h))
 
-lemma infimum_spec (h : ∃ b₀, IsGreatestLowerBound (S := S) (E := E) b₀) :
-    IsGreatestLowerBound (S := S) (E := E) (infimum (S := S) (E := E) h) := by
-  classical
-  simpa [infimum] using Classical.choose_spec h
-
-/-- Definition 1.1.3: An ordered set has the least-upper-bound property if
+/- Definition 1.1.3: An ordered set has the least-upper-bound property if
 every nonempty subset that is bounded above has a least upper bound (supremum)
 in the set. -/
-def LeastUpperBoundProperty : Prop :=
-  ∀ {E : Set α}, E.Nonempty →
-    BoundedAbove (S := S) (E := E) →
-    ∃ b₀, IsLeastUpperBound (S := S) (E := E) b₀
+#check (OrderedSet.LeastUpperBoundProperty : ∀ {α : Type u} (S : OrderedSet α), Prop)
 
-section ComparisonWithMathlib
+/- Comparison of the ordered-set boundedness predicate with Mathlib's `BddAbove`. -/
+#check (OrderedSet.boundedAbove_iff_bddAbove : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) [Preorder α] (hle : ∀ x y, S.le x y ↔ x ≤ y), OrderedSet.BoundedAbove (S := S) (E := E) ↔ BddAbove E)
 
-variable [Preorder α]
+/- Comparison of the ordered-set boundedness predicate with Mathlib's `BddBelow`. -/
+#check (OrderedSet.boundedBelow_iff_bddBelow : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) [Preorder α] (hle : ∀ x y, S.le x y ↔ x ≤ y), OrderedSet.BoundedBelow (S := S) (E := E) ↔ BddBelow E)
 
-lemma boundedAbove_iff_bddAbove (hle : ∀ x y, S.le x y ↔ x ≤ y) :
-    BoundedAbove (S := S) (E := E) ↔ BddAbove E := by
-  constructor
-  · intro h
-    rcases h with ⟨b, hb⟩
-    refine ⟨b, ?_⟩
-    intro x hx
-    exact (hle x b).1 (hb hx)
-  · intro h
-    rcases h with ⟨b, hb⟩
-    refine ⟨b, ?_⟩
-    intro x hx
-    exact (hle x b).2 (hb hx)
+/- Comparison of the ordered-set least upper bound with Mathlib's `IsLUB`. -/
+#check (OrderedSet.leastUpperBound_iff_isLUB : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) [Preorder α] {b₀ : α} (hle : ∀ x y, S.le x y ↔ x ≤ y), OrderedSet.IsLeastUpperBound (S := S) (E := E) b₀ ↔ IsLUB E b₀)
 
-lemma boundedBelow_iff_bddBelow (hle : ∀ x y, S.le x y ↔ x ≤ y) :
-    BoundedBelow (S := S) (E := E) ↔ BddBelow E := by
-  constructor
-  · intro h
-    rcases h with ⟨b, hb⟩
-    refine ⟨b, ?_⟩
-    intro x hx
-    exact (hle b x).1 (hb hx)
-  · intro h
-    rcases h with ⟨b, hb⟩
-    refine ⟨b, ?_⟩
-    intro x hx
-    exact (hle b x).2 (hb hx)
+/- Comparison of the ordered-set greatest lower bound with Mathlib's `IsGLB`. -/
+#check (OrderedSet.greatestLowerBound_iff_isGLB : ∀ {α : Type u} (S : OrderedSet α) (E : Set α) [Preorder α] {b₀ : α} (hle : ∀ x y, S.le x y ↔ x ≤ y), OrderedSet.IsGreatestLowerBound (S := S) (E := E) b₀ ↔ IsGLB E b₀)
 
-lemma leastUpperBound_iff_isLUB {b₀ : α} (hle : ∀ x y, S.le x y ↔ x ≤ y) :
-    IsLeastUpperBound (S := S) (E := E) b₀ ↔ IsLUB E b₀ := by
-  constructor
-  · intro h
-    rcases h with ⟨hUpper, hLeast⟩
-    refine ⟨?_, ?_⟩
-    · intro x hx
-      exact (hle x b₀).1 (hUpper hx)
-    · intro b hb
-      have hb' : IsUpperBound (S := S) (E := E) b := by
-        intro x hx
-        exact (hle x b).2 (hb hx)
-      exact (hle b₀ b).1 (hLeast b hb')
-  · intro h
-    rcases h with ⟨hUpper, hLeast⟩
-    refine ⟨?_, ?_⟩
-    · intro x hx
-      exact (hle x b₀).2 (hUpper hx)
-    · intro b hb
-      have hb' : b ∈ upperBounds E := by
-        intro x hx
-        exact (hle x b).1 (hb hx)
-      exact (hle b₀ b).2 (hLeast hb')
-
-lemma greatestLowerBound_iff_isGLB {b₀ : α} (hle : ∀ x y, S.le x y ↔ x ≤ y) :
-    IsGreatestLowerBound (S := S) (E := E) b₀ ↔ IsGLB E b₀ := by
-  constructor
-  · intro h
-    rcases h with ⟨hLower, hGreatest⟩
-    refine ⟨?_, ?_⟩
-    · intro x hx
-      exact (hle b₀ x).1 (hLower hx)
-    · intro b hb
-      have hb' : IsLowerBound (S := S) (E := E) b := by
-        intro x hx
-        exact (hle b x).2 (hb hx)
-      exact (hle b b₀).1 (hGreatest b hb')
-  · intro h
-    rcases h with ⟨hLower, hGreatest⟩
-    refine ⟨?_, ?_⟩
-    · intro x hx
-      exact (hle b₀ x).2 (hLower hx)
-    · intro b hb
-      have hb' : b ∈ lowerBounds E := by
-        intro x hx
-        exact (hle b x).1 (hb hx)
-      exact (hle b b₀).2 (hGreatest hb')
-
-lemma leastUpperBoundProperty_iff (hle : ∀ x y, S.le x y ↔ x ≤ y) :
-    LeastUpperBoundProperty (S := S) ↔
-      ∀ {E : Set α}, E.Nonempty → BddAbove E → ∃ b₀, IsLUB E b₀ := by
-  constructor
-  · intro h E hE hB
-    have hB' : BoundedAbove (S := S) (E := E) :=
-      (boundedAbove_iff_bddAbove (S := S) (E := E) (hle := hle)).2 hB
-    obtain ⟨b₀, hb₀⟩ := h hE hB'
-    exact ⟨b₀, (leastUpperBound_iff_isLUB (S := S) (E := E) (hle := hle)).1 hb₀⟩
-  · intro h E hE hB
-    have hB' : BddAbove E :=
-      (boundedAbove_iff_bddAbove (S := S) (E := E) (hle := hle)).1 hB
-    obtain ⟨b₀, hb₀⟩ := h hE hB'
-    exact ⟨b₀, (leastUpperBound_iff_isLUB (S := S) (E := E) (hle := hle)).2 hb₀⟩
-
-end ComparisonWithMathlib
-
-end OrderedSet
+/- Comparison of the ordered-set least-upper-bound property with the Mathlib
+formulation in terms of `IsLUB`. -/
+#check (OrderedSet.leastUpperBoundProperty_iff : ∀ {α : Type u} (S : OrderedSet α) [Preorder α] (hle : ∀ x y, S.le x y ↔ x ≤ y), OrderedSet.LeastUpperBoundProperty (S := S) ↔ ∀ {E : Set α}, E.Nonempty → BddAbove E → ∃ b₀, IsLUB E b₀)
 
 /-- Example 1.1.4: The subset `{x : ℚ | x^2 < 2}` has no supremum in `ℚ`, so
 `ℚ` does not have the least-upper-bound property.  Equivalently, there is no
@@ -301,11 +177,7 @@ theorem rational_sq_eq_two_absurd : ¬ ∃ x : ℚ, x * x = (2 : ℚ) := by
     simpa [Real.sqrt_sq_eq_abs] using hsq_rt
   exact (irrational_sqrt_two.ne_rat (|q|)) (by simpa [Rat.cast_abs] using hsq_abs)
 
-section FieldAxiomsSection
-
-variable (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-
-/-- Definition 1.1.5: A field is a set `F` with addition and multiplication such
+/- Definition 1.1.5: A field is a set `F` with addition and multiplication such
 that (A1) if `x,y ∈ F` then `x + y ∈ F`; (A2) addition is commutative; (A3)
 addition is associative; (A4) there is `0 ∈ F` with `0 + x = x`; (A5) every
 `x` has an additive inverse `-x` with `x + (-x) = 0`; (M1) if `x,y ∈ F` then
@@ -313,139 +185,36 @@ addition is associative; (A4) there is `0 ∈ F` with `0 + x = x`; (A5) every
 associative; (M4) there is `1 ∈ F` with `1 * x = x` and `1 ≠ 0`; (M5) every
 `x ≠ 0` has a multiplicative inverse `x⁻¹` with `x * x⁻¹ = 1`; and (D)
 distributivity `x * (y + z) = x * y + x * z` holds. -/
-structure FieldAxioms (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] :
-    Prop where
-  add_comm : ∀ x y : F, x + y = y + x
-  add_assoc : ∀ x y z : F, (x + y) + z = x + (y + z)
-  zero_add : ∀ x : F, 0 + x = x
-  add_left_neg : ∀ x : F, x + (-x) = 0
-  mul_comm : ∀ x y : F, x * y = y * x
-  mul_assoc : ∀ x y z : F, (x * y) * z = x * (y * z)
-  one_mul : ∀ x : F, (1 : F) * x = x
-  mul_inv_cancel : ∀ {x : F}, x ≠ 0 → x * x⁻¹ = (1 : F)
-  distrib : ∀ x y z : F, x * (y + z) = x * y + x * z
-  one_ne_zero : (1 : F) ≠ (0 : F)
+#check (FieldAxioms : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F], Prop)
 
-variable (F : Type u)
+/- Mathlib's `Field` structure satisfies the axioms in Definition 1.1.5. -/
+#check (field_axioms_of_field : ∀ (F : Type u) [Field F], FieldAxioms F)
 
-/-- Mathlib's `Field` structure satisfies the axioms in Definition 1.1.5. -/
-lemma field_axioms_of_field [Field F] : FieldAxioms (F := F) := by
-  refine ⟨?add_comm, ?add_assoc, ?zero_add, ?add_left_neg, ?mul_comm, ?mul_assoc,
-      ?one_mul, ?mul_inv_cancel, ?distrib, ?one_ne_zero⟩
-  · intro x y; exact add_comm x y
-  · intro x y z; exact add_assoc x y z
-  · intro x; exact zero_add x
-  · intro x; simp
-  · intro x y; exact mul_comm x y
-  · intro x y z; exact mul_assoc x y z
-  · intro x; exact one_mul x
-  · intro x hx; simpa using (mul_inv_cancel₀ (a := x) hx)
-  · intro x y z; simpa using (mul_add x y z)
-  · exact one_ne_zero
+/- From the field axioms we can derive the right identity for addition. -/
+#check (FieldAxioms.add_zero : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F) (x : F), x + 0 = x)
 
-/-- From the field axioms we can derive the right identity for addition. -/
-lemma FieldAxioms.add_zero [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) (x : F) : x + 0 = x := by
-  have := h.zero_add x
-  simpa [h.add_comm x 0] using this
+/- From the field axioms we can derive right multiplication by `1`. -/
+#check (FieldAxioms.mul_one : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F) (x : F), x * 1 = x)
 
-/-- From the field axioms we can derive right multiplication by `1`. -/
-lemma FieldAxioms.mul_one [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) (x : F) : x * (1 : F) = x := by
-  have := h.one_mul x
-  simpa [h.mul_comm x 1] using this
+/- From the field axioms we obtain right distributivity. -/
+#check (FieldAxioms.right_distrib : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F) (x y z : F), (x + y) * z = x * z + y * z)
 
-/-- From the field axioms we obtain right distributivity. -/
-lemma FieldAxioms.right_distrib [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) (x y z : F) :
-    (x + y) * z = x * z + y * z := by
-  calc
-    (x + y) * z = z * (x + y) := by simp [h.mul_comm]
-    _ = z * x + z * y := h.distrib _ _ _
-    _ = x * z + y * z := by
-      simp [h.mul_comm]
+/- From the field axioms we can show that `x * 0 = 0`. -/
+#check (FieldAxioms.mul_zero : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F) (x : F), x * 0 = 0)
 
-/-- From the field axioms we can show that `x * 0 = 0`. -/
-lemma FieldAxioms.mul_zero [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) (x : F) : x * (0 : F) = 0 := by
-  have hzero : x * 0 + -(x * 0) = x * 0 + x * 0 + -(x * 0) := by
-    have hx0 : x * 0 = x * 0 + x * 0 := by
-      have := h.distrib x 0 0
-      simpa [h.zero_add] using this
-    simpa using congrArg (fun t => t + -(x * 0)) hx0
-  have hleft : x * 0 + -(x * 0) = 0 := by simpa using h.add_left_neg (x * 0)
-  have hright : x * 0 + x * 0 + -(x * 0) = x * 0 := by
-    calc
-      x * 0 + x * 0 + -(x * 0) = x * 0 + (x * 0 + -(x * 0)) := by
-        simpa using h.add_assoc (x * 0) (x * 0) (-(x * 0))
-      _ = x * 0 + 0 := by simp [h.add_left_neg]
-      _ = x * 0 := by simp [h.add_zero]
-  have : 0 = x * 0 := by
-    calc
-      0 = x * 0 + x * 0 + -(x * 0) := by
-        calc
-          0 = x * 0 + -(x * 0) := by simpa [eq_comm] using hleft
-          _ = x * 0 + x * 0 + -(x * 0) := hzero
-      _ = x * 0 := hright
-  simpa [eq_comm] using this
+/- From the field axioms we can show that `0 * x = 0`. -/
+#check (FieldAxioms.zero_mul : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F) (x : F), 0 * x = 0)
 
-/-- From the field axioms we can show that `0 * x = 0`. -/
-lemma FieldAxioms.zero_mul [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) (x : F) : (0 : F) * x = 0 := by
-  calc
-    (0 : F) * x = x * 0 := h.mul_comm _ _
-    _ = 0 := FieldAxioms.mul_zero (F := F) (h := h) x
+/- Construct a mathlib `Field` structure from the axioms in Definition 1.1.5. -/
+#check (field_structure_from_axioms : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F), Field F)
 
-/-- Construct a mathlib `Field` structure from the axioms in Definition 1.1.5. -/
-noncomputable def field_structure_from_axioms [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) : Field F := by
-  classical
-  -- First, build the commutative-ring structure from the axioms.
-  let h_neg_add_cancel : ∀ a : F, -a + a = (0 : F) := by
-    intro a
-    calc
-      (-a) + a = a + (-a) := by simpa using (h.add_comm (-a) a)
-      _ = 0 := h.add_left_neg a
-  letI commRing : CommRing F :=
-    CommRing.ofMinimalAxioms (R := F) (add_assoc := h.add_assoc) (zero_add := h.zero_add)
-      (neg_add_cancel := h_neg_add_cancel) (mul_assoc := h.mul_assoc) (mul_comm := h.mul_comm)
-      (one_mul := h.one_mul) (left_distrib := h.distrib)
-  -- Nontriviality follows from `1 ≠ 0`.
-  haveI : Nontrivial F := ⟨⟨1, 0, h.one_ne_zero⟩⟩
-  -- Every element is either a unit or zero, thanks to the given inverse axiom.
-  have h_units : ∀ a : F, IsUnit a ∨ a = 0 := by
-    intro a
-    by_cases ha : a = 0
-    · right; exact ha
-    · left
-      refine ⟨⟨a, a⁻¹, ?h₁, ?h₂⟩, rfl⟩
-      · exact h.mul_inv_cancel ha
-      · calc
-          a⁻¹ * a = a * a⁻¹ := h.mul_comm _ _
-          _ = 1 := h.mul_inv_cancel ha
-  -- Turn this into a field structure.
-  exact Field.ofIsUnitOrEqZero (R := F) h_units
-
-/-- The axioms in Definition 1.1.5 recover the existence of a mathlib `Field`
+/- The axioms in Definition 1.1.5 recover the existence of a mathlib `Field`
 structure. -/
-lemma field_of_field_axioms [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F]
-    (h : FieldAxioms (F := F)) : Nonempty (Field F) := by
-  exact ⟨field_structure_from_axioms (F := F) h⟩
+#check (field_of_field_axioms : ∀ (F : Type u) [Add F] [Mul F] [Zero F] [One F] [Neg F] [Inv F] (h : FieldAxioms F), Nonempty (Field F))
 
-/-- The book's axioms for a field are equivalent to the existence of a mathlib
+/- The book's axioms for a field are equivalent to the existence of a mathlib
 `Field` structure using the same operations. -/
-theorem field_iff_field_axioms :
-    (∃ inst : Field F, (by let _ : Field F := inst; exact FieldAxioms (F := F))) ↔
-      Nonempty (Field F) := by
-  classical
-  constructor
-  · rintro ⟨inst, _⟩
-    exact ⟨inst⟩
-  · intro h
-    rcases h with ⟨hField⟩
-    refine ⟨hField, ?_⟩
-    let _ : Field F := hField
-    exact field_axioms_of_field (F := F)
+#check (field_iff_field_axioms : ∀ (F : Type u), (∃ inst : Field F, (by let _ : Field F := inst; exact FieldAxioms (F := F))) ↔ Nonempty (Field F))
 
 /-- Example 1.1.6: The rationals `ℚ` form a field, while the integers `ℤ`
 fail axiom (M5) because `2` has no multiplicative inverse; this is the only
@@ -462,31 +231,20 @@ theorem two_mul_eq_one_int_absurd : ¬ ∃ x : ℤ, (2 : ℤ) * x = 1 := by
     norm_num at hdiv
   exact this
 
-/-- The usual ring structure on the integers does not extend to a field
+/- The usual ring structure on the integers does not extend to a field
 structure. -/
-theorem integers_not_field : ¬ IsField ℤ := by
-  exact Int.not_isField
+#check (Int.not_isField : ¬ IsField ℤ)
 
-end FieldAxiomsSection
-
-/-- Definition 1.1.7: An ordered field is a field equipped with a strict total
+/- Definition 1.1.7: An ordered field is a field equipped with a strict total
 order such that (i) `x < y` implies `x + z < y + z` for all `x y z`, and
 (ii) `0 < x` and `0 < y` imply `0 < x * y`. Elements with `0 < x` are positive,
 those with `x < 0` are negative, `0 < x ∨ x = 0` are nonnegative, and
 `x < 0 ∨ x = 0` are nonpositive. -/
-structure OrderedFieldAxioms (F : Type u) [Field F] [LT F] : Prop where
-  order : IsStrictTotalOrder F (· < ·)
-  add_lt_add : ∀ {x y z : F}, x < y → x + z < y + z
-  mul_pos : ∀ {x y : F}, 0 < x → 0 < y → 0 < x * y
+#check (OrderedFieldAxioms : ∀ (F : Type u) [Field F] [LT F], Prop)
 
-/-- Build ordered-field axioms from a strict total order, its compatibility
+/- Build ordered-field axioms from a strict total order, its compatibility
 with addition, and positivity of multiplication. -/
-def OrderedFieldAxioms.of {F : Type u} [Field F] [LT F]
-    (order : IsStrictTotalOrder F (· < ·))
-    (add_lt_add : ∀ {x y z : F}, x < y → x + z < y + z)
-    (mul_pos : ∀ {x y : F}, 0 < x → 0 < y → 0 < x * y) :
-    OrderedFieldAxioms (F := F) :=
-  ⟨order, add_lt_add, mul_pos⟩
+#check (OrderedFieldAxioms.of : ∀ {F : Type u} [Field F] [LT F], IsStrictTotalOrder F (fun x y => x < y) → (∀ {x y z : F}, x < y → x + z < y + z) → (∀ {x y : F}, 0 < x → 0 < y → 0 < x * y) → OrderedFieldAxioms F)
 
 section OrderedFieldTerminology
 
@@ -510,50 +268,13 @@ def isNonpositive (x : F) : Prop :=
 
 end OrderedFieldTerminology
 
-variable (F : Type u)
-
-/-- Mathlib's ordered ring structure (`Field` together with a linear order and
+/- Mathlib's ordered ring structure (`Field` together with a linear order and
 compatibility axioms) satisfies the ordered-field axioms in Definition 1.1.7. -/
-lemma orderedFieldAxioms_of_isStrictOrderedRing [Field F] [LinearOrder F]
-    [IsStrictOrderedRing F] : OrderedFieldAxioms (F := F) := by
-  refine ⟨?order, ?add_lt_add, ?mul_pos⟩
-  · infer_instance
-  · intro x y z hxy
-    simpa [add_comm] using add_lt_add_right hxy z
-  · intro x y hx hy
-    exact mul_pos hx hy
+#check (orderedFieldAxioms_of_isStrictOrderedRing : ∀ (F : Type u) [Field F] [LinearOrder F] [IsStrictOrderedRing F], OrderedFieldAxioms F)
 
-/-- The book's ordered-field axioms are equivalent to the existence of a mathlib
+/- The book's ordered-field axioms are equivalent to the existence of a mathlib
 structure using the same operations. -/
-theorem orderedField_iff_isStrictOrderedRing [Field F] [LinearOrder F] :
-    OrderedFieldAxioms (F := F) ↔ IsStrictOrderedRing F := by
-  constructor
-  · intro h
-    have add_le_add_left : ∀ a b : F, a ≤ b → ∀ c, a + c ≤ b + c := by
-      intro a b hab c
-      rcases lt_or_eq_of_le hab with hlt | hEq
-      · exact (h.add_lt_add (z := c) hlt).le
-      · simp [hEq]
-    letI : IsOrderedAddMonoid F :=
-      { add_le_add_left := add_le_add_left
-        add_le_add_right := by
-          intro a b hab c
-          simpa [add_comm] using (add_le_add_left a b hab c) }
-    have hzero_lt_one : (0 : F) < 1 := by
-      rcases lt_trichotomy (0 : F) (1 : F) with hlt | hEq | hgt
-      · exact hlt
-      · exact (False.elim (one_ne_zero hEq.symm))
-      · have hneg : (0 : F) < (-1 : F) := by
-          have h' := h.add_lt_add (x := 1) (y := 0) (z := -1) hgt
-          simpa using h'
-        have hpos : (0 : F) < (-1 : F) * (-1 : F) := h.mul_pos hneg hneg
-        simpa using hpos
-    letI : ZeroLEOneClass F := ⟨hzero_lt_one.le⟩
-    refine IsStrictOrderedRing.of_mul_pos (R := F) (mul_pos := ?_)
-    intro a b ha hb
-    exact h.mul_pos ha hb
-  · intro h
-    exact orderedFieldAxioms_of_isStrictOrderedRing (F := F)
+#check (orderedField_iff_isStrictOrderedRing : ∀ (F : Type u) [Field F] [LinearOrder F], OrderedFieldAxioms F ↔ IsStrictOrderedRing F)
 
 section OrderedFieldInequalities
 
@@ -645,47 +366,9 @@ theorem complex_not_linearOrderedField :
     (orderedField_neg_of_pos_iff (x := (1 : ℂ))).1 (show (0 : ℂ) < 1 from zero_lt_one)
   exact (lt_asymm hneg hpos).elim
 
-/-- Proposition 1.1.11: In an ordered field with the least-upper-bound
+/- Proposition 1.1.11: In an ordered field with the least-upper-bound
 property, every nonempty subset that is bounded below has an infimum. -/
-theorem infimum_exists_of_bddBelow {F : Type u} [Field F] [LinearOrder F]
-    [IsStrictOrderedRing F]
-    (lub : ∀ {E : Set F}, E.Nonempty → BddAbove E → ∃ b₀, IsLUB E b₀)
-    {A : Set F} (hA : A.Nonempty) (hB : BddBelow A) :
-    ∃ infA, IsGLB A infA := by
-  classical
-  rcases hA with ⟨a₀, ha₀⟩
-  let B : Set F := (fun x : F => -x) '' A
-  have hB_nonempty : B.Nonempty := ⟨-a₀, ⟨a₀, ha₀, rfl⟩⟩
-  rcases hB with ⟨b₀, hb₀⟩
-  have hB_bddAbove : BddAbove B := by
-    refine ⟨-b₀, ?_⟩
-    intro y hy
-    rcases hy with ⟨x, hxA, rfl⟩
-    have hb_le : b₀ ≤ x := hb₀ hxA
-    have hneg : -x ≤ -b₀ := neg_le_neg hb_le
-    simpa using hneg
-  obtain ⟨c, hc⟩ := lub (E := B) hB_nonempty hB_bddAbove
-  refine ⟨-c, ?_⟩
-  constructor
-  · intro x hxA
-    have hxB : -x ∈ B := ⟨x, hxA, rfl⟩
-    have hxc : -x ≤ c := hc.1 hxB
-    have hneg : -c ≤ x := by
-      have := neg_le_neg hxc
-      simpa [neg_neg] using this
-    exact hneg
-  · intro b hbLower
-    have hb_upper : -b ∈ upperBounds B := by
-      intro y hy
-      rcases hy with ⟨x, hxA, rfl⟩
-      have hbx : b ≤ x := hbLower hxA
-      have hneg : -x ≤ -b := neg_le_neg hbx
-      simpa using hneg
-    have hcle : c ≤ -b := hc.2 hb_upper
-    have hneg : b ≤ -c := by
-      have := neg_le_neg hcle
-      simpa [neg_neg] using this
-    exact hneg
+#check (infimum_exists_of_bddBelow : ∀ {F : Type u} [Field F] [LinearOrder F] [IsStrictOrderedRing F], (∀ {E : Set F}, E.Nonempty → BddAbove E → ∃ b₀, IsLUB E b₀) → ∀ {A : Set F}, A.Nonempty → BddBelow A → ∃ infA, IsGLB A infA)
 
 end Section01
 end Chap01

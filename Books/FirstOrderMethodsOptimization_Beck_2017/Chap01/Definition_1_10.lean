@@ -1,6 +1,9 @@
-import Mathlib
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.InnerProductSpace.Hyperplane
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 universe u
 
@@ -11,20 +14,13 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- Definition 1.10: for a nonzero normal vector `a`, the hyperplane with normal vector `a` and
-offset `b` is the affine subspace of points whose inner product with `a` is `b`. The defining
-formula is canonical and extends to arbitrary `a`. -/
-noncomputable def hyperplane (a : E) (b : ℝ) : AffineSubspace ℝ E :=
-  (affineSpan ℝ ({b} : Set ℝ)).comap (((innerSL ℝ a).toLinearMap).toAffineMap)
+/- Definition 1.10: for a normal vector `a` and offset `b`, the hyperplane with normal vector `a`
+and offset `b` is the affine subspace of points whose inner product with `a` is `b`. -/
+#check (hyperplane : E → ℝ → AffineSubspace ℝ E)
 
--- Proof sketch: unfold `hyperplane`; membership in the defining set is exactly the displayed
--- inner-product equation.
-/-- A point `x` lies in `hyperplane a b` exactly when its inner product with `a` is `b`. -/
-@[simp] theorem mem_hyperplane_iff (a : E) (b : ℝ) (x : E) :
-    x ∈ hyperplane a b ↔ ⟪a, x⟫ = b :=
-  by
-    rw [hyperplane, AffineSubspace.mem_comap]
-    simp
+/- Definition 1.10: a point `x` lies in `hyperplane a b` exactly when its inner product with `a`
+is `b`. -/
+#check (mem_hyperplane_iff : ∀ (a : E) (b : ℝ) (x : E), x ∈ hyperplane a b ↔ ⟪a, x⟫ = b)
 
 section
 

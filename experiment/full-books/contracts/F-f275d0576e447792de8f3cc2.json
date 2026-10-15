@@ -1,0 +1,57 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap07/section01.lean",
+  "source_sha256": "bd6a0b37c0d1982deb4f8d41b1e7e131b04e00161de5320d1e79dc12ecdec698",
+  "units": [
+    {
+      "item_key": "C-ddc947ee0f78e42973bde892",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "IsLebesgueMeasureAxioms",
+      "kind": "def",
+      "line": 17,
+      "original_header": "def IsLebesgueMeasureAxioms (n : ℕ)\n    (M : Set (Set (Fin n → ℝ))) (m : Set (Fin n → ℝ) → ENNReal) : Prop",
+      "natural_language_context": "Definition 7.1 (Measurable sets and Lebesgue measure axioms): for `n ∈ ℕ`, a collection\n`M ⊆ 𝒫(ℝ^n)` and a function `m : M → [0, +∞]` (modeled here as\n`m : Set (Fin n → ℝ) → ENNReal`) satisfy:\n(i) every open set belongs to `M`;\n(ii) `M` is closed under complements;\n(iv) `M` is closed under countable unions and countable intersections;\n(v) `m(∅) = 0`;\n(vi) `0 ≤ m(Ω) ≤ +∞` for all `Ω ∈ M`;\n(xi) countable additivity on pairwise disjoint measurable families;\n(xii) `m([0,1]^n) = 1`;\n(xiii) translation invariance: `x + Ω` is measurable and has the same measure.",
+      "source_sha256": "bd6a0b37c0d1982deb4f8d41b1e7e131b04e00161de5320d1e79dc12ecdec698",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0808814f7ad94e2a0723d957",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "exists_lebesgue_measure_axioms",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "theorem exists_lebesgue_measure_axioms (n : ℕ) :\n    ∃ (M : Set (Set (Fin n → ℝ))) (m : Set (Fin n → ℝ) → ENNReal),\n      IsLebesgueMeasureAxioms n M m",
+      "natural_language_context": "Theorem 7.1 (Existence of Lebesgue measure): for each dimension `n`, there exist a\n`σ`-algebra `M ⊆ 𝒫(ℝ^n)` and a function `m : M → [0,+∞]` (modeled as\n`m : Set (Fin n → ℝ) → ENNReal`) satisfying the Borel property, complementarity,\nclosure under countable unions and intersections, `m(∅) = 0`, positivity,\ncountable additivity on pairwise disjoint families, normalization `m([0,1]^n) = 1`,\nand translation invariance.",
+      "source_sha256": "bd6a0b37c0d1982deb4f8d41b1e7e131b04e00161de5320d1e79dc12ecdec698",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "MeasureTheory.Lebesgue.IsLebesgueMeasureAxioms",
+          "owner_file": "ReasLib/MeasureTheory/Lebesgue.lean",
+          "source_name": "IsLebesgueMeasureAxioms"
+        },
+        {
+          "action": "reuse_existing",
+          "final_name": "MeasureTheory.Lebesgue.exists_lebesgue_measure_axioms",
+          "owner_file": "ReasLib/MeasureTheory/Lebesgue.lean",
+          "source_name": "exists_lebesgue_measure_axioms"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

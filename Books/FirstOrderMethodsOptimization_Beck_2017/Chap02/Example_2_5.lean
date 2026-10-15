@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Convex.Mul
-import Mathlib.Analysis.Convex.Function
-import Mathlib.Analysis.InnerProductSpace.Basic
-import Mathlib.Analysis.Normed.Module.Convex
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Mathlib.Analysis.Convex.Mul
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -198,5 +202,7 @@ theorem euclidean_distance_potential_convex (C : Set E) :
   · have hEmpty : C = ∅ := Set.not_nonempty_iff_eq_empty.mp hC
     -- The empty-set potential is the half squared norm, whose convexity was isolated above.
     simpa [hEmpty] using (half_norm_sq_convexOn_univ (E := E))
+
+end
 
 end

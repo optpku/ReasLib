@@ -1,4 +1,7 @@
-import Mathlib
+module
+public import Mathlib.Analysis.Convex.StdSimplex
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

@@ -1,0 +1,45 @@
+{
+  "item_key": "F-072706e098d478ed3dcb942d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_segment_iff_exists_real",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_segment_iff_exists_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "openLineSegment",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.openLineSegment",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "openLineSegment_eq_openSegment",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.openLineSegment_eq_openSegment",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_openLineSegment_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_openLineSegment_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "openLineSegment_self",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.openLineSegment_self",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9d5461dc647e585c485ad87a7ba013ebba43c567300a730dbfdfbda737b4a6ac",
+  "source_target_sha256": "c71db468725d77bc02002c04db3a2e3bb4925c1e12361d43842424525385d1f0",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

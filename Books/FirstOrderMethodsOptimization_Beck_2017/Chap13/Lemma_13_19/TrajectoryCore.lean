@@ -48,7 +48,7 @@ theorem is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory_
       conditional_gradient_exact_line_search_stepsizes
         (polytope_quadratic_objective Q b).toEReal
         (x k) (a (i k)) :=
-  polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes
+  polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes
     (htraj.directional_derivative_neg k)
 
 /-- Helper for Lemma 13.19: exact line search makes the quadratic objective nonincreasing along

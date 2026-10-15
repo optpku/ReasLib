@@ -1,0 +1,393 @@
+{
+  "item_key": "F-4324a7372a3996e3d159ee19",
+  "file": "Books/Analysis2_Tao_2022/Chap01/section05.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsSequentiallyCompact",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsSequentiallyCompact",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isSequentiallyCompact_iff_isSeqCompact",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.isSequentiallyCompact_iff_isSeqCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "heineBorel_real_iff_isSequentiallyCompact",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.heineBorel_real_iff_isSequentiallyCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSequentiallyCompactSpace",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.IsSequentiallyCompactSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCompactSpace",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.IsCompactSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isCompactSpace_iff_seqCompactSpace",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.isCompactSpace_iff_seqCompactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsCompactSubset",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.IsCompactSubset",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isCompactSubset_iff_isSeqCompact",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.isCompactSubset_iff_isSeqCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBoundedSubset",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.IsBoundedSubset",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isBoundedSubset_iff_isBounded",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.isBoundedSubset_iff_isBounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBoundedSpace",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.IsBoundedSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isBoundedSpace_iff_boundedSpace",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.isBoundedSpace_iff_boundedSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isBoundedSpace_iff_isBounded_univ",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.isBoundedSpace_iff_isBounded_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsCompactOpenCover",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.IsCompactOpenCover",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isCompactOpenCover_iff_isCompact",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.isCompactOpenCover_iff_isCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsCompactOpenCoverSpace",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.IsCompactOpenCoverSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isCompactOpenCoverSpace_iff_compactSpace",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.isCompactOpenCoverSpace_iff_compactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsTotallyBoundedSpace",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.IsTotallyBoundedSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isTotallyBoundedSpace_iff_ball_cover",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.isTotallyBoundedSpace_iff_ball_cover",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_28_compactSpace_of_isCompactSpace",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForProposition_1_28_compactSpace_of_isCompactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_28_completeSpace_of_compactSpace",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForProposition_1_28_completeSpace_of_compactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_28_boundedSpace_of_compactSpace",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_1_28_boundedSpace_of_compactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compactSpace_complete_and_bounded_prop",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.compactSpace_complete_and_bounded_prop",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compactSpace_complete_and_bounded",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.compactSpace_complete_and_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_1_6_isClosed",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForTheorem_1_6_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compactSubset_closed_and_bounded_prop",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.compactSubset_closed_and_bounded_prop",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compactSubset_closed_and_bounded",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.compactSubset_closed_and_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "heineBorel_Rn_iff_isClosed_isBounded_prop",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.heineBorel_Rn_iff_isClosed_isBounded_prop",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "heineBorel_Rn_iff_isClosed_isBounded",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.heineBorel_Rn_iff_isClosed_isBounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_1_8_isCompact",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.helperForTheorem_1_8_isCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compactSubset_finite_subcover",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.compactSubset_finite_subcover",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_1_9_isCompact_univ_of_openCover",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForTheorem_1_9_isCompact_univ_of_openCover",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "heineBorelProperty_implies_compactSpace",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.heineBorelProperty_implies_compactSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nested_compact_inter_nonempty",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.nested_compact_inter_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nested_compact_inter_nonempty_from_one_prop",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.nested_compact_inter_nonempty_from_one_prop",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nested_compact_inter_nonempty_from_one",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.nested_compact_inter_nonempty_from_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_1_12_isCompact_univ_subtype",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForTheorem_1_12_isCompact_univ_subtype",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compact_basic_properties",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.compact_basic_properties",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compact_subset_iff_closed_in_compact",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.compact_subset_iff_closed_in_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compact_iUnion_finset",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.compact_iUnion_finset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_isCompact",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.finite_isCompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sequentiallyCompactSpace_iff_compactOpenCoverSpace_prop",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.sequentiallyCompactSpace_iff_compactOpenCoverSpace_prop",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sequentiallyCompactSpace_iff_compactOpenCoverSpace",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.sequentiallyCompactSpace_iff_compactOpenCoverSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intDiscreteDist",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.intDiscreteDist",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "intDiscreteDist_self",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.intDiscreteDist_self",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intDiscreteDist_comm",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.intDiscreteDist_comm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intDiscreteDist_triangle",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.intDiscreteDist_triangle",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intDiscreteDist_eq_of_dist_eq_zero",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.intDiscreteDist_eq_of_dist_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intDiscreteMetricSpace",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.intDiscreteMetricSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "helperForProposition_1_29_eq_of_dist_lt_one_half",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.helperForProposition_1_29_eq_of_dist_lt_one_half",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_29_discreteTopology_intDiscrete",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.helperForProposition_1_29_discreteTopology_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_29_completeSpace_intDiscrete",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.helperForProposition_1_29_completeSpace_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_29_boundedSpace_intDiscrete",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.helperForProposition_1_29_boundedSpace_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_29_not_compactSpace_intDiscrete",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.helperForProposition_1_29_not_compactSpace_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "int_discreteMetric_complete_bounded_not_compact",
+      "certificate": "recovered_60",
+      "public_reference": "_root_.int_discreteMetric_complete_bounded_not_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_36_mem_ball_zero_two_intDiscrete",
+      "certificate": "recovered_61",
+      "public_reference": "_root_.helperForProposition_1_36_mem_ball_zero_two_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_36_isBoundedSubset_univ_intDiscrete",
+      "certificate": "recovered_62",
+      "public_reference": "_root_.helperForProposition_1_36_isBoundedSubset_univ_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_36_not_isCompact_univ_intDiscrete",
+      "certificate": "recovered_63",
+      "public_reference": "_root_.helperForProposition_1_36_not_isCompact_univ_intDiscrete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "int_discrete_closed_bounded_not_compact",
+      "certificate": "recovered_64",
+      "public_reference": "_root_.int_discrete_closed_bounded_not_compact",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d78ecbfd2fe36231a471dbcd2131f62586edc3c373cf20bf2c79673e46a5eef5",
+  "source_target_sha256": "a9f08a36e3e33b87c5a7b5b46a464d3ce46d8f0058a6705964d27dbf360872f9",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

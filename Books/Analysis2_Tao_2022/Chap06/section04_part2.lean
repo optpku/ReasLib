@@ -1,4 +1,6 @@
 module
+public import Mathlib
+
 
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Data.Matrix.Mul

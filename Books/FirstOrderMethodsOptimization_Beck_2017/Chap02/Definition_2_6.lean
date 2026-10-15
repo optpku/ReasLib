@@ -1,7 +1,11 @@
-import Mathlib.Analysis.Convex.Basic
-import Mathlib.Data.EReal.Basic
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Data.EReal.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 

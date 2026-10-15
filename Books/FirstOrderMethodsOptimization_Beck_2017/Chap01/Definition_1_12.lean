@@ -1,4 +1,7 @@
 module
+public import Mathlib.Analysis.Convex.Segment
+public import Mathlib.Data.Real.Basic
+
 
 public import ReasLib.Analysis.Convex.Segment
 

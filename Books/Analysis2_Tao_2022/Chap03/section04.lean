@@ -1,6 +1,6 @@
 module
-
 public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Tactic
 
 @[expose] public section

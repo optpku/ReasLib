@@ -1,5 +1,8 @@
-import Mathlib.Analysis.Convex.Intrinsic
-import Mathlib.Tactic.Recall
+module
+public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Tactic.Recall
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

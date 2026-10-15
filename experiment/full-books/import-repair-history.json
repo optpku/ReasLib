@@ -1,0 +1,2313 @@
+[
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+    "before_sha256": "b5caf7b814cdbb1b77f438c53fed389ab1d5727c65dadd643eb01ba6e66f89d6",
+    "after_sha256": "9c5636d3b57311abfe5dae85cd8992b536f5862cdc4ebd2b702307c673535cfc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1",
+    "before_sha256": "2feb6fa8323c930e1538822bc034bf7ad65b6f6ebe968f3a4c3b533448cdc5a1",
+    "after_sha256": "272dad4de30a9c1e58abdf93870d9be5224f908845d84d58bc9550a4a4c0704e",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_7.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_7",
+    "before_sha256": "48eaafa6137a10d15218ffe2e0d4c7725e3eb774c9b6359b582abef6c039ccb9",
+    "after_sha256": "f739e21b99fd51668dc243a63a28787c232373e22f35194f397e97754f7f9302",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+    "before_sha256": "b420d9eb86dcaa729a287ea1e5e3a9896ed86db63c4a341f53cc3a72f4935aa4",
+    "after_sha256": "c205f0032f88f290c2321f198f484e4398abbfa2aa2868679f29c756fe1bfeff",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_11",
+    "before_sha256": "cfa1a614ce5cc94795faeff9e156b5179c42f49f5c318732c4f8ef868c040408",
+    "after_sha256": "00898032fe2f7a1cd7317cfc041e91253ac4c6aa9edb0661a44ae1f458d94767",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Corollary_2_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap02.Corollary_2_1",
+    "before_sha256": "3cf5eef31a46084acb70b92a454c9e8fa95a468442ffe660de634eee01c3b60d",
+    "after_sha256": "220644bb1b911246fc51fc0158de415c7ea8a97a3e0aff978d58e37f08f1fc2a",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_4",
+    "before_sha256": "2e43b6168aff674e1c864050657df405a21a6848088a382cd94b8b993683cb89",
+    "after_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_13",
+    "before_sha256": "feaff81d92c16307a98bb207faba44bc6b3f29a31781e167fbfcc012255aa9be",
+    "after_sha256": "eca68eb70a2648c4c72dc943d44212740152fa477666ba12530ad1e9aad30186",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_1",
+    "before_sha256": "848b219212adbae901330b783598de85d17dae5f74efda0f9e59046fb710f96f",
+    "after_sha256": "84713741f9af8eb791935b8cc99e47ee4d4aa3a8d6093ae904e98f0d55f56e3c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_5",
+    "before_sha256": "bda80843d05eea0b406224daa46f50ca31ad51faa7742b9f8fd8e1751ed64a97",
+    "after_sha256": "aa81996ccd222d6bc797790b4380674fd9f186027b102590b2fa6029a700715d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_11",
+    "before_sha256": "9a6af765a7c87545cea49e9f98b624d526302b756bfdc4295cfdcce379998909",
+    "after_sha256": "3391c064f54e3e65baf283510877de65b73c7bbde3455d16885ae56164d93ad0",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_10",
+    "before_sha256": "a69417d62afb9d3cc06a0136f1d4eb1921a8f152d005bdeab4d83cb5f7fb9c38",
+    "after_sha256": "b20392b7bfa4ef0d261356ec6bb9243940112c6e80c30f82cb0f7dbc6e08e0bc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+    "before_sha256": "e47bbf286c0e3565da5e0aeb7ae53a2d1fe77cdca4b409e769f15e1ad896d6d2",
+    "after_sha256": "a73a9a1ca03d0dfcdc1fb99628f7753e579f954d9b86812f8806172a77465812",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_17",
+    "before_sha256": "db1b2ccde1b0148b407ebc8cf6c60a35193f960fe448cd9ad3c044233f3ab799",
+    "after_sha256": "8f79c1980dcb5243569ea2766889945eada532d6847823670663774905252cd6",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_11",
+    "before_sha256": "a28b5f9bba95b40c22af0fb2fcff0f6d004e1f47076644daacb9a16ee783d092",
+    "after_sha256": "874273d9502923bc54d6882928a02784c1ebdd3987efbc3181bd75671990a7f9",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_14.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_14",
+    "before_sha256": "ba16dc1f80e20dace8c3d024a140327a47f6f49bd68ec1e21ab8c61020349d84",
+    "after_sha256": "6925fad2535c33b76e0925e4d104a40933dd6c5c0fbd2a3d1356cf7f669895e4",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_10",
+    "before_sha256": "0aadd5135b77e77c45acf26d98675cc1e0344ef1a5d388e9201614117ad0ae8c",
+    "after_sha256": "e3c6608bf074a92703e1d3f5db1ab109f38c8dca67792e78e72a81bab01eebb7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_12.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_12",
+    "before_sha256": "adb89778d23fcf11b12ac32e914c4d56f81e9064b5f15ef1fd423d11999a448a",
+    "after_sha256": "af0150d7c2adcd109ea84a89825dfe61f6ed38f84dd098e9a7f37f760f070037",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_13",
+    "before_sha256": "e0e826ae743d210343d2b8c4fd7627096d634178636d9adeadb3b001173c76c5",
+    "after_sha256": "c0f3d7f3796bd3061a92cc740cecdb820046e77780468bbec2b8cff4cba694fd",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+    "before_sha256": "a25f0a788b7ce957cab7b83371b54b7e0e4964b60ccc1aa3c64a40f3c2a2c12d",
+    "after_sha256": "a7c7b8038b372027922a4b6e5afe7846abf214fdca59504b50c3a3a0736335e7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_14.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_14",
+    "before_sha256": "f7071563f5ce5ed762d6d5e2fee7bdcf6cf162205836f9d23424884f00f3b0a5",
+    "after_sha256": "8afdd92f36621b9f649ec7828f7b46d1dc21cee4cede837efb97c49bf8bc085c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_15.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_15",
+    "before_sha256": "64c199895b679b6e479676ff6eceaeb6615728fb2caaaa173eb96985b516b026",
+    "after_sha256": "2ea831b18a5550316c336560cb7d0788febdfeacfa8936e7eb1694a8b0a54d6e",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10",
+    "before_sha256": "373f75e5d9dd55c902a833b0a4c5dc9fe55a80c2a93ac3b7b202b1f50d6ffbde",
+    "after_sha256": "24690a0b739d103da721033087337964a85ddc09c9ca6e92bea9d052e68bd910",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_11",
+    "before_sha256": "cd2ea87e7b80e7df8c38912e4509a74a257d6aaea0c2709eee086e2a6e0cdc31",
+    "after_sha256": "c3533e60c8f5e729b70b35bc1ae7a78c89c0dfb409ad8884c157d70925ab7eb3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+    "before_sha256": "85da7f32d8e7fa11ddf8d34493fed95139c75074a41cc8bcd978d477dd0149ac",
+    "after_sha256": "e1d34d64a7b262b41265ea602e33883eb2aeb8abfc52cc3c2c89c496dc96bb8f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_19.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_19",
+    "before_sha256": "cf7d7a8eaf3069a66f781a7caa2f36f13a4957dd8442844bfac2dd82880d4691",
+    "after_sha256": "1c8b131f98f6cd1db714e63e632f1723d2604294ca15b47a281c6495e564a8ea",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24",
+    "before_sha256": "dca09c547ca5efeb9010838219a13d9cb3c969dd9bc22a965e1278c21f5e7d58",
+    "after_sha256": "7440079759edf7e73df1d12c950c8f6442f5b0c9ec284f72d3e96ca0fb5fc040",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_16.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+    "before_sha256": "2988f1b38bc3106cc055518d44fdfe7e24e57e83a07c67592215b38a85d1844f",
+    "after_sha256": "2546ee3053d21db7e2583df9e1713e5c0966272a17b0a57962c3e472d1fff10b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_21.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_21",
+    "before_sha256": "da945a03ebdcc8a36199ef835f55ac1a251a6725e7a81835137288a67a37f09e",
+    "after_sha256": "805b9abcca5db7779837b9fe6be595f0dd0e1b489392db60347097a23d05d751",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_22.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+    "before_sha256": "5828e14640a15b5ea70069d0f7c0d902d53775d0a8982aae5b8759014c1aaec6",
+    "after_sha256": "eedcb6c6bf9abcc25a03456326deba25524aa936cc620f2b329d4383c6f6e74b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_25.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_25",
+    "before_sha256": "6882fc1c5b17c6e6f681023a0cbd418966090195ae2ee24685deaa1965defed1",
+    "after_sha256": "d69a9f13c78645e8c371033eab81e3e26eea1596cde5416b46c8ad0f68b384c4",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+    "before_sha256": "7d5cb1f7d0cbf27f7f05db3046ed72ca6be7ff1e5125722934ad8a696ae68617",
+    "after_sha256": "6d9aae1fea3c01aabea831f7b518733adbd4e6ed2f9cd393866a634da50c9517",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_12.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_12",
+    "before_sha256": "a5a8cf4018a5399cfa6a36ca72475f1be70de36a30a6fd32fbaadf8b1be5a002",
+    "after_sha256": "ec74405cdda9d8b6d783d0caf95c41b9b1059749dd3428cbd54c0a7337214ca7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_23.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_23",
+    "before_sha256": "7e39d37563ef20a09137910066709d56e5b6d299ecd6a0047c0800e7e1559497",
+    "after_sha256": "fd054f595427a7835c92db97bfc2629f3187dba304282c6792e927802f5cb185",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_11",
+    "before_sha256": "abf279d4f3bf6f0965cc74bc15b0c114db5285ab3c79af931f37ac298805ca0a",
+    "after_sha256": "f394ddc596ab18851e988ccac2c2c78d9adbb457dd410229d4aa3512e66874c9",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17",
+    "before_sha256": "71dab1f490d3bad293e5097cb6652dcd1d8644bd371b96c2a9c4d7dc89758673",
+    "after_sha256": "b1a83a6749512e4db186e65b6cac53c2d3ef0a9e6e6ea5624a25c17d1bb6c542",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_2",
+    "before_sha256": "210847e36ffd8478a8f856dd8c99679bc1ec1bf113597ee9dbb1db265823ca40",
+    "after_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/CompositeObjectiveDomain.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.CompositeObjectiveDomain",
+    "before_sha256": "2ff31b58973f799e62d4c03945474836f67ff1441b5d8c434295e25e58bf23ca",
+    "after_sha256": "955bf0059fdfa7e385796d99d32faa1f78a7a3d54cc6e56d7c617e4f916d8e87",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_8.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+    "before_sha256": "f06edcff8439a55901323d81bcf4879a433c02d73d72e7b2f6052e091ed9360c",
+    "after_sha256": "44dafef9ace4b10191e5a013b9a368f00c498d1b4960721b61544826c41ed767",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+    "before_sha256": "4e6c7ea82775b71a6a5024adae334ec59d9b2304f306eb4e789283094bd0fd83",
+    "after_sha256": "3addd2904da5940a7902dbfdcbb8bf98afe94512dffb5c1a108cd2a1aa5198b6",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+    "before_sha256": "4a3763c077bcf137f19dd25682b137a9f73609636a335d9060bbaf5be41d01d7",
+    "after_sha256": "8a1cfb29a177f09570e371b411f9d0b1e4a905b6e957b305d309b2ca7043ad31",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_23.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_23",
+    "before_sha256": "36f79df373b2dfdb3c5933ff6794cb8957e188483581cbaa567599b5d17a9242",
+    "after_sha256": "7f4c8d4056ed27840bfea2b327e9f5eaab846a4431023fe57fb965381e7492e1",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_64",
+    "before_sha256": "32b1b3159676d5987aea1b212acbf7433d48271f49c6937dc127610224b0f6f3",
+    "after_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10",
+    "before_sha256": "393b560d36d905d9e18530523863a35a28c0f69e63735ffd4465152c6614985c",
+    "after_sha256": "b903c8415cf31eae6b56a672c7a20e0d3429cf66185734107b2aaaa66ac943d0",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_40.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_40",
+    "before_sha256": "fcdc0a70689625dc43a09f11bf68cc06ea48d9ac68a45e222e14912b92013027",
+    "after_sha256": "0c758e1402cff995f61594a41d0180e8874dae62ef3b0f79fed712911ce4920e",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_11.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_11",
+    "before_sha256": "47de9a5e46a91b95aa9aabc67de7c1a84a996fcbc9a475301ea951830ea722d2",
+    "after_sha256": "894114cf6b184bf541d83ea83bcd1c6b580288ce43e5daeaa75bba8453d3dd48",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+    "before_sha256": "0be49b17e953e03ed0d93a2253d2a9bb1abf1c2013976e528caf04e69826af19",
+    "after_sha256": "23e32c2ef7eea7f279dee86a11ac040dc4b002dce457a7abbde898283d95b7e7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap06.Corollary_6_56",
+    "before_sha256": "1b39dd48beb49bbbf43c4aa9b7d555dd3845fcff4cce3b06ca156a508e35b1ee",
+    "after_sha256": "ea2ea7847fd54f91ec6c0e359f4fa49740afcabcd242b8b24d934d8a6e84efcf",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_2.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+    "before_sha256": "eb8db075315c6d35d0a1c41194b1fbcd380f060b8b98712e0d6fb48324ae61ed",
+    "after_sha256": "18f9e0876b6f20cca14ac5145c31e35de9f5d48880b5edb3eb0efb58b0e45edb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_14.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_14",
+    "before_sha256": "1e48109a7850a1e7f3f4ef7bb1d32d1f5f5f76d6c84d770da1ba7ea48f9d464d",
+    "after_sha256": "14a90c37ace2f8503d1e5443fe05ba7917f11f3e7e6c899c3584bf35af185982",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+    "before_sha256": "0a2c409e2f9534feaa1c89cddbb8de49529a97b6bd9c760c6b2aa40b8aad0898",
+    "after_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+    "before_sha256": "cf617e42b326cd2ae0888a4ff5543a81b0b88263fbf600daa3c096270c58a5a0",
+    "after_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Corollary_3_33.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Corollary_3_33",
+    "before_sha256": "fc28ae681c9203ee7155cf3f5b3166a7300366a986cf84294de5774de9b6e46c",
+    "after_sha256": "6d1b92c5f525c9ff414dfa96bc5dd763a68f69957350f94b8fe3b4126f926786",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_13.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_13",
+    "before_sha256": "7eb3673602bb9d2b98dcd745e21cb785168374cb12c62238103fa771714a498b",
+    "after_sha256": "ce0b274df5a367b846934a4c56e91073531fb51315af798741c8cd7abed15f43",
+    "restored_imports": [
+      "Mathlib.Data.Fin.Basic",
+      "Mathlib.Data.Finset.Card",
+      "Mathlib.Data.Finset.Image",
+      "Mathlib.Data.Fintype.Basic",
+      "Mathlib.Data.Fintype.Card",
+      "Mathlib.Data.Real.Basic",
+      "Mathlib.Order.Interval.Finset.Fin",
+      "Mathlib.Order.Interval.Set.Basic",
+      "Mathlib.Order.Monotone.Basic"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section06.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section06",
+    "before_sha256": "333f4bd831c8214206d018bc54ced17871cb781420170678eb262f4f5a04b951",
+    "after_sha256": "e2eb2b2f2ad991161e4807983bf680338198e750f1cb95fa1745a759e25731f2",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+    "before_sha256": "3d7216668656ced0f007d25cacc0d78a4fd0cf4602f8b5c31ba79e05ad102dda",
+    "after_sha256": "700b2a8d2354496e450793431bca926b995de0c288ffb25f11899adf4d301d27",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section02",
+    "before_sha256": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4",
+    "after_sha256": "2ba73f960a7187718ac8e0ec054255b06389c8e418af283cc8f020480f233167",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section04",
+    "before_sha256": "f4778433a0c58160029a2b8e1ca48ad1058a168af9016b5593620b1f35f66f02",
+    "after_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+    "before_sha256": "2037da629daee559c100a137adc1cb4ac959476b111a298af0948e34d76e5767",
+    "after_sha256": "bc1ee7c83ee52d046a43018866f70797cd5d27aa696c81674b68bfbe14f1fcbb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section05.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section05",
+    "before_sha256": "4224c349340864fc664130d73d3be96e59675441110fbbd70b131c3f9163a37f",
+    "after_sha256": "ae01c69b287503fef56d5538eef1fc64735a6c98366840b40a63e8536881fecc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part3.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part3",
+    "before_sha256": "2961a9426b3b65e29e4b4d638f7bd205f9b66cf1a0fdcb7cb2b94d7b54ed27bd",
+    "after_sha256": "a7fca6ba8dce19287bf03386c479186d3c7628dcc9a8b4cf6d7c73d1665bc0de",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part5.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part5",
+    "before_sha256": "5080caa342d2b7100a3135895c7492163d3cfbb8907aa66176d22873c7633e91",
+    "after_sha256": "671fbf493b3ceae4509e5d5f82fea432ea8124f9bc4408b02e777ec3d60e8d91",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part1.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part1",
+    "before_sha256": "18e3f0dc710b1a064ced4d2c0053cad692ad2ced517e9dedaf4c31c5fae2574b",
+    "after_sha256": "c7b86c5889cfc3f8a78c0c4d9403166c5feb27aa7e28c3f575f1b3000ccce347",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part4.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part4",
+    "before_sha256": "b6715b097555c7098980cc59b64f105724c0dc2ae85ad2137ece3e0428d32349",
+    "after_sha256": "a88a772ce003f34f99b3d6dc8482012266f9d73bdbc9a1597c557d00bc6931ab",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part2.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap00.section03_part2",
+    "before_sha256": "779cd2a94f62fadc43db274a9c35d18c6a0632578b6f47cc75637d437f77d9eb",
+    "after_sha256": "09f70d1770e0c45e80cd897b717b0c1385a3764a7d5807ebed7e7361da49fbd4",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section06.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section06",
+    "before_sha256": "855e68d41c050526e1af81417404bb9c3ccff48635116a149cc21fd066e66aa7",
+    "after_sha256": "fbda3656b40b76512942e4e0d4d225de74d04d4a8cd7518c338feec5b675efcb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section03",
+    "before_sha256": "7f4704980287b3cf947bbf8e568c17ebcb58f25071070454aad16c1fa249355e",
+    "after_sha256": "90d3698a3a90e39c5853d212826452bc700ff7193e3adaa78e8470e8cf4715ef",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section02",
+    "before_sha256": "1dd778f0828a6167caf899b8d6c80585b2c3c5079d42ff13cab705247c5a1a38",
+    "after_sha256": "916be42b7e03cf90ae874df0029032c574afdb1ee875a8892e5fb1d8fe026033",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section04",
+    "before_sha256": "033bf07b3aaccd678986e10df5e14459b9aa764e930a5c86c278bbbdbb77f5eb",
+    "after_sha256": "32476c8a4c2fbd9e5af476e217e58f074ea2c166bfdec5c2c8c2aa1380105a09",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section01",
+    "before_sha256": "4b9c8e093d6ba548005b90fe750e9f6196dd2da7e24581be39ac184f28d9acc2",
+    "after_sha256": "8c06a17cceb6d8c2709adf2ab72a56101aad06469a30eff6b41ef4910a5332b9",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section05.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section05",
+    "before_sha256": "c20ef3d99f318802b6a36c19adc9bb7ef31229aaa26c4e614aaf8fb136a123f3",
+    "after_sha256": "f4a2acb46c3396990d8234b309f0c924e225a62e194328747e4e52b4d189a5f7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section03",
+    "before_sha256": "2bfb520627862601ce1a1e0c151efd8b148b0cecd39946c0f2654f9cd58ce465",
+    "after_sha256": "431c35152e5461ce772ccea4713fe75dec73d5da26eb067f43a0e39fac8ab8b3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section02",
+    "before_sha256": "2563ce198c38c9f41db8792463ac8677725d714c3d74bef090e75b235e4da6bf",
+    "after_sha256": "652ff1d4b87ce6f5e4be3f446f90ccc3e7c24784b25e164a8a9c34fdf0eee321",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section04",
+    "before_sha256": "89da167120a6aa7fb8aa8252f1e27168bc77f58f32d9f174dc28ec549fa3d64e",
+    "after_sha256": "f8499f66e0280e1bae5d0265d9ef70d5965dbbf0fd3525467df3581f8779172c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap04.section01",
+    "before_sha256": "b289af6a9233a071d50cc58eaf38ff5e6b9836d0ff6fee4cdbf899fe648eab30",
+    "after_sha256": "9a63f5b0760eaf2a53dbd5681f76d9c1de2e9a7c10cbe74a64e1bffb0ed8b503",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section03",
+    "before_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e",
+    "after_sha256": "d44534aab8ad3e12d5fb9780e43b5defa21d553e00fc40dacec79579e83c8c9a",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section02",
+    "before_sha256": "c0e650e1cb79fa0971534ef54c2f71a2ef04cfdd4a133443d8b6f85438cdb725",
+    "after_sha256": "c330a6fe44057052e6472bef42803e00b8e561daab9cb2b63809a817a494ca0c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section04",
+    "before_sha256": "b80d04dcf28eff6d3d14606e93acf0ecad3d6fe6ac24f71afbc9f21be27e3817",
+    "after_sha256": "75a06bccc3b151aaafe59505a947c53ff5efd1acf998b3ccd8ab607b8c1f586d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section01",
+    "before_sha256": "78fa0683bd451124738bd08de78e74256438ed4e1e60dff63aa06964cb7cb090",
+    "after_sha256": "9e4623d3700bc26e8d68063b1c94d77f5ed11e992fe11903c539fac2538f0d71",
+    "restored_imports": [
+      "Mathlib",
+      "Mathlib.Algebra.Field.Defs",
+      "Mathlib.Algebra.Order.Ring.Defs"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section05",
+    "before_sha256": "4a345c5fb5c15fd21cda41c3cd23154527627a38a9956c6dd6f850c49a240a2b",
+    "after_sha256": "519dd4ec879133ba0affcf0d08047e2607bb03135eb9f4705cd9e18069370957",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+    "before_sha256": "cbd65276146ae762471caf3f2980b90d28d50629afa2c49e813e242f3084e4ed",
+    "after_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section03",
+    "before_sha256": "df505c3d5d90951392872b379a7739dca4058be76d3d6ca5532e99ece2446b65",
+    "after_sha256": "98ba387590e4c39dfc38159eda376e8037a3392dd6a2e106cc45efdc42ae729b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section04",
+    "before_sha256": "44649b9d21be0f3dad5297f137dc92eb46dd40f3fadcef8ed1eea31210d54552",
+    "after_sha256": "c1511f4989df4783364b9a42e7617c370e7be9782b537facb21d6e16abac7a7b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+    "before_sha256": "95a7d65344983d55b10f9dc5c9ef9f4220a9781126d973fe1eba9cce7cb03c31",
+    "after_sha256": "252f7ea6ad32e0b2598457af51d15f48e1fca03814e8365a2b60abb7baced063",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part4",
+    "before_sha256": "f78628c64cc8f860dc8c189d75f0791db31e3d76bd4f1e0c7c563ed1019a101e",
+    "after_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part1.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+    "before_sha256": "421be30faa5cc8478c8525b1aa19b48cba049e3874930cf9ee0066f4965870e5",
+    "after_sha256": "08f23252cf8c2055212810f8d4707d59e71b1ee6b658d4b8e9c86dce841ee9cc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part6.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part6",
+    "before_sha256": "90d43bb9c467b99e7b950528c9e9d00085fe443d1128b909e9c3b588d519e917",
+    "after_sha256": "3db7b916d4204dc6f44a56beb914f1298594da911dfc85eac0d0471189092822",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+    "before_sha256": "fb1f9cd2db8dfe8ec0ea8ed20057a4563aad736ab2b17e3b32a58f98aea8e0e0",
+    "after_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part5.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part5",
+    "before_sha256": "184204ab0fa03701b1663afefd8965c5eae4a664e8d8390a3a5df20032bb3341",
+    "after_sha256": "f524ffe0a87524d5b1b19d91786157a5a2dacc106fc7d506e7e5be06c3dac566",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section05.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section05",
+    "before_sha256": "182bdb27286c32ec23e8099db83c80614719e0a06ff8743a7e1bd19a76f86067",
+    "after_sha256": "3655149eada0f308fe943fb347350acf2eb5fac0aa520f52cd6aac6739d83f72",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section03",
+    "before_sha256": "171c86e9f3c56712c408100f67a0fbdb90e0b9ae075fdcb50b9b8d1dc917ad5d",
+    "after_sha256": "9703e9cff591cb5094e5c278ae0781ba8f117018215d44c06ad85d7f9a7d51c6",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section02",
+    "before_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2",
+    "after_sha256": "c5945d6d9b5c256efb979918a3c616c801037fbb12a56cd83c9b19de65e60424",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap06.section01",
+    "before_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980",
+    "after_sha256": "d72e0bc5c4650cd2f2ef414ef9ed4a368f5114d9ba9fb5f0ba6d64ad63aa2074",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section06.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section06",
+    "before_sha256": "7c7b9603db946f9cd0a874c3ca8c101ac9df0907e12792cb365020df27b3e175",
+    "after_sha256": "8ece165da8ce66bbc063171893a2cd2d0e42e63ff1c9a6148b028d595e0f031b",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section03.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+    "before_sha256": "a5307c7f81fd9629d6d09d6171ce79226c2a985739fb5a70c388e5a69adf56b9",
+    "after_sha256": "999384eb5fb3fd807d72ab2aad34ae46710c5a5ba0190657c5c0ff6eeb724320",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section02",
+    "before_sha256": "d9052abe9a7387f1416e02fc17f60e4ceabe9c73d9d7e2d27496a8a5b2dc82a1",
+    "after_sha256": "66e917c1e277f6e6dc5f2484d8433e9effec41fcc2477a888dcb89161960064c",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section04",
+    "before_sha256": "69c374d4cca8d0e854c6f9486ad4356d76945a1e18997ff218a3b5997db84185",
+    "after_sha256": "b89df05c5ce82bebdb7ed874c566348de3773f5373ec73fdeb41b40c3e0c73a8",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section01",
+    "before_sha256": "e316ff9f053a4b228fe4e3f84c3fa11c32bcd11f29d74ef48d68fbf1d4d268c5",
+    "after_sha256": "6d6e97978198cfbafa84fcb332de40d4271d21e1cec5e431dad1adc563d1d6b5",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section05.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section05",
+    "before_sha256": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d",
+    "after_sha256": "74e823e91bb0c57e1a91664a3a4b4424cd8a3030e3aebb7815b4d77e13ee9b79",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section03",
+    "before_sha256": "79f57cd48e74d1dd568699266941b35bcf2fc3a0e5525d9269a7609c6a03d23d",
+    "after_sha256": "2db23f3f405c520b9005c2405f3b1f820650c9382971ab2e39b8c3262ffed7b9",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section02",
+    "before_sha256": "e81b6fd332874938946be030e082635c7364d77df8add902da91e0e1ec1ab6a1",
+    "after_sha256": "1d3128ad03738eea83f5ba33a47e07d799fb5522dd2ef38718e581107e556cca",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section04",
+    "before_sha256": "e89070217a56d79b95dc53dc7f552f18dc7f08f153ae8f335d28f4cf3eee7b36",
+    "after_sha256": "0d4dcde43983649c0cd33db5bf517f94a1ff8805506913b971b8048dbefe0fa3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section01",
+    "before_sha256": "a22c22ca78a35866d0b8aabccd1b3b36ae2489fa60d2131f7afb68634e4fc876",
+    "after_sha256": "e0bc911dc3ce970911e528edb2c6037ed65e8f234e2583af39fa25ad02166d5e",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section05",
+    "before_sha256": "5943260995bcaa0322589e1757078c280d12a82c1f143031fdd420e50098c002",
+    "after_sha256": "b8a1ece82a76554a72d11e7a1414a9f44df427c8bae5e3ead5c5b8e5da01edee",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "source_changed_requires_rescan"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section02_part3",
+    "before_sha256": "4fb8400d3f8fce7c6c44eb148d2232d3359f1bdde1a8e932514c9a2a3a87fbb5",
+    "after_sha256": "3ab1374e4d991f496ac99851b21d8cc50b895cc78d5019bab8cf7e01c29304c1",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section05_part2",
+    "before_sha256": "3daf33ab1b04e0be5f820e0ce22e20df3f58f577e58474950fc68a6675b571af",
+    "after_sha256": "b79169a3e22f33c102a45cbfbba44c17af929f636cfef44736136c26fcad6b4d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section04.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section04",
+    "before_sha256": "bcbef659b3e96fb6c5b4a6a77845f04c6ee3c3bb7a26f2b5b9e2fa40ac381345",
+    "after_sha256": "1696f8912cdb8b63736c46cc6f78b40d6e8e99dd05de07adf9e48a1941e95441",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section03_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section03_part1",
+    "before_sha256": "5b52a08ff87f75e1928436efec346223568db0e102bcb776e45c430a1fb2ea77",
+    "after_sha256": "0cb9cb73f9bd4341c4b2c1671d9bc21da0a279bfbd3bbd259dc07a22f789cd47",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section05_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section05_part3",
+    "before_sha256": "24279e787d486379281e6a27600a44eb88a3103c86dde813d61066340c477eab",
+    "after_sha256": "e3e89205c7fca2c86740f9113e1608c94bda0ef1adb23b44b2c1946a5fb0e784",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section01",
+    "before_sha256": "2ec63cd09d86729fc3ead201666c624074840d73511546d067bf71898de0a252",
+    "after_sha256": "4bd95a576972ee0306d03dd355d64b7a6ddb3fdd76f3d584a6f88830b0963fc2",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+    "module": "Analysis2_Tao_2022.Chap07.Vitali",
+    "before_sha256": "2f50743d1ec0ad4da5a7f49194ee06cac17a8ef2b933c83eacff76bfbf8fb001",
+    "after_sha256": "44a9639220ef0a4a72aba8bc302423dc9f86b98041dcc3e2497e393d39908274",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section05_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section05_part1",
+    "before_sha256": "b8cbee6ae7b330bc72e9e3828a7e39883ba6bcac448a26d427a2f91f34cf547b",
+    "after_sha256": "caae603c28793d399946abf84ebaa70721497bb1785087fcfb479660d22d4ead",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section02_part4.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section02_part4",
+    "before_sha256": "7f6d0ef61ac434824e22b125be011c347e2143934261d1f883c661ba29c901c5",
+    "after_sha256": "3ebc6296e7a344f359620fec8b04d33105153bd9e1ba421ccac9b2c1c2e05fdf",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section02_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section02_part1",
+    "before_sha256": "37c098e301f559cb48b6feb4adce7fdf16da71a1874951bdcbc0b2518ce42bac",
+    "after_sha256": "4da90fe8cf8e8d3934948f297999c372002ee9673291e0ebfc7f19ffd30792e0",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section02_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section02_part2",
+    "before_sha256": "718ebd82d86e4a4ed0051159ebc9085b26814cd0bde26bda4e3c129ad6db0f92",
+    "after_sha256": "154d9c5628f0e0ab550189658612f28ff5d6b907717c9dffc914c77ad2259816",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap07/section03_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap07.section03_part2",
+    "before_sha256": "242b21a7a7ac4269fe78691c147e59a4c01f65f5b2806db3679c614f8576670f",
+    "after_sha256": "af1dccceae3798a54fa437fd6e354d941d8e5e202c7723dab2775d0ed28b902f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section06.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section06",
+    "before_sha256": "3cfa3b4d0a6e9d882c73f74388be291e98a78df20f6742a00fb22e9ae204a714",
+    "after_sha256": "56fff373ca47756b784ad7d41de657354119e9b2fb0a7bc03398013ab893bdfb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section07_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section07_part1",
+    "before_sha256": "97025d47f74bd78ba5c543369652d48e485661e6b56679ebd5be2cf22052822f",
+    "after_sha256": "cc31ba563c7a0bf8ee6245a7155df2481c7f524bd96b0f3eb995ae28c4e7c1d3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section02_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section02_part3",
+    "before_sha256": "3cf09464fcd18ff1d2b9401701846df6acebfbfbba14759e08087541ac31cb75",
+    "after_sha256": "47b1a92a5e71da8b5fdaff95a2f7537cc92864ca99875e57d9dec293033fdc98",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section07_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section07_part2",
+    "before_sha256": "77a05fba7722de75954632ae406d414b6b28a08b2293fb03378660945d861c2b",
+    "after_sha256": "1b58ae5a6c31473f4edf600d49519996ff380640a0f6d92473779b0479ac3acb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section05_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section05_part2",
+    "before_sha256": "86fa91c6367f8fa8955448b82f87f416d0bed28708a8df0cdc15aed22c09e91a",
+    "after_sha256": "78f9280de3c6acaf364687a42db536eab39b416a4550bba1b830380dd04feb49",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section03",
+    "before_sha256": "c5d93b75d914f823b6c3ebc5e13cc8bb5506802fa75f1bd24338408acd954374",
+    "after_sha256": "62e94d551b61d991d1f52ca7f43b1a524939ebf6648734a458c7ba36bde90334",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section04.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section04",
+    "before_sha256": "b8e3c6e53d59fd4fbe1969668daf0facb24d51c1529f163cfe516cb755507251",
+    "after_sha256": "bc912122a1e220e38d12d493b8538c99f127dcff6a2cb97311186d1d8730d3cf",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section01",
+    "before_sha256": "f0c9f779fb90ed273b9dd34d44eb2e21ff8296f13e480f3bb9179591f55404cc",
+    "after_sha256": "91e31c93d951b9841ede1fe94950ab7e372787e6cea218bdaa1794f217dbcd0f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section05_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section05_part1",
+    "before_sha256": "24830efa8ea96612111e28807a3f06ba72eb4d91ee4b52eb7c73b948ed72007c",
+    "after_sha256": "ca5d34a717cd8c6157db085fb3451f57937d62e82893498ee9d7115bcb2704d1",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section02_part4",
+    "before_sha256": "f8d059fe190658b95b980dc103306077adbbc80e534f85e422cf224ae81e7813",
+    "after_sha256": "a0cf9eab633a951a6597d193d09397942a98bc0d0f51119d6833048732115c55",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section02_part1",
+    "before_sha256": "57cab1a650fda2d844e6adf46aebb3043158ed1b48a86e15424d016e5ddba3e7",
+    "after_sha256": "066383af6bad4e606951140f3f78f4b53662831586f347df6d30eb2ae77a95ea",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section02_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section02_part2",
+    "before_sha256": "e61dd6339086b85512adc6c62444456bf6dd44d72eaebcb082bf58cc2fdfe112",
+    "after_sha256": "1bbef417456c5628f6b6a67bc1ed18dae4ff7d8bfe03e3357707c18d0abf837f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap04/section07_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap04.section07_part3",
+    "before_sha256": "912d747f25034b96ae42b3c8d649c08198c24d5cf31c5314ca6f207fe28e8972",
+    "after_sha256": "a18a6760fc0047b492dfc4fb164d00ed7ab499e2d802fa509f0b1f5482856601",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section03",
+    "before_sha256": "7cd8fdcf2b4dc4f4c193c5bac6135be11a9f6e05212c1dd59fff6ab61b97263d",
+    "after_sha256": "933718e62ab1bedb48b6898a49cf88f577e3b67739132900f9f95804d639570d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section04.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section04",
+    "before_sha256": "5f4b006659e0e22b7e0332a784b4b150159db6ea79cd97af973d5a250425d229",
+    "after_sha256": "6d7abf9b58576056ef56ffca54e4009b2e3bb1213e7c4ca9dd323eba350271fe",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section01_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section01_part1",
+    "before_sha256": "f069a598eee02369116852c6c0c1ec964c6a0fb735f39e1ad203d69d17c885f2",
+    "after_sha256": "74657dd889d40b421592016752ce06a94a968b45c4abc4af33f5f8beb96aaa15",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section01_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section01_part2",
+    "before_sha256": "03a380f7de2e0fe5fc6b91c70ae394c8738cbd1fdda5988b9cbb584056af22a3",
+    "after_sha256": "30d67db8bda8b1037df9fb448d12e75d317be298256a73068c311912852d2133",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section02_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section02_part1",
+    "before_sha256": "d7a13e210eb87218af179a7f813d95ce857a62c9642f7c375d5e2abe512bdc5e",
+    "after_sha256": "94c50c50f461beb9149bc70085e6f4487462fe22a87799cc0fc490cb8108ed04",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section02_part2",
+    "before_sha256": "cb6fe3cb2525ed3e649d24efa6e4ac87b4ee2122db5ccebfb7fbd172e4ac0ed7",
+    "after_sha256": "26b7fbeb8facd0b8d120db73a829c0f43d9343bd3cd4b6f5693d3d46342ed0c7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap08.section05",
+    "before_sha256": "10b0aba7ac5f68fd0ddcc1924c97241c4baf1c932f549d553a9eed06fe7641f9",
+    "after_sha256": "6df4ff01e54d62cf7692060c05a9ff75a5e317635e3f46f4f504dd45e8145755",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section03",
+    "before_sha256": "4e711116ac126eea970d3ec91649b069de137261cf6010f6bf339b0271a66ad3",
+    "after_sha256": "385170611c3714e57f9f5d629a64ec81e62bb337b34e68c4f2c91f1517b9de1d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section02",
+    "before_sha256": "f6ba059d6f92a47a922ff217b699292b9ecf2bf0f290d02a3c066a42dbe334e1",
+    "after_sha256": "66c69b5fa10acd854240184008aca438f857ad5ee1c86a6e2977136d33f4d6d3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section04_part1",
+    "before_sha256": "e8dd357d3c9d7cb0bb86cfdb7df49a0068f66f2758d90369f8562a7b9a10541f",
+    "after_sha256": "068fecb59f3fe21c0a8785187fb555f2b5b774b6d23dab9f69d0e2f1c04ed132",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section01_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section01_part1",
+    "before_sha256": "12120a83d5ab000115811a55b7aac5f97860e4edb40b6f5ea949c208e14687a4",
+    "after_sha256": "a500c5bc158dd0aa9da7673395dcf4d1595a82070df035b05b7ff24459e03e4e",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section04_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section04_part2",
+    "before_sha256": "7fe9bf6571ccaf809a85a080c192feb1f36f2181dae6803b6bfebd1d19eb2b27",
+    "after_sha256": "8fb8ae8ceffdc0b3ebd28ddbc714e4635503db364562ebbdc8f992901c195914",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section01_part2",
+    "before_sha256": "81c2a525892050c711d88522a307540d9037a9f2977ed4103f9cb806697994f7",
+    "after_sha256": "83437855a035dc9aef9a144a7dc5a17bba494a1fa030957de2e4657a015530c5",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap01/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap01.section05",
+    "before_sha256": "507c7e16a2ad581b375abf879466c1b906566f9a938298eac54bac7a1fd1956b",
+    "after_sha256": "1df3e5f4263580070ca6d3cd5c8d93d3f4a94638d5cce862d2279f9f752a0706",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section03",
+    "before_sha256": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944",
+    "after_sha256": "6439ab2cb555593b74a7b30c51156c7911daaa07c59bea44ef9e50c9466d14f9",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section04_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section04_part1",
+    "before_sha256": "8c80c63c026b8a1b7827feb4ead6f7db95c5d42ff76e485f5f3d14788c544d0c",
+    "after_sha256": "e39fd7896a8322bc002af1d44f866dd8af29e1462d4dab9317206789718ac71a",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section01",
+    "before_sha256": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79",
+    "after_sha256": "2674b98b99c16a614cb501f709476aaaaf5197ab3fbf35b250f70781c44271b4",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section04_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section04_part2",
+    "before_sha256": "6c244e196e06a630b99b9eb58277d92fd882afca0e178126965df9433c6afb38",
+    "after_sha256": "542322f988c8d3dc6ac7229a520afc15dd54a7326a07b40b66a9bf8f995598de",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section02_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section02_part1",
+    "before_sha256": "244e91061511c82f51c476af7040bce5a10999c301059a84cfe11e21f2c2536d",
+    "after_sha256": "e3f4df412de0657e3ee60d7bd4b3c37ac45917331f08e1aaec8d110902acc544",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section02_part2",
+    "before_sha256": "15818676e6b3108cf2a0191ac1bf795d64beafc9706c42193e4e6948f97e940e",
+    "after_sha256": "70c7e9622cbc84940c7f35574c333e814878bf79adcbd2eade4e142f987e29dd",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section05",
+    "before_sha256": "4d236cc7a47b936b2bb4387ad6e414a95dc7bf7131e78a526bd2ccde22e09617",
+    "after_sha256": "dab4c9738459d9247cc6a0669653f8815b4714c64c70c3522d7f32ea2f71e81e",
+    "restored_imports": [
+      "Analysis2_Tao_2022.Chap05.section04",
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "repair_not_yet_validated"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section03_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section03_part3",
+    "before_sha256": "61e64ad86bd7b5336afcefbd43c18691b713dd414b527508341875124bf94cc7",
+    "after_sha256": "b43f0e6dfdd65b5699e6167826a0006e1dc29720bb71d360caecb6c303f58f91",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section06_part1",
+    "before_sha256": "4d441c476b9661af60fc1bea709b74deb2dd2f95596da2f660cd98046f71dc22",
+    "after_sha256": "0c7050ca3d962340859f5c5b20d76bc3de70e86ec808f3fd3175593e13a789fe",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section02.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section02",
+    "before_sha256": "d8b76ed481cbebcb0ff970becf218b9f465c9892e4258e28bc973f96fcec78f6",
+    "after_sha256": "8b270a45a387e2d2ab30f839a600d9b144a19cbdbf2c388b9c7141c998aba7e2",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section04_part1",
+    "before_sha256": "cf4725a0ddf66bfe2546ed395869670f95b96ba40dd007017620542ca6cc6917",
+    "after_sha256": "f9009aa45335ae27d8f2a1235f1830bba4f3e3c2177847cec27f2882d01a0513",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section03_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section03_part1",
+    "before_sha256": "590886ea16d852e78cbcfbb698c9190f823afee438e4fe73d46ce9fd2a116d52",
+    "after_sha256": "d53673db5316cd12afaabff83a75229b6e3de6d3cabc4a973f8f9344877744aa",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section01",
+    "before_sha256": "85f4136a480780c9c874780b45cf03e4a4725865e8c8d0069f372b8c8dd52ed3",
+    "after_sha256": "c156b118a3269fe762f3db320bb119ff0b5eda87745b954fa2bc0548a8c22fb3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section04_part3",
+    "before_sha256": "e0ce917921375e1ffdaa7761d31637029907a4450bf1271d5a9842139c96e8f2",
+    "after_sha256": "6dbdf386ece0fb350a7eb492cc79b067f0017cbe6a7608fdaf45a933d5f94c92",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section04_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section04_part2",
+    "before_sha256": "0c335455f9ec6df9decd8c0edd685c16d0060db3b77649efc3b80bc2df2eccb0",
+    "after_sha256": "c173c310be3211813ad04a7ae4ce5a65374e8ef3f09b384bb9d81e0ad7f6b940",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section03_part4.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section03_part4",
+    "before_sha256": "28195358a55d309a4ab2efa2a6f5295034cbf564d07594104db79c5c6559b42a",
+    "after_sha256": "eb1b0ba9af42e818050c4ba903a880c02cae54e125161bfa6431b6187de9f9e4",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section03_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section03_part2",
+    "before_sha256": "06722dbcd9eaf0b5d9796183342c4c999e08143f2ea641317c9ae36e30b363d2",
+    "after_sha256": "8a96a64cda1b3b8eab7e594e9dc19e7e1e8ccf0d40fc3ede2c770e1fc471714d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section06_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section06_part2",
+    "before_sha256": "bdf277b6197b37fb19dd2d87a58d5a9ec5ea8abf70b34e3b2f8a63a7e244031e",
+    "after_sha256": "742b0e0cb7e5d094703493d76459dfdebfc5d201522314d12457d76b0194ee5a",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap06/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap06.section05",
+    "before_sha256": "a314680ca448f2ec094e5aaae42e6678188610d91ce5469c15f2b4672e0e5995",
+    "after_sha256": "25ba6d439a30865702e425d30953088d2e0f9213cd83d9e466beb73cdc0ffca7",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section06.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section06",
+    "before_sha256": "8d150dc1fd8643d5bb80b277a49448e5e41d3ff556da4c121c6da7ba8b21d75e",
+    "after_sha256": "3c5dee84141eea31d4fc611ec1cf654462b9159e15b36f388bede1702cf941ef",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section07_part1",
+    "before_sha256": "3f6755e9ea21f285801171224ba3cc6464381701c137d3e6ea86f826d8136b52",
+    "after_sha256": "c89084e279af8ed6c9959d1f2066f0f6b941767a17f30320dd525177c3c78cbf",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section07_part2",
+    "before_sha256": "2ec4c04563b5af211307b0414a23c8c547d64f85defd9395883f64861961626a",
+    "after_sha256": "b80149c5838c4e8d3cad0aa1fedf77f6463c1d12e27db8e4e10792b79c708846",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section03.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section03",
+    "before_sha256": "3dcec1fa4a8bf6e2594c4bc33410c6c5068c21c401c9597f5e08c0624a95fe36",
+    "after_sha256": "8c66bdc007204f6bf522256be9f076febdbbab8dea9395594dc69241dace045d",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section02.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section02",
+    "before_sha256": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c",
+    "after_sha256": "24df7914b1f029ab0a91c53e369054e7538eabd1ecf9717078f516f0d39a8cfa",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section04.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section04",
+    "before_sha256": "899e231d27e67bb3d01cb51eafdf5c34d82c0862243b604d333f75f64c979432",
+    "after_sha256": "9b367c978db8240d5bfb27d966915c6c529877a8abe3907f788a5b196866f187",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section01.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section01",
+    "before_sha256": "8888b422e479a5a2c044c89c7da51633ef181504215540a5a1c7e0edcbbe0085",
+    "after_sha256": "1c098024740bc42249aa41a470a4977df79e42dd4d223362acf1a6cf17559a74",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section08.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section08",
+    "before_sha256": "f25cced6c31d2ec2eaca5803179e144d41145c5f55f8cc20c284617eca665059",
+    "after_sha256": "91693b58aaa588200d44f5e50b3ce8dfe9258f07488b9513bc62d96c010fe23f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap03/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap03.section05",
+    "before_sha256": "b25df87cc90ea10824f60d1a293b50c18b341c1ff47f1dc34a2490217447f826",
+    "after_sha256": "1c366c8688946ec0ed7c982b9d88ba615063953ebc730f146c95d25af43227ea",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap05.section05",
+    "before_sha256": "4d236cc7a47b936b2bb4387ad6e414a95dc7bf7131e78a526bd2ccde22e09617",
+    "after_sha256": "5111c908d6f2cc728154f40144a3a7bcdd454d6be662dd93e99076a555dbb689",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/TrajectoryCore.lean",
+    "before_sha256": "c240bef5c57114a272c5fa709d43e5f9131fd41fbefd22213b9b8058eb733a33",
+    "after_sha256": "d33854f3f5accac5cf5e74b24e191be4d54dc4db129a1e0706df2b2da89e0d02",
+    "method": "repair_downstream_reference_to_existing_proved_declaration",
+    "old_name": "polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes",
+    "new_name": "polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Theorem_13_20.lean",
+    "before_sha256": "73244811bfc2baa4bc3415d6cc9d7c6abf85ec9b411be14b6239a953bfa190d3",
+    "after_sha256": "0a5dc4f6005066fcc8b56e1bcb748b1f6fd876b3ffb3bc4e2fc0522495e5c14e",
+    "method": "repair_downstream_reference_to_existing_proved_declaration",
+    "old_name": "polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes",
+    "new_name": "polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_34",
+    "before_sha256": "5aef1539d44800753e1ed5a7af51d7eaba7d06f7d5bb2f8bbdcd4afbab795f9a",
+    "after_sha256": "c2771ff70fb731fc85a8979087c0db309bfcce05541e907806ed854e894b1cd0",
+    "restored_imports": [],
+    "reexported_imports": [
+      "Mathlib.Analysis.Normed.Lp.Matrix",
+      "Mathlib.Analysis.Normed.Module.FiniteDimension",
+      "Mathlib.Analysis.Normed.Operator.Basic",
+      "Mathlib.Analysis.Normed.Operator.NNNorm"
+    ],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_27",
+    "before_sha256": "8627574c1da11bf2fea182c212dd27b427b3e0daf0db9e0399a12f5031f63139",
+    "after_sha256": "99a03108bc3a252366d281ec836ba781ba2f2036b2b855644a16b4418ca2d5fa",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_36",
+    "before_sha256": "46434da98293cf95b138806c3f980564364a58625ca6433412fe0aa625729cea",
+    "after_sha256": "571a36ee0366a3aff7dff7390b33fcf50d9a29757149e8d3e5d352d7b107cc61",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+    "before_sha256": "a271a351711bd9e6d6278e1f14b0a70e22833e9f82796d4f47ca39ca95440187",
+    "after_sha256": "f83df2be447ede2449a8cbe7763b0952eafb18cad9570444cedf348e2af5f8fe",
+    "restored_imports": [],
+    "reexported_imports": [
+      "Mathlib.Analysis.Normed.Lp.PiLp"
+    ],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_32",
+    "before_sha256": "885e4a8ba7150c0c3299d972b3c2e3f5131d25145477088dc201ea3e6cc840dc",
+    "after_sha256": "ab95e1f36f9946e6b07a536012852a541675f414919a3dd21ef33724dde616c3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section05",
+    "before_sha256": "6a7b648e68d22a9716d1a02dde657f1a8136022617674ce7fa98f204fd9e7ae8",
+    "after_sha256": "b8eb64b060535f72ce515e8f2caa94982b31131fd6d714edabef1bada1bbf8c3",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24",
+    "before_sha256": "b5c97d93f894308b4703135eece057b530a54c366aa99de761318cbdbf71219c",
+    "after_sha256": "b743d2f0db53c4781e656f73d4ce966ff39326f3aacc118866190a1163ac3461",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_27.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_27",
+    "before_sha256": "8627574c1da11bf2fea182c212dd27b427b3e0daf0db9e0399a12f5031f63139",
+    "after_sha256": "99a03108bc3a252366d281ec836ba781ba2f2036b2b855644a16b4418ca2d5fa",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_36.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_36",
+    "before_sha256": "ed8b16012c8d077dd05a0ac1ef9deb48a9009c8f080e5ab32c320b95e4835d64",
+    "after_sha256": "193a2a39487f1b81f5ccc866e95a47c4a613a84b53b699b7d44b3a717f6a9f49",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_25.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_25",
+    "before_sha256": "9a86dfb8b98aac13ccce1ad47e0882bb4240bbac7f0ba86d69ada799dfa70145",
+    "after_sha256": "758ebeac17f4d6640f3b763f8865c4a2d5b0c25e98914c7126c3b33c47f09d71",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_10.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+    "before_sha256": "fb1693df14999b6ac36cb0eee70a2905d503b93cc507bdcc7b5cdca959c9978c",
+    "after_sha256": "3108bb7d6a5acf46e00829c9f9792fe108995525ec18710ab1aaad35110005bb",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_32",
+    "before_sha256": "e3a138daba29f02cb0d7526fbe4d716f313e1997c63cc057f0da961794e03c9c",
+    "after_sha256": "1be2822702b6afddacbc37a69cfab3accb2a3da36b08a53835dc5697565b43ef",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29",
+    "before_sha256": "b9b9c346d7e66630a8dde49ed1e782b479b2e73e9211012675e43639c52fcc56",
+    "after_sha256": "fc09a9a39d441846cc4ed93ea6da7052bc47db3080e45b3152353588b1c844dc",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_23.lean",
+    "module": "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_23",
+    "before_sha256": "7e39d37563ef20a09137910066709d56e5b6d299ecd6a0047c0800e7e1559497",
+    "after_sha256": "fd054f595427a7835c92db97bfc2629f3187dba304282c6792e927802f5cb185",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section02.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section02",
+    "before_sha256": "1e0e6a8089bca60690b88a1060f7245c4a8280883bcf40e3a1f2c7141bc2c39e",
+    "after_sha256": "c4cb1a919379e48c7ce41e1e6a95fe0ed8236f1b7409d286ee1d410a9c07031f",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section01.lean",
+    "module": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section01",
+    "before_sha256": "6b0198b40ee8c778db182ce12c3fb48a19a2741bffda394e4abca12079b012c6",
+    "after_sha256": "1d48f368d190c60a1276d6f380f83013c15f8707d0cf34bd98aaf9c5736ab8b8",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  },
+  {
+    "file": "Books/Analysis2_Tao_2022/Chap02/section05.lean",
+    "module": "Analysis2_Tao_2022.Chap02.section05",
+    "before_sha256": "163d8a111bb323bbfeaee28006e829d6ba4e13a04b308c699e91c209ff2fc7bd",
+    "after_sha256": "fb37382e4d963413fadf9da2b278ddf543c5a092c378b39d57c034c434a059ec",
+    "restored_imports": [
+      "Mathlib"
+    ],
+    "reexported_imports": [],
+    "restored_public_declaration_scope": false,
+    "method": "restore_original_import_contract",
+    "status": "applied"
+  }
+]

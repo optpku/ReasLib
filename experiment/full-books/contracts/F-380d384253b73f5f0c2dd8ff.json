@@ -1,0 +1,50 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+  "source_sha256": "eff5626c35c53a170d47f7a48db5b60dc6025cfe4bee1b128dc3fe898e8ca836",
+  "units": [
+    {
+      "item_key": "C-c7340d15c39377574adee2cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+      "chapter": "Chap01",
+      "source_name": "Matrix.norm_mulVec_le_opNorm_toLpLin",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem norm_mulVec_le_opNorm_toLpLin {x : Fin n → ℝ} (hx : ‖toLp a x‖ ≤ 1) :\n    ‖toLp b (A *ᵥ x)‖ ≤ ‖A‖[a,b]",
+      "natural_language_context": "Every vector in the closed unit ball of the `a`-norm is sent to a vector whose `b`-norm is\nbounded by the induced matrix norm.",
+      "source_sha256": "eff5626c35c53a170d47f7a48db5b60dc6025cfe4bee1b128dc3fe898e8ca836",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.Matrix",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Normed.Operator.Basic",
+        "Mathlib.Analysis.Normed.Operator.NNNorm"
+      ]
+    },
+    {
+      "item_key": "C-e794aded3948e1d578f336eb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_34.lean",
+      "chapter": "Chap01",
+      "source_name": "Matrix.exists_norm_le_one_eq_opNorm_toLpLin",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem exists_norm_le_one_eq_opNorm_toLpLin :\n    ∃ x : Fin n → ℝ,\n      ‖toLp a x‖ ≤ 1 ∧ ‖A‖[a,b] = ‖toLp b (A *ᵥ x)‖",
+      "natural_language_context": "A vector in the closed unit ball of the `a`-norm realizes the induced `(a,b)`-norm.",
+      "source_sha256": "eff5626c35c53a170d47f7a48db5b60dc6025cfe4bee1b128dc3fe898e8ca836",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.Matrix",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Normed.Operator.Basic",
+        "Mathlib.Analysis.Normed.Operator.NNNorm"
+      ]
+    }
+  ]
+}

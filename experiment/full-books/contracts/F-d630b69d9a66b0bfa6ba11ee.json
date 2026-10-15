@@ -1,0 +1,234 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+  "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+  "units": [
+    {
+      "item_key": "C-a0c1e1d4e1d092a92398dbcc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "linear_inverse_of_bijective_linear_map",
+      "kind": "lemma",
+      "line": 8,
+      "original_header": "lemma linear_inverse_of_bijective_linear_map\n    {n : ℕ}\n    (T : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ))\n    (hT : Function.Bijective T) :\n    ∃ Tinv : (Fin n → ℝ) →ₗ[ℝ] (Fin n → ℝ),\n      (∀ x, Tinv (T x) = x) ∧ ∀ y, T (Tinv y) = y",
+      "natural_language_context": "Lemma 6.8: if `T : ℝ^n → ℝ^n` is a bijective linear transformation,\nthen its inverse map is also linear.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3341dc8efc799ed98916d4e5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_hasDerivAt_f_at_x0",
+      "kind": "lemma",
+      "line": 26,
+      "original_header": "lemma helperForTheorem_6_9_hasDerivAt_f_at_x0\n    (f : ℝ → ℝ) (I : Set ℝ) (x0 : ℝ)\n    (hI_open : IsOpen I)\n    (hx0 : x0 ∈ I)\n    (hdiff : DifferentiableOn ℝ f I) :\n    HasDerivAt f (deriv f x0) x0",
+      "natural_language_context": "Helper for Theorem 6.9: obtain `HasDerivAt f (deriv f x0) x0` from\ndifferentiability of `f` on an open set containing `x0`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-04f1d97f8796e71fb0d5c7e6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_eventually_right_inverse_near_y0",
+      "kind": "lemma",
+      "line": 36,
+      "original_header": "lemma helperForTheorem_6_9_eventually_right_inverse_near_y0\n    (f g : ℝ → ℝ) (J : Set ℝ) (x0 : ℝ)\n    (hJ_open : IsOpen J)\n    (hy0 : f x0 ∈ J)\n    (hright : Set.RightInvOn g f J) :\n    ∀ᶠ y in nhds (f x0), f (g y) = y",
+      "natural_language_context": "Helper for Theorem 6.9: `f (g y) = y` holds in a neighborhood of `f x0`\nbecause it holds on the open interval `J` containing `f x0`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6a749b6a5f2f25059bddc85c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_localIntervalWithinIAndPreimageJ",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma helperForTheorem_6_9_localIntervalWithinIAndPreimageJ\n    (f : ℝ → ℝ) (I J : Set ℝ) (x0 : ℝ)\n    (hI_open : IsOpen I)\n    (hx0 : x0 ∈ I)\n    (hJ_open : IsOpen J)\n    (hy0 : f x0 ∈ J)\n    (hdiff : DifferentiableOn ℝ f I) :\n    ∃ p q : ℝ,\n      p < x0 ∧ x0 < q ∧\n      Set.Icc p q ⊆ I ∧ Set.MapsTo f (Set.Icc p q) J",
+      "natural_language_context": "Helper for Theorem 6.9: choose a closed interval around `x0` contained in `I`,\nand mapped by `f` into `J`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e26853aca49c19470586079",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_strictOrderOnLocalInterval",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma helperForTheorem_6_9_strictOrderOnLocalInterval\n    (f : ℝ → ℝ) (I : Set ℝ) (p q : ℝ)\n    (hpq : p ≤ q)\n    (hinj : Set.InjOn f I)\n    (hIcc_subset_I : Set.Icc p q ⊆ I)\n    (hdiff : DifferentiableOn ℝ f I) :\n    StrictMonoOn f (Set.Icc p q) ∨ StrictAntiOn f (Set.Icc p q)",
+      "natural_language_context": "Helper for Theorem 6.9: on the local closed interval, injective continuous `f`\nis either strictly increasing or strictly decreasing.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd2c533dee5428a178086496",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_localImageNeighborhoodAt_y0",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "lemma helperForTheorem_6_9_localImageNeighborhoodAt_y0\n    (f : ℝ → ℝ) (p q x0 : ℝ)\n    (hpx0 : p < x0)\n    (hx0q : x0 < q)\n    (hcontIcc : ContinuousOn f (Set.Icc p q))\n    (horder : StrictMonoOn f (Set.Icc p q) ∨ StrictAntiOn f (Set.Icc p q)) :\n    f '' Set.Icc p q ∈ nhds (f x0)",
+      "natural_language_context": "Helper for Theorem 6.9: the local image `f '' Icc p q` is a neighborhood of `f x0`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0b4a5bce6b1d697bf11dda16",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_orderBehaviorOf_g_on_localImage",
+      "kind": "lemma",
+      "line": 134,
+      "original_header": "lemma helperForTheorem_6_9_orderBehaviorOf_g_on_localImage\n    (f g : ℝ → ℝ) (I J : Set ℝ) (x0 p q : ℝ)\n    (hpx0 : p < x0)\n    (hx0q : x0 < q)\n    (hIcc_subset_I : Set.Icc p q ⊆ I)\n    (hMaps_f : Set.MapsTo f (Set.Icc p q) J)\n    (hleft : ∀ ⦃x⦄, x ∈ I → f x ∈ J → g (f x) = x)\n    (hright : Set.RightInvOn g f J)\n    (horder : StrictMonoOn f (Set.Icc p q) ∨ StrictAntiOn f (Set.Icc p q)) :\n    (MonotoneOn g (f '' Set.Icc p q) ∨ AntitoneOn g (f '' Set.Icc p q)) ∧\n      g '' (f '' Set.Icc p q) ∈ nhds x0",
+      "natural_language_context": "Helper for Theorem 6.9: order behavior of `g` on the local image, together with\nthe neighborhood property of `g '' (f '' Icc p q)`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-584f3fd3c9169beff20c02e6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_continuousAt_g_at_y0",
+      "kind": "lemma",
+      "line": 186,
+      "original_header": "lemma helperForTheorem_6_9_continuousAt_g_at_y0\n    (f g : ℝ → ℝ) (I J : Set ℝ) (x0 : ℝ)\n    (hinj : Set.InjOn f I)\n    (hI_open : IsOpen I)\n    (hI_interval : Convex ℝ I)\n    (hx0 : x0 ∈ I)\n    (hdiff : DifferentiableOn ℝ f I)\n    (hJ_open : IsOpen J)\n    (hy0 : f x0 ∈ J)\n    (hMapsInv : Set.MapsTo g J I)\n    (hleft : ∀ ⦃x⦄, x ∈ I → f x ∈ J → g (f x) = x)\n    (hright : Set.RightInvOn g f J) :\n    ContinuousAt g (f x0)",
+      "natural_language_context": "Helper for Theorem 6.9: continuity of the inverse branch `g` at `f x0`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ac1d25205986b1eb67fc4b2f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_9_hasDerivAt_g_at_y0",
+      "kind": "lemma",
+      "line": 239,
+      "original_header": "lemma helperForTheorem_6_9_hasDerivAt_g_at_y0\n    (f g : ℝ → ℝ) (I J : Set ℝ) (x0 : ℝ)\n    (hinj : Set.InjOn f I)\n    (hI_open : IsOpen I)\n    (hI_interval : Convex ℝ I)\n    (hx0 : x0 ∈ I)\n    (hdiff : DifferentiableOn ℝ f I)\n    (hderiv_ne : deriv f x0 ≠ 0)\n    (hJ_open : IsOpen J)\n    (hy0 : f x0 ∈ J)\n    (hMapsInv : Set.MapsTo g J I)\n    (hleft : ∀ ⦃x⦄, x ∈ I → f x ∈ J → g (f x) = x)\n    (hright : Set.RightInvOn g f J) :\n    HasDerivAt g (deriv f x0)⁻¹ (f x0)",
+      "natural_language_context": "Helper for Theorem 6.9: derivative of the inverse branch at `y0 = f x0`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-07e6f70a460bba3d5ab01f3f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "inverse_function_theorem_one_variable_6_9",
+      "kind": "theorem",
+      "line": 270,
+      "original_header": "theorem inverse_function_theorem_one_variable_6_9\n    (f g : ℝ → ℝ) (I J : Set ℝ) (x0 : ℝ)\n    (hinj : Set.InjOn f I)\n    (hI_open : IsOpen I)\n    (hI_interval : Convex ℝ I)\n    (hx0 : x0 ∈ I)\n    (hdiff : DifferentiableOn ℝ f I)\n    (hderiv_ne : deriv f x0 ≠ 0)\n    (hJ_open : IsOpen J)\n    (hJ_interval : Convex ℝ J)\n    (hy0 : f x0 ∈ J)\n    (hMapsInv : Set.MapsTo g J I)\n    (hleft : ∀ ⦃x⦄, x ∈ I → f x ∈ J → g (f x) = x)\n    (hright : Set.RightInvOn g f J) :\n    DifferentiableAt ℝ g (f x0) ∧ deriv g (f x0) = 1 / deriv f x0",
+      "natural_language_context": "Theorem 6.9 (Inverse function theorem in one variable): let `f : ℝ → ℝ` be injective\nand differentiable on an open interval `I`, let `x₀ ∈ I` and set `y₀ = f x₀`.\nAssume `deriv f x₀ ≠ 0`, and suppose `g` is the inverse of `f` on an open interval\n`J` containing `y₀` (so `g (f x) = x` for `x ∈ I` and `f (g y) = y` for `y ∈ J`).\nThen `g` is differentiable at `y₀` and `deriv g y₀ = 1 / deriv f x₀`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74e714af1a49ed3ec28a1b89",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "LocallyInvertibleNear",
+      "kind": "def",
+      "line": 297,
+      "original_header": "def LocallyInvertibleNear (f : ℝ → ℝ) (x0 : ℝ) : Prop",
+      "natural_language_context": "Definition 6.15 (Local invertibility): a function `f : ℝ → ℝ` is locally invertible\nnear `x₀` if there exist open intervals `(a, b)` and `(c, d)` with `x₀ ∈ (a, b)` and\n`f x₀ ∈ (c, d)` such that the restriction `f|(a,b) : (a,b) → (c,d)` is a bijection.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24488952dcfcbee1c9b03b72",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+      "chapter": "Chap06",
+      "source_name": "inverse_function_theorem_several_variables_6_10",
+      "kind": "theorem",
+      "line": 309,
+      "original_header": "theorem inverse_function_theorem_several_variables_6_10\n    {n : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {f : (Fin n → ℝ) → (Fin n → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hE_open : IsOpen E)\n    (hcont : ContDiffOn ℝ 1 f E)\n    (hx0 : x0 ∈ E)\n    (f0 : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ))\n    (hderiv : fderiv ℝ f x0 = (f0 : (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))) :\n    ∃ U V : Set (Fin n → ℝ),\n      IsOpen U ∧ IsOpen V ∧ x0 ∈ U ∧ U ⊆ E ∧ f x0 ∈ V ∧\n      Set.BijOn f U V ∧\n      ∃ g : (Fin n → ℝ) → (Fin n → ℝ),\n        Set.MapsTo g V U ∧ Set.LeftInvOn g f U ∧ Set.RightInvOn g f V ∧\n        DifferentiableAt ℝ g (f x0) ∧\n        fderiv ℝ g (f x0) =\n          ((f0.symm : (Fin n → ℝ) ≃L[ℝ] (Fin n → ℝ)) :\n            (Fin n → ℝ) →L[ℝ] (Fin n → ℝ))",
+      "natural_language_context": "Theorem 6.10 (Inverse Function Theorem): let `E ⊆ ℝ^n` be open and let\n`f : E → ℝ^n` be continuously differentiable on `E`. If `x₀ ∈ E` and\n`f'(x₀)` is invertible (encoded by `fderiv ℝ f x₀ = f₀` for a linear equivalence `f₀`),\nthen there exist open sets `U ⊆ E` and `V ⊆ ℝ^n` with `x₀ ∈ U` and `f x₀ ∈ V`\nsuch that `f` restricts to a bijection `U → V` with inverse `g : V → U`.\nMoreover, `g` is differentiable at `y₀ = f x₀` and\n`fderiv ℝ g y₀ = (f'(x₀))⁻¹`.",
+      "source_sha256": "8cc8df4d993cd3ae0577b197a9d6e5d44fbc774b9670f592f7a64d2b31e6647a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

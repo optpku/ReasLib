@@ -1,0 +1,127 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+  "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+  "units": [
+    {
+      "item_key": "C-bf69e023eeb506bdf2c0dda1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_deriv_eq_sub",
+      "kind": "theorem",
+      "line": 12,
+      "original_header": "theorem intervalIntegral_deriv_eq_sub {a b : ℝ} {F f : ℝ → ℝ}\n    (hab : a ≤ b)\n    (hcont : ContinuousOn F (Set.Icc a b))\n    (hderiv : ∀ x ∈ Set.Ioo a b, HasDerivAt F (f x) x)\n    (hinteg : IntervalIntegrable f volume a b) :\n    ∫ x in a..b, f x = F b - F a",
+      "natural_language_context": "Theorem 5.3.1 (Fundamental theorem of calculus, first form). If `F` is\ncontinuous on `[a, b]`, differentiable on `(a, b)` with derivative `f`, and\n`f` is Riemann integrable on `[a, b]`, then `∫_{a}^{b} f = F b - F a`.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "intervalIntegral_deriv_eq_sub",
+          "owner_file": null,
+          "source_name": "intervalIntegral_deriv_eq_sub"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e63a360e4353e4c8192b5efe",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "integral_square_unit_interval",
+      "kind": "lemma",
+      "line": 24,
+      "original_header": "lemma integral_square_unit_interval :\n    ∫ x in (0 : ℝ)..1, x^2 = (1 : ℝ) / 3",
+      "natural_language_context": "Example 5.3.2: By the fundamental theorem of calculus,\n`∫_0^1 x^2 \\\\, dx = 1 / 3` using the antiderivative `x ↦ x^3 / 3`.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3c2d734e0fd87382a2c6e25a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "fundamental_theorem_of_calculus_second",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem fundamental_theorem_of_calculus_second\n    {a b : ℝ} {f : ℝ → ℝ}\n    (hinteg : IntervalIntegrable f volume a b) :\n    ContinuousOn (fun x => ∫ t in a..x, f t) (Set.Icc a b) ∧\n      ∀ {c}, c ∈ Set.Ioo a b → ContinuousAt f c →\n        HasDerivAt (fun x => ∫ t in a..x, f t) (f c) c",
+      "natural_language_context": "Theorem 5.3.3 (Fundamental theorem of calculus, second form). If `f` is\nRiemann integrable on `[a, b]` and `F x = ∫_{a}^{x} f`, then `F` is continuous\non `[a, b]`, and whenever `f` is continuous at `c ∈ (a, b)` the function `F`\nis differentiable at `c` with derivative `F' c = f c`.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8600b29a680508287bc72c6d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "intervalIntegral_change_of_variables",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "theorem intervalIntegral_change_of_variables\n    {a b c d : ℝ} {f g : ℝ → ℝ}\n    (hab : a ≤ b)\n    (hg_diff : ContDiffOn ℝ 1 g (Set.Icc a b))\n    (hf_cont : ContinuousOn f (Set.Icc c d))\n    (hg_maps : Set.MapsTo g (Set.Icc a b) (Set.Icc c d)) :\n    ∫ x in a..b, f (g x) * deriv g x = ∫ s in g a..g b, f s",
+      "natural_language_context": "Theorem 5.3.5 (Change of variables). If `g : [a,b] → ℝ` is continuously differentiable\nand maps `[a,b]` into `[c,d]`, and `f : [c,d] → ℝ` is continuous, then\n`∫_{a}^{b} f (g x) * g' x = ∫_{g a}^{g b} f`.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd13c416c61d936c4dcd8a48",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "integral_mul_cos_square_root_pi",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma integral_mul_cos_square_root_pi :\n    ∫ x in (0 : ℝ)..Real.sqrt Real.pi, x * Real.cos (x^2) = 0",
+      "natural_language_context": "Example 5.3.6: Using the substitution `g(x) = x^2` and that the derivative of `sin` is `cos`,\n`∫_0^{√π} x * cos (x^2) = 0`.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66561ee9c6564494b23ddcb9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+      "chapter": "Chap05",
+      "source_name": "not_integrable_log_abs_div_x_on_neg_one_one",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma not_integrable_log_abs_div_x_on_neg_one_one :\n    ¬ MeasureTheory.IntegrableOn (fun x : ℝ => Real.log (|x|) / x) (Set.Icc (-1 : ℝ) 1)",
+      "natural_language_context": "Example 5.3.7: The naive substitution `g x = log |x|` for\n`∫_{-1}^{1} (log |x|) / x` fails because the integrand is unbounded and not\ncontinuous at `0`, so the integral over `[-1,1]` is not well-defined as a\nRiemann (Lebesgue) integral.",
+      "source_sha256": "b491b9930dbb3bf7e05e8d01ed037eb7e654bfe2421aed24c4a167f6b890af10",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

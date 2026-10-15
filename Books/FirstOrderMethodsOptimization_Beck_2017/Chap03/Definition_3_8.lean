@@ -1,6 +1,14 @@
-import Mathlib
+module
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Order.Real
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
+public import Mathlib.Algebra.Module.Defs
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -38,5 +46,7 @@ theorem directional_derivative_eq_of_has_directional_derivative_at
     (h : has_directional_derivative_at f x d ℓ) :
     directional_derivative f x d = ℓ := by
   simpa [directional_derivative] using h.limUnder_eq
+
+end
 
 end

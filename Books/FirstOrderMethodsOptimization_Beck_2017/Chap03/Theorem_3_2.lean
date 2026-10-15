@@ -1,6 +1,10 @@
-import Mathlib
+module
+public import Mathlib.Analysis.LocallyConvex.Separation
+public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -23,7 +27,7 @@ constructions rather than stored through any local wrapper. -/
 /-- Theorem 3.2: supporting hyperplane theorem. A nonempty convex set and a point outside its
 interior admit a nonzero continuous linear functional whose value on the set is bounded above by
 its value at the point. -/
-theorem supporting_hyperplane_of_not_mem_interior {C : Set E} {y : E} (hC_nonempty : C.Nonempty)
+public theorem supporting_hyperplane_of_not_mem_interior {C : Set E} {y : E} (hC_nonempty : C.Nonempty)
     (hC_convex : Convex ℝ C) (hy : y ∉ interior C) :
     ∃ p : StrongDual ℝ E, p ≠ 0 ∧ ∀ x ∈ C, p x ≤ p y := by
   by_cases hCint : (interior C).Nonempty

@@ -1,4 +1,7 @@
 module
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Order.LiminfLimsup
+
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section

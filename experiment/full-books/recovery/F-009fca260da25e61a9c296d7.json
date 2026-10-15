@@ -1,0 +1,21 @@
+{
+  "item_key": "F-009fca260da25e61a9c296d7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_23.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_unitSimplex_iff",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_unitSimplex_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ac30c24d6597fea7821d43592485c416bd05daa46fbbfc6c183aa199ee66cb16",
+  "source_target_sha256": "3beb2ed6dd26c966ac06540c6ca101dfe3a4a626bd4b05b448fe18f9014a32db",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

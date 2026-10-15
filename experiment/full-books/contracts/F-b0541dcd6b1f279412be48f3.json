@@ -1,0 +1,640 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+  "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+  "units": [
+    {
+      "item_key": "C-70889639aef4c87d215c0c37",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricAxioms",
+      "kind": "structure",
+      "line": 16,
+      "original_header": "structure MetricAxioms (X : Type u) (d : X → X → ℝ) : Prop where\n  nonneg : ∀ x y, 0 ≤ d x y\n  eq_zero : ∀ x y, d x y = 0 ↔ x = y\n  symm : ∀ x y, d x y = d y x\n  triangle : ∀ x y z, d x z ≤ d x y + d y z\n\n/-- A mathlib `MetricSpace` structure satisfies the book's metric axioms. -/",
+      "natural_language_context": "Definition 7.1.1: A metric on a set `X` is a function\n`d : X × X → ℝ` satisfying (i) `d x y ≥ 0` (nonnegativity),\n(ii) `d x y = 0` iff `x = y` (identity of indiscernibles),\n(iii) `d x y = d y x` (symmetry), and (iv)\n`d x z ≤ d x y + d y z` (triangle inequality). The pair `(X, d)` is a\nmetric space.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d3fc9263e0872293db29408e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "metricSpace_metricAxioms",
+      "kind": "lemma",
+      "line": 23,
+      "original_header": "lemma metricSpace_metricAxioms (X : Type u) [MetricSpace X] :\n    MetricAxioms X (fun x y => dist x y)",
+      "natural_language_context": "A mathlib `MetricSpace` structure satisfies the book's metric axioms.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "MetricAxioms"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "MetricAxioms.of"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "metricSpace_metricAxioms"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-06d58964cf9ea14e3bd7ba49",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "metricAxioms_iff_metricSpace",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "theorem metricAxioms_iff_metricSpace (X : Type u) (d : X → X → ℝ) :\n    MetricAxioms X d ↔ ∃ inst : MetricSpace X, inst.dist = d",
+      "natural_language_context": "The metric axioms ensure there is a corresponding mathlib `MetricSpace`\nwhose distance is the given function.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "metricAxioms_iff_metricSpace"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ee1f6676e05010c7c9be8777",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "real_standard_metric",
+      "kind": "theorem",
+      "line": 60,
+      "original_header": "theorem real_standard_metric (x y : ℝ) : dist x y = |x - y|",
+      "natural_language_context": "Example 7.1.2: The standard metric on `ℝ` is given by `d x y = |x - y|`,\nand with this metric `ℝ` is a metric space.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-08085a8abae7c77a9a10d053",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "realNonstandardDist",
+      "kind": "def",
+      "line": 67,
+      "original_header": "noncomputable def realNonstandardDist (x y : ℝ) : ℝ",
+      "natural_language_context": "Example 7.1.3: On `ℝ` we can define a nonstandard metric\n`d x y = |x - y| / (|x - y| + 1)`, which is symmetric, vanishes on the\ndiagonal, satisfies the triangle inequality, and is bounded by `1`, so every\npair of points is at distance `< 1`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d2b3a2816fcf06277a4b1de6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "realNonstandardDist_metric_axioms",
+      "kind": "lemma",
+      "line": 70,
+      "original_header": "lemma realNonstandardDist_metric_axioms :\n    (∀ x y, 0 ≤ realNonstandardDist x y) ∧\n      (∀ x, realNonstandardDist x x = 0) ∧\n      (∀ x y, realNonstandardDist x y = realNonstandardDist y x) ∧\n      (∀ x y z, realNonstandardDist x z ≤\n        realNonstandardDist x y + realNonstandardDist y z) ∧\n      (∀ x y, realNonstandardDist x y < 1)",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b5e415da5e081fc6bdcc07a4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "cauchySchwarz_fin",
+      "kind": "lemma",
+      "line": 139,
+      "original_header": "lemma cauchySchwarz_fin (n : ℕ) (x y : Fin n → ℝ) :\n    (∑ k : Fin n, x k * y k) ^ 2 ≤\n      (∑ k : Fin n, (x k) ^ 2) * (∑ k : Fin n, (y k) ^ 2)",
+      "natural_language_context": "Lemma 7.1.4 (Cauchy--Schwarz inequality): For vectors\n`x = (x₁, x₂, …, xₙ)` and `y = (y₁, y₂, …, yₙ)` in `ℝⁿ`,\n`((∑ₖ xₖ yₖ)²) ≤ (∑ₖ xₖ²)(∑ₖ yₖ²)`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cbce88431d7fe3802c03345b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "euclideanStandardDist",
+      "kind": "def",
+      "line": 168,
+      "original_header": "noncomputable def euclideanStandardDist (n : ℕ)\n    (x y : EuclideanSpace ℝ (Fin n)) : ℝ",
+      "natural_language_context": "Example 7.1.5: The standard metric on `ℝⁿ` is\n`d x y = √(∑ k, (x k - y k) ^ 2)`, and the triangle inequality follows from\nthe Cauchy--Schwarz inequality.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f76b30b40bffbe596bea56da",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "euclideanStandardDist_eq_dist",
+      "kind": "lemma",
+      "line": 172,
+      "original_header": "lemma euclideanStandardDist_eq_dist (n : ℕ)\n    (x y : EuclideanSpace ℝ (Fin n)) :\n    euclideanStandardDist n x y = dist x y",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b1ae4f6dd85cba48eab6611",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "euclideanStandardDist_triangle",
+      "kind": "lemma",
+      "line": 193,
+      "original_header": "lemma euclideanStandardDist_triangle (n : ℕ)\n    (x y z : EuclideanSpace ℝ (Fin n)) :\n    euclideanStandardDist n x z ≤\n      euclideanStandardDist n x y + euclideanStandardDist n y z",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-89ace74b68976973904d1c2d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "complex_dist_eq_abs",
+      "kind": "lemma",
+      "line": 202,
+      "original_header": "lemma complex_dist_eq_abs (z₁ z₂ : ℂ) :\n    dist z₁ z₂ = ‖z₁ - z₂‖",
+      "natural_language_context": "Example 7.1.6: Viewing `ℂ` as `ℝ²`, the metric is the Euclidean one, so\n`dist z₁ z₂ = |z₁ - z₂|`.  The complex modulus is\n`|x + iy| = √(x^2 + y^2)`, and its square is `x^2 + y^2`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a97f639994aad3df186118ed",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "complex_abs_sq",
+      "kind": "lemma",
+      "line": 206,
+      "original_header": "lemma complex_abs_sq (z : ℂ) :\n    ‖z‖ ^ 2 = z.re ^ 2 + z.im ^ 2",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-acb3fdbb93e666f4f9e794dc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist",
+      "kind": "def",
+      "line": 214,
+      "original_header": "noncomputable def discreteDist {X : Type u} [DecidableEq X] (x y : X) : ℝ",
+      "natural_language_context": "Example 7.1.7: On any set with decidable equality, the discrete distance\n`d x y = 1` if `x ≠ y` and `d x x = 0` defines a metric.  In finite cases\nthis places every distinct pair at distance `1`; for infinite sets it still\nprovides a genuine metric space structure.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a92467eb1b21acc98312dc72",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist_nonneg",
+      "kind": "lemma",
+      "line": 217,
+      "original_header": "lemma discreteDist_nonneg {X : Type u} [DecidableEq X] (x y : X) :\n    0 ≤ discreteDist x y",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-52df7b68628a0cc76e8b5078",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist_eq_zero_iff",
+      "kind": "lemma",
+      "line": 221,
+      "original_header": "lemma discreteDist_eq_zero_iff {X : Type u} [DecidableEq X] (x y : X) :\n    discreteDist x y = 0 ↔ x = y",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-757d31a1454f5320963ae915",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist_triangle",
+      "kind": "lemma",
+      "line": 225,
+      "original_header": "lemma discreteDist_triangle {X : Type u} [DecidableEq X]\n    (x y z : X) :\n    discreteDist x z ≤ discreteDist x y + discreteDist y z",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3bfe70e02a02d260fa898c31",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist_metricAxioms",
+      "kind": "lemma",
+      "line": 249,
+      "original_header": "lemma discreteDist_metricAxioms (X : Type u) [DecidableEq X] :\n    MetricAxioms X (fun x y => discreteDist x y)",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2454387717d7ae998779171d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "discreteDist_metric_space",
+      "kind": "theorem",
+      "line": 262,
+      "original_header": "theorem discreteDist_metric_space (X : Type u) [DecidableEq X] :\n    ∃ inst : MetricSpace X,\n      inst.dist = (fun x y : X => discreteDist x y)",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-70fcb2c0119bb9be2dc67e44",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "continuous_interval_dist_eq_uniform",
+      "kind": "lemma",
+      "line": 276,
+      "original_header": "lemma continuous_interval_dist_eq_uniform {a b : ℝ}\n    (f g : ContinuousMap (Set.Icc a b) ℝ) :\n    dist f g = ‖f - g‖",
+      "natural_language_context": "Example 7.1.8: On the space `C([a,b], ℝ)` of continuous real-valued\nfunctions on the interval `[a,b]`, the metric is given by\n`d f g = sup_{x ∈ [a,b]} |f x - g x|`, which agrees with the uniform norm\n`‖f - g‖`. Whenever we view `C([a,b], ℝ)` as a metric space, this is the\nunderstood distance.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-55a00632ed8ab20ea87c5026",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "spherePoints",
+      "kind": "abbrev",
+      "line": 287,
+      "original_header": "abbrev spherePoints (r : ℝ)",
+      "natural_language_context": "Example 7.1.9: On the unit sphere `S² ⊂ ℝ³`, the great circle distance\nbetween two points is the angle between the lines from the origin, so if\n`x = (x₁,x₂,x₃)` and `y = (y₁,y₂,y₃)`, then\n`d x y = arccos (x₁ y₁ + x₂ y₂ + x₃ y₃)`.  This distance satisfies the usual\nmetric axioms (the triangle inequality requires more work).  On a sphere of\nradius `r`, the distance scales to `r • θ`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ad8d245506eb8f0f03f1503e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "greatCircleDist",
+      "kind": "def",
+      "line": 290,
+      "original_header": "noncomputable def greatCircleDist\n    (x y : spherePoints 1) : ℝ",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2070f1432eb7d42d986a1035",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "spherePoints_norm_eq_one",
+      "kind": "lemma",
+      "line": 294,
+      "original_header": "lemma spherePoints_norm_eq_one (x : spherePoints 1) :\n    ‖(x : EuclideanSpace ℝ (Fin 3))‖ = 1",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-971c7ba8c3eacaf1ad5ec434",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "greatCircleDist_eq_angle",
+      "kind": "lemma",
+      "line": 302,
+      "original_header": "lemma greatCircleDist_eq_angle (x y : spherePoints 1) :\n    greatCircleDist x y =\n      InnerProductGeometry.angle (x : EuclideanSpace ℝ (Fin 3))\n        (y : EuclideanSpace ℝ (Fin 3))",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8911fa7960625184550272a9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "greatCircleDist_triangle",
+      "kind": "lemma",
+      "line": 310,
+      "original_header": "lemma greatCircleDist_triangle (x y z : spherePoints 1) :\n    greatCircleDist x z ≤ greatCircleDist x y + greatCircleDist y z",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0771ef3214da77951a87072",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "greatCircleDist_metric_axioms",
+      "kind": "lemma",
+      "line": 319,
+      "original_header": "lemma greatCircleDist_metric_axioms :\n    (∀ x y : spherePoints 1, 0 ≤ greatCircleDist x y) ∧\n      (∀ x : spherePoints 1, greatCircleDist x x = 0) ∧\n      (∀ x y : spherePoints 1, greatCircleDist x y = greatCircleDist y x) ∧\n      (∀ x y z : spherePoints 1, greatCircleDist x z ≤\n        greatCircleDist x y + greatCircleDist y z)",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ca0b0837d37451ba28fd229f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "greatCircleDistOfRadius",
+      "kind": "def",
+      "line": 357,
+      "original_header": "noncomputable def greatCircleDistOfRadius (r : ℝ)\n    (x y : spherePoints r) : ℝ",
+      "natural_language_context": "Scaling the great circle distance to a sphere of radius `r` by multiplying\nthe angular separation by `r`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85a94f2a726319457211c9fb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "restricted_dist_metric",
+      "kind": "def",
+      "line": 364,
+      "original_header": "def restricted_dist_metric {X : Type u} [MetricSpace X] (Y : Set X) :\n    MetricSpace {x : X // x ∈ Y}",
+      "natural_language_context": "Proposition 7.1.10: For a metric space `(X, d)` and subset `Y ⊆ X`, the\nrestriction of the distance function to `Y × Y` defines a metric on `Y`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b1f1e8071a9581e5cd90dffb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "subspaceMetric",
+      "kind": "def",
+      "line": 370,
+      "original_header": "def subspaceMetric {X : Type u} [MetricSpace X] (Y : Set X) :\n    MetricSpace {x : X // x ∈ Y}",
+      "natural_language_context": "Definition 7.1.11: For a metric space `(X, d)` and subset `Y ⊆ X`, the\nrestriction of `d` to `Y × Y` endows `Y` with the subspace metric.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48cedc6fac4a5e7db755432c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "subspaceMetric_eq_subtype",
+      "kind": "lemma",
+      "line": 376,
+      "original_header": "lemma subspaceMetric_eq_subtype {X : Type u} [MetricSpace X] (Y : Set X) :\n    subspaceMetric (X",
+      "natural_language_context": "The subspace metric agrees with the standard metric structure that `mathlib`\nprovides on the subtype `Y`.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a7f1af71aa4814f94baebddb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "boundedSubset",
+      "kind": "def",
+      "line": 385,
+      "original_header": "def boundedSubset {X : Type u} [MetricSpace X] (S : Set X) : Prop",
+      "natural_language_context": "Definition 7.1.12: In a metric space `(X, d)`, a subset `S ⊆ X` is bounded\nif there exists a point `p` and real number `B` with `dist p x ≤ B` for every\n`x ∈ S`. The space itself is bounded when its entire underlying set is\nbounded.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-752c71c88619f42103214dc0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "boundedSpace",
+      "kind": "def",
+      "line": 388,
+      "original_header": "def boundedSpace {X : Type u} [MetricSpace X] : Prop",
+      "natural_language_context": "",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bbe2f8c484d99433e23af5cd",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section01.lean",
+      "chapter": "Chap07",
+      "source_name": "boundedSubset_iff_isBounded",
+      "kind": "lemma",
+      "line": 393,
+      "original_header": "lemma boundedSubset_iff_isBounded {X : Type u} [MetricSpace X] [Nonempty X] (S : Set X) :\n    boundedSubset (X",
+      "natural_language_context": "The book's boundedness agrees with the standard bornological notion in a\nmetric space.",
+      "source_sha256": "acdbfd7ca4e4d7ca936cdd35c3d97613b6fe3ee5f3b419156746ec68878bb648",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

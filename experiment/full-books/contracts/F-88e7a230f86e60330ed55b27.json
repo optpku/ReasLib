@@ -1,0 +1,236 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+  "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+  "units": [
+    {
+      "item_key": "C-65ee6335fbab21b02c8c5f9f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "abs_basic_properties",
+      "kind": "theorem",
+      "line": 15,
+      "original_header": "theorem abs_basic_properties (x y : ℝ) :\n    (0 ≤ |x| ∧ (|x| = 0 ↔ x = 0)) ∧\n      (|-x| = |x|) ∧\n      (|x * y| = |x| * |y|) ∧\n      (|x| ^ 2 = x ^ 2) ∧\n      (|x| ≤ y ↔ (-y ≤ x ∧ x ≤ y)) ∧\n      (-|x| ≤ x ∧ x ≤ |x|)",
+      "natural_language_context": "Proposition 1.3.1:\n(i) `|x| ≥ 0`, and `|x| = 0` if and only if `x = 0`.\n(ii) `| -x| = |x|` for all real `x`.\n(iii) `|x * y| = |x| * |y|` for all real `x, y`.\n(iv) `|x| ^ 2 = x ^ 2` for all real `x`.\n(v) `|x| ≤ y` if and only if `-y ≤ x ∧ x ≤ y`.\n(vi) `-(|x|) ≤ x ∧ x ≤ |x|` for all real `x`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "abs_basic_properties"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d64b6503d8da48f80a015dc4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "real_abs_add_le",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem real_abs_add_le (x y : ℝ) : |x + y| ≤ |x| + |y|",
+      "natural_language_context": "Proposition 1.3.2 (Triangle Inequality): For all real numbers `x` and `y`,\nwe have `|x + y| ≤ |x| + |y|`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "real_abs_add_le"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fa19039d7e478477e9ed5cae",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "real_abs_abs_sub_abs_le",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "theorem real_abs_abs_sub_abs_le (x y : ℝ) : |(|x| - |y|)| ≤ |x - y|",
+      "natural_language_context": "Corollary 1.3.3:\n(i) (reverse triangle inequality) For real `x, y`, `| |x| - |y| | ≤ |x - y|`.\n(ii) For real `x, y`, `|x - y| ≤ |x| + |y|`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "abs_abs_sub_abs_le_abs_sub",
+          "owner_file": null,
+          "source_name": "real_abs_abs_sub_abs_le"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b3e4742697b9fb4b6d1e63d8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "real_abs_sub_le",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem real_abs_sub_le (x y : ℝ) : |x - y| ≤ |x| + |y|",
+      "natural_language_context": "",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-87902a76f13fb076f7108f04",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "real_abs_sum_le_sum_abs",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem real_abs_sum_le_sum_abs {n : ℕ} (f : Fin n → ℝ) :\n    |∑ i, f i| ≤ ∑ i, |f i|",
+      "natural_language_context": "Corollary 1.3.4: For real numbers `x_1, x_2, ..., x_n`, the absolute value of\ntheir sum is at most the sum of their absolute values.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a4b4c4c4d96ad85a3ca1f2a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "abs_x_le_five_of_mem_interval",
+      "kind": "lemma",
+      "line": 52,
+      "original_header": "lemma abs_x_le_five_of_mem_interval {x : ℝ} (hx : x ∈ Set.Icc (-1 : ℝ) 5) :\n    |x| ≤ 5",
+      "natural_language_context": "",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c4a2e565e5cc1151153221c4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "abs_quad_le_linear_in_abs",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "lemma abs_quad_le_linear_in_abs (x : ℝ) :\n    |x ^ 2 - 9 * x + 1| ≤ |x| ^ 2 + 9 * |x| + 1",
+      "natural_language_context": "",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-63304a318447762040e4fa7c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "poly_bound_at_abs_le_five",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma poly_bound_at_abs_le_five {a : ℝ} (ha0 : 0 ≤ |a|) (ha : |a| ≤ 5) :\n    |a| ^ 2 + 9 * |a| + 1 ≤ (71 : ℝ)",
+      "natural_language_context": "",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8f343c99371ffe0c2a58440",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "abs_quadratic_bound_on_interval",
+      "kind": "lemma",
+      "line": 82,
+      "original_header": "lemma abs_quadratic_bound_on_interval (x : ℝ) (hx : x ∈ Set.Icc (-1 : ℝ) 5) :\n    |x ^ 2 - 9 * x + 1| ≤ (71 : ℝ)",
+      "natural_language_context": "Example 1.3.5: On the interval `[-1, 5]`, the quadratic `x ^ 2 - 9 * x + 1`\nis bounded in absolute value by `71`; that is, a permissible `M` satisfying\n`|x ^ 2 - 9 * x + 1| ≤ M` for all `x` in this interval is `M = 71`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f1ef6ff6d2d3564eb0473420",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "isBoundedOnReal",
+      "kind": "def",
+      "line": 92,
+      "original_header": "def isBoundedOnReal (D : Set ℝ) (f : D → ℝ) : Prop",
+      "natural_language_context": "Definition 1.3.6: A function `f : D → ℝ` is bounded if there exists a real\n`M` such that `|f x| ≤ M` for all `x ∈ D`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-56a01b9a4b31a32f14b23a6a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section03.lean",
+      "chapter": "Chap01",
+      "source_name": "sup_inf_monotone_on_nonempty",
+      "kind": "lemma",
+      "line": 99,
+      "original_header": "lemma sup_inf_monotone_on_nonempty {D : Set ℝ} (hD : D.Nonempty) {f g : D → ℝ}\n    (hf : isBoundedOnReal D f) (hg : isBoundedOnReal D g) (hfg : ∀ x : D, f x ≤ g x) :\n    sSup (Set.range f) ≤ sSup (Set.range g) ∧ sInf (Set.range f) ≤ sInf (Set.range g)",
+      "natural_language_context": "Proposition 1.3.7: If `f, g : D → ℝ` are bounded functions on a nonempty\nset `D` with `f x ≤ g x` for every `x ∈ D`, then the supremum of the range of\n`f` is at most the supremum of the range of `g`, and the infimum of the range\nof `f` is at most the infimum of the range of `g`.",
+      "source_sha256": "1c4996a1042cdbf152135e80ae9038af32f4315d412511caccd929de9d25f00a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Tactic.NormNum
+
+@[expose] public section
 
 section Chap06
 section Section06

@@ -1,8 +1,8 @@
 module
-
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Exponential
 public import Mathlib.Analysis.InnerProductSpace.Convex
+public import Mathlib.Analysis.Convex.StrictConvexSpace
 
 @[expose] public section
 

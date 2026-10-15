@@ -1,0 +1,773 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+  "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+  "units": [
+    {
+      "item_key": "C-fe7cd51877e9d86d7905b422",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "sinScaledSeq",
+      "kind": "def",
+      "line": 7,
+      "original_header": "noncomputable def sinScaledSeq (n : ℕ) (x : ℝ) : ℝ",
+      "natural_language_context": "The sequence of functions `f_n(x) = n^{-1/2} sin(n x)` on `ℝ`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f28768d607410c05ce0ae021",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "sinScaledLimit",
+      "kind": "def",
+      "line": 11,
+      "original_header": "def sinScaledLimit : ℝ → ℝ",
+      "natural_language_context": "The constant zero function on `ℝ`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-badbbead31cf0967d1422f29",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_19_eventually_inv_sqrt_lt",
+      "kind": "lemma",
+      "line": 14,
+      "original_header": "lemma helperForProposition_3_19_eventually_inv_sqrt_lt {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in Filter.atTop, (Real.sqrt (n : ℝ))⁻¹ < ε",
+      "natural_language_context": "Helper for Proposition 3.19: for any `ε>0`, eventually `1/√n < ε`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForProposition_3_19_eventually_inv_sqrt_lt"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9bd181a14df402e4836cb0c6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_19_norm_sinScaledSeq_le_inv_sqrt",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "lemma helperForProposition_3_19_norm_sinScaledSeq_le_inv_sqrt (n : ℕ) (x : ℝ) :\n    ‖sinScaledSeq n x - sinScaledLimit x‖ ≤ (Real.sqrt (n : ℝ))⁻¹",
+      "natural_language_context": "Helper for Proposition 3.19: uniform bound for the scaled sine sequence.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f1b88ebe95987c9169cef721",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_19_deriv_sinScaledSeq",
+      "kind": "lemma",
+      "line": 63,
+      "original_header": "lemma helperForProposition_3_19_deriv_sinScaledSeq (n : ℕ) (x : ℝ) :\n    deriv (sinScaledSeq n) x =\n      (Real.sqrt (n : ℝ))⁻¹ * (Real.cos ((n : ℝ) * x) * (n : ℝ))",
+      "natural_language_context": "Helper for Proposition 3.19: derivative of the scaled sine sequence.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-534e2c9811a8c5fd9bca0ed3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_19_not_tendsto_deriv_at_zero",
+      "kind": "lemma",
+      "line": 83,
+      "original_header": "lemma helperForProposition_3_19_not_tendsto_deriv_at_zero :\n    ¬ Filter.Tendsto (fun n : ℕ => deriv (sinScaledSeq n) 0) Filter.atTop\n        (nhds (deriv sinScaledLimit 0))",
+      "natural_language_context": "Helper for Proposition 3.19: the derivatives at `0` do not converge to the derivative of the limit.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6e2ebd81835e1b08bc8776d2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_19",
+      "kind": "theorem",
+      "line": 170,
+      "original_header": "theorem proposition_3_19 :\n    TendstoUniformlyOn sinScaledSeq sinScaledLimit Filter.atTop\n        (Set.Icc (0 : ℝ) (2 * Real.pi)) ∧\n      ¬ (∀ x ∈ Set.Icc (0 : ℝ) (2 * Real.pi),\n        Filter.Tendsto (fun n => deriv (sinScaledSeq n) x) Filter.atTop\n          (nhds (deriv sinScaledLimit x))) ∧\n      ¬ TendstoUniformlyOn (fun n x => deriv (sinScaledSeq n) x) (fun x => deriv sinScaledLimit x)\n        Filter.atTop (Set.Icc (0 : ℝ) (2 * Real.pi))",
+      "natural_language_context": "Proposition 3.19: for `f_n(x) = n^{-1/2} sin(n x)` on `[0, 2π]` and `f(x)=0`,\n`(f_n)` converges uniformly to `f` on `[0, 2π]`, but `(f_n')` does not converge\npointwise to `f'` (hence not uniformly); in particular, `d/dx (lim f_n) ≠ lim (d/dx f_n)`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3af8c6a6f2925ed6b63350e7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "sqrtShiftedSeq",
+      "kind": "def",
+      "line": 223,
+      "original_header": "noncomputable def sqrtShiftedSeq (n : ℕ) (x : ℝ) : ℝ",
+      "natural_language_context": "The sequence of functions `f_n(x) = sqrt(1/n^2 + x^2)` on `ℝ`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-29a7cb1f8db65e220e5baf86",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "absFun",
+      "kind": "def",
+      "line": 227,
+      "original_header": "def absFun : ℝ → ℝ",
+      "natural_language_context": "The absolute value function on `ℝ`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5a628d2bdb980459429744f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_sqrtShiftedSeq_zero_eq_absFun",
+      "kind": "lemma",
+      "line": 230,
+      "original_header": "lemma helperForProposition_3_20_sqrtShiftedSeq_zero_eq_absFun :\n    sqrtShiftedSeq 0 = absFun",
+      "natural_language_context": "Helper for Proposition 3.20: at `n = 0`, the sequence equals the absolute value.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c0683e92b47c7265ae139885",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_not_differentiableAt_absFun_zero",
+      "kind": "lemma",
+      "line": 236,
+      "original_header": "lemma helperForProposition_3_20_not_differentiableAt_absFun_zero :\n    ¬ DifferentiableAt ℝ absFun 0",
+      "natural_language_context": "Helper for Proposition 3.20: `absFun` is not differentiable at `0`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f55a3f9e652bee3b5f05125e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_Icc_mem_nhds_zero",
+      "kind": "lemma",
+      "line": 242,
+      "original_header": "lemma helperForProposition_3_20_Icc_mem_nhds_zero :\n    Set.Icc (-1 : ℝ) 1 ∈ nhds (0 : ℝ)",
+      "natural_language_context": "Helper for Proposition 3.20: `Set.Icc (-1) 1` is a neighborhood of `0`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cb6dc6c6a4890878dc9867f1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_not_differentiableOn_absFun_Icc",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma helperForProposition_3_20_not_differentiableOn_absFun_Icc :\n    ¬ DifferentiableOn ℝ absFun (Set.Icc (-1 : ℝ) 1)",
+      "natural_language_context": "Helper for Proposition 3.20: `absFun` is not differentiable on `[-1,1]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d053775d7d044285cdc2c93",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero",
+      "kind": "lemma",
+      "line": 268,
+      "original_header": "lemma helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero :\n    ¬ DifferentiableOn ℝ (sqrtShiftedSeq 0) (Set.Icc (-1 : ℝ) 1)",
+      "natural_language_context": "Helper for Proposition 3.20: the sequence is not differentiable on `[-1,1]` at `n = 0`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f72fe6006ab2f52f80de026",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_not_forall_differentiableOn",
+      "kind": "lemma",
+      "line": 284,
+      "original_header": "lemma helperForProposition_3_20_not_forall_differentiableOn :\n    ¬ (∀ n, DifferentiableOn ℝ (sqrtShiftedSeq n) (Set.Icc (-1 : ℝ) 1))",
+      "natural_language_context": "Helper for Proposition 3.20: the full differentiability claim over all `n` is false.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4c1b2c7709bdaa3a28cc235",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_eventually_inv_lt",
+      "kind": "lemma",
+      "line": 290,
+      "original_header": "lemma helperForProposition_3_20_eventually_inv_lt {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in Filter.atTop, (n : ℝ)⁻¹ < ε",
+      "natural_language_context": "Helper for Proposition 3.20: for any `ε>0`, eventually `1/n < ε`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ce2d4e43eeb304b1de150e44",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_eventually_inv_succ_lt",
+      "kind": "lemma",
+      "line": 310,
+      "original_header": "lemma helperForProposition_3_20_eventually_inv_succ_lt {ε : ℝ} (hε : 0 < ε) :\n    ∀ᶠ n : ℕ in Filter.atTop, ((n + 1 : ℝ)⁻¹ < ε)",
+      "natural_language_context": "Helper for Proposition 3.20: for any `ε>0`, eventually `(n+1)⁻¹ < ε`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11de9f71db7d260983bc2afb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_norm_sqrtShiftedSeq_sub_absFun_le_inv",
+      "kind": "lemma",
+      "line": 321,
+      "original_header": "lemma helperForProposition_3_20_norm_sqrtShiftedSeq_sub_absFun_le_inv (n : ℕ) (x : ℝ) :\n    ‖sqrtShiftedSeq n x - absFun x‖ ≤ (n : ℝ)⁻¹",
+      "natural_language_context": "Helper for Proposition 3.20: uniform bound for the shifted square-root sequence.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83bafb8ca3572d3f32d005fa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_inner_ne_zero_of_one_le",
+      "kind": "lemma",
+      "line": 398,
+      "original_header": "lemma helperForProposition_3_20_inner_ne_zero_of_one_le (n : ℕ) (hn : 1 ≤ n) (x : ℝ) :\n    (1 / (n : ℝ) ^ 2 + x ^ 2) ≠ 0",
+      "natural_language_context": "Helper for Proposition 3.20: the inner expression is nonzero for `n ≥ 1`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-133a29f8a77452eaf52da1cb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_differentiableAt_sqrtShiftedSeq_of_one_le",
+      "kind": "lemma",
+      "line": 416,
+      "original_header": "lemma helperForProposition_3_20_differentiableAt_sqrtShiftedSeq_of_one_le\n    (n : ℕ) (hn : 1 ≤ n) (x : ℝ) :\n    DifferentiableAt ℝ (sqrtShiftedSeq n) x",
+      "natural_language_context": "Helper for Proposition 3.20: differentiability of `sqrtShiftedSeq` for `n ≥ 1`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da706a92c285bcc841588d21",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le",
+      "kind": "lemma",
+      "line": 438,
+      "original_header": "lemma helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le\n    (n : ℕ) (hn : 1 ≤ n) :\n    DifferentiableOn ℝ (sqrtShiftedSeq n) (Set.Icc (-1 : ℝ) 1)",
+      "natural_language_context": "Helper for Proposition 3.20: differentiability on `[-1,1]` for `n ≥ 1`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-07ace7112636afd179425448",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ",
+      "kind": "lemma",
+      "line": 446,
+      "original_header": "lemma helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ (n : ℕ) :\n    DifferentiableOn ℝ (sqrtShiftedSeq (n + 1)) (Set.Icc (-1 : ℝ) 1)",
+      "natural_language_context": "Helper for Proposition 3.20: differentiability on `[-1,1]` for `n + 1`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-022f53fa6511ddedb71a7b2e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_20",
+      "kind": "theorem",
+      "line": 456,
+      "original_header": "theorem proposition_3_20 :\n    TendstoUniformlyOn sqrtShiftedSeq absFun Filter.atTop (Set.Icc (-1 : ℝ) 1) ∧\n      (∀ n, 1 ≤ n → DifferentiableOn ℝ (sqrtShiftedSeq n) (Set.Icc (-1 : ℝ) 1)) ∧\n        ¬ DifferentiableAt ℝ absFun 0",
+      "natural_language_context": "Proposition 3.20: define `f_n(x) = sqrt(1/n^2 + x^2)` and `f(x)=|x|`. Then\n`f_n` converges uniformly to `f` on `[-1,1]`, each `f_n` (for `n ≥ 1`) is differentiable on `[-1,1]`,\nand `f` is not differentiable at `0`; in particular, a uniform limit of differentiable\nfunctions need not be differentiable.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ccf2172072f4018e7fc8edba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_9_continuousOn_g_Icc",
+      "kind": "lemma",
+      "line": 487,
+      "original_header": "lemma helperForTheorem_3_9_continuousOn_g_Icc\n    {a b : ℝ} (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ)\n    (h_diff_cont : ∀ n, 1 ≤ n → ContinuousOn (fun x => deriv (f n) x) (Set.Icc a b))\n    (h_unif : TendstoUniformlyOn (fun n x => deriv (f n) x) g Filter.atTop (Set.Icc a b)) :\n    ContinuousOn g (Set.Icc a b)",
+      "natural_language_context": "Helper for Theorem 3.9: `g` is continuous on `[a,b]` as a uniform limit of continuous\nderivatives on `[a,b]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d0ed9ded71b5639b875c6b7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_9_abs_sub_le_interval_length",
+      "kind": "lemma",
+      "line": 498,
+      "original_header": "lemma helperForTheorem_3_9_abs_sub_le_interval_length\n    {a b x x0 : ℝ} (ha : a ≤ b) (hx : x ∈ Set.Icc a b) (hx0 : x0 ∈ Set.Icc a b) :\n    |x - x0| ≤ b - a",
+      "natural_language_context": "Helper for Theorem 3.9: any two points of `[a,b]` are at distance at most `b - a`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-15d9d6ae7bae8a4d11b132cd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_9_sub_eq_integral_deriv",
+      "kind": "lemma",
+      "line": 506,
+      "original_header": "lemma helperForTheorem_3_9_sub_eq_integral_deriv\n    {a b : ℝ} (f : ℕ → ℝ → ℝ)\n    (h_diff : ∀ n, 1 ≤ n → DifferentiableOn ℝ (f n) (Set.Icc a b))\n    (h_diff_cont : ∀ n, 1 ≤ n → ContinuousOn (fun x => deriv (f n) x) (Set.Icc a b))\n    {n : ℕ} (hn : 1 ≤ n) {x0 x : ℝ}\n    (hx0 : x0 ∈ Set.Icc a b) (hx : x ∈ Set.Icc a b) :\n    f n x - f n x0 = ∫ t in x0..x, deriv (f n) t",
+      "natural_language_context": "Helper for Theorem 3.9: for `n ≥ 1`, `f_n x - f_n x0` is the integral of `f_n'`\nbetween `x0` and `x`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9cdfc7157098549b57d3f5e9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_9_integral_error_bound_on_uIcc",
+      "kind": "lemma",
+      "line": 544,
+      "original_header": "lemma helperForTheorem_3_9_integral_error_bound_on_uIcc\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ) (g gExt : ℝ → ℝ) {n : ℕ}\n    {x0 x δ : ℝ}\n    (h_gExt_eq : ∀ t ∈ Set.Icc a b, gExt t = g t)\n    (h_bound : ∀ t ∈ Set.Icc a b, ‖deriv (f n) t - g t‖ ≤ δ)\n    (hδ_nonneg : 0 ≤ δ)\n    (hx0 : x0 ∈ Set.Icc a b) (hx : x ∈ Set.Icc a b) :\n    ‖∫ t in x0..x, (deriv (f n) t - gExt t)‖ ≤ δ * (b - a)",
+      "natural_language_context": "Helper for Theorem 3.9: uniform derivative bounds on `[a,b]` control the integral\nerror term uniformly on `x ∈ [a,b]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fc733d82b06cfa05efdf1ace",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_9_dist_bound_fn_to_flim",
+      "kind": "lemma",
+      "line": 570,
+      "original_header": "lemma helperForTheorem_3_9_dist_bound_fn_to_flim\n    {a b : ℝ} (f : ℕ → ℝ → ℝ) (gExt : ℝ → ℝ)\n    (h_diff : ∀ n, 1 ≤ n → DifferentiableOn ℝ (f n) (Set.Icc a b))\n    (h_diff_cont : ∀ n, 1 ≤ n → ContinuousOn (fun x => deriv (f n) x) (Set.Icc a b))\n    {n : ℕ} (hn : 1 ≤ n) {x0 x l : ℝ}\n    (hx0 : x0 ∈ Set.Icc a b) (hx : x ∈ Set.Icc a b)\n    (h_int_gExt : IntervalIntegrable gExt MeasureTheory.volume x0 x) :\n    dist (f n x) (l + ∫ t in x0..x, gExt t) ≤\n      dist (f n x0) l + ‖∫ t in x0..x, (deriv (f n) t - gExt t)‖",
+      "natural_language_context": "Helper for Theorem 3.9: the distance from `f_n x` to the candidate limit value is bounded by\nthe basepoint error and an integral error term.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-19416ee5d7d66e8535ad1b94",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformLimit_of_uniformlyConvergentDerivatives",
+      "kind": "theorem",
+      "line": 612,
+      "original_header": "theorem uniformLimit_of_uniformlyConvergentDerivatives\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ) (g : ℝ → ℝ)\n    (h_diff : ∀ n, 1 ≤ n → DifferentiableOn ℝ (f n) (Set.Icc a b))\n    (h_diff_cont : ∀ n, 1 ≤ n → ContinuousOn (fun x => deriv (f n) x) (Set.Icc a b))\n    (h_unif : TendstoUniformlyOn (fun n x => deriv (f n) x) g Filter.atTop (Set.Icc a b))\n    (hx0 :\n      ∃ x0 ∈ Set.Icc a b, ∃ l,\n        Filter.Tendsto (fun n => f n x0) Filter.atTop (nhds l)) :\n    ∃ f_lim : ℝ → ℝ,\n      DifferentiableOn ℝ f_lim (Set.Icc a b) ∧\n        TendstoUniformlyOn f f_lim Filter.atTop (Set.Icc a b) ∧\n        ∀ x ∈ Set.Icc a b, deriv f_lim x = g x",
+      "natural_language_context": "Theorem 3.9: if `f_n : [a,b] → ℝ` are differentiable with continuous derivatives,\n`f_n'` converges uniformly to `g` on `[a,b]`, and `f_n(x0)` converges for some `x0 ∈ [a,b]`,\nthen there is a differentiable `f : [a,b] → ℝ` with `f_n → f` uniformly on `[a,b]`\nand `f' = g` on `[a,b]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cdfd7daa49df23c64d1297b8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "supNormOn",
+      "kind": "def",
+      "line": 712,
+      "original_header": "noncomputable def supNormOn {α β : Type*} [NormedAddCommGroup β] (s : Set α) (f : α → β) : ℝ",
+      "natural_language_context": "The sup norm of a function on a set, defined as the supremum of `‖f x‖` over the set.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af36870dc81e77b262a740a9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_norm_deriv_le_supNormOn",
+      "kind": "lemma",
+      "line": 717,
+      "original_header": "lemma helperForTheorem_3_10_norm_deriv_le_supNormOn\n    {a b : ℝ} (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (n : ℕ) {x : ℝ} (hx : x ∈ Set.Icc a b) :\n    ‖deriv (f (n + 1)) x‖ ≤\n      supNormOn (Set.Icc a b) (fun y => deriv (f (n + 1)) y)",
+      "natural_language_context": "Helper for Theorem 3.10: a pointwise derivative norm on `[a,b]` is bounded by the\ncorresponding sup norm.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e7144cf178c55a4d0a21e3c3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_tendstoUniformlyOn_derivSeries",
+      "kind": "lemma",
+      "line": 737,
+      "original_header": "lemma helperForTheorem_3_10_tendstoUniformlyOn_derivSeries\n    {a b : ℝ} (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (h_summable :\n      Summable\n        (fun n : ℕ =>\n          supNormOn (Set.Icc a b) (fun x => deriv (f (n + 1)) x))) :\n    TendstoUniformlyOn\n      (fun N x => (Finset.range N).sum (fun n => deriv (f (n + 1)) x))\n      (fun x => tsum (fun n : ℕ => deriv (f (n + 1)) x))\n      Filter.atTop (Set.Icc a b)",
+      "natural_language_context": "Helper for Theorem 3.10: derivative partial sums converge uniformly on `[a,b]` to the\ntermwise derivative series.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40e7ece0e3d9e801448ed1ba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_liftedPartialSum",
+      "kind": "def",
+      "line": 755,
+      "original_header": "noncomputable def helperForTheorem_3_10_liftedPartialSum\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ) (x0 : ℝ) (N : ℕ) : ℝ → ℝ",
+      "natural_language_context": "Helper for Theorem 3.10: lifted partial sums based at `x0`, built from an integral of the\n`IccExtend` of derivative partial sums.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae8a701c34c46d239ceff960",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_continuous_subtype_derivPartialSum",
+      "kind": "lemma",
+      "line": 765,
+      "original_header": "lemma helperForTheorem_3_10_continuous_subtype_derivPartialSum\n    {a b : ℝ} (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (N : ℕ) :\n    Continuous\n      (fun y : Set.Icc a b =>\n        (Finset.range N).sum (fun n => deriv (f (n + 1)) y))",
+      "natural_language_context": "Helper for Theorem 3.10: continuity of the subtype derivative partial-sum map.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5879c5b4651209928a83625b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_hasDerivAt_liftedPartialSum",
+      "kind": "lemma",
+      "line": 785,
+      "original_header": "lemma helperForTheorem_3_10_hasDerivAt_liftedPartialSum\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (x0 : ℝ) (N : ℕ) (x : ℝ) :\n    HasDerivAt\n      (helperForTheorem_3_10_liftedPartialSum ha f x0 N)\n      (Set.IccExtend ha\n        (fun y : Set.Icc a b =>\n          (Finset.range N).sum (fun n => deriv (f (n + 1)) y)) x)\n      x",
+      "natural_language_context": "Helper for Theorem 3.10: the lifted partial sum has derivative equal to the corresponding\n`IccExtend` derivative partial sum.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36f6560f4b4ff830736f0ad0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_deriv_liftedPartialSum",
+      "kind": "lemma",
+      "line": 835,
+      "original_header": "lemma helperForTheorem_3_10_deriv_liftedPartialSum\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (x0 : ℝ) (N : ℕ) (x : ℝ) :\n    deriv (helperForTheorem_3_10_liftedPartialSum ha f x0 N) x =\n      Set.IccExtend ha\n        (fun y : Set.Icc a b =>\n          (Finset.range N).sum (fun n => deriv (f (n + 1)) y)) x",
+      "natural_language_context": "Helper for Theorem 3.10: explicit formula for the derivative of a lifted partial sum.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f209b61b2a5ef5a0ccbbc9c6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc",
+      "kind": "lemma",
+      "line": 848,
+      "original_header": "lemma helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (x0 : ℝ) (N : ℕ) {x : ℝ} (hx : x ∈ Set.Icc a b) :\n    deriv (helperForTheorem_3_10_liftedPartialSum ha f x0 N) x =\n      (Finset.range N).sum (fun n => deriv (f (n + 1)) x)",
+      "natural_language_context": "Helper for Theorem 3.10: on `[a,b]`, the derivative of the lifted partial sum equals the\nraw derivative partial sum.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8380e6b4bbf49f64936fb2d0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_differentiableOn_liftedPartialSum",
+      "kind": "lemma",
+      "line": 863,
+      "original_header": "lemma helperForTheorem_3_10_differentiableOn_liftedPartialSum\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (x0 : ℝ) (N : ℕ) :\n    DifferentiableOn ℝ (helperForTheorem_3_10_liftedPartialSum ha f x0 N) (Set.Icc a b)",
+      "natural_language_context": "Helper for Theorem 3.10: each lifted partial sum is differentiable on `[a,b]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6498d6d13fd9b7a085621a41",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum",
+      "kind": "lemma",
+      "line": 882,
+      "original_header": "lemma helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (x0 : ℝ) (N : ℕ) :\n    ContinuousOn\n      (fun x => deriv (helperForTheorem_3_10_liftedPartialSum ha f x0 N) x)\n      (Set.Icc a b)",
+      "natural_language_context": "Helper for Theorem 3.10: the derivative of each lifted partial sum is continuous on\n`[a,b]`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b5e15b5afc91c06b2e6066e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part1.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc",
+      "kind": "lemma",
+      "line": 913,
+      "original_header": "lemma helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff : ∀ n : ℕ, DifferentiableOn ℝ (f (n + 1)) (Set.Icc a b))\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    {x0 x : ℝ} (hx0 : x0 ∈ Set.Icc a b) (hx : x ∈ Set.Icc a b) (N : ℕ) :\n    helperForTheorem_3_10_liftedPartialSum ha f x0 N x =\n      (Finset.range N).sum (fun n => f (n + 1) x)",
+      "natural_language_context": "Helper for Theorem 3.10: on `[a,b]`, each lifted partial sum coincides with the corresponding\nraw partial sum of `f`.",
+      "source_sha256": "0a5d314f49b5cbe111db710416436742ae8140b9ab65798f5391a7fdd52c220a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

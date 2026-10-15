@@ -1,5 +1,10 @@
-import Mathlib
+module
 
+public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+public import Mathlib.Analysis.Calculus.Deriv.Inverse
+public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
+
+@[expose] public section
 section Chap06
 section Section07
 
@@ -399,3 +404,4 @@ theorem inverse_function_theorem_several_variables_6_10
 
 end Section07
 end Chap06
+end

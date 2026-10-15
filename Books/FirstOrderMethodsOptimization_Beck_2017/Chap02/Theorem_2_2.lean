@@ -1,5 +1,9 @@
-import Mathlib.Topology.Instances.EReal.Lemmas
-import Mathlib.Data.List.TFAE
+module
+
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Data.List.TFAE
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

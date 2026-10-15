@@ -1,7 +1,10 @@
-import Mathlib.Analysis.Normed.Lp.Matrix
-import Mathlib.Analysis.Normed.Module.FiniteDimension
-import Mathlib.Analysis.Normed.Operator.Basic
-import Mathlib.Analysis.Normed.Operator.NNNorm
+module
+public import Mathlib.Analysis.Normed.Lp.Matrix
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Analysis.Normed.Operator.Basic
+public import Mathlib.Analysis.Normed.Operator.NNNorm
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

@@ -1,5 +1,4 @@
 module
-
 public import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 
 @[expose] public section

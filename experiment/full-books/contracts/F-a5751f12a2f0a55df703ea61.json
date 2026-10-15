@@ -1,0 +1,852 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+  "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+  "units": [
+    {
+      "item_key": "C-cfbb5a6822f4f7669adacb06",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "severalVariableCalculus_chainRule",
+      "kind": "theorem",
+      "line": 11,
+      "original_header": "theorem severalVariableCalculus_chainRule\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (h_map : Set.MapsTo f E F)\n    (hx0 : x0 ∈ interior E)\n    (hf : DifferentiableAt ℝ f x0)\n    (hfx0 : f x0 ∈ interior F)\n    (hg : DifferentiableAt ℝ g (f x0)) :\n    DifferentiableAt ℝ (g ∘ f) x0 ∧\n      fderiv ℝ (g ∘ f) x0 = (fderiv ℝ g (f x0)).comp (fderiv ℝ f x0)",
+      "natural_language_context": "Theorem 6.3 (Several variable calculus chain rule): let `E ⊆ ℝⁿ` and `F ⊆ ℝᵐ`,\n`f : E → F`, and `g : F → ℝᵖ`. If `x₀` is an interior point of `E` and `f` is\ndifferentiable at `x₀`, and if `f x₀` is an interior point of `F` and `g` is\ndifferentiable at `f x₀`, then `g ∘ f` is differentiable at `x₀` and\n`(g ∘ f)'(x₀) = g'(f(x₀)) ∘ f'(x₀)`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "severalVariableCalculus_chainRule"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_fderivWithin_comp",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_iff_fderivWithin_comp",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithin_comp"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_comp_of_selectedWithinDerivatives",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "eq_of_two_hasFDerivWithinAt_of_uniqueDiff",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_canonicity_of_uniqueDiff",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_twoWitnesses_and_canonicity",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_uniqueDiff_from_selectedDerivs",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_uniqueDiff_mainHypotheses",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_mainHypotheses"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_hasFDerivWithinAt_zero_right",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_hasFDerivWithinAt_zero_right",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_right"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_comp_of_selectedDerivs_of_eq_choose",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_comp_of_selectedDerivs_of_not_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_selectedWitness_of_not_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "hasFDerivWithinAt_compWitness_of_not_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_not_zeroDeriv_and_canonicity",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "fderivWithin_comp_of_canonicity_by_zeroFallbackSplit",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_not_uniqueDiff_nonzero_and_canonicity",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_not_uniqueDiff_of_canonicity",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_canonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reduced",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_of_canonicity"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "matrixIdentity_of_witnessForm_and_canonicity",
+          "owner_file": null,
+          "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51ec9769d393eda8ca176470",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hcomp :\n      fderivWithin ℝ (g ∘ f) E x0 =\n        (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: a matrix identity follows from the corresponding\nwithin-derivative composition identity.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-53b5976b551517457231c4da",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithin_comp",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithin_comp\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ} :\n    (LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n            (fderivWithin ℝ g F (f x0)).toLinearMap *\n          LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n            (fderivWithin ℝ f E x0).toLinearMap) ↔\n      fderivWithin ℝ (g ∘ f) E x0 =\n        (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: the matrix identity in the chain-rule statement\nis equivalent to the corresponding equality of selected within-derivatives.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b95008b57c5fe459aca7ad6e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives",
+      "kind": "theorem",
+      "line": 108,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0)) :\n    HasFDerivWithinAt (g ∘ f)\n      ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: composing the selected within-derivatives of `g`\nand `f` gives a within-derivative of `g ∘ f`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cfa2bb481cf43e5a7b370362",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff",
+      "kind": "theorem",
+      "line": 124,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff\n    {n p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {h : (Fin n → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    {L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ)}\n    (hL1 : HasFDerivWithinAt h L1 E x0)\n    (hL2 : HasFDerivWithinAt h L2 E x0)\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    L1 = L2",
+      "natural_language_context": "Helper for Theorem 6.4: on a `UniqueDiffWithinAt` set, any two\nwithin-derivative witnesses for the same map at the same point are equal.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-39b272304bc4ea8312ec74d8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff",
+      "kind": "theorem",
+      "line": 142,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff\n    {n p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {h : (Fin n → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n      HasFDerivWithinAt h L1 E x0 →\n      HasFDerivWithinAt h L2 E x0 →\n      L1 = L2",
+      "natural_language_context": "Helper for Theorem 6.4: `UniqueDiffWithinAt` provides a canonicity\nprinciple for within-derivative witnesses at a fixed point.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9b2e9fc7c9adea34b5af9c24",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity",
+      "kind": "theorem",
+      "line": 160,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hDerivSelected :\n      HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0)\n    (hDerivComp :\n      HasFDerivWithinAt (g ∘ f)\n        ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0)\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: to prove the selected within-derivative\ncomposition identity, it is enough to have the two derivative witnesses and a\ncanonicity principle identifying any two such witnesses.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd820891ef523831737b7545",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives",
+      "kind": "theorem",
+      "line": 184,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the selected\nwithin-derivative of `g ∘ f` agrees with the composition of selected\nwithin-derivatives.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4536afa431e06bba670b8956",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff",
+      "kind": "theorem",
+      "line": 220,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the within-derivative\nmatrix of a composition is the product of within-derivative matrices.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c75b67bc5a50b460d4f86bf2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff",
+      "kind": "theorem",
+      "line": 249,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    DifferentiableWithinAt ℝ (g ∘ f) E x0 ∧\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n            (fderivWithin ℝ g F (f x0)).toLinearMap *\n          LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n            (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: under `UniqueDiffWithinAt`, both the within-set\nchain-rule differentiability and the matrix identity hold.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3fb3b39e4be8e0311eefb784",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_differentiableWithin",
+      "kind": "theorem",
+      "line": 275,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_differentiableWithin\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0)) :\n    DifferentiableWithinAt ℝ (g ∘ f) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: the within-set differentiability conclusion for\nthe composition `g ∘ f` does not require `UniqueDiffWithinAt`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d154db400d978dd6bdd5320",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff",
+      "kind": "theorem",
+      "line": 290,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the matrix identity in\nTheorem 6.4 is obtained from the corresponding conjunction helper.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9db87632b77685aee29acc8e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_mainHypotheses",
+      "kind": "theorem",
+      "line": 314,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_mainHypotheses\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hx0 : x0 ∈ E)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hfx0 : f x0 ∈ F)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: with the exact hypotheses of `matrixForm_chainRule`,\nthe matrix identity follows in the `UniqueDiffWithinAt` branch.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4272ab2e65a3593c12f3dfd5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 339,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hZeroDerivF : HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: if `f` has zero within-derivative at `x0`, then the\nmatrix identity for the chain rule holds.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f63844964d9bc6f17f0eae6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 366,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hUniqueOrZero :\n      UniqueDiffWithinAt ℝ E x0 ∨\n        HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: if either `UniqueDiffWithinAt` holds at `x0` or\n`f` has zero within-derivative at `x0`, then the selected within-derivative of\n`g ∘ f` is the composition of selected within-derivatives.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f6aab5f5ab32d360819db1c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 391,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hZeroDerivF : HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: if `f` has zero within-derivative at `x0`, then the\nmatrix identity for the chain rule holds.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-43c06f0bd37915aa8dbc9009",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right",
+      "kind": "theorem",
+      "line": 420,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hZeroDerivG :\n      HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: if `g` has zero within-derivative at `f x0`, then\nthe selected within-derivative of `g ∘ f` equals the composition of selected\nwithin-derivatives.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b1c5f0481ca13f25e9bda67d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_right",
+      "kind": "theorem",
+      "line": 447,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_right\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hZeroDerivG :\n      HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: if `g` has zero within-derivative at `f x0`, then\nthe matrix identity for the chain rule holds.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-343d3413fc0857c5edd8425d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses",
+      "kind": "theorem",
+      "line": 476,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0)) :\n    HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0 ∧\n      HasFDerivWithinAt (g ∘ f)\n        ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: for `g ∘ f`, both the selected within-derivative\nand the composition of selected within-derivatives are valid within-derivatives.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d1b7f7e1425d3028b6611c2b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 498,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero\n    {n p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {h : (Fin n → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hh : DifferentiableWithinAt ℝ h E x0)\n    (hNotZeroDerivH :\n      ¬ HasFDerivWithinAt h (0 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ)) E x0) :\n    fderivWithin ℝ h E x0 = Classical.choose hh",
+      "natural_language_context": "Helper for Theorem 6.4: if zero is not a within-derivative and `h` is\nwithin-differentiable at `x0`, then `fderivWithin` is the derivative selected\nby `Classical.choose` from that differentiability witness.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eced1b80187355ffe0fc818d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose",
+      "kind": "theorem",
+      "line": 512,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hfEqChoose : fderivWithin ℝ f E x0 = Classical.choose hf)\n    (hgEqChoose : fderivWithin ℝ g F (f x0) = Classical.choose hg) :\n    HasFDerivWithinAt (g ∘ f)\n      ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: when zero is not a valid within-derivative for\n`f` and `g`, the composition of selected within-derivatives is itself a\nwithin-derivative of `g ∘ f`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd4125076a013666dfd7da00",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 532,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    HasFDerivWithinAt (g ∘ f)\n      ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: when zero is not a valid within-derivative for\n`f` and `g`, the composition of selected within-derivatives is itself a\nwithin-derivative of `g ∘ f`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbc70f03065d38d8ece64d42",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 565,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0 ∧\n      HasFDerivWithinAt (g ∘ f)\n        ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: when zero is not a within-derivative for both\n`f` and `g`, the selected within-derivative of `g ∘ f` and the composition of\nthe selected within-derivatives are both valid within-derivative witnesses.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9599dc6ac566b5249209d6de",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 591,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: when zero is not a within-derivative for both\n`f` and `g`, the selected within-derivative of `g ∘ f` is a valid\nwithin-derivative witness.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1ceffff6d483602a233b71d0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 613,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    HasFDerivWithinAt (g ∘ f)\n      ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Theorem 6.4: when zero is not a within-derivative for both\n`f` and `g`, the composition of selected within-derivatives is a valid\nwithin-derivative witness for `g ∘ f`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f87457da285ea194cdc6b525",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 636,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero\n    {n m : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0) :\n    fderivWithin ℝ f E x0 ≠ (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ))",
+      "natural_language_context": "Helper for Theorem 6.4: if `f` is differentiable within `E` at `x0` and\n`f` does not admit zero as a within-derivative there, then the selected\nwithin-derivative `fderivWithin` is nonzero.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-49a01a00d171e87b62572cb5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp",
+      "kind": "theorem",
+      "line": 652,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hcomp :\n      fderivWithin ℝ (g ∘ f) E x0 =\n        (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: in the non-`UniqueDiffWithinAt` branch, once the\nselected within-derivative composition identity is available, the matrix\nidentity follows immediately.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-752c6846a3148d2191aa25ba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero",
+      "kind": "theorem",
+      "line": 675,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hZeroDerivComp :\n      HasFDerivWithinAt (g ∘ f) (0 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ)) E x0)\n    (hCompZero :\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) =\n        (0 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ))) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: if `g ∘ f` admits zero as a within-derivative and\nthe composition of selected within-derivatives is also zero, then the matrix\nidentity follows immediately.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4ead39ce31a4032c5e7f149a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity",
+      "kind": "theorem",
+      "line": 708,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0))\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: if zero is excluded as a within-derivative for\n`f` and `g`, then any canonicity principle for within-derivative witnesses of\n`g ∘ f` identifies the selected within-derivative with the composed one.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6c4c9c8f355b232d8fec0742",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit",
+      "kind": "theorem",
+      "line": 747,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (g ∘ f) E x0 =\n      (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Theorem 6.4: assuming canonicity for within-derivative\nwitnesses of `g ∘ f`, the selected within-derivative composition identity\nfollows by splitting on the two zero-derivative fallback branches.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5e2893e35e747baa5cdbcf5a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity",
+      "kind": "theorem",
+      "line": 780,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0))\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: in the non-`UniqueDiffWithinAt` branch with zero\nwithin-derivatives excluded for `f` and `g`, the matrix identity follows from\nthe same canonicity principle used to identify derivative witnesses.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0165e39a1ddafe53ddd3bd47",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_canonicity",
+      "kind": "theorem",
+      "line": 818,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: once canonicity for within-derivative witnesses\nof `g ∘ f` is available, the matrix identity follows by splitting on whether\n`f` or `g` admit the zero within-derivative at the relevant basepoints.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b52f220eec81db6951188b3a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity",
+      "kind": "theorem",
+      "line": 852,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0)) :\n    (∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n      HasFDerivWithinAt (g ∘ f) L1 E x0 →\n      HasFDerivWithinAt (g ∘ f) L2 E x0 →\n      L1 = L2) →\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n            (fderivWithin ℝ g F (f x0)).toLinearMap *\n          LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n            (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: once the two zero-derivative fallback branches are\nexcluded, proving the non-`UniqueDiffWithinAt` matrix identity reduces to a\ncanonicity statement for within-derivative witnesses of `g ∘ f`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f866337a1284f34e525823ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_of_canonicity",
+      "kind": "theorem",
+      "line": 884,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_of_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hMaps : Set.MapsTo f E F)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (hg : DifferentiableWithinAt ℝ g F (f x0))\n    (hNotZeroDerivF :\n      ¬ HasFDerivWithinAt f (0 : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ)) E x0)\n    (hNotZeroDerivG :\n      ¬ HasFDerivWithinAt g (0 : (Fin m → ℝ) →L[ℝ] (Fin p → ℝ)) F (f x0))\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: once the two zero-derivative fallback branches are\nexcluded, any supplied canonicity principle for within-derivative witnesses of\n`g ∘ f` yields the non-`UniqueDiffWithinAt` matrix identity directly.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36b88d06ae3dd43771ae9698",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity",
+      "kind": "theorem",
+      "line": 916,
+      "original_header": "theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity\n    {n m p : ℕ}\n    {E : Set (Fin n → ℝ)}\n    {F : Set (Fin m → ℝ)}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {g : (Fin m → ℝ) → (Fin p → ℝ)}\n    {x0 : Fin n → ℝ}\n    (hDiffComp : DifferentiableWithinAt ℝ (g ∘ f) E x0)\n    (hWitness :\n      ∃ L : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L E x0 ∧\n          LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n              L.toLinearMap =\n            LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n                (fderivWithin ℝ g F (f x0)).toLinearMap *\n              LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n                (fderivWithin ℝ f E x0).toLinearMap)\n    (hCanonicity :\n      ∀ L1 L2 : (Fin n → ℝ) →L[ℝ] (Fin p → ℝ),\n        HasFDerivWithinAt (g ∘ f) L1 E x0 →\n        HasFDerivWithinAt (g ∘ f) L2 E x0 →\n        L1 = L2) :\n    LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))\n        (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =\n      LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))\n          (fderivWithin ℝ g F (f x0)).toLinearMap *\n        LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))\n          (fderivWithin ℝ f E x0).toLinearMap",
+      "natural_language_context": "Helper for Theorem 6.4: a witness-form matrix identity for `g ∘ f`\nupgrades to the selected-`fderivWithin` matrix identity once within-derivative\nwitnesses are canonical at `x0`.",
+      "source_sha256": "91c665f0130b786afe30320711cb89d23afa177677a4a8dd991ccbfc73bbe6d6",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

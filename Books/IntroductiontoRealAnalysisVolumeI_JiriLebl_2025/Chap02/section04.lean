@@ -1,6 +1,8 @@
-import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
+module
 
-section Chap02
+public import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
+
+@[expose] public section Chap02
 section Section04
 
 /-- Definition 2.4.1: A real sequence `{xₙ}` is called a *Cauchy sequence* if

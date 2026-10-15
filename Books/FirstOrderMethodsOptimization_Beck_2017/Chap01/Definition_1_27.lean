@@ -1,6 +1,9 @@
-import Mathlib
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 section
 
@@ -15,5 +18,7 @@ noncomputable def sgn (x : Fin n → ℝ) : Fin n → ℝ :=
 @[simp] theorem sgn_apply (x : Fin n → ℝ) (i : Fin n) :
     sgn x i = if 0 ≤ x i then 1 else -1 :=
   rfl
+
+end
 
 end

@@ -1,4 +1,16 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Implicit
+public import Mathlib.Analysis.Calculus.ImplicitContDiff
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Tactic
+
+@[expose] public section
 
 section Chap06
 section Section08
@@ -327,6 +339,8 @@ theorem implicitFunctionTheorem
       e0.restrOpen s hsOpen
     have hApplyE0 : ∀ p : (Fin n → ℝ) × ℝ, e0 p = (p.1, f (Fin.snoc p.1 p.2)) := by
       intro p
+      change (hIF.implicitFunctionData.toOpenPartialHomeomorph) p = (p.1, f (Fin.snoc p.1 p.2))
+      rw [ImplicitFunctionData.toOpenPartialHomeomorph_apply]
       rfl
     have hySource1 : (y', yLast) ∈ e1.source := by
       have hySource0 : (y', yLast) ∈ e0.source := by
@@ -362,7 +376,12 @@ theorem implicitFunctionTheorem
         simpa [F] using hIF.contDiffAt
       have hContDiffAtProd : ContDiffAt ℝ 1 (fun p : (Fin n → ℝ) × ℝ => (p.1, F p)) (y', yLast) :=
         contDiffAt_fst.prodMk hContDiffAtF
-      simpa [e0] using hContDiffAtProd
+      have hE0Fun : e0 = fun p : (Fin n → ℝ) × ℝ => (p.1, F p) := by
+        funext p
+        change (hIF.implicitFunctionData.toOpenPartialHomeomorph) p = (p.1, F p)
+        rw [ImplicitFunctionData.toOpenPartialHomeomorph_apply]
+        rfl
+      simpa [hE0Fun] using hContDiffAtProd
     have hHasFDerivAtE1 : HasFDerivAt e1
         (eDeriv : ((Fin n → ℝ) × ℝ) →L[ℝ] ((Fin n → ℝ) × ℝ)) (y', yLast) := by
       simpa [e1] using hHasFDerivAtE0
@@ -1176,3 +1195,5 @@ theorem regularLevelSetAsLocalGraph
 
 end Section08
 end Chap06
+
+end

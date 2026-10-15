@@ -143,7 +143,7 @@ lemma generated_iterate_mem_interior_and_objective_lt_vertices
                 (polytope_quadratic_objective Q b).toEReal
                 (x k) (a i) := by
           simpa [t] using
-            polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes
+            polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes
               (Q := Q) (b := b) (a := a) (xk := x k) (i := i) hderiv
         rw [mem_conditional_gradient_exact_line_search_stepsizes_iff, isMinOn_iff] at hexact
         rcases hexact with ⟨ht_mem, hmin⟩

@@ -1,5 +1,8 @@
-import Mathlib.InformationTheory.Hamming
-import Mathlib.Topology.Semicontinuity.Basic
+module
+public import Mathlib.InformationTheory.Hamming
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

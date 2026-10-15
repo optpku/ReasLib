@@ -1,5 +1,10 @@
 module
+
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.UniformSpace.UniformEmbedding
+public import Mathlib.Topology.MetricSpace.Cauchy
+public import Mathlib.Topology.Order.DenselyOrdered
 
 @[expose] public section
 

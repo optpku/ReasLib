@@ -1,6 +1,9 @@
-import Mathlib
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import Mathlib.Analysis.InnerProductSpace.Defs
+public import Mathlib.Analysis.LocallyConvex.Separation
+
+@[expose] public section
 
 universe u
 

@@ -1,0 +1,146 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+  "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+  "units": [
+    {
+      "item_key": "C-51afaec3db4baa8a886c6c3c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "exists_notMeasurableSet_real",
+      "kind": "lemma",
+      "line": 6,
+      "original_header": "lemma exists_notMeasurableSet_real :\n    ∃ E : Set ℝ, ¬ MeasurableSet E",
+      "natural_language_context": "By cardinality, there exists a subset of `ℝ` that is not measurable.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "exists_notMeasurableSet_real"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f42e7ef9638d1a18c81c9bd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "lemma exists_zeroMeasure_notMeasurableSet_of_not_isComplete\n    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α)\n    (hIncomplete : ¬ μ.IsComplete) :\n    ∃ E : Set α, μ E = 0 ∧ ¬ MeasurableSet E",
+      "natural_language_context": "If a measure is not complete, then there exists a measure-zero set that is not measurable.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d4b62ae30cd31773cc4fa5c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "isCaratheodory_of_measure_eq_zero",
+      "kind": "lemma",
+      "line": 49,
+      "original_header": "lemma isCaratheodory_of_measure_eq_zero\n    {α : Type*} [MeasurableSpace α] (μ : MeasureTheory.Measure α) {E : Set α}\n    (hE_zero : μ E = 0) :\n    μ.toOuterMeasure.IsCaratheodory E",
+      "natural_language_context": "Any measure-zero set is Carathéodory measurable for the outer measure induced by the same\nmeasure.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83b6dd8c2f32bcaa73cfb552",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "isCaratheodory_implies_nullMeasurable_for_volume",
+      "kind": "lemma",
+      "line": 60,
+      "original_header": "lemma isCaratheodory_implies_nullMeasurable_for_volume\n    {E : Set ℝ}\n    (hE : ((MeasureTheory.volume : MeasureTheory.Measure ℝ).toOuterMeasure).IsCaratheodory E) :\n    MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)",
+      "natural_language_context": "For Lebesgue outer measure on `ℝ`, Carathéodory measurability implies null measurability\nfor the associated measure `volume`.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-206615582162843d9e08fa73",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
+      "kind": "lemma",
+      "line": 155,
+      "original_header": "lemma nonNullMeasurable_of_notAEEq_any_measurable_for_volume\n    {E : Set ℝ}\n    (hNotAEEq :\n      ∀ t : Set ℝ, MeasurableSet t →\n        ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t)) :\n    ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)",
+      "natural_language_context": "A set that is not almost-everywhere equal to any measurable set is not null measurable for\nLebesgue volume.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6cf3c8453b5b3d3ecea901e2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq",
+      "kind": "lemma",
+      "line": 167,
+      "original_header": "lemma exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq\n    (hExists :\n      ∃ E : Set ℝ,\n        ∀ t : Set ℝ, MeasurableSet t →\n          ¬ (E =ᵐ[(MeasureTheory.volume : MeasureTheory.Measure ℝ)] t)) :\n    ∃ E : Set ℝ,\n      ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)",
+      "natural_language_context": "A witness that is not almost-everywhere equal to any measurable set yields a global witness\nthat is not null measurable for Lebesgue volume.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-652517b4ae123d414436e609",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+      "chapter": "Chap07",
+      "source_name": "exists_nonNullMeasurableSet_volume_Icc_real",
+      "kind": "theorem",
+      "line": 179,
+      "original_header": "theorem exists_nonNullMeasurableSet_volume_Icc_real :\n    ∃ E : Set ℝ,\n      E ⊆ Set.Icc (0 : ℝ) 1 ∧\n        ¬ MeasureTheory.NullMeasurableSet E (MeasureTheory.volume : MeasureTheory.Measure ℝ)",
+      "natural_language_context": "Vitali-type bounded witness in `Set.Icc (0 : ℝ) 1`\nthat is not null measurable for Lebesgue measure.",
+      "source_sha256": "0f34bd189b6ec3a9642f5b3ea1f0f932b3a2152be056ccf3691d1a070301842a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

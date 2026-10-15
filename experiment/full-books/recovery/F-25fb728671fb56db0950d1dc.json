@@ -1,0 +1,231 @@
+{
+  "item_key": "F-25fb728671fb56db0950d1dc",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap00/section03_part3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "cartesianProductElementCollection",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.cartesianProductElementCollection",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cartesianProductElementCollection_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.cartesianProductElementCollection_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_cartesianProductElementCollection",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_cartesianProductElementCollection",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsFunctionGraph",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.IsFunctionGraph",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "functionGraphRange",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.functionGraphRange",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "functionGraphToSubtypeFun",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.functionGraphToSubtypeFun",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "functionGraphToSubtypeFun_mem",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.functionGraphToSubtypeFun_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "functionGraphToSubtypeFun_eq_of_mem",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.functionGraphToSubtypeFun_eq_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subtypeFunGraph",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.subtypeFunGraph",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "subtypeFunGraph_isFunctionGraph",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.subtypeFunGraph_isFunctionGraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isFunctionGraph_equiv_subtype",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.isFunctionGraph_equiv_subtype",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exists_const_derivative_space",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.exists_const_derivative_space",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_const_laplace_space",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.exists_const_laplace_space",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_const_integral_space",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.exists_const_integral_space",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "calculus_function_space_examples",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.calculus_function_space_examples",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directImageElementCollection",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.directImageElementCollection",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "directImageElementCollection_eq",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.directImageElementCollection_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inverseImageElementCollection",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.inverseImageElementCollection",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "inverseImageElementCollection_eq",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.inverseImageElementCollection_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sinPiFunction",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.sinPiFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "sinPiFunction_image_subset_Icc",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.sinPiFunction_image_subset_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sinPiFunction_surj_Icc",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.sinPiFunction_surj_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sinPiFunction_image_half_interval",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.sinPiFunction_image_half_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sinPiFunction_preimage_zero_iff",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.sinPiFunction_preimage_zero_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sinPiFunction_preimage_zero",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.sinPiFunction_preimage_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "preimage_union_inter_compl",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.preimage_union_inter_compl",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "image_union_inter_subset",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.image_union_inter_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "injectiveFunction",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.injectiveFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "injectiveFunction_iff",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.injectiveFunction_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "surjectiveFunction",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.surjectiveFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "surjectiveFunction_iff",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.surjectiveFunction_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bijectiveFunction",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.bijectiveFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "bijectiveFunction_iff",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.bijectiveFunction_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "functionComposition",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.functionComposition",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "functionComposition_eq",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.functionComposition_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "functionComposition_apply",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.functionComposition_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f44b5186090657ecf43b46c2b2063e3c706d97a123b4fe463576e0fc8702b09a",
+  "source_target_sha256": "affd596e77b327c0a1ec0087352417e78b925ed9099ec5079bf412801375fb38",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

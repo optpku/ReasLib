@@ -1,4 +1,7 @@
 module
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Bases
+
 
 public import ReasLib.MeasureTheory.MeasurableFunction
 

@@ -1,9 +1,12 @@
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
+public import Mathlib.Analysis.Normed.Lp.PiLp
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open scoped BigOperators
 open WithLp (toLp)
+
+@[expose] public section
 
 noncomputable section
 
@@ -90,5 +93,7 @@ theorem compositeWeightedL2Norm_eq_zero_iff (ω : ι → Set.Ioi (0 : ℝ)) (u :
   rw [← norm_compositeWeightedL2LinearEquivToPiLp_eq (ω := ω) (u := u), norm_eq_zero]
   -- The rescaling bridge is a linear equivalence, so only the zero family maps to zero.
   exact (compositeWeightedL2LinearEquivToPiLp ω).map_eq_zero_iff
+
+end
 
 end

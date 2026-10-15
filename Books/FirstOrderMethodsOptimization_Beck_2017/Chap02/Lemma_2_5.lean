@@ -1,17 +1,18 @@
-import Mathlib.Geometry.Convex.Cone.Pointed
-import Mathlib.Analysis.Convex.Cone.Dual
-import Mathlib.Algebra.Order.Pi
-import Mathlib.Data.Real.Basic
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.LinearAlgebra.Matrix.Dual
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Topology.Algebra.Module.FiniteDimension
+module
+public import Mathlib.Geometry.Convex.Cone.Pointed
+public import Mathlib.Analysis.Convex.Cone.Dual
+public import Mathlib.Algebra.Order.Pi
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.DotProduct
+public import Mathlib.LinearAlgebra.Matrix.Dual
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Topology.Algebra.Module.FiniteDimension
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open Matrix
 
-section
+@[expose] public section
 
 variable {m n : ℕ}
 

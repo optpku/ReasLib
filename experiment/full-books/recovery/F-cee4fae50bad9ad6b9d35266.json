@@ -1,0 +1,39 @@
+{
+  "item_key": "F-cee4fae50bad9ad6b9d35266",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "box",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.box",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_box_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_box_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_box",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isClosed_box",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "box_eq_Icc",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.box_eq_Icc",
+      "method": "original_type_proof"
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8aaa01d982af3b9c20f4f360b91cf4887219b51087be212b4b4a50b56f9bfa24",
+  "source_target_sha256": "fc63cb4dd3333953ef66b1767933f732b6baa4aad40aee95c578921281057358",
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+  "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+  "units": [
+    {
+      "item_key": "C-ef905ec106dcc9cb30a3689a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "compositeWeightedL2Norm",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def compositeWeightedL2Norm (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) : ℝ",
+      "natural_language_context": "Definition 1.37: the composite weighted `l_2` formula on the finite product\n`∏ i, E i`, modeling a finite block product, is the\ncanonical `PiLp` `L²` norm of the componentwise rescaled family. Written out in coordinates, this\nis the textbook weighted `l_2` norm with strictly positive weights.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-1329cea67d815a52e4efcb87",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "compositeWeightedL2LinearEquivToPiLp",
+      "kind": "def",
+      "line": 25,
+      "original_header": "def compositeWeightedL2LinearEquivToPiLp (ω : ι → Set.Ioi (0 : ℝ)) :\n    (∀ i, E i) ≃ₗ[ℝ] PiLp (2 : ENNReal) E where\n  toFun u",
+      "natural_language_context": "The componentwise rescaling bridge from the source-facing weighted product to the canonical\n`PiLp (2 : ENNReal)` owner.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-8aba68514cf95f163e9e5fcd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "norm_compositeWeightedL2LinearEquivToPiLp_eq",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "theorem norm_compositeWeightedL2LinearEquivToPiLp_eq\n    (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :\n    ‖compositeWeightedL2LinearEquivToPiLp ω u‖ = compositeWeightedL2Norm ω u",
+      "natural_language_context": "The weighted rescaling bridge has norm equal to the textbook weighted `l_2` formula from\nDefinition 1.37.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-5cffbfbbb25af4e6e2ba51e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "rescaledComponentNormSq",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "lemma rescaledComponentNormSq\n    (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) (i : ι) :\n    ‖Real.sqrt (ω i : ℝ) • u i‖ ^ (2 : ℕ) = (ω i : ℝ) * ‖u i‖ ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Definition 1.37: rescaling one component by `Real.sqrt (ω i : ℝ)` turns its squared\nnorm into the weighted squared norm contribution `(ω i : ℝ) * ‖u i‖ ^ 2`.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-b4a3ee1cb5b39e8f9d0dee7f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "compositeWeightedL2Norm_def",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "theorem compositeWeightedL2Norm_def (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :\n    compositeWeightedL2Norm ω u = √(∑ i, (ω i : ℝ) * ‖u i‖ ^ (2 : ℕ))",
+      "natural_language_context": "The composite weighted `l_2` norm is the textbook square-root-of-weighted-sum formula.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-2e87e3f69b2034a54685c7a9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "compositeWeightedL2Norm_linearEquivToPiLp_symm_eq",
+      "kind": "theorem",
+      "line": 74,
+      "original_header": "theorem compositeWeightedL2Norm_linearEquivToPiLp_symm_eq\n    (ω : ι → Set.Ioi (0 : ℝ)) (x : PiLp (2 : ENNReal) E) :\n    compositeWeightedL2Norm ω ((compositeWeightedL2LinearEquivToPiLp ω).symm x) = ‖x‖",
+      "natural_language_context": "Pulling a `PiLp (2 : ENNReal)` point back through the weighted rescaling bridge recovers the\nsource weighted norm.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    },
+    {
+      "item_key": "C-9cb1ee5ec208b31fb76a6701",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_37.lean",
+      "chapter": "Chap01",
+      "source_name": "compositeWeightedL2Norm_eq_zero_iff",
+      "kind": "theorem",
+      "line": 86,
+      "original_header": "theorem compositeWeightedL2Norm_eq_zero_iff (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :\n    compositeWeightedL2Norm ω u = 0 ↔ u = 0",
+      "natural_language_context": "With strictly positive weights, the composite weighted `l_2`-norm vanishes exactly on the zero\nfamily.",
+      "source_sha256": "4a6065ded06f9ed0c140106df1fc1f39089b755b89c715faf0967e44ff13016f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Lp.PiLp"
+      ]
+    }
+  ]
+}

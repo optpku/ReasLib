@@ -1,4 +1,9 @@
 module
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Algebra.Polynomial
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+
 
 public import Mathlib.Tactic
 

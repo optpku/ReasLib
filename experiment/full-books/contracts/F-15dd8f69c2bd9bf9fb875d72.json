@@ -1,0 +1,274 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+  "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+  "units": [
+    {
+      "item_key": "C-e36270d6693e78f94b4d50a9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "CauchySequence",
+      "kind": "def",
+      "line": 10,
+      "original_header": "def CauchySequence (x : RealSequence) : Prop",
+      "natural_language_context": "Definition 2.4.1: A real sequence `{xₙ}` is called a *Cauchy sequence* if\nfor every `ε > 0` there exists `M ∈ ℕ` such that for all `n, k ≥ M` we have\n`|x n - x k| < ε`.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-959f91aab5c64eae4fd24c6d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "cauchySequence_iff_cauchySeq",
+      "kind": "lemma",
+      "line": 15,
+      "original_header": "lemma cauchySequence_iff_cauchySeq (x : RealSequence) :\n    CauchySequence x ↔ CauchySeq x",
+      "natural_language_context": "The book's notion of a Cauchy sequence of real numbers coincides with the\nstandard `CauchySeq` predicate from mathlib.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "CauchySequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "cauchySequence_iff_cauchySeq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "example_242_one_div_nat_cauchy"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "neg_one_pow_even_odd"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "neg_one_pow_consecutive_abs"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "example_243_neg_one_pow_not_cauchy"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "cauchySequence_bounded"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "convergentSequence_cauchySequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "cauchySequence_convergentSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "cauchySequence_iff_convergentSequence"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-59dc3dc33dc2f04714701bef",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "example_242_one_div_nat_cauchy",
+      "kind": "lemma",
+      "line": 35,
+      "original_header": "lemma example_242_one_div_nat_cauchy :\n    CauchySequence (fun n : ℕ => (1 : ℝ) / (n.succ))",
+      "natural_language_context": "Example 2.4.2: The sequence `1 / n` (with indexing starting at `n = 1`) is\nCauchy.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "example_242_one_div_nat_cauchy"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-35757cbff4a0895c15cc0434",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "neg_one_pow_even_odd",
+      "kind": "lemma",
+      "line": 83,
+      "original_header": "lemma neg_one_pow_even_odd (m : ℕ) :\n    (-1 : ℝ) ^ (2 * m) = 1 ∧ (-1 : ℝ) ^ (2 * m + 1) = -1",
+      "natural_language_context": "Explicit values of consecutive even and odd powers of `-1`.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6c5e8924255d7fcea8c9e12e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "neg_one_pow_consecutive_abs",
+      "kind": "lemma",
+      "line": 97,
+      "original_header": "lemma neg_one_pow_consecutive_abs (m : ℕ) :\n    |(-1 : ℝ) ^ (2 * m) - (-1 : ℝ) ^ (2 * m + 1)| = 2",
+      "natural_language_context": "The absolute difference of consecutive powers of `-1` is `2`.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-97f5d8367ea4d6f21fbc73b3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "example_243_neg_one_pow_not_cauchy",
+      "kind": "lemma",
+      "line": 103,
+      "original_header": "lemma example_243_neg_one_pow_not_cauchy :\n    ¬ CauchySequence (fun n : ℕ => (-1 : ℝ) ^ n.succ)",
+      "natural_language_context": "Example 2.4.3: The sequence `{ (-1)^n }_{n = 1}^∞` is not Cauchy.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8e83e5e8106bd55d82c2d0b0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "cauchySequence_bounded",
+      "kind": "lemma",
+      "line": 148,
+      "original_header": "lemma cauchySequence_bounded {x : RealSequence} (hx : CauchySequence x) :\n    BoundedSequence x",
+      "natural_language_context": "Proposition 2.4.4: Every Cauchy real sequence is bounded.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3eafcd9e5edc092d0f2c6207",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "convergentSequence_cauchySequence",
+      "kind": "lemma",
+      "line": 189,
+      "original_header": "lemma convergentSequence_cauchySequence {x : RealSequence} :\n    ConvergentSequence x → CauchySequence x",
+      "natural_language_context": "A convergent real sequence is Cauchy (ε/2 argument).",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e907f2ce4e743fa99e263a4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "cauchySequence_convergentSequence",
+      "kind": "lemma",
+      "line": 212,
+      "original_header": "lemma cauchySequence_convergentSequence {x : RealSequence} :\n    CauchySequence x → ConvergentSequence x",
+      "natural_language_context": "A Cauchy real sequence converges by completeness of `ℝ`.",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-246d21f4e33b1212c23ba111",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "cauchySequence_iff_convergentSequence",
+      "kind": "theorem",
+      "line": 221,
+      "original_header": "theorem cauchySequence_iff_convergentSequence (x : RealSequence) :\n    CauchySequence x ↔ ConvergentSequence x",
+      "natural_language_context": "Theorem 2.4.5: A sequence of real numbers is Cauchy if and only if it\nconverges (using completeness of `ℝ`).",
+      "source_sha256": "6c6094813ac2cd333707da1b81fb1285de838a97dfe53da7b07cfb8cf618991b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,740 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+  "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+  "units": [
+    {
+      "item_key": "C-6cfa16d0184caa83d17171e6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "squeeze_converges",
+      "kind": "lemma",
+      "line": 11,
+      "original_header": "lemma squeeze_converges {a b x : RealSequence} {l : ℝ}\n    (hax : ∀ n : ℕ, a n ≤ x n) (hxb : ∀ n : ℕ, x n ≤ b n)\n    (ha : ConvergesTo a l) (hb : ConvergesTo b l) :\n    ConvergesTo x l",
+      "natural_language_context": "Lemma 2.2.1 (Squeeze lemma): If real sequences `a`, `x`, `b` satisfy\n`a n ≤ x n ≤ b n` for every `n`, and both `a` and `b` converge to the same\nlimit `l`, then `x` also converges to `l`, so\n`lim_{n → ∞} x_n = lim_{n → ∞} a_n = lim_{n → ∞} b_n`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "squeeze_converges"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3ea191df861f934daf01c906",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "squeeze_convergentSequence",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "lemma squeeze_convergentSequence {a b x : RealSequence} {l : ℝ}\n    (hax : ∀ n : ℕ, a n ≤ x n) (hxb : ∀ n : ℕ, x n ≤ b n)\n    (ha : ConvergesTo a l) (hb : ConvergesTo b l) :\n    ConvergentSequence x",
+      "natural_language_context": "A sequence squeezed between two convergent sequences with common limit is\nitself convergent with that limit.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "squeeze_convergentSequence"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af1aab064118c02a30ec3ab1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "inv_mul_sqrt_bounds",
+      "kind": "lemma",
+      "line": 47,
+      "original_header": "lemma inv_mul_sqrt_bounds :\n    ∀ n : ℕ,\n      0 ≤ (1 : ℝ) / ((n + 1 : ℝ) * Real.sqrt (n + 1)) ∧\n        (1 : ℝ) / ((n + 1 : ℝ) * Real.sqrt (n + 1)) ≤ (1 : ℝ) / (n + 1)",
+      "natural_language_context": "Example 2.2.2: By bounding `1 / (n √n)` (starting at `n = 1`) between the\nconstant `0` sequence and `1 / n`, and using the squeeze lemma together with\n`lim_{n → ∞} 1 / n = 0`, we conclude `lim_{n → ∞} 1 / (n √n) = 0`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc0e5be4635282cf42047271",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "inv_mul_sqrt_converges_to_zero",
+      "kind": "lemma",
+      "line": 74,
+      "original_header": "lemma inv_mul_sqrt_converges_to_zero :\n    ConvergesTo\n      (fun n : ℕ =>\n        (1 : ℝ) / ((n + 1 : ℝ) * Real.sqrt (n + 1))) 0",
+      "natural_language_context": "",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f2ef389e834e202299a953b4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_le_of_pointwise_le",
+      "kind": "lemma",
+      "line": 95,
+      "original_header": "lemma limit_le_of_pointwise_le {x y : RealSequence} {l m : ℝ}\n    (hx : ConvergesTo x l) (hy : ConvergesTo y m)\n    (hxy : ∀ n : ℕ, x n ≤ y n) :\n    l ≤ m",
+      "natural_language_context": "Lemma 2.2.3: If convergent real sequences `x` and `y` satisfy\n`x n ≤ y n` for every `n`, then their limits obey\n`lim_{n → ∞} x_n ≤ lim_{n → ∞} y_n`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0f181ed00a9007ab058ee91b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_nonneg_of_pointwise_nonneg",
+      "kind": "lemma",
+      "line": 128,
+      "original_header": "lemma limit_nonneg_of_pointwise_nonneg {x : RealSequence} {l : ℝ}\n    (hx : ConvergesTo x l) (h_nonneg : ∀ n : ℕ, 0 ≤ x n) : 0 ≤ l",
+      "natural_language_context": "A convergent sequence with pointwise nonnegative terms has a nonnegative limit.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-41c8345d9670329a85435f96",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_lower_bound_of_pointwise",
+      "kind": "lemma",
+      "line": 144,
+      "original_header": "lemma limit_lower_bound_of_pointwise {x : RealSequence} {a l : ℝ}\n    (hx : ConvergesTo x l) (hax : ∀ n : ℕ, a ≤ x n) : a ≤ l",
+      "natural_language_context": "A pointwise lower bound for a convergent sequence bounds its limit below.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90c656e2841cea241af290f0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_upper_bound_of_pointwise",
+      "kind": "lemma",
+      "line": 160,
+      "original_header": "lemma limit_upper_bound_of_pointwise {x : RealSequence} {b l : ℝ}\n    (hx : ConvergesTo x l) (hxb : ∀ n : ℕ, x n ≤ b) : l ≤ b",
+      "natural_language_context": "A pointwise upper bound for a convergent sequence bounds its limit above.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-79b1729fddc5bcc9b0b16372",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_nonneg_and_between_bounds",
+      "kind": "lemma",
+      "line": 179,
+      "original_header": "lemma limit_nonneg_and_between_bounds :\n    (∀ {x : RealSequence} {l : ℝ},\n        ConvergesTo x l → (∀ n : ℕ, 0 ≤ x n) → 0 ≤ l) ∧\n      (∀ {x : RealSequence} {a b l : ℝ},\n        ConvergesTo x l → (∀ n : ℕ, a ≤ x n) → (∀ n : ℕ, x n ≤ b) →\n          a ≤ l ∧ l ≤ b)",
+      "natural_language_context": "Corollary 2.2.4: (i) If a convergent real sequence has nonnegative terms,\nthen its limit is nonnegative. (ii) If a convergent real sequence is bounded\nbetween real numbers `a` and `b`, then its limit also lies between `a` and\n`b`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-242fe8942d4056210c23b913",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_add_of_convergent",
+      "kind": "lemma",
+      "line": 199,
+      "original_header": "lemma limit_add_of_convergent {x y : RealSequence} {l m : ℝ}\n    (hx : ConvergesTo x l) (hy : ConvergesTo y m) :\n    ConvergesTo (fun n : ℕ => x n + y n) (l + m)",
+      "natural_language_context": "Proposition 2.2.5: For convergent real sequences `x` and `y`, the usual\nalgebraic operations preserve convergence. (i) The sum sequence converges to\nthe sum of the limits. (ii) The difference sequence converges to the\ndifference of the limits. (iii) The termwise product converges to the product\nof the limits. (iv) If `lim_{n → ∞} y_n ≠ 0` and every `y n ≠ 0`, then the\nquotient sequence converges to the quotient of the limits.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-daeddfaa155608a59530199e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_sub_of_convergent",
+      "kind": "lemma",
+      "line": 209,
+      "original_header": "lemma limit_sub_of_convergent {x y : RealSequence} {l m : ℝ}\n    (hx : ConvergesTo x l) (hy : ConvergesTo y m) :\n    ConvergesTo (fun n : ℕ => x n - y n) (l - m)",
+      "natural_language_context": "The limit of the difference of two convergent real sequences is the\ndifference of their limits.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9ade41df9391c25ff122865e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_mul_of_convergent",
+      "kind": "lemma",
+      "line": 220,
+      "original_header": "lemma limit_mul_of_convergent {x y : RealSequence} {l m : ℝ}\n    (hx : ConvergesTo x l) (hy : ConvergesTo y m) :\n    ConvergesTo (fun n : ℕ => x n * y n) (l * m)",
+      "natural_language_context": "The limit of the termwise product of two convergent real sequences is the\nproduct of their limits.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1025bc526e97c160bf752819",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_div_of_convergent",
+      "kind": "lemma",
+      "line": 231,
+      "original_header": "lemma limit_div_of_convergent {x y : RealSequence} {l m : ℝ}\n    (hx : ConvergesTo x l) (hy : ConvergesTo y m) (hm : m ≠ 0)\n    (hy_ne_zero : ∀ n : ℕ, y n ≠ 0) :\n    ConvergesTo (fun n : ℕ => x n / y n) (l / m)",
+      "natural_language_context": "If a convergent real sequence `y` has nonzero limit and no zero terms,\nthen the termwise quotient of convergent sequences `x` and `y` converges to\nthe quotient of their limits.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df3398f9ee89c24e344ebe29",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_sqrt_of_nonneg",
+      "kind": "lemma",
+      "line": 253,
+      "original_header": "lemma limit_sqrt_of_nonneg {x : RealSequence} {l : ℝ}\n    (hx : ConvergesTo x l) (h_nonneg : ∀ n : ℕ, 0 ≤ x n) :\n    ConvergesTo (fun n : ℕ => Real.sqrt (x n)) (Real.sqrt l)",
+      "natural_language_context": "Proposition 2.2.6: If a convergent real sequence satisfies `x n ≥ 0` for\nevery `n`, then its termwise square roots converge to the square root of its\nlimit, i.e. `lim_{n → ∞} √(x_n) = √(lim_{n → ∞} x_n)`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ad4cbd536faead6601810273",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "limit_abs_of_convergent",
+      "kind": "lemma",
+      "line": 267,
+      "original_header": "lemma limit_abs_of_convergent {x : RealSequence} {l : ℝ}\n    (hx : ConvergesTo x l) :\n    ConvergesTo (fun n : ℕ => |x n|) |l|",
+      "natural_language_context": "Proposition 2.2.7: If a real sequence `x` converges, then its termwise\nabsolute values also converge, and the limit is the absolute value of the\noriginal limit, so `lim_{n → ∞} |x_n| = |lim_{n → ∞} x_n|`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-955e1471e4d3b1dbc36d71c8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "abs_convergentSequence",
+      "kind": "lemma",
+      "line": 279,
+      "original_header": "lemma abs_convergentSequence {x : RealSequence}\n    (hx : ConvergentSequence x) :\n    ConvergentSequence (fun n : ℕ => |x n|)",
+      "natural_language_context": "The absolute value of a convergent real sequence is also convergent.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8300aa292be4aef5cf125209",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence",
+      "kind": "def",
+      "line": 290,
+      "original_header": "noncomputable def sqrtTwoNewtonSequence : RealSequence",
+      "natural_language_context": "Example 2.2.8: Starting from `x₁ = 2` and defining\n`x_{n+1} = x_n - (x_n^2 - 2) / (2 x_n)`, the recursion is well-defined because\neach term stays positive. The sequence is monotone decreasing and bounded\nbelow, so it converges; taking limits in the recurrence gives `x = √2`, so\nthe limit equals `√2`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8c835da0795378734612a1bc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence_pos",
+      "kind": "lemma",
+      "line": 297,
+      "original_header": "lemma sqrtTwoNewtonSequence_pos : ∀ n : ℕ, 0 < sqrtTwoNewtonSequence n",
+      "natural_language_context": "Every term of the Newton sequence for `√2` is positive, so the recurrence\nis well-defined.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5036f719c4bd406cfa90a4a3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence_sq_sub_two_nonneg",
+      "kind": "lemma",
+      "line": 335,
+      "original_header": "lemma sqrtTwoNewtonSequence_sq_sub_two_nonneg :\n    ∀ n : ℕ, 0 ≤ (sqrtTwoNewtonSequence n) ^ 2 - 2",
+      "natural_language_context": "For every `n`, `(x_n)^2 - 2` is nonnegative along the Newton sequence.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-05daf53d9a6aff93022b96c3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence_monotone",
+      "kind": "lemma",
+      "line": 386,
+      "original_header": "lemma sqrtTwoNewtonSequence_monotone :\n    MonotoneDecreasingSequence sqrtTwoNewtonSequence",
+      "natural_language_context": "The Newton sequence for `√2` is monotone decreasing.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-021fff9adc3a6144176857a1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence_tendsto",
+      "kind": "lemma",
+      "line": 412,
+      "original_header": "lemma sqrtTwoNewtonSequence_tendsto :\n    ConvergesTo sqrtTwoNewtonSequence (Real.sqrt 2)",
+      "natural_language_context": "The Newton sequence for `√2` converges to `√2`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23e0ca288a2697f3ebfae084",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "sqrtTwoNewtonSequence_converges",
+      "kind": "lemma",
+      "line": 566,
+      "original_header": "lemma sqrtTwoNewtonSequence_converges :\n    (∀ n : ℕ, 0 < sqrtTwoNewtonSequence n) ∧\n      MonotoneDecreasingSequence sqrtTwoNewtonSequence ∧\n        ConvergesTo sqrtTwoNewtonSequence (Real.sqrt 2)",
+      "natural_language_context": "The Newton sequence for `√2` stays positive, decreases monotonically, and\nconverges to `√2`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-229084338a4a98cd415981f7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence",
+      "kind": "def",
+      "line": 578,
+      "original_header": "def quadraticRecursiveSequence (x₁ : ℝ) : RealSequence",
+      "natural_language_context": "Example 2.2.9: For the recursion `x_{n+1} = x_n^2 + x_n`, starting at\n`x₁ = 1` yields an unbounded sequence and hence no limit, while starting at\n`x₁ = 0` gives the constant zero sequence whose limit is `0`. The long-term\nbehavior therefore depends on the initial value.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ff29a5cb01180ad728969fc8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence_one_lower_bound",
+      "kind": "lemma",
+      "line": 582,
+      "original_header": "lemma quadraticRecursiveSequence_one_lower_bound :\n    ∀ n : ℕ, quadraticRecursiveSequence 1 n ≥ (n : ℝ) + 1",
+      "natural_language_context": "Lower bound for the quadratic recursion started at `1`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6782a99bdbaf0965ebf0b7b5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence_unbounded",
+      "kind": "lemma",
+      "line": 609,
+      "original_header": "lemma quadraticRecursiveSequence_unbounded :\n    ¬ BoundedSequence (quadraticRecursiveSequence 1)",
+      "natural_language_context": "With initial value `1`, the quadratic recursion grows without bound.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e3007b02b33174af6db95413",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence_diverges",
+      "kind": "lemma",
+      "line": 629,
+      "original_header": "lemma quadraticRecursiveSequence_diverges :\n    ¬ ConvergentSequence (quadraticRecursiveSequence 1)",
+      "natural_language_context": "The quadratic recursion started at `1` does not converge.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f9deb29c3d81e352ff9518dc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence_zero_eq_zero",
+      "kind": "lemma",
+      "line": 637,
+      "original_header": "lemma quadraticRecursiveSequence_zero_eq_zero :\n    ∀ n : ℕ, quadraticRecursiveSequence 0 n = 0",
+      "natural_language_context": "The quadratic recursion started at `0` is identically zero.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0cbdfb817eec1abb58d59ea",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "quadraticRecursiveSequence_zero_converges",
+      "kind": "lemma",
+      "line": 651,
+      "original_header": "lemma quadraticRecursiveSequence_zero_converges :\n    ConvergesTo (quadraticRecursiveSequence 0) 0",
+      "natural_language_context": "Starting the quadratic recursion at `0` yields a sequence converging to\n`0`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7f2b1cb30023477eb727901",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "converges_of_abs_sub_le_converging_to_zero",
+      "kind": "lemma",
+      "line": 664,
+      "original_header": "lemma converges_of_abs_sub_le_converging_to_zero {x a : RealSequence} {x₀ : ℝ}\n    (ha : ConvergesTo a 0) (hbound : ∀ n : ℕ, |x n - x₀| ≤ a n) :\n    ConvergesTo x x₀",
+      "natural_language_context": "Proposition 2.2.10: If `x` is a real sequence and there exists `x₀ : ℝ`\nand a convergent sequence `a` with `lim_{n → ∞} a_n = 0` such that\n`|x_n - x₀| ≤ a_n` for every `n`, then `x` converges to `x₀`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-741fb21e77f272fc92bd38e9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "convergentSequence_of_abs_sub_le_converging_to_zero",
+      "kind": "lemma",
+      "line": 682,
+      "original_header": "lemma convergentSequence_of_abs_sub_le_converging_to_zero {x a : RealSequence}\n    {x₀ : ℝ} (ha : ConvergesTo a 0) (hbound : ∀ n : ℕ, |x n - x₀| ≤ a n) :\n    ConvergentSequence x",
+      "natural_language_context": "A sequence controlled by a convergent error term with vanishing limit is\nconvergent.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5f900074d5169b8de0e2fa77",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "pow_sequence_converges_or_unbounded",
+      "kind": "lemma",
+      "line": 690,
+      "original_header": "lemma pow_sequence_converges_or_unbounded {c : ℝ} (hc_pos : 0 < c) :\n    (c < 1 → ConvergesTo (fun n : ℕ => c ^ n) 0) ∧\n      (1 < c → ¬ BoundedSequence (fun n : ℕ => c ^ n))",
+      "natural_language_context": "Proposition 2.2.11: Let `c > 0`. (i) If `c < 1`, then `lim_{n → ∞} c^n = 0`.\n(ii) If `c > 1`, then the sequence `(c^n)` is unbounded.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-28498be1b91ba68093019b0d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "ratio_test_for_sequences",
+      "kind": "lemma",
+      "line": 724,
+      "original_header": "lemma ratio_test_for_sequences {x : RealSequence} {L : ℝ}\n    (hx_ne : ∀ n : ℕ, x n ≠ 0)\n    (hL : ConvergesTo (fun n : ℕ => |x (n + 1)| / |x n|) L) :\n    (L < 1 → ConvergesTo x 0) ∧ (1 < L → ¬ BoundedSequence x)",
+      "natural_language_context": "Lemma 2.2.12 (Ratio test for sequences): For a real sequence `x` with\nno zero terms, suppose the limit `L = lim_{n → ∞} |x_{n+1}| / |x_n|` exists.\n(i) If `L < 1`, then `x` converges to `0`. (ii) If `L > 1`, then `x` is\nunbounded and therefore diverges.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e28d65c6e35ace1e7a57619",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "pow_two_over_factorial_nonzero",
+      "kind": "lemma",
+      "line": 923,
+      "original_header": "lemma pow_two_over_factorial_nonzero :\n    ∀ n : ℕ, (2 : ℝ) ^ n / (Nat.factorial n) ≠ 0",
+      "natural_language_context": "Example 2.2.13: Applying the ratio test with\n`|x_{n+1}| / |x_n| = 2 / (n + 1)`, we obtain\n`lim_{n → ∞} (2^n / n!) = 0`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36a87f04b0554f94517b8ce9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "pow_two_over_factorial_ratio_limit",
+      "kind": "lemma",
+      "line": 931,
+      "original_header": "lemma pow_two_over_factorial_ratio_limit :\n    ConvergesTo\n      (fun n : ℕ =>\n        |(2 : ℝ) ^ (n + 1) / (Nat.factorial (n + 1))| /\n          |(2 : ℝ) ^ n / (Nat.factorial n)|) 0",
+      "natural_language_context": "",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-edfa7d14906ed458baeaa7b6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "pow_two_over_factorial_converges_to_zero",
+      "kind": "lemma",
+      "line": 987,
+      "original_header": "lemma pow_two_over_factorial_converges_to_zero :\n    ConvergesTo (fun n : ℕ => (2 : ℝ) ^ n / (Nat.factorial n)) 0",
+      "natural_language_context": "",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6751cc59c1e297611cb7b638",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "nth_root_sequence_converges_to_one",
+      "kind": "lemma",
+      "line": 1001,
+      "original_header": "lemma nth_root_sequence_converges_to_one :\n    ConvergesTo (fun n : ℕ => ((n + 1 : ℝ)).rpow (1 / (n + 1 : ℝ))) 1",
+      "natural_language_context": "Example 2.2.14: Using the ratio test on the sequence `(n / (1 + ε)^n)`,\nfor any `ε > 0` we get `n / (1 + ε)^n → 0`, which forces\n`1 ≤ n^(1/n) < 1 + ε` for large `n`. Hence `lim_{n → ∞} n^(1/n) = 1`.",
+      "source_sha256": "26a228e47980b5a063fcfb4d38809947bbc61ac3bce6af5cbc2e203588a691dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section01",
+        "Mathlib"
+      ]
+    }
+  ]
+}

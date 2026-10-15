@@ -1,0 +1,672 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+  "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+  "units": [
+    {
+      "item_key": "C-e6b99521f606857793dcdeee",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix",
+      "kind": "def",
+      "line": 10,
+      "original_header": "noncomputable def decimalPrefix (digits : ℕ → Fin 10) (n : ℕ) : ℝ",
+      "natural_language_context": "The partial sum `D n` of the decimal expansion determined by `digits`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e3b64a138e4163755066d9c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalBounds",
+      "kind": "def",
+      "line": 14,
+      "original_header": "def decimalBounds (digits : ℕ → Fin 10) (x : ℝ) : Prop",
+      "natural_language_context": "The decimal digits `digits` approximate `x` with the bounds `D n ≤ x ≤ D n + 1/10^n`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e04e15b598c9bfeffc9e4a62",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalBoundsStrict",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def decimalBoundsStrict (digits : ℕ → Fin 10) (x : ℝ) : Prop",
+      "natural_language_context": "The decimal digits `digits` approximate `x` with strict lower bounds `D n < x`\nand start with a leading `0` digit.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2cafe387d4ebcb7b0cc22544",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_succ",
+      "kind": "lemma",
+      "line": 24,
+      "original_header": "lemma decimalPrefix_succ (digits : ℕ → Fin 10) (n : ℕ) :\n    decimalPrefix digits (n + 1) =\n      decimalPrefix digits n + (digits (n + 1) : ℝ) / (10 : ℝ) ^ (n + 1)",
+      "natural_language_context": "Expanding one more digit in the decimal prefix.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "decimalPrefix_succ"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fae63bd792860c79f76b39a9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_nonneg",
+      "kind": "lemma",
+      "line": 30,
+      "original_header": "lemma decimalPrefix_nonneg (digits : ℕ → Fin 10) (n : ℕ) :\n    0 ≤ decimalPrefix digits n",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "decimalPrefix"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "decimalPrefix_nonneg"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6c92b025393ee2e602a11bdf",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_le_succ",
+      "kind": "lemma",
+      "line": 44,
+      "original_header": "lemma decimalPrefix_le_succ (digits : ℕ → Fin 10) (n : ℕ) :\n    decimalPrefix digits n ≤ decimalPrefix digits (n + 1)",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f9fbe6385abf0ef19bc7c778",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_monotone",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "lemma decimalPrefix_monotone (digits : ℕ → Fin 10) :\n    Monotone (decimalPrefix digits)",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-38aaa21d3d818279343a71e9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_tail_le",
+      "kind": "lemma",
+      "line": 70,
+      "original_header": "lemma decimalPrefix_tail_le (digits : ℕ → Fin 10) (n k : ℕ) :\n    decimalPrefix digits (n + k) ≤ decimalPrefix digits n + 1 / (10 : ℝ) ^ n",
+      "natural_language_context": "Bounding the tail of the decimal prefix by a geometric sum.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e0bd85c5c1b27caf3acbd32a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_le_one",
+      "kind": "lemma",
+      "line": 193,
+      "original_header": "lemma decimalPrefix_le_one (digits : ℕ → Fin 10) (n : ℕ) :\n    decimalPrefix digits n ≤ 1",
+      "natural_language_context": "Each decimal prefix is bounded above by `1`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b20345a7b4a598dc52812133",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalPrefix_le_prefix_add",
+      "kind": "lemma",
+      "line": 200,
+      "original_header": "lemma decimalPrefix_le_prefix_add (digits : ℕ → Fin 10) (n m : ℕ) :\n    decimalPrefix digits m ≤ decimalPrefix digits n + 1 / (10 : ℝ) ^ n",
+      "natural_language_context": "A global bound on any prefix in terms of the `n`-th prefix.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-700dc8f0f66e11edf23c73fb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "one_div_pow_ten_lt",
+      "kind": "lemma",
+      "line": 216,
+      "original_header": "lemma one_div_pow_ten_lt {ε : ℝ} (hε : 0 < ε) :\n    ∃ n : ℕ, 1 / (10 : ℝ) ^ n < ε",
+      "natural_language_context": "Powers `1/10^n` can be made arbitrarily small.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a2c3acb1fd611cdd5da801a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "exists_sup_decimalBounds",
+      "kind": "lemma",
+      "line": 229,
+      "original_header": "lemma exists_sup_decimalBounds (digits : ℕ → Fin 10) :\n    ∃ x ∈ Set.Icc (0 : ℝ) 1, decimalBounds digits x",
+      "natural_language_context": "Using the supremum of decimal prefixes gives an `x` satisfying the decimal bounds.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f4b5571ea04dce99197d3931",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalBounds_value_unique",
+      "kind": "lemma",
+      "line": 261,
+      "original_header": "lemma decimalBounds_value_unique (digits : ℕ → Fin 10) {x y : ℝ}\n    (hx : decimalBounds digits x) (hy : decimalBounds digits y) : x = y",
+      "natural_language_context": "The value determined by a given digit stream satisfying decimal bounds is unique.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83409927059d4060ac712714",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalBounds_strict_of_pos_digits",
+      "kind": "lemma",
+      "line": 277,
+      "original_header": "lemma decimalBounds_strict_of_pos_digits {digits : ℕ → Fin 10} {x : ℝ}\n    (hzero : digits 0 = 0) (hpos : ∀ n, 0 < (digits (n + 1) : ℝ))\n    (h : decimalBounds digits x) : decimalBoundsStrict digits x",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f9f1fdddb10f80293bcefe0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "diagonal_digits_value",
+      "kind": "lemma",
+      "line": 294,
+      "original_header": "lemma diagonal_digits_value (digits : ℕ → Fin 10)\n    (hzero : digits 0 = 0) (hpos : ∀ n, 0 < (digits (n + 1) : ℝ)) :\n    ∃! y : ℝ, y ∈ Set.Icc (0 : ℝ) 1 ∧ decimalBoundsStrict digits y",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c944bae7a3952a4760a43ed9",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "exists_digits_decimalBoundsStrict",
+      "kind": "lemma",
+      "line": 312,
+      "original_header": "lemma exists_digits_decimalBoundsStrict {x : ℝ} (hx : x ∈ Set.Ioc (0 : ℝ) 1) :\n    ∃ digits : ℕ → Fin 10, decimalBoundsStrict digits x",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-37f535beff4ac623ed3374bc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalBoundsStrict_digits_unique",
+      "kind": "lemma",
+      "line": 509,
+      "original_header": "lemma decimalBoundsStrict_digits_unique {x : ℝ} {digits₁ digits₂ : ℕ → Fin 10}\n    (h₁ : decimalBoundsStrict digits₁ x) (h₂ : decimalBoundsStrict digits₂ x) :\n    digits₁ = digits₂",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f3cabd218d95a28c877e3186",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimal_expansion_properties",
+      "kind": "theorem",
+      "line": 701,
+      "original_header": "theorem decimal_expansion_properties :\n    (∀ digits : ℕ → Fin 10, ∃! x : ℝ, x ∈ Set.Icc (0 : ℝ) 1 ∧ decimalBounds digits x) ∧\n      ∀ x : ℝ, x ∈ Set.Ioc (0 : ℝ) 1 →\n        (∃ digits : ℕ → Fin 10, decimalBounds digits x) ∧\n          ∃! digits : ℕ → Fin 10, decimalBoundsStrict digits x",
+      "natural_language_context": "Proposition 1.5.1.\n(i) Every infinite sequence of digits `0.d1d2d3…` represents a unique real number\n`x ∈ [0, 1]` such that `D n ≤ x ≤ D n + 1/10^n` for all `n ∈ ℕ`, where `D n` is\nthe partial sum of the first `n` digits.\n(ii) For every `x ∈ (0, 1]` there exists an infinite sequence of digits\nrepresenting `x`, and there is a unique representation satisfying\n`D n < x ≤ D n + 1/10^n` for all `n ∈ ℕ`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-489e8005eb1cb46d55455ff1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "diagonal_not_in_enumeration",
+      "kind": "lemma",
+      "line": 727,
+      "original_header": "lemma diagonal_not_in_enumeration (f : ℕ → Set.Ioc (0 : ℝ) 1) :\n    ∃ y ∈ Set.Ioc (0 : ℝ) 1, ∀ n : ℕ, y ≠ (f n : ℝ)",
+      "natural_language_context": "Diagonal number built from an enumeration of `(0, 1]` differs from every entry.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b94adf6b3fe244cb97b77016",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "cantor_uncountable_Ioc",
+      "kind": "theorem",
+      "line": 766,
+      "original_header": "theorem cantor_uncountable_Ioc :\n    ¬ Set.Countable (Set.Ioc (0 : ℝ) 1)",
+      "natural_language_context": "Theorem 1.5.2 (Cantor): The set `(0, 1]` is uncountable.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68382f687dc7742dc90b5af5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "rational_decimal_digits_eventually_periodic",
+      "kind": "theorem",
+      "line": 782,
+      "original_header": "theorem rational_decimal_digits_eventually_periodic\n    (x : ℚ) (digits : ℕ → Fin 10) (_hx : (x : ℝ) ∈ Set.Ioc (0 : ℝ) 1)\n    (hx_digits : decimalBounds digits (x : ℝ)) :\n    ∃ N P : ℕ, 0 < N ∧ 0 < P ∧ ∀ {n}, N ≤ n → digits n = digits (n + P)",
+      "natural_language_context": "Proposition 1.5.3: If a rational number `x ∈ (0, 1]` has decimal expansion\n`0.d₁d₂d₃…`, then its digits eventually repeat, i.e., there exist positive\nintegers `N` and `P` such that `dₙ = dₙ₊ₚ` for all `n ≥ N`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b310f15fec6eebc58860c829",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "Nat.triangle",
+      "kind": "def",
+      "line": 1197,
+      "original_header": "def Nat.triangle : ℕ → ℕ\n  | 0 => 0\n  | n + 1 => Nat.triangle n + (n + 1)",
+      "natural_language_context": "Triangular numbers: `triangle n = 1 + 2 + … + n`.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-59c61e3332562fdebb6b7090",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "Nat.triangle_zero",
+      "kind": "lemma",
+      "line": 1201,
+      "original_header": "@[simp] lemma Nat.triangle_zero : Nat.triangle 0 = 0",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3acbfb483bbfc57a38b15c06",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "Nat.triangle_succ'",
+      "kind": "lemma",
+      "line": 1202,
+      "original_header": "lemma Nat.triangle_succ' (n : ℕ) :\n    Nat.triangle (n + 1) = Nat.triangle n + (n + 1)",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-95185824f94997c51e7c235c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "digitsInc",
+      "kind": "def",
+      "line": 1206,
+      "original_header": "noncomputable def digitsInc : ℕ → Fin 10",
+      "natural_language_context": "Digits for Example 1.5.4: `1` at triangular indices and `0` otherwise.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dd5b70dde6a9a4d66b4bb0e3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "digitsInc_triangle",
+      "kind": "lemma",
+      "line": 1211,
+      "original_header": "lemma digitsInc_triangle (k : ℕ) : digitsInc (Nat.triangle (k + 1)) = 1",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c66b18078fd02894c16e5782",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "digitsInc_zero",
+      "kind": "lemma",
+      "line": 1219,
+      "original_header": "lemma digitsInc_zero {n : ℕ} (h : ¬ ∃ k, n = Nat.triangle (k + 1)) :\n    digitsInc n = 0",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed6de1deaa0d583b5dbb4496",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "digitsInc_le_one",
+      "kind": "lemma",
+      "line": 1224,
+      "original_header": "lemma digitsInc_le_one (n : ℕ) : (digitsInc n : ℝ) ≤ 1",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0d1e23397d53858af3a37638",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "triangle_strictMono",
+      "kind": "lemma",
+      "line": 1228,
+      "original_header": "lemma triangle_strictMono : StrictMono Nat.triangle",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f092b5d9e55c9c012f42c1c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "le_triangle_succ",
+      "kind": "lemma",
+      "line": 1236,
+      "original_header": "lemma le_triangle_succ (k : ℕ) : k ≤ Nat.triangle (k + 1)",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ddf22d56a32271e2831d742b",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "digitsInc_nonperiodic_gap",
+      "kind": "lemma",
+      "line": 1244,
+      "original_header": "lemma digitsInc_nonperiodic_gap :\n    ∀ N P, 0 < P → ∃ n ≥ N, digitsInc n = 1 ∧ digitsInc (n + P) = 0",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-49430f630a9d48a8567c388d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalWithIncreasingZeroBlocks",
+      "kind": "def",
+      "line": 1296,
+      "original_header": "noncomputable def decimalWithIncreasingZeroBlocks : ℝ",
+      "natural_language_context": "Example 1.5.4: The real number with decimal expansion `0.101001000100001…`,\nwhose `1`s occur at the positions `1, 3, 6, 10, …` (each separated by an\nincreasing block of zeros), is irrational.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b7a09a2279281df4322a2d1f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "decimalWithIncreasingZeroBlocks_bounds",
+      "kind": "lemma",
+      "line": 1299,
+      "original_header": "lemma decimalWithIncreasingZeroBlocks_bounds :\n    decimalBoundsStrict digitsInc decimalWithIncreasingZeroBlocks",
+      "natural_language_context": "",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5a4f40d476170f9b3a56f2e4",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap01/section05.lean",
+      "chapter": "Chap01",
+      "source_name": "irrational_decimalWithIncreasingZeroBlocks",
+      "kind": "theorem",
+      "line": 1470,
+      "original_header": "theorem irrational_decimalWithIncreasingZeroBlocks :\n    Irrational decimalWithIncreasingZeroBlocks",
+      "natural_language_context": "The number `decimalWithIncreasingZeroBlocks` from Example 1.5.4 is irrational.",
+      "source_sha256": "eca2d373b68c6240bee73ac876b885fa22e397bb8cc72b18c8003c3f2103de41",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

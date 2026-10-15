@@ -1,0 +1,506 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+  "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+  "units": [
+    {
+      "item_key": "C-34df15c03c9926412759ecc9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "IsContraction",
+      "kind": "def",
+      "line": 7,
+      "original_header": "def IsContraction {X : Type*} [MetricSpace X] (f : X → X) : Prop",
+      "natural_language_context": "A self-map `f : X → X` is a contraction if it is 1-Lipschitz.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2d41eb4203940b57f34a60ce",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "IsStrictContraction",
+      "kind": "def",
+      "line": 11,
+      "original_header": "def IsStrictContraction {X : Type*} [MetricSpace X] (f : X → X) : Prop",
+      "natural_language_context": "A self-map `f : X → X` is a strict contraction if it has a contraction constant `c` with `0 < c < 1`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8bba24af9776c6e2f1b1c50b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "IsContractionConstant",
+      "kind": "def",
+      "line": 15,
+      "original_header": "def IsContractionConstant {X : Type*} [MetricSpace X] (f : X → X) (c : ℝ) : Prop",
+      "natural_language_context": "A real number `c` is a contraction constant of `f` if `0 < c < 1` and `dist (f x) (f y) ≤ c * dist x y` for all `x,y`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-61b1ad1e241b560c7e2d595c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "definition_6_13",
+      "kind": "theorem",
+      "line": 22,
+      "original_header": "theorem definition_6_13\n    {X : Type*} [MetricSpace X] (f : X → X) :\n    (IsContraction f ↔ ∀ x y : X, dist (f x) (f y) ≤ dist x y) ∧\n      (IsStrictContraction f ↔ ∃ c : ℝ, IsContractionConstant f c)",
+      "natural_language_context": "Definition 6.13 (Contraction and strict contraction):\n(i) `f` is a contraction iff `dist (f x) (f y) ≤ dist x y` for all `x,y`.\n(ii) `f` is a strict contraction iff there exists `c` with `0 < c < 1` such that\n`dist (f x) (f y) ≤ c * dist x y` for all `x,y`; such a `c` is a contraction constant.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "IsContraction",
+          "owner_file": "ReasLib/Analysis/MetricSpace/Contraction.lean",
+          "source_name": "IsContraction"
+        },
+        {
+          "action": "reuse_existing",
+          "final_name": "IsStrictContraction",
+          "owner_file": "ReasLib/Analysis/MetricSpace/Contraction.lean",
+          "source_name": "IsStrictContraction"
+        },
+        {
+          "action": "reuse_existing",
+          "final_name": "IsContractionConstant",
+          "owner_file": "ReasLib/Analysis/MetricSpace/Contraction.lean",
+          "source_name": "IsContractionConstant"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "definition_6_13"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-46f7bd74ff5e648aabf711bb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "deriv_bound_one_on_interval_implies_nonexpanding",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "theorem deriv_bound_one_on_interval_implies_nonexpanding\n    {a b : ℝ} (f : ℝ → ℝ)\n    (hmaps : Set.MapsTo f (Set.Icc a b) (Set.Icc a b))\n    (hcont : ContinuousOn f (Set.Icc a b))\n    (hdiff : DifferentiableOn ℝ f (Set.Ioo a b))\n    (hderiv : ∀ x ∈ Set.Ioo a b, |deriv f x| ≤ (1 : ℝ)) :\n    (∀ x ∈ Set.Icc a b, ∀ y ∈ Set.Icc a b, |f x - f y| ≤ |x - y|) ∧\n      IsContraction (Set.MapsTo.restrict f (Set.Icc a b) (Set.Icc a b) hmaps)",
+      "natural_language_context": "Proposition 6.13(1): if `f : [a,b] → [a,b]` is continuous on `[a,b]`,\ndifferentiable on `(a,b)`, and `|f'| ≤ 1` on `(a,b)`, then\n`|f(x) - f(y)| ≤ |x - y|` for all `x,y ∈ [a,b]`;\nin particular, the induced self-map of `[a,b]` is a non-expanding contraction.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-45d126593de99d1550ff521c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "contraction_on_interval_implies_deriv_bound_one",
+      "kind": "theorem",
+      "line": 102,
+      "original_header": "theorem contraction_on_interval_implies_deriv_bound_one\n    {a b : ℝ} (f : ℝ → ℝ)\n    (hdiff : DifferentiableOn ℝ f (Set.Icc a b))\n    (hcontract : ∀ x ∈ Set.Icc a b, ∀ y ∈ Set.Icc a b, |f x - f y| ≤ |x - y|) :\n    ∀ x ∈ Set.Icc a b, |derivWithin f (Set.Icc a b) x| ≤ (1 : ℝ)",
+      "natural_language_context": "Proposition 6.14: Let `f : [a,b] → ℝ` be differentiable and assume\n`|f x - f y| ≤ |x - y|` for all `x,y ∈ [a,b]`. Then the derivative of `f`\nwithin `[a,b]` satisfies `|f'(x)| ≤ 1` for all `x ∈ [a,b]`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3f58205e79f402c97a0dff54",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_15_unpack_nonneg_bound",
+      "kind": "lemma",
+      "line": 181,
+      "original_header": "lemma helperForProposition_6_15_unpack_nonneg_bound\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hcontract : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    ∃ c : ℝ, 0 ≤ c ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y",
+      "natural_language_context": "Helper for Proposition 6.15: from a contraction witness with `0 ≤ c < 1`,\nextract the nonnegativity and distance bound needed for Lipschitz control.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a5829d0471534eaa390fad6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_15_lipschitzWith_of_real_contraction_bound",
+      "kind": "lemma",
+      "line": 190,
+      "original_header": "lemma helperForProposition_6_15_lipschitzWith_of_real_contraction_bound\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hbound : ∃ c : ℝ, 0 ≤ c ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    ∃ K : NNReal, LipschitzWith K f",
+      "natural_language_context": "Helper for Proposition 6.15: convert a real-valued contraction estimate with\n`c ≥ 0` into an `NNReal`-valued `LipschitzWith` bound.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2d298b7e5cce2c58a0eb4a5a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_15_continuous_of_exists_lipschitzWith",
+      "kind": "lemma",
+      "line": 202,
+      "original_header": "lemma helperForProposition_6_15_continuous_of_exists_lipschitzWith\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hlip : ∃ K : NNReal, LipschitzWith K f) :\n    Continuous f",
+      "natural_language_context": "Helper for Proposition 6.15: any map with an `NNReal` Lipschitz bound is continuous.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed1a45f918851bd100dc9b4d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "contraction_has_lipschitz_and_continuous",
+      "kind": "theorem",
+      "line": 212,
+      "original_header": "theorem contraction_has_lipschitz_and_continuous\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hcontract : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    (∃ K : NNReal, LipschitzWith K f) ∧ Continuous f",
+      "natural_language_context": "Proposition 6.15: If `f : X → X` on a metric space satisfies\n`dist (f x) (f y) ≤ c * dist x y` for some `c ∈ [0,1)` and all `x,y`,\nthen `f` is Lipschitz and therefore continuous on `X`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-669b6131a5016656bfbbf2f9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "IsFixedPoint",
+      "kind": "def",
+      "line": 227,
+      "original_header": "def IsFixedPoint {X : Type*} (f : X → X) (x : X) : Prop",
+      "natural_language_context": "Definition 6.14 (Fixed point): Let X be a set and let f : X → X be a map.\nAn element x ∈ X is a fixed point of f if f x = x.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b16a7240a95ad4eac9208d82",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_7_contractingWith_of_nonneg_constant",
+      "kind": "lemma",
+      "line": 232,
+      "original_header": "lemma helperForTheorem_6_7_contractingWith_of_nonneg_constant\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hstrict : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    ∃ K : NNReal, ContractingWith K f",
+      "natural_language_context": "Helper for Theorem 6.7: convert a real-valued contraction bound with\n`0 ≤ c < 1` into `ContractingWith` with an `NNReal` constant.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-906950cf03dd0c57e3fa0168",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_7_fixedPoint_eq_of_contractingWith",
+      "kind": "lemma",
+      "line": 247,
+      "original_header": "lemma helperForTheorem_6_7_fixedPoint_eq_of_contractingWith\n    {X : Type*} [MetricSpace X] {f : X → X} {K : NNReal}\n    (hfK : ContractingWith K f) {x y : X}\n    (hx : IsFixedPoint f x) (hy : IsFixedPoint f y) :\n    x = y",
+      "natural_language_context": "Helper for Theorem 6.7: fixed points of a `ContractingWith` map are unique.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f9733a70daddd8aa4151475",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_7_existsUnique_fixedPoint_of_contractingWith",
+      "kind": "lemma",
+      "line": 258,
+      "original_header": "lemma helperForTheorem_6_7_existsUnique_fixedPoint_of_contractingWith\n    {X : Type*} [MetricSpace X] [Nonempty X] [CompleteSpace X]\n    {f : X → X} {K : NNReal} (hfK : ContractingWith K f) :\n    ∃! x : X, IsFixedPoint f x",
+      "natural_language_context": "Helper for Theorem 6.7: in a nonempty complete metric space, a\n`ContractingWith` map has a unique fixed point.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0d3e44bb0cd73dd227b1ace0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "contraction_mapping_theorem_6_7",
+      "kind": "theorem",
+      "line": 273,
+      "original_header": "theorem contraction_mapping_theorem_6_7\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hstrict : ∃ c : ℝ, 0 ≤ c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    (∀ x y : X, IsFixedPoint f x → IsFixedPoint f y → x = y) ∧\n      (Nonempty X → CompleteSpace X → ∃! x : X, IsFixedPoint f x)",
+      "natural_language_context": "Theorem 6.7 (Contraction mapping theorem): Let `(X,d)` be a metric space and\n`f : X → X` satisfy `dist (f x) (f y) ≤ c * dist x y` for some `c ∈ [0,1)` and all\n`x,y`. Then `f` has at most one fixed point. If, in addition, `X` is nonempty and\ncomplete, then `f` has exactly one fixed point.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b68afc589be18f9a141b53ba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_16_dist_le_eps_add_c_mul_dist",
+      "kind": "lemma",
+      "line": 289,
+      "original_header": "lemma helperForProposition_6_16_dist_le_eps_add_c_mul_dist\n    {X : Type*} [MetricSpace X]\n    (f g : X → X) (c : ℝ) (x0 y0 : X) (ε : ℝ)\n    (hf : IsContractionConstant f c)\n    (hx0 : IsFixedPoint f x0)\n    (hy0 : IsFixedPoint g y0)\n    (hclose : ∀ x : X, dist (f x) (g x) ≤ ε) :\n    dist x0 y0 ≤ ε + c * dist x0 y0",
+      "natural_language_context": "Helper for Proposition 6.16: the `f`-centered triangle inequality and contraction\nbound imply `dist x0 y0 ≤ ε + c * dist x0 y0`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-058e01272d13f0775028db6d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_16_dist_le_eps_add_cprime_mul_dist",
+      "kind": "lemma",
+      "line": 316,
+      "original_header": "lemma helperForProposition_6_16_dist_le_eps_add_cprime_mul_dist\n    {X : Type*} [MetricSpace X]\n    (f g : X → X) (c' : ℝ) (x0 y0 : X) (ε : ℝ)\n    (hg : IsContractionConstant g c')\n    (hx0 : IsFixedPoint f x0)\n    (hy0 : IsFixedPoint g y0)\n    (hclose : ∀ x : X, dist (f x) (g x) ≤ ε) :\n    dist x0 y0 ≤ ε + c' * dist x0 y0",
+      "natural_language_context": "Helper for Proposition 6.16: the `g`-centered triangle inequality and contraction\nbound imply `dist x0 y0 ≤ ε + c' * dist x0 y0`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-971a9752c4c934da78887fc0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_16_le_div_one_sub_of_le_add_mul",
+      "kind": "lemma",
+      "line": 342,
+      "original_header": "lemma helperForProposition_6_16_le_div_one_sub_of_le_add_mul\n    (d ε a : ℝ) (ha1 : a < 1) (hd : d ≤ ε + a * d) :\n    d ≤ ε / (1 - a)",
+      "natural_language_context": "Helper for Proposition 6.16: from `d ≤ ε + a*d` with `a < 1`, one gets\n`d ≤ ε / (1 - a)`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ea0dc6a8915ae87ea1e6b150",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_16_min_case_finish",
+      "kind": "lemma",
+      "line": 352,
+      "original_header": "lemma helperForProposition_6_16_min_case_finish\n    (d ε c c' : ℝ)\n    (h1 : d ≤ ε / (1 - c))\n    (h2 : d ≤ ε / (1 - c')) :\n    d ≤ ε / (1 - min c c')",
+      "natural_language_context": "Helper for Proposition 6.16: combine the `c`- and `c'`-division bounds into\nthe denominator `1 - min c c'` by a case split on `c ≤ c'`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-05f1786c164903d0a7f3efb6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "fixed_point_distance_le_of_uniformly_close_strict_contractions",
+      "kind": "theorem",
+      "line": 367,
+      "original_header": "theorem fixed_point_distance_le_of_uniformly_close_strict_contractions\n    {X : Type*} [MetricSpace X] [CompleteSpace X]\n    (f g : X → X) (c c' : ℝ) (x0 y0 : X) (ε : ℝ)\n    (hf : IsContractionConstant f c)\n    (hg : IsContractionConstant g c')\n    (hx0 : IsFixedPoint f x0)\n    (hy0 : IsFixedPoint g y0)\n    (hε : 0 < ε)\n    (hclose : ∀ x : X, dist (f x) (g x) ≤ ε) :\n    dist x0 y0 ≤ ε / (1 - min c c')",
+      "natural_language_context": "Proposition 6.16: Let `(X,d)` be a complete metric space, and let `f,g : X → X`\nbe strict contractions with contraction constants `c,c' ∈ (0,1)`, respectively.\nIf `x₀` and `y₀` are fixed points of `f` and `g`, and there exists `ε > 0` such that\n`dist (f x) (g x) ≤ ε` for all `x`, then\n`dist x₀ y₀ ≤ ε / (1 - min c c')`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0471323b8346b56223a17c56",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_6_contractingWith_of_real_constant",
+      "kind": "lemma",
+      "line": 396,
+      "original_header": "lemma helperForTheorem_6_6_contractingWith_of_real_constant\n    {X : Type*} [MetricSpace X] (f : X → X)\n    (hcontract : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    ∃ K : NNReal, ContractingWith K f",
+      "natural_language_context": "Helper for Theorem 6.6: turn the real-valued contraction hypothesis into\n`ContractingWith` with an `NNReal` constant.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e179850d5ecbb294bf3cb66e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_6_isFixedPoint_iff_isFixedPt",
+      "kind": "lemma",
+      "line": 412,
+      "original_header": "lemma helperForTheorem_6_6_isFixedPoint_iff_isFixedPt\n    {X : Type*} (f : X → X) (x : X) :\n    IsFixedPoint f x ↔ Function.IsFixedPt f x",
+      "natural_language_context": "Helper for Theorem 6.6: the local fixed-point predicate agrees with mathlib's\n`IsFixedPt`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6c6be7b7d47548442b1cfdaf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_6_unique_at_mathlib_fixedPoint",
+      "kind": "lemma",
+      "line": 419,
+      "original_header": "lemma helperForTheorem_6_6_unique_at_mathlib_fixedPoint\n    {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]\n    {f : X → X} {K : NNReal} (hfK : ContractingWith K f) :\n    ∀ y : X, IsFixedPoint f y → y = ContractingWith.fixedPoint f hfK",
+      "natural_language_context": "Helper for Theorem 6.6: uniqueness stated using\n`ContractingWith.fixedPoint`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68d4310897bbbbdce0e3326a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForTheorem_6_6_tendsto_nat_iterate_fixedPoint",
+      "kind": "lemma",
+      "line": 429,
+      "original_header": "lemma helperForTheorem_6_6_tendsto_nat_iterate_fixedPoint\n    {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]\n    {f : X → X} {K : NNReal} (hfK : ContractingWith K f) :\n    ∀ x0 : X,\n      Filter.Tendsto (fun n : ℕ => Nat.iterate f n x0) Filter.atTop\n        (nhds (ContractingWith.fixedPoint f hfK))",
+      "natural_language_context": "Helper for Theorem 6.6: iterates `Nat.iterate f n x₀` converge to the\n`ContractingWith.fixedPoint`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26e076654f5ed98e601a1ddd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+      "chapter": "Chap06",
+      "source_name": "banach_fixed_point_theorem",
+      "kind": "theorem",
+      "line": 442,
+      "original_header": "theorem banach_fixed_point_theorem\n    {X : Type*} [MetricSpace X] [CompleteSpace X] [Nonempty X]\n    (f : X → X)\n    (hcontract : ∃ c : ℝ, 0 < c ∧ c < 1 ∧ ∀ x y : X, dist (f x) (f y) ≤ c * dist x y) :\n    ∃ xstar : X,\n      IsFixedPoint f xstar ∧\n        (∀ y : X, IsFixedPoint f y → y = xstar) ∧\n          ∀ x0 : X,\n            Filter.Tendsto (fun n : ℕ => Nat.iterate f n x0) Filter.atTop (nhds xstar)",
+      "natural_language_context": "Theorem 6.6 (Banach fixed-point theorem): If `X` is a nonempty complete metric\nspace and `f : X → X` is a contraction with constant `c` satisfying `0 < c < 1`, then\n`f` has a unique fixed point `x*`; moreover, for every initial point `x₀`, the iterates\n`x_{n+1} = f(x_n)` converge to `x*`.",
+      "source_sha256": "567c4eb9af37d08cd62be11c0115deebce1c76c20009197d6544d197e6dffa36",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

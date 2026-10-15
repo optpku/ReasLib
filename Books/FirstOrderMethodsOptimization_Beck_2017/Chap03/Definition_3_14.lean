@@ -1,10 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Normed.Field.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open scoped BigOperators
 
-section
+@[expose] public section
 
 variable {m : ℕ} {α : Type*}
 variable [PseudoMetricSpace α]
@@ -18,7 +20,7 @@ the weighted finite sum of the distances from `x` to the sites. In the Euclidean
 this is the textbook formula `x ↦ ∑ i, ω i * ‖x - a i‖`. The textbook assumes positive weights;
 positivity is imposed only in later results, since it does not affect the function definition
 itself. -/
-def fermatWeberObjective
+public def fermatWeberObjective
     (ω : Fin m → ℝ) (a : Fin m → α) :
     α → ℝ :=
   fun x ↦ ∑ i, ω i * dist x (a i)
@@ -26,7 +28,7 @@ def fermatWeberObjective
 -- Proof sketch: unfold `fermatWeberObjective`; the statement is exactly its defining formula.
 /-- Evaluating the Fermat-Weber objective at `x` gives the weighted sum of the distances from `x`
 to the sites `a i`. -/
-@[simp] theorem fermatWeberObjective_apply
+@[simp] public theorem fermatWeberObjective_apply
     (ω : Fin m → ℝ) (a : Fin m → α) (x : α) :
     fermatWeberObjective ω a x = ∑ i, ω i * dist x (a i) :=
   rfl
@@ -39,7 +41,7 @@ variable {E : Type*} [SeminormedAddCommGroup E]
 -- `dist_eq_norm`.
 /-- In a seminormed additive commutative group, the Fermat-Weber objective is the weighted sum of
 the norms `‖x - a i‖`. This is the Euclidean textbook formula specialized to the ambient norm. -/
-@[simp] theorem fermatWeberObjective_apply_eq_sum_norm
+@[simp] public theorem fermatWeberObjective_apply_eq_sum_norm
     (ω : Fin m → ℝ) (a : Fin m → E) (x : E) :
     fermatWeberObjective ω a x = ∑ i, ω i * ‖x - a i‖ := by
   simp [fermatWeberObjective, dist_eq_norm]
@@ -52,7 +54,7 @@ section Real
 -- the constant unit weights.
 /-- On the real line with unit weights, the Fermat-Weber objective is the textbook absolute-
 deviation sum `x ↦ ∑ i, |x - a_i|`. -/
-@[simp] theorem fermatWeberObjective_one_apply_eq_sum_abs
+@[simp] public theorem fermatWeberObjective_one_apply_eq_sum_abs
     (a : Fin m → ℝ) (x : ℝ) :
     fermatWeberObjective (fun _ : Fin m ↦ (1 : ℝ)) a x = ∑ i, |x - a i| := by
   simpa using

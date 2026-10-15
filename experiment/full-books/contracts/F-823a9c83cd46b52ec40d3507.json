@@ -1,0 +1,590 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+  "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+  "units": [
+    {
+      "item_key": "C-23d7867129e2f89b0bd36b05",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "IsPeriodicWithPeriod",
+      "kind": "def",
+      "line": 8,
+      "original_header": "def IsPeriodicWithPeriod (L : ℝ) (f : ℝ → ℂ) : Prop",
+      "natural_language_context": "Definition 5.1.1: Let L > 0. A function f : ℝ → ℂ is periodic with period L\nif for every x : ℝ, one has f (x + L) = f x.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-912d9243ac54d7b0462a1187",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "IsZPeriodic",
+      "kind": "def",
+      "line": 14,
+      "original_header": "def IsZPeriodic (f : ℝ → ℂ) : Prop",
+      "natural_language_context": "Definition 5.1.2 (ℤ-periodic and Lℤ-periodic):\nA function `f : ℝ → ℂ` is ℤ-periodic iff it is `1`-periodic, i.e.\n`f (x + 1) = f x` for all `x : ℝ`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-22bcd1ab7ac996cfa2f8fbf2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "IsLZPeriodic",
+      "kind": "abbrev",
+      "line": 18,
+      "original_header": "abbrev IsLZPeriodic (L : ℝ) (f : ℝ → ℂ) : Prop",
+      "natural_language_context": "A function is Lℤ-periodic when it is periodic with positive period `L`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6bf0893626d5b26e121204ae",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "integerPart",
+      "kind": "def",
+      "line": 23,
+      "original_header": "noncomputable def integerPart (x : ℝ) : ℤ",
+      "natural_language_context": "Definition 5.1.3 (Integer part and fractional part): for `x : ℝ`, `[x]` is the unique\ninteger `k : ℤ` such that `k ≤ x < k + 1`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3adc08787903bc81dfbb86b5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "fractionalPart",
+      "kind": "def",
+      "line": 27,
+      "original_header": "noncomputable def fractionalPart (x : ℝ) : ℝ",
+      "natural_language_context": "The fractional part of `x : ℝ`, defined by `{x} = x - [x]`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1412e9ca00c280d3c27bb83d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExample_5_1_2_realToComplex_periodic",
+      "kind": "lemma",
+      "line": 32,
+      "original_header": "lemma helperForExample_5_1_2_realToComplex_periodic\n    {g : ℝ → ℝ} {T : ℝ} (hg : Function.Periodic g T) :\n    Function.Periodic (fun x : ℝ => (g x : ℂ)) T",
+      "natural_language_context": "Helper for Example 5.1.2: periodicity is preserved when viewing a real-valued periodic function\nas complex-valued via coercion.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "Function.Periodic.comp",
+          "owner_file": null,
+          "source_name": "helperForExample_5_1_2_realToComplex_periodic"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ebdb6cb2cc9211ee90344fe5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExample_5_1_2_base_periodic_trig_exp",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "lemma helperForExample_5_1_2_base_periodic_trig_exp :\n    Function.Periodic (fun x : ℝ => (Real.sin x : ℂ)) (2 * Real.pi) ∧\n    Function.Periodic (fun x : ℝ => (Real.cos x : ℂ)) (2 * Real.pi) ∧\n    Function.Periodic (fun x : ℝ => Complex.exp (x * Complex.I)) (2 * Real.pi)",
+      "natural_language_context": "Helper for Example 5.1.2: base `2π`-periodicity for `sin`, `cos`, and `x ↦ exp(ix)` in the\n`ℝ → ℂ` setting.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForExample_5_1_2_base_periodic_trig_exp"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-be06b8a717655623758df4cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExample_5_1_2_periodic_mul_int_right",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "lemma helperForExample_5_1_2_periodic_mul_int_right\n    {f : ℝ → ℂ} {L : ℝ} (hf : Function.Periodic f L) :\n    ∀ k : ℤ, Function.Periodic f (L * (k : ℝ))",
+      "natural_language_context": "Helper for Example 5.1.2: if `f` is `L`-periodic, then it is periodic with period `Lk` for\nevery integer `k`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eb717011a71a57b8e4b9a365",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExample_5_1_2_identity_not_periodic_with_positive_period",
+      "kind": "lemma",
+      "line": 62,
+      "original_header": "lemma helperForExample_5_1_2_identity_not_periodic_with_positive_period :\n    ¬ ∃ L : ℝ, IsPeriodicWithPeriod L (fun x : ℝ => (x : ℂ))",
+      "natural_language_context": "Helper for Example 5.1.2: the identity map `x ↦ x` (viewed as `ℝ → ℂ`) is not periodic with\nany positive period.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c334b478175ffddb4e765b3e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExample_5_1_2_constant_one_isPeriodicWithPeriod",
+      "kind": "lemma",
+      "line": 72,
+      "original_header": "lemma helperForExample_5_1_2_constant_one_isPeriodicWithPeriod\n    (L : ℝ) (hL : 0 < L) : IsPeriodicWithPeriod L (fun _ : ℝ => (1 : ℂ))",
+      "natural_language_context": "Helper for Example 5.1.2: the constant function `1` is periodic with every positive period.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4081136c3ffe75caa4dab6d5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "periodicity_examples_basic",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem periodicity_examples_basic :\n    IsPeriodicWithPeriod (2 * Real.pi) (fun x : ℝ => (Real.sin x : ℂ)) ∧\n    IsPeriodicWithPeriod (2 * Real.pi) (fun x : ℝ => (Real.cos x : ℂ)) ∧\n    IsPeriodicWithPeriod (2 * Real.pi) (fun x : ℝ => Complex.exp (x * Complex.I)) ∧\n    (∀ k : ℤ, Function.Periodic (fun x : ℝ => (Real.sin x : ℂ)) ((2 * Real.pi) * (k : ℝ))) ∧\n    (∀ k : ℤ, Function.Periodic (fun x : ℝ => (Real.cos x : ℂ)) ((2 * Real.pi) * (k : ℝ))) ∧\n    (∀ k : ℤ, Function.Periodic (fun x : ℝ => Complex.exp (x * Complex.I)) ((2 * Real.pi) * (k : ℝ))) ∧\n    (¬ ∃ L : ℝ, IsPeriodicWithPeriod L (fun x : ℝ => (x : ℂ))) ∧\n    (∀ L : ℝ, 0 < L → IsPeriodicWithPeriod L (fun _ : ℝ => (1 : ℂ)))",
+      "natural_language_context": "Example 5.1.2: sin x, cos x, and exp(ix) are 2π-periodic, hence periodic with period 2πk for\nevery integer k; the identity function is not periodic with positive period, while the constant\nfunction 1 is L-periodic for every L > 0.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dae613c57a2ea44eae1cb592",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForCorollary_5_1_1_intShift_ofPeriodic",
+      "kind": "lemma",
+      "line": 114,
+      "original_header": "lemma helperForCorollary_5_1_1_intShift_ofPeriodic\n    {L : ℝ} {f : ℝ → ℂ} (hLper : Function.Periodic f L) :\n    ∀ x : ℝ, ∀ k : ℤ, f (x + (k : ℝ) * L) = f x",
+      "natural_language_context": "Helper for Corollary 5.1.1: integer multiples of a period are also periods.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-956580e4372cbdff4ec709b3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForCorollary_5_1_1_intShift_ofIsPeriodicWithPeriod",
+      "kind": "lemma",
+      "line": 123,
+      "original_header": "lemma helperForCorollary_5_1_1_intShift_ofIsPeriodicWithPeriod\n    {L : ℝ} {f : ℝ → ℂ} (hIsPer : IsPeriodicWithPeriod L f) :\n    ∀ x : ℝ, ∀ k : ℤ, f (x + (k : ℝ) * L) = f x",
+      "natural_language_context": "Helper for Corollary 5.1.1: `IsPeriodicWithPeriod` implies integer-shift invariance by `L`.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d9ebba49056332c2f008489",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForCorollary_5_1_1_unitPeriodSpecialization",
+      "kind": "lemma",
+      "line": 130,
+      "original_header": "lemma helperForCorollary_5_1_1_unitPeriodSpecialization\n    {f : ℝ → ℂ} (hIsPer1 : IsPeriodicWithPeriod 1 f) :\n    ∀ x : ℝ, ∀ k : ℤ, f (x + (k : ℝ)) = f x",
+      "natural_language_context": "Helper for Corollary 5.1.1: specialization to unit period gives `k`-shift invariance.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-820015180498f0b54646c82d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "periodic_integer_shift_invariance",
+      "kind": "theorem",
+      "line": 139,
+      "original_header": "theorem periodic_integer_shift_invariance :\n    (∀ {L : ℝ} {f : ℝ → ℂ}, IsPeriodicWithPeriod L f →\n      ∀ x : ℝ, ∀ k : ℤ, f (x + (k : ℝ) * L) = f x) ∧\n    (∀ {f : ℝ → ℂ}, IsPeriodicWithPeriod 1 f →\n      ∀ x : ℝ, ∀ k : ℤ, f (x + (k : ℝ)) = f x)",
+      "natural_language_context": "Corollary 5.1.1 (kL-shift invariance): If f : ℝ → ℂ is L-periodic, then\nf (x + kL) = f x for all x : ℝ and k : ℤ. In particular, if f is 1-periodic,\nthen f (x + k) = f x for all k : ℤ.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67edff77779fbb7d9342d3fb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "squareWave",
+      "kind": "def",
+      "line": 152,
+      "original_header": "noncomputable def squareWave : ℝ → ℂ",
+      "natural_language_context": "The square-wave function on `ℝ`, defined by its fractional part: value `1` on the first\nhalf of each unit interval and `0` on the second half.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0b87de5a610c919391c5729",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "zPeriodic_trig_modes_and_squareWave",
+      "kind": "theorem",
+      "line": 158,
+      "original_header": "theorem zPeriodic_trig_modes_and_squareWave (n : ℤ) :\n    IsZPeriodic (fun x : ℝ => (Real.cos (2 * Real.pi * (n : ℝ) * x) : ℂ)) ∧\n    IsZPeriodic (fun x : ℝ => (Real.sin (2 * Real.pi * (n : ℝ) * x) : ℂ)) ∧\n    IsZPeriodic (fun x : ℝ => Complex.exp (2 * Real.pi * (n : ℝ) * x * Complex.I)) ∧\n    IsZPeriodic squareWave",
+      "natural_language_context": "Example 5.1.4: For `n : ℤ`, the functions `x ↦ cos(2πnx)`, `x ↦ sin(2πnx)`, and\n`x ↦ exp(2πinx)` are all `ℤ`-periodic (equivalently `1`-periodic). Another `ℤ`-periodic\nfunction is the square wave.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b3a923237bd94f9e62d4ea4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5a_boundedRange_of_continuous_periodic",
+      "kind": "lemma",
+      "line": 209,
+      "original_header": "lemma helperForLemma_5_1_5a_boundedRange_of_continuous_periodic\n    {f : ℝ → ℂ} (hf_cont : Continuous f) (hf_per : IsZPeriodic f) :\n    Bornology.IsBounded (Set.range f)",
+      "natural_language_context": "Helper for Lemma 5.1.5a: a continuous `ℤ`-periodic function has bounded range.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe272289bcd65698178c281b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange",
+      "kind": "lemma",
+      "line": 215,
+      "original_header": "lemma helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange\n    {f : ℝ → ℂ} (hbounded : Bornology.IsBounded (Set.range f)) :\n    ∃ C : ℝ, ∀ x : ℝ, ‖f x‖ ≤ C",
+      "natural_language_context": "Helper for Lemma 5.1.5a: bounded range gives a uniform bound on values.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e8af19b3be781cdde865a1e9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "isZPeriodic_continuous_bounded",
+      "kind": "lemma",
+      "line": 226,
+      "original_header": "lemma isZPeriodic_continuous_bounded\n    {f : ℝ → ℂ} (hf_cont : Continuous f) (hf_per : IsZPeriodic f) :\n    ∃ C : ℝ, ∀ x : ℝ, ‖f x‖ ≤ C",
+      "natural_language_context": "Lemma 5.1.5a (Basic properties of `C(ℝ/ℤ;ℂ)` (a), Boundedness): if\n`f : ℝ → ℂ` is continuous and `ℤ`-periodic, then `f` is bounded.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68e24cb58e59b41c0611719c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5b_add_closed",
+      "kind": "lemma",
+      "line": 234,
+      "original_header": "lemma helperForLemma_5_1_5b_add_closed\n    {f g : ℝ → ℂ} (hf : Continuous f ∧ IsZPeriodic f) (hg : Continuous g ∧ IsZPeriodic g) :\n    Continuous (f + g) ∧ IsZPeriodic (f + g)",
+      "natural_language_context": "Helper for Lemma 5.1.5b: closure of continuous `ℤ`-periodic functions under addition.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1d3a6ed63ab3fe90958e568d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5b_sub_closed",
+      "kind": "lemma",
+      "line": 244,
+      "original_header": "lemma helperForLemma_5_1_5b_sub_closed\n    {f g : ℝ → ℂ} (hf : Continuous f ∧ IsZPeriodic f) (hg : Continuous g ∧ IsZPeriodic g) :\n    Continuous (f - g) ∧ IsZPeriodic (f - g)",
+      "natural_language_context": "Helper for Lemma 5.1.5b: closure of continuous `ℤ`-periodic functions under subtraction.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-757c2692662f3f7703aae2a3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5b_mul_closed",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma helperForLemma_5_1_5b_mul_closed\n    {f g : ℝ → ℂ} (hf : Continuous f ∧ IsZPeriodic f) (hg : Continuous g ∧ IsZPeriodic g) :\n    Continuous (f * g) ∧ IsZPeriodic (f * g)",
+      "natural_language_context": "Helper for Lemma 5.1.5b: closure of continuous `ℤ`-periodic functions under multiplication.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0a7bc86eb2e367a90e603b1b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5b_smul_closed",
+      "kind": "lemma",
+      "line": 264,
+      "original_header": "lemma helperForLemma_5_1_5b_smul_closed\n    {f : ℝ → ℂ} (c : ℂ) (hf : Continuous f ∧ IsZPeriodic f) :\n    Continuous (c • f) ∧ IsZPeriodic (c • f)",
+      "natural_language_context": "Helper for Lemma 5.1.5b: closure of continuous `ℤ`-periodic functions under scalar multiplication.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6f13897db61e9b3d897fb07",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "isZPeriodic_continuous_add_sub_mul_smul",
+      "kind": "lemma",
+      "line": 276,
+      "original_header": "lemma isZPeriodic_continuous_add_sub_mul_smul\n    {f g : ℝ → ℂ} (hf : Continuous f ∧ IsZPeriodic f) (hg : Continuous g ∧ IsZPeriodic g)\n    (c : ℂ) :\n    (Continuous (f + g) ∧ IsZPeriodic (f + g)) ∧\n    (Continuous (f - g) ∧ IsZPeriodic (f - g)) ∧\n    (Continuous (f * g) ∧ IsZPeriodic (f * g)) ∧\n    (Continuous (c • f) ∧ IsZPeriodic (c • f))",
+      "natural_language_context": "Lemma 5.1.5b (Basic properties of `C(ℝ/ℤ;ℂ)` (b), vector space and algebra properties):\nif `f, g : ℝ → ℂ` are continuous and `ℤ`-periodic, then `f + g`, `f - g`, and `f * g`\nare continuous and `ℤ`-periodic; and for any scalar `c : ℂ`, `c • f` is continuous and\n`ℤ`-periodic.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1f2bd6f4274780c839310072",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5c_continuous_of_uniform_limit",
+      "kind": "lemma",
+      "line": 292,
+      "original_header": "lemma helperForLemma_5_1_5c_continuous_of_uniform_limit\n    {f : ℝ → ℂ} {u : ℕ → ℝ → ℂ}\n    (hlim : TendstoUniformly u f Filter.atTop)\n    (hcont : ∀ n : ℕ, Continuous (u n)) :\n    Continuous f",
+      "natural_language_context": "Helper for Lemma 5.1.5c: a uniform limit of eventually continuous maps is continuous.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-128ae47a267e165d2ee0c18f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5c_eventuallyEq_shifted_sequence",
+      "kind": "lemma",
+      "line": 301,
+      "original_header": "lemma helperForLemma_5_1_5c_eventuallyEq_shifted_sequence\n    {u : ℕ → ℝ → ℂ}\n    (hper : ∀ n : ℕ, IsZPeriodic (u n))\n    (x : ℝ) :\n    (fun n : ℕ => u n (x + 1)) =ᶠ[Filter.atTop] (fun n : ℕ => u n x)",
+      "natural_language_context": "Helper for Lemma 5.1.5c: periodicity of each approximant gives eventual equality\nof shifted evaluation sequences.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-97441f04d91c42c943f188cc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5c_shift_eq_of_uniform_limit",
+      "kind": "lemma",
+      "line": 311,
+      "original_header": "lemma helperForLemma_5_1_5c_shift_eq_of_uniform_limit\n    {f : ℝ → ℂ} {u : ℕ → ℝ → ℂ}\n    (hlim : TendstoUniformly u f Filter.atTop)\n    (hper : ∀ n : ℕ, IsZPeriodic (u n))\n    (x : ℝ) :\n    f (x + 1) = f x",
+      "natural_language_context": "Helper for Lemma 5.1.5c: the uniform limit inherits the unit-shift identity.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66ec367e5144c3139206b12a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit",
+      "kind": "lemma",
+      "line": 329,
+      "original_header": "lemma helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit\n    {f : ℝ → ℂ} {u : ℕ → ℝ → ℂ}\n    (hlim : TendstoUniformly u f Filter.atTop)\n    (hper : ∀ n : ℕ, IsZPeriodic (u n)) :\n    IsZPeriodic f",
+      "natural_language_context": "Helper for Lemma 5.1.5c: a uniform limit of `ℤ`-periodic functions is `ℤ`-periodic.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-04f3870cbb49cb853a41fbb3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+      "chapter": "Chap05",
+      "source_name": "isZPeriodic_continuous_of_tendstoUniformly",
+      "kind": "lemma",
+      "line": 340,
+      "original_header": "lemma isZPeriodic_continuous_of_tendstoUniformly\n    {f : ℝ → ℂ} {u : ℕ → ℝ → ℂ}\n    (hcont : ∀ n : ℕ, Continuous (u n))\n    (hper : ∀ n : ℕ, IsZPeriodic (u n))\n    (hlim : TendstoUniformly u f Filter.atTop) :\n    Continuous f ∧ IsZPeriodic f",
+      "natural_language_context": "Lemma 5.1.5c (Basic properties of C(ℝ/ℤ;ℂ) (c), closure under uniform limits):\nif (fₙ) is a sequence of continuous ℤ-periodic functions converging uniformly to f,\nthen f is continuous and ℤ-periodic.",
+      "source_sha256": "bd1c0cf8f50062fe0e0856a5c560246fb114e20a6e437dc876ec158bf5010779",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

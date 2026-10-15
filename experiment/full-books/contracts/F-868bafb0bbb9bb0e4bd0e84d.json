@@ -1,0 +1,812 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+  "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+  "units": [
+    {
+      "item_key": "C-194226f906aa7acd4eb18abc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "pairing",
+      "kind": "def",
+      "line": 11,
+      "original_header": "def pairing {X Y Z : Type*} (f : X → Y) (g : X → Z) : X → Y × Z",
+      "natural_language_context": "Definition 2.2: Pairing of functions. For functions `f : X → Y` and\n`g : X → Z`, the pairing `(f,g)` is the function `X → Y × Z` given by\n`x ↦ (f x, g x)`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83e059121c0e4c2620d56193",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuousAt_and_continuous_pairing_iff",
+      "kind": "lemma",
+      "line": 18,
+      "original_header": "lemma continuousAt_and_continuous_pairing_iff {X : Type*} [TopologicalSpace X]\n    (f g : X → ℝ) :\n    (∀ x0 : X, (ContinuousAt f x0 ∧ ContinuousAt g x0) ↔\n        ContinuousAt (pairing f g) x0) ∧\n      ((Continuous f ∧ Continuous g) ↔ Continuous (pairing f g))",
+      "natural_language_context": "Lemma 2.1: For functions `f, g : X → ℝ` and their direct sum\n`(f, g) : X → ℝ × ℝ` with the Euclidean metric: (a) for any `x0`, `f` and `g`\nare both continuous at `x0` iff `(f, g)` is continuous at `x0`; (b) `f` and\n`g` are both continuous iff `(f, g)` is continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "pairing"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "continuousAt_and_continuous_pairing_iff"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2c52287b0fbb1d9f96806323",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_real_operations_and_scalar_mul",
+      "kind": "lemma",
+      "line": 60,
+      "original_header": "lemma continuous_real_operations_and_scalar_mul :\n    Continuous (fun p : ℝ × ℝ => p.1 + p.2) ∧\n      Continuous (fun p : ℝ × ℝ => p.1 - p.2) ∧\n        Continuous (fun p : ℝ × ℝ => p.1 * p.2) ∧\n          Continuous (fun p : ℝ × ℝ => max p.1 p.2) ∧\n            Continuous (fun p : ℝ × ℝ => min p.1 p.2) ∧\n              Continuous (fun p : ℝ × {y : ℝ // y ≠ 0} => p.1 / p.2) ∧\n                (∀ c : ℝ, Continuous (fun x : ℝ => c * x))",
+      "natural_language_context": "Lemma 2.2: The functions `+`, `-`, `·`, `max`, and `min` on `ℝ × ℝ` are\ncontinuous; the division function `(x,y) ↦ x / y` is continuous on\n`ℝ × (ℝ \\ {0})`; and for each `c : ℝ`, the function `m_c(x) = c * x` is\ncontinuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "continuous_real_operations_and_scalar_mul"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7a500b5221dad154271d781",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_4_continuousAt_const_mul",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma helperForTheorem_2_4_continuousAt_const_mul {X : Type*} [TopologicalSpace X]\n    (c : ℝ) {f : X → ℝ} {x0 : X} (hf : ContinuousAt f x0) :\n    ContinuousAt (fun x => c * f x) x0",
+      "natural_language_context": "Helper for Theorem 2.4: continuity of constant multiplication at a point.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_2_4_continuousAt_const_mul"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e745b287e6cd13b4cf3a6e39",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_4_continuous_const_mul",
+      "kind": "lemma",
+      "line": 101,
+      "original_header": "lemma helperForTheorem_2_4_continuous_const_mul {X : Type*} [TopologicalSpace X]\n    (c : ℝ) {f : X → ℝ} (hf : Continuous f) :\n    Continuous (fun x => c * f x)",
+      "natural_language_context": "Helper for Theorem 2.4: continuity of constant multiplication.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b7398c64edc13438d23aba8c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "lemma helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero {X : Type*}\n    [TopologicalSpace X] {f g : X → ℝ} {x0 : X} (hf : ContinuousAt f x0)\n    (hg : ContinuousAt g x0) (hgnz : ∀ x, g x ≠ 0) :\n    ContinuousAt (fun x => f x / g x) x0",
+      "natural_language_context": "Helper for Theorem 2.4: continuity of division under a global nonvanishing.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eaa1fa91aae25ab481e6e0d2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_operations_at_and_continuous",
+      "kind": "theorem",
+      "line": 119,
+      "original_header": "theorem continuous_operations_at_and_continuous {X : Type*} [MetricSpace X]\n    (f g : X → ℝ) (c : ℝ) (x0 : X) :\n    ((ContinuousAt f x0 ∧ ContinuousAt g x0) →\n        (ContinuousAt (fun x => f x + g x) x0 ∧\n          ContinuousAt (fun x => f x - g x) x0 ∧\n            ContinuousAt (fun x => f x * g x) x0 ∧\n              ContinuousAt (fun x => max (f x) (g x)) x0 ∧\n                ContinuousAt (fun x => min (f x) (g x)) x0 ∧\n                  ContinuousAt (fun x => c * f x) x0 ∧\n                    ((∀ x : X, g x ≠ 0) →\n                      ContinuousAt (fun x => f x / g x) x0))) ∧\n      ((Continuous f ∧ Continuous g) →\n        (Continuous (fun x => f x + g x) ∧\n          Continuous (fun x => f x - g x) ∧\n            Continuous (fun x => f x * g x) ∧\n              Continuous (fun x => max (f x) (g x)) ∧\n              Continuous (fun x => min (f x) (g x)) ∧\n                Continuous (fun x => c * f x) ∧\n                    ((∀ x : X, g x ≠ 0) →\n                      Continuous (fun x => f x / g x))))",
+      "natural_language_context": "Theorem 2.4: (a) If `f` and `g` are continuous at `x0`, then `f + g`,\n`f - g`, `f g`, `max f g`, `min f g`, and `c f` are continuous at `x0`, and if\n`g(x) ≠ 0` for all `x`, then `f/g` is continuous at `x0`. (b) If `f` and `g`\nare continuous, then the same operations are continuous, and if `g(x) ≠ 0` for\nall `x`, then `f/g` is continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f653bd2bdc9505d70be42271",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_abs_comp",
+      "kind": "theorem",
+      "line": 175,
+      "original_header": "theorem continuous_abs_comp {X : Type*} [MetricSpace X] (f : X → ℝ)\n    (hf : Continuous f) : Continuous (fun x => |f x|)",
+      "natural_language_context": "Proposition 2.6: If `f : X → ℝ` is continuous on a metric space, then the\nfunction `|f|` defined by `|f| (x) = |f x|` is continuous on `X`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7b0e32c40150a9d651eb9466",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_projections_and_coordinate_comp",
+      "kind": "theorem",
+      "line": 182,
+      "original_header": "theorem continuous_projections_and_coordinate_comp :\n    (Continuous (fun p : ℝ × ℝ => p.1) ∧\n        Continuous (fun p : ℝ × ℝ => p.2)) ∧\n      (∀ {X : Type*} [MetricSpace X] {f : ℝ → X}, Continuous f →\n        (Continuous (fun p : ℝ × ℝ => f p.1) ∧\n          Continuous (fun p : ℝ × ℝ => f p.2)))",
+      "natural_language_context": "Proposition 2.7: The coordinate projections `π₁, π₂ : ℝ × ℝ → ℝ` are\ncontinuous, and if `(X, d)` is a metric space with `f : ℝ → X` continuous,\nthen `g₁(x,y) = f x` and `g₂(x,y) = f y` are continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-697fd1eda5c2bc03c8213f36",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_8_continuous_monomial",
+      "kind": "lemma",
+      "line": 202,
+      "original_header": "lemma helperForProposition_2_8_continuous_monomial\n    (c0 : ℝ) (i j : ℕ) :\n    Continuous (fun p : ℝ × ℝ => c0 * (p.1 ^ i) * (p.2 ^ j))",
+      "natural_language_context": "Helper for Proposition 2.8: continuity of a single monomial term.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e2a86bf722c2a762622744c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_8_continuous_double_sum",
+      "kind": "lemma",
+      "line": 212,
+      "original_header": "lemma helperForProposition_2_8_continuous_double_sum\n    (n m : ℕ) (c : ℕ → ℕ → ℝ) :\n    Continuous (fun p : ℝ × ℝ =>\n      Finset.sum (Finset.range (n + 1)) fun i =>\n        Finset.sum (Finset.range (m + 1)) fun j =>\n          c i j * (p.1 ^ i) * (p.2 ^ j))",
+      "natural_language_context": "Helper for Proposition 2.8: continuity of the finite double sum defining `P`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c93405f2ed98f28ccb9b0af2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_8_continuous_comp",
+      "kind": "lemma",
+      "line": 225,
+      "original_header": "lemma helperForProposition_2_8_continuous_comp\n    {X : Type*} [MetricSpace X] {P : ℝ × ℝ → ℝ}\n    (hP : Continuous P) {f g : X → ℝ} (hf : Continuous f) (hg : Continuous g) :\n    Continuous (fun x => P (f x, g x))",
+      "natural_language_context": "Helper for Proposition 2.8: continuity after composing with a pair of continuous maps.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1609b1918a9ce45fca7a693e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_polynomial_two_variables",
+      "kind": "theorem",
+      "line": 236,
+      "original_header": "theorem continuous_polynomial_two_variables\n    (n m : ℕ) (c : ℕ → ℕ → ℝ) :\n    let P : ℝ × ℝ → ℝ",
+      "natural_language_context": "Proposition 2.8: For integers `n, m ≥ 0` and coefficients `c_{ij} ∈ ℝ`,\ndefine `P(x,y) = ∑_{i=0}^n ∑_{j=0}^m c_{ij} x^i y^j`. Then `P` is continuous\non `ℝ × ℝ`. Moreover, for any metric space `X` and continuous `f, g : X → ℝ`,\nthe map `x ↦ P (f x, g x)` is continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eb507889429ea7e8f8de8dc6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_9_continuous_pairing",
+      "kind": "lemma",
+      "line": 263,
+      "original_header": "lemma helperForProposition_2_9_continuous_pairing {X Y Z : Type*}\n    [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]\n    (f : X → Y) (g : X → Z) (hf : Continuous f) (hg : Continuous g) :\n    Continuous (pairing f g)",
+      "natural_language_context": "Helper for Proposition 2.9: continuity of the pairing map into a product.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d88a17f419fcdb5cd3d0a830",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_pairing_euclidean",
+      "kind": "theorem",
+      "line": 273,
+      "original_header": "theorem continuous_pairing_euclidean {X : Type*} [TopologicalSpace X] {m n : ℕ}\n    (f : X → EuclideanSpace ℝ (Fin m)) (g : X → EuclideanSpace ℝ (Fin n))\n    (hf : Continuous f) (hg : Continuous g) :\n    Continuous (pairing f g)",
+      "natural_language_context": "Proposition 2.9: If `X` is a topological space and `f : X → ℝ^m`,\n`g : X → ℝ^n` are continuous (with the Euclidean topologies), then the map\n`x ↦ (f x, g x)` into `ℝ^m × ℝ^n ≃ ℝ^{m+n}` is continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-330b0fd958f4f91e26581d22",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_10_continuous_monomial",
+      "kind": "lemma",
+      "line": 280,
+      "original_header": "lemma helperForProposition_2_10_continuous_monomial (k : ℕ) (multi : Fin k → ℕ) :\n    Continuous (fun x : EuclideanSpace ℝ (Fin k) =>\n      Finset.prod Finset.univ (fun j => x j ^ (multi j)))",
+      "natural_language_context": "Helper for Proposition 2.10: continuity of a monomial on `ℝ^k`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a69de190f0d892dd5bc36d0c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_10_continuous_weighted_monomial",
+      "kind": "lemma",
+      "line": 291,
+      "original_header": "lemma helperForProposition_2_10_continuous_weighted_monomial (k : ℕ)\n    (I : Finset (Fin k → ℕ)) (c : {i // i ∈ I} → ℝ) (i : {i // i ∈ I}) :\n    Continuous (fun x : EuclideanSpace ℝ (Fin k) =>\n      c i * Finset.prod Finset.univ (fun j => x j ^ (i.1 j)))",
+      "natural_language_context": "Helper for Proposition 2.10: continuity of a weighted monomial term.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-173a546527727a0d58ff2ed2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_polynomial_multi_index",
+      "kind": "theorem",
+      "line": 305,
+      "original_header": "theorem continuous_polynomial_multi_index (k : ℕ) (hk : 1 ≤ k)\n    (I : Finset (Fin k → ℕ)) (c : {i // i ∈ I} → ℝ) :\n    let P : EuclideanSpace ℝ (Fin k) → ℝ",
+      "natural_language_context": "Proposition 2.10: Let `k ≥ 1`, let `I ⊆ ℕ^k` be finite, let `c : I → ℝ`,\nand define `P : ℝ^k → ℝ` by\n`P(x_1, ..., x_k) = ∑_{(i_1, ..., i_k) ∈ I} c(i_1, ..., i_k) * x_1^{i_1} * ... * x_k^{i_k}`.\nThen `P` is continuous on `ℝ^k` (with the Euclidean topology).",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-01524595b0feaf8f540df139",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "prodSumDist",
+      "kind": "def",
+      "line": 320,
+      "original_header": "def prodSumDist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :\n    (X × Y) → (X × Y) → ℝ",
+      "natural_language_context": "Sum distance on a product of metric spaces:\n`d((x,y),(x',y')) = dist x x' + dist y y'`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b9db7d096a31e5b07191a451",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_11_prodSumDist_self",
+      "kind": "lemma",
+      "line": 325,
+      "original_header": "lemma helperForProposition_2_11_prodSumDist_self (X Y : Type*)\n    [MetricSpace X] [MetricSpace Y] :\n    ∀ p : X × Y, prodSumDist (X",
+      "natural_language_context": "Helper for Proposition 2.11: sum distance vanishes on identical points.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f438e11616c9cdc8e8c6a637",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_11_prodSumDist_comm",
+      "kind": "lemma",
+      "line": 332,
+      "original_header": "lemma helperForProposition_2_11_prodSumDist_comm (X Y : Type*)\n    [MetricSpace X] [MetricSpace Y] :\n    ∀ p q : X × Y,\n      prodSumDist (X",
+      "natural_language_context": "Helper for Proposition 2.11: sum distance is symmetric.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-783b858687f6633b7d521f86",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_11_prodSumDist_triangle",
+      "kind": "lemma",
+      "line": 340,
+      "original_header": "lemma helperForProposition_2_11_prodSumDist_triangle (X Y : Type*)\n    [MetricSpace X] [MetricSpace Y] :\n    ∀ p q r : X × Y,\n      prodSumDist (X",
+      "natural_language_context": "Helper for Proposition 2.11: sum distance satisfies the triangle inequality.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-03a8726e364ebd2e96bc2933",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_11_eq_of_prodSumDist_eq_zero",
+      "kind": "lemma",
+      "line": 355,
+      "original_header": "lemma helperForProposition_2_11_eq_of_prodSumDist_eq_zero (X Y : Type*)\n    [MetricSpace X] [MetricSpace Y] :\n    ∀ {p q : X × Y},\n      prodSumDist (X",
+      "natural_language_context": "Helper for Proposition 2.11: zero sum distance implies equality.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d01aa7f6911639db621f144",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "metricSpace_prod_sum_dist",
+      "kind": "theorem",
+      "line": 385,
+      "original_header": "theorem metricSpace_prod_sum_dist (X Y : Type*) [MetricSpace X] [MetricSpace Y] :\n    ∃ m : MetricSpace (X × Y), m.dist = prodSumDist (X",
+      "natural_language_context": "Proposition 2.11: For metric spaces `(X, d_X)` and `(Y, d_Y)`, the function\n`d_{X×Y}((x,y),(x',y')) = d_X(x,x') + d_Y(y,y')` is a metric on `X × Y`, hence\n`(X × Y, d_{X×Y})` is a metric space.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-15f7bc26e298971d989bf76b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_12_eventually_Ioo_of_continuousAt",
+      "kind": "lemma",
+      "line": 398,
+      "original_header": "lemma helperForProposition_2_12_eventually_Ioo_of_continuousAt\n    (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :\n    ∀ {ε : ℝ}, 0 < ε →\n      ∀ᶠ x in nhds x0, ∀ᶠ y in nhds y0,\n        f (x, y) ∈ Set.Ioo (f (x0, y0) - ε) (f (x0, y0) + ε)",
+      "natural_language_context": "Helper for Proposition 2.12: extract a two-variable ε-band from continuity.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2860ce34503c3aa8d29d2656",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_12_tendsto_outer_limsup_inner_nhds",
+      "kind": "lemma",
+      "line": 430,
+      "original_header": "lemma helperForProposition_2_12_tendsto_outer_limsup_inner_nhds\n    (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :\n    Filter.Tendsto (fun x => Filter.limsup (fun y => f (x, y)) (nhds y0)) (nhds x0)\n      (nhds (f (x0, y0)))",
+      "natural_language_context": "Helper for Proposition 2.12: outer limsup (inner `y`) tends to `f (x0,y0)`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2a0f4b5913471482188ec2f7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_12_tendsto_outer_liminf_inner_nhds",
+      "kind": "lemma",
+      "line": 496,
+      "original_header": "lemma helperForProposition_2_12_tendsto_outer_liminf_inner_nhds\n    (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :\n    Filter.Tendsto (fun x => Filter.liminf (fun y => f (x, y)) (nhds y0)) (nhds x0)\n      (nhds (f (x0, y0)))",
+      "natural_language_context": "Helper for Proposition 2.12: outer liminf (inner `y`) tends to `f (x0,y0)`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7683528b9b11d946d472c8f5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_12_tendsto_nhds_forces_value_at_point",
+      "kind": "lemma",
+      "line": 562,
+      "original_header": "lemma helperForProposition_2_12_tendsto_nhds_forces_value_at_point\n    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T1Space Y]\n    {x0 : X} {g : X → Y} {a : Y} (h : Filter.Tendsto g (nhds x0) (nhds a)) :\n    g x0 = a",
+      "natural_language_context": "Helper for Proposition 2.12: a `nhds`-limit forces the point value in a `T1` space.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d9d6f174f7b35f13a8ff52ef",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_12_limUnder_section_at_point_eq",
+      "kind": "lemma",
+      "line": 578,
+      "original_header": "lemma helperForProposition_2_12_limUnder_section_at_point_eq\n    (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :\n    limUnder (nhds y0) (fun y => f (x0, y)) = f (x0, y0) ∧\n      limUnder (nhds x0) (fun x => f (x, y0)) = f (x0, y0)",
+      "natural_language_context": "Helper for Proposition 2.12: identify section limits at the point.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b539813fcc0acc52290406ac",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "iterated_limsup_liminf_eq_of_continuousAt",
+      "kind": "theorem",
+      "line": 610,
+      "original_header": "theorem iterated_limsup_liminf_eq_of_continuousAt\n    (f : ℝ × ℝ → ℝ) (x0 y0 : ℝ) (hf : ContinuousAt f (x0, y0)) :\n    (Filter.Tendsto (fun x => Filter.limsup (fun y => f (x, y)) (nhds y0)) (nhds x0)\n        (nhds (f (x0, y0))) ∧\n      Filter.Tendsto (fun y => Filter.limsup (fun x => f (x, y)) (nhds x0)) (nhds y0)\n        (nhds (f (x0, y0)))) ∧\n    (Filter.Tendsto (fun x => Filter.liminf (fun y => f (x, y)) (nhds y0)) (nhds x0)\n        (nhds (f (x0, y0))) ∧\n      Filter.Tendsto (fun y => Filter.liminf (fun x => f (x, y)) (nhds x0)) (nhds y0)\n        (nhds (f (x0, y0)))) ∧\n    (∀ {L1 L2 : ℝ},\n        Filter.Tendsto (fun x => limUnder (nhds y0) (fun y => f (x, y))) (nhds x0) (nhds L1) →\n        Filter.Tendsto (fun y => limUnder (nhds x0) (fun x => f (x, y))) (nhds y0) (nhds L2) →\n        L1 = L2)",
+      "natural_language_context": "Proposition 2.12: If `f : ℝ × ℝ → ℝ` is continuous at `(x0, y0)`, then\n`lim_{x→x0} limsup_{y→y0} f(x, y) = lim_{y→y0} limsup_{x→x0} f(x, y) = f(x0, y0)`\nand\n`lim_{x→x0} liminf_{y→y0} f(x, y) = lim_{y→y0} liminf_{x→x0} f(x, y) = f(x0, y0)`.\nIn particular, if both iterated limits exist, then\n`lim_{x→x0} lim_{y→y0} f(x, y) = lim_{y→y0} lim_{x→x0} f(x, y)`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8d953e015d50bc3291fc0a89",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_in_each_variable_of_continuous",
+      "kind": "theorem",
+      "line": 682,
+      "original_header": "theorem continuous_in_each_variable_of_continuous (f : ℝ × ℝ → ℝ)\n    (hf : Continuous f) :\n    (∀ x : ℝ, Continuous (fun y : ℝ => f (x, y))) ∧\n      (∀ y : ℝ, Continuous (fun x : ℝ => f (x, y)))",
+      "natural_language_context": "Proposition 2.13: A jointly continuous function `f : ℝ × ℝ → ℝ` is\ncontinuous in each variable separately; for each `x`, the map `y ↦ f (x, y)`\nis continuous, and for each `y`, the map `x ↦ f (x, y)` is continuous.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af29455b1d04422da9344d8f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "separateContinuityExample",
+      "kind": "def",
+      "line": 693,
+      "original_header": "noncomputable def separateContinuityExample : ℝ × ℝ → ℝ",
+      "natural_language_context": "The function `f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)`, and `0` at `(0,0)`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1704785e99755556c6a72ca9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero",
+      "kind": "lemma",
+      "line": 698,
+      "original_header": "lemma helperForProposition_2_14_denominator_ne_zero_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :\n    ∀ y : ℝ, x ^ 2 + y ^ 2 ≠ 0",
+      "natural_language_context": "Helper for Proposition 2.14: nonvanishing of `x^2 + y^2` when `x ≠ 0`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0b691a5a3f27c9cf486320e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero",
+      "kind": "lemma",
+      "line": 710,
+      "original_header": "lemma helperForProposition_2_14_denominator_ne_zero_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :\n    ∀ x : ℝ, x ^ 2 + y ^ 2 ≠ 0",
+      "natural_language_context": "Helper for Proposition 2.14: nonvanishing of `x^2 + y^2` when `y ≠ 0`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9918113e7a5266765bda1bf1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_continuous_rational_fix_left",
+      "kind": "lemma",
+      "line": 722,
+      "original_header": "lemma helperForProposition_2_14_continuous_rational_fix_left {x : ℝ} (hx : x ≠ 0) :\n    Continuous (fun y : ℝ => (x * y) / (x ^ 2 + y ^ 2))",
+      "natural_language_context": "Helper for Proposition 2.14: continuity of the rational expression with fixed nonzero `x`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cf059e199c6837bcf775a99c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_continuous_rational_fix_right",
+      "kind": "lemma",
+      "line": 735,
+      "original_header": "lemma helperForProposition_2_14_continuous_rational_fix_right {y : ℝ} (hy : y ≠ 0) :\n    Continuous (fun x : ℝ => (x * y) / (x ^ 2 + y ^ 2))",
+      "natural_language_context": "Helper for Proposition 2.14: continuity of the rational expression with fixed nonzero `y`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f5415d33f3d0fdc635ef313f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_simp_section_of_left_ne_zero",
+      "kind": "lemma",
+      "line": 748,
+      "original_header": "lemma helperForProposition_2_14_simp_section_of_left_ne_zero {x : ℝ} (hx : x ≠ 0) :\n    (fun y : ℝ => separateContinuityExample (x, y)) =\n      (fun y : ℝ => (x * y) / (x ^ 2 + y ^ 2))",
+      "natural_language_context": "Helper for Proposition 2.14: simplify the `y`-section when `x ≠ 0`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5945def290a3ab09d73cb1a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_simp_section_of_right_ne_zero",
+      "kind": "lemma",
+      "line": 761,
+      "original_header": "lemma helperForProposition_2_14_simp_section_of_right_ne_zero {y : ℝ} (hy : y ≠ 0) :\n    (fun x : ℝ => separateContinuityExample (x, y)) =\n      (fun x : ℝ => (x * y) / (x ^ 2 + y ^ 2))",
+      "natural_language_context": "Helper for Proposition 2.14: simplify the `x`-section when `y ≠ 0`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ede4c71e2d1f340d740723f5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_section_left_zero",
+      "kind": "lemma",
+      "line": 774,
+      "original_header": "lemma helperForProposition_2_14_section_left_zero :\n    (fun y : ℝ => separateContinuityExample (0, y)) = (fun _ => (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 2.14: the `y`-section at `x = 0` is identically zero.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-89ac10e2ff5784a95043e686",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_14_section_right_zero",
+      "kind": "lemma",
+      "line": 788,
+      "original_header": "lemma helperForProposition_2_14_section_right_zero :\n    (fun x : ℝ => separateContinuityExample (x, 0)) = (fun _ => (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 2.14: the `x`-section at `y = 0` is identically zero.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9199005d6c83bd4b200a195",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section02.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_in_each_variable_separateContinuityExample",
+      "kind": "theorem",
+      "line": 805,
+      "original_header": "theorem continuous_in_each_variable_separateContinuityExample :\n    (∀ x : ℝ, Continuous (fun y : ℝ => separateContinuityExample (x, y))) ∧\n      (∀ y : ℝ, Continuous (fun x : ℝ => separateContinuityExample (x, y)))",
+      "natural_language_context": "Proposition 2.14: For the function `f : ℝ × ℝ → ℝ` defined by\n`f(x,y) = xy / (x^2 + y^2)` for `(x,y) ≠ (0,0)` and `f(0,0) = 0`,\n(i) for each fixed `x`, the map `y ↦ f(x,y)` is continuous on `ℝ`;\n(ii) for each fixed `y`, the map `x ↦ f(x,y)` is continuous on `ℝ`.",
+      "source_sha256": "94c497d99181f579ad4248397b18fc37ec6a1294903a045fe921ecf7294c4e79",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

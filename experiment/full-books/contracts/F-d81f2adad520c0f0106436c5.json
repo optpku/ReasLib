@@ -1,0 +1,602 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+  "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+  "units": [
+    {
+      "item_key": "C-626173e2e47500bb0479e789",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricSequence",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def MetricSequence (X : Type u) : Type u",
+      "natural_language_context": "Definition 7.3.1. A sequence in a metric space `(X, d)` is a function\n`x : ℕ → X`, written `xₙ` for its terms and `{xₙ}` for the whole sequence. It is\nbounded if there exists `p ∈ X` and `B ∈ ℝ` such that `dist p (xₙ) ≤ B` for all\n`n`. Equivalently, the image set `{xₙ : n ∈ ℕ}` is bounded. A subsequence of\n`{xₙ}` is any sequence of the form `{x_{n_k}}` where `n_{k+1} > n_k` for all\n`k`.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-330fecb778f3b0be9ecba790",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricBoundedSequence",
+      "kind": "def",
+      "line": 25,
+      "original_header": "def MetricBoundedSequence (x : MetricSequence X) : Prop",
+      "natural_language_context": "A sequence is bounded when all of its terms lie in a ball of finite radius\naround some point of the space.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-572a0e4f131fc7d8df90cbfc",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "range_subset_closedBall_of_boundedSequence",
+      "kind": "lemma",
+      "line": 29,
+      "original_header": "lemma range_subset_closedBall_of_boundedSequence (x : MetricSequence X) :\n    MetricBoundedSequence (X",
+      "natural_language_context": "A bounded sequence's range lies in a closed ball.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "range_subset_closedBall_of_boundedSequence"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8a6cbccb86a366de09bde34f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricBoundedSequence_of_isBounded_range",
+      "kind": "lemma",
+      "line": 39,
+      "original_header": "lemma metricBoundedSequence_of_isBounded_range (x : MetricSequence X) :\n    Bornology.IsBounded (Set.range x) → MetricBoundedSequence (X",
+      "natural_language_context": "A bounded range yields a pointwise distance bound for the sequence.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "MetricSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "MetricBoundedSequence"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "metricBoundedSequence_of_isBounded_range"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c362b42f7069fae54c449461",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricBoundedSequence_iff_isBounded_range",
+      "kind": "theorem",
+      "line": 51,
+      "original_header": "theorem metricBoundedSequence_iff_isBounded_range (x : MetricSequence X) :\n    MetricBoundedSequence (X",
+      "natural_language_context": "The book's notion of a bounded sequence agrees with boundedness of its\nrange in the bornology of the metric space.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b30ff5c78c2a2fd83ef4526",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "IsMetricSubsequence",
+      "kind": "def",
+      "line": 62,
+      "original_header": "def IsMetricSubsequence (y x : MetricSequence X) : Prop",
+      "natural_language_context": "A subsequence of `x` is obtained by precomposing with a strictly increasing\nmap of indices.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b22d63d6c45fe7ebc2f7d3d7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricConvergesTo",
+      "kind": "def",
+      "line": 68,
+      "original_header": "def MetricConvergesTo (x : MetricSequence X) (p : X) : Prop",
+      "natural_language_context": "Definition 7.3.2. A sequence `{xₙ}` in a metric space converges to a point\n`p` if for every `ε > 0` there exists `M ∈ ℕ` such that `dist (xₙ) p < ε` for\nall `n ≥ M`. In this case `p` is a limit of the sequence.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b19f11f59a1526f77335e9e6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricConvergentSequence",
+      "kind": "def",
+      "line": 72,
+      "original_header": "def MetricConvergentSequence (x : MetricSequence X) : Prop",
+      "natural_language_context": "A sequence is convergent when it has a (not necessarily unique) limit.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-30c946b8ebd65512825d299f",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_iff_tendsto",
+      "kind": "theorem",
+      "line": 77,
+      "original_header": "theorem metricConvergesTo_iff_tendsto (x : MetricSequence X) (p : X) :\n    MetricConvergesTo (X",
+      "natural_language_context": "The book's notion of convergence agrees with the usual filter convergence\nof sequences.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74478a2af3e4b9a018ba941d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "MetricDivergentSequence",
+      "kind": "def",
+      "line": 82,
+      "original_header": "def MetricDivergentSequence (x : MetricSequence X) : Prop",
+      "natural_language_context": "A sequence is divergent when it does not converge.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-89f1561800ab0d9e4f55f9a2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergentSequence_limit_unique",
+      "kind": "theorem",
+      "line": 87,
+      "original_header": "theorem metricConvergentSequence_limit_unique {X : Type u} [MetricSpace X]\n    {x : MetricSequence X} {p q : X} (hp : MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.3. A convergent sequence in a metric space has a unique\nlimit.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc6b098a96fbcc1d13e4a0db",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergentSequence_bounded",
+      "kind": "theorem",
+      "line": 120,
+      "original_header": "theorem metricConvergentSequence_bounded {X : Type u} [PseudoMetricSpace X]\n    {x : MetricSequence X} (hx : MetricConvergentSequence (X",
+      "natural_language_context": "Proposition 7.3.4. A convergent sequence in a metric space is bounded.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd458ee11d7fbc7ae62a37c3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "real_dist_eq_self_of_nonneg",
+      "kind": "lemma",
+      "line": 160,
+      "original_header": "lemma real_dist_eq_self_of_nonneg {r : ℝ} (hr : 0 ≤ r) : dist r 0 = r",
+      "natural_language_context": "Nonnegative reals have distance to zero equal to themselves.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d45c2e9d603c9ce2084d46f6",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_dist_to_zero",
+      "kind": "lemma",
+      "line": 164,
+      "original_header": "lemma metricConvergesTo_dist_to_zero {X : Type u} [PseudoMetricSpace X]\n    {x : MetricSequence X} {p : X} (hx : MetricConvergesTo (X",
+      "natural_language_context": "Distances to a limit point converge to zero.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ee4e0ef62e936473d80a7c8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_of_dist_le_of_tendsto",
+      "kind": "lemma",
+      "line": 177,
+      "original_header": "lemma metricConvergesTo_of_dist_le_of_tendsto {X : Type u} [PseudoMetricSpace X]\n    {x : MetricSequence X} {p : X} {a : ℕ → ℝ} (ha : ∀ n, dist (x n) p ≤ a n)\n    (hat : Filter.Tendsto a Filter.atTop (nhds (0 : ℝ))) :\n    MetricConvergesTo (X",
+      "natural_language_context": "A distance bound by a sequence tending to zero forces convergence.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e4e47bcc3da3b583988139e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_iff_exists_distance_bound",
+      "kind": "theorem",
+      "line": 200,
+      "original_header": "theorem metricConvergesTo_iff_exists_distance_bound {X : Type u} [PseudoMetricSpace X]\n    {x : MetricSequence X} {p : X} :\n    MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.5. A sequence in a metric space converges to `p` if and\nonly if there is a real sequence controlling the distances to `p` that itself\ntends to zero.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6e189a69eb5907c26f1c22f7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_subsequence",
+      "kind": "theorem",
+      "line": 220,
+      "original_header": "theorem metricConvergesTo_subsequence {X : Type u} [PseudoMetricSpace X]\n    {x y : MetricSequence X} {p : X} (hx : MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.6. (i) A subsequence of a sequence converging to `p`\nalso converges to `p`. (ii) If some tail of a sequence converges to `p`, then\nthe original sequence converges to `p`.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-41b93de95150a0fa3f3c926c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_of_tail",
+      "kind": "theorem",
+      "line": 233,
+      "original_header": "theorem metricConvergesTo_of_tail {X : Type u} [PseudoMetricSpace X]\n    {x : MetricSequence X} {p : X} {K : ℕ}\n    (hx : MetricConvergesTo (X",
+      "natural_language_context": "",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c59802af63ba8bf03f9f48f2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "dist_eval_le_sup",
+      "kind": "lemma",
+      "line": 251,
+      "original_header": "lemma dist_eval_le_sup {a b : ℝ} (h k : C(Set.Icc a b, ℝ)) (x : Set.Icc a b) :\n    dist (h x) (k x) ≤ dist h k",
+      "natural_language_context": "The distance between evaluations of two continuous functions is controlled\nby their supremum distance.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-98c9ad68c3fbfa520d1b77fa",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "sup_norm_le_of_pointwise",
+      "kind": "lemma",
+      "line": 258,
+      "original_header": "lemma sup_norm_le_of_pointwise {a b : ℝ} (h k : C(Set.Icc a b, ℝ)) {ε : ℝ}\n    (hε : 0 ≤ ε) (hpoint : ∀ x : Set.Icc a b, dist (h x) (k x) ≤ ε) :\n    dist h k ≤ ε",
+      "natural_language_context": "A uniform pointwise bound on two continuous functions gives a bound on\ntheir supremum distance.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4ffab87d5b802b680b0266d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "uniformConvergence_iff_convergesInSupMetric",
+      "kind": "theorem",
+      "line": 271,
+      "original_header": "theorem uniformConvergence_iff_convergesInSupMetric {a b : ℝ}\n    (f : MetricSequence C(Set.Icc a b, ℝ)) (g : C(Set.Icc a b, ℝ)) :\n    (∀ ε > 0, ∃ M : ℕ, ∀ ⦃n⦄, M ≤ n → ∀ x : Set.Icc a b,\n      dist (f n x) (g x) < ε) ↔\n      MetricConvergesTo (X",
+      "natural_language_context": "Example 7.3.7. For continuous real-valued functions on a closed interval\n`[a, b]` endowed with the uniform (supremum) norm, convergence of a sequence in\nthe metric space sense is the same as uniform convergence.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-09ac828653cc6d1877b424fb",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_euclidean_iff_coordinates",
+      "kind": "theorem",
+      "line": 303,
+      "original_header": "theorem metricConvergesTo_euclidean_iff_coordinates {n : ℕ}\n    (x : MetricSequence (EuclideanSpace ℝ (Fin n)))\n    (l : EuclideanSpace ℝ (Fin n)) :\n    MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.9. A sequence in Euclidean space `ℝⁿ` converges if and\nonly if each coordinate sequence converges, and the limit vector has the\ncoordinatewise limits.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1ccf21a116877b2ca8672573",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "convergent_euclidean_iff_coordinates",
+      "kind": "theorem",
+      "line": 350,
+      "original_header": "theorem convergent_euclidean_iff_coordinates {n : ℕ}\n    (x : MetricSequence (EuclideanSpace ℝ (Fin n))) :\n    MetricConvergentSequence (X",
+      "natural_language_context": "A sequence in `ℝⁿ` converges exactly when every coordinate sequence\nconverges. In this case the limit is the vector of the coordinate limits.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d88b69b3df6938341fd23ad",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "tendsto_complex_iff_real_im",
+      "kind": "lemma",
+      "line": 377,
+      "original_header": "lemma tendsto_complex_iff_real_im (z : MetricSequence ℂ) (x y : ℝ) :\n    Filter.Tendsto z Filter.atTop (nhds (x + y * Complex.I)) ↔\n      Filter.Tendsto (fun n => (z n).re) Filter.atTop (nhds x) ∧\n        Filter.Tendsto (fun n => (z n).im) Filter.atTop (nhds y)",
+      "natural_language_context": "Convergence of complex numbers is equivalent to convergence of the\nreal and imaginary parts.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ecd81df060400aee6b651dbe",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_complex_iff_re_im",
+      "kind": "theorem",
+      "line": 413,
+      "original_header": "theorem metricConvergesTo_complex_iff_re_im (z : MetricSequence ℂ) (x y : ℝ) :\n    MetricConvergesTo (X",
+      "natural_language_context": "Example 7.3.10. In the complex plane viewed as `ℝ²`, a sequence\n`zₙ = xₙ + i yₙ` converges to `x + i y` if and only if the real parts converge\nto `x` and the imaginary parts converge to `y`.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-edd0b95c84e3429ca12315a8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_eventually_mem_open",
+      "kind": "lemma",
+      "line": 440,
+      "original_header": "lemma metricConvergesTo_eventually_mem_open {x : MetricSequence X} {p : X} {U : Set X}\n    (hx : MetricConvergesTo (X",
+      "natural_language_context": "",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-05f1feb81c9db0b94180410a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "tendsto_of_eventually_mem_open",
+      "kind": "lemma",
+      "line": 451,
+      "original_header": "lemma tendsto_of_eventually_mem_open {x : MetricSequence X} {p : X}\n    (hx : ∀ {U : Set X}, IsOpen U → p ∈ U →\n      ∃ M : ℕ, ∀ ⦃n⦄, M ≤ n → x n ∈ U) :\n    Filter.Tendsto x Filter.atTop (nhds p)",
+      "natural_language_context": "",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e69791978c755f4376427c3a",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "metricConvergesTo_iff_eventually_mem_nhds",
+      "kind": "theorem",
+      "line": 466,
+      "original_header": "theorem metricConvergesTo_iff_eventually_mem_nhds {x : MetricSequence X} {p : X} :\n    MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.11. A sequence in a metric space converges to `p` exactly\nwhen eventually all of its terms lie in every open neighborhood of `p`.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9bda0215444a7d718ec37763",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "mem_closed_of_converges",
+      "kind": "theorem",
+      "line": 482,
+      "original_header": "theorem mem_closed_of_converges {X : Type u} [PseudoMetricSpace X] {E : Set X}\n    (hE : IsClosed E) {x : MetricSequence X} (hx : ∀ n, x n ∈ E) {p : X}\n    (hxlim : MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.12. In a metric space, a closed set contains the limit of\na convergent sequence of its points.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ade248db9f7c79b72fabd3c5",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+      "chapter": "Chap07",
+      "source_name": "mem_closure_iff_metricConvergesTo_seq",
+      "kind": "theorem",
+      "line": 499,
+      "original_header": "theorem mem_closure_iff_metricConvergesTo_seq {X : Type u} [PseudoMetricSpace X]\n    {A : Set X} {p : X} :\n    p ∈ closure A ↔ ∃ x : MetricSequence X,\n      (∀ n, x n ∈ A) ∧ MetricConvergesTo (X",
+      "natural_language_context": "Proposition 7.3.13. A point lies in the closure of a set in a metric space\nexactly when it is the limit of a sequence of points from that set.",
+      "source_sha256": "9444cc879eb8a55a6a7270927937a925e960408b275acd57172d7dd928d5d23c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

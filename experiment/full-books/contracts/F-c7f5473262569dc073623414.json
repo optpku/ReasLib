@@ -1,0 +1,381 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+  "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+  "units": [
+    {
+      "item_key": "C-80c713870263c085d19711b0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "differenceQuotient",
+      "kind": "def",
+      "line": 14,
+      "original_header": "noncomputable def differenceQuotient (f : ℝ → ℝ) (c x : ℝ) : ℝ",
+      "natural_language_context": "Definition 4.1.1: For an interval `I ⊆ ℝ`, a function `f : ℝ → ℝ`, and\n`c ∈ I`, if the limit `L = lim_{x → c} (f x - f c) / (x - c)` exists, then `f`\nis differentiable at `c`, `L` is the derivative `f' c`, and the quotient\n`(f x - f c) / (x - c)` is the difference quotient. If the limit exists at\nevery `c ∈ I`, then `f` is differentiable on `I` and yields a derivative\nfunction `f' : I → ℝ`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-680c7257f3482e0c1c062968",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "DifferentiableAtOn",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def DifferentiableAtOn (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ) : Prop",
+      "natural_language_context": "The book's notion of differentiability on a subset of `ℝ` via the limit of\nthe difference quotient.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-65f6fb1503d166e8602ac04e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "derivativeAtOn",
+      "kind": "def",
+      "line": 27,
+      "original_header": "noncomputable def derivativeAtOn (I : Set ℝ) (f : ℝ → ℝ) (c : ℝ)\n    (h : DifferentiableAtOn I f c) : ℝ",
+      "natural_language_context": "The derivative value provided by the existence of the difference-quotient\nlimit.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8cc60b6efebe853abe037f45",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "differentiableAtOn_iff_hasDerivAt",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma differentiableAtOn_iff_hasDerivAt {I : Set ℝ} {f : ℝ → ℝ} {c : ℝ} :\n    DifferentiableAtOn I f c ↔ c ∈ I ∧ ∃ L : ℝ, HasDerivAt f L c",
+      "natural_language_context": "The book's differentiability notion agrees with mathlib's `HasDerivAt`\nformulation.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "differentiableAtOn_iff_hasDerivAt"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "DifferentiableAtOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "differenceQuotient"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0bb90a013c530ca61d6af4c8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "derivativeOn",
+      "kind": "def",
+      "line": 48,
+      "original_header": "noncomputable def derivativeOn (I : Set ℝ) (f : ℝ → ℝ)\n    (h : ∀ c ∈ I, DifferentiableAtOn I f c) : I → ℝ",
+      "natural_language_context": "If a function is differentiable at every point of an interval, the\nderivative defines a function `I → ℝ`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f145be706458227cff9109e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_sq",
+      "kind": "lemma",
+      "line": 55,
+      "original_header": "lemma hasDerivAt_sq (c : ℝ) : HasDerivAt (fun x => x ^ 2) (2 * c) c",
+      "natural_language_context": "Example 4.1.2: For `f x = x^2` on `ℝ`, the derivative at any `c` satisfies\n`f' c = 2c`, since the difference quotient simplifies to `x + c` and its limit\nas `x → c` is `2c`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "hasDerivAt_sq"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f581e0c440618d6f6d583cf8",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_affine",
+      "kind": "lemma",
+      "line": 64,
+      "original_header": "lemma hasDerivAt_affine (a b c : ℝ) :\n    HasDerivAt (fun x => a * x + b) a c",
+      "natural_language_context": "Example 4.1.3: For an affine function `f x = a * x + b` with real coefficients,\nthe difference quotient simplifies to `a`, so the derivative at any point `c` is\nthe constant slope `a`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "hasDerivAt_affine"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f585ed8aa2d8873da82e7404",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_sqrt_pos",
+      "kind": "lemma",
+      "line": 74,
+      "original_header": "lemma hasDerivAt_sqrt_pos {c : ℝ} (hc : 0 < c) :\n    HasDerivAt Real.sqrt (1 / (2 * Real.sqrt c)) c",
+      "natural_language_context": "Example 4.1.4: The square-root function `f x = √x` is differentiable for\n`x > 0`, and for each `c > 0` its derivative is `1 / (2√c)`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f5ca41ea2526ef99fa40565",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "differenceQuotient_abs_pos",
+      "kind": "lemma",
+      "line": 82,
+      "original_header": "lemma differenceQuotient_abs_pos {x : ℝ} (hx : 0 < x) :\n    differenceQuotient (fun x : ℝ => |x|) 0 x = 1",
+      "natural_language_context": "Example 4.1.5: The absolute-value function is not differentiable at the\norigin, since the difference quotient is `1` for `x > 0` and `-1` for `x < 0`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8a2dc0d7aca9513cf7adac18",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "differenceQuotient_abs_neg",
+      "kind": "lemma",
+      "line": 87,
+      "original_header": "lemma differenceQuotient_abs_neg {x : ℝ} (hx : x < 0) :\n    differenceQuotient (fun x : ℝ => |x|) 0 x = -1",
+      "natural_language_context": "",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3af99f39c973a6d13fc77b06",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "abs_not_differentiable_at_zero",
+      "kind": "lemma",
+      "line": 95,
+      "original_header": "lemma abs_not_differentiable_at_zero :\n    ¬ DifferentiableAt ℝ (fun x : ℝ => |x|) 0",
+      "natural_language_context": "",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f4d2ff08e3030e4fbe84461",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "differentiableAt_real_continuousAt",
+      "kind": "theorem",
+      "line": 101,
+      "original_header": "theorem differentiableAt_real_continuousAt {f : ℝ → ℝ} {c : ℝ}\n (h : DifferentiableAt ℝ f c) : ContinuousAt f c",
+      "natural_language_context": "Proposition 4.1.6: If a real function is differentiable at a point of an\ninterval, then it is continuous at that point.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f54a275b711948980b08a5e7",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_const_mul_at",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem deriv_const_mul_at {f : ℝ → ℝ} {c α : ℝ}\n    (hf : DifferentiableAt ℝ f c) :\n    DifferentiableAt ℝ (fun x => α * f x) c ∧\n      deriv (fun x => α * f x) c = α * deriv f c",
+      "natural_language_context": "Proposition 4.1.7 (Linearity): Let `I` be an interval and let `f g : ℝ → ℝ`\nbe differentiable at `c ∈ I`, with `α : ℝ`. (i) For `h x = α * f x`, the\nderivative satisfies `deriv h c = α * deriv f c`. (ii) For `h x = f x + g x`,\nthe derivative satisfies `deriv h c = deriv f c + deriv g c`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ea41b13225963f52bb07510e",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_add_at",
+      "kind": "theorem",
+      "line": 119,
+      "original_header": "theorem deriv_add_at {f g : ℝ → ℝ} {c : ℝ}\n    (hf : DifferentiableAt ℝ f c) (hg : DifferentiableAt ℝ g c) :\n    DifferentiableAt ℝ (fun x => f x + g x) c ∧\n      deriv (fun x => f x + g x) c = deriv f c + deriv g c",
+      "natural_language_context": "",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8f2a1d5f92758eb4e50e301",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_mul_at",
+      "kind": "theorem",
+      "line": 133,
+      "original_header": "theorem deriv_mul_at {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}\n    (_hc : c ∈ I) (hf : DifferentiableAt ℝ f c) (hg : DifferentiableAt ℝ g c) :\n    DifferentiableAt ℝ (fun x => f x * g x) c ∧\n      deriv (fun x => f x * g x) c =\n        f c * deriv g c + deriv f c * g c",
+      "natural_language_context": "Proposition 4.1.8 (Product rule): For an interval `I` and functions\n`f g : ℝ → ℝ` differentiable at `c ∈ I`, the product `h x = f x * g x` is\ndifferentiable at `c`, and its derivative satisfies\n`deriv h c = f c * deriv g c + deriv f c * g c`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2cc4a071b3b5aaac4c89f771",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_div_at",
+      "kind": "theorem",
+      "line": 149,
+      "original_header": "theorem deriv_div_at {I : Set ℝ} {f g : ℝ → ℝ} {c : ℝ}\n    (hc : c ∈ I) (hf : DifferentiableAt ℝ f c) (hg : DifferentiableAt ℝ g c)\n    (hgnz : ∀ x ∈ I, g x ≠ 0) :\n    DifferentiableAt ℝ (fun x => f x / g x) c ∧\n      deriv (fun x => f x / g x) c =\n        (deriv f c * g c - f c * deriv g c) / (g c) ^ 2",
+      "natural_language_context": "Proposition 4.1.9 (Quotient rule): For an interval `I` and functions\n`f g : ℝ → ℝ` differentiable at `c ∈ I`, with `g x ≠ 0` for all `x ∈ I`, the\nquotient `h x = f x / g x` is differentiable at `c`, and its derivative\nsatisfies `deriv h c = (deriv f c * g c - f c * deriv g c) / (g c)^2`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c308e24a54279cb9b760ebf1",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "hasDerivAt_comp_at",
+      "kind": "lemma",
+      "line": 165,
+      "original_header": "lemma hasDerivAt_comp_at {f g : ℝ → ℝ} {c : ℝ}\n    (hgd : DifferentiableAt ℝ g c) (hfd : DifferentiableAt ℝ f (g c)) :\n    HasDerivAt (fun x => f (g x)) (deriv f (g c) * deriv g c) c",
+      "natural_language_context": "Helper lemma for Proposition 4.1.10: differentiability of the composition\narises from the chain rule for `HasDerivAt`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4cd4c4021c10c1266376d989",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section01.lean",
+      "chapter": "Chap04",
+      "source_name": "deriv_comp_at",
+      "kind": "theorem",
+      "line": 175,
+      "original_header": "theorem deriv_comp_at {f g : ℝ → ℝ} {c : ℝ}\n    (hgd : DifferentiableAt ℝ g c) (hfd : DifferentiableAt ℝ f (g c)) :\n    DifferentiableAt ℝ (fun x => f (g x)) c ∧\n      deriv (fun x => f (g x)) c = deriv f (g c) * deriv g c",
+      "natural_language_context": "Proposition 4.1.10 (Chain rule): Let `I₁, I₂` be intervals, with\n`g : ℝ → ℝ` differentiable at `c ∈ I₁` and taking values in `I₂`, and\n`f : ℝ → ℝ` differentiable at `g c`. If `h x = f (g x)`, then `h` is\ndifferentiable at `c` with derivative `deriv f (g c) * deriv g c`.",
+      "source_sha256": "b382dd8cf99041db187f6cfc9b08177bc08351cb17856f650da00a97fc1eb217",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

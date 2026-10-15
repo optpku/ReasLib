@@ -1,0 +1,203 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+  "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+  "units": [
+    {
+      "item_key": "C-11600443255b6fa686783006",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "LogAxioms",
+      "kind": "def",
+      "line": 13,
+      "original_header": "def LogAxioms (L : ℝ → ℝ) : Prop",
+      "natural_language_context": "Proposition 5.4.1. There exists a unique function `L : (0,∞) → ℝ` such that\n`(i)` `L 1 = 0`; `(ii)` `L` is differentiable with derivative `1/x`; `(iii)`\n`L` is strictly increasing, bijective, and `L x → -∞` as `x → 0⁺` while\n`L x → ∞` as `x → ∞`; `(iv)` `L (x*y) = L x + L y` for `x,y > 0`; `(v)` for\nrational `q` and `x > 0`, `L (x^q) = q * L x`.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d1294f4943a61fe72f43d2b0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "log_satisfies_LogAxioms",
+      "kind": "lemma",
+      "line": 24,
+      "original_header": "lemma log_satisfies_LogAxioms : LogAxioms Real.log",
+      "natural_language_context": "`\\log` from mathlib satisfies the axioms characterizing the logarithm.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "log_satisfies_LogAxioms"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a68105ac4c759de7fa2636df",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "logAxioms_eq_log_on_pos",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "lemma logAxioms_eq_log_on_pos {L : ℝ → ℝ} (hL : LogAxioms L) {x : ℝ} (hx : 0 < x) :\n    L x = Real.log x",
+      "natural_language_context": "",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-305b38cfc491d493b81e7670",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "logAxioms_unique_on_pos",
+      "kind": "lemma",
+      "line": 81,
+      "original_header": "lemma logAxioms_unique_on_pos {L₁ L₂ : ℝ → ℝ} (hL₁ : LogAxioms L₁) (hL₂ : LogAxioms L₂)\n    {x : ℝ} (hx : 0 < x) : L₁ x = L₂ x",
+      "natural_language_context": "",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6cbaf6b2f9967f443d4f3b39",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "exists_unique_log_function",
+      "kind": "theorem",
+      "line": 88,
+      "original_header": "theorem exists_unique_log_function :\n    ∃ L : ℝ → ℝ, LogAxioms L ∧ ∀ L', LogAxioms L' → ∀ {x}, 0 < x → L' x = L x",
+      "natural_language_context": "There exists a function `(0,∞) → ℝ` satisfying the logarithm axioms, unique on `(0,∞)`.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6759af9806d30e19fc0c2965",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "ExpAxioms",
+      "kind": "def",
+      "line": 99,
+      "original_header": "def ExpAxioms (E : ℝ → ℝ) : Prop",
+      "natural_language_context": "Proposition 5.4.2. There exists a unique function `E : ℝ → (0,∞)` such that\n`(i)` `E 0 = 1`; `(ii)` `E` is differentiable with derivative `E x`; `(iii)`\n`E` is strictly increasing, bijective onto `(0,∞)`, `E x → 0` as `x → -∞`,\nand `E x → ∞` as `x → ∞`; `(iv)` `E (x + y) = E x * E y`; `(v)` for rational\n`q`, `E (q * x) = (E x)^q`.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85244fa49ce9b1a185ed4a03",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "exp_satisfies_ExpAxioms",
+      "kind": "lemma",
+      "line": 110,
+      "original_header": "lemma exp_satisfies_ExpAxioms : ExpAxioms Real.exp",
+      "natural_language_context": "`Real.exp` satisfies the axioms characterizing the exponential.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6fedb107188e591862434152",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "exists_unique_exp_function",
+      "kind": "theorem",
+      "line": 127,
+      "original_header": "theorem exists_unique_exp_function : ∃! E : ℝ → ℝ, ExpAxioms E",
+      "natural_language_context": "There exists a unique function `ℝ → (0,∞)` satisfying the exponential axioms.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2a3ffabbc94727a647084afd",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "exp_mul_rpow",
+      "kind": "lemma",
+      "line": 179,
+      "original_header": "lemma exp_mul_rpow (x y : ℝ) : Real.exp (x * y) = (Real.exp x) ^ y",
+      "natural_language_context": "Proposition 5.4.3. Let `x, y ∈ ℝ`. (i) `exp (x*y) = (exp x)^y`.\n(ii) If `x > 0`, then `ln (x^y) = y * ln x`.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7cba66596dea68de8b7834e2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section04.lean",
+      "chapter": "Chap05",
+      "source_name": "log_rpow_pos",
+      "kind": "lemma",
+      "line": 183,
+      "original_header": "lemma log_rpow_pos (x y : ℝ) (hx : 0 < x) : Real.log (x ^ y) = y * Real.log x",
+      "natural_language_context": "See Proposition 5.4.3 (ii). If `x > 0`, then `ln (x^y) = y * ln x`.",
+      "source_sha256": "3db76287fb893bc4b2f127664fe6072d5c262da6f5d347e374b9072b94693d20",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

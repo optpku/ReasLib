@@ -1,4 +1,7 @@
 module
+public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Analysis.Complex.Basic
+
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.ContinuousMap.Compact
 

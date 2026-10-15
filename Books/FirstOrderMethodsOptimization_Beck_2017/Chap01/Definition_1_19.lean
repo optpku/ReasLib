@@ -1,4 +1,6 @@
 module
+public import Mathlib.Analysis.Normed.Lp.PiLp
+
 
 public import ReasLib.Analysis.Normed.Lp.PiLp
 
