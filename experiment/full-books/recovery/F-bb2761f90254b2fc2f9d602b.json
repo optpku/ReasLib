@@ -1,0 +1,75 @@
+{
+  "item_key": "F-bb2761f90254b2fc2f9d602b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "realEpigraph",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.realEpigraph",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_realEpigraph",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_realEpigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realEpigraph_eq_preimage_epigraph",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.realEpigraph_eq_preimage_epigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "preimage_Iic_bot_eq_iInter_realSublevelSets",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.preimage_Iic_bot_eq_iInter_realSublevelSets",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_erealSublevelSet_of_isClosed_realSublevelSets",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.isClosed_erealSublevelSet_of_isClosed_realSublevelSets",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_realSublevelSet_of_isClosed_realEpigraph",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.isClosed_realSublevelSet_of_isClosed_realEpigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lowerSemicontinuous_iff_isClosed_real_epigraph",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.lowerSemicontinuous_iff_isClosed_real_epigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lowerSemicontinuous_iff_isClosed_real_sublevelSets",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.lowerSemicontinuous_iff_isClosed_real_sublevelSets",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LowerSemicontinuous.isClosed_real_sublevelSet",
+      "certificate": "LowerSemicontinuous.recovered_8",
+      "public_reference": "_root_.LowerSemicontinuous.isClosed_real_sublevelSet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_lowerSemicontinuous_tfae",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.ereal_lowerSemicontinuous_tfae",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2b50fa51a8b6a2343682da112c27c202e99bd55498b3e707de5acc999e906242",
+  "source_target_sha256": "cc3c7bbbb34561c4eaed08f07bcb960bbbff440a25827a296db7c106383af823"
+}

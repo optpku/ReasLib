@@ -1,0 +1,57 @@
+{
+  "item_key": "F-3a105278f33b75312eb5a055",
+  "file": "Books/Analysis2_Tao_2022/Chap07/Vitali.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_notMeasurableSet_real",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_notMeasurableSet_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isCaratheodory_of_measure_eq_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isCaratheodory_of_measure_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isCaratheodory_implies_nullMeasurable_for_volume",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isCaratheodory_implies_nullMeasurable_for_volume",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_nonNullMeasurableSet_volume_Icc_real",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.exists_nonNullMeasurableSet_volume_Icc_real",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9836198a9e2a732fa021f172571a1d92880342987e0fd14497985a24c6afe1ad",
+  "source_target_sha256": "2f50743d1ec0ad4da5a7f49194ee06cac17a8ef2b933c83eacff76bfbf8fb001"
+}

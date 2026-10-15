@@ -1,0 +1,279 @@
+{
+  "item_key": "F-0fb36543a79529113c2f1d56",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "RowVector",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.RowVector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_6_1_additiveGroupIdentities",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForLemma_6_1_additiveGroupIdentities",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_1_scalarAssociativityUnit",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForLemma_6_1_scalarAssociativityUnit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_1_scalarDistributivity",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForLemma_6_1_scalarDistributivity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rowVector_real_vector_space_identities",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.rowVector_real_vector_space_identities",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ColumnVector",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.ColumnVector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rowVectorTranspose",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.rowVectorTranspose",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "columnVector_exists_as_transpose",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.columnVector_exists_as_transpose",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "standardBasisRowVector",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.standardBasisRowVector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rowVector_eq_sum_standardBasisRowVector",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.rowVector_eq_sum_standardBasisRowVector",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rowVectorTranspose_eq_sum_standardBasisTranspose",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.rowVectorTranspose_eq_sum_standardBasisTranspose",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsLinearTransformation",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.IsLinearTransformation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MatrixOver",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.MatrixOver",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "matrixProduct",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.matrixProduct",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_6_2_linearMapFromIsLinearTransformation",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForLemma_6_2_linearMapFromIsLinearTransformation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_6_2_matrixCandidateRepresentsT",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForLemma_6_2_matrixCandidateRepresentsT",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_2_toLin_eq_of_representsT",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForLemma_6_2_toLin_eq_of_representsT",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_2_representation_unique",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForLemma_6_2_representation_unique",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linearTransformation_existsUnique_matrixRepresentation",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.linearTransformation_existsUnique_matrixRepresentation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "leftMultiplication_comp_eq_leftMultiplication_mul",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.leftMultiplication_comp_eq_leftMultiplication_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_1_fixedScalar_add",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForProposition_6_1_fixedScalar_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_1_fixedScalar_smul",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_6_1_fixedScalar_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_1_fixedScalar_isLinear",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_6_1_fixedScalar_isLinear",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "t1_isLinearTransformation",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.t1_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_2_rotate_add",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_6_2_rotate_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_2_rotate_smul",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForProposition_6_2_rotate_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "t2_rotatePiOverTwo_isLinearTransformation",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.t2_rotatePiOverTwo_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_3_dropThird_add",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForProposition_6_3_dropThird_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_3_dropThird_smul",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForProposition_6_3_dropThird_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "t3_dropThirdCoordinate_isLinearTransformation",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.t3_dropThirdCoordinate_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_4_embed_add",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForProposition_6_4_embed_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_4_embed_smul",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForProposition_6_4_embed_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_4_embed_isLinear",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForProposition_6_4_embed_isLinear",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "t4_embedInThreeSpace_isLinearTransformation",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.t4_embedInThreeSpace_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_5_identity_add",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForProposition_6_5_identity_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_5_identity_smul",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForProposition_6_5_identity_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_5_identity_isLinear",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForProposition_6_5_identity_isLinear",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "identityMap_isLinearTransformation",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.identityMap_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "composition_isLinearTransformation",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.composition_isLinearTransformation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_7_bound_by_opNorm",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.helperForProposition_6_7_bound_by_opNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_7_bound_by_opNormPlusOne",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.helperForProposition_6_7_bound_by_opNormPlusOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_7_positive_constant",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.helperForProposition_6_7_positive_constant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_7_continuous_apply",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.helperForProposition_6_7_continuous_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linearTransformation_exists_pos_bound_and_continuous",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.linearTransformation_exists_pos_bound_and_continuous",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "82a8514094fba5cdbb0036b25fd9f42d7bdd3d7bf113edbdc349bdac890072fe",
+  "source_target_sha256": "6c8a7f366623b2d9d8af04e99c132e6448026612fa92af51ee6f1454efdefa64"
+}

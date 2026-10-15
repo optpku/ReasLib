@@ -1,0 +1,21 @@
+{
+  "item_key": "F-a2cf252773fb157fac9c83e6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Corollary_2_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "continuous_real_isClosed",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.continuous_real_isClosed",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5bb857cfb94793e2391702b2ce2165ff4a3a9e5381c7f1790eee2f8188efb0bc",
+  "source_target_sha256": "d947dfc68f9dd06cf76c936294caaf7c577f2b9f4eafa0567f20ebbf785068e0"
+}

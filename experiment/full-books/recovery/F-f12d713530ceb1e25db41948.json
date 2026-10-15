@@ -1,0 +1,27 @@
+{
+  "item_key": "F-f12d713530ceb1e25db41948",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section05.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsTwiceContinuouslyDifferentiableOn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsTwiceContinuouslyDifferentiableOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "clairaut_mixed_partials_within",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.clairaut_mixed_partials_within",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a1b79006dd814838a4e840ffb6e6e03f860996dc60cca11ddf8e396651bc840c",
+  "source_target_sha256": "a314680ca448f2ec094e5aaae42e6678188610d91ce5469c15f2b4672e0e5995"
+}

@@ -1,0 +1,129 @@
+{
+  "item_key": "F-babc4301ffad31ae0b545ffe",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "pointwiseConverges",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.pointwiseConverges",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "pointwiseConverges_iff_abs_sub_lt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.pointwiseConverges_iff_abs_sub_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pointwiseConverges_pow_even",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.pointwiseConverges_pow_even",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_partialSums_geometric_of_abs_lt_one",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.tendsto_partialSums_geometric_of_abs_lt_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_sin_nat_mul_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.tendsto_sin_nat_mul_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_sin_nat_mul_pi",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.tendsto_sin_nat_mul_pi",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_irrational_div_two_pi_in_Icc",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.exists_irrational_div_two_pi_in_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_tendsto_sin_nat_mul_of_irrational",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.not_tendsto_sin_nat_mul_of_irrational",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_nonconvergent_sin_nat_mul",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.exists_nonconvergent_sin_nat_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformConverges",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.uniformConverges",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uniformConverges.pointwiseConverges",
+      "certificate": "uniformConverges.recovered_10",
+      "public_reference": "_root_.uniformConverges.pointwiseConverges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_x_pow_even_ge_half",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.exists_x_pow_even_ge_half",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_uniformConverges_pow_even_on_unit_interval",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.not_uniformConverges_pow_even_on_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformConverges_pow_even_on_subinterval",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.uniformConverges_pow_even_on_subinterval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformNormOn",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.uniformNormOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uniformConverges_iff_uniformNormOn_tendsto_zero",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.uniformConverges_iff_uniformNormOn_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformConverges_nat_mul_add_sin_div_nat",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.uniformConverges_nat_mul_add_sin_div_nat",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformlyCauchy",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.uniformlyCauchy",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uniformlyCauchy_iff_exists_uniformLimit",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.uniformlyCauchy_iff_exists_uniformLimit",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a9f31329a01d8db6e3a76f33395ac6ffe5666c8bb1a11dc8e54a395535ea3856",
+  "source_target_sha256": "1158d0783a9d6ccb122a46ce0e295a416d90d719b43612f33441a7b8eeb56980"
+}

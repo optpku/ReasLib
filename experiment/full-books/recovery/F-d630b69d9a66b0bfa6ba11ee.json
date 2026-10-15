@@ -1,0 +1,87 @@
+{
+  "item_key": "F-d630b69d9a66b0bfa6ba11ee",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section07.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "linear_inverse_of_bijective_linear_map",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.linear_inverse_of_bijective_linear_map",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_hasDerivAt_f_at_x0",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_6_9_hasDerivAt_f_at_x0",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_eventually_right_inverse_near_y0",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_6_9_eventually_right_inverse_near_y0",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_localIntervalWithinIAndPreimageJ",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_6_9_localIntervalWithinIAndPreimageJ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_strictOrderOnLocalInterval",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForTheorem_6_9_strictOrderOnLocalInterval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_localImageNeighborhoodAt_y0",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForTheorem_6_9_localImageNeighborhoodAt_y0",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_orderBehaviorOf_g_on_localImage",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForTheorem_6_9_orderBehaviorOf_g_on_localImage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_continuousAt_g_at_y0",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForTheorem_6_9_continuousAt_g_at_y0",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_9_hasDerivAt_g_at_y0",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_6_9_hasDerivAt_g_at_y0",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inverse_function_theorem_one_variable_6_9",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.inverse_function_theorem_one_variable_6_9",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LocallyInvertibleNear",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.LocallyInvertibleNear",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "inverse_function_theorem_several_variables_6_10",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.inverse_function_theorem_several_variables_6_10",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "041864de8f823c12da760db923aafd6c395e47e0cc2358a90dee965e291444f3",
+  "source_target_sha256": "b6a298281b1bdd2141c3d74ad18ea8b939561806c61d75fb601370a7c86f0093"
+}

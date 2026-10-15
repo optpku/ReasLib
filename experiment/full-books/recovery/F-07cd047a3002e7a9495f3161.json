@@ -1,0 +1,435 @@
+{
+  "item_key": "F-07cd047a3002e7a9495f3161",
+  "file": "Books/Analysis2_Tao_2022/Chap04/section06.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "complexNumbers",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.complexNumbers",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexNumbers_exists_real_imag",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.Complex.re_add_im",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_2_canonicalDecompositionExists",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForLemma_4_6_2_canonicalDecompositionExists",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_2_coordinatesFromRepresentation",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForLemma_4_6_2_coordinatesFromRepresentation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_2_uniqueDecompositionPair",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForLemma_4_6_2_uniqueDecompositionPair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_2_iSquared",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForLemma_4_6_2_iSquared",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_2_negEqualsNegOneMul",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForLemma_4_6_2_negEqualsNegOneMul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_unique_decomposition_i_sq_and_neg_mul",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.complex_unique_decomposition_i_sq_and_neg_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexNumbersAsPairs",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.complexNumbersAsPairs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexPairAdd",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.complexPairAdd",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexPairNeg",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.complexPairNeg",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexPairZero",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.complexPairZero",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexPairAddNegZeroData",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.complexPairAddNegZeroData",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complex_addition_abelian_group_axioms",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.complex_addition_abelian_group_axioms",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexPairMulOneData",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.complexPairMulOneData",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "realToComplexEmbedding",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.realToComplexEmbedding",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "realToComplexEmbedding_respects_operations",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.realToComplexEmbedding_respects_operations",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "imaginaryUnit",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.imaginaryUnit",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsRealComplex",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.IsRealComplex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsPurelyImaginaryComplex",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.IsPurelyImaginaryComplex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complex_real_imaginary_parts_and_conjugate",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.complex_real_imaginary_parts_and_conjugate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_2_re_eq_add_star",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_4_6_2_re_eq_add_star",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_2_im_eq_sub_star",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_4_6_2_im_eq_sub_star",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_re_and_im_eq_conjugate_formulas",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.complex_re_and_im_eq_conjugate_formulas",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_3_conj_add_neg_mul",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForLemma_4_6_3_conj_add_neg_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_3_conj_involutive",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForLemma_4_6_3_conj_involutive",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_3_conj_eq_iff_eq",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForLemma_4_6_3_conj_eq_iff_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_3_conj_fixed_iff_isReal",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForLemma_4_6_3_conj_fixed_iff_isReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_conjugation_involution",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.complex_conjugation_involution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.complexAbsoluteValue",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexAbsoluteValue_nonnegative",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.complexAbsoluteValue_nonnegative",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_eq_zero_iff",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.complexAbsoluteValue_eq_zero_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_6_mulConj_eq_normSqCast",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForLemma_4_6_6_mulConj_eq_normSqCast",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_6_mulConj_re_eq_normSq",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForLemma_4_6_6_mulConj_re_eq_normSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_6_mulConj_re_eq_absSq",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForLemma_4_6_6_mulConj_re_eq_absSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_6_sqrt_absSq_eq_absValue",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForLemma_4_6_6_sqrt_absSq_eq_absValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_mul_conj_eq_abs_sq_and_abs_eq_sqrt",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.complex_mul_conj_eq_abs_sq_and_abs_eq_sqrt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_mul",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.complexAbsoluteValue_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_conj",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.complexAbsoluteValue_conj",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_div_of_ne_zero",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.complexAbsoluteValue_div_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexReciprocalQuotientPartialData",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.complexReciprocalQuotientPartialData",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexReciprocalPartial",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.complexReciprocalPartial",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexQuotientPartial",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.complexQuotientPartial",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complexExponential",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.complexExponential",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "complex_exp_add",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.complex_exp_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_exp_conj",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.complex_exp_conj",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_9_absRe_le_complexAbs",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.helperForLemma_4_6_9_absRe_le_complexAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_9_negComplexAbs_le_re",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.helperForLemma_4_6_9_negComplexAbs_le_re",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_9_re_le_complexAbs",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.helperForLemma_4_6_9_re_le_complexAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realPart_le_complexAbsoluteValue",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.realPart_le_complexAbsoluteValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_10_absIm_le_complexAbs",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.helperForLemma_4_6_10_absIm_le_complexAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_10_negComplexAbs_le_im",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.helperForLemma_4_6_10_negComplexAbs_le_im",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_10_im_le_complexAbs",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.helperForLemma_4_6_10_im_le_complexAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "imagPart_le_complexAbsoluteValue",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.imagPart_le_complexAbsoluteValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_le_abs_re_add_abs_im",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.complexAbsoluteValue_le_abs_re_add_abs_im",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_add_le",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.complexAbsoluteValue_add_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_4_normEq_iff_sameRay",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.helperForProposition_4_6_4_normEq_iff_sameRay",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_4_sameRay_to_existsPosMul",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.helperForProposition_4_6_4_sameRay_to_existsPosMul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_4_existsPosMul_to_normEq",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.helperForProposition_4_6_4_existsPosMul_to_normEq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complexAbsoluteValue_add_eq_add_iff_exists_pos_real_mul",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.complexAbsoluteValue_add_eq_add_iff_exists_pos_real_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_5_posNegOne_from_posI",
+      "certificate": "recovered_60",
+      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne_from_posI",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_5_posNegOne_from_negI",
+      "certificate": "recovered_61",
+      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne_from_negI",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_5_posNegOne",
+      "certificate": "recovered_62",
+      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_6_5_contradiction_from_posNegOne",
+      "certificate": "recovered_63",
+      "public_reference": "_root_.helperForProposition_4_6_5_contradiction_from_posNegOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "no_complex_positive_negative_zero_partition",
+      "certificate": "recovered_64",
+      "public_reference": "_root_.no_complex_positive_negative_zero_partition",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_tendsto_iff_re_im_tendsto",
+      "certificate": "recovered_65",
+      "public_reference": "_root_.complex_tendsto_iff_re_im_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_14_arith_tendsto_bundle",
+      "certificate": "recovered_66",
+      "public_reference": "_root_.helperForLemma_4_6_14_arith_tendsto_bundle",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_14_star_tendsto",
+      "certificate": "recovered_67",
+      "public_reference": "_root_.helperForLemma_4_6_14_star_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_4_6_14_div_tendsto",
+      "certificate": "recovered_68",
+      "public_reference": "_root_.helperForLemma_4_6_14_div_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "complex_limit_laws",
+      "certificate": "recovered_69",
+      "public_reference": "_root_.complex_limit_laws",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fb47487d787edc5e5b4ea0d3dfb54b5b590366a69a66ac8322c0a15e4008ec54",
+  "source_target_sha256": "425a23db9ba86d2b0430a11c4a1f2e8c141c850177f17a5e81e62c4bbd26ba53"
+}

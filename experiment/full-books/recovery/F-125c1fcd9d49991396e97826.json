@@ -1,0 +1,129 @@
+{
+  "item_key": "F-125c1fcd9d49991396e97826",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "metricProjection",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.metricProjection",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "metricProjectionOfComplete",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.metricProjectionOfComplete",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "projectionPoint",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.projectionPoint",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "norm_sub_metricProjectionOfComplete_eq_iInf",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.norm_sub_metricProjectionOfComplete_eq_iInf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_sub_metricProjectionOfComplete_le_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.inner_sub_metricProjectionOfComplete_le_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infDist_eq_dist_metricProjectionOfComplete",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.infDist_eq_dist_metricProjectionOfComplete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricProjection_eq_metricProjectionOfComplete",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.metricProjection_eq_metricProjectionOfComplete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectionPoint_eq_metricProjectionOfComplete",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.projectionPoint_eq_metricProjectionOfComplete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_sub_metricProjection_eq_iInf",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.norm_sub_metricProjection_eq_iInf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_sub_metricProjection_le_zero",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.inner_sub_metricProjection_le_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infDist_eq_dist_metricProjection",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.infDist_eq_dist_metricProjection",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "halfSqInfDistRemainderBound",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.halfSqInfDistRemainderBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasGradientAt_half_sq_infDist",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.hasGradientAt_half_sq_infDist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradient_half_sq_infDist_eq_sub_metricProjection",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.gradient_half_sq_infDist_eq_sub_metricProjection",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectionPoint_mem",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.projectionPoint_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectionPoint_eq_self_of_mem",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.projectionPoint_eq_self_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricProjection_eq_self_of_mem",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.metricProjection_eq_self_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectionPoint_isMinOn",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.projectionPoint_isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_projectionPoint_of_mem_isMinOn",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.eq_projectionPoint_of_mem_isMinOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4380fb0b6622b82cfc5e3cee5877ffb435af65b138181e27645a7045a25a59ab",
+  "source_target_sha256": "15727d028e8efdd74790dd44b284079b2485a2110e604d31a344a40d416ff7d5"
+}

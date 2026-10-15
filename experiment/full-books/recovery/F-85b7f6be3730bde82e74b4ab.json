@@ -1,0 +1,45 @@
+{
+  "item_key": "F-85b7f6be3730bde82e74b4ab",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section06.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "contraction",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.contraction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fixedPoint",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.fixedPoint",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fixedPoint_iff_isFixedPt",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fixedPoint_iff_isFixedPt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "contraction_unique_fixedPoint",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.contraction_unique_fixedPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metric_picard_existence_uniqueness",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.metric_picard_existence_uniqueness",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1dc141517914dd72758759980d7f34a7897e9c80e5db4e726a657b1c5b10758f",
+  "source_target_sha256": "855e68d41c050526e1af81417404bb9c3ccff48635116a149cc21fd066e66aa7"
+}

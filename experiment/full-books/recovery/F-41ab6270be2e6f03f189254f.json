@@ -1,0 +1,255 @@
+{
+  "item_key": "F-41ab6270be2e6f03f189254f",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section03_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "oneSidedDirectionalDifferenceQuotientWithin",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.oneSidedDirectionalDifferenceQuotientWithin",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "oneSidedDirectionallyDifferentiableWithinAt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.oneSidedDirectionallyDifferentiableWithinAt",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "oneSidedDirectionalDerivWithin",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.oneSidedDirectionalDerivWithin",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_6_6_zero_mem_directionConstraint",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForLemma_6_6_zero_mem_directionConstraint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_tendsto_nhdsWithin_zero_forces_value",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForLemma_6_6_tendsto_nhdsWithin_zero_forces_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_differenceQuotient_valueAtZero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForLemma_6_6_differenceQuotient_valueAtZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_limit_forces_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_limit_forces_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_no_unpunctured_limit_of_ne_zero",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForLemma_6_6_no_unpunctured_limit_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_id_hasFDerivWithinAt_univ",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForLemma_6_6_id_hasFDerivWithinAt_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_identity_differenceQuotient_of_ne_zero",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForLemma_6_6_identity_differenceQuotient_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_identity_punctured_directional_limit",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForLemma_6_6_identity_punctured_directional_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_identity_limit_impossible",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_identity_limit_impossible",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_identity_counterexample_data",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForLemma_6_6_identity_counterexample_data",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_standardBasisVector_finOne_ne_zero",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForLemma_6_6_standardBasisVector_finOne_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_identity_counterexample_finOne",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_identity_counterexample_finOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_finOne_identity_punctured_limit_and_unpunctured_failure",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForLemma_6_6_finOne_punctured_and_unpunctured",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_identity_unpunctured_limit_forces_direction_zero",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForLemma_6_6_identity_unpunctured_limit_forces_direction_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_hasFDerivAt_of_hasFDerivWithinAt_interior",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForLemma_6_6_hasFDerivAt_of_hasFDerivWithinAt_interior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_tendsto_directionalQuotient_on_punctured_nhds",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForLemma_6_6_tendsto_directionalQuotient_on_punctured_nhds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_mono_to_constrainted_punctured_filter",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForLemma_6_6_mono_to_constrainted_punctured_filter",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_punctured_directional_limit_of_hasFDerivWithinAt",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForLemma_6_6_punctured_directional_limit_of_hasFDerivWithinAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_hasDirectionalDerivWithinAt_eq_fderiv_punctured",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForLemma_6_6_hasDirectionalDerivWithinAt_eq_fderiv_punctured",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_hasDirectionalDerivWithinAt_eq_fderiv_corrected",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForLemma_6_6_hasDirectionalDerivWithinAt_eq_fderiv_corrected",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_target_claim_forces_zero",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForLemma_6_6_target_claim_forces_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_nonzero_directionalValue_precludes_unpunctured_target",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForLemma_6_6_nonzero_directionalValue_precludes_unpunctured_target",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_directionConstraint_eq_insert_zero_punctured",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForLemma_6_6_directionConstraint_eq_insert_zero_punctured",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_limit_of_punctured_limit_and_zero_directional_value",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_limit_of_punctured_zero_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_limit_iff_zero_of_punctured_limit",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_limit_iff_zero_of_punctured_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_explicit_unpunctured_counterexample_data",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForLemma_6_6_explicit_unpunctured_counterexample_data",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_explicit_unpunctured_counterexample_data_with_nonzero_value",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.helperForLemma_6_6_explicit_nonzero_counterexample_data",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_universal_claim_false",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_universal_claim_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_unpunctured_nonzero_directional_universal_claim_false",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForLemma_6_6_unpunctured_nonzero_directional_universal_claim_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_target_tendsto_iff_directionalValue_eq_zero",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForLemma_6_6_target_tendsto_iff_directionalValue_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_not_target_tendsto_of_nonzero_directionalValue",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForLemma_6_6_not_target_tendsto_of_nonzero_directionalValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_not_target_tendsto_iff_nonzero_directionalValue",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForLemma_6_6_not_target_tendsto_iff_nonzero_directionalValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_all_unpunctured_targets_force_zero_fderiv",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForLemma_6_6_all_unpunctured_targets_force_zero_fderiv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_target_proof_contradicts_nonzero_directionalValue",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForLemma_6_6_target_proof_contradicts_nonzero_directionalValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_not_target_of_targetIff_directionalValue_eq_zero",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.helperForLemma_6_6_not_target_of_targetIff_directionalValue_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_targetIffFalse_of_targetIffZero_and_nonzero_directionalValue",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.helperForLemma_6_6_targetIffFalse_of_targetIffZero_nonzero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_6_6_targetIffFalse_of_nonzero_directionalValue",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.helperForLemma_6_6_targetIffFalse_of_nonzero_directionalValue",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ab664ca6deab2a4a8b66e6789960d8dc88571d78df98fb25d6f6c71ea77d8911",
+  "source_target_sha256": "4c5db1a298d5ba703e47a1d5574f10801eafe96413895b337e79ae213e290bb1"
+}

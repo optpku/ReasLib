@@ -1,0 +1,21 @@
+{
+  "item_key": "F-3862ef5c9b1041492902cbf6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_matrix_trace_representation",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_matrix_trace_representation",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dae9be29f480f61ec4c3a115d90a86fb4f8cfb6f9cda10e22bd530b0a96c7c9a",
+  "source_target_sha256": "3c65ba4d06ff7dcc46a3e3ab2462a21f98633c88d00354b60967d543e7f44bb8"
+}

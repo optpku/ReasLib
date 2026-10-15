@@ -1,0 +1,195 @@
+{
+  "item_key": "F-823a9c83cd46b52ec40d3507",
+  "file": "Books/Analysis2_Tao_2022/Chap05/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsPeriodicWithPeriod",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsPeriodicWithPeriod",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsZPeriodic",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.IsZPeriodic",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsLZPeriodic",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.IsLZPeriodic",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "integerPart",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.integerPart",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fractionalPart",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.fractionalPart",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExample_5_1_2_realToComplex_periodic",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.Function.Periodic.comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_1_2_base_periodic_trig_exp",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForExample_5_1_2_base_periodic_trig_exp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_1_2_periodic_mul_int_right",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForExample_5_1_2_periodic_mul_int_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_1_2_identity_not_periodic_with_positive_period",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForExample_5_1_2_identity_not_periodic_with_positive_period",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_1_2_constant_one_isPeriodicWithPeriod",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForExample_5_1_2_constant_one_isPeriodicWithPeriod",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicity_examples_basic",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.periodicity_examples_basic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForCorollary_5_1_1_intShift_ofPeriodic",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForCorollary_5_1_1_intShift_ofPeriodic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForCorollary_5_1_1_intShift_ofIsPeriodicWithPeriod",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForCorollary_5_1_1_intShift_ofIsPeriodicWithPeriod",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForCorollary_5_1_1_unitPeriodSpecialization",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForCorollary_5_1_1_unitPeriodSpecialization",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodic_integer_shift_invariance",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.periodic_integer_shift_invariance",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "squareWave",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.squareWave",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "zPeriodic_trig_modes_and_squareWave",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.zPeriodic_trig_modes_and_squareWave",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5a_boundedRange_of_continuous_periodic",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForLemma_5_1_5a_boundedRange_of_continuous_periodic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isZPeriodic_continuous_bounded",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.isZPeriodic_continuous_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5b_add_closed",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForLemma_5_1_5b_add_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5b_sub_closed",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForLemma_5_1_5b_sub_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5b_mul_closed",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForLemma_5_1_5b_mul_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5b_smul_closed",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForLemma_5_1_5b_smul_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isZPeriodic_continuous_add_sub_mul_smul",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.isZPeriodic_continuous_add_sub_mul_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5c_continuous_of_uniform_limit",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForLemma_5_1_5c_continuous_of_uniform_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5c_eventuallyEq_shifted_sequence",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForLemma_5_1_5c_eventuallyEq_shifted_sequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5c_shift_eq_of_uniform_limit",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForLemma_5_1_5c_shift_eq_of_uniform_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isZPeriodic_continuous_of_tendstoUniformly",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.isZPeriodic_continuous_of_tendstoUniformly",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1bf29d6e909497c70fe256dbb6616331199f93b1df4bd666d677adc08c14594d",
+  "source_target_sha256": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79"
+}

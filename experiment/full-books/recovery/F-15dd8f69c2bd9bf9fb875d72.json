@@ -1,0 +1,75 @@
+{
+  "item_key": "F-15dd8f69c2bd9bf9fb875d72",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section04.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "CauchySequence",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.CauchySequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cauchySequence_iff_cauchySeq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.cauchySequence_iff_cauchySeq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example_242_one_div_nat_cauchy",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.example_242_one_div_nat_cauchy",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neg_one_pow_even_odd",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.neg_one_pow_even_odd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neg_one_pow_consecutive_abs",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.neg_one_pow_consecutive_abs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example_243_neg_one_pow_not_cauchy",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.example_243_neg_one_pow_not_cauchy",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cauchySequence_bounded",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.cauchySequence_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergentSequence_cauchySequence",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.convergentSequence_cauchySequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cauchySequence_convergentSequence",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.cauchySequence_convergentSequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cauchySequence_iff_convergentSequence",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.cauchySequence_iff_convergentSequence",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7fecbc75cbe734b4028d8ff0241a2e78215b824eb583aeab39096d09d1cdc0b6",
+  "source_target_sha256": "a959ce430528074457400dc17f32db60b89b3676b454469fe16355d5efe50472"
+}

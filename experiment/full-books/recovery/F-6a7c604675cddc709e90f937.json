@@ -1,0 +1,51 @@
+{
+  "item_key": "F-6a7c604675cddc709e90f937",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section03.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "intervalIntegral_deriv_eq_sub",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.intervalIntegral_deriv_eq_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integral_square_unit_interval",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.integral_square_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fundamental_theorem_of_calculus_second",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fundamental_theorem_of_calculus_second",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalIntegral_change_of_variables",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.intervalIntegral_change_of_variables",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integral_mul_cos_square_root_pi",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.integral_mul_cos_square_root_pi",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_integrable_log_abs_div_x_on_neg_one_one",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.not_integrable_log_abs_div_x_on_neg_one_one",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7bad60425bd815a6c02f0010bdf50ba45fda11bb7c1f11c9512359b54a0e6e4c",
+  "source_target_sha256": "7aa75d7ceb515749db9689794b40793ce685bb33440ed28190e9ef44dc108eff"
+}

@@ -1,0 +1,99 @@
+{
+  "item_key": "F-7933d017614966d17595dc7d",
+  "file": "Books/Analysis2_Tao_2022/Chap07/section05_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsLebesgueMeasurableFunction",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsLebesgueMeasurableFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "continuous_preimage_borel_nullMeasurable",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.MeasureTheory.continuous_preimage_borel_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_openBox_isOpen",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForLemma_7_11_openBox_isOpen",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_preimageImage_subset",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForLemma_7_11_preimageImage_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_preimageImage_compl",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForLemma_7_11_preimageImage_compl",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_preimageImage_iUnion",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForLemma_7_11_preimageImage_iUnion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_openBoxFamily",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForLemma_7_11_openBoxFamily",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_7_11_cylinderOpenFamily",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForLemma_7_11_cylinderOpenFamily",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_7_11_cylinderOpen_isTopologicalBasis",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForLemma_7_11_cylinderOpen_isTopologicalBasis",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_openBox_refines_cylinder",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForLemma_7_11_openBox_refines_cylinder",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_openBox_isTopologicalBasis",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForLemma_7_11_openBox_isTopologicalBasis",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_isOpen_measurableSet_generateFrom_openBoxes",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForLemma_7_11_isOpen_measurableSet_generateFrom_openBoxes",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_11_nullMeasurable_preimage_of_generateFrom",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForLemma_7_11_nullMeasurable_preimage_of_generateFrom",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isLebesgueMeasurableFunction_iff_preimage_openBox_nullMeasurable",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.isLebesgueMeasurableFunction_iff_preimage_openBox_nullMeasurable",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2088bee8618de3ddffd6d144d88d115b23438825bd4facfa74c4e771a74d8027",
+  "source_target_sha256": "ad96f6b9208b4312868017edb368827321f4a11f48c9f43a61384b4b0c375c80"
+}

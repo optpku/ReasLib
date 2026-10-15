@@ -1,0 +1,33 @@
+{
+  "item_key": "F-a30bb2ec43380f045a71fe8c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "has_directional_derivative_at",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.has_directional_derivative_at",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "directional_derivative",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.directional_derivative",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "directional_derivative_eq_of_has_directional_derivative_at",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.directional_derivative_eq_of_has_directional_derivative_at",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1ed09525d175f55679f6072c9d701e27acd6c428675f544df603fb65d093077a",
+  "source_target_sha256": "253bcbd8d5e9172b8a8f6a494c02889fc4831b8e112bab430af895c4c2de93c5"
+}

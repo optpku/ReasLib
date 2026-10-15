@@ -1,0 +1,189 @@
+{
+  "item_key": "F-2217c4ce74c84b3f4946ece9",
+  "file": "Books/Analysis2_Tao_2022/Chap04/section02_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsRealAnalyticAt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsRealAnalyticAt",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsRealAnalyticOn",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.IsRealAnalyticOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "HasNoIsolatedPoints",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.HasNoIsolatedPoints",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SubtypeExtension",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.SubtypeExtension",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "FirstDerivativeSub",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.FirstDerivativeSub",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IteratedDerivativeSub",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.IteratedDerivativeSub",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "IsOnceDifferentiableSub",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.IsOnceDifferentiableSub",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsKTimesDifferentiableSub",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.IsKTimesDifferentiableSub",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsSmoothSub",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.IsSmoothSub",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "absCube",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.absCube",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForProposition_4_2_1_absCube_eq_absRpowThree",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_absCube",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_absCube",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_xMulAbs",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_xMulAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_1_hasDerivAt_derivAbsCube",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_derivAbsCube",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_interval_hasNoIsolatedPoints",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_4_2_2_interval_hasNoIsolatedPoints",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_kZero_seriesTerm_eq",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForProposition_4_2_2_kZero_seriesTerm_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_seriesFormula_kZero",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForProposition_4_2_2_seriesFormula_kZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_iteratedDerivativeSub_eq_iteratedDerivWithin",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForProposition_4_2_2_iteratedDerivativeSub_eq_iteratedDerivWithin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_isKTimesDifferentiableSub_of_allOnceDifferentiable",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.isKTimesDifferentiableSub_of_allOnceDifferentiable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_hasFPowerSeriesWithinOnBall_of_seriesData",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_4_2_2_hasFPowerSeriesWithinOnBall_of_seriesData",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_iteratedFDerivSeries_term_formula",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeries_term_formula",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_iteratedDerivWithin_series_formula",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForProposition_4_2_2_iteratedDerivWithin_series_formula",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realAnalyticOnInterval_iteratedDerivative_eq_powerSeries",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.realAnalyticOnInterval_iteratedDerivative_eq_powerSeries",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "3194c0dcbf3b1063a03415526dce188cc5c67e832a72c9f7e3139abe591d5942",
+  "source_target_sha256": "57cab1a650fda2d844e6adf46aebb3043158ed1b48a86e15424d016e5ddba3e7"
+}

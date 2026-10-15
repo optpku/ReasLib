@@ -1,0 +1,75 @@
+{
+  "item_key": "F-b77895d3a3b18a7a73696e00",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "euclidean_distance_potential",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.euclidean_distance_potential",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "euclidean_distance_potential_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.euclidean_distance_potential_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_distance_potential_empty",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.euclidean_distance_potential_empty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineValue_eq_half_norm_sq_sub_sqDist",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.affineValue_eq_half_norm_sq_sub_sqDist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineValue_le_potential",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.affineValue_le_potential",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineValue_combo",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.affineValue_combo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "half_norm_sq_convexOn_univ",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.half_norm_sq_convexOn_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_distance_potential_eq_sSup_affine",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.euclidean_distance_potential_eq_sSup_affine",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_distance_potential_eq_sSup_affine_apply",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.euclidean_distance_potential_eq_sSup_affine_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_distance_potential_convex",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.euclidean_distance_potential_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1b6fdbefe62ed95dc1d46dce7863d7e3701be3699f7940e7b007c5b92e3584f9",
+  "source_target_sha256": "dfb63a0c60db9e4a6310c2074bd17427f3ad54f0963aa579e36ca5ccd9493f02"
+}

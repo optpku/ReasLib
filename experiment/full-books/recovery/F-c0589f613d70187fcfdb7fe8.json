@@ -1,0 +1,231 @@
+{
+  "item_key": "F-c0589f613d70187fcfdb7fe8",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap02/section02.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "squeeze_converges",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.squeeze_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "squeeze_convergentSequence",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.squeeze_convergentSequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inv_mul_sqrt_bounds",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.inv_mul_sqrt_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inv_mul_sqrt_converges_to_zero",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.inv_mul_sqrt_converges_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_le_of_pointwise_le",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.limit_le_of_pointwise_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_nonneg_of_pointwise_nonneg",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.limit_nonneg_of_pointwise_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_lower_bound_of_pointwise",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.limit_lower_bound_of_pointwise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_upper_bound_of_pointwise",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.limit_upper_bound_of_pointwise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_nonneg_and_between_bounds",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.limit_nonneg_and_between_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_add_of_convergent",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.limit_add_of_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_sub_of_convergent",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.limit_sub_of_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_mul_of_convergent",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.limit_mul_of_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_div_of_convergent",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.limit_div_of_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_sqrt_of_nonneg",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.limit_sqrt_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "limit_abs_of_convergent",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.limit_abs_of_convergent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_convergentSequence",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.abs_convergentSequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.sqrtTwoNewtonSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence_pos",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.sqrtTwoNewtonSequence_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence_sq_sub_two_nonneg",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.sqrtTwoNewtonSequence_sq_sub_two_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence_monotone",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.sqrtTwoNewtonSequence_monotone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence_tendsto",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.sqrtTwoNewtonSequence_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrtTwoNewtonSequence_converges",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.sqrtTwoNewtonSequence_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.quadraticRecursiveSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence_one_lower_bound",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.quadraticRecursiveSequence_one_lower_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence_unbounded",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.quadraticRecursiveSequence_unbounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence_diverges",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.quadraticRecursiveSequence_diverges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence_zero_eq_zero",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.quadraticRecursiveSequence_zero_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticRecursiveSequence_zero_converges",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.quadraticRecursiveSequence_zero_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "converges_of_abs_sub_le_converging_to_zero",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.converges_of_abs_sub_le_converging_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergentSequence_of_abs_sub_le_converging_to_zero",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.convergentSequence_of_abs_sub_le_converging_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pow_sequence_converges_or_unbounded",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.pow_sequence_converges_or_unbounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ratio_test_for_sequences",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.ratio_test_for_sequences",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pow_two_over_factorial_nonzero",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.pow_two_over_factorial_nonzero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pow_two_over_factorial_ratio_limit",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.pow_two_over_factorial_ratio_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pow_two_over_factorial_converges_to_zero",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.pow_two_over_factorial_converges_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nth_root_sequence_converges_to_one",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.nth_root_sequence_converges_to_one",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a6eb3a54532f8dedeaaebbc79c70e32f85c90db1234d723f4a1fe06328a6fc3e",
+  "source_target_sha256": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4"
+}

@@ -1,0 +1,33 @@
+{
+  "item_key": "F-655604a494292282b90d9784",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/LinearMapFiniteDimensionalNorm.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "LinearMap.instNormFiniteDimensional",
+      "certificate": "LinearMap.recovered_0",
+      "public_reference": "_root_.LinearMap.instNormFiniteDimensional",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "LinearMap.norm_def",
+      "certificate": "LinearMap.recovered_1",
+      "public_reference": "_root_.LinearMap.norm_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearMap.toContinuousLinearMap_norm",
+      "certificate": "LinearMap.recovered_2",
+      "public_reference": "_root_.LinearMap.toContinuousLinearMap_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1bc3946ba59dfba59139d25af8a16e25b77ba7867c85f104031dfa1deade5e85",
+  "source_target_sha256": "670f50d5bf72cbb376bcaa5dfb8f4010312fd463aaf6d8b7d0378dafb1dbe34b"
+}

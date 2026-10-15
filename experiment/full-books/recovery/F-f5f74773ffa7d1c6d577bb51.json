@@ -1,0 +1,241 @@
+{
+  "item_key": "F-f5f74773ffa7d1c6d577bb51",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section01.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IntervalPartition",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "IntervalPartition.delta",
+      "certificate": "IntervalPartition.recovered_1",
+      "public_reference": "_root_.IntervalPartition.delta",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lowerTag",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.lowerTag",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "upperTag",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.upperTag",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lowerDarbouxSum",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.lowerDarbouxSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "upperDarbouxSum",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.upperDarbouxSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lower_upper_sum_bounds",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.lower_upper_sum_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lowerDarbouxIntegral",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.lowerDarbouxIntegral",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "upperDarbouxIntegral",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.upperDarbouxIntegral",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "realRationals",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.realRationals",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dirichletFunction",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.dirichletFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dirichletFunction_bounds",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.dirichletFunction_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dirichlet_subinterval_has_rat_irr",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.dirichlet_subinterval_has_rat_irr",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dirichlet_tags_eq",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.dirichlet_tags_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_sum_delta",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.intervalPartition_sum_delta",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dirichlet_darboux_sums",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.dirichlet_darboux_sums",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unitIntervalPartition",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.unitIntervalPartition",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dirichletFunction_lower_integral",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.dirichletFunction_lower_integral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dirichletFunction_upper_integral",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.dirichletFunction_upper_integral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IntervalPartition.IsRefinement",
+      "certificate": "IntervalPartition.recovered_19",
+      "public_reference": "_root_.IntervalPartition.IsRefinement",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lower_upper_sum_refinement",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.lower_upper_sum_refinement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_nonempty",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.intervalPartition_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_common_refinement",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.intervalPartition_common_refinement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bounded_of_between",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.bounded_of_between",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lower_sum_le_upper_sum_any",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.lower_sum_le_upper_sum_any",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lower_upper_integral_bounds",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.lower_upper_integral_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "RiemannIntegrableOn",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.RiemannIntegrableOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "riemannIntegrableFunctions",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.riemannIntegrableFunctions",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "riemannIntegral",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.riemannIntegral",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "riemannIntegral_bounds",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.riemannIntegral_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constant_function_riemannIntegral",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.constant_function_riemannIntegral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stepFunctionExample",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.stepFunctionExample",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "stepFunctionExample_bounds",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.stepFunctionExample_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stepPartition",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.stepPartition",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "stepPartition_sums",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.stepPartition_sums",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stepFunctionExample_riemannIntegral",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.stepFunctionExample_riemannIntegral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegrable_of_upper_lower_gap",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.riemannIntegrable_of_upper_lower_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "reciprocal_integrable_on_interval",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.reciprocal_integrable_on_interval",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dcbec0ddc5102435e4edb64b91f9b9b96eb05870412d8d4247a5171e51a798ca",
+  "source_target_sha256": "50f33212408a4d628e6fc3972621f6d8325fcd75cc0ae1da0923450d0e5503bd"
+}

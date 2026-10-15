@@ -1,0 +1,57 @@
+{
+  "item_key": "F-13e5b97ef0b8e6e897594f47",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap04/section04.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "inverse_derivative_at",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.inverse_derivative_at",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inverse_contDiff_on",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.inverse_contDiff_on",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_Ioo_subset_of_mem",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.exists_Ioo_subset_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inverse_function_open_interval",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.inverse_function_open_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nth_root_exists_unique_and_deriv",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.nth_root_exists_unique_and_deriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inverse_function_example_square",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.inverse_function_example_square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cube_inverse_not_differentiable_at_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.cube_inverse_not_differentiable_at_zero",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9ad65624ae8fdcf4f15caef71bdd12bd46598b11a91c39cd4ba009ebc7baf9b3",
+  "source_target_sha256": "3d98333f44a966f619b6dbb8b6401889434f55f9122a4d82cbd446aab8dd539f"
+}

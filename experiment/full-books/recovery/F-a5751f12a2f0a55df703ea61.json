@@ -1,0 +1,225 @@
+{
+  "item_key": "F-a5751f12a2f0a55df703ea61",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section04_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "severalVariableCalculus_chainRule",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.severalVariableCalculus_chainRule",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_fderivWithin_comp",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.matrixIdentity_of_fderivWithin_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_iff_fderivWithin_comp",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.matrixIdentity_iff_fderivWithin_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.hasFDerivWithinAt_comp_of_selectedWithinDerivatives",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_eq_of_two_hasFDerivWithinAt_of_uniqueDiff",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.eq_of_two_hasFDerivWithinAt_of_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_canonicity_of_uniqueDiff",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.hasFDerivWithinAt_canonicity_of_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_twoHasFDerivWithinAt_witnesses_and_canonicity",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.fderivWithin_comp_of_twoWitnesses_and_canonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_from_selectedWithinDerivatives",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.fderivWithin_comp_of_uniqueDiff_from_selectedDerivs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_differentiableWithin",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_differentiableWithin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff_mainHypotheses",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.matrixIdentity_of_uniqueDiff_mainHypotheses",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.fderivWithin_comp_of_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.fderivWithin_comp_of_uniqueDiff_or_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.matrixIdentity_of_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_hasFDerivWithinAt_zero_right",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.fderivWithin_comp_of_hasFDerivWithinAt_zero_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_right",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.matrixIdentity_of_hasFDerivWithinAt_zero_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.fderivWithin_eq_choose_of_not_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_eq_choose",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.hasFDerivWithinAt_comp_of_selectedDerivs_of_eq_choose",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_comp_of_selectedWithinDerivatives_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.hasFDerivWithinAt_comp_of_selectedDerivs_of_not_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.twoHasFDerivWithinAt_witnesses_of_not_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_selectedWitness_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.hasFDerivWithinAt_selectedWitness_of_not_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_hasFDerivWithinAt_compWitness_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.hasFDerivWithinAt_compWitness_of_not_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.fderivWithin_ne_zero_of_not_hasFDerivWithinAt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_from_fderivWithin_comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.matrixIdentity_of_hasFDerivWithinAt_zero_and_comp_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_not_hasFDerivWithinAt_zero_and_canonicity",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.fderivWithin_comp_of_not_zeroDeriv_and_canonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_canonicity_by_zeroFallbackSplit",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.fderivWithin_comp_of_canonicity_by_zeroFallbackSplit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_not_hasFDerivWithinAt_zero_and_canonicity",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_nonzero_and_canonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_canonicity",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_of_canonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reducedToCanonicity",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_reduced",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks_of_canonicity",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_nonzeroFallbacks",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_witnessForm_and_canonicity",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.matrixIdentity_of_witnessForm_and_canonicity",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "55ef7225c5210060e700af0f1bb1d8b5281fb311eff4a7bee9ed923f5ec291a1",
+  "source_target_sha256": "4f0f8606a6fc1fc4909469145e9302982bf59d25d3cca19c97e847c60ac8e392"
+}

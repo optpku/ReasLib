@@ -1,0 +1,195 @@
+{
+  "item_key": "F-d81f2adad520c0f0106436c5",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap07/section03.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "MetricSequence",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.MetricSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MetricBoundedSequence",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.MetricBoundedSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "range_subset_closedBall_of_boundedSequence",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.range_subset_closedBall_of_boundedSequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricBoundedSequence_of_isBounded_range",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.metricBoundedSequence_of_isBounded_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricBoundedSequence_iff_isBounded_range",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.metricBoundedSequence_iff_isBounded_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsMetricSubsequence",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.IsMetricSubsequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MetricConvergesTo",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.MetricConvergesTo",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "MetricConvergentSequence",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.MetricConvergentSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "metricConvergesTo_iff_tendsto",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.metricConvergesTo_iff_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "MetricDivergentSequence",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.MetricDivergentSequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "metricConvergentSequence_limit_unique",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.metricConvergentSequence_limit_unique",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergentSequence_bounded",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.metricConvergentSequence_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "real_dist_eq_self_of_nonneg",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.real_dist_eq_self_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_dist_to_zero",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.metricConvergesTo_dist_to_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_of_dist_le_of_tendsto",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.metricConvergesTo_of_dist_le_of_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_iff_exists_distance_bound",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.metricConvergesTo_iff_exists_distance_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_subsequence",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.metricConvergesTo_subsequence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_of_tail",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.metricConvergesTo_of_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dist_eval_le_sup",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.dist_eval_le_sup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sup_norm_le_of_pointwise",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.sup_norm_le_of_pointwise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniformConvergence_iff_convergesInSupMetric",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.uniformConvergence_iff_convergesInSupMetric",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_euclidean_iff_coordinates",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.metricConvergesTo_euclidean_iff_coordinates",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convergent_euclidean_iff_coordinates",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.convergent_euclidean_iff_coordinates",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_complex_iff_real_im",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.tendsto_complex_iff_real_im",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_complex_iff_re_im",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.metricConvergesTo_complex_iff_re_im",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_eventually_mem_open",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.metricConvergesTo_eventually_mem_open",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_of_eventually_mem_open",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.tendsto_of_eventually_mem_open",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricConvergesTo_iff_eventually_mem_nhds",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.metricConvergesTo_iff_eventually_mem_nhds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_closed_of_converges",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.mem_closed_of_converges",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_closure_iff_metricConvergesTo_seq",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.mem_closure_iff_metricConvergesTo_seq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c279f2fcfaecdffe6dbb8d72dec675a8829c3393d1ff927587f145af155c65ea",
+  "source_target_sha256": "bdbbaebd9d0e9528a848e9f4bf9623479c12a0eb22e34115cf3ee1d1bef22d2f"
+}

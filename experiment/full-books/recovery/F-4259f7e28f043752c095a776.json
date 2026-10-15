@@ -1,0 +1,105 @@
+{
+  "item_key": "F-4259f7e28f043752c095a776",
+  "file": "Books/Analysis2_Tao_2022/Chap05/section03.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "fourierCharacter_formula_continuous_periodic",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.fourierCharacter_formula_continuous_periodic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fourierCharacter",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.fourierCharacter",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fourierCharacter_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fourierCharacter_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fourierCharacter_orthonormal_system",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.fourierCharacter_orthonormal_system",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsTrigonometricPolynomial",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.IsTrigonometricPolynomial",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForCorollary_5_3_6_inner_on_support",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForCorollary_5_3_6_inner_on_support",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForCorollary_5_3_6_inner_off_support",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForCorollary_5_3_6_inner_off_support",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForCorollary_5_3_6_normSq_finite_sum",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForCorollary_5_3_6_normSq_finite_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trigonometricPolynomial_fourierCoefficients_and_normSq",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.trigonometricPolynomial_fourierCoefficients_and_normSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fourierTransform",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.fourierTransform",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fourierSeriesOnAddCircle",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.fourierSeriesOnAddCircle",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fourierSeries_inversion_plancherel_onAddCircle",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.fourierSeries_inversion_plancherel_onAddCircle",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fourierTransform_eq_inner_fourierLp_toLp",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.fourierTransform_eq_inner_fourierLp_toLp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trigonometricPolynomial_fourierInversion",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.trigonometricPolynomial_fourierInversion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trigonometricPolynomial_plancherel_formula",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.trigonometricPolynomial_plancherel_formula",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "275ebce693aa802abda752ea4004fc37eabbf16a19f6e19f2ac4fb01612b354a",
+  "source_target_sha256": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944"
+}

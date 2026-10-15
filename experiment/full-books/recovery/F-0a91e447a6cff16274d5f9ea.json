@@ -1,0 +1,39 @@
+{
+  "item_key": "F-0a91e447a6cff16274d5f9ea",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_14.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "fermatWeberObjective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.fermatWeberObjective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fermatWeberObjective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.fermatWeberObjective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fermatWeberObjective_apply_eq_sum_norm",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fermatWeberObjective_apply_eq_sum_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fermatWeberObjective_one_apply_eq_sum_abs",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.fermatWeberObjective_one_apply_eq_sum_abs",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e7d0132b663d46ecba67764426e5a679e76b723b9c7f1ecea7dd4e750aa98a06",
+  "source_target_sha256": "d4fa26732b289981c284095bb0724bc9c90488a0dd73e37b190840313ece977f"
+}

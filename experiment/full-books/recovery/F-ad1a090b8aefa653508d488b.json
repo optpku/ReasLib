@@ -1,0 +1,27 @@
+{
+  "item_key": "F-ad1a090b8aefa653508d488b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "infimal_convolution",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.infimal_convolution",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "infimal_convolution_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.infimal_convolution_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5dc66228089c2e8ffc7baebfea608349c9aae8a8ca008be74b6eb052835e4bb6",
+  "source_target_sha256": "19dad8de1a6c73ef8b0fff80afa97bf051527d6025986f471bc6222b565149ca"
+}

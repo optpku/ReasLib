@@ -1,0 +1,381 @@
+{
+  "item_key": "F-72c7b0ea75946a6da277b8fe",
+  "file": "Books/Analysis2_Tao_2022/Chap05/section02_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "periodicInnerProduct",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.periodicInnerProduct",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "periodicOrthogonal",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.periodicOrthogonal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "periodicL2Metric",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.periodicL2Metric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "periodicOrthogonalityAndL2Metric",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.periodicOrthogonalityAndL2Metric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "periodicL2ConvergesTo",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.periodicL2ConvergesTo",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "continuous_periodic_constOne",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.continuous_periodic_constOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_periodic_expTwoPiI",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.continuous_periodic_expTwoPiI",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constOnePeriodicFunction",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.constOnePeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "expTwoPiIPeriodicFunction",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.expTwoPiIPeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExample_5_2_3_integrand_rewrite",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForExample_5_2_3_integrand_rewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_2_3_coeff_ne_zero",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForExample_5_2_3_coeff_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_2_3_exp_neg_twoPiI_eq_one",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForExample_5_2_3_exp_neg_twoPiI_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_2_3_interval_integral_exp_neg_twoPiI",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForExample_5_2_3_interval_integral_exp_neg_twoPiI",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicInnerProduct_constOne_expTwoPiI",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.periodicInnerProduct_constOne_expTwoPiI",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicL2Norm",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.periodicL2Norm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExample_5_2_6_pointwise_selfInner_integrand_eq_one",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForExample_5_2_6_pointwise_selfInner_integrand_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_2_6_innerProduct_self_eq_one",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForExample_5_2_6_innerProduct_self_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExample_5_2_6_realpart_selfInner_eq_one",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForExample_5_2_6_realpart_selfInner_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expTwoPiIPeriodicFunction_l2Norm_eq_one",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.expTwoPiIPeriodicFunction_l2Norm_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7a_re_eq_intervalIntegral_normSq",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForLemma_5_2_7a_re_eq_intervalIntegral_normSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7a_exists_nonzero_in_unit_interval",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForLemma_5_2_7a_exists_nonzero_in_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7a_re_pos_of_nonzero",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForLemma_5_2_7a_re_pos_of_nonzero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7a_re_eq_zero_iff_fun_zero",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForLemma_5_2_7a_re_eq_zero_iff_fun_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7a_l2_eq_zero_iff_re_eq_zero",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForLemma_5_2_7a_l2_eq_zero_iff_re_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicL2Norm_eq_zero_iff",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.periodicL2Norm_eq_zero_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7b_memLp_two_restrict_Icc",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForLemma_5_2_7b_memLp_two_restrict_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7b_pointwise_norm_mul_star",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForLemma_5_2_7b_pointwise_norm_mul_star",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7b_holder_norm_on_Icc",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForLemma_5_2_7b_holder_norm_on_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7b_rhs_factor_eq_periodicL2Norm",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForLemma_5_2_7b_rhs_factor_eq_periodicL2Norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicInnerProduct_abs_le_periodicL2Norm_mul",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.periodicInnerProduct_abs_le_periodicL2Norm_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5a_pointwise_swap_to_conj",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForLemma_5_2_5a_pointwise_swap_to_conj",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5a_conj_of_setIntegral_Icc",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForLemma_5_2_5a_conj_of_setIntegral_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicInnerProduct_hermitian",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.periodicInnerProduct_hermitian",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5b_self_eq_setIntegral_normSq",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForLemma_5_2_5b_self_eq_setIntegral_normSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5b_exists_nonzero_in_unit_interval",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForLemma_5_2_5b_exists_nonzero_in_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5b_re_pos_of_exists_nonzero_in_unit_interval",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForLemma_5_2_5b_re_pos_of_exists_nonzero_in_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5b_self_im_eq_zero",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.helperForLemma_5_2_5b_self_im_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicInnerProduct_positivity",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.periodicInnerProduct_positivity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_periodic_add",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.continuous_periodic_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_periodic_smul",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.continuous_periodic_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "addPeriodicFunction",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.addPeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "smulPeriodicFunction",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.smulPeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7c_pointwise_add_self_integrand_expand",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.helperForLemma_5_2_7c_pointwise_add_self_integrand_expand",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7c_inner_add_self_expand",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.helperForLemma_5_2_7c_inner_add_self_expand",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7c_re_self_eq_sq_l2Norm",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.helperForLemma_5_2_7c_re_self_eq_sq_l2Norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7c_cross_re_sum_le_two_mul",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.helperForLemma_5_2_7c_cross_re_sum_le_two_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7c_re_addSelf_le_sq_sum",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.helperForLemma_5_2_7c_re_addSelf_le_sq_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicL2Norm_add_le",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.periodicL2Norm_add_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7d_swap_inner_eq_zero_of_orthogonal",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.helperForLemma_5_2_7d_swap_inner_eq_zero_of_orthogonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7d_cross_re_sum_eq_zero_of_orthogonal",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.helperForLemma_5_2_7d_cross_re_sum_eq_zero_of_orthogonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7d_re_addSelf_eq_sq_sum_of_orthogonal",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.helperForLemma_5_2_7d_re_addSelf_eq_sq_sum_of_orthogonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicL2Norm_pythagoras",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.periodicL2Norm_pythagoras",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7e_pointwise_normSq_smul",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.helperForLemma_5_2_7e_pointwise_normSq_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7e_re_self_nonneg",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.helperForLemma_5_2_7e_re_self_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7e_re_inner_self_smul",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.helperForLemma_5_2_7e_re_inner_self_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_7e_sqrt_mul_sq_norm",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.helperForLemma_5_2_7e_sqrt_mul_sq_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicL2Norm_smul",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.periodicL2Norm_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5c_integrableOn_mul_star",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.helperForLemma_5_2_5c_integrableOn_mul_star",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5c_addIntegrand_expand",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.helperForLemma_5_2_5c_addIntegrand_expand",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5c_smulIntegrand_factor",
+      "certificate": "recovered_60",
+      "public_reference": "_root_.helperForLemma_5_2_5c_smulIntegrand_factor",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1dfaffdd5284f05268d61c6282b8cf4f28f1c33a8099a28826d22cdbab83df2f",
+  "source_target_sha256": "896257a088b72883c5e0d161948aa77689a59ba3e80fe65cc13379e79f754844"
+}

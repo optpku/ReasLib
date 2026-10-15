@@ -1,0 +1,159 @@
+{
+  "item_key": "F-08c873ac01234a8dba940ad8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Lemma_2_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "transpose_nonnegative_cone",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.transpose_nonnegative_cone",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_transpose_nonnegative_cone",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_transpose_nonnegative_cone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProductPairing",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.dotProductPairing\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_dual_negativeTransposeImage_iff",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.mem_dual_negativeTransposeImage_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neg_mem_negativeTransposeImage_iff",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.neg_mem_negativeTransposeImage_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveMap_eq_imageIci",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.positiveMap_eq_imageIci\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsMinNormNonnegativePreimage",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsMinNormNonnegativePreimage\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linearMap_apply_eq_sum_single",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.linearMap_apply_eq_sum_single\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coneSliceLinMap",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSliceLinMap\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "coneSlice",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSlice\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "coneSlice_isClosed",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSlice_isClosed\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsDependenceWithPositiveCoefficient",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsDependenceWithPositiveCoefficient\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_filter_pos_eq",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.sum_filter_pos_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linearMap_apply_eq_sum_positiveSupport",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.linearMap_apply_eq_sum_positiveSupport\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eventually_sub_half_limit_mem_Ici",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.eventually_sub_half_limit_mem_Ici\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsLargeNormSubsequence_of_not_bounded",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsLargeNormSubsequence_of_not_bounded\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsNormalizedKernelLimit_of_largeNormSubsequence",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsNormalizedKernelLimit_of_largeNormSubsequence\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eventually_norm_sub_half_lt_one",
+      "certificate": "recovered_17",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.eventually_norm_sub_half_lt_one\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedNonnegativePreimages_hasLimitPreimage",
+      "certificate": "recovered_18",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.boundedNonnegativePreimages_hasLimitPreimage\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "minimalNormPreimageSequenceBounded",
+      "certificate": "recovered_19",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.minimalNormPreimageSequenceBounded\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "closure_imageIci_subset_imageIci",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.closure_imageIci_subset_imageIci\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeTransposeImage_isClosed",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.negativeTransposeImage_isClosed\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "farkas_lemma_second_formulation",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.farkas_lemma_second_formulation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "farkas_lemma_second_formulation_iff_mem_transpose_nonnegative_cone",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.farkas_lemma_second_formulation_iff_mem_transpose_nonnegative_cone",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "569ebde80706ddf0c118b90d495222b6baf238565b4fc6eeaf39fec288aa17ad",
+  "source_target_sha256": "ee6ac85604dbbb0cf49006e529e51f68c6bbbd3ebdcd4acaa3abb043d167d95f"
+}

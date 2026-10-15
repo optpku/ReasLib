@@ -1,0 +1,27 @@
+{
+  "item_key": "F-e2334ab931dac2a4f801cb99",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_44.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "adjoint_transformation_inner_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.adjoint_transformation_inner_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrix_transpose_toEuclideanLin_eq_adjoint",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.matrix_transpose_toEuclideanLin_eq_adjoint",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5b8b95f7cfdb797fb3756bdf1517cf738e2ecbf2536e2e032bc705a3a037e95e",
+  "source_target_sha256": "96e07a11532857386191155c9b18f042d436a318a3e48c72e2d08617be033e50"
+}

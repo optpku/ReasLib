@@ -1,0 +1,21 @@
+{
+  "item_key": "F-053d4a3c880ca0d3e37013d6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "strict_separation_closed_convex_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.strict_separation_closed_convex_point",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a78b0e32ba3fc9b47bdc43339e394d19f4b49e73ab3acc17462b22fdcd9753d8",
+  "source_target_sha256": "74cf480ce0bf76e39adfd2ba235518d5a67d2fbfca8b6be1a40d83a1c778cbe5"
+}

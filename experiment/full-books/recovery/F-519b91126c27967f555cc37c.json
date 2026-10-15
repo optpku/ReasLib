@@ -1,0 +1,21 @@
+{
+  "item_key": "F-519b91126c27967f555cc37c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_intrinsicInterior_iff_closedBall_inter_affineSpan_subset",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a2474efd1e7348ac202cc430d2fe2ba84162b72f8350472052a6f811c6cdfa86",
+  "source_target_sha256": "3505643436e51ec24687ca1b0af0b9392b82e8bbd4e165cd7517bb36ef4777f1"
+}

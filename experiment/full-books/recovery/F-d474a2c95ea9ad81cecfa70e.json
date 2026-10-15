@@ -1,0 +1,165 @@
+{
+  "item_key": "F-d474a2c95ea9ad81cecfa70e",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section06_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsContraction",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsContraction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsStrictContraction",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.IsStrictContraction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsContractionConstant",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.IsContractionConstant",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "definition_6_13",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.definition_6_13",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "deriv_bound_one_on_interval_implies_nonexpanding",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.deriv_bound_one_on_interval_implies_nonexpanding",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "contraction_on_interval_implies_deriv_bound_one",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.contraction_on_interval_implies_deriv_bound_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_15_unpack_nonneg_bound",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForProposition_6_15_unpack_nonneg_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_15_lipschitzWith_of_real_contraction_bound",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_6_15_lipschitzWith_of_real_contraction_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_15_continuous_of_exists_lipschitzWith",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_6_15_continuous_of_exists_lipschitzWith",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "contraction_has_lipschitz_and_continuous",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.contraction_has_lipschitz_and_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsFixedPoint",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.IsFixedPoint",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForTheorem_6_7_contractingWith_of_nonneg_constant",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForTheorem_6_7_contractingWith_of_nonneg_constant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_7_fixedPoint_eq_of_contractingWith",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForTheorem_6_7_fixedPoint_eq_of_contractingWith",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_7_existsUnique_fixedPoint_of_contractingWith",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForTheorem_6_7_existsUnique_fixedPoint_of_contractingWith",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "contraction_mapping_theorem_6_7",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.contraction_mapping_theorem_6_7",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_16_dist_le_eps_add_c_mul_dist",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_6_16_dist_le_eps_add_c_mul_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_16_dist_le_eps_add_cprime_mul_dist",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_6_16_dist_le_eps_add_cprime_mul_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_16_le_div_one_sub_of_le_add_mul",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForProposition_6_16_le_div_one_sub_of_le_add_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_16_min_case_finish",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForProposition_6_16_min_case_finish",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixed_point_distance_le_of_uniformly_close_strict_contractions",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.fixed_point_distance_le_of_uniformly_close_strict_contractions",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_6_contractingWith_of_real_constant",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForTheorem_6_6_contractingWith_of_real_constant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_6_isFixedPoint_iff_isFixedPt",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForTheorem_6_6_isFixedPoint_iff_isFixedPt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_6_unique_at_mathlib_fixedPoint",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForTheorem_6_6_unique_at_mathlib_fixedPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_6_tendsto_nat_iterate_fixedPoint",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForTheorem_6_6_tendsto_nat_iterate_fixedPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "banach_fixed_point_theorem",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.banach_fixed_point_theorem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d3e8f5f24eec2e7eea4046f4273d3abb10a206971ca52e4d5540377c8d872cf0",
+  "source_target_sha256": "061882228cd4de21a7c870e35f338c96f67d82331da0c441be2a2566bda65e10"
+}

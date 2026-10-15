@@ -1,0 +1,21 @@
+{
+  "item_key": "F-92f76ccec263a248ea4f95bd",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_39.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isLinearMap_iff_map_linear_combination",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.isLinearMap_iff_map_linear_combination",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "29e493583dedd82731488ebfaa889d5100f115548df3961f0390a036c5b86a02",
+  "source_target_sha256": "76f7f229ccda74890b9930c331822c297ea06fde4db2d437c2cb17457ca6dcbd"
+}

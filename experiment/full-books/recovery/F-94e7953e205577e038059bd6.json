@@ -1,0 +1,21 @@
+{
+  "item_key": "F-94e7953e205577e038059bd6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "supporting_hyperplane_of_not_mem_interior",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.supporting_hyperplane_of_not_mem_interior",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f3788dcc3c164b18fd907584b26bbc583b01a1d82cbee1318fadf4c705eda9de",
+  "source_target_sha256": "a58df0ff115666b2ae790e0f97890d651f91620f103c26712506e09e719b95ac"
+}

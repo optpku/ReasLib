@@ -1,0 +1,39 @@
+{
+  "item_key": "F-e91233f0ccda7c6e47759978",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsCone",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsCone",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCone.toSubMulAction",
+      "certificate": "IsCone.recovered_1",
+      "public_reference": "_root_.IsCone.toSubMulAction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_toSubMulAction",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_toSubMulAction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isCone_iff_smul_mem",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isCone_iff_smul_mem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1aa9a8a1f52d2b78335716c67968f4e1ef0c6730fdb0700b8c8dbca9d5664f94",
+  "source_target_sha256": "10f7ddd93e4fd83a271ec88e3277be95aceda38ccbc5650c30bc7cf7cc053b0e"
+}

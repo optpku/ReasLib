@@ -1,0 +1,129 @@
+{
+  "item_key": "F-d41da020cd1bb6f2dd0f95df",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section08.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsContDiffImplicitAt.implicitFunctionData",
+      "certificate": "IsContDiffImplicitAt.recovered_0",
+      "public_reference": "_root_.IsContDiffImplicitAt.implicitFunctionData",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "graphOfFunction",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.graphOfFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "verticalLineTest",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.verticalLineTest",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hypersurfaceDefinedBy",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.hypersurfaceDefinedBy",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCriticalPoint",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.IsCriticalPoint",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "partialDerivWithin",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.partialDerivWithin",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForTheorem_6_11_realLinearMap_bijective_of_map_one_ne_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForTheorem_6_11_realLinearMap_bijective_of_map_one_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_11_lastPartial_ne_zero_fderiv",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForTheorem_6_11_lastPartial_ne_zero_fderiv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_11_uniqueness_from_graph_equality",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_6_11_uniqueness_from_graph_equality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "implicitFunctionTheorem",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.implicitFunctionTheorem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_constraintEventuallyEqZero",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForProposition_6_17_constraintEventuallyEqZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_DGx",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_6_17_DGx",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_6_17_compositionHasFDerivWithinAt",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_6_17_compositionHasFDerivWithinAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_DGxApplyBasis",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_6_17_DGxApplyBasis",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_snocBasisDecomposition",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_6_17_snocBasisDecomposition",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_linearIdentity",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_6_17_linearIdentity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_6_17_solveForPartialG",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_6_17_solveForPartialG",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "implicitDifferentiationForImplicitConstraint",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.implicitDifferentiationForImplicitConstraint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "regularLevelSetAsLocalGraph",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.regularLevelSetAsLocalGraph",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "49e74e7ad68430ef37f5c707763ddb38b2780aa493e2f07135154e2c85d0016a",
+  "source_target_sha256": "3565260082e8e483291ee818bcc2ec03fe0f4a8380a62efe89b0ec3eb243037a"
+}

@@ -1,0 +1,27 @@
+{
+  "item_key": "F-de96edb8ebb54ed6f78072b5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_5_feasible_set.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "inequality_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.inequality_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_inequality_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_inequality_feasible_set",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "3a5c5a453dc379a99aa0161c8e111a5e0593e9c5d4737e2d96fc2dc19d413cd8",
+  "source_target_sha256": "bb17be99c94097df2274653878c5d6c1bd2c74aa3a0d076e2d73a9fd8b043d69"
+}
