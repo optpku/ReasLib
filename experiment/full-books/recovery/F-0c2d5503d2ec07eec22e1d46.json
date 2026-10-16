@@ -1,0 +1,177 @@
+{
+  "item_key": "F-0c2d5503d2ec07eec22e1d46",
+  "file": "Books/Analysis2_Tao_2022/Chap04/section02_part3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForProposition_4_2_6_contDiff_shiftedMonomial_constMul",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForProposition_4_2_6_contDiff_shiftedMonomial_constMul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_6_iteratedDeriv_shiftedMonomial_fallingProd",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_4_2_6_iteratedDeriv_shiftedMonomial_fallingProd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_6_iteratedDeriv_constMul_shiftedMonomial_fallingProd",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.iteratedDeriv_constMul_shiftedMonomial_fallingProd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_6_fallingProd_eq_factorialRatio",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProposition_4_2_6_fallingProd_eq_factorialRatio",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_6_fallingProd_eq_zero_of_lt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProposition_4_2_6_fallingProd_eq_zero_of_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "iteratedDeriv_monomial_shifted_const_mul",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.iteratedDeriv_monomial_shifted_const_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shiftedPower_eq_sum_factorial_ratio_mul_shiftedPowers",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.shiftedPower_eq_sum_factorial_ratio_mul_shiftedPowers",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_8_absRatio_lt_one",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_4_2_8_absRatio_lt_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_8_geometricRatioPow_rewrite",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_4_2_8_geometricRatioPow_rewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_8_scaledFraction_eq_geometricClosedForm",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_4_2_8_scaledFraction_eq_geometricClosedForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaledGeometricSeries_tsum_eq_r_div_r_sub",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.scaledGeometricSeries_tsum_eq_r_div_r_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_9_factorialRatioTerm_eq_scaledChooseGeometricTerm",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.factorialRatioTerm_eq_scaledChooseGeometricTerm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_9_lhs_eq_scaledClosedForm",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_4_2_9_lhs_eq_scaledClosedForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_9_tsum_targetTerm_eq_scaledClosedForm",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_4_2_9_tsum_targetTerm_eq_scaledClosedForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_9_summable_abs_targetTerm",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_4_2_9_summable_abs_targetTerm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaledGeometricSeries_higherDerivative_tsum_and_absConvergence",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.scaledGeometricSeries_higherDerivative_tsum_and_absConvergence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_10_interval_left_right_strict",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_4_2_10_interval_left_right_strict",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_10_endpoint_bounds_of_Ioo_subset",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForProposition_4_2_10_endpoint_bounds_of_Ioo_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_10_abs_le_radius_subradius",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForProposition_4_2_10_abs_le_radius_subradius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_10_abs_lt_radius_of_subradius_bound",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForProposition_4_2_10_abs_lt_radius_of_subradius_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "center_distance_le_radius_subradius_of_interval_subset",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.center_distance_le_radius_subradius_of_interval_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_11_subradius_point_mem_interval",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_4_2_11_subradius_point_mem_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_11_summable_scaled_terms_at_subradius",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_4_2_11_summable_scaled_terms_at_subradius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_11_exists_abs_bound_of_summable",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForProposition_4_2_11_exists_abs_bound_of_summable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_11_coeff_bound_from_scaled_bound",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_4_2_11_coeff_bound_from_scaled_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerSeries_coeff_norm_le_of_subradius",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.powerSeries_coeff_norm_le_of_subradius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shifted_coeffSeries_absSummable_of_interval_subset",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.shifted_coeffSeries_absSummable_of_interval_subset",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b4553f66927071ade021a1b447edece28647127f8df57ac87dd4b1f7acdede75",
+  "source_target_sha256": "3cf09464fcd18ff1d2b9401701846df6acebfbfbba14759e08087541ac31cb75"
+}

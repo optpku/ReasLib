@@ -1,6 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Matrix.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 namespace Matrix
 

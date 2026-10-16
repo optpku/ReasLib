@@ -1,0 +1,1095 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+  "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+  "units": [
+    {
+      "item_key": "C-e5eda28c0534ad4d2d3eb535",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "IsLebesgueMeasurableScalarFunction",
+      "kind": "def",
+      "line": 8,
+      "original_header": "def IsLebesgueMeasurableScalarFunction (n : ℕ)\n    (Ω : Set (EuclideanSpace ℝ (Fin n))) (g : Ω → ℝ) : Prop",
+      "natural_language_context": "Real-valued version of the textbook Lebesgue measurability predicate on a subset `Ω ⊆ ℝ^n`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1d6e42d93b2cc64f9f9ac367",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_coordinateFunctions_of_isLebesgueMeasurableFunction",
+      "kind": "lemma",
+      "line": 20,
+      "original_header": "lemma helperForTheorem_7_3_coordinateFunctions_of_isLebesgueMeasurableFunction\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)}\n    (hf : IsLebesgueMeasurableFunction n m Ω f) :\n    ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Helper for Theorem 7.3: every coordinate of a Lebesgue measurable vector map is\nLebesgue measurable as a scalar map.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_coordinateFunctions_of_isLebesgueMeasurableFunction"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "isLebesgueMeasurableFunction_iff_coords_of_pos_or_nullMeasurableSet",
+          "owner_file": null,
+          "source_name": "isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_target_zeroCod_iff_measurable",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_target_zeroCodomain_iff_isLebesgueMeasurableFunction"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_not_measurable_zeroCod_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_coordwise_and_not_measurable_zeroCod_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_reverse_zeroCod_iff_false_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_iff_false_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_false_of_reverse_zeroCod_and_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_false_of_reverse_zeroCodomain_and_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_goal_zeroCod_iff_nullMeasurable_of_coordHyp",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_not_nullMeasurable_not_deriv_from_zeroCod_coords",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_not_nullMeasurableSet_not_derivable_from_zeroCodomain_coordinates"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_target_zeroCod_not_iff_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_exists_counterexample_zeroCod_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_exists_counterexample_zeroCodomain_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_exists_coordwise_not_meas_zeroCod_of_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_exists_coordinatewise_not_measurable_zeroCodomain_of_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_nullMeasurable_of_coordHyp_and_reverse_zeroCod",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse_zeroCodomain"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_false_of_not_null_and_coordHyp_and_reverse_zeroCod",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_false_of_not_nullMeasurableSet_and_coordinateHypothesis_and_reverse_zeroCodomain"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_measurable_zeroCod_of_coordHyp_and_nullMeas",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_not_measurable_zeroCod_of_coordHyp_and_not_null",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_not_nullMeasurableSet"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_nullMeasurable_of_coords_zeroCod",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions_zeroCodomain"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "helperForTheorem_7_3_reverse_goal_zeroCod_iff_nullMeas_from_coordHyp",
+          "owner_file": null,
+          "source_name": "helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_coordinateHypothesis"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5bf0287cf6b11945cb19411b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions\n    {n m : ℕ} (hm : 0 < m) {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)}\n    (hcoord : ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in positive codimension, coordinate measurability implies\n`Ω` is null measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c4ed53c543164b685edbf39f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_preimage_openBox_eq_iInter_coordinatePreimages",
+      "kind": "lemma",
+      "line": 47,
+      "original_header": "lemma helperForTheorem_7_3_preimage_openBox_eq_iInter_coordinatePreimages\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)}\n    (a b : Fin m → ℝ) :\n    Subtype.val '' (f ⁻¹' {x : EuclideanSpace ℝ (Fin m) |\n      ∀ i : Fin m, a i < x i ∧ x i < b i}) =\n      Ω ∩ Set.iInter (fun i : Fin m =>\n        Subtype.val '' ((fun x => f x i) ⁻¹' Set.Ioo (a i) (b i)))",
+      "natural_language_context": "Helper for Theorem 7.3: preimages of open coordinate boxes are intersections of\ncoordinate interval preimages.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2787dfdb7040fffdd13c6657",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_isLebesgueMeasurableFunction_of_coordinateFunctions",
+      "kind": "lemma",
+      "line": 82,
+      "original_header": "lemma helperForTheorem_7_3_isLebesgueMeasurableFunction_of_coordinateFunctions\n    {n m : ℕ} (hm : 0 < m) {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)}\n    (hcoord : ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    IsLebesgueMeasurableFunction n m Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: for `m > 0`, coordinatewise scalar measurability implies\nvector-valued measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-88660e340609686455fb3ca8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_iff_coordinateFunctions_of_pos",
+      "kind": "theorem",
+      "line": 145,
+      "original_header": "theorem helperForTheorem_7_3_iff_coordinateFunctions_of_pos\n    {n m : ℕ} (hm : 0 < m) {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)} :\n    IsLebesgueMeasurableFunction n m Ω f ↔\n      ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Helper for Theorem 7.3: for positive target dimension, vector measurability is\nequivalent to coordinatewise scalar measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bed513e5b44b9483dd447885",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_iff_coordinateFunctions_with_nullMeasurableSet",
+      "kind": "theorem",
+      "line": 158,
+      "original_header": "theorem helperForTheorem_7_3_iff_coordinateFunctions_with_nullMeasurableSet\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)} :\n    IsLebesgueMeasurableFunction n m Ω f ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))) ∧\n      ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Helper for Theorem 7.3: adding explicit domain null measurability yields the\ncoordinatewise characterization in all target dimensions, including `m = 0`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1eaeaca1e29cfe9b7cb412db",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet",
+      "kind": "theorem",
+      "line": 221,
+      "original_header": "theorem isLebesgueMeasurableFunction_iff_coordinateFunctions_of_pos_or_nullMeasurableSet\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)} :\n    ((0 < m) ∨\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) →\n      (IsLebesgueMeasurableFunction n m Ω f ↔\n        ∀ j : Fin m, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))",
+      "natural_language_context": "Helper for Theorem 7.3: if either `m > 0` or `Ω` is null measurable, then\nvector-valued measurability is equivalent to coordinatewise scalar\nmeasurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7437bb30c00f1d0aa3be1e42",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_iff_nullMeasurableSet_zeroCodomain",
+      "kind": "lemma",
+      "line": 242,
+      "original_header": "lemma helperForTheorem_7_3_iff_nullMeasurableSet_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    IsLebesgueMeasurableFunction n 0 Ω f ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: when the codomain has dimension `0`, vector-valued\nLebesgue measurability is equivalent to null measurability of the domain.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-17c1e0adc0a7c618e01faf95",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_coordinateFunctions_zeroCodomain",
+      "kind": "lemma",
+      "line": 254,
+      "original_header": "lemma helperForTheorem_7_3_coordinateFunctions_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Helper for Theorem 7.3: when the codomain is `ℝ^0`, the coordinatewise scalar\nmeasurability condition is always satisfied.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0db2dabb8e4947408581fa45",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_coordinateFunctions_zeroCodomain_subsingleton",
+      "kind": "lemma",
+      "line": 263,
+      "original_header": "lemma helperForTheorem_7_3_coordinateFunctions_zeroCodomain_subsingleton\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord1 hcoord2 :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    hcoord1 = hcoord2",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the coordinatewise measurability\nwitness is unique because `Fin 0` is empty.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7ce9b956cb0ac99093cf7fa7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_coordinateFunctions_zeroCodomain_iff_true",
+      "kind": "lemma",
+      "line": 274,
+      "original_header": "lemma helperForTheorem_7_3_coordinateFunctions_zeroCodomain_iff_true\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ↔ True",
+      "natural_language_context": "Helper for Theorem 7.3: when the codomain is `ℝ^0`, the coordinatewise scalar\nmeasurability condition is equivalent to `True`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9d7ec14e753a5432923de629",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_target_zeroCodomain_iff_isLebesgueMeasurableFunction",
+      "kind": "lemma",
+      "line": 288,
+      "original_header": "lemma helperForTheorem_7_3_target_zeroCodomain_iff_isLebesgueMeasurableFunction\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    (IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ↔\n      IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the theorem's biconditional\nreduces to plain vector-valued measurability because the coordinate condition is\nvacuous.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-468a6b7f2d3f815a46901198",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_reduces_to_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 310,
+      "original_header": "lemma helperForTheorem_7_3_reverse_zeroCodomain_reduces_to_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      IsLebesgueMeasurableFunction n 0 Ω f) ↔\n      (True →\n        MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the reverse direction of the\ncoordinatewise characterization is equivalent to proving domain null measurability\nfrom `True`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90f7f256fb0e386eae4d3c39",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_of_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 342,
+      "original_header": "lemma helperForTheorem_7_3_reverse_zeroCodomain_of_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ : MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, domain null measurability is\nsufficient to obtain the reverse coordinate implication.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dcd7ca1cce3c4567016c5687",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_imp_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 355,
+      "original_header": "lemma helperForTheorem_7_3_reverse_zeroCodomain_imp_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hReverse :\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        IsLebesgueMeasurableFunction n 0 Ω f) :\n    MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, any proof of the reverse coordinate\nimplication forces domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5bc0dac68050773d0863a0b2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 373,
+      "original_header": "lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ¬ IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable,\nthen no map `f : Ω → ℝ^0` can be Lebesgue measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-44721be645e5527cddb1026b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 386,
+      "original_header": "lemma helperForTheorem_7_3_coordinatewise_and_not_measurable_zeroCodomain_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ∧\n      ¬ IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` gives a\nfixed-map counterexample with vacuous coordinate measurability and failed\nvector-valued measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7b682d1780867dc91599b495",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_not_reverse_zeroCodomain_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 403,
+      "original_header": "lemma helperForTheorem_7_3_not_reverse_zeroCodomain_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ¬ ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      IsLebesgueMeasurableFunction n 0 Ω f)",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable then\nthe reverse coordinate implication cannot hold for any fixed map `f : Ω → ℝ^0`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-93bf405f6e6abae1cb3429db",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_iff_false_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 420,
+      "original_header": "lemma helperForTheorem_7_3_reverse_zeroCodomain_iff_false_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    (((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      IsLebesgueMeasurableFunction n 0 Ω f) ↔ False)",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable then\nthe reverse coordinate implication is equivalent to `False`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8f9d501126da8bba221fb51",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_false_of_reverse_zeroCodomain_and_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 439,
+      "original_header": "lemma helperForTheorem_7_3_false_of_reverse_zeroCodomain_and_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))\n    (hReverse :\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        IsLebesgueMeasurableFunction n 0 Ω f) :\n    False",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, a reverse coordinate implication\ncombined with the vacuous coordinate hypothesis contradicts non-null-measurability\nof `Ω`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-69e18f209e5816cfc4ebfcf3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_zeroCodomain_iff_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 456,
+      "original_header": "lemma helperForTheorem_7_3_reverse_zeroCodomain_iff_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      IsLebesgueMeasurableFunction n 0 Ω f) ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the reverse coordinate implication\nis equivalent to domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b19bd77ac3a1a3545a5d8c5f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis",
+      "kind": "lemma",
+      "line": 473,
+      "original_header": "lemma helperForTheorem_7_3_goal_zeroCodomain_iff_nullMeasurableSet_of_coordinateHypothesis\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    (IsLebesgueMeasurableFunction n 0 Ω f ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))",
+      "natural_language_context": "Helper for Theorem 7.3: for a fixed codimension-`0` coordinate hypothesis, the\nremaining reverse-direction goal is exactly domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b30a5311f2d0e066d9f126fd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_not_nullMeasurableSet_not_derivable_from_zeroCodomain_coordinates",
+      "kind": "lemma",
+      "line": 490,
+      "original_header": "lemma helperForTheorem_7_3_not_nullMeasurableSet_not_derivable_from_zeroCodomain_coordinates\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ¬ ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, vacuous coordinatewise\nmeasurability cannot by itself force domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26c87520ff61264871f29e2e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_target_zeroCodomain_iff_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 507,
+      "original_header": "lemma helperForTheorem_7_3_target_zeroCodomain_iff_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    (IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the theorem's full biconditional is\nequivalent to null measurability of the domain.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-402bfb0b0759cbcd8b068f37",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 527,
+      "original_header": "lemma helperForTheorem_7_3_target_zeroCodomain_not_iff_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ¬ (IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable,\nthen the theorem's biconditional fails for any `f : Ω → ℝ^0`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2be7bdb8aeaa8f40a37c2dee",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_not_target_zeroCodomain_iff_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 542,
+      "original_header": "lemma helperForTheorem_7_3_not_target_zeroCodomain_iff_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    (¬ (IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))) ↔\n      ¬ MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, failure of the theorem's\nbiconditional is equivalent to failure of domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e409227afa42463d316af128",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_exists_counterexample_zeroCodomain_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 561,
+      "original_header": "lemma helperForTheorem_7_3_exists_counterexample_zeroCodomain_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ∃ f : Ω → EuclideanSpace ℝ (Fin 0),\n      ¬ (IsLebesgueMeasurableFunction n 0 Ω f ↔\n        ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` produces\nan explicit counterexample map to the unguarded biconditional.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b47e8456577d25ccbfd8c41f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_exists_coordinatewise_not_measurable_zeroCodomain_of_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 576,
+      "original_header": "lemma helperForTheorem_7_3_exists_coordinatewise_not_measurable_zeroCodomain_of_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ∃ f : Ω → EuclideanSpace ℝ (Fin 0),\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) ∧\n        ¬ IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, non-null-measurable `Ω` yields a\nspecific map whose coordinate functions are vacuously measurable while the map\nitself is not Lebesgue measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f89cd38115db9b6144f767f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_target_zeroCodomain_iff",
+      "kind": "lemma",
+      "line": 591,
+      "original_header": "lemma helperForTheorem_7_3_nullMeasurableSet_of_target_zeroCodomain_iff\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hIff : IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, any proof of the theorem's target\nbiconditional for a fixed map forces domain null measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-353a7bc69a1a2697d7ab60ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse_zeroCodomain",
+      "kind": "lemma",
+      "line": 604,
+      "original_header": "lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateHypothesis_and_reverse_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))\n    (hReverse :\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        IsLebesgueMeasurableFunction n 0 Ω f) :\n    MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, combining a fixed coordinate\nhypothesis with any reverse-direction implication forces domain null\nmeasurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e907e65cadb11202539234d8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_false_of_not_nullMeasurableSet_and_coordinateHypothesis_and_reverse_zeroCodomain",
+      "kind": "lemma",
+      "line": 619,
+      "original_header": "lemma helperForTheorem_7_3_false_of_not_nullMeasurableSet_and_coordinateHypothesis_and_reverse_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))\n    (hReverse :\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        IsLebesgueMeasurableFunction n 0 Ω f) :\n    False",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, if `Ω` is not null measurable\nthen no reverse-direction implication can hold for a fixed coordinate\nhypothesis.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b001d8f64eb093d8bddeca50",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 638,
+      "original_header": "lemma helperForTheorem_7_3_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))\n    (hΩ :\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, coordinatewise scalar\nmeasurability together with domain null measurability implies vector\nmeasurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ef4a68c2a19f0fd3425c498",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_not_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 654,
+      "original_header": "lemma helperForTheorem_7_3_not_isLebesgueMeasurableFunction_zeroCodomain_of_coordinateHypothesis_and_not_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j))\n    (hΩ :\n      ¬ MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    ¬ IsLebesgueMeasurableFunction n 0 Ω f",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, coordinatewise scalar\nmeasurability together with failure of domain null measurability rules out vector\nmeasurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-21522c4d376dfefeeec02fb6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions_zeroCodomain",
+      "kind": "lemma",
+      "line": 675,
+      "original_header": "lemma helperForTheorem_7_3_nullMeasurableSet_of_coordinateFunctions_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    (MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) ↔\n      ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        IsLebesgueMeasurableFunction n 0 Ω f)",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the remaining reverse-direction\nsubgoal can be reformulated as proving the reverse implication from domain null\nmeasurability, and conversely any such reverse implication forces domain null\nmeasurability for the fixed coordinate hypothesis.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-932bf797d2098cc9da0fb76a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_coordinateHypothesis",
+      "kind": "lemma",
+      "line": 694,
+      "original_header": "lemma helperForTheorem_7_3_reverse_goal_zeroCodomain_iff_nullMeasurableSet_from_coordinateHypothesis\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hcoord :\n      ∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) :\n    IsLebesgueMeasurableFunction n 0 Ω f ↔\n      ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n))))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, for a fixed coordinatewise\nmeasurability witness, the remaining reverse goal is equivalent to deriving\ndomain null measurability from that same witness.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4bc87294b6fa776664dac047",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_reverseSubgoal_zeroCodomain_iff_nullMeasurableSet",
+      "kind": "lemma",
+      "line": 719,
+      "original_header": "lemma helperForTheorem_7_3_reverseSubgoal_zeroCodomain_iff_nullMeasurableSet\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)} :\n    ((∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) ↔\n      MeasureTheory.NullMeasurableSet Ω\n        (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, the reverse-direction subgoal\n`(∀ j : Fin 0, ...) → NullMeasurableSet Ω` is equivalent to domain null\nmeasurability itself.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ea97c3f1b5dde91370fcaf4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_nullMeasurableSet_of_reverseSubgoal_zeroCodomain",
+      "kind": "lemma",
+      "line": 738,
+      "original_header": "lemma helperForTheorem_7_3_nullMeasurableSet_of_reverseSubgoal_zeroCodomain\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin 0)}\n    (hReverseSubgoal :\n      (∀ j : Fin 0, IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)) →\n        MeasureTheory.NullMeasurableSet Ω\n          (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))) :\n    MeasureTheory.NullMeasurableSet Ω\n      (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin n)))",
+      "natural_language_context": "Helper for Theorem 7.3: in codimension `0`, any proof of the reverse\nsubgoal `(∀ j : Fin 0, ...) → NullMeasurableSet Ω` immediately yields domain\nnull measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3c7703603a60b7953380f62b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_3_iff_coordinateFunctions_of_measurableSet",
+      "kind": "lemma",
+      "line": 754,
+      "original_header": "lemma helperForTheorem_7_3_iff_coordinateFunctions_of_measurableSet\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)}\n    (hΩ : MeasurableSet Ω) :\n    IsLebesgueMeasurableFunction n m Ω f ↔\n      ∀ j : Fin m,\n        IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Helper for Theorem 7.3: if `Ω` is measurable, then coordinatewise scalar\nmeasurability is equivalent to vector-valued Lebesgue measurability in every\ntarget dimension.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4127175e0df4f959bad5e5b0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "isLebesgueMeasurableFunction_iff_coordinateFunctions",
+      "kind": "theorem",
+      "line": 768,
+      "original_header": "theorem isLebesgueMeasurableFunction_iff_coordinateFunctions\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → EuclideanSpace ℝ (Fin m)} (hm : 0 < m) :\n    IsLebesgueMeasurableFunction n m Ω f ↔\n      ∀ j : Fin m,\n        IsLebesgueMeasurableScalarFunction n Ω (fun x => f x j)",
+      "natural_language_context": "Theorem 7.3 (positive target dimension): for a Lebesgue measurable set\n`Ω ⊆ ℝ^n` and a map `f : Ω → ℝ^m` with `0 < m`, `f` is Lebesgue measurable if and\nonly if each coordinate function is Lebesgue measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ef72c7bd43fb8f38c69ddbfc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_4_comp_continuous_scalar",
+      "kind": "lemma",
+      "line": 778,
+      "original_header": "lemma helperForTheorem_7_4_comp_continuous_scalar\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → ℝ} {φ : ℝ → ℝ} (hφ : Continuous φ)\n    (hf : IsLebesgueMeasurableScalarFunction n Ω f) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => φ (f x))",
+      "natural_language_context": "Helper for Theorem 7.4: composing a scalar Lebesgue measurable function with a\ncontinuous scalar map preserves scalar measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b194d19b2a977466846602f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_4_abs_measurable",
+      "kind": "lemma",
+      "line": 792,
+      "original_header": "lemma helperForTheorem_7_4_abs_measurable\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → ℝ}\n    (hf : IsLebesgueMeasurableScalarFunction n Ω f) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => |f x|)",
+      "natural_language_context": "Helper for Theorem 7.4: the absolute value of a scalar Lebesgue measurable\nfunction is scalar Lebesgue measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d54fa90e50c2a95320ff049d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_4_max_min_zero_measurable",
+      "kind": "lemma",
+      "line": 803,
+      "original_header": "lemma helperForTheorem_7_4_max_min_zero_measurable\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → ℝ}\n    (hf : IsLebesgueMeasurableScalarFunction n Ω f) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => max (f x) 0) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => min (f x) 0)",
+      "natural_language_context": "Helper for Theorem 7.4: the positive and negative truncations `max(f,0)` and\n`min(f,0)` of a scalar Lebesgue measurable function are scalar measurable.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-817b34dc832fd9daf788b93a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "isLebesgueMeasurableScalarFunction_abs_max_min_zero",
+      "kind": "theorem",
+      "line": 819,
+      "original_header": "theorem isLebesgueMeasurableScalarFunction_abs_max_min_zero\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f : Ω → ℝ}\n    (hf : IsLebesgueMeasurableScalarFunction n Ω f) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => |f x|) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => max (f x) 0) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => min (f x) 0)",
+      "natural_language_context": "Theorem 7.4: if `Ω ⊆ ℝ^n` is measurable and `f : Ω → ℝ` is measurable, then\nthe pointwise functions `|f|`, `max(f, 0)`, and `min(f, 0)` are measurable on `Ω`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5317cbc9d452f3f6d6010e62",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_5_pair_isLebesgueMeasurableFunction",
+      "kind": "lemma",
+      "line": 831,
+      "original_header": "lemma helperForTheorem_7_5_pair_isLebesgueMeasurableFunction\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {u v : Ω → ℝ}\n    (hu : IsLebesgueMeasurableScalarFunction n Ω u)\n    (hv : IsLebesgueMeasurableScalarFunction n Ω v) :\n    IsLebesgueMeasurableFunction n 2 Ω (fun x => !₂[u x, v x])",
+      "natural_language_context": "Helper for Theorem 7.5: two scalar measurable functions form a measurable\n`ℝ²`-valued pair map.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3cb6aad800aa620ff278764f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_5_comp_continuous_scalar_of_vector",
+      "kind": "lemma",
+      "line": 850,
+      "original_header": "lemma helperForTheorem_7_5_comp_continuous_scalar_of_vector\n    {n m : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {F : Ω → EuclideanSpace ℝ (Fin m)}\n    {φ : EuclideanSpace ℝ (Fin m) → ℝ}\n    (hF : IsLebesgueMeasurableFunction n m Ω F)\n    (hφ : Continuous φ) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => φ (F x))",
+      "natural_language_context": "Helper for Theorem 7.5: composing a measurable vector map into `ℝ^m` with a\ncontinuous scalar map yields a measurable scalar function.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-06bdf411c84243c8a0ea6920",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_5_binaryContinuous_measurable",
+      "kind": "lemma",
+      "line": 866,
+      "original_header": "lemma helperForTheorem_7_5_binaryContinuous_measurable\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {u v : Ω → ℝ} {ψ : EuclideanSpace ℝ (Fin 2) → ℝ}\n    (hu : IsLebesgueMeasurableScalarFunction n Ω u)\n    (hv : IsLebesgueMeasurableScalarFunction n Ω v)\n    (hψ : Continuous ψ) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => ψ (!₂[u x, v x]))",
+      "natural_language_context": "Helper for Theorem 7.5: binary scalar operations induced by a continuous map\n`ℝ² → ℝ` preserve scalar Lebesgue measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f30f58a174b455b0e64e77a3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForTheorem_7_5_comp_continuous_scalar_on_openSubtype",
+      "kind": "lemma",
+      "line": 883,
+      "original_header": "lemma helperForTheorem_7_5_comp_continuous_scalar_on_openSubtype\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {u : Ω → ℝ} {W : Set ℝ} {φ : W → ℝ}\n    (hu : IsLebesgueMeasurableScalarFunction n Ω u)\n    (_hW : IsOpen W)\n    (huW : ∀ x : Ω, u x ∈ W)\n    (hφ : Continuous φ) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => φ ⟨u x, huW x⟩)",
+      "natural_language_context": "Helper for Theorem 7.5: composing a scalar measurable function with a\ncontinuous map on an open subtype preserves scalar measurability.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-538b0eabfa669626fac40a1a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section05_part2.lean",
+      "chapter": "Chap07",
+      "source_name": "isLebesgueMeasurableScalarFunction_add_sub_mul_max_min_div",
+      "kind": "theorem",
+      "line": 919,
+      "original_header": "theorem isLebesgueMeasurableScalarFunction_add_sub_mul_max_min_div\n    {n : ℕ} {Ω : Set (EuclideanSpace ℝ (Fin n))}\n    {f g : Ω → ℝ}\n    (hf : IsLebesgueMeasurableScalarFunction n Ω f)\n    (hg : IsLebesgueMeasurableScalarFunction n Ω g) :\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => f x + g x) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => f x - g x) ∧\n    IsLebesgueMeasurableScalarFunction n Ω (fun x => f x * g x) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => max (f x) (g x)) ∧\n      IsLebesgueMeasurableScalarFunction n Ω (fun x => min (f x) (g x)) ∧\n      ((∀ x : Ω, g x ≠ 0) →\n        IsLebesgueMeasurableScalarFunction n Ω (fun x => f x / g x))",
+      "natural_language_context": "Theorem 7.5: if `Ω ⊆ ℝ^n` is measurable and `f, g : Ω → ℝ` are measurable,\nthen `f + g`, `f - g`, `f * g`, `max(f, g)`, and `min(f, g)` are measurable on `Ω`.\nIf additionally `g x ≠ 0` for all `x ∈ Ω`, then `f / g` is measurable on `Ω`.",
+      "source_sha256": "af03cdd4ade8b6101c15dd562528dfdebfaca49c051ca6d2b33ada3d33b8562e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section05_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

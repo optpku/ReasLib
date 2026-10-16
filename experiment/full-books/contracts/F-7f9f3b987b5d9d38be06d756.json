@@ -1,0 +1,1098 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+  "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+  "units": [
+    {
+      "item_key": "C-3586c7fee5985677643ef05e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_not_diophantineExponent_of_rat",
+      "kind": "lemma",
+      "line": 9,
+      "original_header": "lemma helperForTheorem_8_3_not_diophantineExponent_of_rat\n    {τ : ℝ} (p : ℤ) (q : ℕ) (hq : 0 < q) :\n    ¬ helperForTheorem_8_3_diophantineExponent τ ((p : ℝ) / (q : ℝ))",
+      "natural_language_context": "Helper for Theorem 8.3: every rational number fails a fixed-exponent\nDiophantine lower bound with a strictly positive constant.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_not_diophantineExponent_of_rat"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "not_diophantineExponent_iff_forall_pos",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "ae_isDiophantineReal_of_diophantineExponent_gt_one",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "volume_not_isDiophantineReal_zero_of_diophantineExponent_gt_one",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "volume_not_isDiophantineReal_zero_of_full_measure_pair",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "volume_not_isDiophantineReal_zero_of_full_measure_pair_two",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "full_measure_pair_two_of_universal_exponent_claim",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "ae_isDiophantineReal_of_universal_exponent_claim",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_claim"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "volume_not_isDiophantineReal_zero_of_universal_exponent_claim",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_exponent_claim"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "full_measure_pair_iff_volume_complement_zero",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_one"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "target_pair_and_ae_isDiophantineReal_of_null_complement",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volume_complement_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "target_pair_iff_target_pair_and_ae_isDiophantineReal",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_target_pair_iff_target_pair_and_ae_isDiophantineReal"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "positive_lower_bound_for_denominators_nonrat",
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "prop_8_8_exists_noncommuting_limit_and_series",
+          "owner_file": null,
+          "source_name": "proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-191cdc85c98b9489aa5f5717",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_rat_mem_complement",
+      "kind": "lemma",
+      "line": 28,
+      "original_header": "lemma helperForTheorem_8_3_rat_mem_complement\n    {τ : ℝ} (r : ℚ) :\n    (r : ℝ) ∈ {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: every rational number lies in the complement of the\nfixed-exponent Diophantine set.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_3_rat_mem_complement"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-506aa8653626fbe8a60d2c42",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_range_rat_subset_complement",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "lemma helperForTheorem_8_3_range_rat_subset_complement\n    {τ : ℝ} :\n    Set.range ((↑) : ℚ → ℝ) ⊆ {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: the embedded rationals form a subset of the\nfixed-exponent complement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7def9cdd967697b27ae9ee08",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_int_mem_complement",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma helperForTheorem_8_3_int_mem_complement\n    {τ : ℝ} (p : ℤ) :\n    (p : ℝ) ∈ {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: every integer belongs to the complement of the\nfixed-exponent Diophantine set.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-87cf24a3c7ec7d3b8357d10a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_complement_nonempty",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma helperForTheorem_8_3_complement_nonempty\n    {τ : ℝ} :\n    Set.Nonempty {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: the complement of the fixed-exponent Diophantine set is\nnonempty (for instance, it contains rational numbers).",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4530dcdb741d78668c2f9f8f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_complement_infinite",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "lemma helperForTheorem_8_3_complement_infinite\n    {τ : ℝ} :\n    Set.Infinite {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: the complement of the fixed-exponent Diophantine set is\ninfinite because it contains every integer.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e074e29706addb8f1bd76c89",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational",
+      "kind": "lemma",
+      "line": 84,
+      "original_header": "lemma helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational\n    {τ x : ℝ} :\n    ¬ helperForTheorem_8_3_diophantineExponent τ x ↔\n      ∀ c : ℝ, 0 < c →\n        ∃ p : ℤ, ∃ q : ℕ, 0 < q ∧\n          |x - (p : ℝ) / (q : ℝ)| < c / (q : ℝ) ^ τ",
+      "natural_language_context": "Helper for Theorem 8.3: negating the fixed-exponent Diophantine lower-bound is\nequivalent to saying that every positive constant is violated by some rational\napproximation.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-78627bd7ee8e40060ece1204",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_complement_antitone_in_exponent",
+      "kind": "lemma",
+      "line": 110,
+      "original_header": "lemma helperForTheorem_8_3_complement_antitone_in_exponent\n    {τ τ' : ℝ} (hττ' : τ ≤ τ') :\n    {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ' x} ⊆\n      {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: if `τ ≤ τ'`, then the complement of the `τ'`-Diophantine\nset is contained in the complement of the `τ`-Diophantine set.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-75ee36cf4fe870ed5a010fdd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_complement_antitone_in_exponent",
+      "kind": "lemma",
+      "line": 122,
+      "original_header": "lemma helperForTheorem_8_3_volume_complement_antitone_in_exponent\n    {τ τ' : ℝ} (hττ' : τ ≤ τ') :\n    MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ' x} ≤\n      MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: the complement-measure is antitone with respect to\nthe Diophantine exponent.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8763cb6d144d6a29572d91ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one",
+      "kind": "lemma",
+      "line": 131,
+      "original_header": "lemma helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one\n    {τ : ℝ} (hτ : 1 < τ)\n    (hae : ∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x) :\n    ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x",
+      "natural_language_context": "Helper for Theorem 8.3: if a fixed exponent `τ > 1` Diophantine lower bound holds\nLebesgue-almost everywhere, then `IsDiophantineReal` also holds almost everywhere.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbe3d0d408fb7797ba8f8af5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one",
+      "kind": "lemma",
+      "line": 140,
+      "original_header": "lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one\n    {τ : ℝ} (hτ : 1 < τ)\n    (hae : ∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x) :\n    MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: an almost-everywhere fixed-exponent bound with `τ > 1`\nforces the complement of `IsDiophantineReal` to have Lebesgue measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3addb60bf696eee8e294bcd8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair",
+      "kind": "lemma",
+      "line": 151,
+      "original_header": "lemma helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair\n    {τ : ℝ} (hτ : 1 < τ)\n    (hpair : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x",
+      "natural_language_context": "Helper for Theorem 8.3: a full-measure fixed-exponent Diophantine pair with `τ > 1`\nimplies that `IsDiophantineReal` holds almost everywhere.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ab4d50499345c3cd145e9b51",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair",
+      "kind": "lemma",
+      "line": 161,
+      "original_header": "lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair\n    {τ : ℝ} (hτ : 1 < τ)\n    (hpair : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: a full-measure fixed-exponent Diophantine pair with `τ > 1`\nforces the non-diophantine set to have measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eda5cea3169dad1acb53a321",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_zero_not_diophantineExponent_two",
+      "kind": "lemma",
+      "line": 171,
+      "original_header": "lemma helperForTheorem_8_3_zero_not_diophantineExponent_two :\n    ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) 0",
+      "natural_language_context": "Helper for Theorem 8.3: at exponent `τ = 2`, the origin fails the fixed-exponent\nDiophantine lower bound.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6074ad3534a8707f7d63e51e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_int_mem_complement_two",
+      "kind": "lemma",
+      "line": 177,
+      "original_header": "lemma helperForTheorem_8_3_int_mem_complement_two\n    (p : ℤ) :\n    (p : ℝ) ∈ {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x}",
+      "natural_language_context": "Helper for Theorem 8.3: at exponent `τ = 2`, every integer lies in the complement\nof the fixed-exponent Diophantine set.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0dcd188930a0793d531089f6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_complement_nonempty_two",
+      "kind": "lemma",
+      "line": 184,
+      "original_header": "lemma helperForTheorem_8_3_complement_nonempty_two :\n    Set.Nonempty {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x}",
+      "natural_language_context": "Helper for Theorem 8.3: at exponent `τ = 2`, the complement of the fixed-exponent\nDiophantine set is nonempty.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90c758cd33556af0939b2550",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two",
+      "kind": "lemma",
+      "line": 190,
+      "original_header": "lemma helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two\n    (hpair : MeasureTheory.volume\n      {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧\n        (∀ᵐ x : ℝ ∂MeasureTheory.volume,\n          helperForTheorem_8_3_diophantineExponent (2 : ℝ) x)) :\n    ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x",
+      "natural_language_context": "Helper for Theorem 8.3: a full-measure fixed-exponent pair at `τ = 2` implies\n`IsDiophantineReal` almost everywhere.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c188f0b90bd031c4b301d24d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two",
+      "kind": "lemma",
+      "line": 203,
+      "original_header": "lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two\n    (hpair : MeasureTheory.volume\n      {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧\n        (∀ᵐ x : ℝ ∂MeasureTheory.volume,\n          helperForTheorem_8_3_diophantineExponent (2 : ℝ) x)) :\n    MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: a full-measure fixed-exponent pair at `τ = 2` forces\nthe non-diophantine set to have Lebesgue measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26de0144c0259da0b91978cb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_consequences_of_full_measure_pair_two",
+      "kind": "lemma",
+      "line": 216,
+      "original_header": "lemma helperForTheorem_8_3_consequences_of_full_measure_pair_two\n    (hpair : MeasureTheory.volume\n      {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧\n        (∀ᵐ x : ℝ ∂MeasureTheory.volume,\n          helperForTheorem_8_3_diophantineExponent (2 : ℝ) x)) :\n    (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x) ∧\n      MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: at `τ = 2`, a full-measure fixed-exponent pair yields\nboth almost-everywhere `IsDiophantineReal` and measure-zero non-diophantine complement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f23dd2a92bb197e6ad70e2c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim",
+      "kind": "lemma",
+      "line": 229,
+      "original_header": "lemma helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim\n    (hall :\n      ∀ τ : ℝ, 1 < τ →\n        MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n          (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent (2 : ℝ) x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume,\n        helperForTheorem_8_3_diophantineExponent (2 : ℝ) x)",
+      "natural_language_context": "Helper for Theorem 8.3: any universal fixed-exponent full-measure claim for\nall `τ > 1` specializes to the case `τ = 2`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d391cb35011935f43553e407",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_claim",
+      "kind": "lemma",
+      "line": 243,
+      "original_header": "lemma helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_claim\n    (hall :\n      ∀ τ : ℝ, 1 < τ →\n        MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n          (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    ∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x",
+      "natural_language_context": "Helper for Theorem 8.3: a universal fixed-exponent full-measure claim would\nimply `IsDiophantineReal` almost everywhere by specializing to `τ = 2`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e4041734a8fe3ec82aa1a76",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_exponent_claim",
+      "kind": "lemma",
+      "line": 258,
+      "original_header": "lemma helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_exponent_claim\n    (hall :\n      ∀ τ : ℝ, 1 < τ →\n        MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n          (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: a universal fixed-exponent full-measure claim would\nforce the non-diophantine set to have Lebesgue measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f75ba45ea8c023473d2e66c2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_consequences_of_universal_fixed_exponent_claim",
+      "kind": "lemma",
+      "line": 273,
+      "original_header": "lemma helperForTheorem_8_3_consequences_of_universal_fixed_exponent_claim\n    (hall :\n      ∀ τ : ℝ, 1 < τ →\n        MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n          (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x) ∧\n      MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: a universal fixed-exponent full-measure claim yields both\nalmost-everywhere `IsDiophantineReal` and measure-zero non-diophantine complement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-17be7834b6f8b6312b4d1913",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_ae_consequences_of_volume_complement_zero",
+      "kind": "lemma",
+      "line": 290,
+      "original_header": "lemma helperForTheorem_8_3_ae_consequences_of_volume_complement_zero\n    {τ : ℝ} (hτ : 1 < τ)\n    (hnull : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0) :\n    (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x) ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x)",
+      "natural_language_context": "Helper for Theorem 8.3: once the fixed-exponent complement has measure zero, one\ngets both the almost-everywhere exponent-`τ` bound and almost-everywhere\n`IsDiophantineReal` (for `τ > 1`).",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f2f5f8c1f85bcb485fc93af6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_full_measure_pair_of_hτ_and_volume_complement_zero",
+      "kind": "lemma",
+      "line": 304,
+      "original_header": "lemma helperForTheorem_8_3_full_measure_pair_of_hτ_and_volume_complement_zero\n    {τ : ℝ} (hτ : 1 < τ)\n    (hnull : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0) :\n    MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)",
+      "natural_language_context": "Helper for Theorem 8.3: for a fixed exponent `τ > 1`, the theorem's target\nfull-measure pair follows from the null-complement statement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4fed3a3fd5269218237b4230",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_one",
+      "kind": "lemma",
+      "line": 317,
+      "original_header": "lemma helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_one\n    {τ : ℝ} (hτ : 1 < τ) :\n    (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ↔\n      MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: for a fixed exponent `τ > 1`, proving the theorem's\ntarget pair is equivalent to proving the null-complement statement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bcd60dd1b022906c77b79e71",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volume_complement_zero",
+      "kind": "lemma",
+      "line": 332,
+      "original_header": "lemma helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volume_complement_zero\n    {τ : ℝ} (hτ : 1 < τ)\n    (hnull : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0) :\n    (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x)",
+      "natural_language_context": "Helper for Theorem 8.3: from a fixed exponent `τ > 1` null-complement statement,\none obtains both the theorem's target full-measure pair and almost-everywhere\n`IsDiophantineReal`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a897c6cdb92bc7d459ff54d0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_target_pair_iff_target_pair_and_ae_isDiophantineReal",
+      "kind": "lemma",
+      "line": 351,
+      "original_header": "lemma helperForTheorem_8_3_target_pair_iff_target_pair_and_ae_isDiophantineReal\n    {τ : ℝ} (hτ : 1 < τ) :\n    (MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ↔\n      ((MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n        (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) ∧\n        (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x))",
+      "natural_language_context": "Helper for Theorem 8.3: for `τ > 1`, augmenting the theorem's target pair with the\nderived almost-everywhere `IsDiophantineReal` consequence is equivalent to the target\npair itself.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-82d9d9ee0f63f05dadd1e183",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_consequences_of_target_pair",
+      "kind": "lemma",
+      "line": 370,
+      "original_header": "lemma helperForTheorem_8_3_consequences_of_target_pair\n    {τ : ℝ} (hτ : 1 < τ)\n    (hpair : MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)) :\n    (∀ᵐ x : ℝ ∂MeasureTheory.volume, IsDiophantineReal x) ∧\n      MeasureTheory.volume {x : ℝ | ¬ IsDiophantineReal x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: for a fixed exponent `τ > 1`, the theorem's target pair\nimplies both almost-everywhere `IsDiophantineReal` and measure-zero\nnon-`IsDiophantineReal` complement.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-964228ef6c309ffd7af2cd74",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat",
+      "kind": "lemma",
+      "line": 385,
+      "original_header": "lemma helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat\n    {τ x : ℝ} (hτ : 0 ≤ τ)\n    (hx_nonrat : x ∉ Set.range ((↑) : ℚ → ℝ))\n    (N : ℕ) :\n    ∃ c : ℝ, 0 < c ∧\n      ∀ p : ℤ, ∀ q : ℕ, 0 < q → q ≤ N →\n        c / (q : ℝ) ^ τ ≤ |x - (p : ℝ) / (q : ℝ)|",
+      "natural_language_context": "Helper for Theorem 8.3: a nonrational real has a uniform positive lower bound for\n`|x - p/q|` against all integers `p` and all positive denominators `q ≤ N`; with\n`τ ≥ 0`, this yields a bound of the form `c / q^τ`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-95d77733c196785409ab8d61",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_liouvilleWith_of_not_diophantineExponent_nonrat",
+      "kind": "lemma",
+      "line": 440,
+      "original_header": "lemma helperForTheorem_8_3_liouvilleWith_of_not_diophantineExponent_nonrat\n    {τ x : ℝ} (hτ : 0 ≤ τ)\n    (hx_nonrat : x ∉ Set.range ((↑) : ℚ → ℝ))\n    (hnot : ¬ helperForTheorem_8_3_diophantineExponent τ x) :\n    LiouvilleWith τ x",
+      "natural_language_context": "Helper for Theorem 8.3: for nonrational `x` and nonnegative exponent `τ`, failure of\nthe fixed-exponent Diophantine lower bound implies `LiouvilleWith τ x`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-98a3ff89de855a30372367c7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_complement_subset_rat_or_liouvilleWith",
+      "kind": "lemma",
+      "line": 501,
+      "original_header": "lemma helperForTheorem_8_3_complement_subset_rat_or_liouvilleWith\n    {τ : ℝ} (hτ : 0 ≤ τ) :\n    {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} ⊆\n      Set.range ((↑) : ℚ → ℝ) ∪ {x : ℝ | LiouvilleWith τ x}",
+      "natural_language_context": "Helper for Theorem 8.3: the complement of the fixed-exponent Diophantine set is\ncontained in the union of the embedded rationals and the fixed-exponent Liouville set\n(for nonnegative exponent).",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ff0f0f3c422d5f64ff2399ce",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_3_volume_complement_zero_of_gt_two",
+      "kind": "lemma",
+      "line": 514,
+      "original_header": "lemma helperForTheorem_8_3_volume_complement_zero_of_gt_two\n    {τ : ℝ} (hτ : 2 < τ) :\n    MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0",
+      "natural_language_context": "Helper for Theorem 8.3: for `τ > 2`, the complement of the fixed-exponent\nDiophantine set has Lebesgue measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68b8b07ca23292ce0d4d8565",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "theorem_8_3_full_measure_diophantine_exponent",
+      "kind": "theorem",
+      "line": 535,
+      "original_header": "theorem theorem_8_3_full_measure_diophantine_exponent\n    {τ : ℝ} (hτ : 2 < τ) :\n    MeasureTheory.volume {x : ℝ | ¬ helperForTheorem_8_3_diophantineExponent τ x} = 0 ∧\n      (∀ᵐ x : ℝ ∂MeasureTheory.volume, helperForTheorem_8_3_diophantineExponent τ x)",
+      "natural_language_context": "Theorem 8.3: if `τ > 2`, then the set of real numbers `x` for which there exists\n`c(x) > 0` such that `|x - p/q| ≥ c(x) / q^τ` for all `p ∈ ℤ` and `q ∈ ℕ` with `q > 0`\nhas full Lebesgue measure; equivalently, this Diophantine bound holds for\nLebesgue-almost every real `x`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-89ce702e6415ea983f826e6c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_7_geometric_series_ne_top",
+      "kind": "lemma",
+      "line": 547,
+      "original_header": "lemma helperForProposition_8_7_geometric_series_ne_top :\n    (∑' n : ℕ, (1 / 2 : ENNReal) ^ (n + 1)) ≠ ⊤",
+      "natural_language_context": "Helper for Proposition 8.7: the shifted geometric series with ratio `1/2` is finite in\n`ℝ≥0∞`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cf7ee74f5d47facd1c074115",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_7_superlevel_measure_bound",
+      "kind": "lemma",
+      "line": 563,
+      "original_header": "lemma helperForProposition_8_7_superlevel_measure_bound\n    (f : ℕ → ℝ → ℝ)\n    (hmeas : ∀ n : ℕ, AEMeasurable (f n) MeasureTheory.volume)\n    (hintegral :\n      ∀ n : ℕ, 1 ≤ n →\n        (∫⁻ x : ℝ, ENNReal.ofReal (f n x) ∂MeasureTheory.volume) ≤\n          (1 / 4 : ENNReal) ^ n)\n    (n : ℕ) :\n    MeasureTheory.volume\n        {x : ℝ | ((1 / 2 : ENNReal) ^ (n + 1)) ≤ ENNReal.ofReal (f (n + 1) x)} ≤\n      ((1 / 2 : ENNReal) ^ (n + 1))",
+      "natural_language_context": "Helper for Proposition 8.7: Markov/Chebyshev gives the superlevel-set measure bound\n`m({x | 2^{-(n+1)} ≤ f_{n+1}(x)}) ≤ 2^{-(n+1)}`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1c4c97bd81f6709bf87e4e95",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_7_volume_limsup_zero",
+      "kind": "lemma",
+      "line": 627,
+      "original_header": "lemma helperForProposition_8_7_volume_limsup_zero\n    (A : ℕ → Set ℝ)\n    (hA : ∀ n : ℕ, MeasureTheory.volume (A n) ≤ (1 / 2 : ENNReal) ^ (n + 1)) :\n    MeasureTheory.volume (Filter.limsup A Filter.atTop) = 0",
+      "natural_language_context": "Helper for Proposition 8.7: the limsup of superlevel sets has Lebesgue measure zero.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae2ad49d0336f0716f2334b7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_7_eventually_upper_bound_outside_limsup",
+      "kind": "lemma",
+      "line": 636,
+      "original_header": "lemma helperForProposition_8_7_eventually_upper_bound_outside_limsup\n    (f : ℕ → ℝ → ℝ)\n    (hnonneg : ∀ n : ℕ, ∀ x : ℝ, 0 ≤ f n x)\n    (x : ℝ)\n    (hx : x ∉ Filter.limsup\n      (fun n : ℕ => {y : ℝ | ((1 / 2 : ENNReal) ^ (n + 1)) ≤ ENNReal.ofReal (f (n + 1) y)})\n      Filter.atTop) :\n    ∀ᶠ n : ℕ in Filter.atTop, f (n + 1) x ≤ (1 / 2 : ℝ) ^ (n + 1)",
+      "natural_language_context": "Helper for Proposition 8.7: outside the limsup superlevel set, one eventually has the\npointwise bound `f_{n+1}(x) ≤ 2^{-(n+1)}`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-50ea5ac2093efaa8eb91fd5c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_7_tendsto_shifted_then_unshift",
+      "kind": "lemma",
+      "line": 669,
+      "original_header": "lemma helperForProposition_8_7_tendsto_shifted_then_unshift\n    (f : ℕ → ℝ → ℝ)\n    (x : ℝ)\n    (hnonneg : ∀ n : ℕ, ∀ y : ℝ, 0 ≤ f n y)\n    (hbound : ∀ᶠ n : ℕ in Filter.atTop, f (n + 1) x ≤ (1 / 2 : ℝ) ^ (n + 1)) :\n    Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop (nhds (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 8.7: an eventual geometric bound on the shifted sequence implies\n`f_n(x) → 0`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a7cd1e6b4856c121cf1870a9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_7_tendsto_zero_outside_small_exceptional_set",
+      "kind": "theorem",
+      "line": 693,
+      "original_header": "theorem proposition_8_7_tendsto_zero_outside_small_exceptional_set\n    (f : ℕ → ℝ → ℝ)\n    (hmeas : ∀ n : ℕ, AEMeasurable (f n) MeasureTheory.volume)\n    (hnonneg : ∀ n : ℕ, ∀ x : ℝ, 0 ≤ f n x)\n    (hintegral :\n      ∀ n : ℕ, 1 ≤ n →\n        (∫⁻ x : ℝ, ENNReal.ofReal (f n x) ∂MeasureTheory.volume) ≤\n          (1 / 4 : ENNReal) ^ n) :\n    ∀ ε : ℝ, 0 < ε →\n      ∃ E : Set ℝ,\n        MeasurableSet E ∧\n        MeasureTheory.volume E ≤ ENNReal.ofReal ε ∧\n        ∀ x ∈ Eᶜ, Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop (nhds (0 : ℝ))",
+      "natural_language_context": "Proposition 8.7: if `(f_n)_{n ≥ 1}` are nonnegative Lebesgue measurable functions\non `ℝ` with `∫⁻ f_n dm ≤ 4^{-n}` for all `n ≥ 1`, then for every `ε > 0` there exists\na Lebesgue measurable set `E` with `m(E) ≤ ε` such that `f_n x → 0` for all\n`x ∈ ℝ \\ E`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-17e8a8ba4376fe91d6ce95fe",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_4_stronglyMeasurable_seq_on_Icc",
+      "kind": "lemma",
+      "line": 745,
+      "original_header": "lemma helperForTheorem_8_4_stronglyMeasurable_seq_on_Icc\n    (f : ℕ → Set.Icc (0 : ℝ) 1 → ℝ)\n    (hmeas : ∀ n : ℕ, Measurable (f n)) :\n    ∀ n : ℕ, MeasureTheory.StronglyMeasurable (f n)",
+      "natural_language_context": "Helper for Theorem 8.4: measurable functions on `[0,1]` are strongly measurable.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7cc01fdb31e971ec25b39ae8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_4_ae_tendsto_zero_on_Icc",
+      "kind": "lemma",
+      "line": 754,
+      "original_header": "lemma helperForTheorem_8_4_ae_tendsto_zero_on_Icc\n    (f : ℕ → Set.Icc (0 : ℝ) 1 → ℝ)\n    (hlim : ∀ x : Set.Icc (0 : ℝ) 1,\n      Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop (nhds 0)) :\n    ∀ᵐ x : Set.Icc (0 : ℝ) 1 ∂MeasureTheory.volume,\n      Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop\n        (nhds ((fun _ : Set.Icc (0 : ℝ) 1 => (0 : ℝ)) x))",
+      "natural_language_context": "Helper for Theorem 8.4: pointwise convergence to zero implies almost-everywhere\nconvergence to the zero function on `[0,1]`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e41fe4708229851284ebceaf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_4_apply_mathlib_egorov_finite_measure",
+      "kind": "lemma",
+      "line": 766,
+      "original_header": "lemma helperForTheorem_8_4_apply_mathlib_egorov_finite_measure\n    (f : ℕ → Set.Icc (0 : ℝ) 1 → ℝ)\n    (hmeas : ∀ n : ℕ, Measurable (f n))\n    (hlim : ∀ x : Set.Icc (0 : ℝ) 1,\n      Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop (nhds 0))\n    {ε : ℝ} (hε : 0 < ε) :\n    ∃ E : Set (Set.Icc (0 : ℝ) 1),\n      MeasurableSet E ∧\n      MeasureTheory.volume E ≤ ENNReal.ofReal ε ∧\n      TendstoUniformlyOn (fun n : ℕ => f n) (fun _ : Set.Icc (0 : ℝ) 1 => (0 : ℝ))\n        Filter.atTop Eᶜ",
+      "natural_language_context": "Helper for Theorem 8.4: Egorov's theorem on the finite-measure space `[0,1]`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-91959e9edc81ec65a92f3434",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "theorem_8_4_egoroff_on_unit_interval",
+      "kind": "theorem",
+      "line": 799,
+      "original_header": "theorem theorem_8_4_egoroff_on_unit_interval\n    (f : ℕ → Set.Icc (0 : ℝ) 1 → ℝ)\n    (hmeas : ∀ n : ℕ, Measurable (f n))\n    (hnonneg : ∀ n : ℕ, ∀ x : Set.Icc (0 : ℝ) 1, 0 ≤ f n x)\n    (hlim : ∀ x : Set.Icc (0 : ℝ) 1,\n      Filter.Tendsto (fun n : ℕ => f n x) Filter.atTop (nhds 0)) :\n    ∀ ε : ℝ, 0 < ε →\n      ∃ E : Set (Set.Icc (0 : ℝ) 1),\n        MeasurableSet E ∧\n        MeasureTheory.volume E ≤ ENNReal.ofReal ε ∧\n        TendstoUniformlyOn (fun n : ℕ => f n) (fun _ : Set.Icc (0 : ℝ) 1 => (0 : ℝ))\n          Filter.atTop Eᶜ",
+      "natural_language_context": "Theorem 8.4 (Egoroff on `[0,1]`): if `(f_n)` are measurable and nonnegative on\n`[0,1]` and satisfy `f_n(x) → 0` for every `x ∈ [0,1]`, then for every `ε > 0` there\nexists a measurable `E ⊆ [0,1]` with `m(E) ≤ ε` such that `f_n → 0` uniformly on\n`[0,1] \\ E`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8bf6a41055cb034a24fef0ef",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_8_shiftedDiagonal_term_eq_ite_eq",
+      "kind": "lemma",
+      "line": 816,
+      "original_header": "lemma helperForProposition_8_8_shiftedDiagonal_term_eq_ite_eq\n    (n m : ℕ) :\n    (((if m + 1 = n + 1 then (1 : NNReal) else 0) : NNReal) : ℝ) =\n      (((if m = n then (1 : NNReal) else 0) : NNReal) : ℝ)",
+      "natural_language_context": "Helper for Proposition 8.8: rewrite the shifted diagonal term into Kronecker-delta\nform.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c23aec629aa3702504a26b43",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_8_row_hasSum_one",
+      "kind": "lemma",
+      "line": 826,
+      "original_header": "lemma helperForProposition_8_8_row_hasSum_one\n    (n : ℕ) :\n    HasSum (fun m : ℕ => (((if m = n then (1 : NNReal) else 0) : NNReal) : ℝ)) 1",
+      "natural_language_context": "Helper for Proposition 8.8: each row of the diagonal indicator has sum `1`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-02244e9f68de1dcf9a92c9f2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_8_column_tendsto_zero",
+      "kind": "lemma",
+      "line": 842,
+      "original_header": "lemma helperForProposition_8_8_column_tendsto_zero\n    (m : ℕ) :\n    Filter.Tendsto\n      (fun n : ℕ => (((if n = m then (1 : NNReal) else 0) : NNReal) : ℝ))\n      Filter.atTop (nhds 0)",
+      "natural_language_context": "Helper for Proposition 8.8: each fixed column converges pointwise to `0`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f10d2d80dc4bb2b883bf4bd5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_8_rowSum_tendsto_one",
+      "kind": "lemma",
+      "line": 860,
+      "original_header": "lemma helperForProposition_8_8_rowSum_tendsto_one :\n    Filter.Tendsto\n      (fun n : ℕ => ∑' m : ℕ, (((if m = n then (1 : NNReal) else 0) : NNReal) : ℝ))\n      Filter.atTop (nhds 1)",
+      "natural_language_context": "Helper for Proposition 8.8: the row sums converge to `1`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a3113f6fad1b7e9bf5ae030",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_8_tsum_of_pointwise_limits_eq_zero",
+      "kind": "lemma",
+      "line": 874,
+      "original_header": "lemma helperForProposition_8_8_tsum_of_pointwise_limits_eq_zero :\n    (∑' _ : ℕ, (0 : ℝ)) = 0",
+      "natural_language_context": "Helper for Proposition 8.8: the sum of the pointwise limit function `0` is `0`.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4360cceb6f0034eb5061dea9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series",
+      "kind": "theorem",
+      "line": 882,
+      "original_header": "theorem proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series :\n    ∃ f : ℕ × ℕ → NNReal,\n      (∃ C : NNReal, ∀ n m : ℕ, f (n, m) ≤ C) ∧\n      (∀ n : ℕ, Summable (fun m : ℕ => (f (n, m + 1) : ℝ))) ∧\n      (∀ m : ℕ, ∃ l : ℝ, Filter.Tendsto (fun n : ℕ => (f (n, m + 1) : ℝ)) Filter.atTop (nhds l)) ∧\n      (∃ g : ℕ → ℝ,\n        (∀ m : ℕ, Filter.Tendsto (fun n : ℕ => (f (n, m + 1) : ℝ)) Filter.atTop (nhds (g m))) ∧\n        Summable g ∧\n        (∃ L : ℝ,\n          Filter.Tendsto (fun n : ℕ => ∑' m : ℕ, (f (n, m + 1) : ℝ)) Filter.atTop (nhds L) ∧\n          L ≠ ∑' m : ℕ, g m))",
+      "natural_language_context": "Proposition 8.8: there exists a bounded function `f : ℕ × ℕ → ℝ≥0` such that\n(i) for every `n`, the series `∑_{m=1}^∞ f(n,m)` converges;\n(ii) for every `m`, the limit `lim_{n→∞} f(n,m)` exists;\n(iii) nevertheless, the limit of row sums is not equal to the sum of pointwise limits.",
+      "source_sha256": "b714d710b295a3147b0e52d5b190db39998ca3888e906f59ec9d7e0edf2ae208",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap08.section02_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

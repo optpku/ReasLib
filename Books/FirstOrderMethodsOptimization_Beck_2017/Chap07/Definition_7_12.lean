@@ -1,5 +1,6 @@
 module
-public import Mathlib
+public import Mathlib.LinearAlgebra.Matrix.PosDef
+public import Mathlib.LinearAlgebra.Matrix.Trace
 
 
 public import ReasLib.Analysis.Matrix.Spectahedron

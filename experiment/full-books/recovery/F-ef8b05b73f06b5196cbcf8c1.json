@@ -1,0 +1,111 @@
+{
+  "item_key": "F-ef8b05b73f06b5196cbcf8c1",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section04_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_assumedCanonicity",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.matrixIdentity_of_assumedCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_not_uniqueDiff_of_assumedCanonicity",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conclusion_of_assumedCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_with_pointCanonicity",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_with_pointCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_hasFDerivWithinAt_zero_f_or_g",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.matrixIdentity_of_zeroDeriv_f_or_g",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_by_zeroFallbackSplit",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.matrixIdentity_of_zeroFallbackSplit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_residualCanonicityGenerator",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.matrixIdentity_of_residualCanonicityGenerator",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_reducedToPointCanonicity",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.matrixIdentity_reducedTo_pointCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_fderivWithin_comp_of_pointCanonicity",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.fderivWithin_comp_of_pointCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_pointCanonicity",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.matrixIdentity_of_pointCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_zeroDerivativeFallback",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.matrixIdentity_of_zeroDerivativeFallback",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff_of_pointCanonicity",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff_pointCanonicity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_not_uniqueDiff",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.matrixIdentity_of_not_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_conclusion_with_uniqueDiff_mainHypotheses",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.conclusion_with_uniqueDiff_mainHypotheses",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_with_uniqueDiff",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_with_uniqueDiff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_4_matrixForm_chainRule_witnessForm",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_witnessForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrixForm_chainRule",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.matrixForm_chainRule",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9722fd19669e10d87b5c7c04e5be290c435e69f64f75cc99cb592c21b0aa50db",
+  "source_target_sha256": "5a97bde8f257807cc1375aac26ad4e04b08da3dfd3971ec7ad89678a0e423401"
+}

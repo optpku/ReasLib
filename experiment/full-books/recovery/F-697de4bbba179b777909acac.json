@@ -1,0 +1,135 @@
+{
+  "item_key": "F-697de4bbba179b777909acac",
+  "file": "Books/Analysis2_Tao_2022/Chap05/section04_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_5_4_1_dense_span_witness",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_5_4_1_dense_span_witness",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_5_4_1_span_element_has_finsupp_expansion",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_5_4_1_span_element_has_finsupp_expansion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_5_4_1_support_in_symmetric_Icc",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_5_4_1_support_in_symmetric_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_5_4_1_isTrig_of_finsupp_expansion",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_5_4_1_isTrig_of_finsupp_expansion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_trigonometricPolynomial_uniform_approximation",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.exists_trigonometricPolynomial_uniform_approximation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicConvolution_continuous",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.periodicConvolution_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicConvolution",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.periodicConvolution",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "periodicConvolution_continuous_closure",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.periodicConvolution_continuous_closure",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_4b_eval_eq_addcircle_convolution",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForLemma_5_4_4b_eval_eq_addcircle_convolution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_4b_mul_convolution_eq_flip_convolution",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForLemma_5_4_4b_mul_convolution_eq_flip_convolution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_4b_addcircle_convolution_comm",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForLemma_5_4_4b_addcircle_convolution_comm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicConvolution_comm",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.periodicConvolution_comm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicConvolution_bilinearity",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.periodicConvolution_bilinearity",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_5_character_sub_factorization",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForLemma_5_4_5_character_sub_factorization",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_5_intervalIntegral_eq_fourierTransform",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForLemma_5_4_5_intervalIntegral_eq_fourierTransform",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_5_convolution_right_smul",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForLemma_5_4_5_convolution_right_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_5_convolution_with_character",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForLemma_5_4_5_convolution_with_character",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_4_5_convolution_finite_fourier_sum",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForLemma_5_4_5_convolution_finite_fourier_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicConvolution_fourierCharacter_and_trigSum",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.periodicConvolution_fourierCharacter_and_trigSum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsPeriodicApproximationToIdentity",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.IsPeriodicApproximationToIdentity",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d96b97a1d3b106402db18ba36223c3e71f00d82aa4bd8cf887912e9926bcb0d0",
+  "source_target_sha256": "97316e89c703ec25d9e93b6def8ab3d5b04fa53c01ab47888aed46d04d75b372"
+}

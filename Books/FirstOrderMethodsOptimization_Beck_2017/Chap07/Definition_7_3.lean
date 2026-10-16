@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.NNReal.Defs
+public import Mathlib.Data.EReal.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 namespace Function
 
@@ -68,3 +74,5 @@ theorem isAbsolutelySymmetric_iff_exists_factor_through_nnabs (f : (ι → ℝ) 
 end
 
 end Function
+
+end

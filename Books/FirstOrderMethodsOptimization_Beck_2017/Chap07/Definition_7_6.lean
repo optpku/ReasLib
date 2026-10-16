@@ -1,7 +1,10 @@
-import Mathlib
+module
+public import Mathlib.Data.Real.Basic
+public import Mathlib.LinearAlgebra.Matrix.Permutation
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+@[expose] public section
 section
 
 variable {n : ℕ}

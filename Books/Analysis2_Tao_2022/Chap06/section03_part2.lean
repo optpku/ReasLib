@@ -1,6 +1,8 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap06.section03_part1
+module
 
+public import Analysis2_Tao_2022.Chap06.section03_part1
+
+@[expose] public section
 section Chap06
 section Section03
 
@@ -851,3 +853,4 @@ theorem directionalDerivWithinAt_eq_jacobian_mulVec_and_sum
 
 end Section03
 end Chap06
+end

@@ -1,0 +1,417 @@
+{
+  "item_key": "F-fe3de74f9976c1c5362087a9",
+  "file": "Books/Analysis2_Tao_2022/Chap07/section02_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForProposition_7_2_closedBox_outer_le_thickened",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForProposition_7_2_closedBox_outer_le_thickened",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_2_closedBox_outer_le_volume",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_7_2_closedBox_outer_le_volume",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_7_2",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.proposition_7_2",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_not_lt",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_not_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_Ioo_eq_empty",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_Ioo_eq_empty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_outer_eq_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_outer_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_rhs_eq_one",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_rhs_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_outer_lt_rhs",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_outer_lt_rhs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_rhs_sub_outer_eq_one",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_rhs_sub_outer_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_rhs_ne_zero",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_rhs_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_iff_rhs_eq_zero",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_iff_rhs_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_formula_false",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_formula_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_counterexample",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_counterexample",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_eq_implies_false",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_eq_implies_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_le_vacuous",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_le_vacuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_le_iff_true",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_le_iff_true",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_forallAB_formula_false",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_forallAB_formula_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_global_formula_implies_zero_eq_one",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForTheorem_7_2_global_formula_implies_zero_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_global_formula_false",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForTheorem_7_2_global_formula_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_positiveDim_selfSub_prod_eq_zero",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForTheorem_7_2_positiveDim_selfSub_prod_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_positiveDim_singleton_outer_eq_zero",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForTheorem_7_2_positiveDim_singleton_outer_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_positiveDim_endpoints_outer_eq_zero",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForTheorem_7_2_positiveDim_endpoints_outer_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_Icc_subset_Ioo_union_endpoints",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForTheorem_7_2_Icc_subset_Ioo_union_endpoints",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_outer_Ioo_le_outer_Icc",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForTheorem_7_2_outer_Ioo_le_outer_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_positiveDim_outer_Ioo_eq_outer_Icc",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForTheorem_7_2_positiveDim_outer_Ioo_eq_outer_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_positiveDim_openBox_eq",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForTheorem_7_2_positiveDim_openBox_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_iff_zero_eq_one",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_iff_zero_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_iff_false",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_iff_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_implies_zero_eq_one",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_implies_zero_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_implies_false_via_sub",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_implies_false_via_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_not",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_not",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_hypothesis_does_not_rescue_target",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_hypothesis_does_not_rescue_target",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_le_and_targetEq_implies_false",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_le_and_targetEq_implies_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_iff_false_of_le",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_iff_false_of_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_not_of_le",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_not_of_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_le_and_targetEq_iff_false",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_le_and_targetEq_iff_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_no_box_satisfies_hypothesis_and_targetEq",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_no_box_satisfies_hypothesis_and_targetEq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_no_hypothesis_witness_for_targetEq",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_no_hypothesis_witness_for_targetEq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_not_targetEq_of_noWitness",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_not_targetEq_of_noWitness",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_universal_target_statement_implies_false",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.helperForTheorem_7_2_universal_target_statement_implies_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_zeroDim_targetEq_implies_one_eq_zero",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.helperForTheorem_7_2_zeroDim_targetEq_implies_one_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_universal_target_statement_not",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.helperForTheorem_7_2_universal_target_statement_not",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetEq_not_of_eq_zero_dim",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.helperForTheorem_7_2_targetEq_not_of_eq_zero_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetLt_of_not_pos_dim",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.helperForTheorem_7_2_targetLt_of_not_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_target_rhs_sub_outer_eq_one_of_not_pos_dim",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.helperForTheorem_7_2_target_rhs_sub_outer_eq_one_of_not_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_target_rhs_sub_outer_ne_zero_of_not_pos_dim",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.helperForTheorem_7_2_target_rhs_sub_outer_ne_zero_of_not_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetEq_implies_false_of_not_pos_dim_via_sub",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.helperForTheorem_7_2_targetEq_implies_false_of_not_pos_dim_via_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetEq_not_of_not_pos_dim",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.helperForTheorem_7_2_targetEq_not_of_not_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_not_pos_dim_le_and_targetEq_iff_false",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.helperForTheorem_7_2_not_pos_dim_le_and_targetEq_iff_false",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_not_pos_dim_no_hypothesis_witness_for_targetEq",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.helperForTheorem_7_2_not_pos_dim_no_hypothesis_witness_for_targetEq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetEq_iff_pos_dim",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.helperForTheorem_7_2_targetEq_iff_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_targetEq_iff_false_of_not_pos_dim",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.helperForTheorem_7_2_targetEq_iff_false_of_not_pos_dim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_7_2_dim_eq_zero_of_not_pos",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.helperForTheorem_7_2_dim_eq_zero_of_not_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boxOuterMeasure_openBox_eq_posDim",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.boxOuterMeasure_openBox_eq_posDim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boxOuterMeasure_openBox_eq",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.boxOuterMeasure_openBox_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalLength",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.intervalLength",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "intervalLength_empty",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.intervalLength_empty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "oneDimensionalOuterMeasure",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.oneDimensionalOuterMeasure",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_7_3_volume_le_intervalLength",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.helperForProposition_7_3_volume_le_intervalLength",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_3_volumeOuter_le_oneDimOuter",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.helperForProposition_7_3_volumeOuter_le_oneDimOuter",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_3_volumeOuter_univ",
+      "certificate": "recovered_60",
+      "public_reference": "_root_.helperForProposition_7_3_volumeOuter_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_7_3",
+      "certificate": "recovered_61",
+      "public_reference": "_root_.proposition_7_3",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_4_intervalLength_Ioo",
+      "certificate": "recovered_62",
+      "public_reference": "_root_.helperForProposition_7_4_intervalLength_Ioo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_4_singleton_outer_le_of_pos",
+      "certificate": "recovered_63",
+      "public_reference": "_root_.helperForProposition_7_4_singleton_outer_le_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_4_singleton_outer_eq_zero",
+      "certificate": "recovered_64",
+      "public_reference": "_root_.helperForProposition_7_4_singleton_outer_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_4_countable_outer_eq_zero",
+      "certificate": "recovered_65",
+      "public_reference": "_root_.helperForProposition_7_4_countable_outer_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_7_4",
+      "certificate": "recovered_66",
+      "public_reference": "_root_.proposition_7_4",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4f0cb36dd1f7e19f5db2af3334d99b8630087d2b8af3fc338f5af049083586e9",
+  "source_target_sha256": "682c4611fceecc71344a40d45253c7ed1a26389123e106601a91ee5ff0f69449"
+}

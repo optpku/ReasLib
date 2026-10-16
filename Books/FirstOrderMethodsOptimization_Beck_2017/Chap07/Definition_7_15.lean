@@ -1,7 +1,4 @@
 module
-public import Mathlib
-
-
 public import Mathlib.Analysis.InnerProductSpace.SingularValues
 
 @[expose] public section

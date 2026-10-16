@@ -1,0 +1,120 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+  "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+  "units": [
+    {
+      "item_key": "C-241ac5ff03c7fdc4c7abcfd2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.nnabs",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def nnabs (x : ι → ℝ) : ι → NNReal",
+      "natural_language_context": "The coordinatewise map from `ι → ℝ` to `ι → ℝ≥0` obtained by taking absolute values. When\n`ι = Fin n`, this is the usual map from `ℝ^n` to the nonnegative orthant.",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1eba2818dfe2812f8d92b96f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.IsAbsolutelySymmetric",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def IsAbsolutelySymmetric (f : (ι → ℝ) → EReal) : Prop",
+      "natural_language_context": "Definition 7.3: an extended-real-valued function on `ι → ℝ` is absolutely symmetric when it\ndepends only on the coordinatewise absolute values of its input, equivalently when `f x = f (|x|)`\nfor every `x`. For `ι = Fin n`, this is the textbook notion on `ℝⁿ`.",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c230c4835d8a443fe1c204c0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.nnabs_apply",
+      "kind": "theorem",
+      "line": 29,
+      "original_header": "@[simp] theorem nnabs_apply (x : ι → ℝ) (i : ι) :\n    nnabs x i = Real.nnabs (x i)",
+      "natural_language_context": "",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-58728893058ab160f8dc4c02",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.coe_nnabs",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "@[simp] theorem coe_nnabs (x : ι → ℝ) : (fun i ↦ ((nnabs x i : NNReal) : ℝ)) = |x|",
+      "natural_language_context": "Coercing `nnabs x` back to `ι → ℝ` recovers the coordinatewise absolute-value function `|x|`.\nWhen `ι = Fin n`, this is the absolute-value vector in `ℝ^n`.",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fbb80385ae3c30a2ec5fc5be",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.nnabs_abs",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "@[simp] theorem nnabs_abs (x : ι → ℝ) : nnabs (|x|) = nnabs x",
+      "natural_language_context": "Helper for Definition 7.3: taking coordinatewise absolute values does not change the image of\n`nnabs`.",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cc1b32ca1baa085a3df61d1b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "chapter": "Chap07",
+      "source_name": "Function.isAbsolutelySymmetric_iff_exists_factor_through_nnabs",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem isAbsolutelySymmetric_iff_exists_factor_through_nnabs (f : (ι → ℝ) → EReal) :\n    IsAbsolutelySymmetric f ↔ ∃ g : (ι → NNReal) → EReal, f = g ∘ nnabs",
+      "natural_language_context": "An extended-real-valued function on `ι → ℝ` is absolutely symmetric exactly when it factors\nthrough the coordinatewise absolute-value map into `ι → ℝ≥0`. For `ι = Fin n`, this recovers the\nfactorization through the nonnegative orthant `ℝ_+^n`.",
+      "source_sha256": "107802c2f2787d4f0598f002ce1f8b8ff5ac3685ea83ac49539b8d795f09f483",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

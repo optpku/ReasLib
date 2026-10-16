@@ -1,5 +1,5 @@
 module
-public import Mathlib
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic

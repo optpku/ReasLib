@@ -1,5 +1,10 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap07.section05_part1
+module
+
+public import Mathlib.Tactic.FinCases
+
+public import Analysis2_Tao_2022.Chap07.section05_part1
+
+@[expose] public section
 
 section Chap07
 section Section05

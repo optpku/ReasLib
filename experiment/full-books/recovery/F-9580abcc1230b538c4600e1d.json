@@ -1,0 +1,105 @@
+{
+  "item_key": "F-9580abcc1230b538c4600e1d",
+  "file": "Books/Analysis2_Tao_2022/Chap08/section01_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "NonnegSimpleFunction.add",
+      "certificate": "NonnegSimpleFunction.recovered_0",
+      "public_reference": "_root_.NonnegSimpleFunction.add",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lebesgueIntegralNonnegSimple_add",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.lebesgueIntegralNonnegSimple_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "NonnegSimpleFunction.constMul",
+      "certificate": "NonnegSimpleFunction.recovered_2",
+      "public_reference": "_root_.NonnegSimpleFunction.constMul",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lebesgueIntegralNonnegSimple_constMul",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.lebesgueIntegralNonnegSimple_constMul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_1_4_difference_isSimple",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProposition_8_1_4_difference_isSimple",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_1_4_difference_nonneg",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForProposition_8_1_4_difference_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_1_4_difference",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForProposition_8_1_4_difference",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_8_1_4_add_difference_eq",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_8_1_4_add_difference_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lebesgueIntegralNonnegSimple_mono",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.lebesgueIntegralNonnegSimple_mono",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "HoldsForAlmostEverywhereOn",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.HoldsForAlmostEverywhereOn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_8_2_nonzeroSetNull_of_aeEqZero",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForProposition_8_2_nonzeroSetNull_of_aeEqZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_2_holdsOnUniv_of_aeEqZero",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_8_2_holdsOnUniv_of_aeEqZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_2_aeEqZero_of_holdsOnUniv",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_8_2_aeEqZero_of_holdsOnUniv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_2_holdsOnUniv_iff_aeEqZero",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_8_2_holdsOnUniv_iff_aeEqZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_8_2_lintegral_eq_zero_iff_holdsForAlmostEverywhereOn",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.proposition_8_2_lintegral_eq_zero_iff_holdsForAlmostEverywhereOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d1043f5a3c406066035757655748cb4b9d6587fc6f9f40443f6d017b7a936a5e",
+  "source_target_sha256": "fbe79e30dee6db888f54e3fafde7cc128529f30ce6591d407ab46ee25b051789"
+}

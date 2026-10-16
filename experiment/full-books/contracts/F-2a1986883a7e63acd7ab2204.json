@@ -1,0 +1,107 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+  "source_sha256": "e17ba4c3c1d098d77aff2b66abb3cc5fcf61bdc2c3c349535f703a72c440bb04",
+  "units": [
+    {
+      "item_key": "C-c77e57966f4dafa7c791f452",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+      "chapter": "Chap07",
+      "source_name": "singular_value_function",
+      "kind": "def",
+      "line": 20,
+      "original_header": "noncomputable def singular_value_function (X : Matrix (Fin m) (Fin n) ℝ) : Fin (min m n) → ℝ",
+      "natural_language_context": "Definition 7.15: the singular values function sends a real `m × n` matrix to the vector in\n`ℝ^(min m n)` whose entries are the singular values of the matrix in weakly decreasing order.",
+      "source_sha256": "e17ba4c3c1d098d77aff2b66abb3cc5fcf61bdc2c3c349535f703a72c440bb04",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc796aee2596a5940eafd741",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+      "chapter": "Chap07",
+      "source_name": "singular_value_function_apply",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem singular_value_function_apply (X : Matrix (Fin m) (Fin n) ℝ)\n    (i : Fin (min m n)) :\n    singular_value_function X i = X.toEuclideanLin.singularValues i",
+      "natural_language_context": "Evaluating `singular_value_function X` at `i` returns the `i`-th singular value of the\nEuclidean linear map associated to `X`.",
+      "source_sha256": "e17ba4c3c1d098d77aff2b66abb3cc5fcf61bdc2c3c349535f703a72c440bb04",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-beb102a411b8e50655f7520e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+      "chapter": "Chap07",
+      "source_name": "singular_value_function_antitone",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem singular_value_function_antitone (X : Matrix (Fin m) (Fin n) ℝ) :\n    Antitone (singular_value_function X)",
+      "natural_language_context": "The coordinates of `singular_value_function X` are weakly decreasing along the natural order on\n`Fin (min m n)`.",
+      "source_sha256": "e17ba4c3c1d098d77aff2b66abb3cc5fcf61bdc2c3c349535f703a72c440bb04",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "singular_value_function"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "singular_value_function_apply"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "singular_value_function_antitone"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "singular_value_function_nonneg"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bf7eec29a7af8c15462920ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+      "chapter": "Chap07",
+      "source_name": "singular_value_function_nonneg",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "theorem singular_value_function_nonneg (X : Matrix (Fin m) (Fin n) ℝ)\n    (i : Fin (min m n)) :\n    0 ≤ singular_value_function X i",
+      "natural_language_context": "Every coordinate of `singular_value_function X` is nonnegative.",
+      "source_sha256": "e17ba4c3c1d098d77aff2b66abb3cc5fcf61bdc2c3c349535f703a72c440bb04",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

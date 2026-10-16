@@ -1,0 +1,21 @@
+{
+  "item_key": "F-14e8b5bec2c7c3670f6d3143",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "function_even_iff_forall_eq_neg",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.function_even_iff_forall_eq_neg",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dc26983dba634048266a775f967a567ae0dc8d25a80515fab5d3c25345877c55",
+  "source_target_sha256": "7f61f404feb6e2cfdf32ff162478d6db319ec3d59e1165fee41d59a474e82144"
+}

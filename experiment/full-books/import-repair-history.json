@@ -2396,5 +2396,16 @@
     "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/06.log",
     "status": "applied",
     "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Corollary_5_13.lean",
+    "before_sha256": "a96c013e4b9842807944c5096363d01537ddf79f3c354868abef764d02ce445d",
+    "after_sha256": "57bb1ea9ab48783612760b8e40782f5e0e86f323db3db72fc638f394e5b09127",
+    "imports": [
+      "Mathlib.LinearAlgebra.Matrix.BilinearForm"
+    ],
+    "exit_code": 0,
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
   }
 ]

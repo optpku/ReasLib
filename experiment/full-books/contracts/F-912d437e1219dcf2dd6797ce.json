@@ -1,0 +1,101 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+  "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+  "units": [
+    {
+      "item_key": "C-ffd8308a059dcc5aed330bcf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+      "chapter": "Chap07",
+      "source_name": "permutationMatrices",
+      "kind": "def",
+      "line": 12,
+      "original_header": "def permutationMatrices (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ)",
+      "natural_language_context": "Definition 7.6: `permutationMatrices n` is the set of all `n × n` real permutation matrices,\ndenoted in the text by `Λ_n`; equivalently, it is the range of the canonical map sending a\npermutation of `Fin n` to its permutation matrix.",
+      "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-262ca6cc701122e6159aaba2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+      "chapter": "Chap07",
+      "source_name": "permutationMatrices_def",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "@[simp] theorem permutationMatrices_def (n : ℕ) :\n    permutationMatrices n = Set.range (fun σ : Equiv.Perm (Fin n) ↦ σ.permMatrix ℝ)",
+      "natural_language_context": "The defining formula for `permutationMatrices n` is the range of the permutation-matrix map\nfrom permutations of `Fin n`.",
+      "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6a4c8c4e2337d81d896afc7c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+      "chapter": "Chap07",
+      "source_name": "permMatrix_mem_permutationMatrices",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem permMatrix_mem_permutationMatrices (σ : Equiv.Perm (Fin n)) :\n    σ.permMatrix ℝ ∈ permutationMatrices n",
+      "natural_language_context": "Every permutation matrix of order `n` belongs to `permutationMatrices n`.",
+      "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-583f0d4bec80e36f56eb5f94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+      "chapter": "Chap07",
+      "source_name": "permutationMatrices_nonempty",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "theorem permutationMatrices_nonempty (n : ℕ) : Set.Nonempty (permutationMatrices n)",
+      "natural_language_context": "The set `permutationMatrices n` is nonempty because it contains the identity permutation\nmatrix.",
+      "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5fd9d8142d54511593e58dd6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+      "chapter": "Chap07",
+      "source_name": "mem_permutationMatrices_iff",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "@[simp] theorem mem_permutationMatrices_iff (A : Matrix (Fin n) (Fin n) ℝ) :\n    A ∈ permutationMatrices n ↔ ∃ σ : Equiv.Perm (Fin n), A = σ.permMatrix ℝ",
+      "natural_language_context": "A real square matrix belongs to `permutationMatrices n` exactly when it is the permutation\nmatrix associated with some permutation of `Fin n`.",
+      "source_sha256": "658e849a1d6cf6a97187a3bc28c5a16d57e653f06fbe8b37eb5f21414f063ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

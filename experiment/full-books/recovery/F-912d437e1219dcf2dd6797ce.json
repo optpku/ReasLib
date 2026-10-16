@@ -1,0 +1,45 @@
+{
+  "item_key": "F-912d437e1219dcf2dd6797ce",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "permutationMatrices",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.permutationMatrices",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "permutationMatrices_def",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.permutationMatrices_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "permMatrix_mem_permutationMatrices",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.permMatrix_mem_permutationMatrices",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "permutationMatrices_nonempty",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.permutationMatrices_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_permutationMatrices_iff",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.mem_permutationMatrices_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "986551f901aa142ce807b3bc2d5e989885db83b879145d948f9bf01b2299dbd1",
+  "source_target_sha256": "6c9add527d68e60e192208b8d75c9b5342b5d9ded183cd840f719baa230d8ac4"
+}

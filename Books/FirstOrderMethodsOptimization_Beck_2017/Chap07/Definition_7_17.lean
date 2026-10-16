@@ -1,7 +1,4 @@
 module
-public import Mathlib
-
-
 public import ReasLib.Analysis.Matrix.Diag
 
 @[expose] public section

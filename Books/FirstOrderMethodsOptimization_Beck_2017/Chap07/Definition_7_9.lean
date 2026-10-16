@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.List.OfFn
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.EReal.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -48,7 +55,7 @@ class IsAbsolutelyPermutationSymmetric (f : (Fin n → ℝ) → EReal) : Prop
 /-- An extended-real-valued function on `ℝ^n` is absolutely permutation symmetric exactly when it
 never takes the value `-∞`, has nonempty effective domain, and is unchanged by replacing `x` with
 the decreasing rearrangement of its absolute coordinate values. -/
-theorem isAbsolutelyPermutationSymmetric_iff_forall_eq_abs_descendingRearrangement
+theorem isAbsolutelyPermutationSymmetric_iff
     (f : (Fin n → ℝ) → EReal) :
     IsAbsolutelyPermutationSymmetric f ↔
       (∀ x, f x ≠ ⊥) ∧ {x | f x < ⊤}.Nonempty ∧

@@ -1,4 +1,19 @@
-import Mathlib
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Analysis.Convex.Birkhoff
+public import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.Matrix.Spectrum
+public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+public import Mathlib.LinearAlgebra.Matrix.Permutation
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.LinearAlgebra.Matrix.Trace
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.Order.Monotone.Monovary
+public import Mathlib.Algebra.Order.Rearrangement
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -7,7 +22,7 @@ open scoped Matrix
 
 noncomputable section
 
-section
+@[expose] public section
 
 variable {n : ℕ}
 

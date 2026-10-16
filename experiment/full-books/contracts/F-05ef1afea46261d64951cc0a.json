@@ -1,0 +1,57 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+  "source_sha256": "2ad02791acf52f9f12b9b6e01e663ef33dcd4c41cd5140486cfd25fc67daedf2",
+  "units": [
+    {
+      "item_key": "C-55d5ce6bb36142de1d683b45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.IsGeneralizedDiag",
+      "kind": "def",
+      "line": 9,
+      "original_header": "def IsGeneralizedDiag {m n : ℕ} (X : Matrix (Fin m) (Fin n) ℝ) : Prop",
+      "natural_language_context": "Definition 7.17: a real `m × n` matrix is generalized diagonal if every entry outside the\nmain diagonal vanishes.",
+      "source_sha256": "2ad02791acf52f9f12b9b6e01e663ef33dcd4c41cd5140486cfd25fc67daedf2",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85947619d25446da3217a6a7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.isGeneralizedDiag_iff_isDiag",
+      "kind": "theorem",
+      "line": 16,
+      "original_header": "theorem isGeneralizedDiag_iff_isDiag {n : ℕ} (X : Matrix (Fin n) (Fin n) ℝ) :\n    X.IsGeneralizedDiag ↔ X.IsDiag",
+      "natural_language_context": "A square real matrix is generalized diagonal exactly when it is diagonal in the standard\nmathlib sense.",
+      "source_sha256": "2ad02791acf52f9f12b9b6e01e663ef33dcd4c41cd5140486cfd25fc67daedf2",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "promote",
+          "final_name": "Matrix.IsGeneralizedDiag",
+          "owner_file": "ReasLib/Analysis/Matrix/Diag.lean",
+          "source_name": "Matrix.IsGeneralizedDiag"
+        },
+        {
+          "action": "promote",
+          "final_name": "Matrix.isGeneralizedDiag_iff_isDiag",
+          "owner_file": "ReasLib/Analysis/Matrix/Diag.lean",
+          "source_name": "Matrix.isGeneralizedDiag_iff_isDiag"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

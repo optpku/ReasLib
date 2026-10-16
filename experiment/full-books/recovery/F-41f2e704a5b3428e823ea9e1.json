@@ -1,0 +1,51 @@
+{
+  "item_key": "F-41f2e704a5b3428e823ea9e1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Function.nnabs",
+      "certificate": "Function.recovered_0",
+      "public_reference": "_root_.Function.nnabs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Function.IsAbsolutelySymmetric",
+      "certificate": "Function.recovered_1",
+      "public_reference": "_root_.Function.IsAbsolutelySymmetric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Function.nnabs_apply",
+      "certificate": "Function.recovered_2",
+      "public_reference": "_root_.Function.nnabs_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Function.coe_nnabs",
+      "certificate": "Function.recovered_3",
+      "public_reference": "_root_.Function.coe_nnabs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Function.nnabs_abs",
+      "certificate": "Function.recovered_4",
+      "public_reference": "_root_.Function.nnabs_abs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Function.isAbsolutelySymmetric_iff_exists_factor_through_nnabs",
+      "certificate": "Function.recovered_5",
+      "public_reference": "_root_.Function.isAbsolutelySymmetric_iff_exists_factor_through_nnabs",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9e464dc081de03cfbd69be3a50ceee1b3b7392228b2c7c72345d12e9f2d8a4f2",
+  "source_target_sha256": "f3ceede6d891f4f556285cc7db04dcde6585cf7d29c9885f1fb7861a3f8a3340"
+}

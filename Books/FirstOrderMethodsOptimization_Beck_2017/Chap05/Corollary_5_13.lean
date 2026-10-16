@@ -1,3 +1,4 @@
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Convex.Deriv
 import Mathlib.Analysis.CStarAlgebra.Matrix

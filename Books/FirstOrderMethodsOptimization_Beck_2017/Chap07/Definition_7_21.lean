@@ -1,4 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.SingularValues
+public import Mathlib.Analysis.InnerProductSpace.Spectrum
+public import Mathlib.Analysis.InnerProductSpace.Positive
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.List.Sort
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

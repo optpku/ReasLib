@@ -1,0 +1,33 @@
+{
+  "item_key": "F-0a873e59ebf68980751f7b3e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "gradient_method",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.gradient_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "gradient_method_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.gradient_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradient_method_succ",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.gradient_method_succ",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "56c62a588acf15dfb99a6699009a4d2df9a4302db1d5f3ce05a4ce1263eb72e9",
+  "source_target_sha256": "a44772f203b4f9b57042be7ac46e8d8a72d6c7da827fc19460dff809cc057740"
+}

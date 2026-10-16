@@ -1,0 +1,315 @@
+{
+  "item_key": "F-7f9f3b987b5d9d38be06d756",
+  "file": "Books/Analysis2_Tao_2022/Chap08/section02_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_8_3_not_diophantineExponent_of_rat",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_8_3_not_diophantineExponent_of_rat",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_rat_mem_complement",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_8_3_rat_mem_complement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_range_rat_subset_complement",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_8_3_range_rat_subset_complement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_int_mem_complement",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_8_3_int_mem_complement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_complement_nonempty",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForTheorem_8_3_complement_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_complement_infinite",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForTheorem_8_3_complement_infinite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_not_diophantineExponent_iff_forall_pos_constant_exists_close_rational",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.not_diophantineExponent_iff_forall_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_complement_antitone_in_exponent",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForTheorem_8_3_complement_antitone_in_exponent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_complement_antitone_in_exponent",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForTheorem_8_3_volume_complement_antitone_in_exponent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_ae_diophantineExponent_gt_one",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.ae_isDiophantineReal_of_diophantineExponent_gt_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_ae_diophantineExponent_gt_one",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.volume_not_isDiophantineReal_zero_of_diophantineExponent_gt_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.volume_not_isDiophantineReal_zero_of_full_measure_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_zero_not_diophantineExponent_two",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForTheorem_8_3_zero_not_diophantineExponent_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_int_mem_complement_two",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForTheorem_8_3_int_mem_complement_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_complement_nonempty_two",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForTheorem_8_3_complement_nonempty_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForTheorem_8_3_ae_isDiophantineReal_of_full_measure_pair_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_full_measure_pair_two",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.volume_not_isDiophantineReal_zero_of_full_measure_pair_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_consequences_of_full_measure_pair_two",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForTheorem_8_3_consequences_of_full_measure_pair_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_full_measure_pair_two_of_universal_fixed_exponent_claim",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.full_measure_pair_two_of_universal_exponent_claim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_ae_isDiophantineReal_of_universal_fixed_exponent_claim",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.ae_isDiophantineReal_of_universal_exponent_claim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_not_isDiophantineReal_zero_of_universal_fixed_exponent_claim",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.volume_not_isDiophantineReal_zero_of_universal_exponent_claim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_consequences_of_universal_fixed_exponent_claim",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForTheorem_8_3_consequences_of_universal_fixed_exponent_claim",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_ae_consequences_of_volume_complement_zero",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForTheorem_8_3_ae_consequences_of_volume_complement_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_full_measure_pair_of_hτ_and_volume_complement_zero",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForTheorem_8_3_full_measure_pair_of_hτ_and_volume_complement_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_full_measure_pair_iff_volume_complement_zero_of_gt_one",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.full_measure_pair_iff_volume_complement_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_target_pair_and_ae_isDiophantineReal_of_hτ_and_volume_complement_zero",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.target_pair_and_ae_isDiophantineReal_of_null_complement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_target_pair_iff_target_pair_and_ae_isDiophantineReal",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.target_pair_iff_target_pair_and_ae_isDiophantineReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_consequences_of_target_pair",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForTheorem_8_3_consequences_of_target_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_positive_lower_bound_for_bounded_denominators_nonrat",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.positive_lower_bound_for_denominators_nonrat",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_liouvilleWith_of_not_diophantineExponent_nonrat",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForTheorem_8_3_liouvilleWith_of_not_diophantineExponent_nonrat",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_complement_subset_rat_or_liouvilleWith",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForTheorem_8_3_complement_subset_rat_or_liouvilleWith",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_3_volume_complement_zero_of_gt_two",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForTheorem_8_3_volume_complement_zero_of_gt_two",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem_8_3_full_measure_diophantine_exponent",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.theorem_8_3_full_measure_diophantine_exponent",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_7_geometric_series_ne_top",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForProposition_8_7_geometric_series_ne_top",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_7_superlevel_measure_bound",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForProposition_8_7_superlevel_measure_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_7_volume_limsup_zero",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.helperForProposition_8_7_volume_limsup_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_7_eventually_upper_bound_outside_limsup",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.helperForProposition_8_7_eventually_upper_bound_outside_limsup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_7_tendsto_shifted_then_unshift",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.helperForProposition_8_7_tendsto_shifted_then_unshift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_8_7_tendsto_zero_outside_small_exceptional_set",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.proposition_8_7_tendsto_zero_outside_small_exceptional_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_4_stronglyMeasurable_seq_on_Icc",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.helperForTheorem_8_4_stronglyMeasurable_seq_on_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_4_ae_tendsto_zero_on_Icc",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.helperForTheorem_8_4_ae_tendsto_zero_on_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_4_apply_mathlib_egorov_finite_measure",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.helperForTheorem_8_4_apply_mathlib_egorov_finite_measure",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem_8_4_egoroff_on_unit_interval",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.theorem_8_4_egoroff_on_unit_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_8_shiftedDiagonal_term_eq_ite_eq",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.helperForProposition_8_8_shiftedDiagonal_term_eq_ite_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_8_row_hasSum_one",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.helperForProposition_8_8_row_hasSum_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_8_column_tendsto_zero",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.helperForProposition_8_8_column_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_8_rowSum_tendsto_one",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.helperForProposition_8_8_rowSum_tendsto_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_8_8_tsum_of_pointwise_limits_eq_zero",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.helperForProposition_8_8_tsum_of_pointwise_limits_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_8_8_exists_bounded_nonnegative_function_with_noncommuting_limit_and_series",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.prop_8_8_exists_noncommuting_limit_and_series",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6f3d1fbaaa5e0313f357d9dec726ee4b70f8f29bc1cc3ed28ae39ebad314e26a",
+  "source_target_sha256": "48b9a592381e57ddc4eb97e91d0edf257b50edbd38765676fefffecd6c832a3d"
+}

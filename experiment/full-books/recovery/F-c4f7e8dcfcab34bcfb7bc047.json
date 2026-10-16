@@ -1,0 +1,27 @@
+{
+  "item_key": "F-c4f7e8dcfcab34bcfb7bc047",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "spectahedron",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.spectahedron",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_spectahedron_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_spectahedron_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "81f3785b9e9c71594685c82ede55dfc1303077ca4ff9ab543def5b04ee02199d",
+  "source_target_sha256": "b8a04e839f2081962d74befa5834b9208406eec72979a9f2f9b87b496a1e8063"
+}

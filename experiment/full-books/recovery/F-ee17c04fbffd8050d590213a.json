@@ -1,0 +1,41 @@
+{
+  "item_key": "F-ee17c04fbffd8050d590213a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Function.descendingRearrangement",
+      "certificate": "Function.recovered_0",
+      "public_reference": "_root_.Function.descendingRearrangement",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Function.descendingRearrangement_apply",
+      "certificate": "Function.recovered_1",
+      "public_reference": "_root_.Function.descendingRearrangement_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Function.IsAbsolutelyPermutationSymmetric",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "Function.isAbsolutelyPermutationSymmetric_iff_forall_eq_abs_descendingRearrangement",
+      "certificate": "Function.recovered_3",
+      "public_reference": "_root_.Function.isAbsolutelyPermutationSymmetric_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "702a9dcc01c2280d03e26b4626c0b2a641aa46f97e49e48a8192f9fbfa6806bc",
+  "source_target_sha256": "c68501daa4b32914b19d1c53af77a5ff0231bd42438fdeb544dbad5784315b23"
+}

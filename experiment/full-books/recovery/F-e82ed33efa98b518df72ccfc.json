@@ -1,0 +1,57 @@
+{
+  "item_key": "F-e82ed33efa98b518df72ccfc",
+  "file": "Books/Analysis2_Tao_2022/Chap04/section07_part3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForProposition_4_7_14_gridBracket_by_floor",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForProposition_4_7_14_gridBracket_by_floor",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_7_14_powRatio_eight_div_thirtyTwo",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_4_7_14_powRatio_eight_div_thirtyTwo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_7_14_secantLower_from_numerator_and_distance",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProposition_4_7_14_secantLower_from_numerator_and_distance",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_7_14_exists_large_local_secant",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProposition_4_7_14_exists_large_local_secant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_7_14_eventual_secant_bound_of_differentiableAt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProposition_4_7_14_eventual_secant_bound_of_differentiableAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_7_14_choose_m_against_delta_and_C",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForProposition_4_7_14_choose_m_against_delta_and_C",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaledCosineSeries_nowhere_differentiable",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.scaledCosineSeries_nowhere_differentiable",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "3a695cf27c47fa8398a6f9994d3a8c0c66ba5094cbf3ba4e858076f600cec0fb",
+  "source_target_sha256": "912d747f25034b96ae42b3c8d649c08198c24d5cf31c5314ca6f207fe28e8972"
+}

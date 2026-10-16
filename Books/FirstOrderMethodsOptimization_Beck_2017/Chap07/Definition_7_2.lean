@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Group.EvenFunction
+public import Mathlib.Data.EReal.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -16,3 +21,5 @@ theorem function_even_iff_forall_eq_neg {n : ℕ} (f : (Fin n → ℝ) → EReal
     exact (hf x).symm
   · intro hf x
     simpa using hf (-x)
+
+end

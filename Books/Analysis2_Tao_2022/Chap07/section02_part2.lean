@@ -1,5 +1,10 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap07.section02_part1
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
+public import Analysis2_Tao_2022.Chap07.section02_part1
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -724,12 +729,11 @@ theorem boxOuterMeasure_openBox_eq
     boxOuterMeasure n (Set.Ioo a b) = ENNReal.ofReal (∏ i, (b i - a i)) := by
   exact boxOuterMeasure_openBox_eq_posDim (n := n) (a := a) (b := b) (hn := hn) h
 
-attribute [local instance] Classical.propDecidable
-
 /-- Interval length on subsets of `ℝ`: for sets equal to an open interval `(a,b)`,
 the value is `b - a`, and it is `+∞` otherwise. -/
-noncomputable def intervalLength (s : Set ℝ) : ENNReal :=
-  if hIoo : ∃ p : ℝ × ℝ, s = Set.Ioo p.1 p.2 then
+noncomputable def intervalLength (s : Set ℝ) : ENNReal := by
+  classical
+  exact if hIoo : ∃ p : ℝ × ℝ, s = Set.Ioo p.1 p.2 then
     let p := Classical.choose hIoo
     ENNReal.ofReal (p.2 - p.1)
   else

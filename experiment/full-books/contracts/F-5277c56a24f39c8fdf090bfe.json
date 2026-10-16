@@ -1,0 +1,139 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+  "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+  "units": [
+    {
+      "item_key": "C-02bed7e3e10b1db494afc88f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.IsGeneralizedPermutation",
+      "kind": "class",
+      "line": 13,
+      "original_header": "class IsGeneralizedPermutation (A : Matrix (Fin n) (Fin n) ℝ) : Prop where\n  entry_eq_zero_or_one_or_neg_one (i j : Fin n) :\n    A i j = 0 ∨ A i j = 1 ∨ A i j = -1\n  row_existsUnique_ne_zero (i : Fin n) :\n    ∃! j : Fin n, A i j ≠ 0\n  col_existsUnique_ne_zero (j : Fin n) :\n    ∃! i : Fin n, A i j ≠ 0\n\n-- Proof sketch: for the identity matrix, diagonal entries are `1`, off-diagonal entries are `0`,\n-- and each row and column has its unique nonzero entry on the diagonal.\n/-- The identity matrix is a generalized permutation matrix. -/",
+      "natural_language_context": "A real square matrix is a generalized permutation matrix if every entry is `0`, `1`, or `-1`,\nand each row and each column contains exactly one nonzero entry.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74208562448370db355d039b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": null,
+      "kind": "instance",
+      "line": 24,
+      "original_header": "instance : IsGeneralizedPermutation (1 : Matrix (Fin n) (Fin n) ℝ)",
+      "natural_language_context": "The identity matrix is a generalized permutation matrix.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7dcc21fa9bff8d9e9cdbeef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "generalizedPermutationMatrices",
+      "kind": "def",
+      "line": 65,
+      "original_header": "def generalizedPermutationMatrices (n : ℕ) : Set (Matrix (Fin n) (Fin n) ℝ)",
+      "natural_language_context": "Definition 7.7: `generalizedPermutationMatrices n` is the set of all real `n × n`\ngeneralized permutation matrices, denoted in the text by `Λ^G_n`.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b60261eecbc78f8cdc79629b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "generalizedPermutationMatrices_def",
+      "kind": "theorem",
+      "line": 72,
+      "original_header": "@[simp] theorem generalizedPermutationMatrices_def (n : ℕ) :\n    generalizedPermutationMatrices n = {A | Matrix.IsGeneralizedPermutation A}",
+      "natural_language_context": "The defining formula for `generalizedPermutationMatrices n` is the set of matrices satisfying\n`Matrix.IsGeneralizedPermutation`.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d24aac7e8a10f0b8eb4bc063",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "one_mem_generalizedPermutationMatrices",
+      "kind": "theorem",
+      "line": 83,
+      "original_header": "@[simp] theorem one_mem_generalizedPermutationMatrices :\n    (1 : Matrix (Fin n) (Fin n) ℝ) ∈ generalizedPermutationMatrices n",
+      "natural_language_context": "The identity matrix belongs to `generalizedPermutationMatrices n`.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f5f784448c3fd131a8fd9934",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "generalizedPermutationMatrices_nonempty",
+      "kind": "theorem",
+      "line": 94,
+      "original_header": "theorem generalizedPermutationMatrices_nonempty (n : ℕ) :\n    Set.Nonempty (generalizedPermutationMatrices n)",
+      "natural_language_context": "The set `generalizedPermutationMatrices n` is nonempty because it contains the identity\nmatrix.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-247bbe0d1e5af734b6ad176c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+      "chapter": "Chap07",
+      "source_name": "mem_generalizedPermutationMatrices_iff",
+      "kind": "theorem",
+      "line": 102,
+      "original_header": "@[simp] theorem mem_generalizedPermutationMatrices_iff (A : Matrix (Fin n) (Fin n) ℝ) :\n    A ∈ Λᴳ[n] ↔ Matrix.IsGeneralizedPermutation A",
+      "natural_language_context": "A real square matrix belongs to `Λᴳ[n]` exactly when it is a generalized permutation matrix.",
+      "source_sha256": "6b04cbde82e5bbdfd0988807a21dbcb90349d5455f6bdf4f9c8ed6396dd7a001",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "item_key": "F-1037173f329c326cfa358b58",
+  "file": "Books/Analysis2_Tao_2022/Chap07/section03_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForProposition_7_12_twoPieceFamily",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForProposition_7_12_twoPieceFamily",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_7_12_nullMeasurable_implies_isCaratheodory",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_7_12_nullMeasurable_implies_isCaratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_isCaratheodory_implies_nullMeasurable",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProposition_7_12_isCaratheodory_implies_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_not_isCaratheodory_iff_not_nullMeasurable",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProposition_7_12_not_isCaratheodory_iff_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_nonNullMeasurableSet",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.exists_not_caratheodory_of_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_of_exists_nonCaratheodorySet",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.exists_not_nullMeasurable_of_exists_not_caratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonCaratheodorySet_iff_exists_nonNullMeasurableSet_for_volume",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.exists_not_caratheodory_iff_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_notMeasurableSet_real",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_7_12_exists_notMeasurableSet_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_nonNullMeasurableSet_for_volume",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.exists_not_nullMeasurable_Icc_of_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_isComplete",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.exists_not_nullMeasurable_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_notAEEq_any_measurable_of_notMeasurable_of_complete",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.not_ae_eq_any_measurable_of_not_measurable_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_notAEEq_any_measurable_of_exists_notMeasurable_of_complete",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.exists_not_ae_eq_measurable_of_exists_not_measurable_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_isComplete",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.exists_not_ae_eq_any_measurable_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.not_nullMeasurable_of_not_ae_eq_any_measurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_notAEEq_any_measurable_of_nonNullMeasurable_for_volume",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.not_ae_eq_any_measurable_of_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_notAEEq_any_measurable_iff_nonNullMeasurable_for_volume",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.not_ae_eq_any_measurable_iff_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_notAEEq_any_measurable_iff_exists_nonNullMeasurable_for_volume",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.exists_not_ae_eq_any_measurable_iff_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq_measurable",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.exists_not_nullMeasurable_of_exists_not_ae_eq_measurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_of_exists_IccWitness",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.exists_not_ae_eq_any_measurable_of_exists_IccWitness",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_IccWitness_of_exists_set_notAEEq_any_measurableSet_volume",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.exists_IccWitness_of_exists_not_ae_eq_any_measurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_set_notAEEq_any_measurableSet_volume_iff_exists_IccWitness",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.exists_not_ae_eq_any_measurable_iff_exists_IccWitness",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_IccWitness_notAEEq_any_measurableSet_volume_of_isComplete",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.exists_IccWitness_not_ae_eq_any_measurable_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_of_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.exists_not_nullMeasurable_Icc_of_exists_strictSplit_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_IccMeasurableHull",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForProposition_7_12_IccMeasurableHull",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_7_12_IccFullOuterMeasureCandidate",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_7_12_IccFullOuterMeasureCandidate",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_7_12_IccFullOuterMeasureCandidate_properties",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForProposition_7_12_IccFullOuterMeasureCandidate_properties",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_positiveComplement_of_nonNullMeasurable_IccFullOuterMeasureCandidate",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.positiveComplement_of_not_nullMeasurable_IccFull",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonNullMeasurableSet_volume_Icc",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.exists_Icc_full_posCompl_of_exists_not_nullMeasurable_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_for_volume_of_exists_nonNullMeasurableSet_volume_Icc",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.exists_not_nullMeasurable_of_exists_not_nullMeasurable_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonNullMeasurableSet_for_volume",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.exists_not_nullMeasurable_Icc_iff_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_iff_exists_nonCaratheodorySet",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.exists_not_nullMeasurable_Icc_iff_exists_not_caratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_isCaratheodory_of_measure_eq_zero",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForProposition_7_12_isCaratheodory_of_measure_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.exists_zeroMeasure_not_measurable_of_not_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonCaratheodorySet_of_exists_notMeasurableSet_for_volume_of_isComplete",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.exists_not_caratheodory_of_exists_not_measurable_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_of_isComplete",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.exists_not_caratheodory_of_complete",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_upstream_exists_nonNullMeasurableSet_volume_Icc_real",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.exists_not_nullMeasurable_Icc_upstream",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prereqForProposition_7_12_exists_nonCaratheodorySet_for_volumeOuterMeasure_upstream",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.upstream_exists_not_caratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prereqForProposition_7_12_exists_nonNullMeasurableSet_volume_Icc_upstream",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.upstream_exists_not_nullMeasurable_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prereqForProposition_7_12_exists_nonNullMeasurableSet_for_volume_upstream",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.upstream_exists_not_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement_of_exists_nonCaratheodorySet",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.exists_Icc_full_posCompl_of_exists_not_caratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prereqForProposition_7_12_exists_fullOuterMeasure_IccSubset_with_positiveComplement",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.upstream_exists_Icc_full_posCompl",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure_of_exists_nonCaratheodorySet",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.exists_strictSplit_Icc_of_exists_not_caratheodory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prereqForProposition_7_12_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.upstream_exists_strictSplit_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_positiveComplement_of_fixedIcc_strictSplitWitness_for_volumeOuterMeasure",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.positiveComplement_of_strictSplit_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_7_12_exists_positiveComplement_of_exists_fixedIcc_strictSplitWitness_for_volumeOuterMeasure",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.exists_positiveComplement_of_exists_strictSplit_Icc",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4fd53d77f41c873ee24422cf2661716a7e711ac3a58710626764826056863da4",
+  "source_target_sha256": "3a6996d41befa3b81927511066c15d4257ca9c0fa4d3e2fe100c7356610d8f51"
+}

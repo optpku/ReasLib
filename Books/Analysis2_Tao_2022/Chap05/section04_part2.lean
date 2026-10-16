@@ -1,6 +1,12 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap05.section04_part1
+module
 
+public import Mathlib.Analysis.Fourier.AddCircle
+public import Mathlib.Analysis.Convolution
+public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.MeasureTheory.Measure.Haar.Unique
+public import Analysis2_Tao_2022.Chap05.section04_part1
+
+@[expose] public section
 section Chap05
 section Section04
 

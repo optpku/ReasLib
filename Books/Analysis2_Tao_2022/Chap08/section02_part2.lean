@@ -1,7 +1,10 @@
-import Mathlib
-import Mathlib.MeasureTheory.Constructions.UnitInterval
-import Mathlib.MeasureTheory.Function.Egorov
-import Analysis2_Tao_2022.Chap08.section02_part1
+module
+
+public import Mathlib.MeasureTheory.Constructions.UnitInterval
+public import Mathlib.MeasureTheory.Function.Egorov
+public import Analysis2_Tao_2022.Chap08.section02_part1
+
+@[expose] public section
 
 section Chap08
 section Section02
