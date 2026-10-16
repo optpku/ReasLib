@@ -1,0 +1,39 @@
+{
+  "item_key": "F-c837ce639e72e77c5c7636a8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "alternating_minimization_failure_ii_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.alternating_minimization_failure_ii_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "alternating_minimization_failure_ii_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.alternating_minimization_failure_ii_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_failure_ii_objective_convex",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.alternating_minimization_failure_ii_objective_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "072662b8f56ddb2f52bbee3df2b45ca6ffa220c257162b872f5aaf864e4f5784",
+  "source_target_sha256": "a5d58f8d9de93764c628a539e18523d82bd16b041b427cc6625ec07877c80043"
+}

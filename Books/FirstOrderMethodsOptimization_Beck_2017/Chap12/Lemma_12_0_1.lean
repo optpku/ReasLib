@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 /-
 Lemma 12.0.1 is `bridge/view`. Domain sampling in mathlib's real-logarithm API gives:
@@ -16,7 +20,7 @@ public API should stay a thin theorem-level bridge rather than a parallel local 
 /-- Lemma 12.0.1: for every real `x > 0`, one has `log (1 + x) < x`. -/
 -- Proof sketch: apply `Real.log_lt_sub_one_of_pos` to `1 + x`; positivity follows from `x > 0`,
 -- and the right-hand side simplifies to `(1 + x) - 1 = x`.
-theorem log_one_add_lt_self {x : ℝ} (hx : 0 < x) : Real.log (1 + x) < x := by
+public theorem log_one_add_lt_self {x : ℝ} (hx : 0 < x) : Real.log (1 + x) < x := by
   have hpos : 0 < 1 + x := by positivity
   have hne : 1 + x ≠ 1 := by linarith
   simpa using Real.log_lt_sub_one_of_pos hpos hne

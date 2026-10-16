@@ -1,0 +1,2496 @@
+[
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6a8-7252-b006-aedef1066b0b",
+    "item_key": "F-688455ea26929fe174a028e7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.002,
+    "completed": true,
+    "last_event_age_seconds": 23122.37435889244,
+    "elapsed_seconds": 1156.4900000095367,
+    "tool_seconds": 29.28399968147278,
+    "model_transport_client_wait_seconds": 1127.206000328064,
+    "tool_calls": {
+      "exec_command": 40
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0704712a-29e6-933a-a84f-5e1a6c0a8b2e",
+      "resp_0923efcc-6321-998a-9a5c-3fa5de60677e",
+      "resp_1e4688d4-52a3-9056-84e8-b802f9094a5c",
+      "resp_22b6c829-4406-94f7-80ac-c3baa67263b6",
+      "resp_3207574a-b7af-9235-bd27-7fb1d07248f1",
+      "resp_387260f2-b61c-97d8-819f-3fa0f663a3e3",
+      "resp_392a85e8-ea07-9635-a537-bccae50b9ffc",
+      "resp_3a57a693-c7e9-9795-af44-c8be9e23c25d",
+      "resp_41cddfe8-24a8-93f9-a5a3-f5fd3072cdad",
+      "resp_46758d50-edad-993c-aa7a-eb5d5944bfd3",
+      "resp_4d2262fb-893d-9a2c-b5fa-4054993b5b8c",
+      "resp_556e7ef5-2c1f-9715-bffc-9162b4a71a7e",
+      "resp_6938df7e-2332-94d8-8ea2-71dbd4c9806d",
+      "resp_6af24cfd-8da0-9445-92fb-84fb48feea06",
+      "resp_6e06b9eb-258c-9da8-a3ad-32a81948a4f1",
+      "resp_74e347d7-b261-9fff-a0f4-7dc9aadf27f7",
+      "resp_80e19a0d-ac97-9c41-b922-0537158e24fb",
+      "resp_92f8aba0-d825-96b3-b626-5a781a38283d",
+      "resp_994132a8-3c00-9aec-8529-067f2872841e",
+      "resp_9c8a1855-43ad-9d11-973a-15dd35f61cf7",
+      "resp_9db05771-bb4f-9c8b-9137-d2adfa4bf10c",
+      "resp_9e763bce-26c7-9589-a87c-8532261f0a4f",
+      "resp_abbe142f-fffd-9ae7-9b51-e2deec529dd9",
+      "resp_ac27b1e6-c92a-9d71-83c4-12dadabe672f",
+      "resp_b29b2e96-c4cd-9be8-b1f5-55be0befb408",
+      "resp_bb38dfb7-0d92-9e90-beca-0e0bbc0f7c20",
+      "resp_bfa282f5-b79a-98a9-b8bd-1b6e9d8d9046",
+      "resp_d2cca31c-ff08-97e4-8133-759c3e5886bd",
+      "resp_d46c6edc-c619-9c06-9cf3-ada85f3c67bb",
+      "resp_de9d202a-59a3-998b-b189-7dc692ddeeee",
+      "resp_e9d63051-8e09-9a40-9a46-303f18702a36",
+      "resp_eeea8fcc-ff21-9887-a0ff-89f064e637bb",
+      "resp_f58e405a-96a7-984d-8397-3565278cc5cd"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-58-05-01a1445c-a83a-7362-9a4d-b1d5853f3008",
+    "item_key": "F-688455ea26929fe174a028e7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148285.536,
+    "completed": true,
+    "last_event_age_seconds": 22135.616358995438,
+    "elapsed_seconds": 131.71399998664856,
+    "tool_seconds": 4.953000068664551,
+    "model_transport_client_wait_seconds": 126.76099991798401,
+    "tool_calls": {
+      "exec_command": 14
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_011216da-fb3c-9709-9f92-78d306eaee0f",
+      "resp_3b8546ff-a3ab-9277-8bac-77bb77ea3af6",
+      "resp_6b44af21-a1cc-92fe-8253-42faef013633",
+      "resp_a0f50952-0103-9053-9c17-208fb385aa5a",
+      "resp_a6a54237-ac3d-9dd1-8621-098b5f13cb16",
+      "resp_a8d913b9-6121-9477-a46a-dddbb45ed011",
+      "resp_c3d5f9c5-415c-9896-8f1a-60d5db2db0a3",
+      "resp_cda405ae-4f59-99b2-bcf5-497c03bf83fb",
+      "resp_efa7ef87-1944-93c5-9fce-f524e2b0b3b3"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-56-03-01a1445a-cc9c-7133-ab4a-b7f8191d2fde",
+    "item_key": "F-688455ea26929fe174a028e7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148163.779,
+    "completed": true,
+    "last_event_age_seconds": 22286.90435910225,
+    "elapsed_seconds": 102.18299984931946,
+    "tool_seconds": 9.400999784469604,
+    "model_transport_client_wait_seconds": 92.78200006484985,
+    "tool_calls": {
+      "exec_command": 7
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 3
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_31c6f529-cc56-92d6-81d8-8cd74d9fb79c",
+      "resp_5bc42bf1-2d0a-929f-bbd9-e7e18b7930bb",
+      "resp_ea845b48-f279-963b-bdb6-c30cabe670ab",
+      "resp_f846da1d-d0a4-9a22-b060-fd5ef31a1204"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-53-59-01a14458-e76f-7032-97cd-fdfd0bacf771",
+    "item_key": "F-688455ea26929fe174a028e7",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148039.573,
+    "completed": true,
+    "last_event_age_seconds": 22410.865359067917,
+    "elapsed_seconds": 102.42799997329712,
+    "tool_seconds": 4.710000038146973,
+    "model_transport_client_wait_seconds": 97.71799993515015,
+    "tool_calls": {
+      "exec_command": 11
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_001b6647-8338-9c61-8c21-18313abb38b3",
+      "resp_0ea3d10b-5c9c-93cb-b96a-80d680198a18",
+      "resp_12887c46-7d09-94bb-a233-7492b2662de4",
+      "resp_174ebfe1-0396-9596-8c4a-5ac2a9b06b36",
+      "resp_58e89401-84a6-973b-897e-be0c109aeb15",
+      "resp_649007fe-5268-9b1d-bec5-0063403f836e",
+      "resp_beced600-9dbe-9fba-b96b-e565a88ee8ff",
+      "resp_d31359d6-b69e-961b-ab52-925796109287",
+      "resp_dbffc78f-c6e6-9a59-9a48-1b85331829ba"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-44-10-01a1444f-ea9c-7671-8527-c4ba55b4c4a2",
+    "item_key": "F-688455ea26929fe174a028e7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792147450.562,
+    "completed": true,
+    "last_event_age_seconds": 22533.06435894966,
+    "elapsed_seconds": 569.2400000095367,
+    "tool_seconds": 31.994999408721924,
+    "model_transport_client_wait_seconds": 537.2450006008148,
+    "tool_calls": {
+      "exec_command": 23
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_3317b718-52c4-9936-9882-29d3e7c0a503",
+      "resp_3e6a5996-f2bb-9081-89f8-c4c2def52739",
+      "resp_56785314-9272-94a8-8206-00b44c3c2466",
+      "resp_56ef5d42-044f-9f9d-bad0-4efaa781b582",
+      "resp_5d056281-0c3f-9433-ad06-a355476e65f9",
+      "resp_61a52bea-2cc5-9818-af4b-c4795c290d76",
+      "resp_680dc482-1d63-9990-b0ad-3337892c4c2d",
+      "resp_681ff14d-424d-9717-91ae-52fe8bbd49fd",
+      "resp_68fc2c0d-4068-9c32-93ed-18f554723f2a",
+      "resp_69b0bf9c-e15e-96f8-b2d2-49d999cd0f05",
+      "resp_8363ebec-7f88-97d5-8410-ca5e6cd3db4c",
+      "resp_9470c007-d966-9248-8b66-4802d797bb30",
+      "resp_a5512f44-9a12-91d7-b7cc-01a0d09d0364",
+      "resp_d4efe95f-f8cf-9923-a770-934fcc15d5df",
+      "resp_d5cfc2d5-5b11-9589-89da-59e1f0785698",
+      "resp_e67753b8-4984-9f84-9ca2-abca43af874e",
+      "resp_edee79be-4f8e-9820-bb50-b9582e347048",
+      "resp_fc75c1e2-e3e9-97fd-9e2e-2ec6cea02ab9"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-29-23-01a14442-604b-7081-a353-d0a4bbb30223",
+    "item_key": "F-856d7d074387c7cee9ad6a57",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146563.185,
+    "completed": true,
+    "last_event_age_seconds": 23610.662358999252,
+    "elapsed_seconds": 379.01900005340576,
+    "tool_seconds": 1.7350001335144043,
+    "model_transport_client_wait_seconds": 377.28399991989136,
+    "tool_calls": {
+      "exec_command": 11
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_46078fe6-5bd3-9c9e-ba18-87ea08546b0e",
+      "resp_5e9c67af-10e6-96e9-a63f-07c1033fc7cc",
+      "resp_7d9383e7-d566-9265-91a1-32f5962c340f",
+      "resp_87027b34-b264-9e7c-a1ff-5beec39a0703",
+      "resp_9a77378a-f49c-9a43-8855-139cbf517d5f",
+      "resp_9b611ffd-b4aa-975d-9bd4-16218ea47f0b",
+      "resp_c75d6a47-0b80-9e19-9d68-f551b379f0be",
+      "resp_e61f3779-b31b-9ed4-8e81-deb9efaf49f4"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-47-31-01a14452-fd06-7971-881d-3115debec18e",
+    "item_key": "F-856d7d074387c7cee9ad6a57",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147651.885,
+    "completed": true,
+    "last_event_age_seconds": 22690.08735895157,
+    "elapsed_seconds": 210.89400005340576,
+    "tool_seconds": 13.832000255584717,
+    "model_transport_client_wait_seconds": 197.06199979782104,
+    "tool_calls": {
+      "exec_command": 9
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_08248d2d-ebc1-9754-9d52-2195d94814f3",
+      "resp_2ec38b97-3d65-9d52-9fc5-8beec66a5abc",
+      "resp_3170820a-1ecb-9bbc-83d0-9a8bcbc5473b",
+      "resp_59c1dbaf-7a17-94fc-bb54-662151ac11cf",
+      "resp_62507297-5828-90fe-8bd9-6dfd3f8e7f1f",
+      "resp_b36c1348-2df8-91b7-a425-8055605224ce",
+      "resp_c5007b8b-85bb-9972-8b7b-08198b47fc01"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6a8-7cb3-953f-a7af3e652c09",
+    "item_key": "F-856d7d074387c7cee9ad6a57",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146273.991,
+    "completed": true,
+    "last_event_age_seconds": 24009.71235895157,
+    "elapsed_seconds": 269.1630001068115,
+    "tool_seconds": 16.850000143051147,
+    "model_transport_client_wait_seconds": 252.31299996376038,
+    "tool_calls": {
+      "exec_command": 14
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_18e16860-ab6e-9555-b842-63748c485138",
+      "resp_3ad31ff6-3cc7-93da-9fb7-434a98bdfe88",
+      "resp_40e57938-a72d-93f0-ae16-192772131f8b",
+      "resp_46f2af66-0a26-9549-a2e0-d7547959e6a4",
+      "resp_71d7e292-16d7-93e4-a8c8-6e0c2bfc705b",
+      "resp_d6116630-814f-9811-87e3-fd0608f008af",
+      "resp_ee3f285b-aeeb-958d-aade-db1fd49d1578"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-36-01-01a14448-75f7-7103-bb7a-d27e9a1a59ee",
+    "item_key": "F-856d7d074387c7cee9ad6a57",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792146961.949,
+    "completed": true,
+    "last_event_age_seconds": 22924.173358917236,
+    "elapsed_seconds": 666.7440001964569,
+    "tool_seconds": 38.98199915885925,
+    "model_transport_client_wait_seconds": 627.7620010375977,
+    "tool_calls": {
+      "exec_command": 29
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 2
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_1013203b-d8f1-9cab-86e4-4eda901d45a0",
+      "resp_142828ec-f7b4-9dde-bd0e-b344aeb00780",
+      "resp_2a8b7a2a-313e-980e-a5c5-1c3152517586",
+      "resp_2ad4a35f-fa85-9117-ba33-68bea4b6e5ac",
+      "resp_323ea7f2-f50e-9214-acbf-127f19ffbbb6",
+      "resp_383d6ae9-caaf-9eb5-8838-dae6d8e1aaa5",
+      "resp_3f7b8675-19cd-9543-b530-bafbb331864d",
+      "resp_44dcc8ba-83e5-9650-8518-c8e039f93afc",
+      "resp_54d2986d-bdaf-9b24-82da-d18e49e5f35c",
+      "resp_5545f187-28d7-99e3-9601-c2603e86ae8f",
+      "resp_659a494c-f464-92b8-98f2-07b62c5087cf",
+      "resp_7275e514-8c6a-9f87-a9f2-7ed9954b8c24",
+      "resp_887b9c4b-80f3-9023-9397-cc5801458320",
+      "resp_bbed9d53-4758-9e8f-834f-d76daa8fd669",
+      "resp_c5738cdb-adf2-9b41-8d88-e3a37c9213cf",
+      "resp_d6fecf38-9f69-957e-9d2d-91a806e3d7ca",
+      "resp_d946d5cc-d4a1-9c82-bb0f-da5ae41eded3",
+      "resp_d94c936d-e491-9544-a217-a3cc5417b843",
+      "resp_de5faf84-f65b-9b91-bf77-09820aeca219",
+      "resp_e3477005-2bf9-96ae-aade-8863eec779c4",
+      "resp_f22aa259-ee40-9b68-8739-a004105ab3fa"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f692-7701-b414-25d43e36b6d5",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146273.98,
+    "completed": true,
+    "last_event_age_seconds": 22481.9333589077,
+    "elapsed_seconds": 1796.9530000686646,
+    "tool_seconds": 127.36799955368042,
+    "model_transport_client_wait_seconds": 1669.5850005149841,
+    "tool_calls": {
+      "exec_command": 68
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 2,
+      "tool_nonzero_exit": 2
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_1233f26a-9adb-9a13-bb54-29f550fa10bc",
+      "resp_1a0a3f12-3933-9098-9f8d-781f2d471337",
+      "resp_24bdb513-37aa-9fa1-bd42-735aea7dbcf9",
+      "resp_261c6b77-5d04-92e2-8c0a-694f802ef6fb",
+      "resp_28c9bc86-5f06-9604-8be1-adac6281826f",
+      "resp_2e0dadc2-23a9-9434-a7ab-5423526b64af",
+      "resp_32a56e40-043a-9653-a460-f4cf17fe0019",
+      "resp_35a7e930-2965-9351-bbe1-e6a8ea4f5b3a",
+      "resp_42ed8911-1a68-9d7a-b0f7-00ff1d6914c2",
+      "resp_48ee405f-349e-9143-940e-89b2c5813ce0",
+      "resp_4e834d71-7f4b-9c3a-b6e3-b52824cec34c",
+      "resp_59043a4b-ad9e-99df-9d1a-f8707ac75868",
+      "resp_66b16c6a-70fe-9f0f-91d9-007de3c0dafc",
+      "resp_672b80bb-2ab0-9f93-ba3d-4e1087f93ed8",
+      "resp_690223a5-66a1-98f3-ac5c-d9aba72a0187",
+      "resp_69e1ade1-d9bb-9876-b2ab-e4962a342036",
+      "resp_75789471-d6fb-912b-a28b-a67484bf7960",
+      "resp_78700893-0229-981e-a835-a40ed9b0bd55",
+      "resp_7bff0043-769d-9a6b-bae8-38eb6ee0ad84",
+      "resp_7c8d74ad-3326-9886-ae49-0a075df02b34",
+      "resp_8b5ae7fa-975d-9ee0-aeaa-00b641e4e706",
+      "resp_8bf7f86f-3862-9d7d-8e6f-d0d0ac7c8fdb",
+      "resp_91ea032c-2fc9-91cd-9c2a-a86c7481ce92",
+      "resp_9afe65ca-1199-9007-8825-1b84778fd5d6",
+      "resp_ad92ab7f-137a-9904-bb9b-ee23b64550ad",
+      "resp_b3f685bd-0d56-968a-8e21-ecc1173781c8",
+      "resp_b4e88058-c527-9970-96fe-f6b4adbeae17",
+      "resp_b5bc0de9-c2a0-92f8-b849-bbb2973886d9",
+      "resp_b8c24a77-37d6-91fe-ba63-faa1bf0f5778",
+      "resp_c0bd13ce-6fc8-9095-9b4a-743761b27437",
+      "resp_c6f77106-dbc4-9660-80b7-8599fe814ca4",
+      "resp_c762e099-b3ee-9458-8d66-de6f8c48678c",
+      "resp_d308a754-5fb8-9738-bdbe-ebcccaa9a701",
+      "resp_d581101f-4987-9cd7-8d40-0d35554cfaba",
+      "resp_e29a0405-5bc9-9d6b-9be3-804439c60f32",
+      "resp_e664a90a-9f31-9373-8961-0ffef7e91b47",
+      "resp_eca7f4af-c9d6-94a7-93c4-3b0fe2b13b83",
+      "resp_ecd25f6d-9533-99e6-8798-c29856e7565f",
+      "resp_ecf53408-6566-98d7-8c87-0132471efd43"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-08-26-01a14466-212d-7713-967a-a8f456f386e3",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148906.322,
+    "completed": true,
+    "last_event_age_seconds": 21442.74435901642,
+    "elapsed_seconds": 203.79999995231628,
+    "tool_seconds": 3.385000228881836,
+    "model_transport_client_wait_seconds": 200.41499972343445,
+    "tool_calls": {
+      "exec_command": 21
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_09744f30-e27c-9e29-ad04-4ee142b00e54",
+      "resp_0c55ac71-01e2-99d6-9ee3-d3579b8e6a8d",
+      "resp_19e4fdb9-2c05-9e60-a4a0-f5b99dbebc9d",
+      "resp_2247a2c5-20ef-9013-9d85-3ea9f1b46f0b",
+      "resp_331f6692-fbf1-9082-a491-d3a2198e1667",
+      "resp_471006df-d730-94a0-84a8-42627c5d0704",
+      "resp_4c04fb30-dcbf-9524-b7a7-6f32508d0a6a",
+      "resp_5799b7da-cec2-9b60-a62b-1d37baa9d307",
+      "resp_60404e0a-d008-99d7-89e2-1b99f8905984",
+      "resp_6bf411c7-b33f-9f06-8546-4021af1298c8",
+      "resp_a8dae13d-97b8-9607-b87d-4e56f2c0ec71",
+      "resp_b749c0c0-e903-9c78-af74-41723c1c95fb",
+      "resp_bb85875e-e123-9674-bf38-6a341aff5a60",
+      "resp_c3586231-c077-9db8-867c-b409730e2eb9",
+      "resp_cd1ca58c-baea-9b32-947c-9f1376b4c47c",
+      "resp_fc2b62f3-5bb6-9c65-90fb-c9fda03c9717"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-54-50-01a14459-af25-7651-9967-23a42b7502a8",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792148090.698,
+    "completed": true,
+    "last_event_age_seconds": 21734.27935910225,
+    "elapsed_seconds": 727.8889999389648,
+    "tool_seconds": 30.85099959373474,
+    "model_transport_client_wait_seconds": 697.0380003452301,
+    "tool_calls": {
+      "exec_command": 57
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 2,
+      "lean_error": 2,
+      "missing_dependency": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {
+      "library_owner_path_violation": 1
+    },
+    "response_ids": [
+      "resp_0382695f-8a44-98a0-a875-983cff3f2433",
+      "resp_03c83670-6e06-9d5d-b511-599abc6108e4",
+      "resp_0a2649e5-f96c-9ed0-8f60-ccefd89282f2",
+      "resp_0c2c8eee-f63c-9ba5-8870-ade3eafe1737",
+      "resp_1e51e744-37ac-9618-b402-9fd41b79067d",
+      "resp_2907b567-0984-9a04-8e15-d13618e0bce9",
+      "resp_2eb666f2-f259-93d8-bbc7-52586718e5cc",
+      "resp_300b322d-ee6c-9167-8158-b15b741800ef",
+      "resp_32b23bd8-c322-9339-a06e-638ad4821b8f",
+      "resp_356b318b-3112-9e53-a12d-d31dc7a905f5",
+      "resp_42263b52-18d4-925f-9d82-d6770f3e0009",
+      "resp_476599dc-72d8-9a40-a4da-a8434c14397e",
+      "resp_4e5349f2-962a-9941-9f33-0bb2a72617f8",
+      "resp_526306cd-578b-9fbc-9f3a-fccd26ad3735",
+      "resp_5b40ebb0-bcf2-982f-a960-a8dc55308f31",
+      "resp_62a68203-ee42-94b0-b2fc-919660757692",
+      "resp_666610e1-261d-9196-b74d-d8ed3d8f3e79",
+      "resp_66a76314-e60a-9dfc-933a-9d1ce1b7b62f",
+      "resp_68c83a7b-20bc-9942-a8ff-2115c3ecc512",
+      "resp_6d154c36-86d9-9259-ad03-6bdb2de3f91e",
+      "resp_74b966f4-ef4c-9922-bfea-3996388e7e0e",
+      "resp_877ef6d3-f521-92b7-adb6-427272f89f68",
+      "resp_8e726cef-ec95-9314-b0cf-836c945596e9",
+      "resp_8f0ddf34-badf-936c-8970-c331823a5779",
+      "resp_9c9c32e6-b761-92bc-b862-6f10e702ce03",
+      "resp_9d73f76b-3cc6-9a45-bf44-4ba7bd9011ab",
+      "resp_a8aebd85-1c24-9110-b33a-7f08d4884038",
+      "resp_a8b2d3cb-c4bc-90f5-a27a-15457006a122",
+      "resp_aaeda5dc-729c-93bb-bc2f-f691d5afa723",
+      "resp_b2c7d734-4eb2-98b3-a0b5-585e91906117",
+      "resp_b6231b70-adf1-9659-b1c1-a4eb97d0796e",
+      "resp_bf0c2025-4df0-9c72-b072-72121788960c",
+      "resp_c5a3b15e-fc63-96bd-a770-d24a3bc9dc75",
+      "resp_c74a5742-c29b-9b5f-8b53-8fce727e9fe3",
+      "resp_ce5e403e-c719-9f62-874c-50110981e043",
+      "resp_cec05d36-3910-913f-9643-0de2f7b041bf",
+      "resp_d1272809-4384-9405-9c96-521195441057",
+      "resp_d2eba7b7-ba00-9c72-9e49-9e4beffd8847",
+      "resp_d67bca1d-4625-9071-9e45-ccc708322646",
+      "resp_dbda99f7-0c66-9bfd-9b1b-cddec7ec253f",
+      "resp_dbebe241-cb9c-920b-afed-9e048e922697",
+      "resp_e112934d-c7be-95c6-b227-cdf109ad82cf",
+      "resp_e2149207-b8f5-97af-97da-ccdb6a9fb5cc",
+      "resp_f5acc6ef-d8ff-9da3-9f70-0fbb13354e1b",
+      "resp_f874c682-96a7-9ca3-b781-e478e193b9d5",
+      "resp_fba7e364-f285-932e-a01d-6db0c7194182",
+      "resp_ff60f920-93f9-9e5c-892d-74bc2e5f7731"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-07-18-01a14465-17fb-72a2-9051-517707d61155",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148838.432,
+    "completed": true,
+    "last_event_age_seconds": 21666.571358919144,
+    "elapsed_seconds": 47.86300015449524,
+    "tool_seconds": 1.9820001125335693,
+    "model_transport_client_wait_seconds": 45.88100004196167,
+    "tool_calls": {
+      "exec_command": 6
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0da0c836-db46-9773-9574-a7bbad019c86",
+      "resp_8ee82ae3-e91a-9576-9af0-a077f4394506",
+      "resp_9380858c-3498-9c40-bcd7-212ae8e3100a",
+      "resp_9443dd53-20af-99ed-a26a-3cb19d495033",
+      "resp_97ba7e51-b470-97f2-8caf-a07e6ba5684e",
+      "resp_a6cf0d26-0a95-9ccf-9d5d-3e100a717b0d",
+      "resp_f81f161d-6cb3-9673-9a76-1321b209aa24"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-18-54-01a1446f-b625-78a3-b0bb-c5035da4ec5a",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792149534.282,
+    "completed": true,
+    "last_event_age_seconds": 20855.315358877182,
+    "elapsed_seconds": 163.26900005340576,
+    "tool_seconds": 26.009000062942505,
+    "model_transport_client_wait_seconds": 137.25999999046326,
+    "tool_calls": {
+      "exec_command": 6
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0c001b31-3742-94d1-82da-fe559e976922",
+      "resp_25f5baf8-ebe5-9740-bcea-5e635c72071a",
+      "resp_337a4598-883d-90fc-8501-cf79811b61a4",
+      "resp_421f24ec-5602-9015-b46b-1f97969f8f7e",
+      "resp_5d15f690-0232-9685-ad5a-036e840e6adf",
+      "resp_bd549828-266d-975f-af30-e74f5a241d9b",
+      "resp_ffa1801a-a28e-9d1e-9f37-d6495f0d0dbf"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-12-09-01a14469-89a8-7aa0-bacb-cba2a495ad91",
+    "item_key": "F-05c0de6e4e42fc865a142f4e",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792149129.677,
+    "completed": true,
+    "last_event_age_seconds": 21040.142359018326,
+    "elapsed_seconds": 383.04699993133545,
+    "tool_seconds": 36.36400008201599,
+    "model_transport_client_wait_seconds": 346.68299984931946,
+    "tool_calls": {
+      "exec_command": 14
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_20f1f507-6351-97af-b421-f4d253c903b1",
+      "resp_22e81906-fcc3-9dd2-a68e-388301451e0f",
+      "resp_2ec09520-3f4c-9ea3-8344-3cd0b84adf5e",
+      "resp_41af8f6b-9988-970c-a79a-8278a3575184",
+      "resp_607a8196-0c64-904a-a10c-4fb8200b9bcb",
+      "resp_6d81799e-806d-920f-aae0-f9820d13ee7b",
+      "resp_75312792-e590-9a2f-9ad0-f47da19ead34",
+      "resp_7f8d8278-c9cf-98d5-b720-000b07a1183c",
+      "resp_d067a578-65d3-9c17-92a2-ab66acbde02f",
+      "resp_e9a7eb6f-0368-9165-beb4-64e293e96dbc",
+      "resp_fbf9f810-154a-9c6b-a788-dcd1c0555886"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-55-43-01a1445a-7c01-78d2-9656-d1de32277c66",
+    "item_key": "F-09390b09dda54b612483cbb7",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148143.142,
+    "completed": true,
+    "last_event_age_seconds": 22278.195358991623,
+    "elapsed_seconds": 131.52900004386902,
+    "tool_seconds": 18.592999935150146,
+    "model_transport_client_wait_seconds": 112.93600010871887,
+    "tool_calls": {
+      "exec_command": 17
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_23d083b7-2792-98d6-a72d-48a78d6d0afc",
+      "resp_69df5049-ac26-9ea1-b709-b2c4b49e1bd1",
+      "resp_6df00974-bfa2-930e-92ce-52b5be779f5a",
+      "resp_704ea440-f124-977f-82d7-5b1dccea30eb",
+      "resp_90e48eef-e6f7-96d7-9dbd-7dc6581ded82",
+      "resp_9170843a-b7d3-971e-9c2c-0c936aba771a",
+      "resp_968bfd20-ab02-94c1-a5a4-10c932e3cd6c",
+      "resp_9b113c41-ad16-9c2c-8a36-8937329c4453",
+      "resp_a760f164-437d-9cba-92c9-330aa9b7efa1",
+      "resp_b132f0fc-63b8-93cb-a1d8-305ea916f494",
+      "resp_b5166132-3b51-9fac-8bd3-3b5d1b733a77",
+      "resp_c44ffdb3-c308-92c2-adc6-0b2c1bcc4b17",
+      "resp_dd576a45-d011-9134-bef5-6f7deb5e629e"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6a9-7f22-bac5-26575dd92cd8",
+    "item_key": "F-09390b09dda54b612483cbb7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.005,
+    "completed": true,
+    "last_event_age_seconds": 22961.77635908127,
+    "elapsed_seconds": 1317.0849997997284,
+    "tool_seconds": 47.607999324798584,
+    "model_transport_client_wait_seconds": 1269.4770004749298,
+    "tool_calls": {
+      "exec_command": 45
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1,
+      "lean_error": 1,
+      "missing_dependency": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_06714e0c-0727-9fb8-b502-edcc528449a0",
+      "resp_0cd0517e-1b03-9c7a-bbd2-03db4b22a7d8",
+      "resp_18ba5143-10e7-9f6d-9118-14ac2ea15ee2",
+      "resp_1eae4f08-b9d4-9dda-8196-401b966d9e6a",
+      "resp_2022cd87-4a0c-9f8b-bc6c-44049f41e7cb",
+      "resp_2de44243-d76f-913e-a523-df2ba3c93c76",
+      "resp_2e929bf8-470f-90c5-beb2-7e56750a7c97",
+      "resp_2f16682a-2172-95aa-98be-079537928b86",
+      "resp_38f15e50-7409-9ba5-adcb-edf6c41b9a32",
+      "resp_3bd48321-7735-97ba-9a1e-095fe57545f3",
+      "resp_3e0f3fe4-6d7d-9a74-bc77-b5b056b0971a",
+      "resp_42fbabb7-cb6b-9e89-a853-8f33622b4dfd",
+      "resp_48b50fad-927e-9835-bf83-24a2b962f76a",
+      "resp_4a9e6534-2466-91ae-9f1d-ae356ad0fb90",
+      "resp_4ac06bf0-a49a-9dae-b8c1-dfbaad0959f8",
+      "resp_4d836a53-d1b1-98d1-8cf2-3ebe2c955a65",
+      "resp_515b527a-f511-9160-aa35-d60c92794588",
+      "resp_5503e1fe-da19-9f65-8013-951d8ecdff94",
+      "resp_5a2bbb0c-f069-9281-93e0-c0f781014ee6",
+      "resp_5a640792-be63-9e6f-9c6d-1f82a4c6c3fc",
+      "resp_5ea451a4-af5b-9fbd-becf-ed1afbf252b6",
+      "resp_5f48c189-b633-94e1-ab29-d68d811df871",
+      "resp_6126aeec-f624-9cb1-a833-cce5db00c834",
+      "resp_6b8a6ae9-721d-92e3-9274-2d2743ab0695",
+      "resp_7415e46e-4277-9955-a1e1-e8dec87aad62",
+      "resp_78ce1957-1bab-9779-9651-9341dc1f6a17",
+      "resp_7e9b5c8f-6da8-99d4-ae70-1ecc832808d9",
+      "resp_814ad5eb-59ac-9a97-8f98-3e557594ec87",
+      "resp_820e47a2-6a1b-9068-94b2-2ec7efb1fd34",
+      "resp_8c4bcc60-672a-9ff5-abd1-f10040e425a6",
+      "resp_afcce482-5707-9145-96b9-f17e65cf8473",
+      "resp_b8465f1d-6fd6-9595-a73a-268af3333c36",
+      "resp_c305098f-6444-9969-aef8-5fc23ffa360f",
+      "resp_c4348abf-3ab8-90de-969c-c6bc549ce227",
+      "resp_c5af6ebe-7d3b-9e3b-94b1-6b6d9f6d1ddb",
+      "resp_c6cd527d-4423-9ee2-a3d0-c7b19bfdc531",
+      "resp_c6d8c4b8-7410-9560-8682-b74e26dffe7c",
+      "resp_c943991e-509c-9a1a-9e2f-41450d6c4858",
+      "resp_cb31a691-0f08-91c7-ab3f-1ce2dfa1c46e",
+      "resp_cf3168da-d8c3-98c9-a232-2c735bc89e21",
+      "resp_d10eb465-4b9f-961b-9c73-31e54044ebd7",
+      "resp_e59d11e5-bc9b-960a-a6e5-5e3a56598cfe",
+      "resp_f6723d03-b665-9b5a-bb4c-ffc2fe537d57",
+      "resp_f7624e1f-5709-9e95-96c8-ea621653564e",
+      "resp_f7cc237f-2754-9978-8797-be9ef9fcc1a3",
+      "resp_f8fcc6b1-0ed7-9a6d-a59a-b04124a686ae"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-46-50-01a14452-5c22-7550-a82a-5e3d65b4b153",
+    "item_key": "F-09390b09dda54b612483cbb7",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147610.697,
+    "completed": true,
+    "last_event_age_seconds": 22747.71635890007,
+    "elapsed_seconds": 194.45300006866455,
+    "tool_seconds": 16.420000076293945,
+    "model_transport_client_wait_seconds": 178.0329999923706,
+    "tool_calls": {
+      "exec_command": 17
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 1,
+      "missing_dependency": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_016536e4-1dba-97b8-afed-b191fc9ae1c1",
+      "resp_0cca225c-5943-916c-8229-667fb854dbae",
+      "resp_1b6ac683-17f0-94e8-b762-0331372ce34c",
+      "resp_451606e1-d244-9344-b5a5-abc0bdedc0dc",
+      "resp_5a3c05fa-2331-9d64-864f-8dbd96e6b64d",
+      "resp_6583dab8-0594-94de-8e33-a6994fa95461",
+      "resp_7d10a523-4dc8-98b2-973e-0af3b15e44c1",
+      "resp_a2c7b0a2-482f-907d-bd74-8d084de59d40",
+      "resp_af802f70-abeb-93f5-bb2c-12cabf9b5a22",
+      "resp_cbdd35bb-78d9-9c18-9a06-8ba22fc84172",
+      "resp_ee715aa7-8293-952c-8e0f-f49fdc5e5220",
+      "resp_fbe7b2d7-cb42-9bf7-ae53-e639397c5b19"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-50-25-01a14455-a173-78b0-934b-40e43e389578",
+    "item_key": "F-09390b09dda54b612483cbb7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147825.049,
+    "completed": true,
+    "last_event_age_seconds": 22429.599359035492,
+    "elapsed_seconds": 298.21799993515015,
+    "tool_seconds": 4.158000469207764,
+    "model_transport_client_wait_seconds": 294.0599994659424,
+    "tool_calls": {
+      "exec_command": 18
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0da1feac-e92f-93aa-96ee-a6fa0c3fc70c",
+      "resp_12521986-59d4-9fd9-a719-d010bb99d6e9",
+      "resp_1cf6445a-d7fc-9520-b7e6-0cc4a43f1a09",
+      "resp_1d262329-8de0-9b41-b79c-5dfbdb0f4704",
+      "resp_29cfeeef-f805-9239-b8b7-2a81baf6ea80",
+      "resp_34bcb290-2201-955b-b015-c9077076532b",
+      "resp_3716e431-b058-9747-b62d-ef4c941b9661",
+      "resp_37461c22-644d-9f08-9112-52ee94393459",
+      "resp_54aace16-3ef6-9639-aa94-a92cb624f4b2",
+      "resp_66ae951d-135f-99c9-875e-936c8cea03b3",
+      "resp_6fb13e42-1c7f-9bd1-bd4c-5483ea832441",
+      "resp_79f46788-98ff-95d4-a8e3-ba538480cd90",
+      "resp_7d200071-8ac7-93a0-b699-5fdb03fddb73",
+      "resp_7e9318f6-6273-9267-9290-41b107eb3af6",
+      "resp_83238b4c-4249-9e83-9851-4285d0a99c28",
+      "resp_85fcf0bf-9835-9338-8cff-d5c6ab8f2d2d",
+      "resp_ba579853-8e94-9717-b5e4-896168d4186b",
+      "resp_bf77f9f3-f3e6-9a38-b8a9-44dd7b6b884c",
+      "resp_ca6f8a38-1562-9d07-bebd-df15150d492b"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-58-16-01a1445c-d4e8-7b13-97ca-92a7763cbd4e",
+    "item_key": "F-09390b09dda54b612483cbb7",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148296.973,
+    "completed": true,
+    "last_event_age_seconds": 22145.235358953476,
+    "elapsed_seconds": 110.6579999923706,
+    "tool_seconds": 10.565000295639038,
+    "model_transport_client_wait_seconds": 100.09299969673157,
+    "tool_calls": {
+      "exec_command": 9
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_6f920f9c-4ef2-9014-bdfc-c9bf125490b9",
+      "resp_720a72d8-6166-9263-8317-e813d3f3e8c0",
+      "resp_b02dac39-25ab-9fb2-a13d-05c4f8dd20e9",
+      "resp_ca97cd13-d9f4-933e-9cff-9bc8079b60ac",
+      "resp_f0ea35f8-a80d-9bb9-b54e-2808a6da4633",
+      "resp_ff2df430-c1ea-944c-9baf-130073a48536"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-50-52-01a14456-0dd4-7571-9f0f-93310f868b3b",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792147852.794,
+    "completed": true,
+    "last_event_age_seconds": 22453.49635910988,
+    "elapsed_seconds": 246.57599997520447,
+    "tool_seconds": 24.115999460220337,
+    "model_transport_client_wait_seconds": 222.46000051498413,
+    "tool_calls": {
+      "exec_command": 12
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0fe944b0-cf9f-9a96-89ec-e08b86f2d3f8",
+      "resp_45fbcc8e-0e0a-91f9-ae1d-07595fcad495",
+      "resp_6a9d6157-4b44-9795-affb-4c68e613dffc",
+      "resp_7bbc1823-fdc0-9d2d-afa5-bfdcd913d65c",
+      "resp_8dd4fba0-c9b7-9ad7-a338-e85ca53e112c",
+      "resp_95cb9815-a8c1-9b36-893c-41e1a70def24",
+      "resp_ab824c3c-9fec-9518-aa42-1f3a1d311951",
+      "resp_bd91af3a-dc9e-98c2-b175-d881d46b6800",
+      "resp_e052fad1-0f85-9220-9aa9-2a4a338bd5fa",
+      "resp_edf88a60-dc1f-9160-934c-de1ba308b9b0",
+      "resp_f56031b2-0e81-9af8-b675-f5e519aeafac",
+      "resp_fa99108a-5f37-9a7d-a71a-c4499fa907c6",
+      "resp_fdd96a8c-0846-9276-8fda-93cb01c182bd"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-44-53-01a14450-9178-7603-9d0d-5f77827b1417",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792147493.28,
+    "completed": true,
+    "last_event_age_seconds": 22973.5013589859,
+    "elapsed_seconds": 86.08500003814697,
+    "tool_seconds": 5.739000082015991,
+    "model_transport_client_wait_seconds": 80.34599995613098,
+    "tool_calls": {
+      "exec_command": 9
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0a0672ec-e0e3-9e92-b430-0b15bacb0ca3",
+      "resp_539a6c2a-d591-9029-a9ef-ff368178a1a9",
+      "resp_966d5d0f-6f74-9ff7-8716-bfe63ce4f09b",
+      "resp_96ea3dd6-939f-9be1-9ad7-e89a32574cf1",
+      "resp_c2d030e6-9631-9429-8daf-7a9d1a533a4a",
+      "resp_c5c62f65-6847-985d-b53c-3b6c018cfe3e",
+      "resp_dba9389b-d86d-9959-9845-f6f18755ea9a",
+      "resp_ee768023-1e1e-92e6-891b-e9559e983a60"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-34-01a1443d-f716-7182-b275-0e118ed58353",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.107,
+    "completed": true,
+    "last_event_age_seconds": 23564.831358909607,
+    "elapsed_seconds": 713.9279999732971,
+    "tool_seconds": 95.4440004825592,
+    "model_transport_client_wait_seconds": 618.4839994907379,
+    "tool_calls": {
+      "exec_command": 28,
+      "lean_run_code": 3
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_007dc417-aecf-9d71-a268-b0f81bbb152a",
+      "resp_0192f034-f212-9cc1-9f45-a7749de1bb27",
+      "resp_02e31458-41a4-9802-aaf2-edfb713e8a00",
+      "resp_0b5ac56c-0cc1-908b-8520-5cfca502b419",
+      "resp_3d1e342f-1dd8-959e-8d68-ce8a09778ebb",
+      "resp_4067788c-875b-9e11-8f0a-cdb7c6f7a717",
+      "resp_556c19d9-d069-9ab4-932d-cfd90c0f0d6e",
+      "resp_65e5cf2b-d334-956a-84ec-9af1f5aaac1c",
+      "resp_6a353aca-38f1-90fc-a97a-3ec82e972ed0",
+      "resp_7444511f-8f9d-94d9-8b1c-932bd73fa8f2",
+      "resp_8237227f-3ced-954b-a734-efadfe889296",
+      "resp_9c9dc9b6-a6fd-9b68-9904-0417b44bc1f2",
+      "resp_b19818a4-a1c5-9142-85ec-1012644a4052",
+      "resp_c09b4af1-7110-9f60-9dc3-87dfadd9f21c",
+      "resp_c98ef6f1-ed71-9b53-996f-11d45c2d3bf2",
+      "resp_cb532f5f-7345-9f6b-b283-c6ff6b5845a2",
+      "resp_df199044-dffa-99f2-9dd7-93c3873b2287",
+      "resp_e3c94c06-bb11-9a18-a215-abf185b77e02",
+      "resp_e9defab1-47eb-95c5-9088-c9959b1ed71c",
+      "resp_ebe56c45-03e7-9961-a62a-07478e4d3d34"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-46-41-01a14452-3750-7750-af88-1a9dc2f942a1",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792147601.269,
+    "completed": true,
+    "last_event_age_seconds": 22719.72135901451,
+    "elapsed_seconds": 231.87599992752075,
+    "tool_seconds": 10.562999725341797,
+    "model_transport_client_wait_seconds": 221.31300020217896,
+    "tool_calls": {
+      "exec_command": 14
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 2
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0eb772c7-e75d-9129-81ce-36e0696dcd54",
+      "resp_10a5ad95-037c-9926-8921-e4110becc291",
+      "resp_14856f9d-ae8e-90c0-9a90-747e6af7de6d",
+      "resp_376b5a35-17a6-90a8-b139-fcb4ba72e758",
+      "resp_3b063603-2a85-9080-b1af-8d4dffe52f30",
+      "resp_493e90fc-4305-9723-a54d-8a64cbbc4cdb",
+      "resp_65e42be8-90dd-9cbf-a550-fd0c7e3fc6ae",
+      "resp_6abdd118-9fc5-9828-b567-aa74b71463e4",
+      "resp_78cc6a74-d1ab-9c41-bb2b-4b018ef2fcbd",
+      "resp_bffccd75-cae3-9a53-b441-66d1f68c001f",
+      "resp_c67316e0-0112-9d27-95bd-3361598a9317",
+      "resp_dfcd6b6e-9150-9daf-9a53-7c64721b9c23",
+      "resp_e143ccbf-a88a-931a-8f01-b72854a7c9cd"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-38-32-01a1444a-c136-7883-b805-a38498c9e4e3",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147112.283,
+    "completed": true,
+    "last_event_age_seconds": 23080.267359018326,
+    "elapsed_seconds": 360.3159999847412,
+    "tool_seconds": 9.522000312805176,
+    "model_transport_client_wait_seconds": 350.79399967193604,
+    "tool_calls": {
+      "exec_command": 12
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0f5042c5-156a-95b8-aa71-d6cff3e75840",
+      "resp_29803b03-debb-959e-8a52-be553a9bd2da",
+      "resp_3714321e-d50d-9efc-8a2d-285389e4be34",
+      "resp_4324700d-b316-95ec-8de1-4198e5450f68",
+      "resp_4982f2ca-2700-9733-8548-ba5fc22560fc",
+      "resp_67f00e8e-90fe-909c-ac31-79863db00710",
+      "resp_76e65de9-803c-9890-a2a5-23ffb37b3a7b",
+      "resp_824a2842-eff6-9ba7-8e5e-8bff598847a6",
+      "resp_969e47ac-44b5-924c-b84e-c0074835dd9e",
+      "resp_9fe6079e-dc3a-9987-8d55-02cec81651bc",
+      "resp_a1342ffb-4c43-95cf-9972-8b0eb131b7bc",
+      "resp_b7497524-87d6-9d84-b289-4203d4a4fdf2",
+      "resp_e5af219f-85fb-9ff7-b428-e2cb107d8900"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-36-47-01a14449-28f0-7eb0-abc1-555c79cab9eb",
+    "item_key": "F-12d7890dd6345d06686bea51",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147007.766,
+    "completed": true,
+    "last_event_age_seconds": 23460.760359048843,
+    "elapsed_seconds": 84.33999991416931,
+    "tool_seconds": 8.19599986076355,
+    "model_transport_client_wait_seconds": 76.14400005340576,
+    "tool_calls": {
+      "exec_command": 8
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0d184cfe-9200-9006-bed1-19718cee6e90",
+      "resp_2f620c75-c408-9f86-9fcc-bf5711f69a00",
+      "resp_474015c6-cf97-962e-8174-c1a85ff2115a",
+      "resp_61642d59-f011-970e-aff4-de2fdb972155",
+      "resp_642d91f3-0e95-9047-bff5-3ab51b945826",
+      "resp_a7d55acf-59a3-9e58-86c2-305241e1864a"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-40-41-01a1444c-b958-7452-9c56-c1b3a62eeb7e",
+    "item_key": "F-2d858edd58699ecd3fdc6c6e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147241.342,
+    "completed": true,
+    "last_event_age_seconds": 23128.100358963013,
+    "elapsed_seconds": 183.42400002479553,
+    "tool_seconds": 5.871000289916992,
+    "model_transport_client_wait_seconds": 177.55299973487854,
+    "tool_calls": {
+      "exec_command": 11
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_3bc2cb6b-fad2-93e8-8a1c-4d1e72a99f67",
+      "resp_478eb554-e891-9c76-919c-7c7a62162487",
+      "resp_6e2faa34-fd6b-9ed7-ac75-f51b17b40111",
+      "resp_9d17ddc7-97ff-956b-aa9a-d0550ff944ae",
+      "resp_bc7944d5-c3d7-9473-a36e-326959d85c6b",
+      "resp_f183d958-8ae6-9519-89f4-abd28cff3577"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-37-40-01a14449-f564-7381-9274-af59a178d4f8",
+    "item_key": "F-2d858edd58699ecd3fdc6c6e",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147060.106,
+    "completed": true,
+    "last_event_age_seconds": 23331.71635890007,
+    "elapsed_seconds": 161.0440001487732,
+    "tool_seconds": 12.220999479293823,
+    "model_transport_client_wait_seconds": 148.82300066947937,
+    "tool_calls": {
+      "exec_command": 10
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 1,
+      "missing_dependency": 1,
+      "tool_nonzero_exit": 2
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_09038503-d77a-9db4-be0e-5816f77713fb",
+      "resp_4f84f382-1935-9a4f-9e8b-938adc571ca1",
+      "resp_724df72d-b3af-9897-8402-bc3d004b360a",
+      "resp_7d507ae8-74c1-9ead-b082-40e55676b307",
+      "resp_91d971d1-5ca1-9dee-8b62-e1176012e2b2",
+      "resp_a0a5e78b-e2a4-9cc2-be42-840cfb0fb397",
+      "resp_b7f692ad-cbaa-9961-8ee2-fd1b121ffd83",
+      "resp_d762b982-78b1-9290-ba27-37608459d73c",
+      "resp_f75e0c8c-0bee-958d-aa9b-ba1993a60e90"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-44-04-01a1444f-d317-7881-b1c2-a3eccb2164a8",
+    "item_key": "F-2d858edd58699ecd3fdc6c6e",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792147444.541,
+    "completed": true,
+    "last_event_age_seconds": 22687.725358963013,
+    "elapsed_seconds": 420.60000014305115,
+    "tool_seconds": 22.200000286102295,
+    "model_transport_client_wait_seconds": 398.39999985694885,
+    "tool_calls": {
+      "exec_command": 23,
+      "lean_verify": 1,
+      "lean_diagnostic_messages": 1
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_20e449c2-ecdd-9e93-985a-f613064259f0",
+      "resp_213605be-40e4-98eb-9a2f-9d8601025171",
+      "resp_266d3a90-5113-950e-94a4-68ee607fff5d",
+      "resp_53d38c92-ef09-979c-bb65-d294df76b3ac",
+      "resp_5544cf73-e71c-92f1-a4be-907db91ca0dc",
+      "resp_5ad31c44-092f-9033-8ec4-763d2a9e145a",
+      "resp_86db93e5-455f-9bba-a147-941d0951090b",
+      "resp_89b797a5-5e63-9cda-97e8-bc752bb79886",
+      "resp_8eb65447-d994-9312-b4a4-70b03f50bd72",
+      "resp_8fe937da-f0b7-9333-b83f-27a31741ebf6",
+      "resp_9579ccba-7600-9e49-a23f-8c6dae93aa6e",
+      "resp_bcf7a958-d9fd-9e5a-880a-05acb8fcb40b",
+      "resp_c1fb22ad-408d-9d2d-816b-75c2e018e152",
+      "resp_c3540d99-49b9-95eb-b6f5-0300a684dbfd",
+      "resp_eae44bce-b74b-9ff0-9e05-fc8f66ad9675",
+      "resp_f386a728-29f8-9411-9980-1c683c5d743b"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-51-28-01a14456-982d-7253-8979-6f270f2c132d",
+    "item_key": "F-2d858edd58699ecd3fdc6c6e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792147888.211,
+    "completed": true,
+    "last_event_age_seconds": 22532.637358903885,
+    "elapsed_seconds": 132.018000125885,
+    "tool_seconds": 14.273999691009521,
+    "model_transport_client_wait_seconds": 117.74400043487549,
+    "tool_calls": {
+      "exec_command": 6
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_179d2de9-7f6e-9a92-b1ec-4b732c66993e",
+      "resp_44f4d2d6-84e7-93f4-8554-19ecc1f4dce2",
+      "resp_95845a39-9243-9141-88d3-f5961e91b25c",
+      "resp_96241498-3e12-9ad5-99fb-9ee3d7e9944d",
+      "resp_b6a1e1a4-99e2-9d2d-b7ce-19cce2ade86d"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6b5-7f50-a85a-cc22ac9925bc",
+    "item_key": "F-2d858edd58699ecd3fdc6c6e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.012,
+    "completed": true,
+    "last_event_age_seconds": 23512.450359106064,
+    "elapsed_seconds": 766.4039998054504,
+    "tool_seconds": 38.68400001525879,
+    "model_transport_client_wait_seconds": 727.7199997901917,
+    "tool_calls": {
+      "exec_command": 31
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0f1f0a1a-2335-949e-a9a8-1b7e9fec16c5",
+      "resp_1febe034-a2a4-9904-ae97-ece7f5c5a67c",
+      "resp_25292f5e-4ed5-9710-a708-c9c6244e8adc",
+      "resp_2f30147f-5a15-9c81-a930-83d09c453c19",
+      "resp_3cef5744-332a-9157-94dd-7f22ecdb3340",
+      "resp_630bcdb3-d3b6-9105-b16e-1bf912bf5b75",
+      "resp_63d50903-b2ad-9ddc-8a44-a20bb633de38",
+      "resp_6e2f8506-a3f4-98eb-84fb-cc141398f7fd",
+      "resp_714054b6-9157-9dbe-b6f2-1778eed64001",
+      "resp_74e5370a-3f92-93c3-893c-fe333783e225",
+      "resp_89e42b3a-e9e0-94ac-b94b-fc47979ad5d5",
+      "resp_8f0c006b-a014-9549-87de-78a636e05541",
+      "resp_97b3ced9-d3f0-9a71-84dc-4da9ef0d2643",
+      "resp_a3eb30fa-a36f-9c1a-ba32-cfc292681698",
+      "resp_b6819d34-e878-94b6-a51e-37c21868d925",
+      "resp_b705b854-c5c1-9835-bae9-bcd75ca69b27",
+      "resp_d3110570-407a-9ec7-8c03-c6a4e745bf7e",
+      "resp_efff76d9-8a7f-969e-900f-a405c0274663",
+      "resp_f17ac2d7-7d67-9b99-a4fd-d6c8c00c4d05",
+      "resp_fc1518ca-5ba0-96b0-97b9-785edd808054"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-46-16-01a14451-d579-7242-a48d-b3bbab731a09",
+    "item_key": "F-154368a349fe0e0764012ae2",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147576.224,
+    "completed": true,
+    "last_event_age_seconds": 22433.55735898018,
+    "elapsed_seconds": 543.085000038147,
+    "tool_seconds": 19.55899977684021,
+    "model_transport_client_wait_seconds": 523.5260002613068,
+    "tool_calls": {
+      "exec_command": 33
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 3
+    },
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1,
+      "namespace": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_09e873be-a092-965a-9a1a-e95d0a442a63",
+      "resp_2fec531b-f787-9807-9de1-0a78c8216816",
+      "resp_409d79c9-5acb-9f6f-8109-9909aec575c6",
+      "resp_4acd543d-b892-9814-890c-5ba1e24d05a0",
+      "resp_5c3f0cc0-8e5c-94d6-8c5b-01c4dcec148e",
+      "resp_5cf6039e-ca7b-91d5-8adc-0cf60ee46ca4",
+      "resp_6234116b-145e-9f96-8faf-5b31b55a4645",
+      "resp_62756463-757d-9c41-9091-9f5565c2bc28",
+      "resp_7360a826-4260-98d3-a63c-0a6ca9a9aedf",
+      "resp_770b8b7a-d22a-926a-abd7-beb13ec43671",
+      "resp_7af9643a-592b-977a-b324-571f1e33e577",
+      "resp_962101b0-b00c-9ed1-86dc-fae021924d49",
+      "resp_96678117-b8bf-9a21-84d9-e2567faee020",
+      "resp_97344c18-ad19-952c-b7e4-6be33cdfeefb",
+      "resp_a268751e-dae5-9fc6-b94c-385d9be2ce7d",
+      "resp_a975e1dd-2137-9629-a30f-1575a99ae04a",
+      "resp_b620213b-c3de-9037-af14-2fc5b671f6fa",
+      "resp_b7be822f-0f42-95c2-88c1-b78be3e3e034",
+      "resp_ba6b36e3-2477-9f20-bbd4-69e9e8c0e34c",
+      "resp_bd351888-ee15-99aa-b2dd-a19f295715f5",
+      "resp_d3cd065e-f23a-9375-8737-b39c12611973",
+      "resp_e20743b2-a3fc-92a8-abf3-d3ccd22c2ec1",
+      "resp_f38a684d-b0e6-9398-ad37-c0cc14056c78",
+      "resp_f467b211-60f2-9f11-9e5c-73f0dad2339d",
+      "resp_fa3f52ce-4a4c-9d10-9b64-fa3933a371c6",
+      "resp_fb35ef56-620a-9ca3-bd18-7ec91e2c1ce8"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-43-36-01a1444f-6576-7d50-b597-060edc064453",
+    "item_key": "F-154368a349fe0e0764012ae2",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147416.475,
+    "completed": true,
+    "last_event_age_seconds": 22997.082359075546,
+    "elapsed_seconds": 139.3090000152588,
+    "tool_seconds": 20.02999997138977,
+    "model_transport_client_wait_seconds": 119.27900004386902,
+    "tool_calls": {
+      "exec_command": 11
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_4a716f62-f8a8-9e0d-a05d-aece2930ce8c",
+      "resp_4e6c7be9-7c04-99c7-970e-7de9501e7134",
+      "resp_8196c9e8-bf48-9c89-8416-d608fa0cd2f4",
+      "resp_8ee8e505-22d4-97cd-b979-0221aeb0f814",
+      "resp_a6548465-f87a-9bbb-bc21-f1d3197a8886",
+      "resp_b2695155-192f-925b-998d-ea46dd0296f9",
+      "resp_ed84c11b-1c20-9147-a661-b0a3870bd938",
+      "resp_f10f8700-fbc4-9ffd-bf91-00821c73842c"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-55-39-01a1445a-6c9c-71c1-a908-0c0aad737264",
+    "item_key": "F-154368a349fe0e0764012ae2",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148139.202,
+    "completed": true,
+    "last_event_age_seconds": 22281.739358901978,
+    "elapsed_seconds": 131.92500019073486,
+    "tool_seconds": 15.794000625610352,
+    "model_transport_client_wait_seconds": 116.13099956512451,
+    "tool_calls": {
+      "exec_command": 25
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_02432cce-7ce2-998f-a361-cab7fb792b80",
+      "resp_04a78960-5e94-9295-bea4-0d7538da92e1",
+      "resp_1653dff5-ecde-9743-a3d2-bdf53d9bd67b",
+      "resp_24302df6-73da-97a3-85d0-46017d970d4a",
+      "resp_432aac82-9289-9620-8231-853cec4a03f4",
+      "resp_588279a2-85aa-9577-80b9-834997e71a21",
+      "resp_6cd3ae3b-6124-955b-86fa-eaa4ae4fefce",
+      "resp_6dcd2be1-0aba-9c73-affd-6dff8ca2c5d3",
+      "resp_6f2274b4-c632-9cd5-9d40-c7a573f3b77b",
+      "resp_73419d72-af20-91ae-a2bf-d4b7b43289e3",
+      "resp_893b8dbd-cbf9-919b-b5bb-52c01cb72322",
+      "resp_b5dd3ac6-ab97-91ca-bf51-b965470c13df",
+      "resp_ce8a6673-121f-9ab2-b21c-e47b22f3e4bd",
+      "resp_d2050e38-6268-9804-81ac-457d5d250b87",
+      "resp_d80d8666-d002-9d20-8bff-bf73c290ae7c",
+      "resp_f2efa6da-a0e4-9b15-9f4f-9151b27deb11"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6a8-7c22-9c28-d6b464e3e9db",
+    "item_key": "F-154368a349fe0e0764012ae2",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.002,
+    "completed": true,
+    "last_event_age_seconds": 23156.357358932495,
+    "elapsed_seconds": 1122.5069999694824,
+    "tool_seconds": 41.72600030899048,
+    "model_transport_client_wait_seconds": 1080.780999660492,
+    "tool_calls": {
+      "exec_command": 49
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {
+      "import-layer": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_07e7108d-d896-9138-a04e-76b4872dd180",
+      "resp_0e43685a-33ef-94a5-a64c-f1740656bb64",
+      "resp_1059431a-408a-9e5a-a009-205c52113263",
+      "resp_1360afd1-c8b5-9c43-9b8a-52c521fd9612",
+      "resp_14cbe2f1-d746-9d7c-b6dd-20a8d731864e",
+      "resp_185a4805-32f5-97f2-b538-c0088aae8f5e",
+      "resp_1ee11bb4-b599-9316-9310-480d84e34b68",
+      "resp_4253f214-4c85-99dd-955e-a08287cc26ee",
+      "resp_454af6e0-2888-9352-b013-bd1917a920a6",
+      "resp_4845e8b7-c0bd-9ded-85e3-a4241dccc431",
+      "resp_4d817eec-66b8-9014-b38e-fe5a5fafb208",
+      "resp_4e9a5ad5-0f63-933d-aa31-b0b8c84a9fff",
+      "resp_5193aff3-7238-9ef5-9f14-1143e660cd36",
+      "resp_525c270a-fa1c-9a0f-90c6-d8ed856597fe",
+      "resp_5d5ed0e6-30f2-903e-a733-164bf39cb839",
+      "resp_5fe23159-c9c2-9808-a5c1-3596cebf0669",
+      "resp_62a26697-8735-92cf-a29d-5abfa0dea461",
+      "resp_6974f135-c310-9040-a474-7da01a27ee88",
+      "resp_706a6be0-0b16-91ca-b35c-aaf65c5a6872",
+      "resp_75dcd5ba-b020-9844-a4c1-82811f107960",
+      "resp_7888f5e2-7bdc-97f6-9a2e-5d168acc9a23",
+      "resp_7e640077-0c69-9cce-8f9c-cbe0d507ced1",
+      "resp_89be3104-3357-9968-9975-66a9afad2cd3",
+      "resp_9cc8d4a4-9dcb-980c-8a68-8d606f0ef4d5",
+      "resp_ac5455a3-3a36-920b-aa37-e361f877eaa9",
+      "resp_b0e232da-bffa-9c18-9f16-0cefa8c6262a",
+      "resp_bc9627e1-002b-97a7-b811-efd363624d60",
+      "resp_c677fc28-06e0-9be9-8d35-ba02c7349af2",
+      "resp_c6e8c486-c3bb-9853-a34b-07ca5a971a8f",
+      "resp_c7637161-a03d-926b-9f64-cf4fb652eaca",
+      "resp_d60ac646-7a3c-9be3-a6f0-493d8b6721b1",
+      "resp_d95d7bd0-786f-9097-a2be-f0b3a3b05b10",
+      "resp_dbf9c957-86cf-906a-b92b-9134bf56459f",
+      "resp_ef587fd7-008a-996d-bb9a-57993077fb66"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-58-13-01a1445c-c670-70d1-ba04-c19066c8d435",
+    "item_key": "F-154368a349fe0e0764012ae2",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148293.27,
+    "completed": true,
+    "last_event_age_seconds": 21998.929358959198,
+    "elapsed_seconds": 260.6670000553131,
+    "tool_seconds": 42.22099947929382,
+    "model_transport_client_wait_seconds": 218.4460005760193,
+    "tool_calls": {
+      "exec_command": 15,
+      "lean_hover_info": 1
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 5
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_042fd8c1-a73c-99f6-92e1-a3a76c3c5fa8",
+      "resp_06045a1a-0f0a-91b8-9c6c-eb4913fedd7c",
+      "resp_110bbdd6-fce8-950b-b58e-fec631a9a03f",
+      "resp_20a5bdc1-4f51-9505-b112-46928d36f1ff",
+      "resp_26f7550d-8710-9b58-a2a6-efc14a0f3316",
+      "resp_368c0ded-7582-97d6-a00b-6230a89e8e01",
+      "resp_3b916927-6202-9396-ade9-3d5408ff8713",
+      "resp_3cb9e45a-4d7d-975c-857f-7b33782bfa4f",
+      "resp_4e9ac9d6-e510-9558-b127-765c6c979eb7",
+      "resp_5d3dff00-e906-9b4f-b235-f90464456602",
+      "resp_71e0e650-6599-9755-9bd2-6b0c7fd67d9f",
+      "resp_7c71c7c1-ab45-9456-85d4-809049d76470",
+      "resp_94383240-0714-92e9-bdd7-26feead27b80",
+      "resp_b0aa6136-331c-93a9-95d2-fa4b7cfa021c",
+      "resp_d5c16611-e591-98a5-8543-945c5ce79a96"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-49-18-01a14454-9db1-7d00-b050-2831abfd6746",
+    "item_key": "F-7bc33108d4f60709b0cd905f",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792147758.551,
+    "completed": true,
+    "last_event_age_seconds": 22382.93735909462,
+    "elapsed_seconds": 411.37799978256226,
+    "tool_seconds": 32.12000012397766,
+    "model_transport_client_wait_seconds": 379.2579996585846,
+    "tool_calls": {
+      "exec_command": 32,
+      "lean_loogle": 2
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 2
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {
+      "json_object_prefix_required": 1
+    },
+    "response_ids": [
+      "resp_0accdffe-77fa-916d-ac8b-9d4c3c3ccc0f",
+      "resp_2be126ea-e9d4-9dfe-b104-80452089eaab",
+      "resp_355deaf9-14d4-9e1d-903a-d6b1fd6233d6",
+      "resp_48607c47-232d-9d40-8ef3-880b3f1fa376",
+      "resp_52bd0b14-71dc-9af4-96fe-aea867d804c5",
+      "resp_550875bf-4944-9417-9ab2-62851865319f",
+      "resp_63aa78b3-92d6-9639-8840-36df2e3fca49",
+      "resp_6c7db949-2ffc-982b-a7f4-2d91bc2ee405",
+      "resp_7a42d26f-9408-9bb9-a4ca-f601091ff0c0",
+      "resp_7d5efee2-93ce-9bf5-9c9e-4b8a7428b640",
+      "resp_81d6d1b8-290a-98ec-b84a-616c5d62b91f",
+      "resp_a45f0db0-1cd4-9390-890e-dee4ce2b1979",
+      "resp_ad96344f-b7f0-995b-b4cb-28c13c27377d",
+      "resp_adc461a4-3c5a-973d-ba93-f74b1db6d6fa",
+      "resp_b08a41ba-fba4-970f-a3ad-22967a58bbee",
+      "resp_d08e69a5-3fc0-9fc7-b689-88455bbbee14",
+      "resp_d1439aa9-b74f-9dc3-afe0-1233a3db19cd",
+      "resp_d7d246e0-2398-97fd-a8ee-a88250fd2a97",
+      "resp_d8a62e00-6dce-9442-8f99-24470bcbac0b",
+      "resp_ea3d10f6-7f40-9664-b683-93574e25b2e8",
+      "resp_f76ee76d-d197-95ef-8b4f-e9daf070488b",
+      "resp_fe5e5c68-11b2-959a-8a5f-bd7496c43dd9"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f698-7d33-b119-86b6c1ee1c8f",
+    "item_key": "F-7bc33108d4f60709b0cd905f",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146273.986,
+    "completed": true,
+    "last_event_age_seconds": 22814.43735909462,
+    "elapsed_seconds": 1464.4429998397827,
+    "tool_seconds": 32.905999422073364,
+    "model_transport_client_wait_seconds": 1431.5370004177094,
+    "tool_calls": {
+      "exec_command": 64
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 2
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_02f87aa1-b98e-9bb6-a463-8423956a2aef",
+      "resp_086a203e-5ba2-9c09-8a4e-d27ff6a3723c",
+      "resp_0ea51083-ad4a-9586-9324-1563748b6aaf",
+      "resp_25d0e698-9362-93fe-9ab3-048081ce969b",
+      "resp_2b372f87-d954-94f0-9972-8150843f96c5",
+      "resp_3c2a9462-b253-90d3-8588-b0d4b43585b2",
+      "resp_450281d3-4837-9913-858f-f2ca73b70dfd",
+      "resp_59bea301-23e2-9726-ba18-dd98a95fe609",
+      "resp_652db3c7-6520-9242-ae25-b3ed8f2e3899",
+      "resp_6a3de4b9-43a4-9446-bc77-9eba2691ec94",
+      "resp_6d0e001d-bd72-99ae-8407-2d1f60a46311",
+      "resp_7807395b-3a6b-9a78-9128-b5423af6a76b",
+      "resp_7c897a49-a7d2-9004-b1a0-6edf710a9a31",
+      "resp_88b1c101-f2bb-9266-bfa1-f25a4bddc609",
+      "resp_8eb91805-e434-9e43-b421-7c1b46a33794",
+      "resp_93a19f4a-8efb-99f7-88d9-36f6e60ec8d2",
+      "resp_9483aa87-9836-9ebb-8397-3a5885030b77",
+      "resp_9d3661d1-3a69-9959-962e-f1f01681d97e",
+      "resp_9d906192-18a9-9809-a267-65e93187c050",
+      "resp_bbbbe0ae-b726-9df3-8fb1-afa118b8a3d7",
+      "resp_bc7bc6c4-aa64-91b9-af88-99e434963590",
+      "resp_c566d8d0-bdfa-977c-950b-f746e5ca209f",
+      "resp_c5e78d90-204d-9b1b-857a-35055f24494d",
+      "resp_c8190a4b-62ee-993a-b3a9-7448c3a07886",
+      "resp_d0972a21-1f54-9ed1-8917-ab3410829ca1",
+      "resp_d3d86439-fc16-9541-aa1d-1c5f7e0c737c",
+      "resp_ddda4739-4d54-9d6a-b6cd-e94ec93e2233",
+      "resp_df52d0f7-909e-9c2f-85c5-5923ecd1e8a6",
+      "resp_e36f2110-44d9-9389-99c9-c7f76b8ad0c4",
+      "resp_e5136ca6-abec-9b25-abf6-1c04b2a216e2",
+      "resp_e5a5455c-da76-9876-a25d-c48cb56f84e3",
+      "resp_e5c7ac20-5a82-9214-8e3e-659724f2e2f7",
+      "resp_e6ad4ce3-2f38-914a-8db1-f3737f820a84",
+      "resp_ea4b6918-f0fe-9d2f-82fd-f0fe6de3063f",
+      "resp_eaafb6e4-8534-9a90-b3aa-b80ffc626bf8",
+      "resp_f2d0b720-1732-9ac7-a990-56881ac664db",
+      "resp_f69b6060-9515-9762-b2ac-81c29b646fbe",
+      "resp_fad35d1c-de5f-931f-85c0-c77f0f875e59"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-00-09-01a1445e-8ad0-7c71-ad9b-b3f6deca8f41",
+    "item_key": "F-baaa2f7aa70ab7cbe1390a0e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148409.078,
+    "completed": true,
+    "last_event_age_seconds": 21793.082359075546,
+    "elapsed_seconds": 350.7059998512268,
+    "tool_seconds": 13.213000297546387,
+    "model_transport_client_wait_seconds": 337.4929995536804,
+    "tool_calls": {
+      "exec_command": 15
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0252c6b2-06bb-9e3b-aab4-c4b2daac1163",
+      "resp_18a8b754-30f1-9ab4-9147-51e986130b04",
+      "resp_443b5bad-4b39-9412-b4af-81a3342cbf57",
+      "resp_57175898-541f-9156-b82b-766ae50eb1e9",
+      "resp_582f30e0-f204-9ec1-af81-d3805efa7d6f",
+      "resp_6332177f-a391-94f9-b5ff-d9fee17658d3",
+      "resp_76c5014d-5d5f-9f90-bb72-c535a6a7ca71",
+      "resp_931147df-f1bb-9ae3-84ae-180dda949baf",
+      "resp_9780e962-376e-9f0b-b4f6-64fcde79bf37",
+      "resp_986ecb90-9f49-9585-ac32-8e0f69a9b174",
+      "resp_9b70b082-86b0-907f-9b47-08f28e4b9a69",
+      "resp_db7d51bd-c343-9ecf-8ad7-9070b94da426",
+      "resp_e10681c8-50ee-97dd-831e-f23cb2d3c944",
+      "resp_e4963e04-1386-90dc-a1cf-eb558339cc93",
+      "resp_ebe429d1-2d76-90cd-91ea-4b4f4e98807f",
+      "resp_f49e954f-2a1c-9ed1-995d-2cdf9e230fc3"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-33-39-01a14446-4827-74b1-ae47-56bf33540200",
+    "item_key": "F-baaa2f7aa70ab7cbe1390a0e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146819.15,
+    "completed": true,
+    "last_event_age_seconds": 22915.333359003067,
+    "elapsed_seconds": 818.3829998970032,
+    "tool_seconds": 47.74100065231323,
+    "model_transport_client_wait_seconds": 770.6419992446899,
+    "tool_calls": {
+      "exec_command": 25,
+      "lean_diagnostic_messages": 1,
+      "lean_file_outline": 1,
+      "lean_local_search": 2
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 3
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {
+      "json_object_prefix_required": 1
+    },
+    "response_ids": [
+      "resp_10bd0a54-1075-9cde-9f17-d20a9fd30621",
+      "resp_163dce8c-f257-911c-a080-82f7fdc91e12",
+      "resp_22afec9d-6907-95bd-b6b1-13812646e01d",
+      "resp_39a988ee-db2c-9a9a-b49d-2bb0d10a7e5c",
+      "resp_5ba0f3fd-55db-9397-b38d-b7b662d8983b",
+      "resp_5cca2b86-7e5c-990e-9314-f3b1b4494661",
+      "resp_68153519-e9c7-9867-b517-7f936c1913e6",
+      "resp_6a304c7e-7e81-9da9-8ba8-8231902cdb04",
+      "resp_7159cfab-4d11-906c-bf5a-665cd4181e7c",
+      "resp_894e4931-1f8c-9087-8cf9-d41256c730ef",
+      "resp_8f2d5a46-00b5-9f5a-812e-dc924fdc9003",
+      "resp_9768eccf-a1cf-91fe-8ae0-9048ed07ddfb",
+      "resp_a865dd71-a6b5-9968-b3c7-cb13b05b311b",
+      "resp_b7fa89f1-bdf7-96bd-b3b2-167fa6334d2a",
+      "resp_b9774816-5f83-94f7-ac1b-e0c0bf4cf35c",
+      "resp_c5ee6a1f-d5ad-900e-94b3-d988f2612181",
+      "resp_ce5a5d1a-3dc4-937a-a3be-d3a588d38bde",
+      "resp_f02183aa-3023-9bd2-a4b1-2669ae381fb7",
+      "resp_f9d6473c-4b23-9dfd-8eaa-cab768b244b7"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-53-51-01a14458-c662-7902-b755-b524db844092",
+    "item_key": "F-baaa2f7aa70ab7cbe1390a0e",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148031.112,
+    "completed": true,
+    "last_event_age_seconds": 22170.330358982086,
+    "elapsed_seconds": 351.42400002479553,
+    "tool_seconds": 25.48200011253357,
+    "model_transport_client_wait_seconds": 325.94199991226196,
+    "tool_calls": {
+      "exec_command": 20
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_2f693d0a-7535-9553-9279-1e9cfd84e72c",
+      "resp_494b3402-d632-94cc-b261-0d726e41c8d0",
+      "resp_4d515791-1a59-959a-9d92-57e2fcc1af18",
+      "resp_56088c77-4fef-9cbb-be79-560d65369a3e",
+      "resp_690b8f64-e5fc-9309-97db-582fead901c9",
+      "resp_6ad18313-715a-9954-a215-73b6900ddf58",
+      "resp_6e9f0810-0bd0-91ee-85ad-55e754ff74fc",
+      "resp_719e2e0b-002b-97ec-bb18-c7b10f58ff02",
+      "resp_74c2fb36-728c-90da-a915-3e100be8d610",
+      "resp_78dab2e8-6846-95f0-8e28-7325ae222473",
+      "resp_7f8b8d0f-7a0f-9fe7-a807-42bfbbd549b7",
+      "resp_8c4f00cc-1418-900f-b0d2-0bfb5105ca23",
+      "resp_a55f29a1-9164-94e8-abc4-102d94927582",
+      "resp_abe79d54-b67f-9495-ae40-54ad31474052",
+      "resp_b153bf57-f4a0-94e6-9766-fbb6e7801879",
+      "resp_b7aedcaf-f540-9df3-bc4d-3a8085c7bb76",
+      "resp_b7f0048d-6513-963d-9bf3-08ced09d8566"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-34-01a1443d-f871-7c50-8318-37bfc08116a2",
+    "item_key": "F-baaa2f7aa70ab7cbe1390a0e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.456,
+    "completed": true,
+    "last_event_age_seconds": 23753.65035891533,
+    "elapsed_seconds": 524.7599999904633,
+    "tool_seconds": 35.12400007247925,
+    "model_transport_client_wait_seconds": 489.635999917984,
+    "tool_calls": {
+      "exec_command": 22
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_1fddd704-7395-9c36-a814-d938759ac5bc",
+      "resp_3625dfe6-a9e0-9d16-804b-612f5df194e6",
+      "resp_39c8736a-aaa1-9506-9a84-7f2f31d31c19",
+      "resp_410d255c-a438-9b26-bcc7-aa8b75f4b6b1",
+      "resp_4dea5a5d-66c0-9f56-b11a-9217a7436756",
+      "resp_52cb99cb-73e1-9a77-9f6d-df0306ce7b7d",
+      "resp_57c3c726-eb3f-9e8e-8506-0888feaa36d5",
+      "resp_591b0de7-ba84-94b2-b936-e26e3478325d",
+      "resp_8de3a594-e641-9029-8be9-395c367ddb19",
+      "resp_f67d1b3f-4234-9558-991a-bc427d3e0746",
+      "resp_fd3f8364-506c-9a05-a32b-cfd7484a4a23"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-47-37-01a14453-1245-7330-9ae0-68e31013dee4",
+    "item_key": "F-baaa2f7aa70ab7cbe1390a0e",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792147657.323,
+    "completed": true,
+    "last_event_age_seconds": 22541.80535888672,
+    "elapsed_seconds": 353.73800015449524,
+    "tool_seconds": 5.7330002784729,
+    "model_transport_client_wait_seconds": 348.00499987602234,
+    "tool_calls": {
+      "exec_command": 18
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_17b6b35d-3192-9519-ab2e-c9e6da48a6ec",
+      "resp_2d36df0b-e114-9ed4-8c50-a6442ebdfcf3",
+      "resp_332a8e0f-4620-995f-b254-2e70cdbc819f",
+      "resp_5848212d-2f2f-97a0-808b-3bf59848c56f",
+      "resp_6b77dd45-af8c-908a-b1c0-3d609251e47a",
+      "resp_70b78007-67de-9cd7-91d8-47657c96a220",
+      "resp_9171b78c-df42-9f94-8b3f-47478fcf13fa",
+      "resp_af7b00a7-121e-9cad-bc6d-208ee7423749",
+      "resp_c3df44cc-2415-9a76-8ee9-a45721d7a8c9",
+      "resp_d08f5c9b-7e53-934a-9e47-84e7312bf121",
+      "resp_d5d7997a-3a88-967f-81de-93608624a1b7",
+      "resp_ecd0b40d-e794-9506-84b7-15505de78265",
+      "resp_fea45321-c1ea-95c1-920d-cc5c12aeb5ed"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-34-01a1443d-f713-7173-a343-63a8ff77b691",
+    "item_key": "F-76c1cfca49686d9db39f3adf",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.106,
+    "completed": true,
+    "last_event_age_seconds": 23243.949358940125,
+    "elapsed_seconds": 1034.8110001087189,
+    "tool_seconds": 28.964000940322876,
+    "model_transport_client_wait_seconds": 1005.846999168396,
+    "tool_calls": {
+      "exec_command": 28
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_043c6048-68a0-92d7-bac6-ffbc5c289b80",
+      "resp_07956deb-fd21-9b7e-ad12-a28bd04b0c9b",
+      "resp_0a452f1f-16fe-989e-b4ef-d0ef9936ec28",
+      "resp_36e8e393-f877-9515-bf8a-28436fb09e6d",
+      "resp_54028122-ac23-9863-934f-1294e7695666",
+      "resp_5f9e85c2-1167-9ed5-a4fd-2c893d5847b3",
+      "resp_6e05da08-e149-94a7-9e90-08a47a95c990",
+      "resp_7268d08a-072c-92ee-ab51-4b2fd92bedf1",
+      "resp_7550043d-db59-95d4-912e-7e788eb64a92",
+      "resp_797332b3-0a05-9a60-8c53-bcf56df86821",
+      "resp_7f74075d-d4f1-9e19-98c2-c3958d86322a",
+      "resp_86dee2da-d660-9405-950a-e00e22476c69",
+      "resp_98d7d763-ab37-9ba1-872b-f9de76476dfa",
+      "resp_a56cdfca-2aaa-9d8c-9620-9a9559e747db",
+      "resp_aee6186e-fd81-94db-96ba-397e0ed05dd7",
+      "resp_bb7ce6f1-465c-9e76-a3ac-eaca9432defd",
+      "resp_bfa6975d-7b14-918e-9a82-630483ef102f",
+      "resp_ccaf33d9-1dc6-9e45-8656-e50f07c32dc5",
+      "resp_d2558f04-1edd-9c19-bf62-2f716e9383d8",
+      "resp_d5a26994-6ab4-93c1-83e7-efff5ad687ea",
+      "resp_db2d0095-f192-913c-ad63-235a1184ccdc",
+      "resp_dbdd34ca-531d-9662-9934-4c79e39737d0",
+      "resp_e35e8958-6662-9487-b46f-e21019d0fb0d"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-44-12-01a1444f-f11d-7271-912a-4c1ee5c83f6f",
+    "item_key": "F-76c1cfca49686d9db39f3adf",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147452.227,
+    "completed": true,
+    "last_event_age_seconds": 22892.3763589859,
+    "elapsed_seconds": 208.2630000114441,
+    "tool_seconds": 9.545000076293945,
+    "model_transport_client_wait_seconds": 198.71799993515015,
+    "tool_calls": {
+      "exec_command": 5,
+      "lean_file_outline": 1,
+      "lean_diagnostic_messages": 1
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0be5e3da-7e10-971f-b0f2-b226697b8079",
+      "resp_133be277-0fd9-9db4-b35f-a8d996d5b4fb",
+      "resp_b13d056b-3a0f-9559-b2d9-118c94902633",
+      "resp_c8592dcd-3f17-9451-a321-a51a8ca7d1de",
+      "resp_d7e5dcab-5024-9d8e-b838-3e9112b6278a"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-42-08-01a1444e-0e35-7683-8981-6bc5170ab28a",
+    "item_key": "F-76c1cfca49686d9db39f3adf",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147328.604,
+    "completed": true,
+    "last_event_age_seconds": 23123.350358963013,
+    "elapsed_seconds": 100.91199994087219,
+    "tool_seconds": 10.008999824523926,
+    "model_transport_client_wait_seconds": 90.90300011634827,
+    "tool_calls": {
+      "exec_command": 9
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_2149680f-fa93-9d84-8ac7-aeee142e2c25",
+      "resp_6c86f5aa-ca6c-99c8-88ec-a2d7eb03a7b7",
+      "resp_7c690d88-0c6e-9909-8745-50d3ffc6998a",
+      "resp_9e647070-6256-9f62-9ee2-6f1aba90cdd1",
+      "resp_a7d20014-0bf1-9e3e-aadd-a3a768d64e12",
+      "resp_d053b5a5-68d4-97a7-bf51-26ee643607f2",
+      "resp_d6fd65ec-d108-9aff-ba7c-7a40ee892ff1",
+      "resp_f318a1bc-0058-9030-b117-c3cce2a23847"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-54-18-01a14459-3144-7720-9f4c-716405940496",
+    "item_key": "F-76a710cb56771cb337ada39a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148058.474,
+    "completed": true,
+    "last_event_age_seconds": 22362.317358970642,
+    "elapsed_seconds": 132.07500004768372,
+    "tool_seconds": 3.9659998416900635,
+    "model_transport_client_wait_seconds": 128.10900020599365,
+    "tool_calls": {
+      "exec_command": 8
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0051f721-5265-90d0-ac09-00ff66276ad4",
+      "resp_241acd81-95be-95db-b396-cdef9cef1f8c",
+      "resp_2587d8d4-05d9-95d0-a1d6-f1ebf16ce7d8",
+      "resp_3383e40a-afa3-9c76-a49b-b834aeefd49f",
+      "resp_5f1bb9e9-9ade-90b5-b2af-09a0232524ac",
+      "resp_bc27536e-bcc4-90e0-a2be-d4bc7f60776a",
+      "resp_e7f40635-cd2d-9700-98c6-7c1ac297b2a0"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-34-01a1443d-f712-7910-adcd-e736c038bf7b",
+    "item_key": "F-76a710cb56771cb337ada39a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.106,
+    "completed": true,
+    "last_event_age_seconds": 22749.27635908127,
+    "elapsed_seconds": 1529.483999967575,
+    "tool_seconds": 48.67900037765503,
+    "model_transport_client_wait_seconds": 1480.80499958992,
+    "tool_calls": {
+      "exec_command": 52
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 2,
+      "missing_dependency": 2
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_01953883-c997-91d4-8129-31fb99976cb1",
+      "resp_052c8265-631a-9c9c-9ede-0de5765f6a1c",
+      "resp_06a25b56-7b64-98fb-a35f-ae29d6e44c1a",
+      "resp_0d6b7876-7d7d-9b82-beb0-f9ec8e9cff06",
+      "resp_10f1b7db-124b-9149-8a52-acd565183c78",
+      "resp_142526b6-960b-9376-80c3-1055cea775de",
+      "resp_15b0736d-4a3d-92ea-9e35-9ab70749233b",
+      "resp_1783af1d-8d89-99cd-8ae4-258724a29d1d",
+      "resp_1d27b1ba-0ff5-96db-8574-6be065b81efc",
+      "resp_20d8543a-d444-94d5-87cc-8cabc77cf206",
+      "resp_296216ff-eb61-9b68-a111-6554f4e1513e",
+      "resp_2aef5293-e848-9283-b630-c2d5625542d3",
+      "resp_2c40b716-ca95-98be-8d6a-c1193e08f42d",
+      "resp_2cf6e216-cff9-9ccc-8f94-e3f5678b9f4f",
+      "resp_35164e4d-4c77-9589-8559-3a2e70cf44ec",
+      "resp_406ce05d-d452-9b25-8cfd-cc06cffae50d",
+      "resp_480c5a61-8502-9345-bc1f-870f3eba8e24",
+      "resp_48ea344a-3b6c-98ba-bcd8-bfd4a51d26ec",
+      "resp_4d6b3f89-a46e-98f4-a3e2-4adf770be93a",
+      "resp_57bd7db5-d2b9-9283-a4fc-414a312cfc26",
+      "resp_5b1eba5b-161c-9b5c-b911-8ae1f04df160",
+      "resp_606e47b3-cf21-918a-ace2-00cf26c9a395",
+      "resp_695bd64b-d014-9ad5-ba1d-6ec40228e577",
+      "resp_6a5123ab-84d6-96ce-a387-b4447078f8fb",
+      "resp_6bb19193-befb-9156-bcee-a6690277f597",
+      "resp_6c51ace6-b1ee-9562-a3c3-d1dea45bb08c",
+      "resp_70c10fd2-0617-9210-b5b5-26943c2af8d2",
+      "resp_73a63442-982b-9937-83be-c6bd4449ab46",
+      "resp_74df97af-a1c6-9f3d-9b91-422b8abf3e46",
+      "resp_795b992a-0dcb-9682-901e-511fbfa94012",
+      "resp_7a257222-d813-9a6f-8fef-4be2770d8e97",
+      "resp_7ba76042-5d54-9422-af97-c4458d937ca1",
+      "resp_7c6e1b05-e73c-990b-aa0e-da1bbba42337",
+      "resp_801fd51b-30e4-9217-aeab-228d65e130e4",
+      "resp_81f47e5f-3907-9aa1-867d-7044a3ef09cf",
+      "resp_92922d25-9a20-983d-aee8-d6cf684b2914",
+      "resp_9416deb1-aed0-95d1-b13f-dc59314133b5",
+      "resp_9c9d7802-db5e-97f5-b5cf-1a3e4c3bbac8",
+      "resp_9f656c82-56be-9d04-8337-06227da374f3",
+      "resp_a0f072fb-a9e1-999a-af9d-2f6575cd3045",
+      "resp_a97a2796-f093-91ca-9a4f-e3b2d9457822",
+      "resp_aa09cb52-20ea-9523-9c12-2ece8e2dbd2b",
+      "resp_b565fb03-d4a3-99d3-a7f8-239fdc51accf",
+      "resp_bc809e75-b2b1-9558-957a-58d47fdac48b",
+      "resp_c319d73b-295e-990d-ab71-74e424551e3f",
+      "resp_c50238ab-f398-9610-b852-fdd389e660b0",
+      "resp_cb00b0fc-81b4-9d1c-8da4-e82f78b08791",
+      "resp_d622a534-8c04-96d6-8067-5446a52c7721",
+      "resp_dc9acaf9-18e9-93f6-a61e-acc0b38523d2",
+      "resp_e1ceab47-1006-928d-aca8-bca86855fa10",
+      "resp_e8e81303-442c-9956-b3e4-61e00e978a12",
+      "resp_efdfe13b-1dd7-9ba9-b687-6b347457e7a5",
+      "resp_f1130a86-0be5-993a-af73-e2793fe61324"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-50-23-01a14455-9b00-7d51-89a7-201b83f8d2cd",
+    "item_key": "F-76a710cb56771cb337ada39a",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147823.398,
+    "completed": true,
+    "last_event_age_seconds": 22515.90735888481,
+    "elapsed_seconds": 213.56100010871887,
+    "tool_seconds": 11.247000455856323,
+    "model_transport_client_wait_seconds": 202.31399965286255,
+    "tool_calls": {
+      "exec_command": 19
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 1,
+      "missing_dependency": 1,
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_1c57e11c-d52f-9448-93bc-4b9f65cc62e5",
+      "resp_1cd7c45b-b6d5-909b-990a-2481864f7317",
+      "resp_2981a334-719d-9734-984d-7acbe920dd0d",
+      "resp_5894525c-d241-9be5-8675-84235c34e3b5",
+      "resp_5ffbe03a-3e35-9999-9711-192aad526ff1",
+      "resp_712135dc-4053-9217-8ebb-3a1421ad42b7",
+      "resp_8d0cfc16-8d32-968c-9b62-1e74cf66cf8d",
+      "resp_9d554298-5125-91f1-8fb4-e9842bfc8291",
+      "resp_a1940b8d-8c75-9805-99a9-6a8ccb9d7790",
+      "resp_a5b1a4d4-f841-9c64-9650-81d562ce2a4c",
+      "resp_abe83b19-fcbd-9bec-a3f3-c81b57bc93e4",
+      "resp_e4184e05-710c-92b5-bc8e-889d163f0da9",
+      "resp_e90225a5-8359-986c-877b-7f02db7486ba",
+      "resp_f66447ed-8d20-9dc2-b5b3-dee94055ded3"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-52-58-01a14457-f7a6-79a2-a390-5e8c8db81fa3",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792147978.188,
+    "completed": true,
+    "last_event_age_seconds": 22517.205358982086,
+    "elapsed_seconds": 57.473000049591064,
+    "tool_seconds": 5.944000244140625,
+    "model_transport_client_wait_seconds": 51.52899980545044,
+    "tool_calls": {
+      "exec_command": 7
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_51b9039e-3077-9146-9c40-455cfb67b40f",
+      "resp_85d9e5f6-99a4-974b-b75b-94d5f0c622f2",
+      "resp_befd6ed1-90e1-9747-87f6-2e8335858500",
+      "resp_d5f52e06-0b81-9295-b3e3-2f893d9bc781",
+      "resp_db04e5b1-f1ee-9802-aa6f-68d1fabf077f"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-54-15-01a14459-25ed-7421-8467-368d57c96631",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 1,
+    "repair_round": 0,
+    "started_at": 1792148055.571,
+    "completed": true,
+    "last_event_age_seconds": 22338.050359010696,
+    "elapsed_seconds": 159.24499988555908,
+    "tool_seconds": 4.202999591827393,
+    "model_transport_client_wait_seconds": 155.0420002937317,
+    "tool_calls": {
+      "exec_command": 9
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "REVISE": 1
+    },
+    "blocking_finding_codes": {
+      "module-layout": 1
+    },
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_2ad64060-9537-9dd1-8e73-b91e7227851f",
+      "resp_3cad87a2-733a-9296-8aea-83e55fa8ec02",
+      "resp_3feac7e0-d12a-9a80-a212-8bf92afc0724",
+      "resp_6b0231bc-8066-9a16-ae60-028f14eb5c6c",
+      "resp_8f71a795-09ad-9114-b743-cd711e86d963",
+      "resp_cb4adb40-2e14-923e-83de-9a330168f88f",
+      "resp_d4d09ab2-da27-9d5a-8b67-176032f505ec"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-02-02-01a14460-4499-7101-81bb-bb9944c42312",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148522.174,
+    "completed": true,
+    "last_event_age_seconds": 21933.86735892296,
+    "elapsed_seconds": 96.82500004768372,
+    "tool_seconds": 6.48199987411499,
+    "model_transport_client_wait_seconds": 90.34300017356873,
+    "tool_calls": {
+      "exec_command": 6
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_59650c01-bc43-93fe-b610-71d58e7c95fe",
+      "resp_7cb5faff-f3ed-99b0-be48-7d856647bf46",
+      "resp_950ebe1c-8706-93f4-acab-b6129be809a2",
+      "resp_d0788579-1f6a-9cb1-8199-a6c122b73235",
+      "resp_e5271e40-0a17-960f-ba05-0fdf9c4ea532"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-57-14-01a1445b-e14b-7060-a5c4-0dd801083129",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "a",
+    "role_basis": "native_call_start",
+    "mode": "implement",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148234.609,
+    "completed": true,
+    "last_event_age_seconds": 22158.5583589077,
+    "elapsed_seconds": 159.69900012016296,
+    "tool_seconds": 16.012999773025513,
+    "model_transport_client_wait_seconds": 143.68600034713745,
+    "tool_calls": {
+      "exec_command": 19
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "tool_nonzero_exit": 1
+    },
+    "review_verdicts": {},
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_00f1f428-385d-9097-a767-eb0d409a94c3",
+      "resp_02d8f7ca-3893-97f2-ba00-d0d4fa254574",
+      "resp_11f7cc8d-393e-9d57-bbb4-9cd2ea565cd3",
+      "resp_231b8517-d9c9-929d-b718-c59c3abfd6ba",
+      "resp_5549399e-a79e-9492-ac02-75a3078c7e48",
+      "resp_62c1285b-e8bd-917c-9eae-db8260140f28",
+      "resp_6faf4136-ac94-9952-9237-0ac53aff93a3",
+      "resp_7346ddb8-0639-9029-81e4-261b3ed2d790",
+      "resp_81e4ef64-fa17-9f49-accf-c14cdb88436c",
+      "resp_8864b03f-f30a-9ff2-b8f8-8ca3dcee22b3",
+      "resp_9f376132-cac0-9edf-acfa-67d6d956d797",
+      "resp_d8102b67-6139-905e-bdf1-851a1654862d",
+      "resp_d890943e-47f1-9477-adcd-ba7a9f3449b0",
+      "resp_ef7e76ea-53f0-9c49-bd64-e972d5fa9d1e"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-00-17-01a1445e-aabd-76a0-a047-0c91200fcdc4",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148417.25,
+    "completed": true,
+    "last_event_age_seconds": 22050.885359048843,
+    "elapsed_seconds": 84.73099994659424,
+    "tool_seconds": 5.620999813079834,
+    "model_transport_client_wait_seconds": 79.1100001335144,
+    "tool_calls": {
+      "exec_command": 6
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_052e6244-092e-9507-9905-711dbe86c261",
+      "resp_a95f488a-5680-93d4-ab7f-2c3cd8860947",
+      "resp_f0e5d8d2-59c9-9901-bef2-4cfee0194fc0"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T18-24-33-01a1443d-f6ae-72d1-ae0d-08f1d839f985",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "initial_plan",
+    "design_round": 0,
+    "repair_round": 0,
+    "started_at": 1792146274.005,
+    "completed": true,
+    "last_event_age_seconds": 22594.507359027863,
+    "elapsed_seconds": 1684.3539998531342,
+    "tool_seconds": 50.91699957847595,
+    "model_transport_client_wait_seconds": 1633.4370002746582,
+    "tool_calls": {
+      "exec_command": 45,
+      "lean_run_code": 3
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {
+      "lean_error": 1
+    },
+    "review_verdicts": {
+      "PLAN": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_0082c574-37fb-9015-8fe5-8f67f612155e",
+      "resp_00b1b7d8-8432-9205-8d8e-ee618f7744b9",
+      "resp_054ddf7a-25c8-9fa7-a636-a2f858135d2a",
+      "resp_06d1a849-ea5f-9051-b881-284e3ec723cf",
+      "resp_124b4115-a5dc-900c-ad48-cc37879a2208",
+      "resp_18f20775-ec6a-9244-b786-11a42c8f1adb",
+      "resp_1e072921-53d6-910e-ac17-15da086320d1",
+      "resp_24432886-9fd8-9519-8b7f-365c702623e7",
+      "resp_346d0044-84ac-9364-801e-13abdff317f5",
+      "resp_3b175a41-a484-90cf-8e5a-cfff375a89c6",
+      "resp_41e72a68-13a3-93f5-bd75-a34148c069ec",
+      "resp_577ad15c-5ec4-9756-86ef-b37e16fd3c1a",
+      "resp_58435312-9be6-9d5b-880a-fa8b7614b79d",
+      "resp_5dfb8fb2-289d-9436-9738-d29c0e109364",
+      "resp_5e8ba389-b1d2-97a6-aaca-337d8c1b438c",
+      "resp_5e8c8e75-1e59-9e6e-a614-b88ce0a3173b",
+      "resp_6e9a5ad3-9e24-9478-b1ee-24a8f9bcd0b0",
+      "resp_7200f19e-1a92-943f-a149-fe3a66146565",
+      "resp_783e81fc-91b8-9a0b-bae2-1c7453b1419b",
+      "resp_9291ba79-40ca-9911-be1a-3043043fe98d",
+      "resp_99053d63-0921-9690-9fa0-2a949659a6ed",
+      "resp_99f1ed42-7035-98d1-aecf-857caafaa10c",
+      "resp_9a72b4b6-02da-9d9b-a47b-ef285345fd81",
+      "resp_a0a618c9-1a07-99f8-bf05-f967e663fa59",
+      "resp_ad83ebd4-d8e2-9f34-ab31-144d0d5015ea",
+      "resp_b635b0bc-5574-9f64-a7f0-c9da963209e6",
+      "resp_bd19beb2-041c-96f7-93d6-a8528aa6b63f",
+      "resp_c3684bf8-e97f-98ac-a8d0-5677f08377cd",
+      "resp_ce42b0f9-029a-9aaa-bd8a-1472514de89f",
+      "resp_ce4ab2be-eb27-94f1-99bc-c04bdc8366e3",
+      "resp_cfa516c9-e1f0-9819-b3cd-c81bc0401beb",
+      "resp_d5c33486-e10b-987f-b783-fe5c8e7ff0bd",
+      "resp_ee18c356-8365-9b6e-aa51-09efed24b3f8",
+      "resp_ee874c9e-04f5-9da0-bef8-722898d2fceb",
+      "resp_f0996770-85e2-9b12-abf8-17b6a2d84840"
+    ]
+  },
+  {
+    "session": "rollout-2026-10-16T19-03-58-01a14462-0b8a-7a90-bf0b-a67daf0b00c4",
+    "item_key": "F-62a2dd938e7006de5eef3e2a",
+    "role": "p",
+    "role_basis": "native_call_start",
+    "mode": "post_change_audit",
+    "design_round": 2,
+    "repair_round": 0,
+    "started_at": 1792148638.64,
+    "completed": true,
+    "last_event_age_seconds": 21697.458359003067,
+    "elapsed_seconds": 216.76799988746643,
+    "tool_seconds": 13.18399977684021,
+    "model_transport_client_wait_seconds": 203.58400011062622,
+    "tool_calls": {
+      "exec_command": 7,
+      "lean_diagnostic_messages": 1,
+      "lean_file_outline": 1
+    },
+    "open_tool_calls": 0,
+    "tool_symptoms": {},
+    "review_verdicts": {
+      "APPROVED": 1
+    },
+    "blocking_finding_codes": {},
+    "planner_contract_error_codes": {},
+    "response_ids": [
+      "resp_199b0ed1-63cc-9df3-805e-c17efb08b4cd",
+      "resp_58401ee3-ea90-96fb-aaf0-40d331ee3cb6",
+      "resp_89b7b2e6-6358-9c2b-a1dd-2f1cd0d1b1a2",
+      "resp_8ac4b562-930d-9ed4-9ed9-bb20715aa5c9",
+      "resp_a747b07a-f284-9b3b-8599-3779cab1a9c6",
+      "resp_a7cf3557-7eb0-9d49-a557-d7bf067531cf",
+      "resp_c11a3e1d-2032-9fe7-822e-6dbdca343d23",
+      "resp_e3e66468-1ea7-9496-86f4-d80f6f5b3a20",
+      "resp_f8461b7e-84f7-9a2f-9a10-b50aecc67bb0"
+    ]
+  }
+]

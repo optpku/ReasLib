@@ -1,6 +1,19 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Convex.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Logic.Basic
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -144,5 +157,7 @@ abbrev StronglyConvex (C : Set E) : Prop :=
   ∃ σ : ℝ, StronglyConvexWith C σ
 
 end Set
+
+end
 
 end

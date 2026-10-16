@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Data.Real.Sqrt
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -24,11 +30,11 @@ The boundary extensions below are only internal bookkeeping for those site formu
 derived API records the explicit textbook interior/boundary expansions used downstream by
 Definitions 12.21 and 12.22. -/
 
-private def rightBoundaryExtension
+def rightBoundaryExtension
     (x : Mmn) (i : Fin rows) (j : Fin cols) : ℝ :=
   if h : j.1 + 1 < cols then x i ⟨j.1 + 1, h⟩ else x i j
 
-private def downBoundaryExtension
+def downBoundaryExtension
     (x : Mmn) (i : Fin rows) (j : Fin cols) : ℝ :=
   if h : i.1 + 1 < rows then x ⟨i.1 + 1, h⟩ j else x i j
 

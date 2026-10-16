@@ -1,0 +1,162 @@
+{
+  "updated_at": "2026-10-16T17:21:28.296257+00:00",
+  "batch": "full-books-batch-010",
+  "roles": {
+    "a": {
+      "sessions": 21,
+      "completed_sessions": 21,
+      "elapsed_seconds": 2726.2709996700287,
+      "tool_seconds": 365.306001663208,
+      "model_transport_client_wait_seconds": 2360.9649980068207,
+      "tool_calls": {
+        "exec_command": 319,
+        "write_stdin": 3
+      },
+      "tool_symptoms": {
+        "tool_nonzero_exit": 9,
+        "lean_error": 13,
+        "missing_dependency": 8
+      },
+      "review_verdicts": {},
+      "blocking_finding_codes": {},
+      "planner_contract_error_codes": {},
+      "modes": {
+        "implement": {
+          "calls": 21,
+          "elapsed_seconds": 2726.2709996700287,
+          "tool_seconds": 365.306001663208,
+          "verdicts": {}
+        }
+      }
+    },
+    "p": {
+      "sessions": 44,
+      "completed_sessions": 44,
+      "elapsed_seconds": 23199.699999809265,
+      "tool_seconds": 1525.5210020542145,
+      "model_transport_client_wait_seconds": 21674.17899775505,
+      "tool_calls": {
+        "exec_command": 1121,
+        "lean_diagnostic_messages": 7,
+        "lean_run_code": 17,
+        "lean_file_outline": 4,
+        "write_stdin": 13,
+        "lean_loogle": 6,
+        "lean_leansearch": 10,
+        "lean_leanfinder": 1,
+        "lean_local_search": 8,
+        "lean_hover_info": 3
+      },
+      "tool_symptoms": {
+        "lean_error": 37,
+        "missing_dependency": 16,
+        "tool_nonzero_exit": 36
+      },
+      "review_verdicts": {
+        "APPROVED": 17,
+        "PLAN": 16,
+        "REVISE": 11
+      },
+      "blocking_finding_codes": {
+        "module-layout": 10,
+        "integration_quality_gate_failed": 2,
+        "import-layer": 6
+      },
+      "planner_contract_error_codes": {
+        "json_object_prefix_required": 5,
+        "unknown_schema_fields": 2
+      },
+      "modes": {
+        "initial_plan": {
+          "calls": 19,
+          "elapsed_seconds": 17780.227999210358,
+          "tool_seconds": 1183.82200217247,
+          "verdicts": {
+            "PLAN": 16,
+            "APPROVED": 3
+          }
+        },
+        "post_change_audit": {
+          "calls": 25,
+          "elapsed_seconds": 5419.4720005989075,
+          "tool_seconds": 341.6989998817444,
+          "verdicts": {
+            "APPROVED": 14,
+            "REVISE": 11
+          }
+        }
+      }
+    }
+  },
+  "agent_p_calls_per_item": {
+    "F-c470a12953fc8ff335f43d38": {
+      "post_change_audit": 2,
+      "initial_plan": 2
+    },
+    "F-edbfbb29df5a5977263b23fa": {
+      "post_change_audit": 4,
+      "initial_plan": 1
+    },
+    "F-c837ce639e72e77c5c7636a8": {
+      "post_change_audit": 4,
+      "initial_plan": 2
+    },
+    "F-48d88b823ff7cc446540ea6b": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-bf3da1df6a46201e3dbfbf3e": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-bdf30172bded1ddb1e5b6714": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-52b7fe09b132a75ce1792440": {
+      "post_change_audit": 4,
+      "initial_plan": 1
+    },
+    "F-4a547b0da3e4df9afc46b377": {
+      "initial_plan": 2,
+      "post_change_audit": 2
+    },
+    "F-868dfe6f28243f1fede05568": {
+      "initial_plan": 2
+    },
+    "F-b74cbf1ceeb88a2ef2c08c93": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-5aadd5730313563982a28099": {
+      "initial_plan": 1
+    },
+    "F-a640f0eaf88f0b5db0099723": {
+      "post_change_audit": 2,
+      "initial_plan": 4
+    }
+  },
+  "repeated_initial_plan_calls": 7,
+  "repeated_post_change_audit_calls": 15,
+  "accepted_native_metrics": {
+    "accepted_items": 12,
+    "provider_retries": 0,
+    "infrastructure_retries": 0,
+    "compile_gate_seconds": 88.51015073247254,
+    "lock_wait_seconds": 0.03273686394095421,
+    "role_seconds": {
+      "P": 24585.304605034646,
+      "A": 3216.4453349551186,
+      "B": 0
+    },
+    "scope": "Accepted results only; does not count historical failed attempts as accepted."
+  },
+  "measurement": "Union of tool call-to-output intervals through the last recorded event; remainder includes model, network and client overhead, not pure reasoning. Unlogged live tails are excluded. Review codes are reviewer claims, not independently proven defects. Parallel worker seconds are not wall-clock seconds.",
+  "agent_p_native_time_attribution": {
+    "native_role_seconds": 24585.304605034646,
+    "recorded_model_transport_client_wait_seconds": 21674.17899775505,
+    "recorded_tool_seconds": 1525.5210020542145,
+    "unattributed_startup_shutdown_or_unmatched_seconds": 1385.6046052253805,
+    "scope": "Native accepted-role total versus recorded sessions; overlap from historical failed attempts may prevent a complete partition."
+  }
+}

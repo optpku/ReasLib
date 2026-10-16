@@ -1,0 +1,107 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+  "source_sha256": "f89da96a66e1ca605b16ab01b93935ab6599ce41fa41136c1c6e7ee9aa90fb3c",
+  "units": [
+    {
+      "item_key": "C-e64ba6850d88e5bbff3aa38a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+      "chapter": "Chap01",
+      "source_name": "Matrix.qNorm",
+      "kind": "abbrev",
+      "line": 16,
+      "original_header": "abbrev qNorm (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) : ℝ",
+      "natural_language_context": "The source-facing `Q`-norm on `ℝ^n` induced by the canonical owner\n`Matrix.toNormedAddCommGroup`.",
+      "source_sha256": "f89da96a66e1ca605b16ab01b93935ab6599ce41fa41136c1c6e7ee9aa90fb3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17"
+      ]
+    },
+    {
+      "item_key": "C-7b65de81e21f8ec852f11cdb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+      "chapter": "Chap01",
+      "source_name": "euclideanSpace_norm_eq_sqrt_sum_sq",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem euclideanSpace_norm_eq_sqrt_sum_sq (x : EuclideanSpace ℝ (Fin n)) :\n    ‖x‖ = √(∑ i, x i ^ (2 : ℕ))",
+      "natural_language_context": "The Euclidean norm on `ℝ^n` is the square root of the sum of the coordinate squares.",
+      "source_sha256": "f89da96a66e1ca605b16ab01b93935ab6599ce41fa41136c1c6e7ee9aa90fb3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "Matrix.qNorm"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "euclideanSpace_norm_eq_sqrt_sum_sq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "norm_eq_sqrt_dotProduct_mulVec_of_posDef"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "qNorm_sq_eq_dotProduct_mulVec_self",
+          "owner_file": null,
+          "source_name": "qNorm_sq_eq_qInner_self"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17"
+      ]
+    },
+    {
+      "item_key": "C-d7b8f204d009c34314178b2a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+      "chapter": "Chap01",
+      "source_name": "norm_eq_sqrt_dotProduct_mulVec_of_posDef",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem norm_eq_sqrt_dotProduct_mulVec_of_posDef (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)\n    (x : Fin n → ℝ) :\n    let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ)",
+      "natural_language_context": "If `ℝ^n` is endowed with the `Q`-inner product associated to a positive definite matrix `Q`,\nthen the induced Euclidean norm is the `Q`-norm `√(xᵀ Q x)`.",
+      "source_sha256": "f89da96a66e1ca605b16ab01b93935ab6599ce41fa41136c1c6e7ee9aa90fb3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17"
+      ]
+    },
+    {
+      "item_key": "C-7fc57ddf4d2012958a34ee00",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+      "chapter": "Chap01",
+      "source_name": "qNorm_sq_eq_qInner_self",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "theorem qNorm_sq_eq_qInner_self (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) :\n    Q.qNorm hQ x ^ (2 : ℕ) = Q.qInner hQ x x",
+      "natural_language_context": "In the `Q`-geometry, the squared `Q`-norm is the `Q`-inner self-pairing.",
+      "source_sha256": "f89da96a66e1ca605b16ab01b93935ab6599ce41fa41136c1c6e7ee9aa90fb3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+  "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+  "units": [
+    {
+      "item_key": "C-bd570d717b32b331715c3a88",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+      "chapter": "Chap13",
+      "source_name": "IsStrictVertexSublevelInitialPoint",
+      "kind": "class",
+      "line": 30,
+      "original_header": "class IsStrictVertexSublevelInitialPoint\n    (f_q : E → ℝ) (a : Fin l → E) (x0 : E)\n    (v0 : stdSimplex ℝ (Fin l)) : Prop where\n  objective_lt_vertex (i : Fin l) : f_q x0 < f_q (a i)\n  eq_weighted_sum : x0 = ∑ i, v0 i • a i\n  weights_mem_positiveOrthant : (v0 : Fin l → ℝ) ∈ positiveOrthant l\n\n/-- A strict-vertex-sublevel initial point has strictly positive simplex coordinates. -/",
+      "natural_language_context": "Assumption 13.18: the starting point `x0 = x⁰` has quadratic objective value strictly below\nevery vertex value `f_q(a_i)`, where `Ω = conv{a₁, …, a_l}`, and `x0` is the barycentric\ncombination of the vertices `a_i` with strictly positive simplex weights `v0 = v⁰`.",
+      "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e71fd23fd5e2ae5061da33b4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+      "chapter": "Chap13",
+      "source_name": "IsStrictVertexSublevelInitialPoint.weight_pos",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem IsStrictVertexSublevelInitialPoint.weight_pos\n    {f_q : E → ℝ} {a : Fin l → E} {x0 : E} {v0 : stdSimplex ℝ (Fin l)}\n    (h : IsStrictVertexSublevelInitialPoint f_q a x0 v0) (i : Fin l) :\n    0 < v0 i",
+      "natural_language_context": "A strict-vertex-sublevel initial point has strictly positive simplex coordinates.",
+      "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7c06334e829e9c1a94ce088a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+      "chapter": "Chap13",
+      "source_name": "weighted_sum_mem_convexHull_range",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "lemma weighted_sum_mem_convexHull_range\n    (w : Fin l → ℝ) {x : E}\n    (hw_nonneg : ∀ i, 0 ≤ w i)\n    (hw_sum : ∑ i, w i = 1)\n    (hx : x = ∑ i, w i • a i) :\n    x ∈ convexHull ℝ (Set.range a)",
+      "natural_language_context": "Helper for Assumption 13.18: a finite barycentric sum with nonnegative weights summing to `1`\nbelongs to the convex hull of the corresponding vertex family.",
+      "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ca89d761cabf0a37d6e99582",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+      "chapter": "Chap13",
+      "source_name": "IsStrictVertexSublevelInitialPoint.mem_feasible_set",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "theorem IsStrictVertexSublevelInitialPoint.mem_feasible_set\n    (h : IsStrictVertexSublevelInitialPoint f_q a x0 v0) :\n    x0 ∈ Ω",
+      "natural_language_context": "A starting point satisfying the strict-vertex-sublevel assumption belongs to the feasible\npolytope `Ω = conv{a₁, …, a_l}`.",
+      "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fbb4e4f0cb807297abe9ccef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_18.lean",
+      "chapter": "Chap13",
+      "source_name": "IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set",
+      "kind": "theorem",
+      "line": 107,
+      "original_header": "theorem IsStrictVertexSublevelInitialPoint.mem_interior_feasible_set\n    (h : IsStrictVertexSublevelInitialPoint f_q a x0 v0)\n    (hΩ : (interior Ω).Nonempty) :\n    x0 ∈ interior Ω",
+      "natural_language_context": "In the standard finite-dimensional normed real setting, a strictly positive barycentric\nstarting point lies in `interior Ω` whenever `Ω` has nonempty interior.",
+      "source_sha256": "160ac6f58280a7c5980ab5d30a95cdd6496f8c5b7207c928e7aa7ec59a502e60",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22",
+        "Mathlib"
+      ]
+    }
+  ]
+}

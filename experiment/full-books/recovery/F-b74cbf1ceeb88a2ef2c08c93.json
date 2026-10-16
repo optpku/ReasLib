@@ -1,0 +1,89 @@
+{
+  "item_key": "F-b74cbf1ceeb88a2ef2c08c93",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_22.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Set.StrongConvex",
+      "certificate": "Set.recovered_0",
+      "public_reference": "_root_.Set.StrongConvex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Set.strong_convex_radius_nonneg",
+      "certificate": "Set.recovered_1",
+      "public_reference": "_root_.Set.strong_convex_radius_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.strong_convex_radius_mono",
+      "certificate": "Set.recovered_2",
+      "public_reference": "_root_.Set.strong_convex_radius_mono",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.StrongConvex.mono",
+      "certificate": "Set.StrongConvex.recovered_3",
+      "public_reference": "_root_.Set.StrongConvex.mono",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.StronglyConvexWith",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "Set.instFactStrongConvexOfStronglyConvexWith",
+      "certificate": "Set.recovered_5",
+      "public_reference": "_root_.Set.instFactStrongConvexOfStronglyConvexWith",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Set.StronglyConvexWith.segment_closedBall_subset",
+      "certificate": "Set.StronglyConvexWith.recovered_6",
+      "public_reference": "_root_.Set.StronglyConvexWith.segment_closedBall_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.StrongConvex.convex",
+      "certificate": "Set.StrongConvex.recovered_7",
+      "public_reference": "_root_.Set.StrongConvex.convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.StronglyConvexWith.convex",
+      "certificate": "Set.StronglyConvexWith.recovered_8",
+      "public_reference": "_root_.Set.StronglyConvexWith.convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Set.strongConvex_univ",
+      "certificate": "Set.recovered_9",
+      "public_reference": "_root_.Set.strongConvex_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "Set.StronglyConvex",
+      "certificate": "Set.recovered_11",
+      "public_reference": "_root_.Set.StronglyConvex",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1cd92d28718123ac31212ba42951c6246ea8928b46b466482d09855b58aa7bd3",
+  "source_target_sha256": "04db8195c14649d599a2d09cf80dfc75693a6e1221ce0c8dc89973750a13a681"
+}

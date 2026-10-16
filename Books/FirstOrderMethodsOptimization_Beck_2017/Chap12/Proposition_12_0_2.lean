@@ -1,4 +1,7 @@
-import Mathlib
+module
+
+public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+public import Mathlib.Analysis.PSeries
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -6,9 +9,7 @@ import Mathlib
 while the core owner abstraction is the mathlib `p`-series theorem
 `Real.summable_one_div_nat_pow`, stated on `n : ℕ` starting at `0`. The proposition is the
 canonical shift-by-one specialization of that owner. -/
-#check summable_nat_add_iff
-#check Real.summable_one_div_nat_pow
-
+@[expose] public section
 /-- Proposition 12.0.2: the series `∑_{n=1}^{\infty} 1 / n^2` converges. -/
 theorem one_div_nat_sq_summable_from_one :
     Summable (fun n : ℕ ↦ 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ)) := by
@@ -20,3 +21,5 @@ theorem one_div_nat_sq_summable_from_one :
   -- Shifting the summation index from `0` to `1` matches the textbook series.
   simpa [Nat.cast_add, add_assoc, add_comm, add_left_comm] using
     (summable_nat_add_iff 1).2 hsummable
+
+end

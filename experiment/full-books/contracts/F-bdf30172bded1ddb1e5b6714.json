@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_24.lean",
+  "source_sha256": "71c82942e51da7e08a64c00de11666460db5d61548f1a4f4a1cdc888fa343a46",
+  "units": [
+    {
+      "item_key": "C-97be972f5690f7f812272e94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_24.lean",
+      "chapter": "Chap12",
+      "source_name": "centered_pairwise_difference_norm_eq",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "@[simp] theorem centered_pairwise_difference_norm_eq (x y z : ℝ) :\n    ‖toLp 2 (x - y, x - z)‖ =\n      Real.sqrt ((x - y) ^ (2 : ℕ) + (x - z) ^ (2 : ℕ))",
+      "natural_language_context": "Expanding the canonical `L²` norm of the difference pair gives the formula\n`√((x - y)^2 + (x - z)^2)`.",
+      "source_sha256": "71c82942e51da7e08a64c00de11666460db5d61548f1a4f4a1cdc888fa343a46",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "item_key": "F-bdf30172bded1ddb1e5b6714",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_24.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "centered_pairwise_difference_norm_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.centered_pairwise_difference_norm_eq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d968b66baf6f55c77353d463846c8ff9414a777edef91820c2227829b3c1fc93",
+  "source_target_sha256": "a5f2695eb3d047f671ee710ede0f8015b4fbcc7c11be630c058b0e0ee418eb8c"
+}

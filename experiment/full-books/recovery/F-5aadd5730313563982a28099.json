@@ -1,0 +1,45 @@
+{
+  "item_key": "F-5aadd5730313563982a28099",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.qNorm",
+      "certificate": "Matrix.recovered_0",
+      "public_reference": "_root_.Matrix.qNorm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "euclideanSpace_norm_eq_sqrt_sum_sq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.euclideanSpace_norm_eq_sqrt_sum_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_eq_sqrt_dotProduct_mulVec_of_posDef",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.norm_eq_sqrt_dotProduct_mulVec_of_posDef",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qNorm_sq_eq_qInner_self",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.qNorm_sq_eq_dotProduct_mulVec_self",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d3828429b5a97f73be01f7775760f23fa3950bf42a7879adc75c9a83d9b187d8",
+  "source_target_sha256": "79356c98d16f896a5cc92df5204182667505a5fc9570a1fe06d65ea3b8e2c065"
+}

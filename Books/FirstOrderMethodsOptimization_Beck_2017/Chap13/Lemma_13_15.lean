@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.PSeries
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -18,7 +23,7 @@ kept only as a thin bridge theorem below. -/
 
 /-- Helper for Lemma 13.15: if the good-index set is not infinite, then beyond some positive index
 every square tail is strictly below the claimed lower bound. -/
-lemma eventually_tail_sq_lt_of_not_infinite
+public lemma eventually_tail_sq_lt_of_not_infinite
     {a : ℕ → ℝ} {ε : ℝ}
     (hfinite :
       ¬ Set.Infinite
@@ -56,12 +61,12 @@ lemma eventually_tail_sq_lt_of_not_infinite
     exact lt_of_not_ge hnotge
 
 /-- Helper for Lemma 13.15: every shifted square term is nonnegative. -/
-lemma shifted_sq_nonneg {a : ℕ → ℝ} (k n : ℕ) : 0 ≤ (a (n + k)) ^ 2 :=
+public lemma shifted_sq_nonneg {a : ℕ → ℝ} (k n : ℕ) : 0 ≤ (a (n + k)) ^ 2 :=
   sq_nonneg _
 
 /-- Helper for Lemma 13.15: a strict `ENNReal` tail estimate yields the corresponding strict real
 bound on the square tail. -/
-lemma real_tail_sq_lt_of_ennreal_tail_sq_lt
+public lemma real_tail_sq_lt_of_ennreal_tail_sq_lt
     {a : ℕ → ℝ} {k : ℕ} {r : ℝ}
     (_hr : 0 ≤ r)
     (htail : ∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2) < ENNReal.ofReal r) :
@@ -87,7 +92,7 @@ lemma real_tail_sq_lt_of_ennreal_tail_sq_lt
 
 /-- Helper for Lemma 13.15: a strict `ENNReal` square-tail bound forces the shifted square series
 to be summable in `ℝ`. -/
-lemma summable_shifted_sq_of_ennreal_tail_lt
+public lemma summable_shifted_sq_of_ennreal_tail_lt
     {a : ℕ → ℝ} {k : ℕ} {r : ℝ}
     (htail : ∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2) < ENNReal.ofReal r) :
     Summable (fun n ↦ (a (n + k)) ^ 2) := by
@@ -101,7 +106,7 @@ lemma summable_shifted_sq_of_ennreal_tail_lt
 
 /-- Helper for Lemma 13.15: the finite sum of `k^δ` over `Ico K (n + 1)` dominates the matching
 integral lower bound. -/
-lemma rpow_sum_Ico_lower_bound
+public lemma rpow_sum_Ico_lower_bound
     {δ : ℝ} (hδ : 0 < δ) {K n : ℕ} (hKn : K ≤ n) :
     (((n : ℝ) ^ (1 + δ) - (K : ℝ) ^ (1 + δ)) / (1 + δ)) ≤
       Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := by
@@ -184,7 +189,7 @@ lemma rpow_sum_Ico_lower_bound
 
 /-- Helper for Lemma 13.15: after commuting the finite double sum, the source integral lower bound
 gives the pointwise weight estimate needed for each square term. -/
-lemma weighted_square_interval_lower_bound
+public lemma weighted_square_interval_lower_bound
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K m : ℕ} (_hm : K ≤ m) :
     Finset.sum (Finset.Ico K (m + 1))
       (fun n ↦
@@ -203,7 +208,7 @@ lemma weighted_square_interval_lower_bound
 
 /-- Helper for Lemma 13.15: the commuted source double sum controls the weighted square partial sum
 up to the single `K^(1+δ)` correction term. -/
-lemma weighted_square_partial_sum_le_double_sum_add_correction
+public lemma weighted_square_partial_sum_le_double_sum_add_correction
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K m : ℕ} (hm : K ≤ m) :
     Finset.sum (Finset.Ico K (m + 1)) (fun n ↦ (n : ℝ) ^ (1 + δ) * (a n) ^ 2) ≤
       (1 + δ) *
@@ -278,7 +283,7 @@ lemma weighted_square_partial_sum_le_double_sum_add_correction
 
 /-- Helper for Lemma 13.15: the finite source double sum is dominated by the inverse-power block
 coming from the eventual square-tail estimate. -/
-lemma double_sum_upper_bound_of_ennreal_tail_decay
+public lemma double_sum_upper_bound_of_ennreal_tail_decay
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K : ℕ} (hK : 1 ≤ K)
     (hTail :
       ∀ k ≥ K,
@@ -326,7 +331,7 @@ lemma double_sum_upper_bound_of_ennreal_tail_decay
 
 /-- Helper for Lemma 13.15: the separate correction block at the left endpoint `K` is uniformly
 bounded by the single tail estimate at `k = K`. -/
-lemma square_tail_correction_bound_at_K
+public lemma square_tail_correction_bound_at_K
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K : ℕ} (hK : 1 ≤ K)
     (hTail :
       ∀ k ≥ K,
@@ -370,7 +375,7 @@ lemma square_tail_correction_bound_at_K
 
 /-- Helper for Lemma 13.15: the textbook double-sum argument gives a uniform bound on the weighted
 square partial sums once the `ENNReal` square tails decay faster than `k ^ (-(1 + 2 δ))`. -/
-lemma weighted_square_partial_sums_bounded_of_ennreal_tail_decay
+public lemma weighted_square_partial_sums_bounded_of_ennreal_tail_decay
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K : ℕ} (hK : 1 ≤ K)
     (hTail :
       ∀ k ≥ K,
@@ -467,7 +472,7 @@ lemma weighted_square_partial_sums_bounded_of_ennreal_tail_decay
 
 /-- Helper for Lemma 13.15: the finite shifted Cauchy-Schwarz inequality used in the source
 closing step. -/
-lemma shifted_finite_cauchy_schwarz_abs_bound
+public lemma shifted_finite_cauchy_schwarz_abs_bound
     {a : ℕ → ℝ} {δ : ℝ} (m : ℕ) :
     Finset.sum (Finset.range m) (fun i ↦ |a (i + 1)|) ≤
       Real.sqrt
@@ -534,7 +539,7 @@ lemma shifted_finite_cauchy_schwarz_abs_bound
 
 /-- Helper for Lemma 13.15: summability of the weighted square series implies absolute
 summability via the finite Cauchy-Schwarz argument from the source proof. -/
-lemma summable_abs_of_summable_weighted_sq
+public lemma summable_abs_of_summable_weighted_sq
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hWeighted : Summable (fun n : ℕ ↦ (n : ℝ) ^ (1 + δ) * (a n) ^ 2)) :
     Summable (fun n ↦ |a n|) := by
@@ -594,7 +599,7 @@ lemma summable_abs_of_summable_weighted_sq
 
 /-- Helper for Lemma 13.15: the textbook weighted double-sum argument turns eventual decay of the
 square tails into summability of `∑ |a n|`. -/
-lemma summable_abs_of_eventually_sq_tail_decay
+public lemma summable_abs_of_eventually_sq_tail_decay
     {a : ℕ → ℝ} {δ : ℝ} (hδ : 0 < δ) {K : ℕ} (hK : 1 ≤ K)
     (hTail :
       ∀ k ≥ K,
@@ -638,7 +643,7 @@ The tail of squares is expressed via the canonical nonnegative `ENNReal` series.
 -- the convergence of `∑ n ^ (1 + ε) * a n^2`. Reindex the double sum of weighted square tails,
 -- bound the inner weights below by an integral, and conclude that `∑ |a n|` is summable, a
 -- contradiction.
-theorem tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs
+public theorem tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs
     {a : ℕ → ℝ} (ha : ¬ Summable (fun n ↦ |a n|)) {ε : ℝ} (hε : 0 < ε) :
     Set.Infinite
       {k : ℕ |
@@ -666,7 +671,7 @@ theorem tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs
   exact ha hSummableAbs
 
 /-- Bridge/view: the square-tail lower bound from Lemma 13.15 holds frequently along `atTop`. -/
-theorem tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs
+public theorem tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs
     {a : ℕ → ℝ} (ha : ¬ Summable (fun n ↦ |a n|)) {ε : ℝ} (hε : 0 < ε) :
     ∃ᶠ k : ℕ in Filter.atTop,
       0 < k ∧

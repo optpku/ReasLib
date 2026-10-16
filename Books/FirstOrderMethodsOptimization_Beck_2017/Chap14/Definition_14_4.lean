@@ -1,8 +1,13 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Analysis.Normed.Module.Convex
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.LinearAlgebra.Prod
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
-section
+@[expose] public section
 
 /- Definition 14.4 is `source-facing`: the textbook introduces a specific two-variable convex
 objective by an explicit formula. Domain sampling in the local convex-analysis API points to the

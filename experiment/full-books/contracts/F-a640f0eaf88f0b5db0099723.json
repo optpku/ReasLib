@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_0_2.lean",
+  "source_sha256": "86c4fd43459b7f489021ddc46840ae7d7d0e24862503e3b0e6b047199c4f11d7",
+  "units": [
+    {
+      "item_key": "C-3bbf148079a90d559efcdcce",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_0_2.lean",
+      "chapter": "Chap12",
+      "source_name": "one_div_nat_sq_summable_from_one",
+      "kind": "theorem",
+      "line": 13,
+      "original_header": "theorem one_div_nat_sq_summable_from_one :\n    Summable (fun n : ℕ ↦ 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ))",
+      "natural_language_context": "Proposition 12.0.2: the series `∑_{n=1}^{\\infty} 1 / n^2` converges.",
+      "source_sha256": "86c4fd43459b7f489021ddc46840ae7d7d0e24862503e3b0e6b047199c4f11d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

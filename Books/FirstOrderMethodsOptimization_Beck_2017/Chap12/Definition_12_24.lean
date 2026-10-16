@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Normed.Lp.ProdLp
+public import Mathlib.Analysis.Normed.Group.Real
+public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.Data.Real.Sqrt
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

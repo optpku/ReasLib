@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 open Matrix
 
@@ -22,7 +28,7 @@ then identify the convex hull of the simplex vertices with `stdSimplex ℝ (Fin 
 -/
 /-- The convex hull of the columns of `A` is the image of the standard simplex `Δ_l` under the
 linear map `v ↦ A *ᵥ v`. -/
-theorem convexHull_columns_eq_image_stdSimplex
+public theorem convexHull_columns_eq_image_stdSimplex
     (A : Matrix (Fin n) (Fin l) ℝ) :
     convexHull ℝ (Set.range A.col) = A.mulVecLin '' stdSimplex ℝ (Fin l) := by
   calc
@@ -48,7 +54,7 @@ theorem convexHull_columns_eq_image_stdSimplex
 `v : Δ_l = stdSimplex ℝ (Fin l)` such that `x = A *ᵥ v`. Equivalently, the quadratic problem over
 the convex hull of the columns can be rewritten as the constrained problem with variables `(x, v)`,
 constraint `x = A v`, and `v ∈ Δ_l`. -/
-theorem mem_convexHull_columns_iff_exists_stdSimplex
+public theorem mem_convexHull_columns_iff_exists_stdSimplex
     {A : Matrix (Fin n) (Fin l) ℝ} {x : Fin n → ℝ} :
     x ∈ convexHull ℝ (Set.range A.col) ↔
       ∃ v : stdSimplex ℝ (Fin l), x = A *ᵥ (v : Fin l → ℝ) := by
@@ -58,5 +64,7 @@ theorem mem_convexHull_columns_iff_exists_stdSimplex
     exact ⟨⟨v, hv⟩, rfl⟩
   · rintro ⟨v, rfl⟩
     exact ⟨(v : Fin l → ℝ), v.2, rfl⟩
+
+end
 
 end
