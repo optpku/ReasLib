@@ -1,7 +1,10 @@
-import Mathlib
+module
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.Data.NNReal.Defs
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+@[expose] public section
 open scoped BigOperators
 
 universe u

@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+  "source_sha256": "346e555217d3a0ce022990c961b7dd532ea36f2cf6bb48ff665e21d1f8d4eeb3",
+  "units": [
+    {
+      "item_key": "C-c7fec555b5ae14d71913b828",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "inequality_constrained_primal_feasible_set",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def inequality_constrained_primal_feasible_set\n    (X : Set E) (g : E → Fin m → ℝ) : Set E",
+      "natural_language_context": "Definition 8.17: the feasible set of the problem `min f(x)` subject to `g(x) ≤ 0` and\n`x ∈ X` consists of the points of `X` satisfying every coordinatewise inequality constraint\n`g x i ≤ 0`.",
+      "source_sha256": "346e555217d3a0ce022990c961b7dd532ea36f2cf6bb48ff665e21d1f8d4eeb3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f710259a54e5ca0a870d868",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_inequality_constrained_primal_feasible_set",
+      "kind": "theorem",
+      "line": 28,
+      "original_header": "@[simp] theorem mem_inequality_constrained_primal_feasible_set\n    {X : Set E} {g : E → Fin m → ℝ} {x : E} :\n    x ∈ inequality_constrained_primal_feasible_set X g ↔\n      x ∈ X ∧ ∀ i : Fin m, g x i ≤ 0",
+      "natural_language_context": "Helper for Definition 8.17: membership in\n`inequality_constrained_primal_feasible_set X g` means belonging to `X` and satisfying all\ninequalities `g x i ≤ 0`.",
+      "source_sha256": "346e555217d3a0ce022990c961b7dd532ea36f2cf6bb48ff665e21d1f8d4eeb3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8c2daf35c62abb345ea7982",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "isMinOn_inequality_constrained_primal_feasible_set_iff",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem isMinOn_inequality_constrained_primal_feasible_set_iff\n    {f : E → α} {X : Set E} {g : E → Fin m → ℝ} {x : E} :\n    x ∈ inequality_constrained_primal_feasible_set X g ∧\n      IsMinOn f (inequality_constrained_primal_feasible_set X g) x ↔\n      x ∈ X ∧\n        (∀ i : Fin m, g x i ≤ 0) ∧\n        ∀ y, y ∈ X → (∀ i : Fin m, g y i ≤ 0) → f x ≤ f y",
+      "natural_language_context": "Helper for Definition 8.17: a feasible point `x` minimizes `f` on\n`inequality_constrained_primal_feasible_set X g` exactly when `x` satisfies the inequality\nconstraints and beats every other feasible comparison point.",
+      "source_sha256": "346e555217d3a0ce022990c961b7dd532ea36f2cf6bb48ff665e21d1f8d4eeb3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

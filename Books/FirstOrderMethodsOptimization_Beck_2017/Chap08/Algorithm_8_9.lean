@@ -1,4 +1,9 @@
-import Mathlib
+module
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.Algebra.Order.Group.PosPart
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

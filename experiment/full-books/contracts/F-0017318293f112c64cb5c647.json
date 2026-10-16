@@ -1,0 +1,233 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+  "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+  "units": [
+    {
+      "item_key": "C-7652a1e4b0f187f85fe7d0bf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "shifted_coefficients_norm_le_of_subradius",
+      "kind": "theorem",
+      "line": 15,
+      "original_header": "theorem shifted_coefficients_norm_le_of_subradius\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (d : ℕ → ℝ)\n    (hdSummable :\n      ∀ m : ℕ,\n        Summable\n          (fun n : ℕ =>\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)))\n    (hd :\n      ∀ m : ℕ,\n        d m =\n          ∑' n : ℕ,\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m))\n    (ε : ℝ) (hε0 : 0 < ε) (hεs : ε < s) :\n    ∃ C : ℝ, 0 < C ∧ ∀ m : ℕ, |d m| ≤ C * ((s - ε)⁻¹) ^ m",
+      "natural_language_context": "Proposition 4.2.13: assume the hypotheses and notation of the shifted\npower-series setup centered at `a`, and let\n`d m = ∑' n, ((n+m)!/(m!n!)) * (b-a)^n * c (n+m)`, with this defining series\nconvergent for each `m`.\nThen for every `ε` with `0 < ε < s`, there exists `C > 0` such that\n`|d m| ≤ C * (s - ε)^{-m}` for all integers `m ≥ 0` (encoded as `m : ℕ`).",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "shifted_coefficients_norm_le_of_subradius"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f51c8217f439f3a647b0542f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_exists_subradius_gap_at_point",
+      "kind": "lemma",
+      "line": 204,
+      "original_header": "lemma helperForProposition_4_2_14_exists_subradius_gap_at_point\n    {b s x : ℝ} (hs : 0 < s)\n    (hx : x ∈ Set.Ioo (b - s) (b + s)) :\n    ∃ ε : ℝ, 0 < ε ∧ ε < s ∧ |x - b| < s - ε",
+      "natural_language_context": "Helper for Proposition 4.2.14: for a point in `(b-s, b+s)`, one can choose\n`ε` with `0 < ε < s` and still keep a strict gap `|x-b| < s-ε`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-77906349f31b6e7c51a14b6b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_absSummable_shifted_series_at_point",
+      "kind": "lemma",
+      "line": 220,
+      "original_header": "lemma helperForProposition_4_2_14_absSummable_shifted_series_at_point\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (d : ℕ → ℝ)\n    (hdSummable :\n      ∀ m : ℕ,\n        Summable\n          (fun n : ℕ =>\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)))\n    (hd :\n      ∀ m : ℕ,\n        d m =\n          ∑' n : ℕ,\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)) :\n    ∀ x (hx : x ∈ Set.Ioo (b - s) (b + s)),\n      Summable (fun m : ℕ => |d m * (x - b) ^ m|)",
+      "natural_language_context": "Helper for Proposition 4.2.14: the shifted series is absolutely summable at\nevery point of `(b-s, b+s)`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c4c7ff2d8984bf8ee340d2ca",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_expand_original_series_termwise",
+      "kind": "lemma",
+      "line": 296,
+      "original_header": "lemma helperForProposition_4_2_14_expand_original_series_termwise\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (x : ℝ) (hx : x ∈ Set.Ioo (b - s) (b + s)) :\n    f ⟨x, hI (hsub hx)⟩ =\n      ∑' n : ℕ,\n        Finset.sum (Finset.range (n + 1)) (fun m =>\n          ((Nat.factorial n : ℝ) /\n                ((Nat.factorial m : ℝ) * (Nat.factorial (n - m) : ℝ))) *\n              (b - (a : ℝ)) ^ (n - m) * c n * (x - b) ^ m)",
+      "natural_language_context": "Helper for Proposition 4.2.14: expand the original power series around `a`\nat a point `x ∈ (b-s, b+s)` into a triangular finite sum in powers of\n`(x - b)`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e7afab013f5fb6942e9a08e5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_row_tsum_eq_d_times_shiftedPower",
+      "kind": "lemma",
+      "line": 354,
+      "original_header": "lemma helperForProposition_4_2_14_row_tsum_eq_d_times_shiftedPower\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (d : ℕ → ℝ)\n    (hdSummable :\n      ∀ m : ℕ,\n        Summable\n          (fun n : ℕ =>\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)))\n    (hd :\n      ∀ m : ℕ,\n        d m =\n          ∑' n : ℕ,\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m))\n    (x : ℝ) (m : ℕ) :\n    (∑' n : ℕ,\n        (((Nat.factorial (n + m) : ℝ) /\n              ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n            (b - (a : ℝ)) ^ n * c (n + m)) *\n          (x - b) ^ m) =\n      d m * (x - b) ^ m",
+      "natural_language_context": "Helper for Proposition 4.2.14: each row sum in the triangular rearrangement\nis exactly `d m * (x - b)^m`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d240a62778b9e99c91fe67d9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_triangular_reindex_tsum_via_prod",
+      "kind": "lemma",
+      "line": 407,
+      "original_header": "lemma helperForProposition_4_2_14_triangular_reindex_tsum_via_prod\n    (K : ℕ → ℕ → ℝ)\n    (hK : Summable (fun p : ℕ × ℕ => K p.1 p.2)) :\n    (∑' n : ℕ, Finset.sum (Finset.range (n + 1)) (fun m => K m (n - m))) =\n      ∑' p : ℕ × ℕ, K p.1 p.2",
+      "natural_language_context": "Helper for Proposition 4.2.14: if a kernel on `ℕ × ℕ` is summable, then\nthe triangular range-indexed `tsum` can be rewritten as the corresponding\nproduct-indexed `tsum` via antidiagonal reindexing.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-22ae065c9f068730f056cd0d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_prod_rows_to_shifted_coeff_tsum",
+      "kind": "lemma",
+      "line": 457,
+      "original_header": "lemma helperForProposition_4_2_14_prod_rows_to_shifted_coeff_tsum\n    (K : ℕ → ℕ → ℝ) (d : ℕ → ℝ) (x b : ℝ)\n    (hK : Summable (fun p : ℕ × ℕ => K p.1 p.2))\n    (hRows : ∀ m : ℕ, (∑' n : ℕ, K m n) = d m * (x - b) ^ m) :\n    (∑' p : ℕ × ℕ, K p.1 p.2) = ∑' m : ℕ, d m * (x - b) ^ m",
+      "natural_language_context": "Helper for Proposition 4.2.14: once a product-indexed kernel is summable,\nits `tsum` can be identified with the shifted-coefficient series by evaluating\nrow `tsum`s.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5578aadf054d1185564dd678",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_summable_prod_shifted_kernel_at_point",
+      "kind": "lemma",
+      "line": 474,
+      "original_header": "lemma helperForProposition_4_2_14_summable_prod_shifted_kernel_at_point\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (x : ℝ) (hx : x ∈ Set.Ioo (b - s) (b + s)) :\n    Summable\n      (fun p : ℕ × ℕ =>\n        ((Nat.factorial (p.1 + p.2) : ℝ) /\n              ((Nat.factorial p.1 : ℝ) * (Nat.factorial p.2 : ℝ))) *\n            (b - (a : ℝ)) ^ p.2 * c (p.1 + p.2) * (x - b) ^ p.1)",
+      "natural_language_context": "Helper for Proposition 4.2.14: for fixed `x ∈ (b-s, b+s)`, the product\nkernel\n`(m,k) ↦ ((m+k)!/(m!k!)) * (b-a)^k * c (m+k) * (x-b)^m`\nis summable on `ℕ × ℕ`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-653ef368fcfb0f1e35a2fc7a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "helperForProposition_4_2_14_triangular_tsum_to_shifted_coeff_tsum",
+      "kind": "lemma",
+      "line": 723,
+      "original_header": "lemma helperForProposition_4_2_14_triangular_tsum_to_shifted_coeff_tsum\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (d : ℕ → ℝ)\n    (hdSummable :\n      ∀ m : ℕ,\n        Summable\n          (fun n : ℕ =>\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)))\n    (hd :\n      ∀ m : ℕ,\n        d m =\n          ∑' n : ℕ,\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m))\n    (x : ℝ) (hx : x ∈ Set.Ioo (b - s) (b + s)) :\n    (∑' n : ℕ,\n        Finset.sum (Finset.range (n + 1)) (fun m =>\n          ((Nat.factorial n : ℝ) /\n                ((Nat.factorial m : ℝ) * (Nat.factorial (n - m) : ℝ))) *\n              (b - (a : ℝ)) ^ (n - m) * c n * (x - b) ^ m)) =\n      ∑' m : ℕ, d m * (x - b) ^ m",
+      "natural_language_context": "Helper for Proposition 4.2.14: the triangular expansion obtained from the\noriginal series can be reordered into the shifted coefficient series.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8864f78c9e5993169abeedd1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "shifted_powerSeries_absConvergent_and_eq_on_interval",
+      "kind": "theorem",
+      "line": 804,
+      "original_header": "theorem shifted_powerSeries_absConvergent_and_eq_on_interval\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    (hanalytic : IsRealAnalyticAt E f a)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n)\n    {b s : ℝ} (hs : 0 < s)\n    (hsub : Set.Ioo (b - s) (b + s) ⊆ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r))\n    (d : ℕ → ℝ)\n    (hdSummable :\n      ∀ m : ℕ,\n        Summable\n          (fun n : ℕ =>\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)))\n    (hd :\n      ∀ m : ℕ,\n        d m =\n          ∑' n : ℕ,\n            ((Nat.factorial (n + m) : ℝ) /\n                  ((Nat.factorial m : ℝ) * (Nat.factorial n : ℝ))) *\n                (b - (a : ℝ)) ^ n * c (n + m)) :\n    ∀ x (hx : x ∈ Set.Ioo (b - s) (b + s)),\n      Summable (fun m : ℕ => |d m * (x - b) ^ m|) ∧\n        f ⟨x, hI (hsub hx)⟩ =\n          ∑' m : ℕ, d m * (x - b) ^ m",
+      "natural_language_context": "Proposition 4.2.14: assume the hypotheses and notation of the shifted\npower-series setup (with coefficients `d`). Then for every\n`x ∈ (b-s, b+s)`, the power series `∑' m, d m * (x-b)^m` is absolutely\nconvergent, and one has\n`f(x) = ∑' m, d m * (x-b)^m` on that interval.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fa8d2d78ae1b51dc49f60c56",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+      "chapter": "Chap04",
+      "source_name": "realAnalyticAt_every_point_of_localPowerSeriesInterval",
+      "kind": "theorem",
+      "line": 858,
+      "original_header": "theorem realAnalyticAt_every_point_of_localPowerSeriesInterval\n    {E : Set ℝ} (a : E) (f : E → ℝ)\n    {r : ℝ} (hr : 0 < r) (c : ℕ → ℝ)\n    (hI : Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r) ⊆ E)\n    (hsummable :\n      ∀ x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r),\n        Summable (fun n : ℕ => c n * (x - (a : ℝ)) ^ n))\n    (hpowerSeries :\n      ∀ x (hx : x ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n        f ⟨x, hI hx⟩ = ∑' n : ℕ, c n * (x - (a : ℝ)) ^ n) :\n    ∀ b (hb : b ∈ Set.Ioo ((a : ℝ) - r) ((a : ℝ) + r)),\n      IsRealAnalyticAt E f ⟨b, hI hb⟩",
+      "natural_language_context": "Proposition 4.2.15: assume the hypotheses and notation of the local\npower-series setup centered at `a`. Then `f` is real analytic at every\n`b ∈ (a-r, a+r)`.",
+      "source_sha256": "2cc97ba637c6df7baa3deeac6221f7b9a180bd6ff9e6a8a5ccbc0968c9b30ae3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap04.section02_part3",
+        "Mathlib"
+      ]
+    }
+  ]
+}

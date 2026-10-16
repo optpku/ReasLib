@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+  "source_sha256": "0833fb8f61b2f01b826ebf8613c80bdcff39d1d756849cef370fab9ef8754eee",
+  "units": [
+    {
+      "item_key": "C-793837e65feb67a4c947141b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "is_epsilon_optimal_solution",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def is_epsilon_optimal_solution\n    (f : E → EReal) (C : Set E) (fOpt ε : ℝ) (x : E) : Prop",
+      "natural_language_context": "Definition 8.12: a vector `x` is an `ε`-optimal solution of `min {f(x) : x ∈ C}` when `x`\nlies in `C` and its objective value is at most `fOpt + ε`.",
+      "source_sha256": "0833fb8f61b2f01b826ebf8613c80bdcff39d1d756849cef370fab9ef8754eee",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-08bff8bdda9a992a5dd60467",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "is_epsilon_optimal_solution_def",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "theorem is_epsilon_optimal_solution_def\n    {f : E → EReal} {C : Set E} {fOpt ε : ℝ} {x : E} :\n    is_epsilon_optimal_solution f C fOpt ε x ↔\n      x ∈ C ∩ f ⁻¹' Set.Iic (fOpt + ε : EReal)",
+      "natural_language_context": "Unfolding `is_epsilon_optimal_solution` identifies it with membership in the feasible\n`(fOpt + ε)`-sublevel set.",
+      "source_sha256": "0833fb8f61b2f01b826ebf8613c80bdcff39d1d756849cef370fab9ef8754eee",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-740f76e98aea3110559b22b3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_feasible_sublevel_iff",
+      "kind": "lemma",
+      "line": 36,
+      "original_header": "lemma mem_feasible_sublevel_iff\n    {f : E → EReal} {C : Set E} {fOpt ε : ℝ} {x : E} :\n    x ∈ C ∩ f ⁻¹' Set.Iic (fOpt + ε : EReal) ↔\n      x ∈ C ∧ f x ≤ (fOpt + ε : EReal)",
+      "natural_language_context": "Helper for Definition 8.12: membership in the feasible sublevel set is equivalent to\nfeasibility together with the objective-value bound.",
+      "source_sha256": "0833fb8f61b2f01b826ebf8613c80bdcff39d1d756849cef370fab9ef8754eee",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4710a5a11b331fa61c6a718e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "is_epsilon_optimal_solution_iff",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "@[simp] theorem is_epsilon_optimal_solution_iff\n    {f : E → EReal} {C : Set E} {fOpt ε : ℝ} {x : E} :\n    is_epsilon_optimal_solution f C fOpt ε x ↔ x ∈ C ∧ f x ≤ (fOpt + ε : EReal)",
+      "natural_language_context": "A point is `ε`-optimal exactly when it is feasible and its objective value is at most\n`fOpt + ε`.",
+      "source_sha256": "0833fb8f61b2f01b826ebf8613c80bdcff39d1d756849cef370fab9ef8754eee",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

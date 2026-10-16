@@ -1,6 +1,13 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap07.section05_part2
+module
 
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Order.LiminfLimsup
+public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+public import Mathlib.MeasureTheory.Measure.AEMeasurable
+
+public import Analysis2_Tao_2022.Chap07.section05_part2
+
+@[expose] public section
 
 section Chap07
 section Section05

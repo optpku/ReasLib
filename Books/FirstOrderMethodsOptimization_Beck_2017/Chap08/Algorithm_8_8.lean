@@ -1,4 +1,8 @@
-import Mathlib
+module
+public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

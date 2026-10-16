@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Topology.EMetricSpace.Paracompact
+import Mathlib.Topology.Separation.CompletelyRegular
 import Analysis2_Tao_2022.Chap04.section02_part3
 
 

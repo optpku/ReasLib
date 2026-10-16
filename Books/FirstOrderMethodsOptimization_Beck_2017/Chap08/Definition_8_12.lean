@@ -1,8 +1,13 @@
-import Mathlib
+module
+
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Order.Interval.Set.Defs
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 universe u
+
+@[expose] public section
 
 section
 

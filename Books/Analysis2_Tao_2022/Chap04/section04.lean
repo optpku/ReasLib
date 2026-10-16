@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import Analysis2_Tao_2022.Chap04.section02
 
 section Chap04

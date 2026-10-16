@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+  "source_sha256": "a096da89547c457f6ca497672c8f0cbfebf26070cca01b2874d99818f88a76c7",
+  "units": [
+    {
+      "item_key": "C-3b8912216ce5b7d16795ff85",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "posPart_mem_nonnegative_orthant",
+      "kind": "theorem",
+      "line": 24,
+      "original_header": "theorem posPart_mem_nonnegative_orthant (x : Fin n → ℝ) :\n    x⁺ ∈ Set.Ici (0 : Fin n → ℝ)",
+      "natural_language_context": "The coordinatewise positive part of a real vector lies in the nonnegative orthant.",
+      "source_sha256": "a096da89547c457f6ca497672c8f0cbfebf26070cca01b2874d99818f88a76c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b1884af24466904735f543a7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "nonnegative_affine_feasibility_method",
+      "kind": "def",
+      "line": 33,
+      "original_header": "def nonnegative_affine_feasibility_method\n    (A : Matrix (Fin m) (Fin n) ℝ) [Invertible (A * A.transpose)] (b : Fin m → ℝ)\n    (x0 : Set.Ici (0 : Fin n → ℝ)) : ℕ → Set.Ici (0 : Fin n → ℝ)\n  | 0 => x0\n  | k + 1 =>\n      let xk",
+      "natural_language_context": "Algorithm 8.8: given a real matrix `A` with `A Aᵀ` invertible, a right-hand side `b`, and an\ninitial point `x0 ∈ ℝ^n_+`, Algorithm 1 generates the sequence\n`x^{k+1} = [x^k - Aᵀ (A Aᵀ)⁻¹ (A x^k - b)]_+`, where `[·]_+` is the coordinatewise positive part.",
+      "source_sha256": "a096da89547c457f6ca497672c8f0cbfebf26070cca01b2874d99818f88a76c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8938c2e37601b44010732fe0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "nonnegative_affine_feasibility_method_zero",
+      "kind": "theorem",
+      "line": 53,
+      "original_header": "theorem nonnegative_affine_feasibility_method_zero :\n    x[0] = x0",
+      "natural_language_context": "The nonnegative affine-feasibility sequence starts at the prescribed initial point.",
+      "source_sha256": "a096da89547c457f6ca497672c8f0cbfebf26070cca01b2874d99818f88a76c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85c0b598d5a0a5723bfcf897",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "nonnegative_affine_feasibility_method_succ",
+      "kind": "theorem",
+      "line": 63,
+      "original_header": "theorem nonnegative_affine_feasibility_method_succ (k : ℕ) :\n    (x[k + 1] : Fin n → ℝ) =\n      ((x[k] : Fin n → ℝ) - Aᵀ *ᵥ ((A * Aᵀ)⁻¹ *ᵥ (A *ᵥ (x[k] : Fin n → ℝ) - b)))⁺",
+      "natural_language_context": "One step of the method applies coordinatewise positive part to the affine correction\n`x^k - Aᵀ (A Aᵀ)⁻¹ (A x^k - b)`.",
+      "source_sha256": "a096da89547c457f6ca497672c8f0cbfebf26070cca01b2874d99818f88a76c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

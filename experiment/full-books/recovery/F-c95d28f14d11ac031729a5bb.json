@@ -1,0 +1,32 @@
+{
+  "item_key": "F-c95d28f14d11ac031729a5bb",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_16.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "finite_sum_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.finite_sum_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_sum_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.finite_sum_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_finite_sum_objective_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isMinOn_finite_sum_objective_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c6eeb54a2edcf750703b28952c3dbf7205e830ae3dc7c4d8aa4960e77cf5ee19",
+  "source_target_sha256": "dfabb8aa8dde80dcc0bb30419e8bb9050121f1592f45723197288520a86bf0df"
+}

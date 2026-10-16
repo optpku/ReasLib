@@ -1,7 +1,8 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap06.section03_part3
+module
 
+public import Analysis2_Tao_2022.Chap06.section03_part3
 
+@[expose] public section
 section Chap06
 section Section03
 
@@ -153,3 +154,4 @@ theorem directionalDerivWithinAt_eq_sum_partialDeriv_of_continuousAt
 
 end Section03
 end Chap06
+end

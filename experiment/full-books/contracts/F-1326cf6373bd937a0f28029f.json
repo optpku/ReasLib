@@ -1,0 +1,293 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+  "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+  "units": [
+    {
+      "item_key": "C-c115da200d028a0e2b3d3f32",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_1_hasSum_fourier_series_toLp",
+      "kind": "lemma",
+      "line": 9,
+      "original_header": "lemma helperForTheorem_5_5_1_hasSum_fourier_series_toLp\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    HasSum\n      (fun n : ℤ => (fourierCoeff f n) • (fourierLp (T",
+      "natural_language_context": "Helper for Theorem 5.5.1: the Fourier series of `f` viewed in `L²` has the\nexpected coefficient formula and sums to `toLp f`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_5_5_1_hasSum_fourier_series_toLp"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2c02f6aba19d8e52e133a36d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_1_tendsto_symmetricIntegerWindows",
+      "kind": "lemma",
+      "line": 22,
+      "original_header": "lemma helperForTheorem_5_5_1_tendsto_symmetricIntegerWindows :\n    Filter.Tendsto (fun N : ℕ => Finset.Icc (-(N : ℤ)) (N : ℤ))\n      Filter.atTop Filter.atTop",
+      "natural_language_context": "Helper for Theorem 5.5.1: symmetric integer windows `[-N, N]` tend to\n`atTop` in `Finset ℤ`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c09a4d91edfbcaa10638217",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_1_tendsto_partialSums_in_Lp",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "lemma helperForTheorem_5_5_1_tendsto_partialSums_in_Lp\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        Finset.sum (Finset.Icc (-(N : ℤ)) (N : ℤ))\n          (fun n => (fourierCoeff f n) • (fourierLp (T",
+      "natural_language_context": "Helper for Theorem 5.5.1: symmetric Fourier partial sums converge to\n`toLp f` in `L²`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-28faa0092058fee2e7f9bfa1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_1_normError_tendsto_zero",
+      "kind": "lemma",
+      "line": 58,
+      "original_header": "lemma helperForTheorem_5_5_1_normError_tendsto_zero\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        ‖(ContinuousMap.toLp (E",
+      "natural_language_context": "Helper for Theorem 5.5.1: the `L²` norm of the Fourier approximation error\ntends to `0`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5276ab31fa3b5d9d8cade34",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "fourier_series_tendsto_in_L2",
+      "kind": "theorem",
+      "line": 94,
+      "original_header": "theorem fourier_series_tendsto_in_L2\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        ‖(ContinuousMap.toLp (E",
+      "natural_language_context": "Theorem 5.5.1 (Fourier theorem): for every `f ∈ C(ℝ/ℤ; ℂ)`, the symmetric\nFourier partial sums `∑_{n=-N}^{N} \\hat f(n) e_n` converge to `f` in the `L²`\nmetric, i.e. `lim_{N→∞} ‖f - ∑_{n=-N}^{N} \\hat f(n)e_n‖₂ = 0`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ee56143d2e5eb2f5879d10a4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_3_summable_fourierCoeff",
+      "kind": "lemma",
+      "line": 106,
+      "original_header": "lemma helperForTheorem_5_5_3_summable_fourierCoeff\n    (f : C(AddCircle (1 : ℝ), ℂ))\n    (habs : Summable (fun n : ℤ => ‖fourierCoeff f n‖)) :\n    Summable (fun n : ℤ => fourierCoeff f n)",
+      "natural_language_context": "Helper for Theorem 5.5.3: absolute summability of Fourier coefficients\nimplies summability of the coefficients themselves.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-106372739bdbc617e85cfe6f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_3_tendsto_symmetricPartialSums",
+      "kind": "lemma",
+      "line": 114,
+      "original_header": "lemma helperForTheorem_5_5_3_tendsto_symmetricPartialSums\n    (f : C(AddCircle (1 : ℝ), ℂ))\n    (hcoeff : Summable (fun n : ℤ => fourierCoeff f n)) :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        Finset.sum (Finset.Icc (-(N : ℤ)) (N : ℤ))\n          (fun n => (fourierCoeff f n) • (fourier (T",
+      "natural_language_context": "Helper for Theorem 5.5.3: summable Fourier coefficients force symmetric\nFourier partial sums to converge to `f` in `C(ℝ/ℤ; ℂ)`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66b61a0cad987737d262fccc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_3_normError_tendsto_zero",
+      "kind": "lemma",
+      "line": 139,
+      "original_header": "lemma helperForTheorem_5_5_3_normError_tendsto_zero\n    (f : C(AddCircle (1 : ℝ), ℂ))\n    (hpartial :\n      Filter.Tendsto\n        (fun N : ℕ =>\n          Finset.sum (Finset.Icc (-(N : ℤ)) (N : ℤ))\n            (fun n => (fourierCoeff f n) • (fourier (T",
+      "natural_language_context": "Helper for Theorem 5.5.3: convergence of symmetric partial sums to `f`\nimplies convergence of the sup-norm error to `0`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-91568645baa2998e2bea9877",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "fourier_series_tendsto_uniform_of_summable_fourierCoefficients",
+      "kind": "theorem",
+      "line": 179,
+      "original_header": "theorem fourier_series_tendsto_uniform_of_summable_fourierCoefficients\n    (f : C(AddCircle (1 : ℝ), ℂ))\n    (habs : Summable (fun n : ℤ => ‖fourierCoeff f n‖)) :\n    Filter.Tendsto\n      (fun N : ℕ =>\n        ‖f -\n          (Finset.sum (Finset.Icc (-(N : ℤ)) (N : ℤ))\n            (fun n => (fourierCoeff f n) • (fourier (T",
+      "natural_language_context": "Theorem 5.5.3: let `f ∈ C(ℝ/ℤ; ℂ)`. If `∑_{n∈ℤ} ‖\\hat f(n)‖` converges,\nthen the symmetric Fourier partial sums `∑_{n=-N}^{N} \\hat f(n)e_n` converge\nuniformly to `f`, i.e. `lim_{N→∞} ‖f - ∑_{n=-N}^{N} \\hat f(n)e_n‖∞ = 0`\n(with `‖·‖` the sup norm on `C(ℝ/ℤ; ℂ)`).",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48fa62f5a076e0ce53eee033",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_4_hasSum_sq_fourierCoeff_toLp",
+      "kind": "lemma",
+      "line": 194,
+      "original_header": "lemma helperForTheorem_5_5_4_hasSum_sq_fourierCoeff_toLp\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    HasSum\n      (fun n : ℤ => ‖fourierCoeff f n‖ ^ 2)\n      (∫ t : AddCircle (1 : ℝ),\n        ‖(ContinuousMap.toLp (E",
+      "natural_language_context": "Helper for Theorem 5.5.4: Parseval's `HasSum` identity for `toLp f`, with\nFourier coefficients rewritten in terms of the original continuous map `f`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a71d55ba4b1cb6d8e21e9e55",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_4_normSq_toLp_eq_integral_normSq",
+      "kind": "lemma",
+      "line": 209,
+      "original_header": "lemma helperForTheorem_5_5_4_normSq_toLp_eq_integral_normSq\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    ‖ContinuousMap.toLp (E",
+      "natural_language_context": "Helper for Theorem 5.5.4: for `toLp f`, the square of the `L²` norm equals\nthe integral of the pointwise squared norm.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c3c03ac14d5c822ca346eda",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_4_tsum_sq_fourierCoeff_eq_normSq",
+      "kind": "lemma",
+      "line": 228,
+      "original_header": "lemma helperForTheorem_5_5_4_tsum_sq_fourierCoeff_eq_normSq\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    (∑' n : ℤ, ‖fourierCoeff f n‖ ^ 2) =\n      ‖ContinuousMap.toLp (E",
+      "natural_language_context": "Helper for Theorem 5.5.4: the Parseval `tsum` identity for continuous maps\non `AddCircle 1`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-61b0797f43a1b301f9fea189",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForTheorem_5_5_4_summable_sq_fourierCoeff",
+      "kind": "lemma",
+      "line": 244,
+      "original_header": "lemma helperForTheorem_5_5_4_summable_sq_fourierCoeff\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    Summable (fun n : ℤ => ‖fourierCoeff f n‖ ^ 2)",
+      "natural_language_context": "Helper for Theorem 5.5.4: summability of squared Fourier coefficients for\ncontinuous maps on `AddCircle 1`.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8307f01c573e8093c8101776",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section05.lean",
+      "chapter": "Chap05",
+      "source_name": "continuousMap_norm_sq_eq_tsum_sq_fourierCoeff",
+      "kind": "theorem",
+      "line": 252,
+      "original_header": "theorem continuousMap_norm_sq_eq_tsum_sq_fourierCoeff\n    (f : C(AddCircle (1 : ℝ), ℂ)) :\n    Summable (fun n : ℤ => ‖fourierCoeff f n‖ ^ 2) ∧\n      ‖ContinuousMap.toLp (E",
+      "natural_language_context": "Theorem 5.5.4 (Plancherel / Parseval): for any `f ∈ C(ℝ/ℤ; ℂ)`, the series\n`∑_{n∈ℤ} |\\hat f(n)|^2` converges and the `L²` norm identity\n`‖f‖₂^2 = ∑_{n=-∞}^{∞} |\\hat f(n)|^2` holds.",
+      "source_sha256": "9fbcb99c2fa3e113199fd6bbd2373c877d5ac5b3d744d7fb17284232ad4ce0e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section04",
+        "Mathlib"
+      ]
+    }
+  ]
+}

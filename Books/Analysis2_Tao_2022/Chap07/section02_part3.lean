@@ -1,5 +1,9 @@
-import Mathlib
-import Analysis2_Tao_2022.Chap07.section02_part2
+module
+
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Analysis2_Tao_2022.Chap07.section02_part2
+
+@[expose] public section
 
 open scoped BigOperators
 

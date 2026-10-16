@@ -1,8 +1,16 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Finset.BooleanAlgebra
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Set.Lattice
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 universe u v
+
+@[expose] public section
 
 noncomputable section
 
@@ -126,5 +134,7 @@ theorem isMinOn_convex_feasibility_max_distance_iff_mem_iInter
     intro y
     rw [convex_feasibility_max_distance_eq_zero_of_mem_iInter S hx]
     exact convex_feasibility_max_distance_nonneg S y
+
+end
 
 end

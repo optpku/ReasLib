@@ -1,0 +1,123 @@
+{
+  "item_key": "F-39374ab18172e56ae6dc9503",
+  "file": "Books/Analysis2_Tao_2022/Chap07/section05_part3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForLemma_7_12_isOpen_image_preimage_subtypeVal",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForLemma_7_12_isOpen_image_preimage_subtypeVal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_12_comp_preimage_eq_coe_preimage_image",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForLemma_7_12_comp_preimage_eq_coe_preimage_image",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_12_image_preimage_inter_representation",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForLemma_7_12_image_preimage_inter_representation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isLebesgueMeasurableFunction_comp_continuous",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isLebesgueMeasurableFunction_comp_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_13_preimageImage_subset",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForLemma_7_13_preimageImage_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_13_preimageImage_compl",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForLemma_7_13_preimageImage_compl",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_13_preimageImage_iUnion",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForLemma_7_13_preimageImage_iUnion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_13_nullMeasurable_preimage_of_measurableSet",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForLemma_7_13_nullMeasurable_preimage_of_measurableSet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isLebesgueMeasurableScalarFunction_iff_preimage_Ioi_nullMeasurable",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.isLebesgueMeasurableScalarFunction_iff_preimage_Ioi_nullMeasurable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsLebesgueMeasurableExtendedRealFunction",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.IsLebesgueMeasurableExtendedRealFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForLemma_7_14_preimageImage_iSup_Ioi",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForLemma_7_14_preimageImage_iSup_Ioi",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_14_preimageImage_iInf_Ioi_rat",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForLemma_7_14_preimageImage_iInf_Ioi_rat",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_14_isLebesgueMeasurable_iSup_of_superlevel",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForLemma_7_14_isLebesgueMeasurable_iSup_of_superlevel",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_14_isLebesgueMeasurable_iInf_of_superlevel",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForLemma_7_14_isLebesgueMeasurable_iInf_of_superlevel",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_14_limsup_nat_rewrite",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForLemma_7_14_limsup_nat_rewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_7_14_liminf_nat_rewrite",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForLemma_7_14_liminf_nat_rewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isLebesgueMeasurableExtendedRealFunction_iSup_iInf_limsup_liminf",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.isLebesgueMeasurableExtendedRealFunction_iSup_iInf_limsup_liminf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "aemeasurable_of_eq_outside_nullSet",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.aemeasurable_of_eq_outside_nullSet",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9707a4de211598a25b11a0eb74461aa866d135d7375a28cdae89ed96ce9c09c6",
+  "source_target_sha256": "ec7f00c213d627a688687ec60a8073a706f1a56d2193fac8c376043b04fa158d"
+}

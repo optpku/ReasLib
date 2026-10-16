@@ -1,0 +1,27 @@
+{
+  "item_key": "F-1e040fdba3f236f1fbbf4a74",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsFejerMonotoneWithRespectTo",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsFejerMonotoneWithRespectTo",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isFejerMonotoneWithRespectTo_iff_antitone_dist",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.isFejerMonotoneWithRespectTo_iff_antitone_dist",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0020e12a57f74a06939f6daf025c17634404233525d001c7e06b869ea7ce3447",
+  "source_target_sha256": "b61f8428bf2982e6eb3bceeb26af4df2e0637950267a8d0fc3a0c7c2ca5246bb"
+}

@@ -1,0 +1,45 @@
+{
+  "item_key": "F-463dc2ab7d8e22d4c0f1bb47",
+  "file": "Books/Analysis2_Tao_2022/Chap06/section03_part4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_6_2_fderiv_data_from_6_1",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_6_2_fderiv_data_from_6_1",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_2_directional_limit_to_sum",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_6_2_directional_limit_to_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_2_component_limit_from_vector_limit",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_6_2_component_limit_from_vector_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_6_2_sum_component_eq_dotProduct",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_6_2_sum_component_eq_dotProduct",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directionalDerivWithinAt_eq_sum_partialDeriv_of_continuousAt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.directionalDerivWithinAt_eq_sum_partialDeriv_of_continuousAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b3476336bd0a0738546e10c5e6a21d32514609764aee2a985f954c7e3853862c",
+  "source_target_sha256": "387a6158ff4e45c11b5cbdedd2923d39ffd76fb2893844680c025cf170c0d1d1"
+}

@@ -1,0 +1,33 @@
+{
+  "item_key": "F-43a759a868174b35ccfeee6a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "inequality_constrained_primal_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.inequality_constrained_primal_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_inequality_constrained_primal_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_inequality_constrained_primal_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_inequality_constrained_primal_feasible_set_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isMinOn_inequality_constrained_primal_feasible_set_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "14c77c6de7e6f460f471d30ac54e2f96b3019148a9f69219b39df1b2a6cb203c",
+  "source_target_sha256": "6d17b70afaf5f3326c84d51c777beb84e4ee108e732da87cf16e17375d7b32c1"
+}

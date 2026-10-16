@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_16.lean",
+  "source_sha256": "46191568db3d4d2c63bb1f6440024ba218335f255e0bc869f1c875de8c409955",
+  "units": [
+    {
+      "item_key": "C-f2e9b745d1882173831883f6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_16.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_objective",
+      "kind": "def",
+      "line": 22,
+      "original_header": "def finite_sum_objective (f : ι → E → α) : E → α",
+      "natural_language_context": "Definition 8.16: the incremental projected subgradient problem uses the aggregate objective\nobtained by summing the component functions `f i`.",
+      "source_sha256": "46191568db3d4d2c63bb1f6440024ba218335f255e0bc869f1c875de8c409955",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2d871eaf3bd9676e9a2cb5a6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_16.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_objective_apply",
+      "kind": "theorem",
+      "line": 28,
+      "original_header": "@[simp] theorem finite_sum_objective_apply (f : ι → E → α) (x : E) :\n    finite_sum_objective f x = ∑ i, f i x",
+      "natural_language_context": "Evaluating the finite-sum objective at `x` gives the sum of the component values `f i x`.",
+      "source_sha256": "46191568db3d4d2c63bb1f6440024ba218335f255e0bc869f1c875de8c409955",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f10bcf598629eff80f0f072a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_16.lean",
+      "chapter": "Chap08",
+      "source_name": "isMinOn_finite_sum_objective_iff",
+      "kind": "theorem",
+      "line": 43,
+      "original_header": "theorem isMinOn_finite_sum_objective_iff\n    {f : ι → E → α} {C : Set E} {x : E} :\n    IsMinOn (finite_sum_objective f) C x ↔\n      IsMinOn (fun y ↦ ∑ i, f i y) C x",
+      "natural_language_context": "Minimizing the finite-sum objective on `C` is exactly minimizing the explicit sum\n`x ↦ ∑ i, f i x` on `C`.",
+      "source_sha256": "46191568db3d4d2c63bb1f6440024ba218335f255e0bc869f1c875de8c409955",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

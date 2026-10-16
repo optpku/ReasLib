@@ -1,0 +1,39 @@
+{
+  "item_key": "F-92fd7c78b7d1c0be26d92c7d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "posPart_mem_nonnegative_orthant",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.posPart_mem_nonnegative_orthant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_affine_feasibility_method",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.nonnegative_affine_feasibility_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "nonnegative_affine_feasibility_method_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.nonnegative_affine_feasibility_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_affine_feasibility_method_succ",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.nonnegative_affine_feasibility_method_succ",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "259e77d29531af7ce735eac8708fe455ae961257c3fe1dacc52c14193b399683",
+  "source_target_sha256": "02956c0a6ca7773071242e6b0bace909ad1ca837d814415cbd53a2fa30735e61"
+}

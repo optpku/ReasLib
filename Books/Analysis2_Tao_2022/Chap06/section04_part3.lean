@@ -1,6 +1,4 @@
 module
-public import Mathlib
-
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
@@ -11,6 +9,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Algebra.BigOperators.Pi
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+public import Mathlib.Tactic.Abel
 public import Analysis2_Tao_2022.Chap06.section04_part2
 
 @[expose] public section

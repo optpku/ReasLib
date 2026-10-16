@@ -1,4 +1,9 @@
-import Mathlib
+module
+
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Analysis.Normed.Group.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

@@ -1,0 +1,81 @@
+{
+  "item_key": "F-0017318293f112c64cb5c647",
+  "file": "Books/Analysis2_Tao_2022/Chap04/section02_part4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "shifted_coefficients_norm_le_of_subradius",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.shifted_coefficients_norm_le_of_subradius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_exists_subradius_gap_at_point",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForProposition_4_2_14_exists_subradius_gap_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_absSummable_shifted_series_at_point",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProposition_4_2_14_absSummable_shifted_series_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_expand_original_series_termwise",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProposition_4_2_14_expand_original_series_termwise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_row_tsum_eq_d_times_shiftedPower",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProposition_4_2_14_row_tsum_eq_d_times_shiftedPower",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_triangular_reindex_tsum_via_prod",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForProposition_4_2_14_triangular_reindex_tsum_via_prod",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_prod_rows_to_shifted_coeff_tsum",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForProposition_4_2_14_prod_rows_to_shifted_coeff_tsum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_summable_prod_shifted_kernel_at_point",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_4_2_14_summable_prod_shifted_kernel_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_4_2_14_triangular_tsum_to_shifted_coeff_tsum",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_4_2_14_triangular_tsum_to_shifted_coeff_tsum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shifted_powerSeries_absConvergent_and_eq_on_interval",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.shifted_powerSeries_absConvergent_and_eq_on_interval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realAnalyticAt_every_point_of_localPowerSeriesInterval",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.realAnalyticAt_every_point_of_localPowerSeriesInterval",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "10446ee0bb5e126f55ffb18a8dd6d1ffda0ac0f7b5195321447a10fb0bbd7610",
+  "source_target_sha256": "0b57ed66c6f76617d51416c82c2f4a1fbed7585dd9a6e303349f6d5266e7258d"
+}

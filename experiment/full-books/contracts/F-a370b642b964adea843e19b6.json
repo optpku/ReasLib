@@ -1,0 +1,733 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+  "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+  "units": [
+    {
+      "item_key": "C-16f837fc349a7586d9ddc90b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_10_gradientProduct_pointwiseIdentity",
+      "kind": "lemma",
+      "line": 9,
+      "original_header": "lemma helperForProposition_6_10_gradientProduct_pointwiseIdentity\n    {n : ℕ}\n    {f g : EuclideanSpace ℝ (Fin n) → ℝ}\n    {x : EuclideanSpace ℝ (Fin n)}\n    (hf : DifferentiableAt ℝ f x)\n    (hg : DifferentiableAt ℝ g x) :\n    gradient (fun y => f y * g y) x =\n      g x • gradient f x + f x • gradient g x",
+      "natural_language_context": "Helper for Proposition 6.10: pointwise gradient identity for the product of\ntwo differentiable scalar functions on `ℝⁿ`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForProposition_6_10_gradientProduct_pointwiseIdentity"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-af13f0652fc4492f2aa07f1f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_10_gradientProduct_pointwiseRule",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma helperForProposition_6_10_gradientProduct_pointwiseRule\n    {n : ℕ}\n    {f g : EuclideanSpace ℝ (Fin n) → ℝ}\n    {x : EuclideanSpace ℝ (Fin n)} :\n    DifferentiableAt ℝ f x → DifferentiableAt ℝ g x →\n      DifferentiableAt ℝ (fun y => f y * g y) x ∧\n        gradient (fun y => f y * g y) x =\n          g x • gradient f x + f x • gradient g x",
+      "natural_language_context": "Helper for Proposition 6.10: packages the pointwise differentiability and\ngradient product identity at a fixed point.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aaffa18a1a1a43098fb8fb5f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_10_gradientProduct_globalRule",
+      "kind": "lemma",
+      "line": 47,
+      "original_header": "lemma helperForProposition_6_10_gradientProduct_globalRule\n    {n : ℕ}\n    {f g : EuclideanSpace ℝ (Fin n) → ℝ} :\n    (Differentiable ℝ f ∧ Differentiable ℝ g) →\n      Differentiable ℝ (fun y => f y * g y) ∧\n        ∀ y : EuclideanSpace ℝ (Fin n),\n          gradient (fun z => f z * g z) y =\n            g y • gradient f y + f y • gradient g y",
+      "natural_language_context": "Helper for Proposition 6.10: global differentiability of the product and\nthe gradient product rule at every point.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-43fa4740e0e716d7e7ad93ec",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "gradient_product_rule",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "theorem gradient_product_rule\n    {n : ℕ}\n    {f g : EuclideanSpace ℝ (Fin n) → ℝ}\n    :\n    (∀ x : EuclideanSpace ℝ (Fin n),\n      DifferentiableAt ℝ f x → DifferentiableAt ℝ g x →\n        DifferentiableAt ℝ (fun y => f y * g y) x ∧\n          gradient (fun y => f y * g y) x =\n            g x • gradient f x + f x • gradient g x) ∧\n    ((Differentiable ℝ f ∧ Differentiable ℝ g) →\n      Differentiable ℝ (fun y => f y * g y) ∧\n        ∀ y : EuclideanSpace ℝ (Fin n),\n          gradient (fun z => f z * g z) y =\n            g y • gradient f y + f y • gradient g y)",
+      "natural_language_context": "Proposition 6.10 (Product rule for gradients): if `f, g : ℝⁿ → ℝ` are\ndifferentiable at `x`, then `fg` is differentiable at `x` and\n`∇(fg)(x) = g(x) • ∇f(x) + f(x) • ∇g(x)`. If `f` and `g` are differentiable on\nall of `ℝⁿ`, then `fg` is differentiable on `ℝⁿ` and this identity holds for every\npoint.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b380d36825d3106c547ac6e6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_hasFDerivWithinAt_linearMap_comp",
+      "kind": "theorem",
+      "line": 94,
+      "original_header": "theorem helperForProposition_6_11_hasFDerivWithinAt_linearMap_comp\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    HasFDerivWithinAt (fun x => T (f x))\n      ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Proposition 6.11: the chain-rule witness for composing a\nwithin-differentiable map with a linear map.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9331a54b551dfe066e2df3d4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_differentiableWithinAt_linearMap_comp",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem helperForProposition_6_11_differentiableWithinAt_linearMap_comp\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0",
+      "natural_language_context": "Helper for Proposition 6.11: the composition with a linear map is\nwithin-differentiable at the base point.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-44ee03bd6815017517a63ed2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_witnessForm_linearMap_comp",
+      "kind": "theorem",
+      "line": 123,
+      "original_header": "theorem helperForProposition_6_11_witnessForm_linearMap_comp\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    ∃ L : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n      HasFDerivWithinAt (fun x => T (f x)) L E x0 ∧\n      L = (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: witness-form chain-rule statement for\n`fun x => T (f x)` within `E` at `x0`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-21de2070dce77b9a5b949516",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt",
+      "kind": "theorem",
+      "line": 141,
+      "original_header": "theorem helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n      HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n      HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n      L1 = L2",
+      "natural_language_context": "Helper for Proposition 6.11: `UniqueDiffWithinAt` gives pointwise\ncanonicity of within-derivative witnesses for `fun x => T (f x)` at `x0`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8e32ed79cf99c53a24d60bcf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt",
+      "kind": "theorem",
+      "line": 158,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: under `UniqueDiffWithinAt`, the selected\nwithin derivative of `fun x => T (f x)` is\n`(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2af2bd16706fe6896c02f506",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_pairResult_of_uniqueDiffWithinAt",
+      "kind": "theorem",
+      "line": 175,
+      "original_header": "theorem helperForProposition_6_11_pairResult_of_uniqueDiffWithinAt\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0 ∧\n      fderivWithin ℝ (fun x => T (f x)) E x0 =\n        (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: with `UniqueDiffWithinAt` at `x0`, the\ncomposition with a linear map is within-differentiable and its selected within\nderivative is the composition of selected within derivatives.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b8c29614690f6dacffeff948",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_withUniqueDiff",
+      "kind": "theorem",
+      "line": 196,
+      "original_header": "theorem helperForProposition_6_11_withUniqueDiff\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0 ∧\n      fderivWithin ℝ (fun x => T (f x)) E x0 =\n        (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: a dependency-closed provable variant of the\nmain result under `UniqueDiffWithinAt` at `x0`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-371f1cf8f73dfc4ae705ac46",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity",
+      "kind": "theorem",
+      "line": 214,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: if within-derivative witnesses for\n`fun x => T (f x)` are canonical at `x0`, then the selected within derivative\nis exactly `(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-69293a363f8cf6838e582cfc",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 244,
+      "original_header": "theorem helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hZeroF :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    HasFDerivWithinAt (fun x => T (f x))\n      (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m)) E x0",
+      "natural_language_context": "Helper for Proposition 6.11: a zero within-derivative witness for `f` at\n`x0` induces a zero within-derivative witness for `fun x => T (f x)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-77d47832e9d8fe056e2ce43d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_eq_zero_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 260,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_eq_zero_of_hasFDerivWithinAt_zero\n    {k n : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hZeroF :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0) :\n    fderivWithin ℝ f E x0 = 0",
+      "natural_language_context": "Helper for Proposition 6.11: if `f` has zero within-derivative witness at\n`x0`, then the selected within derivative of `f` at `(E, x0)` is zero.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c40191bd373a0d0ae70ab9e5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 274,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hZeroF :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 = 0",
+      "natural_language_context": "Helper for Proposition 6.11: if `f` has zero within-derivative witness at\n`x0`, then the selected within derivative of `fun x => T (f x)` at `(E, x0)`\nis zero.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f432adf0f50c28bed872bad7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero",
+      "kind": "theorem",
+      "line": 294,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hZeroF :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: if `f` has zero within-derivative witness at\n`x0`, then the selected within derivative of `fun x => T (f x)` matches\n`(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f173b96c353b98660869e81d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity",
+      "kind": "theorem",
+      "line": 322,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hZeroOrCanonicity :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0 ∨\n      (∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2)) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: in the non-`UniqueDiffWithinAt` branch, if\neither `f` has zero within-derivative witness at `x0` or within-derivative\nwitnesses for `fun x => T (f x)` are pointwise canonical, then the selected\nwithin derivative identity follows.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-561c6840f6aafb6b4c43300d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity",
+      "kind": "theorem",
+      "line": 349,
+      "original_header": "theorem helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hZeroOrCanonicity :\n      HasFDerivWithinAt f\n        (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0 ∨\n      (∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2)) :\n    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0 ∧\n      fderivWithin ℝ (fun x => T (f x)) E x0 =\n        (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: in the non-`UniqueDiffWithinAt` branch, the\nzero-derivative or point-canonicity alternatives imply the full conclusion\npair.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24e520f0e37f8de4db50484e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity",
+      "kind": "theorem",
+      "line": 376,
+      "original_header": "theorem helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotZeroOrCanonicity :\n      ¬ (HasFDerivWithinAt f\n            (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0 ∨\n          (∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n            HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n            HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n            L1 = L2))) :\n    (¬ HasFDerivWithinAt f\n      (0 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin n)) E x0) ∧\n      (¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2)",
+      "natural_language_context": "Helper for Proposition 6.11: negating the zero-derivative-or-point-\ncanonicity alternative yields both residual negations.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67f5e732b8474ec4e5239ab7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointCanonicity",
+      "kind": "theorem",
+      "line": 404,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: in the residual branch, once pointwise\ncanonicity of within-derivative witnesses for `fun x => T (f x)` is supplied,\nthe selected within-derivative identity follows immediately.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a78b97fcf4685757f74d6a9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp",
+      "kind": "theorem",
+      "line": 425,
+      "original_header": "theorem helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m)) :\n    HasFDerivWithinAt (fun x => T (f x))\n        (fderivWithin ℝ (fun x => T (f x)) E x0) E x0 ∧\n      HasFDerivWithinAt (fun x => T (f x))\n        ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0",
+      "natural_language_context": "Helper for Proposition 6.11: both the selected within derivative and the\nchain-rule candidate provide valid within-derivative witnesses for\n`fun x => T (f x)` at `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-86da6b7d01ec5cf243b433f3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_existsUnequalWitnesses_of_notPointCanonicity",
+      "kind": "theorem",
+      "line": 447,
+      "original_header": "theorem helperForProposition_6_11_existsUnequalWitnesses_of_notPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotCanonicity :\n      ¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2) :\n    ∃ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n      HasFDerivWithinAt (fun x => T (f x)) L1 E x0 ∧\n      HasFDerivWithinAt (fun x => T (f x)) L2 E x0 ∧\n      L1 ≠ L2",
+      "natural_language_context": "Helper for Proposition 6.11: failure of pointwise canonicity for\nwithin-derivative witnesses of `fun x => T (f x)` at `(E, x0)` yields two\nvalid witnesses that are distinct.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1bb45c63b4c99ae45f049724",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_existsWitnessNeSelected_of_notPointCanonicity",
+      "kind": "theorem",
+      "line": 473,
+      "original_header": "theorem helperForProposition_6_11_existsWitnessNeSelected_of_notPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotCanonicity :\n      ¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2) :\n    ∃ L : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n      HasFDerivWithinAt (fun x => T (f x)) L E x0 ∧\n      L ≠ fderivWithin ℝ (fun x => T (f x)) E x0",
+      "natural_language_context": "Helper for Proposition 6.11: failure of pointwise canonicity yields a\nwithin-derivative witness distinct from the selected `fderivWithin` witness\nfor `fun x => T (f x)` at `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-82cd6ca337b0b386980f6d5a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_residualWitnessData_noncanonical_branch",
+      "kind": "theorem",
+      "line": 502,
+      "original_header": "theorem helperForProposition_6_11_residualWitnessData_noncanonical_branch\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotCanonicity :\n      ¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2) :\n    HasFDerivWithinAt (fun x => T (f x))\n        (fderivWithin ℝ (fun x => T (f x)) E x0) E x0 ∧\n      HasFDerivWithinAt (fun x => T (f x))\n        ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0 ∧\n      ∃ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 ∧\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 ∧\n        L1 ≠ L2",
+      "natural_language_context": "Helper for Proposition 6.11: in the residual non-canonical branch, one can\ncollect the selected within-derivative witness, the chain-rule-candidate\nwitness, and a pair of distinct within-derivative witnesses.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-78669657b896d89600b8f30c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_existsWitnessNeChainRuleCandidate_of_notPointCanonicity",
+      "kind": "theorem",
+      "line": 534,
+      "original_header": "theorem helperForProposition_6_11_existsWitnessNeChainRuleCandidate_of_notPointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotCanonicity :\n      ¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2) :\n    ∃ L : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n      HasFDerivWithinAt (fun x => T (f x)) L E x0 ∧\n      L ≠ (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: failure of pointwise canonicity yields a\nwithin-derivative witness distinct from the chain-rule candidate\n`(LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)` for\n`fun x => T (f x)` at `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d0cb04c459b623c876dc5b31",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_false_of_pointCanonicity_and_unequalWitnesses",
+      "kind": "theorem",
+      "line": 567,
+      "original_header": "theorem helperForProposition_6_11_false_of_pointCanonicity_and_unequalWitnesses\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2)\n    (hUnequalWitnesses :\n      ∃ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 ∧\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 ∧\n        L1 ≠ L2) :\n    False",
+      "natural_language_context": "Helper for Proposition 6.11: pointwise canonicity of within-derivative\nwitnesses is incompatible with the existence of two distinct valid witnesses\nat `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2197bd0efe6b34b3469d415d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity",
+      "kind": "theorem",
+      "line": 590,
+      "original_header": "theorem helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hSelected :\n      HasFDerivWithinAt (fun x => T (f x))\n        (fderivWithin ℝ (fun x => T (f x)) E x0) E x0)\n    (hCandidate :\n      HasFDerivWithinAt (fun x => T (f x))\n        ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0)\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: once canonicity is available for within-\nderivative witnesses of `fun x => T (f x)` at `(E, x0)`, the selected\nwithin derivative equals the chain-rule candidate witness.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e4e0ec3206480dbf17d0733",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicity",
+      "kind": "theorem",
+      "line": 614,
+      "original_header": "theorem helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hNotCanonicity :\n      ¬ ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n          HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n          HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n          L1 = L2)\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    False",
+      "natural_language_context": "Helper for Proposition 6.11: a residual non-canonicity hypothesis is\nincompatible with any asserted pointwise canonicity of within-derivative\nwitnesses for `fun x => T (f x)` at `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f08e74667c7c436b1f8ee5d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity",
+      "kind": "theorem",
+      "line": 636,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hSelectedAndCandidate :\n      HasFDerivWithinAt (fun x => T (f x))\n          (fderivWithin ℝ (fun x => T (f x)) E x0) E x0 ∧\n        HasFDerivWithinAt (fun x => T (f x))\n          ((LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)) E x0)\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: if the selected within derivative and the\nchain-rule candidate are both valid witnesses, then any supplied pointwise\ncanonicity identifies them.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d2df5072cb34d4bf0ed5fdeb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_residual_noncanonical_branch",
+      "kind": "theorem",
+      "line": 661,
+      "original_header": "theorem helperForProposition_6_11_fderivWithin_linearMap_comp_residual_noncanonical_branch\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hCanonicity :\n      ∀ L1 L2 : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin m),\n        HasFDerivWithinAt (fun x => T (f x)) L1 E x0 →\n        HasFDerivWithinAt (fun x => T (f x)) L2 E x0 →\n        L1 = L2) :\n    fderivWithin ℝ (fun x => T (f x)) E x0 =\n      (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Helper for Proposition 6.11: in the non-`UniqueDiffWithinAt` workflow, once\npointwise canonicity is supplied for `fun x => T (f x)` at `(E, x0)`, the\nwithin-derivative identity follows.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-886d83c11b6b5b88cda72316",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "derivative_linearMap_comp_differentiableMap",
+      "kind": "theorem",
+      "line": 686,
+      "original_header": "theorem derivative_linearMap_comp_differentiableMap\n    {k n m : ℕ}\n    {E : Set (EuclideanSpace ℝ (Fin k))}\n    {f : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin n)}\n    {x0 : EuclideanSpace ℝ (Fin k)}\n    (hx0 : x0 ∈ E)\n    (hf : DifferentiableWithinAt ℝ f E x0)\n    (T : EuclideanSpace ℝ (Fin n) →ₗ[ℝ] EuclideanSpace ℝ (Fin m))\n    (hUnique : UniqueDiffWithinAt ℝ E x0) :\n    DifferentiableWithinAt ℝ (fun x => T (f x)) E x0 ∧\n      fderivWithin ℝ (fun x => T (f x)) E x0 =\n        (LinearMap.toContinuousLinearMap T).comp (fderivWithin ℝ f E x0)",
+      "natural_language_context": "Proposition 6.11 (Derivative of a linear map composed with a differentiable\nmap): let E ⊆ ℝᵏ, let f : E → ℝⁿ be differentiable at x₀ ∈ E, and let\nT : ℝⁿ → ℝᵐ be linear. Defining (Tf)(x) = T (f x), the map Tf is\ndifferentiable at x₀, and D(Tf)(x₀) = T ∘ Df(x₀).\n\nIn Lean's `fderivWithin` setting, this selected-derivative identity needs\n`UniqueDiffWithinAt` at `(E, x0)`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67e2c75f3761382fcbfa354c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_12_gammaDifferentiable",
+      "kind": "lemma",
+      "line": 705,
+      "original_header": "lemma helperForProposition_6_12_gammaDifferentiable\n    {n : ℕ}\n    {x : Fin n → ℝ → ℝ}\n    (hx : ∀ j : Fin n, Differentiable ℝ (x j)) :\n    Differentiable ℝ (fun t : ℝ => fun j : Fin n => x j t)",
+      "natural_language_context": "Helper for Proposition 6.12: the coordinate map\n`γ(t) = (x₁(t), …, xₙ(t))` is differentiable when each coordinate is.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4eb2a813960cdd056cabec62",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_12_derivGamma_apply",
+      "kind": "lemma",
+      "line": 716,
+      "original_header": "lemma helperForProposition_6_12_derivGamma_apply\n    {n : ℕ}\n    {x : Fin n → ℝ → ℝ}\n    (hx : ∀ j : Fin n, Differentiable ℝ (x j)) :\n    ∀ t : ℝ,\n      deriv (fun s : ℝ => fun j : Fin n => x j s) t =\n        fun j : Fin n => deriv (x j) t",
+      "natural_language_context": "Helper for Proposition 6.12: the derivative of `γ` is the tuple of\ncoordinate derivatives.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-34503986c0326f6bbec0bc8c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_12_clmApply_eq_sumPiSingle",
+      "kind": "lemma",
+      "line": 730,
+      "original_header": "lemma helperForProposition_6_12_clmApply_eq_sumPiSingle\n    {n m : ℕ}\n    (L : (Fin n → ℝ) →L[ℝ] (Fin m → ℝ))\n    (v : Fin n → ℝ) :\n    L v =\n      ∑ j : Fin n, (v j) • L (Pi.single j (1 : ℝ))",
+      "natural_language_context": "Helper for Proposition 6.12: a continuous linear map on `ℝⁿ` applied to a\nvector equals the sum of its actions on coordinate basis vectors.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b2cce11f442ed839b2ad4b07",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "helperForProposition_6_12_chainRule_vectorForm",
+      "kind": "lemma",
+      "line": 752,
+      "original_header": "lemma helperForProposition_6_12_chainRule_vectorForm\n    {n m : ℕ}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {x : Fin n → ℝ → ℝ}\n    (hf : Differentiable ℝ f)\n    (hx : ∀ j : Fin n, Differentiable ℝ (x j)) :\n    ∀ t : ℝ,\n      deriv (fun s => f ((fun u j => x j u) s)) t =\n        (fderiv ℝ f ((fun u j => x j u) t))\n          (deriv (fun s => fun j => x j s) t)",
+      "natural_language_context": "Helper for Proposition 6.12: chain-rule vector form for\n`t ↦ f (γ(t))`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cf271d74b8bfbcd9030c654f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap06/section04_part3.lean",
+      "chapter": "Chap06",
+      "source_name": "chainRule_along_differentiableCurve",
+      "kind": "theorem",
+      "line": 780,
+      "original_header": "theorem chainRule_along_differentiableCurve\n    {n m : ℕ}\n    {f : (Fin n → ℝ) → (Fin m → ℝ)}\n    {x : Fin n → ℝ → ℝ}\n    (hf : Differentiable ℝ f)\n    (hx : ∀ j : Fin n, Differentiable ℝ (x j)) :\n    let γ : ℝ → (Fin n → ℝ)",
+      "natural_language_context": "Proposition 6.12 (Chain rule along a differentiable curve): let\n`f : ℝⁿ → ℝᵐ` be differentiable and let `xⱼ : ℝ → ℝ` be differentiable for\n`j = 1, …, n`. Define `γ(t) = (x₁(t), …, xₙ(t))`. Then `f ∘ γ` is\ndifferentiable, and for every `t`,\n`d/dt f(γ(t)) = Df(γ(t)) γ'(t) = ∑ⱼ xⱼ'(t) ∂f/∂xⱼ (γ(t))`.",
+      "source_sha256": "361550d4f0d053ef065d707d876cfde436682293ea023a36afffa3506d738d25",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap06.section04_part2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "item_key": "F-570d9aa73954d950d634472b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_projected_subgradient_lp_score_vector",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_projected_subgradient_lp_score_vector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_score_vector_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_projected_subgradient_lp_score_vector_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_selected_index",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_primal_vertex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.dual_projected_subgradient_lp_primal_vertex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_primal_vertex_eq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.dual_projected_subgradient_lp_primal_vertex_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_residual_vector",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.dual_projected_subgradient_lp_residual_vector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_residual_vector_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.dual_projected_subgradient_lp_residual_vector_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_multiplier_update",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.dual_projected_subgradient_lp_multiplier_update",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_method",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.dual_projected_subgradient_lp_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_selected_index_iterate",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_primal_iterate",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.dual_projected_subgradient_lp_primal_iterate",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_index_rule_is_admissible",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.dual_projected_subgradient_lp_index_rule_is_admissible",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_method_zero",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.dual_projected_subgradient_lp_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_selected_index_iterate_eq",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_primal_iterate_eq",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.dual_projected_subgradient_lp_primal_iterate_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_method_succ",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.dual_projected_subgradient_lp_method_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lp_selected_index_iterate_minimizes",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate_minimizes",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f9fbd94409855b1188f1b0637a16e09e794d4e3ecdf0934304004c7958c5ca19",
+  "source_target_sha256": "64c199895b679b6e479676ff6eceaeb6615728fb2caaaa173eb96985b516b026"
+}

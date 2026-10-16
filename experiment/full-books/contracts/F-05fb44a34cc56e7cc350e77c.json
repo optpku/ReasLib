@@ -1,0 +1,917 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+  "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+  "units": [
+    {
+      "item_key": "C-5dd3d388480aea87250cf322",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "proposition_7_5",
+      "kind": "theorem",
+      "line": 11,
+      "original_header": "theorem proposition_7_5 :\n    oneDimensionalOuterMeasure ((Set.univ : Set ℝ) \\ Set.range ((↑) : ℚ → ℝ)) = ⊤ ∧\n      oneDimensionalOuterMeasure (Set.Icc (0 : ℝ) 1 \\ Set.range ((↑) : ℚ → ℝ)) = 1",
+      "natural_language_context": "Proposition 7.5: for the one-dimensional outer measure `m*` on `ℝ`,\n`m*(ℝ \\ ℚ) = +∞` and `m*([0,1] \\ ℚ) = 1`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "proposition_7_5",
+          "owner_file": null,
+          "source_name": "proposition_7_5"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": "productSlice_zero_of_rightCoverCostZero",
+          "owner_file": null,
+          "source_name": "helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finiteLeftBox_aux"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": "productSlice_zero_of_leftCoverCostZero",
+          "owner_file": null,
+          "source_name": "helperForProposition_7_7_productSlice_zero_of_leftCoverCostZero_and_finiteRightBox_aux"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": "productSlice_zero_of_rightZero",
+          "owner_file": null,
+          "source_name": "helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": "productSlice_zero_of_leftZero",
+          "owner_file": null,
+          "source_name": "helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ee08998873a65a27df67e534",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_6_segmentImage_eq_Icc_prodSingleton",
+      "kind": "lemma",
+      "line": 159,
+      "original_header": "lemma helperForProposition_7_6_segmentImage_eq_Icc_prodSingleton :\n    ((fun x : ℝ => (x, (0 : ℝ))) '' Set.Icc (0 : ℝ) 1) =\n      Set.Icc (0 : ℝ) 1 ×ˢ ({(0 : ℝ)} : Set ℝ)",
+      "natural_language_context": "Helper for Proposition 7.6: identify the segment image with a product set.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-568a24434abc4539bc44133e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_6_range_eq_univ_prodSingleton",
+      "kind": "lemma",
+      "line": 167,
+      "original_header": "lemma helperForProposition_7_6_range_eq_univ_prodSingleton :\n    Set.range (fun x : ℝ => (x, (0 : ℝ))) =\n      Set.univ ×ˢ ({(0 : ℝ)} : Set ℝ)",
+      "natural_language_context": "Helper for Proposition 7.6: identify the horizontal line as `univ × {0}`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e41ccad6e0ae1a29c65e6bd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_6_outerMeasure_prodSingleton_zero",
+      "kind": "lemma",
+      "line": 175,
+      "original_header": "lemma helperForProposition_7_6_outerMeasure_prodSingleton_zero (s : Set ℝ) :\n    ((MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ)).toOuterMeasure)\n      (s ×ˢ ({(0 : ℝ)} : Set ℝ)) = 0",
+      "natural_language_context": "Helper for Proposition 7.6: every horizontal slice `s × {0}` has outer measure zero.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-14f04e626f76d797d558a5f2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "proposition_7_6",
+      "kind": "theorem",
+      "line": 186,
+      "original_header": "theorem proposition_7_6 :\n    ((MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ)).toOuterMeasure)\n        ((fun x : ℝ => (x, (0 : ℝ))) '' Set.Icc (0 : ℝ) 1) = 0 ∧\n      ((MeasureTheory.volume : MeasureTheory.Measure (ℝ × ℝ)).toOuterMeasure)\n        (Set.range (fun x : ℝ => (x, (0 : ℝ)))) = 0",
+      "natural_language_context": "Proposition 7.6: for two-dimensional Lebesgue outer measure on `ℝ²`, the horizontal\nsegment `{(x,0) : 0 ≤ x ≤ 1}` has outer measure `0`; consequently the full horizontal line\n`{(x,0) : x ∈ ℝ}` also has outer measure `0`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-77bc478ff65270465da13a36",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productOpenBox_lower_le_upper",
+      "kind": "lemma",
+      "line": 198,
+      "original_header": "lemma helperForProposition_7_7_productOpenBox_lower_le_upper\n    {n m : ℕ} (U : OpenBox n) (V : OpenBox m) :\n    ∀ i : Fin (n + m), Fin.append U.lower V.lower i ≤ Fin.append U.upper V.upper i",
+      "natural_language_context": "Helper for Proposition 7.7: coordinatewise lower-upper compatibility for the product box.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc2b6446b37b0aa848713994",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productOpenBox",
+      "kind": "def",
+      "line": 209,
+      "original_header": "def helperForProposition_7_7_productOpenBox\n    {n m : ℕ} (U : OpenBox n) (V : OpenBox m) : OpenBox (n + m)",
+      "natural_language_context": "Helper for Proposition 7.7: product construction on open boxes in dimensions `n` and `m`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3af2bc2b2ac8aa91e3d7be93",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productOpenBox_toSet",
+      "kind": "lemma",
+      "line": 217,
+      "original_header": "lemma helperForProposition_7_7_productOpenBox_toSet\n    {n m : ℕ} (U : OpenBox n) (V : OpenBox m) :\n    (helperForProposition_7_7_productOpenBox U V).toSet =\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (U.toSet ×ˢ V.toSet))",
+      "natural_language_context": "Helper for Proposition 7.7: the set of the product box is the preimage of the Cartesian\nproduct under coordinate splitting.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd4945bef4c4c377bd0bb920",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productOpenBox_volume_mul",
+      "kind": "lemma",
+      "line": 244,
+      "original_header": "lemma helperForProposition_7_7_productOpenBox_volume_mul\n    {n m : ℕ} (U : OpenBox n) (V : OpenBox m) :\n    ENNReal.ofReal ((helperForProposition_7_7_productOpenBox U V).volume) =\n      ENNReal.ofReal U.volume * ENNReal.ofReal V.volume",
+      "natural_language_context": "Helper for Proposition 7.7: volume of a product box factors as the product of volumes.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2f78628d697222668851c9b4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_tsum_unpair_productCover",
+      "kind": "lemma",
+      "line": 261,
+      "original_header": "lemma helperForProposition_7_7_tsum_unpair_productCover\n    {n m : ℕ} (C : ℕ → OpenBox n) (D : ℕ → OpenBox m) :\n    (∑' k : ℕ,\n      ENNReal.ofReal\n        ((helperForProposition_7_7_productOpenBox (C k.unpair.1) (D k.unpair.2)).volume)) =\n      (∑' i : ℕ, ENNReal.ofReal ((C i).volume)) *\n        (∑' j : ℕ, ENNReal.ofReal ((D j).volume))",
+      "natural_language_context": "Helper for Proposition 7.7: paired-index covering sums for product boxes factor as a product\nof covering sums.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d927fdd4f52553ce477838e4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_fixedCovers_bound",
+      "kind": "lemma",
+      "line": 302,
+      "original_header": "lemma helperForProposition_7_7_fixedCovers_bound\n    {n m : ℕ} (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (C : ℕ → OpenBox n) (D : ℕ → OpenBox m)\n    (hA : IsCoveredByBoxes A C) (hB : IsCoveredByBoxes B D) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) ≤\n      (∑' i : ℕ, ENNReal.ofReal ((C i).volume)) *\n        (∑' j : ℕ, ENNReal.ofReal ((D j).volume))",
+      "natural_language_context": "Helper for Proposition 7.7: fixed box covers of `A` and `B` induce a product-cover bound for\n`A × B` (viewed in `ℝ^(n+m)` via `Fin.appendEquiv`).",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bae3f87baccd26845bf661f9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_exists_nonTop_of_sInf_ne_top",
+      "kind": "lemma",
+      "line": 378,
+      "original_header": "lemma helperForProposition_7_7_exists_nonTop_of_sInf_ne_top\n    (S : Set ENNReal) (hS : sInf S ≠ ⊤) :\n    ∃ x ∈ S, x ≠ ⊤",
+      "natural_language_context": "Helper for Proposition 7.7: if the infimum of a set in `ENNReal` is not `⊤`, then the set\ncontains a non-`⊤` element.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40b5eb535cae916eb0d83f76",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_sInfProduct_of_rectBounds_finiteWitness",
+      "kind": "lemma",
+      "line": 391,
+      "original_header": "lemma helperForProposition_7_7_sInfProduct_of_rectBounds_finiteWitness\n    {a : ENNReal} {SA SB : Set ENNReal}\n    (hRect : ∀ r ∈ SA, ∀ s ∈ SB, a ≤ r * s)\n    (hAfinite : ∃ r ∈ SA, r ≠ ⊤)\n    (hBfinite : ∃ s ∈ SB, s ≠ ⊤) :\n    a ≤ sInf SA * sInf SB",
+      "natural_language_context": "Helper for Proposition 7.7: from pointwise rectangle bounds and finite witnesses on both\nfactors, one obtains the bound by products of infima.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-22d70dccd58d40d069f62510",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_sInf_setCoverCost_eq_iInf",
+      "kind": "lemma",
+      "line": 414,
+      "original_header": "lemma helperForProposition_7_7_sInf_setCoverCost_eq_iInf\n    {d : ℕ} (Ω : Set (Fin d → ℝ)) :\n    sInf\n        {r : ENNReal | ∃ S : ℕ → Set (Fin d → ℝ), Ω ⊆ ⋃ i : ℕ, S i ∧\n          r = ∑' i : ℕ, boxOuterMeasureCoverCost d (S i)}\n      = ⨅ S : ℕ → Set (Fin d → ℝ), ⨅ (_ : Ω ⊆ ⋃ i : ℕ, S i),\n          ∑' i : ℕ, boxOuterMeasureCoverCost d (S i)",
+      "natural_language_context": "Helper for Proposition 7.7: rewrite the `sInf` over all set-cover costs as the corresponding\ndouble `iInf` over covers.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d9bfbce95b1b982f9d4e2aa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_mem_cast_set_iff_aux",
+      "kind": "lemma",
+      "line": 435,
+      "original_header": "lemma helperForProposition_7_7_mem_cast_set_iff_aux\n    {a b : ℕ} (h : a = b) (s : Set (Fin a → ℝ)) (x : Fin b → ℝ) :\n    x ∈ cast (congrArg (fun t => Set (Fin t → ℝ)) h) s ↔\n      (fun i : Fin a => x (Fin.cast h i)) ∈ s",
+      "natural_language_context": "Auxiliary cast-membership transport for `Fin`-indexed sets.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ce52c311c62643d857a58eea",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_boxOuterMeasure_cast_eq_aux",
+      "kind": "lemma",
+      "line": 443,
+      "original_header": "lemma helperForProposition_7_7_boxOuterMeasure_cast_eq_aux\n    {a b : ℕ} (h : a = b) (s : Set (Fin a → ℝ)) :\n    boxOuterMeasure b (cast (congrArg (fun t => Set (Fin t → ℝ)) h) s) =\n      boxOuterMeasure a s",
+      "natural_language_context": "Auxiliary cast transport for `boxOuterMeasure`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b2eeede681bb473c2f82d272",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_zeroLeftDim_preimage_univ_prod_aux",
+      "kind": "lemma",
+      "line": 451,
+      "original_header": "lemma helperForProposition_7_7_zeroLeftDim_preimage_univ_prod_aux\n    (m : ℕ) (B : Set (Fin m → ℝ)) :\n    boxOuterMeasure (0 + m)\n      ((Fin.appendEquiv 0 m : (Fin 0 → ℝ) × (Fin m → ℝ) ≃ (Fin (0 + m) → ℝ)).symm ⁻¹'\n        ((Set.univ : Set (Fin 0 → ℝ)) ×ˢ B)) =\n      boxOuterMeasure m B",
+      "natural_language_context": "Auxiliary zero-left-dimension transport under `Fin.appendEquiv`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f23f3b7fd3f7e5e64edcd69",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_zeroRightDim_preimage_prod_univ_aux",
+      "kind": "lemma",
+      "line": 487,
+      "original_header": "lemma helperForProposition_7_7_zeroRightDim_preimage_prod_univ_aux\n    (n : ℕ) (A : Set (Fin n → ℝ)) :\n    boxOuterMeasure (n + 0)\n      ((Fin.appendEquiv n 0 : (Fin n → ℝ) × (Fin 0 → ℝ) ≃ (Fin (n + 0) → ℝ)).symm ⁻¹'\n        (A ×ˢ (Set.univ : Set (Fin 0 → ℝ)))) =\n      boxOuterMeasure n A",
+      "natural_language_context": "Auxiliary zero-right-dimension transport under `Fin.appendEquiv`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f34dac3ee93e7eaa2f8be66a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBox_lower_le_upper_aux",
+      "kind": "lemma",
+      "line": 523,
+      "original_header": "lemma helperForProposition_7_7_standardOpenBox_lower_le_upper_aux\n    (k : ℕ) :\n    -((k : ℝ) + 1) ≤ (k : ℝ) + 1",
+      "natural_language_context": "Auxiliary coordinatewise bounds for `(-(k+1), k+1)`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d41191d4289475bf1b3b2a92",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBox_aux",
+      "kind": "def",
+      "line": 531,
+      "original_header": "def helperForProposition_7_7_standardOpenBox_aux (d k : ℕ) : OpenBox (d + 1)",
+      "natural_language_context": "Auxiliary standard box in positive dimension.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-594776c41c7739061315062e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBoxes_cover_univ_posDim_aux",
+      "kind": "lemma",
+      "line": 537,
+      "original_header": "lemma helperForProposition_7_7_standardOpenBoxes_cover_univ_posDim_aux\n    (d : ℕ) :\n    (Set.univ : Set (Fin (d + 1) → ℝ)) ⊆\n      ⋃ k : ℕ, (helperForProposition_7_7_standardOpenBox_aux d k).toSet",
+      "natural_language_context": "Auxiliary cover of `ℝ^(d+1)` by standard boxes.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-27513d169859244cc49514c2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_union_of_zeroProductSlices_zero_right_aux",
+      "kind": "lemma",
+      "line": 564,
+      "original_header": "lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_right_aux\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (S : ℕ → Set (Fin n → ℝ))\n    (hAcover : A ⊆ ⋃ k : ℕ, S k)\n    (hSlices : ∀ k : ℕ,\n      boxOuterMeasure (n + m)\n        ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n          (S k ×ˢ B)) = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Auxiliary union lemma (right-slice form).",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f4b7d8227690676eea406a2e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_union_of_zeroProductSlices_zero_left_aux",
+      "kind": "lemma",
+      "line": 614,
+      "original_header": "lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_left_aux\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (T : ℕ → Set (Fin m → ℝ))\n    (hBcover : B ⊆ ⋃ k : ℕ, T k)\n    (hSlices : ∀ k : ℕ,\n      boxOuterMeasure (n + m)\n        ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n          (A ×ˢ T k)) = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Auxiliary union lemma (left-slice form).",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d0f1448807b9d5408ca0296",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finiteLeftBox_aux",
+      "kind": "lemma",
+      "line": 665,
+      "original_header": "lemma helperForProposition_7_7_productSlice_zero_of_rightCoverCostZero_and_finiteLeftBox_aux\n    (d m : ℕ) (U : OpenBox (d + 1)) (B : Set (Fin m → ℝ))\n    (hBcost0 : boxOuterMeasureCoverCost m B = 0) :\n    boxOuterMeasure ((d + 1) + m)\n      ((Fin.appendEquiv (d + 1) m : (Fin (d + 1) → ℝ) × (Fin m → ℝ) ≃\n          (Fin ((d + 1) + m) → ℝ)).symm ⁻¹' (U.toSet ×ˢ B)) = 0",
+      "natural_language_context": "Auxiliary slice-zero lemma: right factor has zero cover-cost, left factor is a\npositive-dimensional open box.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b34c21e048dad9966f735049",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productSlice_zero_of_leftCoverCostZero_and_finiteRightBox_aux",
+      "kind": "lemma",
+      "line": 760,
+      "original_header": "lemma helperForProposition_7_7_productSlice_zero_of_leftCoverCostZero_and_finiteRightBox_aux\n    (n d : ℕ) (A : Set (Fin n → ℝ)) (V : OpenBox (d + 1))\n    (hAcost0 : boxOuterMeasureCoverCost n A = 0) :\n    boxOuterMeasure (n + (d + 1))\n      ((Fin.appendEquiv n (d + 1) : (Fin n → ℝ) × (Fin (d + 1) → ℝ) ≃\n          (Fin (n + (d + 1)) → ℝ)).symm ⁻¹' (A ×ˢ V.toSet)) = 0",
+      "natural_language_context": "Auxiliary slice-zero lemma: left factor has zero cover-cost, right factor is a\npositive-dimensional open box.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a521b6af83186644a524f4bb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_rightFactor_zero_product_of_coverCostZero_aux",
+      "kind": "lemma",
+      "line": 854,
+      "original_header": "lemma helperForProposition_7_7_rightFactor_zero_product_of_coverCostZero_aux\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (hBcost0 : boxOuterMeasureCoverCost m B = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Auxiliary product-zero result from zero right cover-cost.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d381aa31af55a514d1092fd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_leftFactor_zero_product_of_coverCostZero_aux",
+      "kind": "lemma",
+      "line": 932,
+      "original_header": "lemma helperForProposition_7_7_leftFactor_zero_product_of_coverCostZero_aux\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (hAcost0 : boxOuterMeasureCoverCost n A = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Auxiliary product-zero result from zero left cover-cost.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-279cd49110bafc6687851ca5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_coverCost_rect_bound",
+      "kind": "lemma",
+      "line": 1011,
+      "original_header": "lemma helperForProposition_7_7_coverCost_rect_bound\n    {n m : ℕ} (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ)) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) ≤\n      boxOuterMeasureCoverCost n A * boxOuterMeasureCoverCost m B",
+      "natural_language_context": "Helper for Proposition 7.7: rectangle preimages are bounded by the product of the\nbox-cover costs of the two factors.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48324f5af380916a57136f90",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_setCovers_bound",
+      "kind": "lemma",
+      "line": 1121,
+      "original_header": "lemma helperForProposition_7_7_setCovers_bound\n    {n m : ℕ} (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (S : ℕ → Set (Fin n → ℝ)) (T : ℕ → Set (Fin m → ℝ))\n    (hA : A ⊆ ⋃ i : ℕ, S i) (hB : B ⊆ ⋃ j : ℕ, T j) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) ≤\n      (∑' i : ℕ, boxOuterMeasureCoverCost n (S i)) *\n        (∑' j : ℕ, boxOuterMeasureCoverCost m (T j))",
+      "natural_language_context": "Helper for Proposition 7.7: fixed covers by arbitrary sets induce the corresponding\nbox-cover-cost product bound for rectangle preimages.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-32fe51cad788a8c52bae7d3b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBox_lower_le_upper",
+      "kind": "lemma",
+      "line": 1216,
+      "original_header": "lemma helperForProposition_7_7_standardOpenBox_lower_le_upper\n    (k : ℕ) :\n    -((k : ℝ) + 1) ≤ (k : ℝ) + 1",
+      "natural_language_context": "Helper for Proposition 7.7: coordinatewise bounds for the standard box `(-(k+1), k+1)`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-073db9ae7c35e7cfaa29c978",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBox",
+      "kind": "def",
+      "line": 1224,
+      "original_header": "def helperForProposition_7_7_standardOpenBox (d k : ℕ) : OpenBox (d + 1)",
+      "natural_language_context": "Helper for Proposition 7.7: the standard box `(-(k+1), k+1)^(d+1)` in positive dimension.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7af764ed982dd89921570177",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_standardOpenBoxes_cover_univ_posDim",
+      "kind": "lemma",
+      "line": 1230,
+      "original_header": "lemma helperForProposition_7_7_standardOpenBoxes_cover_univ_posDim\n    (d : ℕ) :\n    (Set.univ : Set (Fin (d + 1) → ℝ)) ⊆\n      ⋃ k : ℕ, (helperForProposition_7_7_standardOpenBox d k).toSet",
+      "natural_language_context": "Helper for Proposition 7.7: standard positive-dimensional boxes cover all of `ℝ^(d+1)`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9dce8f1b798effa662088b5b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_union_of_zeroProductSlices_zero_right",
+      "kind": "lemma",
+      "line": 1258,
+      "original_header": "lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_right\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (S : ℕ → Set (Fin n → ℝ))\n    (hAcover : A ⊆ ⋃ k : ℕ, S k)\n    (hSlices : ∀ k : ℕ,\n      boxOuterMeasure (n + m)\n        ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n          (S k ×ˢ B)) = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: zero on each left-slice of a cover implies zero on the full\nproduct set.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-56a5e57740fbc703991fc1e5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_union_of_zeroProductSlices_zero_left",
+      "kind": "lemma",
+      "line": 1309,
+      "original_header": "lemma helperForProposition_7_7_union_of_zeroProductSlices_zero_left\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (T : ℕ → Set (Fin m → ℝ))\n    (hBcover : B ⊆ ⋃ k : ℕ, T k)\n    (hSlices : ∀ k : ℕ,\n      boxOuterMeasure (n + m)\n        ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n          (A ×ˢ T k)) = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: zero on each right-slice of a cover implies zero on the full\nproduct set.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0fc2c0372ac15f2bc3489c4d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox",
+      "kind": "lemma",
+      "line": 1360,
+      "original_header": "lemma helperForProposition_7_7_productSlice_zero_of_rightZero_and_finiteLeftBox\n    (d m : ℕ) (U : OpenBox (d + 1)) (B : Set (Fin m → ℝ))\n    (hBzero : boxOuterMeasure m B = 0) :\n    boxOuterMeasure ((d + 1) + m)\n      ((Fin.appendEquiv (d + 1) m : (Fin (d + 1) → ℝ) × (Fin m → ℝ) ≃\n          (Fin ((d + 1) + m) → ℝ)).symm ⁻¹' (U.toSet ×ˢ B)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: if the right factor has zero outer measure, then every\npositive-dimensional finite-box slice has zero product outer measure.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f36a53aa415f732174825bbf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox",
+      "kind": "lemma",
+      "line": 1444,
+      "original_header": "lemma helperForProposition_7_7_productSlice_zero_of_leftZero_and_finiteRightBox\n    (n d : ℕ) (A : Set (Fin n → ℝ)) (V : OpenBox (d + 1))\n    (hAzero : boxOuterMeasure n A = 0) :\n    boxOuterMeasure (n + (d + 1))\n      ((Fin.appendEquiv n (d + 1) : (Fin n → ℝ) × (Fin (d + 1) → ℝ) ≃\n          (Fin (n + (d + 1)) → ℝ)).symm ⁻¹' (A ×ˢ V.toSet)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: if the left factor has zero outer measure, then every\npositive-dimensional finite-box slice has zero product outer measure.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4860f9e8e070b7ba7a696476",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_mem_cast_set_iff",
+      "kind": "lemma",
+      "line": 1528,
+      "original_header": "lemma helperForProposition_7_7_mem_cast_set_iff\n    {a b : ℕ} (h : a = b) (s : Set (Fin a → ℝ)) (x : Fin b → ℝ) :\n    x ∈ cast (congrArg (fun t => Set (Fin t → ℝ)) h) s ↔\n      (fun i : Fin a => x (Fin.cast h i)) ∈ s",
+      "natural_language_context": "Helper for Proposition 7.7: transport membership through a type cast of\n`Fin`-indexed sets.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e4571711a6601425fc93509",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_boxOuterMeasure_cast_eq",
+      "kind": "lemma",
+      "line": 1537,
+      "original_header": "lemma helperForProposition_7_7_boxOuterMeasure_cast_eq\n    {a b : ℕ} (h : a = b) (s : Set (Fin a → ℝ)) :\n    boxOuterMeasure b (cast (congrArg (fun t => Set (Fin t → ℝ)) h) s) =\n      boxOuterMeasure a s",
+      "natural_language_context": "Helper for Proposition 7.7: transport `boxOuterMeasure` across a type cast\nof `Fin`-indexed ambient spaces.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6dc733d1d64645273dbc444f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_zeroLeftDim_preimage_univ_prod",
+      "kind": "lemma",
+      "line": 1546,
+      "original_header": "lemma helperForProposition_7_7_zeroLeftDim_preimage_univ_prod\n    (m : ℕ) (B : Set (Fin m → ℝ)) :\n    boxOuterMeasure (0 + m)\n      ((Fin.appendEquiv 0 m : (Fin 0 → ℝ) × (Fin m → ℝ) ≃ (Fin (0 + m) → ℝ)).symm ⁻¹'\n        ((Set.univ : Set (Fin 0 → ℝ)) ×ˢ B)) =\n      boxOuterMeasure m B",
+      "natural_language_context": "Helper for Proposition 7.7: in zero left dimension, the preimage of `univ × B` under\n`Fin.appendEquiv` has the same outer measure as `B`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-993453541e5be89de4909e49",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_zeroRightDim_preimage_prod_univ",
+      "kind": "lemma",
+      "line": 1583,
+      "original_header": "lemma helperForProposition_7_7_zeroRightDim_preimage_prod_univ\n    (n : ℕ) (A : Set (Fin n → ℝ)) :\n    boxOuterMeasure (n + 0)\n      ((Fin.appendEquiv n 0 : (Fin n → ℝ) × (Fin 0 → ℝ) ≃ (Fin (n + 0) → ℝ)).symm ⁻¹'\n        (A ×ˢ (Set.univ : Set (Fin 0 → ℝ)))) =\n      boxOuterMeasure n A",
+      "natural_language_context": "Helper for Proposition 7.7: in zero right dimension, the preimage of `A × univ` under\n`Fin.appendEquiv` has the same outer measure as `A`.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-75c0043a5dd4d7cf9711f1ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_rightFactor_zero_product",
+      "kind": "lemma",
+      "line": 1620,
+      "original_header": "lemma helperForProposition_7_7_rightFactor_zero_product\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (hBzero : boxOuterMeasure m B = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: if the right factor has zero box outer measure, then the product\nset has zero box outer measure.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b9578f137fe6e06883443217",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_leftFactor_zero_product",
+      "kind": "lemma",
+      "line": 1691,
+      "original_header": "lemma helperForProposition_7_7_leftFactor_zero_product\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ))\n    (hAzero : boxOuterMeasure n A = 0) :\n    boxOuterMeasure (n + m)\n      ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n        (A ×ˢ B)) = 0",
+      "natural_language_context": "Helper for Proposition 7.7: if the left factor has zero box outer measure, then the product\nset has zero box outer measure.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a9382942f45637c3eab9cdd4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "helperForProposition_7_7_nonTop_branch_finish",
+      "kind": "lemma",
+      "line": 1762,
+      "original_header": "lemma helperForProposition_7_7_nonTop_branch_finish\n    {a : ENNReal} {n m : ℕ} {A : Set (Fin n → ℝ)} {B : Set (Fin m → ℝ)}\n    {SA SB : Set ENNReal}\n    (hAeq : boxOuterMeasure n A = sInf SA)\n    (hBeq : boxOuterMeasure m B = sInf SB)\n    (hRect : ∀ r ∈ SA, ∀ s ∈ SB, a ≤ r * s)\n    (hA_top : boxOuterMeasure n A ≠ ⊤)\n    (hB_top : boxOuterMeasure m B ≠ ⊤) :\n    a ≤ boxOuterMeasure n A * boxOuterMeasure m B",
+      "natural_language_context": "Helper for Proposition 7.7: in the non-`⊤` branch for both factors, the rectangle bounds imply\nthe target product inequality.",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4357fd11bfa7d7b66d032e31",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap07/section02_part3.lean",
+      "chapter": "Chap07",
+      "source_name": "proposition_7_7",
+      "kind": "theorem",
+      "line": 1787,
+      "original_header": "theorem proposition_7_7\n    (n m : ℕ) (A : Set (Fin n → ℝ)) (B : Set (Fin m → ℝ)) :\n    boxOuterMeasure (n + m)\n        ((Fin.appendEquiv n m : (Fin n → ℝ) × (Fin m → ℝ) ≃ (Fin (n + m) → ℝ)).symm ⁻¹'\n          (A ×ˢ B)) ≤\n      boxOuterMeasure n A * boxOuterMeasure m B",
+      "natural_language_context": "Proposition 7.7: for `A ⊆ ℝ^n` and `B ⊆ ℝ^m`, the box outer measure satisfies\n`m*_{n+m}(A × B) ≤ m*_n(A) * m*_m(B)`, where `A × B` is viewed inside `ℝ^(n+m)` via the\ncanonical splitting equivalence of coordinates, and with the usual `ENNReal` conventions for\nproducts involving `+∞` (in particular `0 * +∞ = 0`).",
+      "source_sha256": "f06185baa6889be80d489aa087d6f8cbbae5d718cf6f66e7c0333d9736e628b9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap07.section02_part2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

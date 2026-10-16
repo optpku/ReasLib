@@ -1,8 +1,10 @@
-import Mathlib
-import Mathlib.Analysis.Calculus.MeanValue
-import Analysis2_Tao_2022.Chap06.section03_part2
+module
 
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Analysis2_Tao_2022.Chap06.section03_part2
 
+@[expose] public section
 section Chap06
 section Section03
 
@@ -914,3 +916,4 @@ theorem hasFDerivAt_of_continuous_partialDerivWithinAt
 
 end Section03
 end Chap06
+end

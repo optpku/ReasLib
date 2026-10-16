@@ -1,0 +1,49 @@
+{
+  "item_key": "F-8312321e534bdbd91b1449c4",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_41.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_projected_subgradient_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_projected_subgradient_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_dual_projected_subgradient_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_dual_projected_subgradient_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lagrangian",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.dual_projected_subgradient_lagrangian",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lagrangian_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.dual_projected_subgradient_lagrangian_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsDualProjectedSubgradientProblem",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "instFactDualProjectedSubgradientOptimalSetNonemptyAndOptimalValueIsGLB",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.instFactDualProjectedSubgradientOptimalSetNonemptyAndOptimalValueIsGLB",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1d391b6f257b1221e0eb1a13552ba6b6bf62c7fba6d40bbe8db81710b4477a33",
+  "source_target_sha256": "53b0d69c42668ccf8f9fe67a755674555f540a9a52e08b42f2b86a5f97abb433"
+}

@@ -1,0 +1,39 @@
+{
+  "item_key": "F-554d38d2cbfb9777a9b85e84",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_epsilon_optimal_solution",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_epsilon_optimal_solution",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_epsilon_optimal_solution_def",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_epsilon_optimal_solution_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_feasible_sublevel_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_feasible_sublevel_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_epsilon_optimal_solution_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_epsilon_optimal_solution_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2ebb0c79a04deeee53804ab2f13607c66dde8ce34994c5ca423850d8fb565da3",
+  "source_target_sha256": "c800489054518fa5fbf837f5e4e78db14232ccc5201adffeb2b2cef7d6f3f300"
+}

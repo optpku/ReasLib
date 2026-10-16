@@ -1,0 +1,33 @@
+{
+  "item_key": "F-e1b27144a2411597a60a1cae",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "polyak_stepsize",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.polyak_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polyak_stepsize_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.polyak_stepsize_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polyak_stepsize_of_ne_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.polyak_stepsize_of_ne_zero",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c95e18eb79b065c617bc854379fcf8ec54b19f3a39664b518cfd84975e07767f",
+  "source_target_sha256": "db6979a2075d5b413179fd11b2574d3125040d09a11ef087b5bcfa6f4118257f"
+}

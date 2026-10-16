@@ -1,9 +1,15 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Order.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 universe u v
 
+@[expose] public section
 section
 
 variable {E : Type u} {m : ℕ}

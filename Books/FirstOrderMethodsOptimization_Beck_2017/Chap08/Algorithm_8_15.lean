@@ -1,6 +1,4 @@
 module
-public import Mathlib
-
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.NNReal.Defs
