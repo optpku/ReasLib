@@ -1,5 +1,4 @@
 module
-public import Mathlib
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Comp

@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.Notation.Support
+public import Mathlib.Data.Set.Card
+public import Mathlib.InformationTheory.Hamming
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
-section
+@[expose] public section
 
 variable {ι : Type*}
 variable {α : Type*} [Zero α]

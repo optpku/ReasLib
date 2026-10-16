@@ -1,8 +1,12 @@
-import Mathlib.Analysis.Calculus.Deriv.Comp
-import Mathlib.Analysis.Calculus.TangentCone.Real
-import Mathlib.Tactic.Recall
+module
+
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.TangentCone.Real
+public import Mathlib.Tactic.Recall
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 section
 

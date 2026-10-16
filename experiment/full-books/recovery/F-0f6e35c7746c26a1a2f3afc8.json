@@ -1,0 +1,39 @@
+{
+  "item_key": "F-0f6e35c7746c26a1a2f3afc8",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "darbouxIntegral_add",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.darbouxIntegral_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegrableOn_interval_split",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.riemannIntegrableOn_interval_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegral_split",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.riemannIntegral_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegrableOn_subinterval",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.riemannIntegrableOn_subinterval",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "28a23644cd6d2ae30eb8bb10b6c85cfe08d72b5f554e822a92bbe47af6d2870d",
+  "source_target_sha256": "fb1f9cd2db8dfe8ec0ea8ed20057a4563aad736ab2b17e3b32a58f98aea8e0e0"
+}

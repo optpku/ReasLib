@@ -1,5 +1,7 @@
 module
-public import Mathlib
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.Analysis.Normed.Group.FunctionSeries
+public import Mathlib.Analysis.SpecificLimits.Basic
 
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds

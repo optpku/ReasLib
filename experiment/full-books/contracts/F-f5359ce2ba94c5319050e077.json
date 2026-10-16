@@ -1,0 +1,580 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+  "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+  "units": [
+    {
+      "item_key": "C-be7c0f64dc4c22fabcc70bda",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "IsDisconnectedMetricSpace",
+      "kind": "def",
+      "line": 9,
+      "original_header": "def IsDisconnectedMetricSpace (X : Type*) [MetricSpace X] : Prop",
+      "natural_language_context": "A metric space is disconnected if it admits disjoint nonempty open subsets whose union is the\nwhole space.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-551d6e73a94d2df770c75288",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "TaoIsConnectedMetricSpace",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def TaoIsConnectedMetricSpace (X : Type*) [MetricSpace X] : Prop",
+      "natural_language_context": "Definition 2.7: [Connected and disconnected metric spaces] Let `(X, d)` be a metric space. We\nsay that `X` is disconnected iff there exist disjoint non-empty open sets `V` and `W` in `X` such\nthat `V ∪ W = X` (equivalently, `X` contains a non-empty proper subset that is both closed and\nopen). We say that `X` is connected iff it is non-empty and not disconnected; the empty set is\ndeclared neither connected nor disconnected.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9b7947c6c36e77eae5091a85",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "TaoIsConnectedSubset",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def TaoIsConnectedSubset (X : Type*) [MetricSpace X] (Y : Set X) : Prop",
+      "natural_language_context": "Definition 2.8: [Connected sets] Let `(X, d)` be a metric space and let `Y ⊆ X`. Equip `Y`\nwith the subspace metric. The subset `Y` is called connected if `(Y, d_Y)` is connected; it is\ncalled disconnected if `(Y, d_Y)` is disconnected.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-659f70f744e882c1d367c1bf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "IsDisconnectedSubset",
+      "kind": "def",
+      "line": 29,
+      "original_header": "def IsDisconnectedSubset (X : Type*) [MetricSpace X] (Y : Set X) : Prop",
+      "natural_language_context": "A subset is disconnected when its subtype with the subspace metric is a disconnected metric\nspace.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4171732c252dbf03547b0795",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ\n    (Y : Type*) [MetricSpace Y] :\n    IsDisconnectedMetricSpace Y ↔ ¬ IsPreconnected (Set.univ : Set Y)",
+      "natural_language_context": "Helper for Theorem 2.8: characterize disconnectedness via preconnectedness of the universe.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "isDisconnectedMetricSpace_iff_not_isPreconnected_univ",
+          "owner_file": null,
+          "source_name": "helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc5faeac1596335e2eb8afaf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ",
+      "kind": "lemma",
+      "line": 81,
+      "original_header": "lemma helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ\n    (Y : Type*) [MetricSpace Y] :\n    TaoIsConnectedMetricSpace Y ↔ IsConnected (Set.univ : Set Y)",
+      "natural_language_context": "Helper for Theorem 2.8: connectedness of a metric space via connectedness of the universal set.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_2_8_isConnectedMetricSpace_iff_isConnected_univ"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fce49e3d6aa0aab1a5449891",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_8_isConnectedSubset_real_iff_isConnected",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "lemma helperForTheorem_2_8_isConnectedSubset_real_iff_isConnected (X : Set Real) :\n    TaoIsConnectedSubset Real X ↔ IsConnected X",
+      "natural_language_context": "Helper for Theorem 2.8: connectedness of a subset of `Real` via `IsConnected` of the set.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f05c11b5d60620dc8818436e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty",
+      "kind": "lemma",
+      "line": 125,
+      "original_header": "lemma helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty\n    {X : Set Real} (hX : X.Nonempty) : IsConnected X ↔ Set.OrdConnected X",
+      "natural_language_context": "Helper for Theorem 2.8: on `Real`, connectedness of a nonempty set is equivalent to order-connectedness.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a34692c8d6a972a3b2900947",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_8_intervalProperty_lt_iff_ordConnected",
+      "kind": "lemma",
+      "line": 136,
+      "original_header": "lemma helperForTheorem_2_8_intervalProperty_lt_iff_ordConnected (X : Set Real) :\n    ( (∀ ⦃x y : Real⦄, x ∈ X → y ∈ X → x < y → Set.Icc x y ⊆ X) ↔\n        Set.OrdConnected X )",
+      "natural_language_context": "Helper for Theorem 2.8: the strict-interval property characterizes order-connectedness.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a681e1d43121ba6c99409658",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "connected_subset_real_tfae",
+      "kind": "theorem",
+      "line": 156,
+      "original_header": "theorem connected_subset_real_tfae (X : Set Real) (hX : X.Nonempty) :\n    List.TFAE\n      [TaoIsConnectedSubset Real X,\n        ∀ ⦃x y : Real⦄, x ∈ X → y ∈ X → x < y → Set.Icc x y ⊆ X,\n        Set.OrdConnected X]",
+      "natural_language_context": "Theorem 2.8: Let `X` be a nonempty subset of the real line. Then the following statements are\nequivalent: (a) `X` is connected; (b) whenever `x, y ∈ X` and `x < y`, the interval `[x, y]` is\ncontained in `X`; (c) `X` is an interval.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ef7778204b05bbf4a8b2d6e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "IsPathConnectedSubset",
+      "kind": "def",
+      "line": 181,
+      "original_header": "def IsPathConnectedSubset (X : Type*) [MetricSpace X] (E : Set X) : Prop",
+      "natural_language_context": "Definition 2.9: Let `(X, d)` be a metric space and let `E ⊆ X`. The set `E` is path-connected\niff for every `x, y ∈ E` there exists a continuous function `γ : [0, 1] → E` with `γ(0) = x` and\n`γ(1) = y`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-94878d9f626e9935ee40e201",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_9_isConnectedSubset_iff_isConnected",
+      "kind": "lemma",
+      "line": 185,
+      "original_header": "lemma helperForTheorem_2_9_isConnectedSubset_iff_isConnected (X : Type*) [MetricSpace X]\n    (E : Set X) : TaoIsConnectedSubset X E ↔ IsConnected E",
+      "natural_language_context": "Helper for Theorem 2.9: `TaoIsConnectedSubset` is equivalent to `IsConnected`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-93ab524f6b65e63a55c3f50c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_9_isConnected_image_of_continuous",
+      "kind": "lemma",
+      "line": 203,
+      "original_header": "lemma helperForTheorem_2_9_isConnected_image_of_continuous {X Y : Type*} [MetricSpace X]\n    [MetricSpace Y] {f : X → Y} (hf : Continuous f) {E : Set X} (hE : IsConnected E) :\n    IsConnected (f '' E)",
+      "natural_language_context": "Helper for Theorem 2.9: continuous images preserve connectedness of sets.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-09113317c18a00d8b05d151b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_image_connected_subset",
+      "kind": "theorem",
+      "line": 210,
+      "original_header": "theorem continuous_image_connected_subset {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n    {f : X → Y} (hf : Continuous f) {E : Set X} (hE : TaoIsConnectedSubset X E) :\n    TaoIsConnectedSubset Y (f '' E)",
+      "natural_language_context": "Theorem 2.9: [Continuity preserves connectedness] Let `f : X → Y` be continuous between metric\nspaces. If `E` is a connected subset of `X`, then `f(E)` is a connected subset of `Y`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e10457765a51e0d2a38afa06",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "intermediate_value_connected_subset",
+      "kind": "theorem",
+      "line": 222,
+      "original_header": "theorem intermediate_value_connected_subset {X : Type*} [MetricSpace X] {f : X → ℝ}\n    (hf : Continuous f) {E : Set X} (hE : TaoIsConnectedSubset X E) {a b : X} (ha : a ∈ E)\n    (hb : b ∈ E) {y : ℝ} (hy : f a ≤ y ∧ y ≤ f b ∨ f b ≤ y ∧ y ≤ f a) :\n    ∃ c ∈ E, f c = y",
+      "natural_language_context": "Theorem 2.10: [Intermediate value theorem] Let `(X, d_X)` be a metric space, let `f : X → ℝ`\nbe continuous, and let `E ⊆ X` be connected. For any `a, b ∈ E` and any `y ∈ ℝ` satisfying either\n`f(a) ≤ y ≤ f(b)` or `f(a) ≥ y ≥ f(b)`, there exists `c ∈ E` such that `f(c) = y`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9885fd49218dc5f5beee4600",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_11_subtype_eq_of_dist_lt_one_half",
+      "kind": "lemma",
+      "line": 247,
+      "original_header": "lemma helperForTheorem_2_11_subtype_eq_of_dist_lt_one_half {X : Type*} [MetricSpace X]\n    (hdisc : ∀ x y : X, dist x y = discreteMetric (X",
+      "natural_language_context": "Helper for Theorem 2.11: in a discrete subspace, points within distance `< 1/2` coincide.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-896efed515f435aa0f963a0f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForTheorem_2_11_isOpen_singleton_subtype",
+      "kind": "lemma",
+      "line": 262,
+      "original_header": "lemma helperForTheorem_2_11_isOpen_singleton_subtype {X : Type*} [MetricSpace X]\n    (hdisc : ∀ x y : X, dist x y = discreteMetric (X",
+      "natural_language_context": "Helper for Theorem 2.11: singleton subsets of a discrete subspace are open.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-81da7e63c2c9949c31136116",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "discreteMetric_disconnectedSubset_of_two_points",
+      "kind": "theorem",
+      "line": 289,
+      "original_header": "theorem discreteMetric_disconnectedSubset_of_two_points {X : Type*} [MetricSpace X]\n    (hdisc : ∀ x y : X, dist x y = discreteMetric (X",
+      "natural_language_context": "Theorem 2.11: in the discrete metric, any subset with at least two distinct points is\ndisconnected (for the subspace topology).",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1966c5c3a978d4667bc294a6",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "continuous_iff_constant_of_connected_discrete",
+      "kind": "theorem",
+      "line": 327,
+      "original_header": "theorem continuous_iff_constant_of_connected_discrete {X Y : Type*} [MetricSpace X] [MetricSpace Y]\n    (hX : TaoIsConnectedMetricSpace X)\n    (hdisc : ∀ y1 y2 : Y, dist y1 y2 = discreteMetric (X",
+      "natural_language_context": "Theorem 2.12: Let `(X, d)` be a connected metric space and let `(Y, d_disc)` be a metric space\nequipped with the discrete metric `d_disc(y1,y2)=0` if `y1=y2` and `d_disc(y1,y2)=1` otherwise.\nFor a function `f : X → Y`, the following are equivalent: (1) `f` is continuous; (2) `f` is\nconstant.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-262bbe383879e49d3f1f59fb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "connected_subset_of_nonempty_path_connected",
+      "kind": "theorem",
+      "line": 363,
+      "original_header": "theorem connected_subset_of_nonempty_path_connected {X : Type*} [MetricSpace X] {E : Set X}\n    (hE_nonempty : E.Nonempty) (hE_path : IsPathConnectedSubset X E) :\n    TaoIsConnectedSubset X E",
+      "natural_language_context": "Proposition 2.20: every non-empty path-connected set in a metric space is connected.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-52cdf8739ee6804773755b42",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "connected_closure_of_path_connected_subset",
+      "kind": "theorem",
+      "line": 378,
+      "original_header": "theorem connected_closure_of_path_connected_subset {X : Type*} [MetricSpace X] {E : Set X}\n    (hE_nonempty : E.Nonempty) (hE_path : IsPathConnectedSubset X E) :\n    TaoIsConnectedSubset X (closure E)",
+      "natural_language_context": "Theorem 2.13: Let `(X, d)` be a metric space and let `E ⊆ X` be nonempty. If `E` is\npath-connected, then the closure `closure E` of `E` is connected.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b84963fc5f5aca4fc5a905b9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "connected_closure_of_connected_subset",
+      "kind": "theorem",
+      "line": 392,
+      "original_header": "theorem connected_closure_of_connected_subset {X : Type*} [MetricSpace X] {E : Set X}\n    (hE : TaoIsConnectedSubset X E) : TaoIsConnectedSubset X (closure E)",
+      "natural_language_context": "Proposition 2.21: Let `(X, d)` be a metric space and let `E ⊆ X` be connected. Then the\nclosure `closure E` is connected.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8dffb4f1ab742706240c5ff9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "ConnectedInSubset",
+      "kind": "def",
+      "line": 402,
+      "original_header": "def ConnectedInSubset (X : Type*) [MetricSpace X] (x y : X) : Prop",
+      "natural_language_context": "Relation on a metric space given by membership in a common connected subset.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-50720ebac0f22e8469e49851",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "ConnectedInSubsetClass",
+      "kind": "def",
+      "line": 406,
+      "original_header": "def ConnectedInSubsetClass (X : Type*) [MetricSpace X] (x : X) : Set X",
+      "natural_language_context": "The equivalence class of a point under `ConnectedInSubset`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dab844cca0dcee78faf24fa0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_22_connectedInSubset_iff_mem_connectedComponent",
+      "kind": "lemma",
+      "line": 410,
+      "original_header": "lemma helperForProposition_2_22_connectedInSubset_iff_mem_connectedComponent\n    {X : Type*} [MetricSpace X] {x y : X} :\n    ConnectedInSubset X x y ↔ y ∈ connectedComponent x",
+      "natural_language_context": "Helper for Proposition 2.22: `ConnectedInSubset` matches membership in the connected component.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ba1ccebb4853a73a1139abc0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_22_class_eq_connectedComponent",
+      "kind": "lemma",
+      "line": 430,
+      "original_header": "lemma helperForProposition_2_22_class_eq_connectedComponent\n    {X : Type*} [MetricSpace X] (x : X) :\n    ConnectedInSubsetClass X x = connectedComponent x",
+      "natural_language_context": "Helper for Proposition 2.22: the equivalence class equals the connected component.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c2b66de5c14fb93fb4ebd785",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "helperForProposition_2_22_equivalence_connectedInSubset",
+      "kind": "lemma",
+      "line": 447,
+      "original_header": "lemma helperForProposition_2_22_equivalence_connectedInSubset\n    {X : Type*} [MetricSpace X] :\n    Equivalence (ConnectedInSubset X)",
+      "natural_language_context": "Helper for Proposition 2.22: `ConnectedInSubset` is an equivalence relation.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe5a26a58c4d74c6a7c3968d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap02/section04.lean",
+      "chapter": "Chap02",
+      "source_name": "connectedInSubset_equivalence_and_class_connected_closed",
+      "kind": "theorem",
+      "line": 483,
+      "original_header": "theorem connectedInSubset_equivalence_and_class_connected_closed (X : Type*) [MetricSpace X] :\n    Equivalence (ConnectedInSubset X) ∧\n      ∀ x : X, TaoIsConnectedSubset X (ConnectedInSubsetClass X x) ∧\n        IsClosed (ConnectedInSubsetClass X x)",
+      "natural_language_context": "Proposition 2.22: Let `(X, d)` be a metric space. Define `x ∼ y` iff there exists a connected\nsubset `C ⊆ X` with `x ∈ C` and `y ∈ C`. Then `∼` is an equivalence relation on `X`. Moreover, for\neach `x ∈ X`, the equivalence class `[x] = {y ∈ X : y ∼ x}` is connected and closed in `X`.",
+      "source_sha256": "e669b30c3b74782d69f65e427867778b80d1993c7b58d873fe1acb7460fac423",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

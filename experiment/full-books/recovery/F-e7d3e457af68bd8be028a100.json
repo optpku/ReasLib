@@ -1,0 +1,27 @@
+{
+  "item_key": "F-e7d3e457af68bd8be028a100",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/EuclideanL1Norm.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "EuclideanSpace.l1Norm",
+      "certificate": "EuclideanSpace.recovered_0",
+      "public_reference": "_root_.EuclideanSpace.l1Norm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "EuclideanSpace.l1Norm_eq_sum_abs",
+      "certificate": "EuclideanSpace.recovered_1",
+      "public_reference": "_root_.EuclideanSpace.l1Norm_eq_sum_abs",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e7e0fad69923fbc800801ad6729ddf503f1242fd8d0873ce09213e54203ef81a",
+  "source_target_sha256": "2866e142725132647a32579123a6581097d3502130eb6371d76a62fe96ddc7b1"
+}

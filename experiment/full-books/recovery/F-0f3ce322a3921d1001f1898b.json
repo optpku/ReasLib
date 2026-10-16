@@ -1,0 +1,51 @@
+{
+  "item_key": "F-0f3ce322a3921d1001f1898b",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "continuousOn_riemannIntegrableOn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.continuousOn_riemannIntegrableOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegral_tendsto_of_nested_intervals",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.riemannIntegral_tendsto_of_nested_intervals",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuousOn_Icc_of_continuousAt",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.continuousOn_Icc_of_continuousAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegrableOn_of_continuousAt_Ioo",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.riemannIntegrableOn_of_continuousAt_Ioo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegrableOn_of_finite_discontinuities",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.riemannIntegrableOn_of_finite_discontinuities",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "riemannIntegral_congr_on_Icc",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.riemannIntegral_congr_on_Icc",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "05d6e023fa58ac775b0ffde6af09abb8fd30a1d2e95087b00a5c71b7408be3e1",
+  "source_target_sha256": "f78628c64cc8f860dc8c189d75f0791db31e3d76bd4f1e0c7c563ed1019a101e"
+}

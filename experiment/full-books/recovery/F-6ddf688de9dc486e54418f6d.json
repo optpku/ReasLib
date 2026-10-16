@@ -1,0 +1,237 @@
+{
+  "item_key": "F-6ddf688de9dc486e54418f6d",
+  "file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "uniformLimit_of_summable_deriv_supNorm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.uniformLimit_of_summable_deriv_supNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weierstrassFunction",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.weierstrassFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_3_21_termContinuous",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForProposition_3_21_termContinuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_21_coeffRewrite",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForProposition_3_21_coeffRewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_21_majorantSummable",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForProposition_3_21_majorantSummable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_21_termNormBound",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForProposition_3_21_termNormBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_3_21",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.proposition_3_21",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_cosQuarterTurns",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForProposition_3_22_cosQuarterTurns",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseChoiceCore",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_3_22_phaseChoiceCore",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseChoice",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_3_22_phaseChoice",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex_mem",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex_largeCosIncrement",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_largeCosIncrement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex_pos",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_scale",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForProposition_3_22_scale",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_3_22_scale_pos",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.helperForProposition_3_22_scale_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex_eq_one_or_three",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_eq_one_or_three",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_phaseIndex_le_three",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_le_three",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_scale_le_three_div",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForProposition_3_22_scale_le_three_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_threeDivPow_tendsto_zero",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForProposition_3_22_threeDivPow_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_scale_tendsto_zero",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.helperForProposition_3_22_scale_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_scale_tendsto_nhdsWithin_zero",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForProposition_3_22_scale_tendsto_nhdsWithin_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_notTendsto_of_absLowerBound",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForProposition_3_22_notTendsto_of_absLowerBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_term",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForProposition_3_22_term",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForProposition_3_22_termSummable",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForProposition_3_22_termSummable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_tailCosCancellationAtChosenScale",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForProposition_3_22_tailCosCancellationAtChosenScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_powRatio",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForProposition_3_22_powRatio",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_termDifferenceQuotientBound",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.helperForProposition_3_22_termDifferenceQuotientBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_geometricBound",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForProposition_3_22_geometricBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_coeffOverScale",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.helperForProposition_3_22_coeffOverScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_differenceQuotientSplitAtScale",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForProposition_3_22_differenceQuotientSplitAtScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_dominantTermLowerBoundAtScale",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.helperForProposition_3_22_dominantTermLowerBoundAtScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_remainderBoundAtScale",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.helperForProposition_3_22_remainderBoundAtScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_notTendstoAlongChosenScales",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.helperForProposition_3_22_notTendstoAlongChosenScales",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition_3_22",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.proposition_3_22",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1f488f44f5e0695f5dc5ad1f1e57e1c5bb5b0ece9cdb891b71eecab2b9bf7f88",
+  "source_target_sha256": "3f7058955b19232324687417915b2fac8d19538fcc840496ff645110dbebb283"
+}

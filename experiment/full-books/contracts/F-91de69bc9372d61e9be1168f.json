@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+  "source_sha256": "5ce14a5fe03442051af562847a1beea32fc6ce278474934425ce2e3aaae667fb",
+  "units": [
+    {
+      "item_key": "C-de95f79569807168ff78cceb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+      "chapter": "Chap06",
+      "source_name": "soft_thresholding",
+      "kind": "def",
+      "line": 22,
+      "original_header": "def soft_thresholding (lam : α) : α → α",
+      "natural_language_context": "Definition 6.2: the soft thresholding function with parameter `λ` is the map\n`y ↦ (|y| - λ)⁺ * sign y`.",
+      "source_sha256": "5ce14a5fe03442051af562847a1beea32fc6ce278474934425ce2e3aaae667fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae04786558a6660e1a81a84f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+      "chapter": "Chap06",
+      "source_name": "soft_thresholding_apply",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "@[simp] theorem soft_thresholding_apply (lam y : α) :\n    𝒯[lam] y = (|y| - lam)⁺ * sign y",
+      "natural_language_context": "Evaluating the soft-thresholding operator gives its defining positive-part/sign formula.",
+      "source_sha256": "5ce14a5fe03442051af562847a1beea32fc6ce278474934425ce2e3aaae667fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-83bff3b1d58ba0722fc6a54b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+      "chapter": "Chap06",
+      "source_name": "soft_thresholding_eq_piecewise",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem soft_thresholding_eq_piecewise {lam : α} (hlam : 0 ≤ lam) (y : α) :\n    𝒯[lam] y =\n      if lam ≤ y then y - lam else if |y| < lam then 0 else y + lam",
+      "natural_language_context": "For a nonnegative threshold, soft thresholding has the usual three-branch piecewise\npresentation.",
+      "source_sha256": "5ce14a5fe03442051af562847a1beea32fc6ce278474934425ce2e3aaae667fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

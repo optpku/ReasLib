@@ -1,5 +1,13 @@
 module
-public import Mathlib
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.MetricSpace.Completion
+public import Mathlib.Topology.Separation.Hausdorff
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.UniformSpace.Cauchy
+public import Mathlib.Topology.UniformSpace.Completion
+public import Mathlib.Tactic
 
 
 public import Analysis2_Tao_2022.Chap01.section04_part1

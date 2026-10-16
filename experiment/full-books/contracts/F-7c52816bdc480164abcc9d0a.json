@@ -1,0 +1,280 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+  "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+  "units": [
+    {
+      "item_key": "C-5e725291b67710881e89c5d2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "oneOverNatSeqInUnitInterval",
+      "kind": "def",
+      "line": 9,
+      "original_header": "noncomputable def oneOverNatSeqInUnitInterval :\n    ℕ → {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): the sequence `(1/n)_{n≥1}` viewed as a map\n`ℕ → [0,1]`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ea0884925d877994130a3d6e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "unitIntervalOne",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def unitIntervalOne : {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): the point `1` in the closed unit interval.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-71f3445675a5181c304a274e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "unitIntervalZero",
+      "kind": "def",
+      "line": 22,
+      "original_header": "def unitIntervalZero : {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): the point `0` in the closed unit interval.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-34bbb0cf1a770d99ce0fcb6f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "swapEndpointsOnUnitInterval_apply_simp",
+      "kind": "lemma",
+      "line": 26,
+      "original_header": "lemma swapEndpointsOnUnitInterval_apply_simp :\n    (swapEndpointsOnUnitInterval unitIntervalOne = unitIntervalZero) ∧\n    (swapEndpointsOnUnitInterval unitIntervalZero = unitIntervalOne) ∧\n    (∀ x : {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1},\n      ((x : ℝ) ≠ 0) → ((x : ℝ) ≠ 1) → swapEndpointsOnUnitInterval x = x)",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): explicit values of `swapEndpointsOnUnitInterval`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "swapEndpointsOnUnitInterval_apply_simp",
+          "owner_file": null,
+          "source_name": "swapEndpointsOnUnitInterval_apply_simp"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8574ea1b93bf89b006fce93f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "oneOverNatSeqInUnitInterval_coe_succ_and_interior",
+      "kind": "lemma",
+      "line": 39,
+      "original_header": "lemma oneOverNatSeqInUnitInterval_coe_succ_and_interior :\n    (∀ n, ((oneOverNatSeqInUnitInterval (Nat.succ n) :\n      {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}) : ℝ) =\n        (1 : ℝ) / (Nat.succ n : ℝ)) ∧\n    (∀ n ≥ 2,\n      ((oneOverNatSeqInUnitInterval n :\n        {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}) : ℝ) ≠ 0 ∧\n      ((oneOverNatSeqInUnitInterval n :\n        {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}) : ℝ) ≠ 1)",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): coercions and interior points of the sequence.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "oneOverNatSeqInUnitInterval_coe_succ_and_interior"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d3a4c9ba992215fac0ed702",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "swapEndpointsMetric_oneOverNatSeq_unitIntervalOne",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma swapEndpointsMetric_oneOverNatSeq_unitIntervalOne :\n    ∀ n ≥ 2,\n      swapEndpointsMetric (oneOverNatSeqInUnitInterval n) unitIntervalOne =\n        (1 : ℝ) / (n : ℝ)",
+      "natural_language_context": "Proposition 1.9 (prop:1.9): the swapped metric on the sequence near `1`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-87fedc63ace8a97a3d9e546b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "oneOverNat_converges_to_one_swapEndpointsMetric",
+      "kind": "theorem",
+      "line": 122,
+      "original_header": "theorem oneOverNat_converges_to_one_swapEndpointsMetric :\n    SeqConvergesFromWith (d",
+      "natural_language_context": "Proposition 1.9: let `X = [0,1]` with the usual metric `d(x,y)=|x-y|`,\nlet `f` swap `0` and `1` and fix all `x ∈ (0,1)`, and define\n`d'(x,y)=|f(x)-f(y)|`. Then the sequence `(1/n)_{n≥1}` converges to `1`\nwith respect to `d'`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-597373003f5c3404f9888d9e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_10_abs_dist_dist_le",
+      "kind": "lemma",
+      "line": 153,
+      "original_header": "lemma helperForProposition_1_10_abs_dist_dist_le {X : Type*} [MetricSpace X]\n    (a b c d : X) :\n    |dist a b - dist c d| ≤ dist a c + dist b d",
+      "natural_language_context": "Helper for Proposition 1.10: bound the difference of distances by a sum.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a6bff3c810659d032b490780",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "helperForProposition_1_10_max_index_eventually",
+      "kind": "lemma",
+      "line": 159,
+      "original_header": "lemma helperForProposition_1_10_max_index_eventually {P Q : ℕ → Prop} {N1 N2 : ℕ}\n    (hP : ∀ n ≥ N1, P n) (hQ : ∀ n ≥ N2, Q n) :\n    ∀ n ≥ max N1 N2, P n ∧ Q n",
+      "natural_language_context": "Helper for Proposition 1.10: combine two eventual bounds past a max index.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-326dd481332d4a8d24100772",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "dist_seq_converges_of_converges",
+      "kind": "theorem",
+      "line": 169,
+      "original_header": "theorem dist_seq_converges_of_converges {X : Type*} [MetricSpace X]\n    (x y : ℕ → X) (x0 y0 : X) :\n    SeqConvergesFromWith (d",
+      "natural_language_context": "Proposition 1.10: if `x_n → x` and `y_n → y` in a metric space, then\n`d(x_n,y_n)` converges to `d(x,y)`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ca6842998214827f577e755c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "l2Distance_le_l1Distance_le_sqrt_n_l2Distance_prop",
+      "kind": "theorem",
+      "line": 209,
+      "original_header": "theorem l2Distance_le_l1Distance_le_sqrt_n_l2Distance_prop\n    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :\n    l2Distance n x y ≤ taxicabMetric n x y ∧\n      taxicabMetric n x y ≤ Real.sqrt (n : ℝ) * l2Distance n x y",
+      "natural_language_context": "Proposition 1.30 (Comparison of ℓ^1 and ℓ^2 metrics): let `n ≥ 1` and\n`x,y ∈ ℝ^n`. Then `d_{ℓ^2}(x,y) ≤ d_{ℓ^1}(x,y) ≤ √n * d_{ℓ^2}(x,y)`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c776070c2bc8fbd4c7ba2568",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "one_div_sqrt_n_l2Distance_le_supNormMetric_le_l2Distance_prop",
+      "kind": "theorem",
+      "line": 217,
+      "original_header": "theorem one_div_sqrt_n_l2Distance_le_supNormMetric_le_l2Distance_prop\n    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :\n    (1 / Real.sqrt (n : ℝ)) * l2Distance n x y ≤ supNormMetric n x y ∧\n      supNormMetric n x y ≤ l2Distance n x y",
+      "natural_language_context": "Proposition 1.31 (Comparison of ℓ^2 and ℓ^∞ metrics): let `n ≥ 1` and\n`x,y ∈ ℝ^n`. Then `(1/√n) d_{ℓ^2}(x,y) ≤ d_{ℓ^∞}(x,y) ≤ d_{ℓ^2}(x,y)`.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-adfe5fcb35c8f385a8a0a3fa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap01/section01_part2.lean",
+      "chapter": "Chap01",
+      "source_name": "l1_l2_linf_convergence_equiv_Rn_metrics",
+      "kind": "theorem",
+      "line": 226,
+      "original_header": "theorem l1_l2_linf_convergence_equiv_Rn_metrics\n    (n : ℕ) (hn : 1 ≤ n) (x : ℕ → Fin n → ℝ) (x0 : Fin n → ℝ) :\n    SeqConvergesFromWith (taxicabMetric n) x 1 x0 ↔\n      (SeqConvergesFromWith (l2Distance n) x 1 x0 ∧\n        SeqConvergesFromWith (supNormMetric n) x 1 x0)",
+      "natural_language_context": "Proposition 1.32 (Equivalence of `ℓ^1`, `ℓ^2`, `ℓ^∞` metrics): let `n ≥ 1`.\nA sequence in `ℝ^n` converges to `x` with respect to one of these metrics iff\nit converges to `x` with respect to each of the other two metrics.",
+      "source_sha256": "726444c2407fb61aa2e17c26c0967dd8f8941aec937ef1fb495c0fa227341091",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap01.section01_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

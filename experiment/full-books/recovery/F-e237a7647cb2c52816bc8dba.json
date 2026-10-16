@@ -1,0 +1,345 @@
+{
+  "item_key": "F-e237a7647cb2c52816bc8dba",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap06/section02.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "example6_2_1_fn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.example6_2_1_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_1_limit",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.example6_2_1_limit",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_1_fn_continuous",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.example6_2_1_fn_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_example6_2_1_fn_of_pos",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.tendsto_example6_2_1_fn_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_example6_2_1_fn_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.tendsto_example6_2_1_fn_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_1_limit_not_continuous",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.example6_2_1_limit_not_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_of_uniformLimit",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.continuous_of_uniformLimit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_3_fn",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.example6_2_3_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_3_integral_half",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.example6_2_3_integral_half",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_3_pointwise_limit_zero",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.example6_2_3_pointwise_limit_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_3_integral_limit_ne_limit_integral",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.example6_2_3_integral_limit_ne_limit_integral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integral_interval_tendsto_of_uniform_limit",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.integral_interval_tendsto_of_uniform_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_5_abs_diff_le",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.example6_2_5_abs_diff_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_5_tendsto_uniformlyOn",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.example6_2_5_tendsto_uniformlyOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_5_intervalIntegrable",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.example6_2_5_intervalIntegrable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_5_integral_id",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.example6_2_5_integral_id",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_5_integral_limit",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.example6_2_5_integral_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_6_fn",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.example6_2_6_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_6_limit",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.example6_2_6_limit",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_6_fn_riemann_integral",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.example6_2_6_fn_riemann_integral",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_6_tendsto_dirichlet",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.example6_2_6_tendsto_dirichlet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_6_dirichlet_not_riemann_integrable",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.example6_2_6_dirichlet_not_riemann_integrable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_7_fn",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.example6_2_7_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_7_limit",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.example6_2_7_limit",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_7_fn_bounded",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.example6_2_7_fn_bounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_7_tendsto",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.example6_2_7_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_7_limit_unbounded",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.example6_2_7_limit_unbounded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_fn",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.example6_2_8_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_8_abs_le",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.example6_2_8_abs_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_uniform_tendsto_zero",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.example6_2_8_uniform_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_deriv_limit",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.example6_2_8_deriv_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_deriv",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.example6_2_8_deriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_deriv_not_tendsto_at_pi",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.example6_2_8_deriv_not_tendsto_at_pi",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_8_deriv_at_zero",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.example6_2_8_deriv_at_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_fn",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.example6_2_9_fn",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_9_limit",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.example6_2_9_limit",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_9_tendsto_of_ne_zero",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.example6_2_9_tendsto_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_tendsto_zero",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.example6_2_9_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_limit_not_continuous",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.example6_2_9_limit_not_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_deriv",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.example6_2_9_deriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_deriv_tendsto_zero",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.example6_2_9_deriv_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_deriv_not_uniform",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.example6_2_9_deriv_not_uniform",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_9_limit_not_differentiable",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.example6_2_9_limit_not_differentiable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uniform_limit_of_uniform_deriv",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.uniform_limit_of_uniform_deriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerSeries_uniform_on_compact",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.powerSeries_uniform_on_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerSeries_sum_continuous",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.powerSeries_sum_continuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_nat_succ_real",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.abs_nat_succ_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integral_powerSeries_eq_series",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.integral_powerSeries_eq_series",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "deriv_powerSeries_eq_series",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.deriv_powerSeries_eq_series",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_14_series",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.example6_2_14_series",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "example6_2_14_summable",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.example6_2_14_summable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_14_series_zero",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.example6_2_14_series_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_14_deriv",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.example6_2_14_deriv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_14_series_eq_real_exp",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.example6_2_14_series_eq_real_exp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "example6_2_15_series_closed_form",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.example6_2_15_series_closed_form",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b4ca2bbe19b585911971888d96a7686779c82cf6ee99b859386756a780bb25ac",
+  "source_target_sha256": "e83593a780781eeb628b8d33cdde8d31ae05032dfb141457bdf84f61a2ff83e2"
+}

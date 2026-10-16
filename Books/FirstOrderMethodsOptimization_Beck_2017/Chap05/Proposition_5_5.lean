@@ -1,3 +1,6 @@
+import Mathlib.Analysis.InnerProductSpace.NormPow
+import Mathlib.Analysis.Normed.Module.Ray
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9
 import Mathlib.Analysis.InnerProductSpace.Calculus

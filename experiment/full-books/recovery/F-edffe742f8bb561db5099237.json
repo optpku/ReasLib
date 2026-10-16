@@ -1,0 +1,117 @@
+{
+  "item_key": "F-edffe742f8bb561db5099237",
+  "file": "Books/Analysis2_Tao_2022/Chap01/section04_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_1_4_subseq_tendsto",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_1_4_subseq_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimits_completeSpace",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.completionViaFormalLimits_completeSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cauchySeq_const'",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.cauchySeq_const'",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimitsIota",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.completionViaFormalLimitsIota",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "completionViaFormalLimitsIota_props",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.completionViaFormalLimitsIota_props",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimitsIota_eq_iff",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.completionViaFormalLimitsIota_eq_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimitsIota_dist",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.completionViaFormalLimitsIota_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimitsIota_isometry",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.completionViaFormalLimitsIota_isometry",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_26_mk_mem_closure_range_iota",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForProposition_1_26_mk_mem_closure_range_iota",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_26_denseRange_iota",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForProposition_1_26_denseRange_iota",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimits_closure_range",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.completionViaFormalLimits_closure_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_27_tendsto_dist_to_limit",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForProposition_1_27_tendsto_dist_to_limit",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForProposition_1_27_formalLimitRel_const_of_tendsto",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForProposition_1_27_formalLimitRel_const_of_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completionViaFormalLimits_limit_eq_iota",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.completionViaFormalLimits_limit_eq_iota",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completeSpace_subtype_isClosed",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.completeSpace_subtype_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "completeSpace_subtype_of_isClosed",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.completeSpace_subtype_of_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_completion_metricSpace",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.exists_completion_metricSpace",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5436ce6627ee5d74c8bf736a24c953a4664e584f7cbb7f7d296bcada0f5ddd55",
+  "source_target_sha256": "2555a86aaea96ed8fa273409b77a9402ed75a5a8664d51309081940872bfb8a8"
+}

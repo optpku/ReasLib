@@ -1,0 +1,181 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+  "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+  "units": [
+    {
+      "item_key": "C-f4dfe8778b0309ebbfd21eca",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "continuousOn_riemannIntegrableOn",
+      "kind": "lemma",
+      "line": 16,
+      "original_header": "lemma continuousOn_riemannIntegrableOn {a b : ℝ} {f : ℝ → ℝ}\n    (hcont : ContinuousOn f (Set.Icc a b)) :\n    RiemannIntegrableOn f a b",
+      "natural_language_context": "Lemma 5.2.7: A continuous function on a closed bounded interval `[a, b]`\nbelongs to `ℛ([a, b])`, i.e., it is Riemann integrable on that interval.",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "continuousOn_riemannIntegrableOn",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "continuousOn_riemannIntegrableOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "riemannIntegral_tendsto_of_nested_intervals",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "riemannIntegral_tendsto_of_nested_intervals"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "continuousOn_Icc_of_continuousAt",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "continuousOn_Icc_of_continuousAt"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "riemannIntegrableOn_of_continuousAt_Ioo",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "riemannIntegrableOn_of_continuousAt_Ioo"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "riemannIntegrableOn_of_finite_discontinuities",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "riemannIntegrableOn_of_finite_discontinuities"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "riemannIntegral_congr_on_Icc",
+          "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+          "source_name": "riemannIntegral_congr_on_Icc"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a507ee6aa7d4170f13728ca0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegral_tendsto_of_nested_intervals",
+      "kind": "lemma",
+      "line": 295,
+      "original_header": "lemma riemannIntegral_tendsto_of_nested_intervals\n    {a b : ℝ} {f : ℝ → ℝ} (hbound : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M)\n    {a_seq b_seq : ℕ → ℝ}\n    (h_between : ∀ n, a < a_seq n ∧ a_seq n < b_seq n ∧ b_seq n < b)\n    (ha : Tendsto a_seq atTop (𝓝 a)) (hb : Tendsto b_seq atTop (𝓝 b))\n    (hf_seq : ∀ n, RiemannIntegrableOn f (a_seq n) (b_seq n)) :\n    ∃ hf_ab : RiemannIntegrableOn f a b,\n      Tendsto (fun n => riemannIntegral f (a_seq n) (b_seq n) (hf_seq n))\n        atTop (𝓝 (riemannIntegral f a b hf_ab))",
+      "natural_language_context": "Lemma 5.2.8: Let `f : [a, b] → ℝ` be bounded, and suppose sequences\n`aₙ, bₙ` satisfy `a < aₙ < bₙ < b` for all `n` with `aₙ → a` and `bₙ → b`.\nIf `f ∈ ℛ([aₙ, bₙ])` for every `n`, then `f ∈ ℛ([a, b])` and\n`∫_a^b f = lim_{n → ∞} ∫_{aₙ}^{bₙ} f`.",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7347a51f4a69dc2a340830d0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "continuousOn_Icc_of_continuousAt",
+      "kind": "lemma",
+      "line": 633,
+      "original_header": "lemma continuousOn_Icc_of_continuousAt {a b : ℝ} {f : ℝ → ℝ}\n    (hcont : ∀ x ∈ Set.Icc a b, ContinuousAt f x) :\n    ContinuousOn f (Set.Icc a b)",
+      "natural_language_context": "",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a00a7049759a57c6d6d08f0d",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegrableOn_of_continuousAt_Ioo",
+      "kind": "lemma",
+      "line": 639,
+      "original_header": "lemma riemannIntegrableOn_of_continuousAt_Ioo {a b : ℝ} {f : ℝ → ℝ}\n    (hbound : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M)\n    (hcont : ∀ x ∈ Set.Ioo a b, ContinuousAt f x) :\n    RiemannIntegrableOn f a b",
+      "natural_language_context": "",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-28981d7d5b67f0ca92539bb3",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegrableOn_of_finite_discontinuities",
+      "kind": "theorem",
+      "line": 758,
+      "original_header": "theorem riemannIntegrableOn_of_finite_discontinuities {a b : ℝ} {f : ℝ → ℝ}\n    (hbound : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M)\n    (hfinite : ({x | x ∈ Set.Icc a b ∧ ¬ ContinuousAt f x}).Finite) :\n    RiemannIntegrableOn f a b",
+      "natural_language_context": "Theorem 5.2.9: A bounded function on `[a, b]` with only finitely many\ndiscontinuities belongs to `ℛ([a, b])`, i.e., it is Riemann integrable.",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c93dc7116e5ab441a2588103",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part4.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegral_congr_on_Icc",
+      "kind": "lemma",
+      "line": 884,
+      "original_header": "lemma riemannIntegral_congr_on_Icc {a b : ℝ} {f g : ℝ → ℝ}\n    (hfg : ∀ x ∈ Set.Icc a b, g x = f x)\n    (hf : RiemannIntegrableOn f a b) :\n    ∃ hg : RiemannIntegrableOn g a b,\n      riemannIntegral g a b hg = riemannIntegral f a b hf",
+      "natural_language_context": "If two functions agree on `Set.Icc a b`, they are simultaneously\nRiemann integrable and have the same integral.",
+      "source_sha256": "61c540aeb1631128e29360892cc7d2b0ed1d3b96caf279bb44c70765fd07eb83",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part3",
+        "Mathlib"
+      ]
+    }
+  ]
+}

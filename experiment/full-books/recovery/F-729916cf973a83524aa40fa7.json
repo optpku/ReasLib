@@ -1,0 +1,39 @@
+{
+  "item_key": "F-729916cf973a83524aa40fa7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "conjugate_function",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.conjugate_function",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conjugate_function_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conjugate_function_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_primal",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.conjugate_function_primal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conjugate_function_primal_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.conjugate_function_primal_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "667dd81b67511e081811a63dfee7741e131e58040d3cfb2a1d503c82ac5fd3bd",
+  "source_target_sha256": "5f8cf551fa111b5489fc77be3de40bd7855cf915eb0798bc986c359298e21b80"
+}

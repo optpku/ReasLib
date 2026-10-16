@@ -1,4 +1,3 @@
-import Mathlib
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 import Mathlib.NumberTheory.Real.Irrational
 import Analysis2_Tao_2022.Chap04.section05_part1

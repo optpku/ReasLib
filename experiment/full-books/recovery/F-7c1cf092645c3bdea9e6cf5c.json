@@ -1,0 +1,33 @@
+{
+  "item_key": "F-7c1cf092645c3bdea9e6cf5c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "symmetric_eigenvalue_function",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.symmetric_eigenvalue_function",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetric_eigenvalue_function_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.symmetric_eigenvalue_function_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_eigenvalue_function_antitone",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.symmetric_eigenvalue_function_antitone",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e0cb217818006293e8ac7b3bfe42c568bf2b37ef7bbe6b17c83389959afca48b",
+  "source_target_sha256": "a47f0b2c3292103a96933eb151fda997fd50768477b990b03033e9a8d9396c29"
+}

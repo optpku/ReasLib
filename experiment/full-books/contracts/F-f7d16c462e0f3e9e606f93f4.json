@@ -1,0 +1,150 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+  "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+  "units": [
+    {
+      "item_key": "C-84ffac97be957ab2b1784f5b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "segmentPullbackContDiffOn",
+      "kind": "lemma",
+      "line": 34,
+      "original_header": "lemma segmentPullbackContDiffOn\n    {U : Set E} {f : E → ℝ} {x y : E}\n    (hf : ContDiffOn ℝ 2 f U) (hsegment : segment ℝ x y ⊆ U) :\n    ContDiffOn ℝ 2 (fun t : ℝ ↦ f (AffineMap.lineMap x y t)) (Set.uIcc (0 : ℝ) 1)",
+      "natural_language_context": "Helper for Theorem 5.10: restricting a `C²` function to the affine segment from `x` to `y`\nkeeps it `C²` on `uIcc (0 : ℝ) 1`.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-ef6f07f23d910f26a1903ccc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "segmentPullbackDerivWithinZero",
+      "kind": "lemma",
+      "line": 53,
+      "original_header": "lemma segmentPullbackDerivWithinZero\n    {U : Set E} {f : E → ℝ} {x y : E}\n    (hU_open : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (hsegment : segment ℝ x y ⊆ U) :\n    derivWithin (fun t : ℝ ↦ f (AffineMap.lineMap x y t)) (Set.uIcc (0 : ℝ) 1) 0 =\n      inner ℝ (∇ f x) (y - x)",
+      "natural_language_context": "Helper for Theorem 5.10: the first derivative of the segment pullback at `0` is the gradient\npairing `inner ℝ (∇ f x) (y - x)`.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-728f125d159b59637e0a6978",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "iteratedDerivTwoLineMap",
+      "kind": "lemma",
+      "line": 79,
+      "original_header": "lemma iteratedDerivTwoLineMap\n    {x y : E} (t : ℝ) :\n    iteratedDeriv 2 (AffineMap.lineMap x y : ℝ → E) t = 0",
+      "natural_language_context": "Helper for Theorem 5.10: the affine line map has vanishing second iterated derivative.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-586a97a4f3ded1a99e215cdc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "segmentPullbackIteratedDerivTwo",
+      "kind": "lemma",
+      "line": 93,
+      "original_header": "lemma segmentPullbackIteratedDerivTwo\n    {U : Set E} {f : E → ℝ} {x y : E}\n    (hU_open : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (hsegment : segment ℝ x y ⊆ U)\n    {t : ℝ} (ht : t ∈ Set.uIoo (0 : ℝ) 1) :\n    iteratedDeriv 2 (fun s : ℝ ↦ f (AffineMap.lineMap x y s)) t =\n      bilinearIteratedFDerivTwo ℝ f (AffineMap.lineMap x y t) (y - x) (y - x)",
+      "natural_language_context": "Helper for Theorem 5.10: the second derivative of the segment pullback is the Hessian\nquadratic form evaluated on the direction `y - x`.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-0c408a95341f37a3e604e010",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "linear_approximation_on_segment_with_lagrange_remainder",
+      "kind": "theorem",
+      "line": 141,
+      "original_header": "theorem linear_approximation_on_segment_with_lagrange_remainder\n    {U : Set E} {f : E → ℝ} {x y : E}\n    (hU_open : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (hsegment : segment ℝ x y ⊆ U) :\n    ∃ ξ ∈ segment ℝ x y,\n      f y = f x + inner ℝ (∇ f x) (y - x)\n        + (1 / 2 : ℝ) * bilinearIteratedFDerivTwo ℝ f ξ (y - x) (y - x)",
+      "natural_language_context": "Theorem 5.10: if a real-valued function is `C²` on an open set containing the segment\n`segment ℝ x y`, then it admits the second-order Taylor expansion with Lagrange remainder along\nthat segment.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-f8e804cc4798e97bc674aefa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_10.lean",
+      "chapter": "Chap05",
+      "source_name": "linear_approximation_with_lagrange_remainder",
+      "kind": "theorem",
+      "line": 208,
+      "original_header": "theorem linear_approximation_with_lagrange_remainder\n    {U : Set E} {f : E → ℝ} {x y : E} {r : ℝ}\n    (hU_open : IsOpen U) (hf : ContDiffOn ℝ 2 f U) (hball : Metric.ball x r ⊆ U)\n    (hy : y ∈ Metric.ball x r) :\n    ∃ ξ ∈ segment ℝ x y,\n      f y = f x + inner ℝ (∇ f x) (y - x)\n        + (1 / 2 : ℝ) * bilinearIteratedFDerivTwo ℝ f ξ (y - x) (y - x)",
+      "natural_language_context": "Source-facing corollary for Theorem 5.10: if `f : ℝ^n → ℝ` is twice continuously\ndifferentiable on an open set `U`\ncontaining the ball `Metric.ball x r`, then every `y` in that ball admits a point `ξ` on the\nsegment from `x` to `y` such that the second-order Taylor expansion of `f` at `x` with Lagrange\nremainder holds. The Hessian term is expressed by the canonical bilinear second derivative\n`bilinearIteratedFDerivTwo`.",
+      "source_sha256": "f75b4a5cc5d639ec89da4c178d13f00df35694e67455db736d8f00758545975b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno",
+        "Mathlib.Analysis.Calculus.Taylor",
+        "Mathlib.Analysis.Convex.Segment",
+        "Mathlib.Analysis.InnerProductSpace.Laplacian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    }
+  ]
+}

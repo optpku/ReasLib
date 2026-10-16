@@ -1,0 +1,21 @@
+{
+  "item_key": "F-388231cda457a971dc861b05",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_20.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "derivWithin_comp_right_endpoint",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.derivWithin_comp_right_endpoint",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "345bf2c6b165dda33e5e4b260ac8677d143ae16d4dae183060a361c6f1470a18",
+  "source_target_sha256": "5ca4bb1935fc9ae4129f2d8614c4cc6f30d354841c305043e39dedc25af05d52"
+}

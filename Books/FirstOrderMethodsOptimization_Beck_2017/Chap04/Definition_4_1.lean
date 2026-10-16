@@ -1,5 +1,4 @@
 module
-public import Mathlib
 
 
 public import ReasLib.Analysis.Convex.Conjugate
@@ -19,6 +18,17 @@ pairing minus `f` over all points of `E`. -/
 #check (conjugate_function_apply : ∀ {E : Type u} [AddCommGroup E] [Module ℝ E]
     (f : E → EReal) (y : Module.Dual ℝ E),
     conjugate_function f y = sSup (Set.range fun x : E ↦ (y x : EReal) - f x))
+
+/- Definition 4.1: the primal-space conjugate function `f*` on an inner product space `E` is
+the conjugate evaluated along the Riesz identification `toDualMap ℝ E`. -/
+#check (conjugate_function_primal : ∀ {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E],
+    (E → EReal) → E → EReal)
+
+/- Definition 4.1: evaluating `f∗` at `x` is the same as evaluating `conjugate_function f` at
+the dual vector corresponding to `x`. -/
+#check (conjugate_function_primal_apply : ∀ {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : E → EReal) (x : E),
+    conjugate_function_primal f x = conjugate_function f (InnerProductSpace.toDualMap ℝ E x))
 
 /-- Textbook postfix notation for the primal-space Fenchel conjugate. -/
 postfix:max "∗" => conjugate_function_primal

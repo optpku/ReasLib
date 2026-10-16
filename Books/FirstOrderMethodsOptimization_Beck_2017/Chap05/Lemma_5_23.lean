@@ -1,5 +1,6 @@
 module
-public import Mathlib
+public import Mathlib.Analysis.Convex.Intrinsic
+public import Mathlib.Analysis.Convex.Topology
 
 
 public import ReasLib.Analysis.Convex.IntrinsicInterior

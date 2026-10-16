@@ -1,0 +1,105 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+  "source_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+  "units": [
+    {
+      "item_key": "C-3e62bd127af6461a83a98b96",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "darbouxIntegral_add",
+      "kind": "lemma",
+      "line": 18,
+      "original_header": "lemma darbouxIntegral_add {a b c : ℝ} {f : ℝ → ℝ}\n    (hab : a < b) (hbc : b < c)\n    (hbound : ∃ M : ℝ, ∀ x ∈ Set.Icc a c, |f x| ≤ M) :\n    lowerDarbouxIntegral f a c =\n        lowerDarbouxIntegral f a b + lowerDarbouxIntegral f b c ∧\n      upperDarbouxIntegral f a c =\n        upperDarbouxIntegral f a b + upperDarbouxIntegral f b c",
+      "natural_language_context": "Lemma 5.2.1: If `a < b < c` and `f : [a, c] → ℝ` is bounded, then the\nlower and upper Darboux integrals over `[a, c]` split as the sums of the\nintegrals over `[a, b]` and `[b, c]`. That is,\n`∫̲_a^c f = ∫̲_a^b f + ∫̲_b^c f` and `∫̅_a^c f = ∫̅_a^b f + ∫̅_b^c f`.",
+      "source_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "darbouxIntegral_add"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-58a97ded2f449608b6ba0e31",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegrableOn_interval_split",
+      "kind": "lemma",
+      "line": 296,
+      "original_header": "lemma riemannIntegrableOn_interval_split {a b c : ℝ} {f : ℝ → ℝ}\n    (hab : a < b) (hbc : b < c) :\n    RiemannIntegrableOn f a c ↔\n      RiemannIntegrableOn f a b ∧ RiemannIntegrableOn f b c",
+      "natural_language_context": "Proposition 5.2.2: For `a < b < c`, a function `f : [a, c] → ℝ` is Riemann\nintegrable exactly when it is Riemann integrable on both `[a, b]` and `[b, c]`.\nIf `f` is integrable on `[a, c]`, then the integral splits as\n`∫_a^c f = ∫_a^b f + ∫_b^c f`.",
+      "source_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1f55a7e3259dc719a17ab6a0",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegral_split",
+      "kind": "lemma",
+      "line": 385,
+      "original_header": "lemma riemannIntegral_split {a b c : ℝ} {f : ℝ → ℝ} (hab : a < b) (hbc : b < c)\n    (hf : RiemannIntegrableOn f a c) :\n    ∃ hf_ab : RiemannIntegrableOn f a b,\n      ∃ hf_bc : RiemannIntegrableOn f b c,\n        riemannIntegral f a c hf =\n          riemannIntegral f a b hf_ab + riemannIntegral f b c hf_bc",
+      "natural_language_context": "",
+      "source_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-45130fa579b90c0005454092",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegrableOn_subinterval",
+      "kind": "lemma",
+      "line": 401,
+      "original_header": "lemma riemannIntegrableOn_subinterval {a b c d : ℝ} {f : ℝ → ℝ}\n    (hf : RiemannIntegrableOn f a b) (hac : a ≤ c) (hcd : c ≤ d) (hdb : d ≤ b) :\n    RiemannIntegrableOn f c d",
+      "natural_language_context": "Corollary 5.2.3: If `f ∈ ℛ([a, b])` and `[c, d] ⊆ [a, b]`, then the\nrestriction of `f` to `[c, d]` belongs to `ℛ([c, d])`.",
+      "source_sha256": "0855ddcd93ef547a5c02a7f068a133606ba8d3f3bbd0e5cbe636ffb164f0d0a2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

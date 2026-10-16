@@ -1,9 +1,12 @@
-import Mathlib
-import Mathlib.Topology.Connected.Basic
-import Mathlib.Topology.Connected.PathConnected
-import Mathlib.Topology.Continuous
-import Mathlib.Topology.Order.IntermediateValue
-import Analysis2_Tao_2022.Chap01.section01_part1
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Connected.PathConnected
+public import Mathlib.Topology.Continuous
+public import Mathlib.Topology.Order.IntermediateValue
+public import Analysis2_Tao_2022.Chap01.section01_part1
+
+@[expose] public section
 
 section Chap02
 section Section04
@@ -503,3 +506,5 @@ theorem connectedInSubset_equivalence_and_class_connected_closed (X : Type*) [Me
 
 end Section04
 end Chap02
+
+end

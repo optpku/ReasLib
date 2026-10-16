@@ -1,0 +1,590 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+  "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+  "units": [
+    {
+      "item_key": "C-93f3adf1bc10ed5de80d1034",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "IsAbsolutelyIntegrableOn",
+      "kind": "def",
+      "line": 8,
+      "original_header": "def IsAbsolutelyIntegrableOn {n : ℕ} (Ω : Set (Fin n → ℝ))\n    (f : Ω → EReal) : Prop",
+      "natural_language_context": "Definition 8.8: let `Ω ⊆ ℝ^n` be measurable. A measurable function `f` is absolutely\nintegrable on `Ω` iff the Lebesgue integral over `Ω` of `|f|` is finite.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ae33c03343e900f660dfc2cf",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "positiveNegativeParts",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def positiveNegativeParts {α : Type*} (f : α → ℝ) : (α → ℝ) × (α → ℝ)",
+      "natural_language_context": "Definition 8.9: for a real-valued function `f`, define its positive and negative parts\nby `f⁺ x = max (f x) 0` and `f⁻ x = -min (f x) 0`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31dbd1aab07a58c6bc43534a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_9_posPart_nonneg",
+      "kind": "lemma",
+      "line": 20,
+      "original_header": "lemma helperForProposition_8_9_posPart_nonneg\n    {α : Type*} (f : α → ℝ) (x : α) :\n    0 ≤ max (f x) 0",
+      "natural_language_context": "Helper for Proposition 8.9: the positive part `max (f x) 0` is nonnegative.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForProposition_8_9_posPart_nonneg"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e5c736b7fa10d13b9e65ad1c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_9_negPart_nonneg",
+      "kind": "lemma",
+      "line": 26,
+      "original_header": "lemma helperForProposition_8_9_negPart_nonneg\n    {α : Type*} (f : α → ℝ) (x : α) :\n    0 ≤ -min (f x) 0",
+      "natural_language_context": "Helper for Proposition 8.9: the negative part `-min (f x) 0` is nonnegative.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForProposition_8_9_negPart_nonneg"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cef71b29c7fcad3e3dea5a6c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_9_self_eq_posPart_sub_negPart_pointwise",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma helperForProposition_8_9_self_eq_posPart_sub_negPart_pointwise\n    {α : Type*} (f : α → ℝ) (x : α) :\n    f x = max (f x) 0 - (-min (f x) 0)",
+      "natural_language_context": "Helper for Proposition 8.9: pointwise decomposition `f = f⁺ - f⁻` using `max/min`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-63088a2cc37195dbdeb9338d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForProposition_8_9_abs_eq_posPart_add_negPart_pointwise",
+      "kind": "lemma",
+      "line": 49,
+      "original_header": "lemma helperForProposition_8_9_abs_eq_posPart_add_negPart_pointwise\n    {α : Type*} (f : α → ℝ) (x : α) :\n    |f x| = max (f x) 0 + -min (f x) 0",
+      "natural_language_context": "Helper for Proposition 8.9: pointwise decomposition `|f| = f⁺ + f⁻` using `max/min`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fc9f08d1fae0977ba40643fa",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_9",
+      "kind": "theorem",
+      "line": 61,
+      "original_header": "theorem proposition_8_9\n    {α : Type*} (f : α → ℝ) :\n    (∀ x : α, 0 ≤ max (f x) 0) ∧\n      (∀ x : α, 0 ≤ -min (f x) 0) ∧\n      (∀ x : α, f x = max (f x) 0 - (-min (f x) 0)) ∧\n      (∀ x : α, |f x| = max (f x) 0 + -min (f x) 0)",
+      "natural_language_context": "Proposition 8.9: for a real-valued function `f`, defining\n`f⁺ x := max (f x) 0` and `f⁻ x := -min (f x) 0`, one has\n`f⁺ ≥ 0`, `f⁻ ≥ 0`, `f = f⁺ - f⁻`, and `|f| = f⁺ + f⁻` pointwise.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-82898606cf3486fa285bd380",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "erealPositivePart",
+      "kind": "def",
+      "line": 80,
+      "original_header": "noncomputable def erealPositivePart {Ω : Type*} (f : Ω → EReal) : Ω → EReal",
+      "natural_language_context": "The positive part of an extended-real-valued function, `f⁺ = max (f, 0)`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66825760c75a4e75d8986997",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "erealNegativePart",
+      "kind": "def",
+      "line": 84,
+      "original_header": "noncomputable def erealNegativePart {Ω : Type*} (f : Ω → EReal) : Ω → EReal",
+      "natural_language_context": "The negative part of an extended-real-valued function, `f⁻ = max (-f, 0)`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a306ee3823c7d2e0197fa076",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "HasFiniteAbsIntegral",
+      "kind": "def",
+      "line": 89,
+      "original_header": "def HasFiniteAbsIntegral {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f : Ω → EReal) : Prop",
+      "natural_language_context": "Predicate asserting that an extended-real-valued function has finite absolute\nLebesgue integral.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-28ee10590b044365cfd64596",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "lebesgueIntegral",
+      "kind": "def",
+      "line": 96,
+      "original_header": "noncomputable def lebesgueIntegral {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f : Ω → EReal) (hf_measurable : Measurable f) (hf_abs : HasFiniteAbsIntegral μ f) : EReal",
+      "natural_language_context": "Definition 8.10 (Lebesgue integral): for a measurable `f : Ω → EReal` with\n`∫ |f| dμ < ∞`, define `f⁺ := max (f, 0)`, `f⁻ := max (-f, 0)`, and set\n`∫ f dμ := ∫ f⁺ dμ - ∫ f⁻ dμ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ec94df5759ff451d94300fd1",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_10_1",
+      "kind": "theorem",
+      "line": 104,
+      "original_header": "theorem proposition_8_10_1\n    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f g : Ω → ℝ) (hf : MeasureTheory.Integrable f μ) (_hg : MeasureTheory.Integrable g μ)\n    (c : ℝ) :\n    MeasureTheory.Integrable (fun x => c * f x) μ ∧\n      (∫ x, c * f x ∂ μ) = c * ∫ x, f x ∂ μ",
+      "natural_language_context": "Proposition 8.10.1: if `f,g : Ω → ℝ` are absolutely integrable, then for every\n`c : ℝ`, `cf` is absolutely integrable and `∫ cf dμ = c ∫ f dμ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3dcc910af65c71db60296867",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_10_2",
+      "kind": "theorem",
+      "line": 117,
+      "original_header": "theorem proposition_8_10_2\n    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f g : Ω → ℝ) (hf : MeasureTheory.Integrable f μ) (hg : MeasureTheory.Integrable g μ) :\n    MeasureTheory.Integrable (fun x => f x + g x) μ ∧\n      (∫ x, (f x + g x) ∂ μ) = (∫ x, f x ∂ μ) + (∫ x, g x ∂ μ)",
+      "natural_language_context": "Proposition 8.10.2: if `f,g : Ω → ℝ` are absolutely integrable\n(equivalently, integrable), then `f + g` is absolutely integrable and\n`∫ (f + g) dμ = ∫ f dμ + ∫ g dμ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-208058dc915d8094da4ccb2d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_10_3",
+      "kind": "theorem",
+      "line": 129,
+      "original_header": "theorem proposition_8_10_3\n    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f g : Ω → ℝ) (hf : MeasureTheory.Integrable f μ) (hg : MeasureTheory.Integrable g μ)\n    (hfg : ∀ x : Ω, f x ≤ g x) :\n    (∫ x, f x ∂ μ) ≤ (∫ x, g x ∂ μ)",
+      "natural_language_context": "Proposition 8.10.3: let `(Ω, 𝒜, μ)` be a measure space and let\n`f, g : Ω → ℝ` be absolutely integrable (`∫ |f| dμ < ∞` and `∫ |g| dμ < ∞`).\nIf `f x ≤ g x` for all `x ∈ Ω`, then `∫ f dμ ≤ ∫ g dμ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9343a7eed98b7ff80bcfd428",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_10_4",
+      "kind": "theorem",
+      "line": 139,
+      "original_header": "theorem proposition_8_10_4\n    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (f g : Ω → ℝ) (hf : MeasureTheory.Integrable f μ) (hg : MeasureTheory.Integrable g μ)\n    (hfg : f =ᵐ[μ] g) :\n    (∫ x, f x ∂ μ) = (∫ x, g x ∂ μ)",
+      "natural_language_context": "Proposition 8.10.4: let `(Ω, 𝒜, μ)` be a measure space and let\n`f, g : Ω → ℝ` be absolutely integrable (`∫ |f| dμ < ∞` and `∫ |g| dμ < ∞`).\nIf `f(x) = g(x)` for `μ`-almost every `x ∈ Ω`, then `∫ f dμ = ∫ g dμ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bc770702214a2ec8d4f405d7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_measurableLimitFromPointwiseTendsto",
+      "kind": "lemma",
+      "line": 149,
+      "original_header": "lemma helperForTheorem_8_5_measurableLimitFromPointwiseTendsto\n    {Ω : Type*} [MeasurableSpace Ω]\n    (fSeq : ℕ → Ω → EReal) (f : Ω → EReal)\n    (h_measurable : ∀ n : ℕ, Measurable (fSeq n))\n    (h_tendsto : ∀ x : Ω, Filter.Tendsto (fun n : ℕ => fSeq n x) Filter.atTop (nhds (f x))) :\n    Measurable f",
+      "natural_language_context": "Helper for Theorem 8.5: measurability of a pointwise limit in `EReal`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-567e9bd7508d2395a1f75b37",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_posPartToENNReal_le_abs",
+      "kind": "lemma",
+      "line": 161,
+      "original_header": "lemma helperForTheorem_8_5_posPartToENNReal_le_abs\n    (z : EReal) :\n    (max z 0).toENNReal ≤ EReal.abs z",
+      "natural_language_context": "Helper for Theorem 8.5: the positive-part ENNReal map is bounded by absolute value.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e7c4a4429b98a969a61e7ac3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_negPartToENNReal_le_abs",
+      "kind": "lemma",
+      "line": 177,
+      "original_header": "lemma helperForTheorem_8_5_negPartToENNReal_le_abs\n    (z : EReal) :\n    (max (-z) 0).toENNReal ≤ EReal.abs z",
+      "natural_language_context": "Helper for Theorem 8.5: the negative-part ENNReal map is bounded by absolute value.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-57fc5a3575eebec82207d385",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_abs_eq_posPartAddNegPart",
+      "kind": "lemma",
+      "line": 184,
+      "original_header": "lemma helperForTheorem_8_5_abs_eq_posPartAddNegPart\n    (z : EReal) :\n    EReal.abs z = (max z 0).toENNReal + (max (-z) 0).toENNReal",
+      "natural_language_context": "Helper for Theorem 8.5: decomposition of absolute value into positive and negative ENNReal\nparts.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8663c96d22547deb498048f3",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_abs_le_posPartAddNegPart",
+      "kind": "lemma",
+      "line": 197,
+      "original_header": "lemma helperForTheorem_8_5_abs_le_posPartAddNegPart\n    (z : EReal) :\n    EReal.abs z ≤ (max z 0).toENNReal + (max (-z) 0).toENNReal",
+      "natural_language_context": "Helper for Theorem 8.5: absolute value is bounded by positive and negative ENNReal parts.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-60315e3f137313ef32af58ff",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_5_hasFiniteAbsIntegral_of_domination",
+      "kind": "lemma",
+      "line": 203,
+      "original_header": "lemma helperForTheorem_8_5_hasFiniteAbsIntegral_of_domination\n    {Ω : Type*} [MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω)\n    (g : Ω → EReal) (F : Ω → ENNReal)\n    (hF_integrable : (∫⁻ x, F x ∂μ) < ⊤)\n    (h_dom : ∀ x : Ω, EReal.abs (g x) ≤ (F x : EReal)) :\n    HasFiniteAbsIntegral μ g",
+      "natural_language_context": "Helper for Theorem 8.5: domination by an integrable bound yields finite absolute integral.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bc92667803bb382e11832669",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "lebesgue_dominated_convergence_on_subtype",
+      "kind": "theorem",
+      "line": 218,
+      "original_header": "theorem lebesgue_dominated_convergence_on_subtype\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (hΩ : MeasurableSet Ω)\n    (fSeq : ℕ → Ω → EReal) (f : Ω → EReal)\n    (h_measurable : ∀ n : ℕ, Measurable (fSeq n))\n    (h_tendsto : ∀ x : Ω, Filter.Tendsto (fun n : ℕ => fSeq n x) Filter.atTop (nhds (f x)))\n    (F : Ω → ENNReal) (hF_measurable : Measurable F)\n    (hF_integrable :\n      (∫⁻ x, F x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)) < ⊤)\n    (h_dom : ∀ n : ℕ, ∀ x : Ω, EReal.abs (fSeq n x) ≤ (F x : EReal)) :\n    ∃ (hf_measurable : Measurable f)\n      (hf_abs :\n        HasFiniteAbsIntegral (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) f)\n      (hfSeq_abs : ∀ n : ℕ,\n        HasFiniteAbsIntegral (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) (fSeq n)),\n      Filter.Tendsto\n        (fun n : ℕ =>\n          lebesgueIntegral (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)\n            (fSeq n) (h_measurable n) (hfSeq_abs n))\n        Filter.atTop\n        (nhds (lebesgueIntegral (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)\n          f hf_measurable hf_abs))",
+      "natural_language_context": "Theorem 8.5 (Lebesgue dominated convergence theorem): let `Ω ⊆ ℝ^n` be measurable,\nlet `fₙ : Ω → EReal` be measurable with pointwise limit `f`, and suppose there is a\nmeasurable `F : Ω → [0, ∞]` with finite integral such that `|fₙ x| ≤ F x` for all `x`\nand all `n`. Then `f` is measurable, `∫ |f| < ∞`, and `∫ f` is the limit of `∫ fₙ`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0c9921055c161d5dda5e4b03",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "upperLowerLebesgueIntegralsOn",
+      "kind": "def",
+      "line": 393,
+      "original_header": "noncomputable def upperLowerLebesgueIntegralsOn {n : ℕ}\n    (Ω : Set (Fin n → ℝ)) (hΩ : MeasurableSet Ω) (f : Ω → ℝ) : EReal × EReal",
+      "natural_language_context": "Definition 8.11 (Upper and lower Lebesgue integrals): let `Ω ⊆ ℝ^n` be measurable and\n`f : Ω → ℝ`. The upper integral is the infimum of integrals of absolutely integrable\nmajorants of `f`, and the lower integral is the supremum of integrals of absolutely\nintegrable minorants of `f`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a533f89262317d862f74247",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForLemma_8_9_negUpperCandidate_iff_lowerCandidate",
+      "kind": "lemma",
+      "line": 404,
+      "original_header": "lemma helperForLemma_8_9_negUpperCandidate_iff_lowerCandidate\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (f : Ω → ℝ) (I : EReal) :\n    (I ∈ {J : EReal | ∃ g : Ω → ℝ,\n      MeasureTheory.Integrable g (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      (∀ x : Ω, (-f x) ≤ g x) ∧\n      J = (∫ x, g x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) : ℝ)}) ↔\n    (-I ∈ {J : EReal | ∃ g : Ω → ℝ,\n      MeasureTheory.Integrable g (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      (∀ x : Ω, g x ≤ f x) ∧\n      J = (∫ x, g x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) : ℝ)})",
+      "natural_language_context": "Helper for Lemma 8.9: upper-candidate membership for `-f` is equivalent to lower-candidate\nmembership for `f` after negating the candidate value.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0942023ce986e4f8c0f59bc0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForLemma_8_9_negLowerCandidate_iff_upperCandidate",
+      "kind": "lemma",
+      "line": 437,
+      "original_header": "lemma helperForLemma_8_9_negLowerCandidate_iff_upperCandidate\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (f : Ω → ℝ) (I : EReal) :\n    (I ∈ {J : EReal | ∃ g : Ω → ℝ,\n      MeasureTheory.Integrable g (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      (∀ x : Ω, g x ≤ (-f x)) ∧\n      J = (∫ x, g x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) : ℝ)}) ↔\n    (-I ∈ {J : EReal | ∃ g : Ω → ℝ,\n      MeasureTheory.Integrable g (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      (∀ x : Ω, f x ≤ g x) ∧\n      J = (∫ x, g x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) : ℝ)})",
+      "natural_language_context": "Helper for Lemma 8.9: lower-candidate membership for `-f` is equivalent to upper-candidate\nmembership for `f` after negating the candidate value.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-04a25579189997d7776e2d20",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForLemma_8_9_upperLower_neg_components",
+      "kind": "lemma",
+      "line": 470,
+      "original_header": "lemma helperForLemma_8_9_upperLower_neg_components\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (hΩ : MeasurableSet Ω) (f : Ω → ℝ) :\n    (upperLowerLebesgueIntegralsOn Ω hΩ (fun x => -f x)).1 =\n        -(upperLowerLebesgueIntegralsOn Ω hΩ f).2 ∧\n      (upperLowerLebesgueIntegralsOn Ω hΩ (fun x => -f x)).2 =\n        -(upperLowerLebesgueIntegralsOn Ω hΩ f).1",
+      "natural_language_context": "Helper for Lemma 8.9: the upper/lower components for `-f` are the negations of the lower/upper\ncomponents for `f`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6ad5d74418ef7db7df7d3d0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForLemma_8_9_finalize_from_component_equalities",
+      "kind": "lemma",
+      "line": 555,
+      "original_header": "lemma helperForLemma_8_9_finalize_from_component_equalities\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (hΩ : MeasurableSet Ω) (f : Ω → ℝ) (A : ℝ)\n    (hUpper : (upperLowerLebesgueIntegralsOn Ω hΩ f).1 = (A : EReal))\n    (hLower : (upperLowerLebesgueIntegralsOn Ω hΩ f).2 = (A : EReal)) :\n    (upperLowerLebesgueIntegralsOn Ω hΩ f).1 = (A : EReal) ∧\n      (upperLowerLebesgueIntegralsOn Ω hΩ f).2 = (A : EReal) ∧\n      (upperLowerLebesgueIntegralsOn Ω hΩ (fun x => -f x)).1 = (-A : EReal) ∧\n      (upperLowerLebesgueIntegralsOn Ω hΩ (fun x => -f x)).2 = (-A : EReal)",
+      "natural_language_context": "Helper for Lemma 8.9: from equal upper/lower component values at `A`, conclude the same\nequalities for `f` and the corresponding sign-flipped values for `-f`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ddcb03c6c572755546b4db16",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "lemma_8_9",
+      "kind": "theorem",
+      "line": 581,
+      "original_header": "theorem lemma_8_9\n    {n : ℕ} (Ω : Set (Fin n → ℝ)) (hΩ : MeasurableSet Ω) (f : Ω → ℝ) (A : ℝ)\n    (hUpper : (upperLowerLebesgueIntegralsOn Ω hΩ f).1 = (A : EReal))\n    (hLower : (upperLowerLebesgueIntegralsOn Ω hΩ f).2 = (A : EReal)) :\n    (upperLowerLebesgueIntegralsOn Ω hΩ f).1 = (upperLowerLebesgueIntegralsOn Ω hΩ f).2 ∧\n      MeasureTheory.Integrable f\n        (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      MeasureTheory.Integrable (fun x => |f x|)\n        (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume) ∧\n      (∫ x, f x ∂ (MeasureTheory.Measure.comap Subtype.val MeasureTheory.volume)) = A ∧\n      (let Ωneg : Set (Fin n → ℝ)",
+      "natural_language_context": "Lemma 8.9: let `Ω ⊆ ℝ^n` be measurable and `f : Ω → ℝ`. If the upper and lower\nLebesgue-integral components of `f` are both equal to a finite value `A : ℝ`, then `f` is\nintegrable (hence absolutely integrable) on the subtype measure, the integral of `f` is `A`,\nthe upper/lower components for `f` are `A`, and the upper/lower components for `-f` are `-A`.\nIn particular, the usual integral agrees with both upper and lower components.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-073e7ef6e80187c8d135f626",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "ae_eq_of_integrable_le_and_integral_eq_on_real",
+      "kind": "theorem",
+      "line": 954,
+      "original_header": "theorem ae_eq_of_integrable_le_and_integral_eq_on_real\n    (f g : ℝ → ℝ) (hf_measurable : Measurable f) (hg_measurable : Measurable g)\n    (hf_integrable : MeasureTheory.Integrable f) (hg_integrable : MeasureTheory.Integrable g)\n    (hfg_le : ∀ x : ℝ, f x ≤ g x)\n    (h_integral_eq : (∫ x, f x) = ∫ x, g x) :\n    f =ᵐ[MeasureTheory.volume] g",
+      "natural_language_context": "Proposition 8.11: if measurable real-valued functions `f` and `g` on `ℝ` are integrable,\nsatisfy `f x ≤ g x` for all `x`, and have equal integrals, then `f = g` almost everywhere\nwith respect to Lebesgue measure.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-84c098c46128e561a5470a09",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section03.lean",
+      "chapter": "Chap08",
+      "source_name": "proposition_8_12",
+      "kind": "theorem",
+      "line": 970,
+      "original_header": "theorem proposition_8_12 :\n    let f : ℕ → ℝ → ℝ",
+      "natural_language_context": "Proposition 8.12: defining `fₙ = χ_[n,n+1) - χ_[n+1,n+2)` on `ℝ`, the partial sums\nfrom `n = 1` converge pointwise to `g = χ_[1,2)`, and integration does not commute with\nthis series:\n`∫ (∑_{n=1}^∞ fₙ) dm ≠ ∑_{n=1}^∞ ∫ fₙ dm`.",
+      "source_sha256": "95faca805f9e80eb7b5de04d11291cce0405d74c59dec72b0c0216d6dd8ef9dc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

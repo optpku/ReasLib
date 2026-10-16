@@ -2309,5 +2309,92 @@
     "restored_public_declaration_scope": false,
     "method": "restore_original_import_contract",
     "status": "applied"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+    "imports": [
+      "Mathlib.Analysis.InnerProductSpace.Calculus"
+    ],
+    "before_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+    "after_sha256": "04f5971e290ea1d1b0f966c45fa3bced3880279a635b79614bc585d6f2ad3585",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/00.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_13.lean",
+    "imports": [
+      "Mathlib.Data.Real.StarOrdered"
+    ],
+    "before_sha256": "49e7edd29f9ea7bcb2d235443f1d22a77472c26d10279974164117d7673c6c2f",
+    "after_sha256": "8269cb24eedacff4fe7e1b93d70c8538fa1886125157dc9240d4b04358b49caa",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/01.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Remark_5_9.lean",
+    "imports": [
+      "Mathlib.Analysis.Convex.Mul"
+    ],
+    "before_sha256": "3dca0bde3f1f82e20119aac50aec309e283a3fc71440d7def6c49c6f226ffa5a",
+    "after_sha256": "bb8e7d7061e106e24ce71c294e02b5a032382416a3b9a6b414cb5ce662e1d9fa",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/02.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_5.lean",
+    "imports": [
+      "Mathlib.Analysis.SpecialFunctions.Pow.Deriv",
+      "Mathlib.Analysis.InnerProductSpace.NormPow",
+      "Mathlib.Analysis.Normed.Module.Ray"
+    ],
+    "before_sha256": "d86b0fa6deda415db885b1ee144c54b5f8bcae9a6eaaabc22c6191fa9c093ffe",
+    "after_sha256": "9bbd7560aca5a904405d7b41d1a5a70cf038eabe88101b38702b0b57e2a0a0c6",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/03.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_16.lean",
+    "imports": [
+      "Mathlib.Analysis.Convex.Mul"
+    ],
+    "before_sha256": "5c75794c232b903a3484e61f7d6422fe28a72e49961f9e8c3c05c6599f8bdb24",
+    "after_sha256": "133e8f4293462e022029dfa78c4984604d2401438d2051d9a7112b662a4663e2",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/04.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+    "imports": [
+      "Mathlib.Analysis.Matrix.Order",
+      "Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order"
+    ],
+    "before_sha256": "db4e1c8e844773762e1bb9689ae7f59c82ac72a627375dc33e289861dc6f0759",
+    "after_sha256": "c3d4650204188335cee8b5b4f8a798f2db20ab3ed36de988a3b862650dae5538",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/05.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
+  },
+  {
+    "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Remark_5_18.lean",
+    "imports": [
+      "Mathlib.Analysis.Complex.ExponentialBounds"
+    ],
+    "before_sha256": "fac169e603213a20f48c958cd630456212aa1b6fb95262002373e2dbe939ebe9",
+    "after_sha256": "45d6ffe9719ef849499f7b42a3f9e058af1ea383dd167f41127650fd3d2ae582",
+    "exit_code": 0,
+    "log": "/root/workspace/wlm/reaslib-incremental-20261014/runtime/precise-import-repair-20261016T0855/06.log",
+    "status": "applied",
+    "method": "restore_verified_precise_dependency_imports"
   }
 ]

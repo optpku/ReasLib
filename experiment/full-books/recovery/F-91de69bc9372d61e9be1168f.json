@@ -1,0 +1,33 @@
+{
+  "item_key": "F-91de69bc9372d61e9be1168f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "soft_thresholding",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.soft_thresholding",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "soft_thresholding_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.soft_thresholding_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "soft_thresholding_eq_piecewise",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.soft_thresholding_eq_piecewise",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5904a1af72edf0919554d3b9598900ead483c92dfb20390d887c123ecfb6a748",
+  "source_target_sha256": "08af10b8b829ed3c8e8cd666b7aa03ea5b1f6bc1c62dd4e1b72d2ac304058972"
+}

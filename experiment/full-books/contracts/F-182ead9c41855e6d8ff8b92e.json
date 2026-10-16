@@ -1,0 +1,127 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+  "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+  "units": [
+    {
+      "item_key": "C-5c2daffdd76aac7dd8efdc1e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_6_integrable_of_absIntegrable",
+      "kind": "lemma",
+      "line": 10,
+      "original_header": "lemma helperForTheorem_8_6_integrable_of_absIntegrable\n    (f : ℝ × ℝ → ℝ)\n    (hf_meas : AEMeasurable f (volume : Measure (ℝ × ℝ)))\n    (hfin : Integrable (fun z : ℝ × ℝ => |f z|)) :\n    Integrable f",
+      "natural_language_context": "Helper for Theorem 8.6: absolute integrability of a real-valued function on `ℝ²`\nimplies its integrability.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForTheorem_8_6_integrable_of_absIntegrable"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-920502ff5a35252323bd7dba",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_6_sections_and_outer_integrable",
+      "kind": "lemma",
+      "line": 21,
+      "original_header": "lemma helperForTheorem_8_6_sections_and_outer_integrable\n    (f : ℝ × ℝ → ℝ)\n    (hf_int : Integrable f) :\n    (∀ᵐ x : ℝ ∂(volume : Measure ℝ), Integrable (fun y : ℝ => f (x, y))) ∧\n    (∀ᵐ y : ℝ ∂(volume : Measure ℝ), Integrable (fun x : ℝ => f (x, y))) ∧\n    Integrable (fun x : ℝ => ∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧\n    Integrable (fun y : ℝ => ∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ))",
+      "natural_language_context": "Helper for Theorem 8.6: integrability on `ℝ²` gives a.e. integrable sections\nand integrability of the iterated-integral functions.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b88308252eda687d08ea8592",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_6_fubini_equalities_for_f",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma helperForTheorem_8_6_fubini_equalities_for_f\n    (f : ℝ × ℝ → ℝ)\n    (hf_int : Integrable f) :\n    (∫ z : ℝ × ℝ, f z ∂(volume : Measure (ℝ × ℝ))) =\n      (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) ∧\n    (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =\n      (∫ y : ℝ, (∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ))",
+      "natural_language_context": "Helper for Theorem 8.6: Fubini equalities for an integrable real-valued function on `ℝ²`.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-93006e0e53e9a6fbb5df08b0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "helperForTheorem_8_6_tonelli_equalities_for_abs",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma helperForTheorem_8_6_tonelli_equalities_for_abs\n    (f : ℝ × ℝ → ℝ)\n    (hfin : Integrable (fun z : ℝ × ℝ => |f z|)) :\n    (∫ x : ℝ, (∫ y : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =\n      (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) ∧\n    (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) =\n      (∫ y : ℝ, (∫ x : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ))",
+      "natural_language_context": "Helper for Theorem 8.6: Tonelli equalities for the absolute value `|f|` on `ℝ²`.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a6b3bb55527310772c63c42b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "fubini_tonelli_absolutely_integrable_R2",
+      "kind": "theorem",
+      "line": 85,
+      "original_header": "theorem fubini_tonelli_absolutely_integrable_R2\n    (f : ℝ × ℝ → ℝ)\n    (hf_meas : AEMeasurable f (volume : Measure (ℝ × ℝ)))\n    (hfin : Integrable (fun z : ℝ × ℝ => |f z|)) :\n    (∀ᵐ x : ℝ ∂(volume : Measure ℝ), Integrable (fun y : ℝ => f (x, y))) ∧\n    (∀ᵐ y : ℝ ∂(volume : Measure ℝ), Integrable (fun x : ℝ => f (x, y))) ∧\n    Integrable (fun x : ℝ => ∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧\n    Integrable (fun y : ℝ => ∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧\n    (∫ z : ℝ × ℝ, f z ∂(volume : Measure (ℝ × ℝ))) =\n      (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) ∧\n    (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =\n      (∫ y : ℝ, (∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) ∧\n    (∫ x : ℝ, (∫ y : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =\n      (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) ∧\n    (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) =\n      (∫ y : ℝ, (∫ x : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ))",
+      "natural_language_context": "Theorem 8.6 (Fubini--Tonelli for absolutely integrable functions on `ℝ²`):\nif `f : ℝ × ℝ → ℝ` is Lebesgue measurable and `∫ |f| < ∞` on `ℝ²`, then for almost every\n`x` the section `y ↦ f (x, y)` is integrable, for almost every `y` the section `x ↦ f (x, y)`\nis integrable, the iterated-integral functions are integrable, and both the Fubini equalities\nfor `f` and for `|f|` hold.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e50d43deac1e503c42c6352",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+      "chapter": "Chap08",
+      "source_name": "fubini_theorem_R2",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem fubini_theorem_R2\n    (f : ℝ × ℝ → ℝ)\n    (hf_meas : AEMeasurable f (volume : Measure (ℝ × ℝ)))\n    (hfin : Integrable (fun z : ℝ × ℝ => |f z|)) :\n    (∀ᵐ x : ℝ ∂(volume : Measure ℝ), Integrable (fun y : ℝ => f (x, y))) ∧\n    Integrable (fun x : ℝ => ∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧\n    (∀ᵐ y : ℝ ∂(volume : Measure ℝ), Integrable (fun x : ℝ => f (x, y))) ∧\n    Integrable (fun y : ℝ => ∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧\n    (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =\n      (∫ z : ℝ × ℝ, f z ∂(volume : Measure (ℝ × ℝ))) ∧\n    (∫ z : ℝ × ℝ, f z ∂(volume : Measure (ℝ × ℝ))) =\n      (∫ y : ℝ, (∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ))",
+      "natural_language_context": "Theorem 8.7 (Fubini's theorem): if `f : ℝ × ℝ → ℝ` is Lebesgue measurable and\n`∫ |f| < ∞` on `ℝ²`, then (1) for almost every `x`, the section `y ↦ f (x, y)` is\nabsolutely integrable and `F x := ∫ y, f (x, y)` defines an `L¹` function of `x`;\n(2) for almost every `y`, the section `x ↦ f (x, y)` is absolutely integrable and\n`G y := ∫ x, f (x, y)` defines an `L¹` function of `y`; and (3) the two iterated\nintegrals agree with the integral over `ℝ²`.",
+      "source_sha256": "52e1602eb58b65aabc4b5ddf728281952bf17b34916835b3cd6367a853dc53b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

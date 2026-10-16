@@ -1,0 +1,660 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+  "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+  "units": [
+    {
+      "item_key": "C-0950120779ff2e98d04bfaee",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "periodicInnerProduct_linearity_first",
+      "kind": "lemma",
+      "line": 10,
+      "original_header": "lemma periodicInnerProduct_linearity_first\n    (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (c : ℂ) :\n    periodicInnerProduct (addPeriodicFunction f g) h =\n      periodicInnerProduct f h + periodicInnerProduct g h ∧\n      periodicInnerProduct (smulPeriodicFunction c f) g = c * periodicInnerProduct f g",
+      "natural_language_context": "Lemma 5.2.5c (Properties of the inner product (c), linearity in the first\nvariable): for `f, g, h ∈ C(ℝ/ℤ; ℂ)` and `c ∈ ℂ`,\n`⟪f + g, h⟫ = ⟪f, h⟫ + ⟪g, h⟫` and `⟪cf, g⟫ = c ⟪f, g⟫`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "periodicInnerProduct_linearity_first"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6cd0d7bd5c98995f25c7ca5d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForLemma_5_2_5d_star_swap",
+      "kind": "lemma",
+      "line": 51,
+      "original_header": "lemma helperForLemma_5_2_5d_star_swap\n    (u v : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :\n    star (periodicInnerProduct u v) = periodicInnerProduct v u",
+      "natural_language_context": "Helper for Lemma 5.2.5d: taking the star of `periodicInnerProduct u v`\nswaps the arguments.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "helperForLemma_5_2_5d_star_swap"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-498697f95fa5a293565065d4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "periodicInnerProduct_antilinearity_second",
+      "kind": "lemma",
+      "line": 59,
+      "original_header": "lemma periodicInnerProduct_antilinearity_second\n    (f g h : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) (c : ℂ) :\n    periodicInnerProduct f (addPeriodicFunction g h) =\n      periodicInnerProduct f g + periodicInnerProduct f h ∧\n      periodicInnerProduct f (smulPeriodicFunction c g) = star c * periodicInnerProduct f g",
+      "natural_language_context": "Lemma 5.2.5d (Properties of the inner product (d), antilinearity in the\nsecond variable): for `f, g, h ∈ C(ℝ/ℤ; ℂ)` and `c ∈ ℂ`,\n`⟪f, g + h⟫ = ⟪f, g⟫ + ⟪f, h⟫` and `⟪f, cg⟫ = \\overline{c} ⟪f, g⟫`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9700184859ce8d3d62543f73",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "periodicLInftyNorm",
+      "kind": "def",
+      "line": 88,
+      "original_header": "noncomputable def periodicLInftyNorm\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) : ℝ",
+      "natural_language_context": "The `L^∞` norm on continuous, `1`-periodic complex-valued functions,\ntaken as the supremum of `‖f(x)‖` on `[0,1]`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b2b95c183ce4a4a5483c5ae",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_zero_mem_Icc",
+      "kind": "lemma",
+      "line": 93,
+      "original_header": "lemma helperForExercise_5_2_3_zero_mem_Icc :\n    (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1",
+      "natural_language_context": "Helper for Exercise 5.2.3: `0` belongs to the fundamental interval `[0,1]`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ebff26f47d4c50ff9380e5e9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_lInftyRange_bddAbove",
+      "kind": "lemma",
+      "line": 98,
+      "original_header": "lemma helperForExercise_5_2_3_lInftyRange_bddAbove\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :\n    BddAbove (Set.range (fun x : Set.Icc (0 : ℝ) 1 => ‖f.1 x‖))",
+      "natural_language_context": "Helper for Exercise 5.2.3: the `L^∞`-range set is bounded above.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bc61c6f4a99ead648490f103",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_lInftyRange_nonempty",
+      "kind": "lemma",
+      "line": 118,
+      "original_header": "lemma helperForExercise_5_2_3_lInftyRange_nonempty\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :\n    Set.Nonempty (Set.range (fun x : Set.Icc (0 : ℝ) 1 => ‖f.1 x‖))",
+      "natural_language_context": "Helper for Exercise 5.2.3: the `L^∞`-range set is nonempty.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c269de5dd02b17c67477b79e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_lInfty_nonneg",
+      "kind": "lemma",
+      "line": 125,
+      "original_header": "lemma helperForExercise_5_2_3_lInfty_nonneg\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :\n    0 ≤ periodicLInftyNorm f",
+      "natural_language_context": "Helper for Exercise 5.2.3: the periodic `L^∞` norm is nonnegative.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-581253becf95e123e2c5761f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_normSq_le_lInftySq",
+      "kind": "lemma",
+      "line": 142,
+      "original_header": "lemma helperForExercise_5_2_3_normSq_le_lInftySq\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1})\n    (x : ℝ) (hx : x ∈ Set.Icc (0 : ℝ) 1) :\n    Complex.normSq (f.1 x) ≤ periodicLInftyNorm f ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Exercise 5.2.3: pointwise `normSq` is bounded by `‖f‖^2_{L^∞}` on `[0,1]`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-17b3b00d6e385ffe012aec5e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_nonzero_implies_l2_pos",
+      "kind": "lemma",
+      "line": 170,
+      "original_header": "lemma helperForExercise_5_2_3_nonzero_implies_l2_pos\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1})\n    (hne : f.1 ≠ 0) :\n    0 < periodicL2Norm f",
+      "natural_language_context": "Helper for Exercise 5.2.3: a nonzero periodic continuous function has strictly\npositive `L^2` norm.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f60e530f6d430f843a6a790",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_l2_le_lInfty",
+      "kind": "lemma",
+      "line": 183,
+      "original_header": "lemma helperForExercise_5_2_3_l2_le_lInfty\n    (f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}) :\n    periodicL2Norm f ≤ periodicLInftyNorm f",
+      "natural_language_context": "Helper for Exercise 5.2.3: always `‖f‖_2 ≤ ‖f‖_{L^∞}`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9bdc1eee0a5d5710b31844eb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_complexNorm_ofReal",
+      "kind": "lemma",
+      "line": 221,
+      "original_header": "lemma helperForExercise_5_2_3_complexNorm_ofReal\n    (A : ℝ) :\n    ‖(A : ℂ)‖ = |A|",
+      "natural_language_context": "Helper for Exercise 5.2.3: for real scalars, `‖A‖` as a complex norm is `|A|`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0f78251c7fde6d8ffecc0002",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_lInfty_smul_exp",
+      "kind": "lemma",
+      "line": 227,
+      "original_header": "lemma helperForExercise_5_2_3_lInfty_smul_exp\n    (c : ℂ) :\n    periodicLInftyNorm (smulPeriodicFunction c expTwoPiIPeriodicFunction) = ‖c‖",
+      "natural_language_context": "Helper for Exercise 5.2.3: scaling `exp(2πix)` by `c` gives `L^∞` norm `‖c‖`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9129b9ce101919da42fcb4e7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_exists_exact_norms_on_diagonal",
+      "kind": "lemma",
+      "line": 275,
+      "original_header": "lemma helperForExercise_5_2_3_exists_exact_norms_on_diagonal\n    (A : ℝ) (hA : 0 < A) :\n    ∃ f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n      f.1 ≠ 0 ∧ periodicL2Norm f = A ∧ periodicLInftyNorm f = A",
+      "natural_language_context": "Helper for Exercise 5.2.3: diagonal converse case `A = B`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-25127d7d34e96e807b4238c8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_choose_parameters_for_ratio",
+      "kind": "lemma",
+      "line": 302,
+      "original_header": "lemma helperForExercise_5_2_3_choose_parameters_for_ratio\n    (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1) :\n    ∃ N : ℕ, 1 ≤ N ∧ ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ t ^ (2 : ℕ) + (1 - t) ^ (2 : ℕ) / N = r",
+      "natural_language_context": "Helper for Exercise 5.2.3: choose `N,t` with\n`t^2 + (1 - t)^2 / N = r` for any `0 < r < 1`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66f827100552f82c5a0e77c7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "continuous_periodic_expMode",
+      "kind": "lemma",
+      "line": 366,
+      "original_header": "lemma continuous_periodic_expMode\n    (n : ℤ) :\n    Continuous (fun x : ℝ => Complex.exp (((n : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ))) ∧\n      Function.Periodic (fun x : ℝ => Complex.exp (((n : ℂ) * (2 * Real.pi * Complex.I)) * (x : ℂ))) 1",
+      "natural_language_context": "Helper for Exercise 5.2.3: the Fourier mode `x ↦ exp(2πinx)` is continuous and\n`1`-periodic for every integer frequency `n`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8213fdcf7016c38f21b59d33",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "expModePeriodicFunction",
+      "kind": "def",
+      "line": 394,
+      "original_header": "noncomputable def expModePeriodicFunction\n    (n : ℤ) :\n    {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}",
+      "natural_language_context": "Helper for Exercise 5.2.3: integer Fourier modes as periodic continuous functions.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0c47e7133df0aebcf6d38620",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_expMode_norm_eq_one",
+      "kind": "lemma",
+      "line": 401,
+      "original_header": "lemma helperForExercise_5_2_3_expMode_norm_eq_one\n    (n : ℤ) (x : ℝ) :\n    ‖(expModePeriodicFunction n).1 x‖ = 1",
+      "natural_language_context": "Helper for Exercise 5.2.3: every Fourier mode has unit pointwise magnitude.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-023cd49321a657db18664a73",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_expMode_inner",
+      "kind": "lemma",
+      "line": 413,
+      "original_header": "lemma helperForExercise_5_2_3_expMode_inner\n    (m n : ℤ) :\n    periodicInnerProduct (expModePeriodicFunction m) (expModePeriodicFunction n) =\n      if m = n then (1 : ℂ) else 0",
+      "natural_language_context": "Helper for Exercise 5.2.3: Fourier modes have orthonormal inner products on `[0,1]`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f16a453e919b83d89b102ca",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_expMode_l2Sq_eq_one",
+      "kind": "lemma",
+      "line": 494,
+      "original_header": "lemma helperForExercise_5_2_3_expMode_l2Sq_eq_one\n    (n : ℤ) :\n    periodicL2Norm (expModePeriodicFunction n) ^ (2 : ℕ) = (1 : ℝ)",
+      "natural_language_context": "Helper for Exercise 5.2.3: every Fourier mode has `L^2` norm squared equal to `1`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a46332ccae16e956d7ba373a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "sumExpModes",
+      "kind": "def",
+      "line": 506,
+      "original_header": "noncomputable def sumExpModes : ℕ → {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}\n  | 0 => smulPeriodicFunction (0 : ℂ) (expModePeriodicFunction 0)\n  | N + 1 => addPeriodicFunction (sumExpModes N) (expModePeriodicFunction (N + 1))\n\n/-- Helper for Exercise 5.2.3: `sumExpModes N` is orthogonal to any higher mode. -/",
+      "natural_language_context": "Helper for Exercise 5.2.3: partial sums of positive Fourier modes.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3af00637604164687b9e7e4e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_sumExpModes_inner_of_lt",
+      "kind": "lemma",
+      "line": 511,
+      "original_header": "lemma helperForExercise_5_2_3_sumExpModes_inner_of_lt\n    (N k : ℕ) (hk : N < k) :\n    periodicInnerProduct (sumExpModes N) (expModePeriodicFunction k) = 0",
+      "natural_language_context": "Helper for Exercise 5.2.3: `sumExpModes N` is orthogonal to any higher mode.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b6584eb26ca5e8abebd96ec",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_sumExpModes_inner_next",
+      "kind": "lemma",
+      "line": 550,
+      "original_header": "lemma helperForExercise_5_2_3_sumExpModes_inner_next\n    (N : ℕ) :\n    periodicInnerProduct (sumExpModes N) (expModePeriodicFunction (N + 1)) = 0",
+      "natural_language_context": "Helper for Exercise 5.2.3: `sumExpModes N` is orthogonal to the next mode.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-62c088c7b363802acf32e222",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_constMode_inner_sumExpModes",
+      "kind": "lemma",
+      "line": 556,
+      "original_header": "lemma helperForExercise_5_2_3_constMode_inner_sumExpModes\n    (N : ℕ) :\n    periodicInnerProduct (expModePeriodicFunction 0) (sumExpModes N) = 0",
+      "natural_language_context": "Helper for Exercise 5.2.3: constant mode is orthogonal to `sumExpModes N`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1c82679dc8c25d90b12218cd",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_sumExpModes_l2Sq",
+      "kind": "lemma",
+      "line": 592,
+      "original_header": "lemma helperForExercise_5_2_3_sumExpModes_l2Sq\n    (N : ℕ) :\n    periodicL2Norm (sumExpModes N) ^ (2 : ℕ) = (N : ℝ)",
+      "natural_language_context": "Helper for Exercise 5.2.3: `sumExpModes N` has exact `L^2` norm square `N`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-be23559c6d7cd23100191872",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_sumExpModes_value_zero",
+      "kind": "lemma",
+      "line": 620,
+      "original_header": "lemma helperForExercise_5_2_3_sumExpModes_value_zero\n    (N : ℕ) :\n    (sumExpModes N).1 (0 : ℝ) = (N : ℂ)",
+      "natural_language_context": "Helper for Exercise 5.2.3: value of `sumExpModes N` at `0` is exactly `N`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-178e9a2e7d36cf7279696089",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_sumExpModes_norm_le",
+      "kind": "lemma",
+      "line": 637,
+      "original_header": "lemma helperForExercise_5_2_3_sumExpModes_norm_le\n    (N : ℕ) (x : ℝ) :\n    ‖(sumExpModes N).1 x‖ ≤ (N : ℝ)",
+      "natural_language_context": "Helper for Exercise 5.2.3: pointwise bound for partial Fourier sums.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bd8df4e90f62b67cb9984d35",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "averageExpModesPeriodicFunction",
+      "kind": "def",
+      "line": 655,
+      "original_header": "noncomputable def averageExpModesPeriodicFunction\n    (N : ℕ) :\n    {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1}",
+      "natural_language_context": "Helper for Exercise 5.2.3: normalized average of the first `N` positive Fourier modes.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68b947f02bd88f8a5d53bf24",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_average_modes_profile",
+      "kind": "lemma",
+      "line": 662,
+      "original_header": "lemma helperForExercise_5_2_3_average_modes_profile\n    (N : ℕ) (hN : 1 ≤ N) :\n    ∃ g : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n      periodicInnerProduct (expModePeriodicFunction 0) g = 0 ∧\n      periodicL2Norm g ^ (2 : ℕ) = (1 : ℝ) / N ∧\n      periodicLInftyNorm g = 1 ∧ g.1 0 = 1",
+      "natural_language_context": "Helper for Exercise 5.2.3: exact profile of the normalized mode average, including\northogonality to the constant mode, exact `L^2` square, exact `L^∞`, and value at `0`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ab45a8e4fbce40365f41666c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_blend_profile",
+      "kind": "lemma",
+      "line": 749,
+      "original_header": "lemma helperForExercise_5_2_3_blend_profile\n    (N : ℕ) (hN : 1 ≤ N) (t : ℝ) (ht0 : 0 ≤ t) (ht1 : t ≤ 1) :\n    ∃ u : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n      periodicLInftyNorm u = 1 ∧\n      periodicL2Norm u ^ (2 : ℕ) = t ^ (2 : ℕ) + (1 - t) ^ (2 : ℕ) / N ∧\n      u.1 0 = 1",
+      "natural_language_context": "Helper for Exercise 5.2.3: exact blended profile with prescribed\n`t^2 + (1 - t)^2 / N`, unit `L^∞`, and value `1` at zero.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-04f6a14e8b8f22f726e88af9",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "helperForExercise_5_2_3_exists_exact_norms_strict",
+      "kind": "lemma",
+      "line": 880,
+      "original_header": "lemma helperForExercise_5_2_3_exists_exact_norms_strict\n    (A B : ℝ) (hA : 0 < A) (hAB : A < B) :\n    ∃ f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n      f.1 ≠ 0 ∧ periodicL2Norm f = A ∧ periodicLInftyNorm f = B",
+      "natural_language_context": "Helper for Exercise 5.2.3: strict converse case `A < B`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8d6f09ba9f464408c24b79ae",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+      "chapter": "Chap05",
+      "source_name": "exercise_5_2_3",
+      "kind": "theorem",
+      "line": 992,
+      "original_header": "theorem exercise_5_2_3 :\n    (∀ f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n      f.1 ≠ 0 →\n        0 < periodicL2Norm f ∧ periodicL2Norm f ≤ periodicLInftyNorm f) ∧\n      (∀ A B : ℝ, 0 < A → A ≤ B →\n        ∃ f : {h : ℝ → ℂ // Continuous h ∧ Function.Periodic h 1},\n          f.1 ≠ 0 ∧ periodicL2Norm f = A ∧ periodicLInftyNorm f = B)",
+      "natural_language_context": "Exercise 5.2.3: if `f ∈ C(ℝ/ℤ; ℂ)` is non-zero, then\n`0 < ‖f‖_2 ≤ ‖f‖_{L^∞}`; conversely, for real numbers `0 < A ≤ B`, there\nexists a non-zero `f ∈ C(ℝ/ℤ; ℂ)` with `‖f‖_2 = A` and `‖f‖_{L^∞} = B`.",
+      "source_sha256": "1408a02638e2bec8ea2ed194f6a5748c6b7d6a8048c1495349438ed75c7ba9fd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap05.section02_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

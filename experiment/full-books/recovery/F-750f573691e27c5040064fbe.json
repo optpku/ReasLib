@@ -1,0 +1,51 @@
+{
+  "item_key": "F-750f573691e27c5040064fbe",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proximal_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.proximal_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.prox",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_proximal_mapping_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_proximal_mapping_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_eq_of_proximal_objective_eq_pos_mul_add_const",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.prox_eq_of_proximal_objective_eq_pos_mul_add_const",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_add_const",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.prox_add_const",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fa5e52f9b320262f592cd44aeddc53147ce5d843291a3ae9310eb03c2d296683",
+  "source_target_sha256": "6de859105692d8fc6776568cf362f3c06ada330d78156d9a3cd48d3489adac3f"
+}

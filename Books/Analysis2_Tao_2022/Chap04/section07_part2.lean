@@ -1,4 +1,3 @@
-import Mathlib
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.Real.Pi.Leibniz
 import Mathlib.Analysis.PSeries

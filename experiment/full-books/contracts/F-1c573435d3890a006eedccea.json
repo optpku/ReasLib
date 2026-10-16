@@ -1,0 +1,105 @@
+{
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+  "source_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+  "units": [
+    {
+      "item_key": "C-eafec38376c1fcecbb8ce963",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegral_linearity",
+      "kind": "lemma",
+      "line": 22,
+      "original_header": "lemma riemannIntegral_linearity {a b α : ℝ} {f g : ℝ → ℝ}\n    (hf : RiemannIntegrableOn f a b) (hg : RiemannIntegrableOn g a b) :\n    (∃ hαf : RiemannIntegrableOn (fun x => α * f x) a b,\n        riemannIntegral (fun x => α * f x) a b hαf =\n          α * riemannIntegral f a b hf) ∧\n      ∃ hfg : RiemannIntegrableOn (fun x => f x + g x) a b,\n        riemannIntegral (fun x => f x + g x) a b hfg =\n          riemannIntegral f a b hf + riemannIntegral g a b hg",
+      "natural_language_context": "Proposition 5.2.4 (Linearity): Let `f` and `g` be Riemann integrable on the\nclosed interval `[a, b]` and let `α : ℝ`.\n* (i) The scalar multiple `α • f` belongs to `ℛ([a, b])` and\n  `∫_a^b α • f = α * ∫_a^b f`.\n* (ii) The sum `f + g` belongs to `ℛ([a, b])` and\n  `∫_a^b (f + g) = ∫_a^b f + ∫_a^b g`.",
+      "source_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "riemannIntegral_linearity"
+        }
+      ],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5b8e99bd825202be8501e988",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+      "chapter": "Chap05",
+      "source_name": "darbouxIntegral_add_le_add",
+      "kind": "lemma",
+      "line": 745,
+      "original_header": "lemma darbouxIntegral_add_le_add {a b : ℝ} {f g : ℝ → ℝ}\n    (hbound_f : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M)\n    (hbound_g : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |g x| ≤ M) :\n    upperDarbouxIntegral (fun x => f x + g x) a b ≤\n        upperDarbouxIntegral f a b + upperDarbouxIntegral g a b ∧\n      lowerDarbouxIntegral (fun x => f x + g x) a b ≥\n        lowerDarbouxIntegral f a b + lowerDarbouxIntegral g a b",
+      "natural_language_context": "Proposition 5.2.5: Let bounded functions `f, g : [a, b] → ℝ`. Then the\nupper Darboux integral of their sum is at most the sum of their upper Darboux\nintegrals, and the lower Darboux integral of their sum is at least the sum of\ntheir lower Darboux integrals.",
+      "source_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4d8f7692fd3340c0592dcc2",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+      "chapter": "Chap05",
+      "source_name": "darbouxIntegral_monotone",
+      "kind": "lemma",
+      "line": 1121,
+      "original_header": "lemma darbouxIntegral_monotone {a b : ℝ} {f g : ℝ → ℝ}\n    (hbound_f : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |f x| ≤ M)\n    (hbound_g : ∃ M : ℝ, ∀ x ∈ Set.Icc a b, |g x| ≤ M)\n    (hmono : ∀ x ∈ Set.Icc a b, f x ≤ g x) :\n    lowerDarbouxIntegral f a b ≤ lowerDarbouxIntegral g a b ∧\n      upperDarbouxIntegral f a b ≤ upperDarbouxIntegral g a b",
+      "natural_language_context": "Proposition 5.2.6 (Monotonicity): If bounded functions `f, g : [a, b] → ℝ`\nsatisfy `f x ≤ g x` on `[a, b]`, then their lower and upper Darboux integrals\nobey `∫̲_a^b f ≤ ∫̲_a^b g` and `∫̅_a^b f ≤ ∫̅_a^b g`. Moreover, if `f` and `g`\nare Riemann integrable on `[a, b]`, then `∫_a^b f ≤ ∫_a^b g`.",
+      "source_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbe1d8353b0e8266cd8d7a2c",
+      "book": "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025",
+      "target_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part3.lean",
+      "chapter": "Chap05",
+      "source_name": "riemannIntegral_monotone",
+      "kind": "lemma",
+      "line": 1338,
+      "original_header": "lemma riemannIntegral_monotone {a b : ℝ} {f g : ℝ → ℝ}\n    (hmono : ∀ x ∈ Set.Icc a b, f x ≤ g x)\n    (hf : RiemannIntegrableOn f a b) (hg : RiemannIntegrableOn g a b) :\n    riemannIntegral f a b hf ≤ riemannIntegral g a b hg",
+      "natural_language_context": "",
+      "source_sha256": "ae96f9d1b7ba9095c51dd5a0b2c010a69a4e88f61a22245b72fadc41604b8cfc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01",
+        "IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

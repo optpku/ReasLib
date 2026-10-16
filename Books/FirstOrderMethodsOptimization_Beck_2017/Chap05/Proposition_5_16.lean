@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Mul
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16
 import Mathlib.Analysis.Convex.SpecificFunctions.Pow

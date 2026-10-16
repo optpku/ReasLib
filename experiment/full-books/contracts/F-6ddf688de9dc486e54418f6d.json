@@ -1,0 +1,753 @@
+{
+  "file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+  "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+  "units": [
+    {
+      "item_key": "C-127ef4be74f97f8cb46562e5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "uniformLimit_of_summable_deriv_supNorm",
+      "kind": "theorem",
+      "line": 12,
+      "original_header": "theorem uniformLimit_of_summable_deriv_supNorm\n    {a b : ℝ} (ha : a ≤ b) (f : ℕ → ℝ → ℝ)\n    (h_diff : ∀ n : ℕ, DifferentiableOn ℝ (f (n + 1)) (Set.Icc a b))\n    (h_diff_cont :\n      ∀ n : ℕ, ContinuousOn (fun x => deriv (f (n + 1)) x) (Set.Icc a b))\n    (h_summable :\n      Summable\n        (fun n : ℕ =>\n          supNormOn (Set.Icc a b) (fun x => deriv (f (n + 1)) x)))\n    (hx0 : ∃ x0 ∈ Set.Icc a b, Summable (fun n : ℕ => f (n + 1) x0)) :\n    ∃ f_lim : ℝ → ℝ,\n      DifferentiableOn ℝ f_lim (Set.Icc a b) ∧\n        TendstoUniformlyOn\n          (fun N x => (Finset.range N).sum (fun n => f (n + 1) x)) f_lim\n          Filter.atTop (Set.Icc a b) ∧\n        ∀ x ∈ Set.Icc a b,\n          deriv f_lim x = tsum (fun n : ℕ => deriv (f (n + 1)) x)",
+      "natural_language_context": "Theorem 3.10: if `f_n : [a,b] → ℝ` are differentiable with continuous derivatives,\nthe series `∑ ‖f_n'‖∞` (equation (3.u126)) is convergent, and `∑ f_n(x0)` converges for\nsome `x0 ∈ [a,b]`, then the series `∑ f_n` converges uniformly on `[a,b]` to a differentiable\nfunction `f`, and for all `x ∈ [a,b]` one has equation (3.u127):\n`f'(x) = d/dx (∑ f_n(x)) = ∑ f_n'(x)`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "uniformLimit_of_summable_deriv_supNorm"
+        }
+      ],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-859888c1d5eab370c12c8e4a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "weierstrassFunction",
+      "kind": "def",
+      "line": 100,
+      "original_header": "noncomputable def weierstrassFunction (x : ℝ) : ℝ",
+      "natural_language_context": "Definition 3.11: the Weierstrass function `f : ℝ → ℝ` defined by\n`f(x) = ∑_{n=1}^{∞} 4^{-n} cos(32^n π x)`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-047d892def1c0091a9d02e95",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_21_termContinuous",
+      "kind": "lemma",
+      "line": 105,
+      "original_header": "lemma helperForProposition_3_21_termContinuous (n : ℕ) :\n    Continuous\n      (fun x : ℝ =>\n        ((4 : ℝ) ^ (n + 1))⁻¹ *\n          Real.cos (((32 : ℝ) ^ (n + 1)) * Real.pi * x))",
+      "natural_language_context": "Helper for Proposition 3.21: each Weierstrass summand is continuous.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-16237b5bacfe10673c1351c2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_21_coeffRewrite",
+      "kind": "lemma",
+      "line": 120,
+      "original_header": "lemma helperForProposition_3_21_coeffRewrite (n : ℕ) :\n    ((4 : ℝ) ^ (n + 1))⁻¹ = (1 / 4 : ℝ) ^ (n + 1)",
+      "natural_language_context": "Helper for Proposition 3.21: rewrite Weierstrass coefficients as geometric powers.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-95423bdf1beb5317496a805c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_21_majorantSummable",
+      "kind": "lemma",
+      "line": 128,
+      "original_header": "lemma helperForProposition_3_21_majorantSummable :\n    Summable (fun n : ℕ => (1 / 4 : ℝ) ^ (n + 1))",
+      "natural_language_context": "Helper for Proposition 3.21: the geometric majorant for Weierstrass coefficients is summable.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48e53452b28d24430b9ce67c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_21_termNormBound",
+      "kind": "lemma",
+      "line": 135,
+      "original_header": "lemma helperForProposition_3_21_termNormBound (n : ℕ) (x : ℝ) :\n    ‖((4 : ℝ) ^ (n + 1))⁻¹ *\n        Real.cos (((32 : ℝ) ^ (n + 1)) * Real.pi * x)‖ ≤\n      (1 / 4 : ℝ) ^ (n + 1)",
+      "natural_language_context": "Helper for Proposition 3.21: each Weierstrass summand is bounded by the geometric majorant.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-def49aabe5fb50ebc8923144",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_21",
+      "kind": "theorem",
+      "line": 156,
+      "original_header": "theorem proposition_3_21 : Continuous weierstrassFunction",
+      "natural_language_context": "Proposition 3.21: the Weierstrass function `f` of Definition 3.11 is continuous on `ℝ`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bcab46c82b4a26d70986859f",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_cosQuarterTurns",
+      "kind": "lemma",
+      "line": 166,
+      "original_header": "lemma helperForProposition_3_22_cosQuarterTurns (θ : ℝ) :\n    (Real.cos (θ + Real.pi / 2) - Real.cos θ = -(Real.sin θ + Real.cos θ)) ∧\n      (Real.cos (θ + 3 * Real.pi / 2) - Real.cos θ = Real.sin θ - Real.cos θ)",
+      "natural_language_context": "Helper for Proposition 3.22: quarter-turn cosine increments at a phase `θ` rewrite in\nterms of `sin θ` and `cos θ`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11f752b6e3f699f71c5d310c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseChoiceCore",
+      "kind": "lemma",
+      "line": 186,
+      "original_header": "lemma helperForProposition_3_22_phaseChoiceCore (θ : ℝ) :\n    ∃ j ∈ ({1, 3} : Set ℕ),\n      1 ≤ |Real.cos (θ + (j : ℝ) * Real.pi / 2) - Real.cos θ|",
+      "natural_language_context": "Helper for Proposition 3.22: for every phase `θ`, one of the shifts by `π/2` or `3π/2`\nchanges cosine by at least `1` in absolute value.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f25f745d26255d12e27ce5a",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseChoice",
+      "kind": "lemma",
+      "line": 249,
+      "original_header": "lemma helperForProposition_3_22_phaseChoice (x : ℝ) (N : ℕ) :\n    ∃ j ∈ ({1, 3} : Set ℕ),\n      1 ≤\n        |Real.cos ((((32 : ℝ) ^ (N + 1)) * Real.pi * x) + (j : ℝ) * Real.pi / 2) -\n            Real.cos (((32 : ℝ) ^ (N + 1)) * Real.pi * x)|",
+      "natural_language_context": "Helper for Proposition 3.22: instantiate the phase-choice lemma at Weierstrass scale `N`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-03c4eb37607b8bea151a48e0",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex",
+      "kind": "def",
+      "line": 258,
+      "original_header": "noncomputable def helperForProposition_3_22_phaseIndex (x : ℝ) (N : ℕ) : ℕ",
+      "natural_language_context": "Helper for Proposition 3.22: choose a phase index `j_N(x) ∈ {1,3}` at each scale `N`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-218535a5ec1cb1d3df9d6a52",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex_mem",
+      "kind": "lemma",
+      "line": 262,
+      "original_header": "lemma helperForProposition_3_22_phaseIndex_mem (x : ℝ) (N : ℕ) :\n    helperForProposition_3_22_phaseIndex x N ∈ ({1, 3} : Set ℕ)",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen phase index lies in `{1,3}`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b29f877a6c6482f2548673af",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex_largeCosIncrement",
+      "kind": "lemma",
+      "line": 267,
+      "original_header": "lemma helperForProposition_3_22_phaseIndex_largeCosIncrement (x : ℝ) (N : ℕ) :\n    1 ≤\n      |Real.cos\n            ((((32 : ℝ) ^ (N + 1)) * Real.pi * x) +\n              (helperForProposition_3_22_phaseIndex x N : ℝ) * Real.pi / 2) -\n          Real.cos (((32 : ℝ) ^ (N + 1)) * Real.pi * x)|",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen phase index forces a unit-sized cosine increment.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-904a58b8f8b1273981a5abd7",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex_pos",
+      "kind": "lemma",
+      "line": 276,
+      "original_header": "lemma helperForProposition_3_22_phaseIndex_pos (x : ℝ) (N : ℕ) :\n    0 < (helperForProposition_3_22_phaseIndex x N : ℝ)",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen phase index is positive.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e600b90ec5e9a8202d1b6c24",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_scale",
+      "kind": "def",
+      "line": 288,
+      "original_header": "noncomputable def helperForProposition_3_22_scale (x : ℝ) (N : ℕ) : ℝ",
+      "natural_language_context": "Helper for Proposition 3.22: define the scale `h_N(x) = j_N(x)/(2·32^(N+1))`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-158a73df4d13290108c0f18c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_scale_pos",
+      "kind": "lemma",
+      "line": 292,
+      "original_header": "lemma helperForProposition_3_22_scale_pos (x : ℝ) (N : ℕ) :\n    0 < helperForProposition_3_22_scale x N",
+      "natural_language_context": "Helper for Proposition 3.22: all chosen scales are positive.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-06bc0b9a04974934917d5e17",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex_eq_one_or_three",
+      "kind": "lemma",
+      "line": 299,
+      "original_header": "lemma helperForProposition_3_22_phaseIndex_eq_one_or_three (x : ℝ) (N : ℕ) :\n    helperForProposition_3_22_phaseIndex x N = 1 ∨\n      helperForProposition_3_22_phaseIndex x N = 3",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen phase index is either `1` or `3`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5994a57673bbc12303583dfe",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_phaseIndex_le_three",
+      "kind": "lemma",
+      "line": 306,
+      "original_header": "lemma helperForProposition_3_22_phaseIndex_le_three (x : ℝ) (N : ℕ) :\n    (helperForProposition_3_22_phaseIndex x N : ℝ) ≤ 3",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen phase index is at most `3`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-55faea7ce4eed0d1215188a8",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_scale_le_three_div",
+      "kind": "lemma",
+      "line": 313,
+      "original_header": "lemma helperForProposition_3_22_scale_le_three_div (x : ℝ) (N : ℕ) :\n    helperForProposition_3_22_scale x N ≤ (3 : ℝ) / (2 * (32 : ℝ) ^ (N + 1))",
+      "natural_language_context": "Helper for Proposition 3.22: each chosen scale is bounded by `3/(2·32^(N+1))`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c21e88d0087b92ce1ed533b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_threeDivPow_tendsto_zero",
+      "kind": "lemma",
+      "line": 321,
+      "original_header": "lemma helperForProposition_3_22_threeDivPow_tendsto_zero :\n    Filter.Tendsto (fun N : ℕ => (3 : ℝ) / (2 * (32 : ℝ) ^ (N + 1)))\n      Filter.atTop (nhds (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 3.22: the model upper bound `3/(2·32^(N+1))` tends to `0`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0db93caabf8c31b61f583213",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_scale_tendsto_zero",
+      "kind": "lemma",
+      "line": 348,
+      "original_header": "lemma helperForProposition_3_22_scale_tendsto_zero (x : ℝ) :\n    Filter.Tendsto (fun N : ℕ => helperForProposition_3_22_scale x N)\n      Filter.atTop (nhds (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen scales tend to `0`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d6c49f5e48663a9f61bf891c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_scale_tendsto_nhdsWithin_zero",
+      "kind": "lemma",
+      "line": 359,
+      "original_header": "lemma helperForProposition_3_22_scale_tendsto_nhdsWithin_zero (x : ℝ) :\n    Filter.Tendsto (fun N : ℕ => helperForProposition_3_22_scale x N)\n      Filter.atTop (nhdsWithin 0 (Set.Ioi 0))",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen scales approach `0` through positive values.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b93e28a4a53b99d64ee91034",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_notTendsto_of_absLowerBound",
+      "kind": "lemma",
+      "line": 370,
+      "original_header": "lemma helperForProposition_3_22_notTendsto_of_absLowerBound\n    {q : ℕ → ℝ} (hbound : ∀ N : ℕ, (8 : ℝ) ^ N ≤ |q N|) (L : ℝ) :\n    ¬ Filter.Tendsto q Filter.atTop (nhds L)",
+      "natural_language_context": "Helper for Proposition 3.22: any real sequence with exponential lower bound\n`(8^N ≤ |q_N|)` cannot converge to a finite real limit.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eb39d2ee48b3bf3d9a5df81d",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_term",
+      "kind": "def",
+      "line": 404,
+      "original_header": "noncomputable def helperForProposition_3_22_term (n : ℕ) (x : ℝ) : ℝ",
+      "natural_language_context": "Helper for Proposition 3.22: the basic Weierstrass summand at index `n`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7ba3160a57303110551f39c",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_termSummable",
+      "kind": "lemma",
+      "line": 408,
+      "original_header": "lemma helperForProposition_3_22_termSummable (x : ℝ) :\n    Summable (fun n : ℕ => helperForProposition_3_22_term n x)",
+      "natural_language_context": "Helper for Proposition 3.22: each Weierstrass term sequence is summable at fixed `x`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0f1f2f7ec2d6b7bc8cfb7b4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_tailCosCancellationAtChosenScale",
+      "kind": "lemma",
+      "line": 424,
+      "original_header": "lemma helperForProposition_3_22_tailCosCancellationAtChosenScale\n    (x : ℝ) (N n : ℕ) (hn : N < n) :\n    Real.cos (((32 : ℝ) ^ (n + 1)) * Real.pi * (x + helperForProposition_3_22_scale x N)) =\n      Real.cos (((32 : ℝ) ^ (n + 1)) * Real.pi * x)",
+      "natural_language_context": "Helper for Proposition 3.22: at chosen scale, all modes `n > N` cancel exactly.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3d9aa9f890d87f13e69aa360",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_powRatio",
+      "kind": "lemma",
+      "line": 471,
+      "original_header": "lemma helperForProposition_3_22_powRatio (N : ℕ) :\n    ((4 : ℝ) ^ (N + 1))⁻¹ * ((32 : ℝ) ^ (N + 1)) = (8 : ℝ) ^ (N + 1)",
+      "natural_language_context": "Helper for Proposition 3.22: ratio identity `32^(N+1)/4^(N+1)=8^(N+1)`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-343759946d5f928df9250a39",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_termDifferenceQuotientBound",
+      "kind": "lemma",
+      "line": 481,
+      "original_header": "lemma helperForProposition_3_22_termDifferenceQuotientBound\n    (n : ℕ) (x h : ℝ) (hh : 0 < h) :\n    |((helperForProposition_3_22_term n (x + h) - helperForProposition_3_22_term n x) / h)| ≤\n      Real.pi * (8 : ℝ) ^ (n + 1)",
+      "natural_language_context": "Helper for Proposition 3.22: a single scaled term-difference quotient is bounded by `π·8^(n+1)`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f01c4ba1fb22f810b9ce19b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_geometricBound",
+      "kind": "lemma",
+      "line": 533,
+      "original_header": "lemma helperForProposition_3_22_geometricBound (N : ℕ) :\n    (∑ n ∈ Finset.range N, (8 : ℝ) ^ (n + 1)) ≤ (8 / 7 : ℝ) * (8 : ℝ) ^ N",
+      "natural_language_context": "Helper for Proposition 3.22: geometric bound for the low-frequency remainder weights.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5fa2b5ba459a9b426f62bfc5",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_coeffOverScale",
+      "kind": "lemma",
+      "line": 567,
+      "original_header": "lemma helperForProposition_3_22_coeffOverScale (N j : ℕ) (hjpos : 0 < (j : ℝ)) :\n    ((4 : ℝ) ^ (N + 1))⁻¹ / ((j : ℝ) / (2 * (32 : ℝ) ^ (N + 1))) =\n      ((16 : ℝ) / j) * (8 : ℝ) ^ N",
+      "natural_language_context": "Helper for Proposition 3.22: coefficient/scale algebra at phase index `j`.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-def3bd8ca9da1819b34e2e6e",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_differenceQuotientSplitAtScale",
+      "kind": "lemma",
+      "line": 583,
+      "original_header": "lemma helperForProposition_3_22_differenceQuotientSplitAtScale (x : ℝ) (N : ℕ) :\n    let h",
+      "natural_language_context": "Helper for Proposition 3.22: split the chosen-scale difference quotient into dominant\n`n = N` term and low-frequency remainder (`n < N`).",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0bd1c3ddd28e51c3a3df84a4",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_dominantTermLowerBoundAtScale",
+      "kind": "lemma",
+      "line": 706,
+      "original_header": "lemma helperForProposition_3_22_dominantTermLowerBoundAtScale (x : ℝ) (N : ℕ) :\n    let h",
+      "natural_language_context": "Helper for Proposition 3.22: the dominant (`n = N`) increment has size at least\n`(16/3)·8^N` at the chosen scale.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f9219cab1339d1859b16ab40",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_remainderBoundAtScale",
+      "kind": "lemma",
+      "line": 795,
+      "original_header": "lemma helperForProposition_3_22_remainderBoundAtScale (x : ℝ) (N : ℕ) :\n    let h",
+      "natural_language_context": "Helper for Proposition 3.22: the low-frequency remainder (`n < N`) is bounded by\n`(8π/7)·8^N` at the chosen scale.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-744f89c2f0fe32e3725f1e2b",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale",
+      "kind": "lemma",
+      "line": 830,
+      "original_header": "lemma helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale (x : ℝ) :\n    ∀ N : ℕ,\n      (8 : ℝ) ^ N ≤\n        |(weierstrassFunction (x + helperForProposition_3_22_scale x N) -\n            weierstrassFunction x) /\n          helperForProposition_3_22_scale x N|",
+      "natural_language_context": "Helper for Proposition 3.22: the chosen-scale difference quotients have exponential\nlower bound.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4fded3340924a5c5318589e2",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_notTendstoAlongChosenScales",
+      "kind": "lemma",
+      "line": 883,
+      "original_header": "lemma helperForProposition_3_22_notTendstoAlongChosenScales (x L : ℝ) :\n    ¬ Filter.Tendsto\n      (fun N : ℕ =>\n        (weierstrassFunction (x + helperForProposition_3_22_scale x N) -\n            weierstrassFunction x) /\n          helperForProposition_3_22_scale x N)\n      Filter.atTop (nhds L)",
+      "natural_language_context": "Helper for Proposition 3.22: chosen-scale difference quotients do not converge\nto any finite limit.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4f224e211f2dc74ae62c4650",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales",
+      "kind": "lemma",
+      "line": 901,
+      "original_header": "lemma helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales\n    (x : ℝ) (hx : DifferentiableAt ℝ weierstrassFunction x) :\n    ∃ L : ℝ,\n      Filter.Tendsto\n        (fun N : ℕ =>\n          (weierstrassFunction (x + helperForProposition_3_22_scale x N) -\n              weierstrassFunction x) /\n            helperForProposition_3_22_scale x N)\n        Filter.atTop (nhds L)",
+      "natural_language_context": "Helper for Proposition 3.22: differentiability at `x` implies convergence of chosen-scale\ndifference quotients to some finite real limit.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4dd157bbe90f454b9cbb31cb",
+      "book": "Analysis2_Tao_2022",
+      "target_file": "Books/Analysis2_Tao_2022/Chap03/section07_part2.lean",
+      "chapter": "Chap03",
+      "source_name": "proposition_3_22",
+      "kind": "theorem",
+      "line": 926,
+      "original_header": "theorem proposition_3_22 :\n    ∀ x : ℝ, ¬ DifferentiableAt ℝ weierstrassFunction x",
+      "natural_language_context": "Proposition 3.22: the Weierstrass function `f` of Definition 3.11 is nowhere\ndifferentiable on `ℝ`, i.e., for every `x ∈ ℝ` the limit\n`lim_{h→0} (f(x+h)-f(x))/h` does not exist.",
+      "source_sha256": "f46f90ef3c0b99e7cd7f51b16cc31898c20a286b616bb529cd24db2adac5691d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Analysis2_Tao_2022.Chap03.section07_part1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

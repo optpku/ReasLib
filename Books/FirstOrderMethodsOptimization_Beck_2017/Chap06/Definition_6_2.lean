@@ -1,4 +1,10 @@
-import Mathlib
+module
+public import Mathlib.Algebra.Order.Group.PosPart
+public import Mathlib.Data.Sign.Defs
+public import Mathlib.Tactic.Abel
+public import Mathlib.Analysis.Normed.Lp.PiLp
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -71,5 +77,7 @@ theorem soft_thresholding_eq_piecewise {lam : α} (hlam : 0 ≤ lam) (y : α) :
         _ = y + lam := by abel_nf
         _ = if lam ≤ y then y - lam else if |y| < lam then 0 else y + lam := by
           simp [hly, habs]
+
+end
 
 end

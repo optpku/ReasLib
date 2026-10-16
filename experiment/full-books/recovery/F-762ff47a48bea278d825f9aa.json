@@ -1,0 +1,39 @@
+{
+  "item_key": "F-762ff47a48bea278d825f9aa",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sSparseVectors",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sSparseVectors",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_sSparseVectors_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_sSparseVectors_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_encard_eq_hammingNorm",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.support_encard_eq_hammingNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_sSparseVectors_iff_hammingNorm_le",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_sSparseVectors_iff_hammingNorm_le",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "79576087c6d268ab93a14493fde6eb7894e9214f6e39e8daa8f939e370b1507a",
+  "source_target_sha256": "2dfd1deb55b00eda37e111e0746277e37249820cdf52ddfeda68e4f2281bbff8"
+}

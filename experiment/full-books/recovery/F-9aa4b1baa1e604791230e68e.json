@@ -1,0 +1,207 @@
+{
+  "item_key": "F-9aa4b1baa1e604791230e68e",
+  "file": "Books/Analysis2_Tao_2022/Chap05/section02_part2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "periodicInnerProduct_linearity_first",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.periodicInnerProduct_linearity_first",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForLemma_5_2_5d_star_swap",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForLemma_5_2_5d_star_swap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicInnerProduct_antilinearity_second",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.periodicInnerProduct_antilinearity_second",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "periodicLInftyNorm",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.periodicLInftyNorm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_zero_mem_Icc",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.helperForExercise_5_2_3_zero_mem_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_lInftyRange_bddAbove",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.helperForExercise_5_2_3_lInftyRange_bddAbove",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_lInftyRange_nonempty",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.helperForExercise_5_2_3_lInftyRange_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_lInfty_nonneg",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.helperForExercise_5_2_3_lInfty_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_normSq_le_lInftySq",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.helperForExercise_5_2_3_normSq_le_lInftySq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_nonzero_implies_l2_pos",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.helperForExercise_5_2_3_nonzero_implies_l2_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_l2_le_lInfty",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.helperForExercise_5_2_3_l2_le_lInfty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_complexNorm_ofReal",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.helperForExercise_5_2_3_complexNorm_ofReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_lInfty_smul_exp",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.helperForExercise_5_2_3_lInfty_smul_exp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_exists_exact_norms_on_diagonal",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.helperForExercise_5_2_3_exists_exact_norms_on_diagonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_choose_parameters_for_ratio",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.helperForExercise_5_2_3_choose_parameters_for_ratio",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuous_periodic_expMode",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.continuous_periodic_expMode",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expModePeriodicFunction",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.expModePeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_expMode_norm_eq_one",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.helperForExercise_5_2_3_expMode_norm_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_expMode_inner",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.helperForExercise_5_2_3_expMode_inner",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_expMode_l2Sq_eq_one",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.helperForExercise_5_2_3_expMode_l2Sq_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sumExpModes",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.sumExpModes",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_sumExpModes_inner_of_lt",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.helperForExercise_5_2_3_sumExpModes_inner_of_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_sumExpModes_inner_next",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.helperForExercise_5_2_3_sumExpModes_inner_next",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_constMode_inner_sumExpModes",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.helperForExercise_5_2_3_constMode_inner_sumExpModes",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_sumExpModes_l2Sq",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.helperForExercise_5_2_3_sumExpModes_l2Sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_sumExpModes_value_zero",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.helperForExercise_5_2_3_sumExpModes_value_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_sumExpModes_norm_le",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.helperForExercise_5_2_3_sumExpModes_norm_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "averageExpModesPeriodicFunction",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.averageExpModesPeriodicFunction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_average_modes_profile",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.helperForExercise_5_2_3_average_modes_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_blend_profile",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.helperForExercise_5_2_3_blend_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForExercise_5_2_3_exists_exact_norms_strict",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.helperForExercise_5_2_3_exists_exact_norms_strict",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exercise_5_2_3",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.exercise_5_2_3",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "015222c90798dba414c8412f6defeca12329fdd851ca2667c9e372acd6b4f995",
+  "source_target_sha256": "15818676e6b3108cf2a0191ac1bf795d64beafc9706c42193e4e6948f97e940e"
+}

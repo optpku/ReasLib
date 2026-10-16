@@ -1,5 +1,4 @@
 module
-public import Mathlib
 
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import Mathlib.MeasureTheory.Function.AEMeasurableOrder

@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+  "source_sha256": "7b91cdedb8bfec68d486867133367f912806cf7b26c861d0f566595e69d5657b",
+  "units": [
+    {
+      "item_key": "C-e6a06a927b30a1cc1550df9a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_eigenvalue_function",
+      "kind": "def",
+      "line": 22,
+      "original_header": "noncomputable def symmetric_eigenvalue_function (X : 𝕊) : Fin n → ℝ",
+      "natural_language_context": "Definition 7.10: the eigenvalue function `λ : 𝕊^n → ℝ^n` sends a real symmetric matrix to its\neigenvalues listed in weakly decreasing order.",
+      "source_sha256": "7b91cdedb8bfec68d486867133367f912806cf7b26c861d0f566595e69d5657b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-33603307527b50c37c07fb39",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_eigenvalue_function_apply",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "@[simp] theorem symmetric_eigenvalue_function_apply (X : 𝕊) (i : Fin n) :\n    symmetric_eigenvalue_function X i =\n      (X.property.isHermitian).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)",
+      "natural_language_context": "The `i`-th coordinate of `symmetric_eigenvalue_function X` is the `i`-th ordered eigenvalue of\n`X`.",
+      "source_sha256": "7b91cdedb8bfec68d486867133367f912806cf7b26c861d0f566595e69d5657b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe2022b78860592e69973fa1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_eigenvalue_function_antitone",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem symmetric_eigenvalue_function_antitone (X : 𝕊) :\n    Antitone (symmetric_eigenvalue_function X)",
+      "natural_language_context": "The coordinates of `symmetric_eigenvalue_function X` are weakly decreasing along the natural\norder on `Fin n`.",
+      "source_sha256": "7b91cdedb8bfec68d486867133367f912806cf7b26c861d0f566595e69d5657b",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_eigenvalue_function"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_eigenvalue_function_apply"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_eigenvalue_function_antitone"
+        }
+      ],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

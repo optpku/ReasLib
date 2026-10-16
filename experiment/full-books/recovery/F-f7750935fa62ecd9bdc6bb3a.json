@@ -1,0 +1,51 @@
+{
+  "item_key": "F-f7750935fa62ecd9bdc6bb3a",
+  "file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap05/section02_part1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "intervalPartition_three_points",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.intervalPartition_three_points",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_refine_with_point",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.intervalPartition_refine_with_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_small_delta",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.intervalPartition_small_delta",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "darbouxIntegral_restrict_to_partitions_with_point",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.darbouxIntegral_restrict_to_partitions_with_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_split_at_point",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.intervalPartition_split_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "intervalPartition_append",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.intervalPartition_append",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f5dd1c328a13b7eff6e25481fb3dd56226f5c5f9a6dfcef62f4f773f3c82ccf5",
+  "source_target_sha256": "e1ecf2578e76258bdeb9b4f8554fc69991e6739218d4349df9f084646c00f146"
+}

@@ -1,7 +1,4 @@
 module
-public import Mathlib
-
-
 public import Mathlib.MeasureTheory.Integral.Prod
 
 @[expose] public section

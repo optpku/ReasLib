@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+  "source_sha256": "1941dd3e6612ad9b8842fb3117e939b90e7018aaa50a1e444321d9bf3b493193",
+  "units": [
+    {
+      "item_key": "C-b03e59b87e3a930b99d93a7f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+      "chapter": "Chap06",
+      "source_name": "sSparseVectors",
+      "kind": "def",
+      "line": 43,
+      "original_header": "def sSparseVectors (s : ℕ) : Set (ι → α)",
+      "natural_language_context": "Definition 6.12: the set `C_s = {x | ‖x‖₀ ≤ s}` of `s`-sparse vectors, defined as the\nfunctions with at most `s` nonzero coordinates. The textbook `ℝ^n` formulation is the\nspecialization `ι = Fin n`, `α = ℝ`, while the canonical Lean owner itself only needs a codomain\nwith zero and uses `Set.encard` so the support count stays faithful even on infinite index types.",
+      "source_sha256": "1941dd3e6612ad9b8842fb3117e939b90e7018aaa50a1e444321d9bf3b493193",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-56f7da47697851a277b09df8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_sSparseVectors_iff",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem mem_sSparseVectors_iff (s : ℕ) (x : ι → α) :\n    x ∈ C_[s] ↔ (Function.support x).encard ≤ s",
+      "natural_language_context": "A vector belongs to `C_s` exactly when it has at most `s` nonzero coordinates.",
+      "source_sha256": "1941dd3e6612ad9b8842fb3117e939b90e7018aaa50a1e444321d9bf3b493193",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6a0e20f096851de948ecd1d7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+      "chapter": "Chap06",
+      "source_name": "support_encard_eq_hammingNorm",
+      "kind": "theorem",
+      "line": 63,
+      "original_header": "theorem support_encard_eq_hammingNorm (x : ι → α) :\n    (Function.support x).encard = hammingNorm x",
+      "natural_language_context": "On a finite index type, the support cardinality used in `C_s` is exactly `hammingNorm`.",
+      "source_sha256": "1941dd3e6612ad9b8842fb3117e939b90e7018aaa50a1e444321d9bf3b493193",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-88141b02d1e9be860e961e1e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_12.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_sSparseVectors_iff_hammingNorm_le",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "theorem mem_sSparseVectors_iff_hammingNorm_le (s : ℕ) (x : ι → α) :\n    x ∈ C_[s] ↔ hammingNorm x ≤ s",
+      "natural_language_context": "Over a finite index type, `x ∈ C_s` exactly when its Hamming weight is at most `s`.",
+      "source_sha256": "1941dd3e6612ad9b8842fb3117e939b90e7018aaa50a1e444321d9bf3b493193",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

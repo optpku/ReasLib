@@ -1,9 +1,12 @@
-import Mathlib
-import Mathlib.Data.Real.Sqrt
-import Mathlib.Topology.MetricSpace.Basic
-import Mathlib.Tactic
-import Analysis2_Tao_2022.Chap01.section01_part1
+module
 
+
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Tactic
+public import Analysis2_Tao_2022.Chap01.section01_part1
+
+@[expose] public section
 section Chap01
 section Section01
 
@@ -259,3 +262,5 @@ theorem l1_l2_linf_convergence_equiv_Rn_metrics
 
 end Section01
 end Chap01
+
+end

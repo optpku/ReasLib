@@ -1,0 +1,51 @@
+{
+  "item_key": "F-182ead9c41855e6d8ff8b92e",
+  "file": "Books/Analysis2_Tao_2022/Chap08/section05.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "helperForTheorem_8_6_integrable_of_absIntegrable",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.helperForTheorem_8_6_integrable_of_absIntegrable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_6_sections_and_outer_integrable",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.helperForTheorem_8_6_sections_and_outer_integrable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_6_fubini_equalities_for_f",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.helperForTheorem_8_6_fubini_equalities_for_f",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "helperForTheorem_8_6_tonelli_equalities_for_abs",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.helperForTheorem_8_6_tonelli_equalities_for_abs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fubini_tonelli_absolutely_integrable_R2",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.fubini_tonelli_absolutely_integrable_R2",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fubini_theorem_R2",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.fubini_theorem_R2",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "884f2283308c3c959f61d39c7154d5e6d6865cfe61132f30fa07b3d908035c13",
+  "source_target_sha256": "ff003e7d96afa82003d639b06923a686e70a3146a4e4c7590a88c11e6b3a9e79"
+}

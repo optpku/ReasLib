@@ -1,3 +1,5 @@
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order
+import Mathlib.Analysis.Matrix.Order
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1
 import Mathlib.Analysis.Convex.Strong
 import Mathlib.Analysis.Matrix.Spectrum
