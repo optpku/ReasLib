@@ -1,0 +1,27 @@
+{
+  "item_key": "F-18b94172e13fbba6d4d13492",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_descent_direction_at",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_descent_direction_at",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_descent_direction_at_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_descent_direction_at_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0816ae50167a173aefde86d565282cea4488e3e07a91443df525e32e192edfde",
+  "source_target_sha256": "e701be4e8359bdaeb660e56f454fff142abd47d4aa2a4b393b6358660e25310b"
+}

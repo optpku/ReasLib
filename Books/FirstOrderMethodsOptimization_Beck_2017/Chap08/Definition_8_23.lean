@@ -1,6 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Algebra.Order.Group.PosPart
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -90,5 +95,7 @@ theorem is_epsilon_optimal_and_feasible_solution_def
   -- Then rewrite the objective-side predicate into textbook form and reassociate conjunctions.
   rw [is_epsilon_optimal_point_iff]
   rw [and_assoc]
+
+end
 
 end

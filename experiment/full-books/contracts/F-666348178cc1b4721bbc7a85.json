@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_8.lean",
+  "source_sha256": "79fcf57ceca40eb37dad5babdf51efac56c9bf979159e7d6b707193e162a14fb",
+  "units": [
+    {
+      "item_key": "C-b1b50b4d4a99dbe139b38a31",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "objective_value_prefix_nonempty",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "theorem objective_value_prefix_nonempty (f : E → α) (x : ℕ → E) (k : ℕ) :\n    ((Finset.range (k + 1)).image fun n ↦ f (x n)).Nonempty",
+      "natural_language_context": "The finite set of objective values attained up to iteration `k` is nonempty.",
+      "source_sha256": "79fcf57ceca40eb37dad5babdf51efac56c9bf979159e7d6b707193e162a14fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-138f30d8f8a3930f27da52e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "best_achieved_function_value",
+      "kind": "def",
+      "line": 29,
+      "original_header": "def best_achieved_function_value (f : E → α) (x : ℕ → E) (k : ℕ) : α",
+      "natural_language_context": "Definition 8.8: the best achieved function value at iteration `k` is the minimum of the\nobjective values `f (x^n)` over all indices `n = 0, 1, …, k`.",
+      "source_sha256": "79fcf57ceca40eb37dad5babdf51efac56c9bf979159e7d6b707193e162a14fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-705bfc50aa5374084beb2dee",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "objective_value_mem_prefix_image",
+      "kind": "lemma",
+      "line": 34,
+      "original_header": "lemma objective_value_mem_prefix_image\n    (f : E → α) (x : ℕ → E) {k n : ℕ} (hn : n ∈ Finset.range (k + 1)) :\n    f (x n) ∈ ((Finset.range (k + 1)).image fun m ↦ f (x m))",
+      "natural_language_context": "Helper for Definition 8.8: each prefix objective value belongs to the image finset of all\nobjective values attained up to iteration `k`.",
+      "source_sha256": "79fcf57ceca40eb37dad5babdf51efac56c9bf979159e7d6b707193e162a14fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d46298025a0e58f6de71073",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_8.lean",
+      "chapter": "Chap08",
+      "source_name": "best_achieved_function_value_le_objective_value",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem best_achieved_function_value_le_objective_value\n    (f : E → α) (x : ℕ → E) (k n : ℕ) (hn : n ∈ Finset.range (k + 1)) :\n    best_achieved_function_value f x k ≤ f (x n)",
+      "natural_language_context": "The best achieved value up to iteration `k` is less than or equal to every objective value\nattained by the first `k + 1` iterates.",
+      "source_sha256": "79fcf57ceca40eb37dad5babdf51efac56c9bf979159e7d6b707193e162a14fb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

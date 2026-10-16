@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Data.Set.Basic
+public import Mathlib.Data.Real.Basic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -62,6 +69,8 @@ theorem isMaxOn_dual_problem_feasible_set_iff
     -- Rewriting the comparison premise to feasible-set membership reduces the goal to `hmax`.
     intro μ hμ
     exact hmax μ hμ
+
+end
 
 end
 

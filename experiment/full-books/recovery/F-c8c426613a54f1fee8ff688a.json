@@ -1,0 +1,33 @@
+{
+  "item_key": "F-c8c426613a54f1fee8ff688a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "simplex_linear_program_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.simplex_linear_program_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_simplex_linear_program_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_simplex_linear_program_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_simplex_linear_program_feasible_set_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isMinOn_simplex_linear_program_feasible_set_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "19b2dc3d078d552016d944c4b2cb233788e1ed0cfd8f7f4be9af957d770986d4",
+  "source_target_sha256": "f8fcff4ece2f669c202099d9ed8f5dd029e568ad5ba08bcd175c9f848d447ac5"
+}

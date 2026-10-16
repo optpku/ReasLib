@@ -1,13 +1,17 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Real.Basic
-import Mathlib.Order.Bounds.Basic
-import Mathlib.Order.Filter.Extr
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Order.Bounds.Basic
+public import Mathlib.Order.Filter.Extr
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open scoped BigOperators
 
 universe u v
+
+@[expose] public section
 
 section
 
@@ -109,5 +113,7 @@ theorem mem_and_isMaxOn_network_utility_maximization_feasible_set_iff
     -- Repackaging feasibility as set membership reduces the comparison step to `hopt`.
     intro y hy
     exact hopt y hy.1 hy.2
+
+end
 
 end

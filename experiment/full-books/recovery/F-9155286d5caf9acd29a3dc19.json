@@ -1,0 +1,33 @@
+{
+  "item_key": "F-9155286d5caf9acd29a3dc19",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exact_line_search_stepsizes",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exact_line_search_stepsizes",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_exact_line_search_stepsizes_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_exact_line_search_stepsizes_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exact_line_search_stepsizes_subset_Ici",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.exact_line_search_stepsizes_subset_Ici",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0855c688a05dc18d247a4743be08433e8337d59b30bab0861f5f641ba9a8c241",
+  "source_target_sha256": "2b6e4f197c7df9c10bc31a61afa241d267aef6027ab4096eca14fb7809c5bebd"
+}

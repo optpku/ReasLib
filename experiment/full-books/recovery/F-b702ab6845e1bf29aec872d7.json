@@ -1,0 +1,33 @@
+{
+  "item_key": "F-b702ab6845e1bf29aec872d7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_20.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_problem_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_problem_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_dual_problem_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_dual_problem_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMaxOn_dual_problem_feasible_set_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isMaxOn_dual_problem_feasible_set_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "711285c3fb4d08a16c015fa1efe4b22c0b1af47a2db76c16384babba58481d9c",
+  "source_target_sha256": "1ffd5b94293dcaf1a6da12403e97394a7026a3c1a9f2c8afb7fc9c9a0b5b1b6b"
+}

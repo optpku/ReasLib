@@ -1,0 +1,44 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+  "source_sha256": "ed428f7d4297f8845ac98fff5963046ee559d66c076846d7fad6de34395a5710",
+  "units": [
+    {
+      "item_key": "C-bbcd41186758161c830917b2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "is_descent_direction_at",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def is_descent_direction_at (f : E → EReal) (x d : E) : Prop",
+      "natural_language_context": "Definition 8.3: a nonzero vector `d` is a descent direction of `f` at `x` when the\ndirectional derivative of `f` at `x` along `d` exists and is strictly negative.",
+      "source_sha256": "ed428f7d4297f8845ac98fff5963046ee559d66c076846d7fad6de34395a5710",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-677ecc39c6f4c0040a31fed3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "is_descent_direction_at_iff",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "theorem is_descent_direction_at_iff\n    {f : E → EReal} {x d : E} :\n    is_descent_direction_at f x d ↔\n      d ≠ 0 ∧\n        ∃ ℓ : EReal,\n          Tendsto (fun α : ℝ ↦ (f (x + α • d) - f x) / (α : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 ℓ) ∧\n            ℓ < 0",
+      "natural_language_context": "A descent direction is equivalently a nonzero direction admitting a negative right-limit for\nthe directional difference quotient.",
+      "source_sha256": "ed428f7d4297f8845ac98fff5963046ee559d66c076846d7fad6de34395a5710",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

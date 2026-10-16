@@ -1,0 +1,57 @@
+{
+  "item_key": "F-2de21eaf464a63a78e654434",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_25.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "network_utility_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.network_utility_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "network_utility_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.network_utility_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "network_link_load",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.network_link_load",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "network_link_load_eq_sum",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.network_link_load_eq_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "network_utility_maximization_feasible_set",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.network_utility_maximization_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_network_utility_maximization_feasible_set",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_network_utility_maximization_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_and_isMaxOn_network_utility_maximization_feasible_set_iff",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.mem_and_isMaxOn_network_utility_maximization_feasible_set_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "34a77007a736db9750e95b687607c5b7c9736ecccdc47d3f58ae11b620404db0",
+  "source_target_sha256": "11312143b51532afd72dd9a69fc7be720aa79a889af611626fd9e2c078d049c8"
+}

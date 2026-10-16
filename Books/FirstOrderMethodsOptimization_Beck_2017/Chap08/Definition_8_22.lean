@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Algebra.Module.Defs
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Order.Interval.Finset.Nat
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -60,4 +68,6 @@ theorem partial_averaging_sequence_apply
   -- Evaluating the sequence at `k` reduces directly to its defining suffix-window sum.
   rfl
 
+end
+end
 end

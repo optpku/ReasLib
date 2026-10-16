@@ -1,6 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Finset.Image
+public import Mathlib.Data.Finset.Max
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u v
 
@@ -48,5 +53,7 @@ theorem best_achieved_function_value_le_objective_value
   unfold best_achieved_function_value
   -- Apply the minimum comparison to the member indexed by `n`.
   exact Finset.min'_le _ _ (objective_value_mem_prefix_image f x hn)
+
+end
 
 end

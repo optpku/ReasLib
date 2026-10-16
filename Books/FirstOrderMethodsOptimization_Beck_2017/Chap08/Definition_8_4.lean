@@ -1,4 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Order.Interval.Set.Defs
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

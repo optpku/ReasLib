@@ -1,0 +1,39 @@
+{
+  "item_key": "F-394ad2f34345d716bf74c43a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_22.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "partial_averaging_weight",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.partial_averaging_weight",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "partial_averaging_weight_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.partial_averaging_weight_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_averaging_sequence",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.partial_averaging_sequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "partial_averaging_sequence_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.partial_averaging_sequence_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "05e0c9a8c70938153e49bc0bd66abfa333869bb5934d577b596251373d065cb6",
+  "source_target_sha256": "6dc9627f447cb2d5f302e3636681fe00cf6100f72cc3a3ba7d29144ae1bbd797"
+}

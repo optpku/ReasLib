@@ -1,4 +1,8 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+
+@[expose] public section
 
 open WithLp (toLp)
 
@@ -20,5 +24,7 @@ def dual_constraint_vector (g : Fin m → E → ℝ) : E → Λ :=
     (g : Fin m → E → ℝ) (x : E) (i : Fin m) :
     dual_constraint_vector g x i = g i x := by
   simp [dual_constraint_vector]
+
+end
 
 end

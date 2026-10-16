@@ -1,0 +1,39 @@
+{
+  "item_key": "F-b4050c46f98f8bb96e9c1827",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "full_averaging_weight",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.full_averaging_weight",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "full_averaging_weight_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.full_averaging_weight_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "full_averaging_sequence",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.full_averaging_sequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "full_averaging_sequence_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.full_averaging_sequence_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d970b1c5e0b552128efe5f9f21baf2274ca91ab66fbe58f302575a74ecfcea1d",
+  "source_target_sha256": "1557443458497badc60ec67350cf9b6d4d08fbe57c6dd2fa521d35af245e99b4"
+}

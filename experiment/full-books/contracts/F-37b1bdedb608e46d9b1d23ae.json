@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_5.lean",
+  "source_sha256": "60f6a7bea72b427127b41601a6df77b8358ba6c8f60eb6e95b94a5537f0bdb76",
+  "units": [
+    {
+      "item_key": "C-7d44d1cb03ab9b3a1a06dae8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_5.lean",
+      "chapter": "Chap08",
+      "source_name": "constrained_problem_solutions",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def constrained_problem_solutions (f : E → α) (C : Set E) : Set E",
+      "natural_language_context": "Definition 8.5: the constrained minimization model `min {f(x) : x ∈ C}` is represented by the\nset of feasible points that minimize `f` over `C`.",
+      "source_sha256": "60f6a7bea72b427127b41601a6df77b8358ba6c8f60eb6e95b94a5537f0bdb76",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7c41080c75018d34c7821b1c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_5.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_constrained_problem_solutions_iff",
+      "kind": "theorem",
+      "line": 26,
+      "original_header": "@[simp] theorem mem_constrained_problem_solutions_iff {f : E → α} {C : Set E} {x : E} :\n    x ∈ constrained_problem_solutions f C ↔ x ∈ C ∧ IsMinOn f C x",
+      "natural_language_context": "A point belongs to `constrained_problem_solutions f C` exactly when it is feasible for `C` and\nminimizes `f` on `C`.",
+      "source_sha256": "60f6a7bea72b427127b41601a6df77b8358ba6c8f60eb6e95b94a5537f0bdb76",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c28db0ecc62db2d519c9a03c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_5.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_constrained_problem_solutions_iff_mem_and_forall_le",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem mem_constrained_problem_solutions_iff_mem_and_forall_le {f : E → α} {C : Set E} {x : E} :\n    x ∈ constrained_problem_solutions f C ↔ x ∈ C ∧ ∀ y ∈ C, f x ≤ f y",
+      "natural_language_context": "A point solves the constrained problem exactly when it lies in `C` and its objective value is\nless than or equal to that of every feasible point.",
+      "source_sha256": "60f6a7bea72b427127b41601a6df77b8358ba6c8f60eb6e95b94a5537f0bdb76",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

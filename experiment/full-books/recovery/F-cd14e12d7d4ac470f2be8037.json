@@ -1,0 +1,32 @@
+{
+  "item_key": "F-cd14e12d7d4ac470f2be8037",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "unconstrained_problem_solutions",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.unconstrained_problem_solutions",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_unconstrained_problem_solutions_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_unconstrained_problem_solutions_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_unconstrained_problem_solutions_iff_forall_le",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_unconstrained_problem_solutions_iff_forall_le",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "958fcebd9522f59275a36c53325a7c9b98723b1a67857cd6b6395772daa0b8e7",
+  "source_target_sha256": "cf2b7bf4e78b45013c4748c6ffbd7bafceaa2b5e59e32687cc2a6abe585ff2e7"
+}

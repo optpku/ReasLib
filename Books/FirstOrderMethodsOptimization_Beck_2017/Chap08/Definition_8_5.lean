@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib.Order.Filter.Extr
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u v
 

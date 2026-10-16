@@ -1,0 +1,44 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/DualConstraintVector.lean",
+  "source_sha256": "011995f65e271e0e4771e6211c7834edbdaba931c0fbcdd96effd44563ae2510",
+  "units": [
+    {
+      "item_key": "C-ef1c37e22a11c4df8f7d6fbe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/DualConstraintVector.lean",
+      "chapter": "Chap08",
+      "source_name": "dual_constraint_vector",
+      "kind": "def",
+      "line": 15,
+      "original_header": "def dual_constraint_vector (g : Fin m → E → ℝ) : E → Λ",
+      "natural_language_context": "The coordinatewise constraint family `g i x` viewed as the Euclidean constraint vector used\nby the Chapter 8 Lagrangian dual objective.",
+      "source_sha256": "011995f65e271e0e4771e6211c7834edbdaba931c0fbcdd96effd44563ae2510",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "item_key": "C-aa48a66b2a7a3c8e30c9fc6a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/DualConstraintVector.lean",
+      "chapter": "Chap08",
+      "source_name": "dual_constraint_vector_apply",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "@[simp] theorem dual_constraint_vector_apply\n    (g : Fin m → E → ℝ) (x : E) (i : Fin m) :\n    dual_constraint_vector g x i = g i x",
+      "natural_language_context": "Evaluating `dual_constraint_vector g x` at coordinate `i` returns `g i x`.",
+      "source_sha256": "011995f65e271e0e4771e6211c7834edbdaba931c0fbcdd96effd44563ae2510",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    }
+  ]
+}

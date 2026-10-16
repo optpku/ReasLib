@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+  "source_sha256": "9cbaaa9a900e3f569eba9c3dc7c1006eef56615297c8e1e983df1124d0597cd7",
+  "units": [
+    {
+      "item_key": "C-56aed27eaeb81182e62cc53e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+      "chapter": "Chap08",
+      "source_name": "simplex_linear_program_feasible_set",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def simplex_linear_program_feasible_set\n    (A : Matrix (Fin m) (Fin n) ℝ) (b : Fin m → ℝ) : Set (Fin n → ℝ)",
+      "natural_language_context": "Definition 8.24: the feasible set of the linear program `(LP)` consists of the vectors\n`x ∈ Δ_n = stdSimplex ℝ (Fin n)` satisfying the coordinatewise linear inequality `A x ≤ b`.",
+      "source_sha256": "9cbaaa9a900e3f569eba9c3dc7c1006eef56615297c8e1e983df1124d0597cd7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bf4a1aaf6b7a2dc1564bdd3d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_simplex_linear_program_feasible_set",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem mem_simplex_linear_program_feasible_set\n    {A : Matrix (Fin m) (Fin n) ℝ} {b : Fin m → ℝ} {x : Fin n → ℝ} :\n    x ∈ simplex_linear_program_feasible_set A b ↔\n      A *ᵥ x ≤ b ∧ x ∈ stdSimplex ℝ (Fin n)",
+      "natural_language_context": "Membership in `simplex_linear_program_feasible_set A b` means satisfying `A x ≤ b` and\nbelonging to the standard simplex `Δ_n`.",
+      "source_sha256": "9cbaaa9a900e3f569eba9c3dc7c1006eef56615297c8e1e983df1124d0597cd7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-edc6e7723b4f1e2f3c5fed26",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+      "chapter": "Chap08",
+      "source_name": "isMinOn_simplex_linear_program_feasible_set_iff",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem isMinOn_simplex_linear_program_feasible_set_iff\n    {c : Fin n → ℝ} {A : Matrix (Fin m) (Fin n) ℝ} {b : Fin m → ℝ} {x : Fin n → ℝ} :\n    x ∈ simplex_linear_program_feasible_set A b ∧\n      IsMinOn (fun y ↦ c ⬝ᵥ y) (simplex_linear_program_feasible_set A b) x ↔\n      A *ᵥ x ≤ b ∧\n        x ∈ stdSimplex ℝ (Fin n) ∧\n        ∀ y, A *ᵥ y ≤ b → y ∈ stdSimplex ℝ (Fin n) → c ⬝ᵥ x ≤ c ⬝ᵥ y",
+      "natural_language_context": "Helper for Definition 8.24: feasibility of `x` together with minimizing `cᵀ x` on\n`simplex_linear_program_feasible_set A b` is equivalent to the textbook linear-programming\noptimality condition.",
+      "source_sha256": "9cbaaa9a900e3f569eba9c3dc7c1006eef56615297c8e1e983df1124d0597cd7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

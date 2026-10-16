@@ -1,10 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Data.Matrix.Basic
+public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Order.Filter.Extr
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open Matrix
 
-section
+@[expose] public section
 
 variable {m n : ℕ}
 
