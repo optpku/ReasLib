@@ -1,0 +1,41 @@
+{
+  "item_key": "F-a3b233327ee825381bf0a75b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsProperExtendedRealFunction",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "IsCoerciveExtendedRealFunction",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "IsCoerciveExtendedRealFunction.tendsto_top_cocompact",
+      "certificate": "IsCoerciveExtendedRealFunction.recovered_2",
+      "public_reference": "_root_.IsCoerciveExtendedRealFunction.tendsto_top_cocompact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "instFactTendstoTopCocompact",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.instFactTendstoTopCocompact",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c04202622893a05e361b9e484ef0d9e228cc64705e06c2f8c95ac6d0b5b468d4",
+  "source_target_sha256": "b420d9eb86dcaa729a287ea1e5e3a9896ed86db63c4a341f53cc3a72f4935aa4"
+}

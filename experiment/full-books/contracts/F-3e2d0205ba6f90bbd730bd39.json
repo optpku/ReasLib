@@ -1,0 +1,246 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+  "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+  "units": [
+    {
+      "item_key": "C-0e356331a4d68da8c4187bf6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier",
+      "kind": "def",
+      "line": 9,
+      "original_header": "def positive_reciprocal_barrier : ℝ → EReal",
+      "natural_language_context": "The extended-real-valued example that equals `1 / x` on the positive ray and `∞` elsewhere.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-b29e4a43762b29d4a85d5f8d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_apply",
+      "kind": "theorem",
+      "line": 14,
+      "original_header": "@[simp] theorem positive_reciprocal_barrier_apply (x : ℝ) :\n    positive_reciprocal_barrier x = if 0 < x then ((1 / x : ℝ) : EReal) else ⊤",
+      "natural_language_context": "Evaluating `positive_reciprocal_barrier` at `x` gives the textbook piecewise formula.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-e8ffc35cf2613dc8fbe3d24b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_of_pos",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "theorem positive_reciprocal_barrier_of_pos {x : ℝ} (hx : 0 < x) :\n    positive_reciprocal_barrier x = ((1 / x : ℝ) : EReal)",
+      "natural_language_context": "On the positive ray, `positive_reciprocal_barrier` agrees with the finite branch `1 / x`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-5f6c03a655db1dfd300548e9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_of_nonpos",
+      "kind": "theorem",
+      "line": 26,
+      "original_header": "theorem positive_reciprocal_barrier_of_nonpos {x : ℝ} (hx : x ≤ 0) :\n    positive_reciprocal_barrier x = ⊤",
+      "natural_language_context": "Outside the positive ray, `positive_reciprocal_barrier` takes the value `∞`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-ac29f499acc71cbf5ede6185",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_effective_domain_eq",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem positive_reciprocal_barrier_effective_domain_eq :\n    effective_domain positive_reciprocal_barrier = Set.Ioi (0 : ℝ)",
+      "natural_language_context": "The finite-value domain of `positive_reciprocal_barrier` is exactly the open ray `(0, ∞)`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-6a010b1516332c67a7476d5e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "mem_effective_domain_positive_reciprocal_barrier",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "@[simp] theorem mem_effective_domain_positive_reciprocal_barrier (x : ℝ) :\n    x ∈ effective_domain positive_reciprocal_barrier ↔ 0 < x",
+      "natural_language_context": "A real number lies in the effective domain of `positive_reciprocal_barrier` exactly when it is\npositive.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-a0532ec2a272d9fc69227824",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_effective_domain_not_closed",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem positive_reciprocal_barrier_effective_domain_not_closed :\n    ¬ IsClosed (effective_domain positive_reciprocal_barrier)",
+      "natural_language_context": "The effective domain of `positive_reciprocal_barrier` is not closed.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-de9fb6b7dbf1bd3b9a8d2a22",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_real_epigraph_eq",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem positive_reciprocal_barrier_real_epigraph_eq :\n    realEpigraph positive_reciprocal_barrier =\n      {p : ℝ × ℝ | 0 < p.1 ∧ (1 : ℝ) ≤ p.1 * p.2}",
+      "natural_language_context": "The source-facing real epigraph of `positive_reciprocal_barrier` is the set\n`{(x, y) | 0 < x ∧ 1 ≤ x * y}`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-d8c78bc7f0958e46a04622f3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "mem_realEpigraph_positive_reciprocal_barrier_iff",
+      "kind": "theorem",
+      "line": 90,
+      "original_header": "@[simp] theorem mem_realEpigraph_positive_reciprocal_barrier_iff (x y : ℝ) :\n    (x, y) ∈ realEpigraph positive_reciprocal_barrier ↔ 0 < x ∧ (1 : ℝ) ≤ x * y",
+      "natural_language_context": "A point `(x, y)` lies in the real epigraph of `positive_reciprocal_barrier` exactly when\n`x > 0` and `1 ≤ x * y`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-923dcb3d49520ffcfc0501e1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_real_epigraph_is_closed",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "theorem positive_reciprocal_barrier_real_epigraph_is_closed :\n    IsClosed (realEpigraph positive_reciprocal_barrier)",
+      "natural_language_context": "Example2.2: the real epigraph of the positive reciprocal barrier is closed, even though its\neffective domain is the open ray `(0, ∞)`.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-43c7768222ab129c6a99154f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_epigraph_is_closed",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem positive_reciprocal_barrier_epigraph_is_closed :\n    IsClosed {p : ℝ × EReal | positive_reciprocal_barrier p.1 ≤ p.2}",
+      "natural_language_context": "The extended-real epigraph of `positive_reciprocal_barrier` is closed.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-1dd165d706462fc9df996021",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_2.lean",
+      "chapter": "Chap02",
+      "source_name": "positive_reciprocal_barrier_lowerSemicontinuous",
+      "kind": "theorem",
+      "line": 146,
+      "original_header": "theorem positive_reciprocal_barrier_lowerSemicontinuous :\n    LowerSemicontinuous positive_reciprocal_barrier",
+      "natural_language_context": "The positive reciprocal barrier is lower semicontinuous, anticipating the later equivalence\nbetween lower semicontinuity and closedness.",
+      "source_sha256": "1ab192faceaee4d749982ec23bfeca56ca4798ffcbafa08fdd61787edb648ab2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    }
+  ]
+}

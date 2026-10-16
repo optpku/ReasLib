@@ -1,0 +1,33 @@
+{
+  "item_key": "F-2f920a5da2b1e470ce5b64bc",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_33.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "frobenius_norm_eq_sqrt_trace_transpose_mul",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.frobenius_norm_eq_sqrt_trace_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trace_transpose_mul_eq_sum_sq_entries",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.trace_transpose_mul_eq_sum_sq_entries",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1a1a92f3a113d7d2a8a1303683b47c1e185909cbae76476ce37bc225240bbd66",
+  "source_target_sha256": "efebb342fa9811c109fc29c42f6825a159f5f9bd5ba272d7af0fe4e6ea9ea65c"
+}

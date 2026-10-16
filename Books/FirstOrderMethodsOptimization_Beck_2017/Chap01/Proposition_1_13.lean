@@ -1,10 +1,15 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16
-import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Adjoint
+public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16
+public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace
+
+@[expose] public section
 
 noncomputable section
 
@@ -123,5 +128,7 @@ theorem matrix_trace_representation_adjoint_eq
     𝒜.adjoint y = ∑ i, y i • A i := by
   rw [eq_matrixTraceRepresentation h𝒜]
   exact matrixTraceRepresentation_adjoint_eq A y
+
+end
 
 end

@@ -4,11 +4,6 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 
 noncomputable section
 
-/-- Helper for Theorem 4.5: the real inner product on scalars is ordinary multiplication. -/
-lemma realInnerEqMul (a b : ℝ) : inner ℝ a b = a * b := by
-  change b * a = a * b
-  ring
-
 /-- Helper for Theorem 4.5: the scalar conjugate objective is the supremum of
 `x ↦ x * y - exp x`. -/
 lemma expConjugateObjective_eq_sSup
@@ -22,10 +17,10 @@ lemma expConjugateObjective_eq_sSup
   constructor
   · rintro ⟨x, rfl⟩
     refine Set.mem_range.mpr ⟨x, ?_⟩
-    simp [InnerProductSpace.toDualMap_apply_apply, realInnerEqMul, mul_comm]
+    simp [InnerProductSpace.toDualMap_apply_apply, mul_comm]
   · rintro ⟨x, rfl⟩
     refine Set.mem_range.mpr ⟨x, ?_⟩
-    simp [InnerProductSpace.toDualMap_apply_apply, realInnerEqMul, mul_comm]
+    simp [InnerProductSpace.toDualMap_apply_apply, mul_comm]
 
 /-- Helper for Theorem 4.5: on the positive ray, the scalar objective
 `x * y - exp x` is bounded above by `y * log y - y`. -/

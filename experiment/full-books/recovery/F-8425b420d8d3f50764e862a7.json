@@ -1,0 +1,75 @@
+{
+  "item_key": "F-8425b420d8d3f50764e862a7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "realInnerEqMul",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.Real.inner_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expConjugateObjective_eq_sSup",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.expConjugateObjective_eq_sSup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expObjective_le_of_pos",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.expObjective_le_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expConjugateObjective_eq_of_pos",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.expConjugateObjective_eq_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expConjugateObjective_eq_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.expConjugateObjective_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expConjugateObjective_eq_top_of_neg",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.expConjugateObjective_eq_top_of_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exp_conjugate_function_eq",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.exp_conjugate_function_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exp_conjugate_function_eq_of_nonneg",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.exp_conjugate_function_eq_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exp_conjugate_function_eq_of_neg",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.exp_conjugate_function_eq_of_neg",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d9f2e034e0597c4fdeb2946f40bcf4943cf188a3e9d2fab0fc6e4515aca25598",
+  "source_target_sha256": "7c26b40d5340b4a98402443fbf9b1b2d952ccd8892b81de0a0c95ad9b83b0e3f"
+}

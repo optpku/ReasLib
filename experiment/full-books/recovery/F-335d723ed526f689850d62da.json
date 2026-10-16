@@ -1,0 +1,27 @@
+{
+  "item_key": "F-335d723ed526f689850d62da",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "support_function_finset_eq_sup'",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.support_function_finset_eq_sup'",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c2ac76cffad752d43be2fede3d499c0f2ac9b70937adf120729df1493e025ea6",
+  "source_target_sha256": "0780604641d7a6f6d136ea7611b4ec0b05e906930a628f7093e369927b8636b3"
+}

@@ -1,0 +1,51 @@
+{
+  "item_key": "F-eec314c92851d941705a6e87",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_fiber_lt_of_sInf_range_lt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_fiber_lt_of_sInf_range_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_le_coe_of_forall_pos_add",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.ereal_le_coe_of_forall_pos_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialInf_combo_le_addEps_of_epigraph",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.partialInf_combo_le_addEps_of_epigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_infimum_is_convex_function",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.partial_infimum_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_iInf_is_convex_function",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.partial_iInf_is_convex_function",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8e4d721e5331503e79e394dc0abbef4ac2e52f257510bb0ef4a3bf09c23a7f93",
+  "source_target_sha256": "d6c4f0e95437543f318b3f0845470c19098aea16ba69b5dc9573b69bfbdd4970"
+}

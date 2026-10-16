@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+  "source_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf",
+  "units": [
+    {
+      "item_key": "C-5df18f67bdc63b5ea3cf02d3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+      "chapter": "Chap03",
+      "source_name": "normal_cone",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def normal_cone (S : Set E) (x : E) : Set (Module.Dual ℝ E)",
+      "natural_language_context": "Definition 3.3: the normal cone of a set `S ⊆ E` at `x` consists of the dual vectors that are\nnonpositive on every displacement `z - x` with `z ∈ S`; when `x ∉ S`, the normal cone is empty.\nThis source-facing cone is the Chapter 2 owner `polar_cone` of the translated set `S -ᵥ {x}`.",
+      "source_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12"
+      ]
+    },
+    {
+      "item_key": "C-88a932c6f3d56308cfbcdf39",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+      "chapter": "Chap03",
+      "source_name": "normal_cone_eq_polar_cone_of_mem",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "@[simp] lemma normal_cone_eq_polar_cone_of_mem (S : Set E) {x : E} (hx : x ∈ S) :\n    normal_cone S x = polar_cone (S -ᵥ ({x} : Set E))",
+      "natural_language_context": "At a feasible point, the normal cone is the polar cone of the translated feasible-displacement\nset.",
+      "source_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12"
+      ]
+    },
+    {
+      "item_key": "C-357aa6e72434df5cba2b11eb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_normal_cone",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "lemma mem_normal_cone (S : Set E) {x : E} (hx : x ∈ S) (y : Module.Dual ℝ E) :\n    y ∈ normal_cone S x ↔ ∀ z ∈ S, y (z - x) ≤ 0",
+      "natural_language_context": "At a point `x ∈ S`, membership in the normal cone means being nonpositive on every feasible\ndisplacement `z - x` with `z ∈ S`.",
+      "source_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12"
+      ]
+    },
+    {
+      "item_key": "C-9ba4ba8f44a1e80deaa0c2d9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+      "chapter": "Chap03",
+      "source_name": "normal_cone_eq_empty_of_not_mem",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "lemma normal_cone_eq_empty_of_not_mem (S : Set E) {x : E} (hx : x ∉ S) :\n    normal_cone S x = ∅",
+      "natural_language_context": "Outside the set, the normal cone is empty.",
+      "source_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12"
+      ]
+    }
+  ]
+}

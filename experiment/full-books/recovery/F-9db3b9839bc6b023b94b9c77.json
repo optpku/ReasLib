@@ -1,0 +1,27 @@
+{
+  "item_key": "F-9db3b9839bc6b023b94b9c77",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "norm_mulVec_le_opNorm_toLpLin_mul_norm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.norm_mulVec_le_opNorm_toLpLin_mul_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "384f2cb7bc00262f505b153f69590e44ccaadcdc0079bac449e425de8387e1ee",
+  "source_target_sha256": "b4cec1736d6d2742e032a4d33d9c368a3b605548324e06655077a61b9415f7dc"
+}

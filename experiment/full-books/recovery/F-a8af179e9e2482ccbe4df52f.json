@@ -1,0 +1,33 @@
+{
+  "item_key": "F-a8af179e9e2482ccbe4df52f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "biconjugate_function",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.biconjugate_function",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "biconjugate_function_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.biconjugate_function_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "24a531c4356c5cde3c0b4386e4a23fad6075bdfc26bb695957f863adc16e5f29",
+  "source_target_sha256": "3cf3b56511b1109b1e752936a88d816588d5093e04aa01647282d8845655ca7c"
+}

@@ -1,0 +1,196 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+  "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+  "units": [
+    {
+      "item_key": "C-ea99da0ec68b5bd6e7c49d65",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_log_barrier",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def negative_log_barrier : ℝ → EReal",
+      "natural_language_context": "The negative-log barrier, equal to `-log x` on the positive ray and `∞` on the nonpositive\nhalf-line.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-fc084e308292223aec572d45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_log_barrier_of_pos",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "@[simp] theorem negative_log_barrier_of_pos {x : ℝ} (hx : 0 < x) :\n    negative_log_barrier x = ((-Real.log x : ℝ) : EReal)",
+      "natural_language_context": "On the positive ray, `negative_log_barrier` equals `-log x`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-378375a8ea8d2950bc7f9170",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_log_barrier_of_nonpos",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "@[simp] theorem negative_log_barrier_of_nonpos {x : ℝ} (hx : x ≤ 0) :\n    negative_log_barrier x = ⊤",
+      "natural_language_context": "On the nonpositive ray, `negative_log_barrier` equals `∞`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-78c5999d04a672f8836ca71d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeLogBarrierPairingRange_eq_insertBotImage",
+      "kind": "lemma",
+      "line": 32,
+      "original_header": "lemma negativeLogBarrierPairingRange_eq_insertBotImage\n    (y : ℝ) :\n    Set.range\n        (fun x : ℝ ↦ (((InnerProductSpace.toDualMap ℝ ℝ y) x : ℝ) : EReal) -\n          negative_log_barrier x) =\n      insert ⊥ ((fun x : ℝ ↦ ((x * y + Real.log x : ℝ) : EReal)) '' Set.Ioi (0 : ℝ))",
+      "natural_language_context": "Helper for Proposition 4.8: the conjugate-defining range for `negative_log_barrier` splits\ninto the `⊥` contribution from the nonpositive half-line and the logarithmic objective on\n`Set.Ioi 0`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-898c1d839340be2b3edd3e4d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_log_barrier_conjugate_eq_sSup_Ioi",
+      "kind": "theorem",
+      "line": 93,
+      "original_header": "theorem negative_log_barrier_conjugate_eq_sSup_Ioi (y : ℝ) :\n    (negative_log_barrier∗) y =\n      sSup ((fun x : ℝ ↦ ((x * y + Real.log x : ℝ) : EReal)) '' Set.Ioi (0 : ℝ))",
+      "natural_language_context": "The scalar Fenchel conjugate `(negative_log_barrier∗) y` is the supremum of `x * y + log x`\nover the positive ray.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-f69e660294cb9d1c90d3a924",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeLogBarrierObjectiveAtCriticalPoint",
+      "kind": "lemma",
+      "line": 102,
+      "original_header": "lemma negativeLogBarrierObjectiveAtCriticalPoint\n    (y : ℝ) (hy : y < 0) :\n    let x0",
+      "natural_language_context": "Helper for Proposition 4.8: when `y < 0`, the candidate point `x0 = -1 / y` lies in\n`Set.Ioi 0` and evaluates the logarithmic objective to `-1 - log (-y)`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-aadfabd7f0fab1a542852552",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeLogBarrierObjective_le_conjugateValue_of_neg",
+      "kind": "lemma",
+      "line": 143,
+      "original_header": "lemma negativeLogBarrierObjective_le_conjugateValue_of_neg\n    (y x : ℝ) (hy : y < 0) (hx : x ∈ Set.Ioi (0 : ℝ)) :\n    x * y + Real.log x ≤ -1 - Real.log (-y)",
+      "natural_language_context": "Helper for Proposition 4.8: when `y < 0`, every positive `x` satisfies\n`x * y + log x ≤ -1 - log (-y)`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-a2ea4afad9cf4c46008c2994",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeLogBarrierObjectiveEReal_isGreatest_of_neg",
+      "kind": "lemma",
+      "line": 163,
+      "original_header": "lemma negativeLogBarrierObjectiveEReal_isGreatest_of_neg\n    (y : ℝ) (hy : y < 0) :\n    IsGreatest\n      ((fun x : ℝ ↦ ((x * y + Real.log x : ℝ) : EReal)) '' Set.Ioi (0 : ℝ))\n      (((-1 - Real.log (-y) : ℝ) : EReal))",
+      "natural_language_context": "Helper for Proposition 4.8: when `y < 0`, the positive-ray image of the logarithmic objective\nhas greatest element `-1 - log (-y)`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-618d8d07efa3214608d9d23b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeLogBarrierObjectiveAboveAnyReal_of_nonneg",
+      "kind": "lemma",
+      "line": 185,
+      "original_header": "lemma negativeLogBarrierObjectiveAboveAnyReal_of_nonneg\n    (y : ℝ) (hy0 : 0 ≤ y) :\n    ∀ z : ℝ, ∃ x ∈ Set.Ioi (0 : ℝ), z < x * y + Real.log x",
+      "natural_language_context": "Helper for Proposition 4.8: when `0 ≤ y`, the logarithmic objective on `Set.Ioi 0` lies above\nevery real threshold.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-8f217f2f82dd4554a542573d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_8.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_log_barrier_conjugate_eq",
+      "kind": "theorem",
+      "line": 215,
+      "original_header": "theorem negative_log_barrier_conjugate_eq (y : ℝ) :\n    (negative_log_barrier∗) y =\n      if y < 0 then ((-1 - Real.log (-y) : ℝ) : EReal) else ⊤",
+      "natural_language_context": "Proposition 4.8: the scalar Fenchel conjugate `(negative_log_barrier∗) y` equals\n`-1 - log (-y)` for `y < 0` and equals `∞` for `y ≥ 0`.",
+      "source_sha256": "4ad707da1c2a309c3e5b2e4af992da24d39b8bdc33dd9d5632539e4532e857b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,8 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+module
+
+public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+
+@[expose] public section
 
 noncomputable section
 

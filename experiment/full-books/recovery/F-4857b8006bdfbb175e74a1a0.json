@@ -1,0 +1,73 @@
+{
+  "item_key": "F-4857b8006bdfbb175e74a1a0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_16.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_strongly_convex_function",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "weightedValue_eq_coe_toRealCombo",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.weightedValue_eq_coe_toRealCombo\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexSegmentRhs_coe",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.strongConvexSegmentRhs_coe\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segment_mem_effectiveDomain_of_isStronglyConvex",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.segment_mem_effectiveDomain_of_isStronglyConvex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toReal_segmentIneq_of_isStronglyConvex",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.toReal_segmentIneq_of_isStronglyConvex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segmentIneq_of_strongConvexOn_toReal",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.segmentIneq_of_strongConvexOn_toReal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_strongly_convex_function_iff_strongConvexOn_toReal",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.is_strongly_convex_function_iff_strongConvexOn_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexOn_toReal_of_is_strongly_convex_function",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.strongConvexOn_toReal_of_is_strongly_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_strongly_convex_function.convex_effective_domain",
+      "certificate": "is_strongly_convex_function.recovered_8",
+      "public_reference": "_root_.is_strongly_convex_function.convex_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9cddc93f031774be0172ae1b5e10c6c4f21ca669e5e5f343111df5699fcdf625",
+  "source_target_sha256": "67e69d4e8d687a7c847562e67662bafad42f663365668cd4f0c32822cfc0643d"
+}

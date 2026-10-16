@@ -1,3 +1,6 @@
+import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Topology.MetricSpace.Lipschitz
+import Mathlib.Topology.Semicontinuity.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7

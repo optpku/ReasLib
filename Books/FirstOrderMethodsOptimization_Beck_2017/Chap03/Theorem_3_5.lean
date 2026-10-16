@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Continuous
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6
 

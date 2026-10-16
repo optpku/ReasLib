@@ -1,0 +1,177 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+  "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+  "units": [
+    {
+      "item_key": "C-7242f5351f70f306e43a0673",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "realInnerEqMul",
+      "kind": "lemma",
+      "line": 8,
+      "original_header": "lemma realInnerEqMul (a b : ℝ) : inner ℝ a b = a * b",
+      "natural_language_context": "Helper for Theorem 4.5: the real inner product on scalars is ordinary multiplication.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-c3c804747a21d61c5001c021",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "expConjugateObjective_eq_sSup",
+      "kind": "lemma",
+      "line": 14,
+      "original_header": "lemma expConjugateObjective_eq_sSup\n    (y : ℝ) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y =\n      sSup (Set.range fun x : ℝ ↦ (((x * y - Real.exp x : ℝ)) : EReal))",
+      "natural_language_context": "Helper for Theorem 4.5: the scalar conjugate objective is the supremum of\n`x ↦ x * y - exp x`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-13112094ad88ccac1bead3d9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "expObjective_le_of_pos",
+      "kind": "lemma",
+      "line": 32,
+      "original_header": "lemma expObjective_le_of_pos\n    {x y : ℝ} (hy : 0 < y) :\n    (((x * y - Real.exp x : ℝ)) : EReal) ≤ ((y * Real.log y - y : ℝ) : EReal)",
+      "natural_language_context": "Helper for Theorem 4.5: on the positive ray, the scalar objective\n`x * y - exp x` is bounded above by `y * log y - y`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-619a6878d4cab297b8af2d5f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "expConjugateObjective_eq_of_pos",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma expConjugateObjective_eq_of_pos\n    {y : ℝ} (hy : 0 < y) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y = ((y * Real.log y - y : ℝ) : EReal)",
+      "natural_language_context": "Helper for Theorem 4.5: for `y > 0`, the scalar conjugate objective attains the value\n`y * log y - y` at `x = log y`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-07533fb01d9d35b69e5eca69",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "expConjugateObjective_eq_zero",
+      "kind": "lemma",
+      "line": 78,
+      "original_header": "lemma expConjugateObjective_eq_zero :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) 0 = (0 : EReal)",
+      "natural_language_context": "Helper for Theorem 4.5: at `y = 0`, the scalar conjugate objective has supremum `0`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-7b999be3944d943fe5c4e160",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "expConjugateObjective_eq_top_of_neg",
+      "kind": "lemma",
+      "line": 111,
+      "original_header": "lemma expConjugateObjective_eq_top_of_neg\n    {y : ℝ} (hy : y < 0) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y = ⊤",
+      "natural_language_context": "Helper for Theorem 4.5: for `y < 0`, the scalar conjugate objective is unbounded above and\nits supremum is `⊤`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-a48c7a7c9713dd0070b9ec63",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "exp_conjugate_function_eq",
+      "kind": "theorem",
+      "line": 155,
+      "original_header": "theorem exp_conjugate_function_eq\n    (y : ℝ) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y =\n      if 0 ≤ y then ((y * Real.log y - y : ℝ) : EReal) else ⊤",
+      "natural_language_context": "Theorem 4.5: the primal Fenchel conjugate of `x ↦ exp x` is `y log y - y` for `y ≥ 0`, and\n`⊤` for `y < 0`. The convention `0 log 0 = 0` is encoded by `Real.log 0 = 0`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-96ee5eed4d024b0d025e1f15",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "exp_conjugate_function_eq_of_nonneg",
+      "kind": "theorem",
+      "line": 171,
+      "original_header": "theorem exp_conjugate_function_eq_of_nonneg\n    {y : ℝ} (hy : 0 ≤ y) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y = ((y * Real.log y - y : ℝ) : EReal)",
+      "natural_language_context": "On the nonnegative ray, the conjugate of `x ↦ exp x` is the real-valued branch\n`y log y - y`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-24f66415343d0e372eaadc2e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_5.lean",
+      "chapter": "Chap04",
+      "source_name": "exp_conjugate_function_eq_of_neg",
+      "kind": "theorem",
+      "line": 177,
+      "original_header": "theorem exp_conjugate_function_eq_of_neg\n    {y : ℝ} (hy : y < 0) :\n    ((fun x : ℝ ↦ (Real.exp x : EReal))∗) y = ⊤",
+      "natural_language_context": "On the negative ray, the conjugate of `x ↦ exp x` is `⊤`.",
+      "source_sha256": "a6f285d1072966946b37787f5d762c3e6db9ae9828142c0ad5b262d320e78921",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

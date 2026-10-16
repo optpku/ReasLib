@@ -1,0 +1,139 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+  "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+  "units": [
+    {
+      "item_key": "C-a2c047201c7f57ae17929c17",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.MatrixSpace",
+      "kind": "abbrev",
+      "line": 8,
+      "original_header": "abbrev MatrixSpace (m n : ℕ)",
+      "natural_language_context": "The primal matrix space `ℝ^(m × n)` used in the Chapter 12 two-dimensional TV model.",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-2ded0af7bf88437a6cab6450",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.HorizontalSpace",
+      "kind": "abbrev",
+      "line": 11,
+      "original_header": "abbrev HorizontalSpace (m n : ℕ)",
+      "natural_language_context": "The horizontal dual block space `ℝ^(m × (n - 1))`.",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-b38affcd197e86aafef2ef84",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.VerticalSpace",
+      "kind": "abbrev",
+      "line": 14,
+      "original_header": "abbrev VerticalSpace (m n : ℕ)",
+      "natural_language_context": "The vertical dual block space `ℝ^((m - 1) × n)`.",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-4d83f6019cc575181a158017",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.DualSpace",
+      "kind": "abbrev",
+      "line": 17,
+      "original_header": "abbrev DualSpace (m n : ℕ)",
+      "natural_language_context": "The canonical `L²` product owner for the Chapter 12 TV dual pair `(p, q)`.",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-70363e44c843bdb615603a3c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.matrixSpaceNormedAddCommGroup",
+      "kind": "instance",
+      "line": 19,
+      "original_header": "instance matrixSpaceNormedAddCommGroup (m n : ℕ) :\n    NormedAddCommGroup (MatrixSpace m n)",
+      "natural_language_context": "",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-d464bcd96c9045c9486469a6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.matrixSpaceNormedSpace",
+      "kind": "instance",
+      "line": 23,
+      "original_header": "instance matrixSpaceNormedSpace (m n : ℕ) :\n    NormedSpace ℝ (MatrixSpace m n)",
+      "natural_language_context": "",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-efeded55164189fe72ff5c99",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_12/Spaces.lean",
+      "chapter": "Chap12",
+      "source_name": "TwoDimensionalTV.matrixSpaceInnerProductSpace",
+      "kind": "instance",
+      "line": 27,
+      "original_header": "instance matrixSpaceInnerProductSpace (m n : ℕ) :\n    InnerProductSpace ℝ (MatrixSpace m n)",
+      "natural_language_context": "",
+      "source_sha256": "41732a82461804ce2797630590e493cc39957ab91983fa66f506a9740cbe82b1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    }
+  ]
+}

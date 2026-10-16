@@ -1,0 +1,39 @@
+{
+  "item_key": "F-836bffbb9e2d317d1b57ffd7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_30.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "symmetricMatrices",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.symmetricMatrices",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_symmetricMatrices_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_symmetricMatrices_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrixDotProduct_eq_sum_mul_symmetricMatrices",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.matrixDotProduct_eq_sum_mul_symmetricMatrices",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6d57ea3ae7b389a44e78100c42392d81a0c86de472499f4998f87503bd1de735",
+  "source_target_sha256": "c4f3bff2f8201bd3c70f9640117121b8747f27f1ae8a373f6023ffdcc3d79273"
+}

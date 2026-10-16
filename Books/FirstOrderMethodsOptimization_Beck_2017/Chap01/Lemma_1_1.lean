@@ -1,8 +1,9 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap01.LinearMapFiniteDimensionalNorm
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import FirstOrderMethodsOptimization_Beck_2017.Chap01.LinearMapFiniteDimensionalNorm
+public import ReasLib.Analysis.Normed.Dual
 
-noncomputable section
+@[expose] public section
 
 universe u
 
@@ -10,21 +11,20 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The dual norm of a linear functional, realized as the operator norm of the associated
-continuous linear functional. -/
-def dualNorm (y : Module.Dual ℝ E) : ℝ :=
-  ‖y‖
+/- Lemma 1.1 [dual norm]: the dual norm of a linear functional `y : E* = Module.Dual ℝ E` is
+realized as the operator norm of the associated continuous linear functional. -/
+#check (dualNorm : Module.Dual ℝ E → ℝ)
 
-/-- The dual norm agrees with the operator norm of the associated continuous linear functional. -/
-theorem dualNorm_eq_toContinuousLinearMap_norm (y : Module.Dual ℝ E) :
-    dualNorm y = ‖y.toContinuousLinearMap‖ :=
-  rfl
+/- Lemma 1.1 [dual norm equals the operator norm]: `dualNorm y` agrees with the operator norm
+`‖y.toContinuousLinearMap‖`. -/
+#check (dualNorm_eq_toContinuousLinearMap_norm :
+    ∀ (y : Module.Dual ℝ E), dualNorm y = ‖y.toContinuousLinearMap‖)
 
-/-- Lemma 1.1 [generalized Cauchy--Schwarz inequality]: on a real normed space, the canonical
-pairing between `y : E* = Module.Dual ℝ E` and `x : E` satisfies
-`|y x| ≤ ‖y‖ * ‖x‖`. -/
-theorem abs_apply_le_dual_norm_mul_norm (y : Module.Dual ℝ E) (x : E) :
-    |y x| ≤ dualNorm y * ‖x‖ := by
-  simpa [dualNorm, Real.norm_eq_abs] using y.toContinuousLinearMap.le_opNorm x
+/- Lemma 1.1 [generalized Cauchy--Schwarz inequality]: the canonical pairing between
+`y : E* = Module.Dual ℝ E` and `x : E` satisfies `|y x| ≤ dualNorm y * ‖x‖`. -/
+#check (abs_apply_le_dual_norm_mul_norm :
+    ∀ (y : Module.Dual ℝ E) (x : E), |y x| ≤ dualNorm y * ‖x‖)
+
+end
 
 end

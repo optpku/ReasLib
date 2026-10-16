@@ -1,5 +1,11 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+module
+
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Logic.Function.Basic
+public import Mathlib.Order.Filter.Extr
+public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

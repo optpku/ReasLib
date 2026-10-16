@@ -1,3 +1,5 @@
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12

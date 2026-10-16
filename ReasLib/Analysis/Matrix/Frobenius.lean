@@ -20,12 +20,12 @@ namespace Matrix
 
 /-- The nested `ℓ²` model used to transport the Frobenius inner product onto
 `Matrix (Fin m) (Fin n) ℝ`. -/
-private def frobeniusToLp (A : Matrix (Fin m) (Fin n) ℝ) :
+@[expose] public def frobeniusToLp (A : Matrix (Fin m) (Fin n) ℝ) :
     WithLp 2 (Fin m → WithLp 2 (Fin n → ℝ)) :=
   WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ A i j
 
 /-- The real matrix space `ℝ^(m × n)` carries the canonical Frobenius inner product. -/
-@[instance_reducible] public def frobeniusInnerProductSpace :
+@[expose, instance_reducible] public def frobeniusInnerProductSpace :
     InnerProductSpace ℝ (Matrix (Fin m) (Fin n) ℝ) := by
   refine
     { inner := fun A B ↦ inner ℝ (frobeniusToLp A) (frobeniusToLp B)

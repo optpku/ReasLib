@@ -1,0 +1,51 @@
+{
+  "item_key": "F-69021fe580d27176c3759c8c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "greedy_projection_method",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.greedy_projection_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "greedy_projection_method_is_admissible",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.greedy_projection_method_is_admissible",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "greedy_projection_method_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.greedy_projection_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "greedy_projection_method_succ",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.greedy_projection_method_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "greedy_projection_method_selected_set_farthest",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.greedy_projection_method_selected_set_farthest",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "701b27f900c38368d3202ae89fa896a06c208c973d20fe3e191ddfdbc8fbbe32",
+  "source_target_sha256": "8c779617762b9bf8f1868eb815130e70ea688eea393020d6ce5379a5fdaa6998"
+}

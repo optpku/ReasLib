@@ -1,0 +1,51 @@
+{
+  "item_key": "F-ec9133ec647650fe7aa497db",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "finite_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.finite_domain",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_finite_domain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_finite_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_domain_eq_effective_domain",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.finite_domain_eq_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_differentiable_at",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_differentiable_at",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_differentiable_at_iff_exists_hasFDerivAt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.is_differentiable_at_iff_exists_hasFDerivAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4eb3cb6d07579bee17050c1cd0f3eb01084ba7711d76a9cb1a44382c3bcad668",
+  "source_target_sha256": "f10087eeee238ac554d10719277b15a84f720b522fab6b77ee71798ce8c536a3"
+}

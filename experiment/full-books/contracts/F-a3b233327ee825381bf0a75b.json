@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+  "source_sha256": "550e2555a18ce8c9f7ed95c0d1980e10a5ed8284960b8cfa5e42f91974e99548",
+  "units": [
+    {
+      "item_key": "C-55ea833103fff8cb226b04a7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+      "chapter": "Chap02",
+      "source_name": "IsProperExtendedRealFunction",
+      "kind": "class",
+      "line": 15,
+      "original_header": "class IsProperExtendedRealFunction (f : E → EReal) : Prop where\n  ne_bot : ∀ x, f x ≠ ⊥\n  effective_domain_nonempty : (effective_domain f).Nonempty\n\nsection\n\nvariable [NormedAddCommGroup E]\n\n/-- Definition 2.5: a proper extended-real-valued function is coercive when its values tend to\n`∞` along the filter `‖x‖ → ∞`. -/",
+      "natural_language_context": "A proper extended-real-valued function never takes the value `-∞` and has nonempty effective\ndomain.",
+      "source_sha256": "550e2555a18ce8c9f7ed95c0d1980e10a5ed8284960b8cfa5e42f91974e99548",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8812b2c4e3556806b322fb72",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+      "chapter": "Chap02",
+      "source_name": "IsCoerciveExtendedRealFunction",
+      "kind": "class",
+      "line": 25,
+      "original_header": "class IsCoerciveExtendedRealFunction (f : E → EReal) : Prop\n    extends IsProperExtendedRealFunction f where\n  tendsto_top : Tendsto f (comap norm atTop) (𝓝 (⊤ : EReal))\n\nsection\n\nvariable [ProperSpace E] {f : E → EReal}\n\n-- Proof sketch: use the coercive field `hf.tendsto_top`, rewrite `comap norm atTop` as\n-- `cobounded E` via `comap_norm_atTop`, then identify `cobounded E` with `cocompact E` on a\n-- proper space.\n/-- On a proper normed group, a coercive extended-real-valued function tends to `∞` along the\ncocompact filter. -/",
+      "natural_language_context": "Definition 2.5: a proper extended-real-valued function is coercive when its values tend to\n`∞` along the filter `‖x‖ → ∞`.",
+      "source_sha256": "550e2555a18ce8c9f7ed95c0d1980e10a5ed8284960b8cfa5e42f91974e99548",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7879e6fa71d34ac55b56a885",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+      "chapter": "Chap02",
+      "source_name": "IsCoerciveExtendedRealFunction.tendsto_top_cocompact",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem IsCoerciveExtendedRealFunction.tendsto_top_cocompact\n    (hf : IsCoerciveExtendedRealFunction f) : Tendsto f (cocompact E) (𝓝 (⊤ : EReal))",
+      "natural_language_context": "On a proper normed group, a coercive extended-real-valued function tends to `∞` along the\ncocompact filter.",
+      "source_sha256": "550e2555a18ce8c9f7ed95c0d1980e10a5ed8284960b8cfa5e42f91974e99548",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsProperExtendedRealFunction"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsCoerciveExtendedRealFunction"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsCoerciveExtendedRealFunction.tendsto_top_cocompact"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "instFactTendstoTopCocompact"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4806d1a0c16b71b0021464db",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+      "chapter": "Chap02",
+      "source_name": "instFactTendstoTopCocompact",
+      "kind": "instance",
+      "line": 44,
+      "original_header": "instance instFactTendstoTopCocompact [hf : IsCoerciveExtendedRealFunction f] :\n    Fact (Tendsto f (cocompact E) (𝓝 (⊤ : EReal))) where\n  out",
+      "natural_language_context": "On a proper normed group, coercivity supplies the cocompact `Fact` needed for downstream\nminimization arguments.",
+      "source_sha256": "550e2555a18ce8c9f7ed95c0d1980e10a5ed8284960b8cfa5e42f91974e99548",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

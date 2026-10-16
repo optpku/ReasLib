@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.FDeriv.Bilinear
+import Mathlib.Analysis.Calculus.FDeriv.Pow
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5

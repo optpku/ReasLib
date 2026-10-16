@@ -1,0 +1,27 @@
+{
+  "item_key": "F-689c6089cc345a2f84f9f203",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "metricProjection_add_smul_sub_metricProjection_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.metricProjection_add_smul_sub_metricProjection_eq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e7900d0156fdf9c3f44de47a991c47dc4430314a17cfe85ca314199eeda5236c",
+  "source_target_sha256": "acf2c1c309a5d1bb150106125334c38d7097bd42752294d7395cb5fc96c53388"
+}

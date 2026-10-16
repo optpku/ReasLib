@@ -1,0 +1,51 @@
+{
+  "item_key": "F-a277aaf109cf95a01208592d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "iSup_addRightEReal",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.iSup_addRightEReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineChangeOfVariables_iSup",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.affineChangeOfVariables_iSup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineChangeIntegrand_eq_core_addConstant",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.affineChangeIntegrand_eq_core_addConstant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_affine_change_of_variables",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.conjugate_function_affine_change_of_variables",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_affine_change_of_variables_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.conjugate_function_affine_change_of_variables_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "76a3ef804de4d0a5f375649bdf393c38ced4e5e50ffeec8c2656dbff97796a28",
+  "source_target_sha256": "8fea9539bdbbb7290723f8fe6399440863a4d042ed5d71ff6da17cb2218015e9"
+}

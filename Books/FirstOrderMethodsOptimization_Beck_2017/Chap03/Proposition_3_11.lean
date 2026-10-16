@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_12
 

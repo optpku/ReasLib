@@ -1,3 +1,6 @@
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.FDeriv.WithLp
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_35
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_17

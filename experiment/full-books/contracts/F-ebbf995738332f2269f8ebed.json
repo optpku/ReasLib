@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_2.lean",
+  "source_sha256": "1f0eb133f1b3afd776c9e81a867f888ca2870d7327ba83e84a45a6aa3522601c",
+  "units": [
+    {
+      "item_key": "C-4c64090a79ae743643466199",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Definition_5_2.lean",
+      "chapter": "Chap05",
+      "source_name": "is_c11",
+      "kind": "def",
+      "line": 19,
+      "original_header": "def is_c11 (f : E → ℝ) : Prop",
+      "natural_language_context": "The notation `C^{1,1}` is represented by the existence of some global smoothness parameter\n`L ≥ 0`.",
+      "source_sha256": "1f0eb133f1b3afd776c9e81a867f888ca2870d7327ba83e84a45a6aa3522601c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1"
+      ]
+    }
+  ]
+}

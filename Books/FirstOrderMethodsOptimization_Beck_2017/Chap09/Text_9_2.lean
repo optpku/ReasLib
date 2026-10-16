@@ -1,3 +1,4 @@
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

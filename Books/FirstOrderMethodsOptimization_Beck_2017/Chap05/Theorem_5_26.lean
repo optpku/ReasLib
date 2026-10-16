@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Normed.Module.DoubleDual
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1

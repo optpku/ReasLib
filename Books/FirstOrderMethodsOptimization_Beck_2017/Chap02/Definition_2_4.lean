@@ -1,5 +1,12 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+module
+
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Constructions
+public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -30,7 +37,7 @@ variable [TopologicalSpace E] [FirstCountableTopology E] {g : E → EReal}
 -- subtype convergence hypothesis back to ambient convergence with `tendsto_subtype_rng`.
 /-- In a first-countable domain, continuity of an extended-real-valued function on its effective
 domain is equivalent to preservation of limits of sequences valued in that domain. -/
-theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
+public theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
     ContinuousOn g (effective_domain g) ↔
       ∀ x : ℕ → effective_domain g, ∀ xstar : effective_domain g,
         Tendsto (fun n ↦ (x n : E)) atTop (𝓝 (xstar : E)) →
@@ -42,4 +49,5 @@ theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
   · intro hg x xstar hx
     simpa using hg x xstar ((tendsto_subtype_rng).1 hx)
 
+end
 end

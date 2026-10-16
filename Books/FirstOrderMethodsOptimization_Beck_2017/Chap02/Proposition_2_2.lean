@@ -1,3 +1,4 @@
+import Mathlib.Algebra.BigOperators.WithTop
 import Mathlib.Analysis.Convex.StdSimplex
 import Mathlib.Analysis.Convex.Jensen
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7

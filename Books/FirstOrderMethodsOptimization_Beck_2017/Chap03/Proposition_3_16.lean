@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Data.Real.Sign
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_14
 

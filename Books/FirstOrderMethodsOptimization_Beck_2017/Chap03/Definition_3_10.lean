@@ -1,5 +1,10 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Tactic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Topology.Defs.Basic
+import Mathlib.Topology.Instances.EReal.Lemmas
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

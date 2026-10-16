@@ -1,0 +1,39 @@
+{
+  "item_key": "F-a990bc260ce6cb97e5c4ed99",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_45.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "LinearMap.norm_image_le",
+      "certificate": "LinearMap.recovered_0",
+      "public_reference": "_root_.LinearMap.norm_image_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearMap.norm_isGreatest_on_closedBall",
+      "certificate": "LinearMap.recovered_1",
+      "public_reference": "_root_.LinearMap.norm_isGreatest_on_closedBall",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearMap.exists_norm_le_one_eq_norm",
+      "certificate": "LinearMap.recovered_2",
+      "public_reference": "_root_.LinearMap.exists_norm_le_one_eq_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e42da9e2232631e24d35c6cbc544dc94c745cef8d82331c626631967ebd070f9",
+  "source_target_sha256": "30a2d93a4a495582ae71de0a639a6e4ad467f3dc26ce122b76fd9f207bae1fd9"
+}

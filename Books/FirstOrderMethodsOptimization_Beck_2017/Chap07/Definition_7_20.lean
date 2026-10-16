@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.InnerProductSpace.Trace
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_2
 
 -- Declarations for this item will be appended below by the statement pipeline.

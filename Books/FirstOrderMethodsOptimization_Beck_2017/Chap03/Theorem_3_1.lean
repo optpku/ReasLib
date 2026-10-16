@@ -1,3 +1,7 @@
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Topology.Semicontinuity.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
 
 -- Declarations for this item will be appended below by the statement pipeline.

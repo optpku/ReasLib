@@ -1,0 +1,45 @@
+{
+  "item_key": "F-701b6afa5d9c63e0ce24e343",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.maxAbsColumnSum",
+      "certificate": "Matrix.recovered_0",
+      "public_reference": "_root_.Matrix.maxAbsColumnSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Matrix.maxAbsColumnSum_eq_sup",
+      "certificate": "Matrix.recovered_1",
+      "public_reference": "_root_.Matrix.maxAbsColumnSum_eq_sup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.induced_l1_opNNNorm_eq_max_column_sum",
+      "certificate": "Matrix.recovered_2",
+      "public_reference": "_root_.Matrix.induced_l1_opNNNorm_eq_max_column_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.induced_l1_norm_eq_max_column_sum",
+      "certificate": "Matrix.recovered_3",
+      "public_reference": "_root_.Matrix.induced_l1_norm_eq_max_column_sum",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1dbc63450f84517c192cf928c91b78aa9b081d2d5a581fad66c7a8b9f02324b9",
+  "source_target_sha256": "59c9c5fe18df4e6a954b70e29d6df4a037e44a09448cacee6b1d105eeba9a60f"
+}

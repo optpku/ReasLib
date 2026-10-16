@@ -1,0 +1,33 @@
+{
+  "item_key": "F-525057d7f10e2fcefcddea36",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "preimage_Iic_subset_effective_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.preimage_Iic_subset_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lowerSemicontinuous_of_continuousOn_effective_domain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.lowerSemicontinuous_of_continuousOn_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "bc4de8f257af8f1eabba14590652cd9aa680dc6b729f31a9314ccec36f0e977a",
+  "source_target_sha256": "0956b51831a26fc97b0eab2f91b52790e5f831c43573fb514217fac7c037401f"
+}

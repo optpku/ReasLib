@@ -1,0 +1,69 @@
+{
+  "item_key": "F-da213c3ab02c9f02e4fa5073",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "extendedIndicator",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.extendedIndicator",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "extendedIndicator_of_mem",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.extendedIndicator_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_of_not_mem",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.extendedIndicator_of_not_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_eq_indicator_compl",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.extendedIndicator_eq_indicator_compl",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "effective_domain_extendedIndicator",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.effective_domain_extendedIndicator",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_effective_domain_extendedIndicator",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_effective_domain_extendedIndicator",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_lowerSemicontinuous_iff_isClosed",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.extendedIndicator_lowerSemicontinuous_iff_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsClosed.lowerSemicontinuous_extendedIndicator",
+      "certificate": "IsClosed.recovered_7",
+      "public_reference": "_root_.IsClosed.lowerSemicontinuous_extendedIndicator",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8b18543cd90b5da9f781916af158dcadaee6305f96831a9000f7fa8d03ddb9c2",
+  "source_target_sha256": "737d3275932e9d64d36d60e4e7236ea26772d20dacfab9d993c4acde0dcaa509"
+}

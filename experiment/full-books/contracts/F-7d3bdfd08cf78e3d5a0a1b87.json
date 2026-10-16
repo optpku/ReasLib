@@ -1,0 +1,406 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+  "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+  "units": [
+    {
+      "item_key": "C-39e2912058644edb18461627",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal",
+      "kind": "abbrev",
+      "line": 11,
+      "original_header": "abbrev PosReal",
+      "natural_language_context": "Positive real parameters used by the chapter's source-facing smoothing owners.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-b5f99a45c5cf3cc35c4e98bf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.toNNReal",
+      "kind": "def",
+      "line": 16,
+      "original_header": "def toNNReal (x : PosReal) : NNReal",
+      "natural_language_context": "The canonical coercion-free bridge from the chapter's positive real parameters to `NNReal`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-0fcb5c5b339a7bcffe1f3a09",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": null,
+      "kind": "instance",
+      "line": 19,
+      "original_header": "instance : One PosReal",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-1fd7f52dd22f804a89b1d2ac",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": null,
+      "kind": "instance",
+      "line": 21,
+      "original_header": "instance : Add PosReal",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-fc59e35007b8e04655c472e3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": null,
+      "kind": "instance",
+      "line": 23,
+      "original_header": "instance : Inv PosReal",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-231e795c53c0ad49f0238789",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": null,
+      "kind": "instance",
+      "line": 28,
+      "original_header": "instance : Div PosReal",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-4f453d0bef2b7a92f469053c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_one",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "@[simp, norm_cast] theorem coe_one : ((1 : PosReal) : ℝ) = 1",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-b2c0507b1d25f09f7c23528c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_add",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "@[simp, norm_cast] theorem coe_add (x y : PosReal) : ((x + y : PosReal) : ℝ) = (x : ℝ) + y",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-15c6afb288efebe2fe352a30",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_inv",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp, norm_cast] theorem coe_inv (x : PosReal) : ((x⁻¹ : PosReal) : ℝ) = (x : ℝ)⁻¹",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-79cf14e03d5eaeb0fb0bbc9b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_div",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "@[simp, norm_cast] theorem coe_div (x y : PosReal) : ((x / y : PosReal) : ℝ) = (x : ℝ) / y",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-cf5e00caa39d74122e50585d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_pos",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "@[simp] theorem coe_pos (x : PosReal) : 0 < (x : ℝ)",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-483139f4ce5cc3d7475faabe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "PosReal.coe_toNNReal",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "@[simp] theorem coe_toNNReal (x : PosReal) : ((PosReal.toNNReal x : NNReal) : ℝ) = x",
+      "natural_language_context": "",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-e8f0a0c72cdc0303f9bb69ed",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_quadratic_kernel",
+      "kind": "def",
+      "line": 67,
+      "original_header": "def moreau_quadratic_kernel (μ : PosReal) : E → EReal",
+      "natural_language_context": "The quadratic kernel `ω_μ` used in the Moreau envelope for a positive parameter `μ`:\n`ω_μ x = (1 / (2 * μ)) ‖x‖²`, viewed in `EReal`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-7d9da06e83a83e4fe5510b82",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_quadratic_kernel_apply",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "@[simp] theorem moreau_quadratic_kernel_apply (μ : PosReal) (x : E) :\n    ω(μ) x = ((((1 / (2 * μ) : ℝ) * ‖x‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Evaluating `ω(μ)` at `x` gives `(1 / (2 * μ)) ‖x‖²` in `EReal`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-edb1fd3d5d42adfc33b15125",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope",
+      "kind": "def",
+      "line": 81,
+      "original_header": "def moreau_envelope (μ : PosReal) (f : E → EReal) : E → EReal",
+      "natural_language_context": "Definition 6.7: the Moreau envelope of `f` with positive smoothing parameter `μ` is the\npointwise infimum of the penalized objective `u ↦ f u + (1 / (2 * μ)) ‖x - u‖²`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-f3296cbdde80386a620a869d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_apply",
+      "kind": "theorem",
+      "line": 91,
+      "original_header": "@[simp] theorem moreau_envelope_apply (μ : PosReal) (f : E → EReal) (x : E) :\n    M[μ, f] x =\n      ⨅ u : E, f u + ((((1 / (2 * μ) : ℝ) * ‖x - u‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Evaluating the Moreau envelope at `x` gives the infimum of its penalized objective over all\npoints `u`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-72fe62bcf8f8169f5178c19e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "scaled_proximal_objective_div_eq_moreau_penalty",
+      "kind": "lemma",
+      "line": 98,
+      "original_header": "lemma scaled_proximal_objective_div_eq_moreau_penalty {f : E → EReal} {μ : PosReal}\n    {x v : E} :\n    proximal_objective (((μ : EReal) • f)) x v / ((μ : ℝ) : EReal) =\n      f v + ((((1 / (2 * μ) : ℝ) * ‖x - v‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Definition 6.7: dividing the scaled proximal objective by `μ` gives exactly the\nMoreau penalized objective.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-94616ff61caa6bd1cec07a67",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "isMinOn_moreau_penalty_of_mem_scaled_prox",
+      "kind": "lemma",
+      "line": 129,
+      "original_header": "lemma isMinOn_moreau_penalty_of_mem_scaled_prox {f : E → EReal} {μ : PosReal} {x u : E}\n    (hu : u ∈ prox[((μ : EReal) • f)] x) :\n    IsMinOn (fun v : E ↦ f v + ((((1 / (2 * μ) : ℝ) * ‖x - v‖ ^ (2 : ℕ)) : ℝ) : EReal))\n      Set.univ u",
+      "natural_language_context": "Helper for Definition 6.7: any point of the scaled proximal set minimizes the Moreau\npenalized objective.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-89c6da1d813b1703d95069b9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_eq_of_mem_scaled_prox",
+      "kind": "theorem",
+      "line": 157,
+      "original_header": "theorem moreau_envelope_eq_of_mem_scaled_prox {f : E → EReal} {μ : PosReal} {x u : E}\n    (hu : u ∈ prox[((μ : EReal) • f)] x) :\n    M[μ, f] x = f u + ((((1 / (2 * μ) : ℝ) * ‖x - u‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Any point of the scaled proximal set realizes the Moreau-envelope value. This is the canonical\nbridge from the chapter's set-valued proximal mapping to the textbook Moreau-envelope formula.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    },
+    {
+      "item_key": "C-f39c5aab8db74adb356ca034",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_eq_of_scaled_prox_eq_singleton",
+      "kind": "theorem",
+      "line": 175,
+      "original_header": "theorem moreau_envelope_eq_of_scaled_prox_eq_singleton {f : E → EReal} {μ : PosReal}\n    {x u : E} (hprox : prox[((μ : EReal) • f)] x = {u}) :\n    M[μ, f] x = f u + ((((1 / (2 * μ) : ℝ) * ‖x - u‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "If the scaled proximal set at `x` is the singleton `{u}`, then the Moreau envelope at `x` is\nthe value of the penalized objective at `u`. When Theorem 6.3 supplies this singleton proximal\nset for proper closed convex data, this is exactly the textbook identity\n`M_f^μ(x) = f(u) + (1 / (2 * μ)) ‖x - u‖²` with `u = prox_{μ f}(x)`.",
+      "source_sha256": "0e66775fbee50f94dfa4ab0014a14805140b169b000afd038e79fb71f7b16688",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1"
+      ]
+    }
+  ]
+}

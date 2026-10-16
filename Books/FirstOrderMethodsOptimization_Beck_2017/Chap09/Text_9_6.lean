@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_35

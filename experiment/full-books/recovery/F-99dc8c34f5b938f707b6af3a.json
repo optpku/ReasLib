@@ -1,0 +1,39 @@
+{
+  "item_key": "F-99dc8c34f5b938f707b6af3a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "polyhedral_projection_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.polyhedral_projection_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_polyhedral_projection_feasible_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_polyhedral_projection_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polyhedral_projection_feasible_set_eq_setOf",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.polyhedral_projection_feasible_set_eq_setOf",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0a89bd38dc27a64df1b5ff201b62da9b824147475bad2d5b2a886effce717852",
+  "source_target_sha256": "930c4c5381a777f66a2e83b8892f1c4ea1f4573a0bb4497cd97498b9e291e82c"
+}

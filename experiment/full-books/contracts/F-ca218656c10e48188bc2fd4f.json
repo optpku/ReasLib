@@ -1,0 +1,32 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_4.lean",
+  "source_sha256": "5a61b83d1ce7e0108b9bdf174a17fb6626295932207a968d669d78cb64da0409",
+  "units": [
+    {
+      "item_key": "C-ea46b1d87f2dae25fef2608d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_4.lean",
+      "chapter": "Chap02",
+      "source_name": "continuousOn_effective_domain_iff_subtype_seq_tendsto",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :\n    ContinuousOn g (effective_domain g) ↔\n      ∀ x : ℕ → effective_domain g, ∀ xstar : effective_domain g,\n        Tendsto (fun n ↦ (x n : E)) atTop (𝓝 (xstar : E)) →\n          Tendsto (fun n ↦ g (x n : E)) atTop (𝓝 (g (xstar : E)))",
+      "natural_language_context": "In a first-countable domain, continuity of an extended-real-valued function on its effective\ndomain is equivalent to preservation of limits of sequences valued in that domain.",
+      "source_sha256": "5a61b83d1ce7e0108b9bdf174a17fb6626295932207a968d669d78cb64da0409",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "continuousOn_effective_domain_iff_subtype_seq_tendsto"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1"
+      ]
+    }
+  ]
+}

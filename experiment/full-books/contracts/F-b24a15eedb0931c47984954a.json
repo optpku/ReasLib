@@ -1,0 +1,186 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+  "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+  "units": [
+    {
+      "item_key": "C-9be594747c4389c594f953ae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrixTraceRepresentation",
+      "kind": "def",
+      "line": 15,
+      "original_header": "def matrixTraceRepresentation (A : Fin k → Matrix (Fin m) (Fin n) ℝ) :\n    Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k) where\n  toFun X",
+      "natural_language_context": "The canonical linear map `X ↦ (Tr(Aᵢᵀ X))ᵢ` from `ℝ^{m × n}` to `ℝ^k`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-4c51ba6024ad42dfdcbf2efa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrixTraceRepresentation_apply",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem matrixTraceRepresentation_apply\n    (A : Fin k → Matrix (Fin m) (Fin n) ℝ)\n    (X : Matrix (Fin m) (Fin n) ℝ)\n    (i : Fin k) :\n    matrixTraceRepresentation A X i = Matrix.trace ((A i)ᵀ * X)",
+      "natural_language_context": "Evaluating `matrixTraceRepresentation A` at `X` gives the coordinate family\n`i ↦ Tr(Aᵢᵀ X)`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-01e8a11a1e3426cbdf23b53d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "trace_sum_smul_transpose_mul",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "private theorem trace_sum_smul_transpose_mul\n    (A : Fin k → Matrix (Fin m) (Fin n) ℝ)\n    (X : Matrix (Fin m) (Fin n) ℝ)\n    (y : EuclideanSpace ℝ (Fin k)) :\n    Matrix.trace (((∑ i, y i • A i)ᵀ) * X) =\n      ∑ i, y i * Matrix.trace ((A i)ᵀ * X)",
+      "natural_language_context": "Helper for Proposition 1.13: the trace of `((∑ i, y i • A i)ᵀ) * X` expands to the matching\nfinite coordinate sum.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-a22004fae7c192d711f667f2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "eq_matrixTraceRepresentation",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "theorem eq_matrixTraceRepresentation\n    {𝒜 : Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k)}\n    {A : Fin k → Matrix (Fin m) (Fin n) ℝ}\n    (h𝒜 : ∀ X i, 𝒜 X i = Matrix.trace ((A i)ᵀ * X)) :\n    𝒜 = matrixTraceRepresentation A",
+      "natural_language_context": "The coordinate formula `𝒜 X i = Tr(Aᵢᵀ X)` identifies `𝒜` with the canonical owner\n`matrixTraceRepresentation A`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-2e2d7cec6e1821e27727e2e1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrixTraceRepresentation_adjoint",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem matrixTraceRepresentation_adjoint\n    (A : Fin k → Matrix (Fin m) (Fin n) ℝ)\n    (X : Matrix (Fin m) (Fin n) ℝ)\n    (y : EuclideanSpace ℝ (Fin k)) :\n    ⟪matrixTraceRepresentation A X, y⟫ =\n      Matrix.trace (((∑ i, y i • A i)ᵀ) * X)",
+      "natural_language_context": "The canonical owner `matrixTraceRepresentation A` satisfies the defining adjoint identity\nagainst the Euclidean inner product on `ℝ^k` and the Frobenius pairing on `ℝ^{m × n}`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-63b6ddacce14894eda5ca594",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrixTraceRepresentation_adjoint_eq",
+      "kind": "theorem",
+      "line": 79,
+      "original_header": "theorem matrixTraceRepresentation_adjoint_eq\n    (A : Fin k → Matrix (Fin m) (Fin n) ℝ)\n    (y : EuclideanSpace ℝ (Fin k)) :\n    (matrixTraceRepresentation A).adjoint y = ∑ i, y i • A i",
+      "natural_language_context": "The adjoint of `matrixTraceRepresentation A` is the matrix combination `∑ i, yᵢ • Aᵢ`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-68ed3c050a4b16aa466558e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrix_trace_representation_adjoint",
+      "kind": "theorem",
+      "line": 95,
+      "original_header": "theorem matrix_trace_representation_adjoint\n    {𝒜 : Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k)}\n    {A : Fin k → Matrix (Fin m) (Fin n) ℝ}\n    (h𝒜 : ∀ X i, 𝒜 X i = Matrix.trace ((A i)ᵀ * X))\n    (X : Matrix (Fin m) (Fin n) ℝ)\n    (y : EuclideanSpace ℝ (Fin k)) :\n    ⟪𝒜 X, y⟫ = Matrix.trace (((∑ i, y i • A i)ᵀ) * X)",
+      "natural_language_context": "Proposition 1.13: if a linear map from `ℝ^{m × n}` to `ℝ^k` is given coordinatewise by the\ntrace pairings `X ↦ Tr(A_iᵀ X)`, then the matrix `∑ i, y_i • A_i` satisfies the defining adjoint\nidentity against the canonical Euclidean inner product on `ℝ^k` and the Frobenius pairing on\n`ℝ^{m × n}`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-33066a5dba885b1da0c297fa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrix_trace_representation_adjoint_spec",
+      "kind": "theorem",
+      "line": 106,
+      "original_header": "theorem matrix_trace_representation_adjoint_spec\n    {𝒜 : Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k)}\n    {A : Fin k → Matrix (Fin m) (Fin n) ℝ}\n    (h𝒜 : ∀ X i, 𝒜 X i = Matrix.trace ((A i)ᵀ * X))\n    (X : Matrix (Fin m) (Fin n) ℝ)\n    (y : EuclideanSpace ℝ (Fin k)) :\n    ∑ i, (𝒜 X) i * y i = Matrix.trace (((∑ i, y i • A i)ᵀ) * X)",
+      "natural_language_context": "Sum-form companion to `matrix_trace_representation_adjoint`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    },
+    {
+      "item_key": "C-af038f30e7e845f2bd7afc3a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+      "chapter": "Chap01",
+      "source_name": "matrix_trace_representation_adjoint_eq",
+      "kind": "theorem",
+      "line": 117,
+      "original_header": "theorem matrix_trace_representation_adjoint_eq\n    {𝒜 : Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k)}\n    {A : Fin k → Matrix (Fin m) (Fin n) ℝ}\n    (h𝒜 : ∀ X i, 𝒜 X i = Matrix.trace ((A i)ᵀ * X))\n    (y : EuclideanSpace ℝ (Fin k)) :\n    𝒜.adjoint y = ∑ i, y i • A i",
+      "natural_language_context": "Canonical adjoint-form companion to `matrix_trace_representation_adjoint`.",
+      "source_sha256": "3f75046032a97fbfd4a0af9b091ca61dd417489b4def4c0d4ba1c6602e647f6e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29"
+      ]
+    }
+  ]
+}

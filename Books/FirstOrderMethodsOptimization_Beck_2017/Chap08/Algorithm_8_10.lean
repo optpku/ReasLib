@@ -1,8 +1,10 @@
-import Mathlib
-import Mathlib.Analysis.InnerProductSpace.Basic
-import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
+module
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u v
 

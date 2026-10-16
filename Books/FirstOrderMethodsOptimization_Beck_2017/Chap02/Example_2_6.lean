@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8

@@ -1,0 +1,39 @@
+{
+  "item_key": "F-1da0084a83a79e20df306c6e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "metricProjection_firmly_nonexpansive",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.metricProjection_firmly_nonexpansive",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectionPoint_norm_sub_le",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.projectionPoint_norm_sub_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricProjection_nonexpansive",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.metricProjection_nonexpansive",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "514fa784c6befce9bedead0b3c1bd14bd26e0fcd8f7635b5d61d9ef72f64ffc6",
+  "source_target_sha256": "79081d8a851cbcbd94dd059c5b5222b4163411b423df3be686fba396ce1d99c9"
+}

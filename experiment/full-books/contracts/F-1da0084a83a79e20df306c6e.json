@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_4.lean",
+  "source_sha256": "79081d8a851cbcbd94dd059c5b5222b4163411b423df3be686fba396ce1d99c9",
+  "units": [
+    {
+      "item_key": "C-0d57f0d9f0e114609c83a230",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "metricProjection_firmly_nonexpansive",
+      "kind": "theorem",
+      "line": 21,
+      "original_header": "theorem metricProjection_firmly_nonexpansive (v w : E) :\n    inner ℝ (P v - P w) (v - w) ≥ ‖P v - P w‖ ^ 2",
+      "natural_language_context": "Theorem 5.4 (1): the point projection onto a nonempty closed convex set in a complete real\ninner product space, hence in particular in a Euclidean space, is firmly nonexpansive.",
+      "source_sha256": "79081d8a851cbcbd94dd059c5b5222b4163411b423df3be686fba396ce1d99c9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12"
+      ]
+    },
+    {
+      "item_key": "C-29bf7e55ad1eebe34f135823",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "projectionPoint_norm_sub_le",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma projectionPoint_norm_sub_le (x y : E) :\n    ‖P x - P y‖ ≤ ‖x - y‖",
+      "natural_language_context": "Helper for Theorem 5.4: the point projection is pointwise nonexpansive in norm.",
+      "source_sha256": "79081d8a851cbcbd94dd059c5b5222b4163411b423df3be686fba396ce1d99c9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12"
+      ]
+    },
+    {
+      "item_key": "C-46eaf7a955a9419be25c846d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "metricProjection_nonexpansive",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "theorem metricProjection_nonexpansive :\n    LipschitzWith 1 P",
+      "natural_language_context": "Theorem 5.4 (2): the point projection onto a nonempty closed convex set in a complete real\ninner product space, hence in particular in a Euclidean space, is nonexpansive in the canonical\n`LipschitzWith 1` form.",
+      "source_sha256": "79081d8a851cbcbd94dd059c5b5222b4163411b423df3be686fba396ce1d99c9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12"
+      ]
+    }
+  ]
+}

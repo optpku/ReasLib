@@ -1,5 +1,7 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9
-import Mathlib
+import Mathlib.Analysis.Convex.StdSimplex
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.Data.Fintype.Lattice
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

@@ -1,3 +1,5 @@
+import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_5

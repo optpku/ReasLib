@@ -1,0 +1,45 @@
+{
+  "item_key": "F-cf5f7ba8d22e1c05997107e0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "normal_cone",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.normal_cone",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "normal_cone_eq_polar_cone_of_mem",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.normal_cone_eq_polar_cone_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_normal_cone",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_normal_cone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "normal_cone_eq_empty_of_not_mem",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.normal_cone_eq_empty_of_not_mem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "19d03f932befea41d46ca05bfee36a2c907fd1703fc71b516589f56c275bc470",
+  "source_target_sha256": "97c8bbd1b06a5461a049c64dd16c283a1e0196999c66abb0ce013cdba5e02ccf"
+}

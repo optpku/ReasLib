@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_7.lean",
+  "source_sha256": "91b92c1e6cad4cfe997d8f6efeef8ef77e7c12b0aec41490584f1db9a4a80ddd",
+  "units": [
+    {
+      "item_key": "C-59578379d3451388ce837383",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_7.lean",
+      "chapter": "Chap05",
+      "source_name": "is_l_smooth_on_fderiv_descent",
+      "kind": "theorem",
+      "line": 18,
+      "original_header": "theorem is_l_smooth_on_fderiv_descent {L : NNReal} {D : Set E} {f : E → ℝ}\n    (hD : Convex ℝ D) (hf : is_l_smooth_on f D L)\n    {x y : E} (hx : x ∈ D) (hy : y ∈ D) :\n    f y ≤\n      f x + fderiv ℝ f x (y - x) + ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ)",
+      "natural_language_context": "Companion bridge for Lemma 5.7: on a convex set, `L`-smoothness gives the Banach-space\nquadratic upper model with the Fréchet derivative as linear term.",
+      "source_sha256": "91b92c1e6cad4cfe997d8f6efeef8ef77e7c12b0aec41490584f1db9a4a80ddd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1"
+      ]
+    },
+    {
+      "item_key": "C-97fde56be1d0261d238dafeb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_7.lean",
+      "chapter": "Chap05",
+      "source_name": "is_l_smooth_on_univ_fderiv_descent",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem is_l_smooth_on_univ_fderiv_descent {L : NNReal} {f : E → ℝ}\n    (hf : is_l_smooth_on f Set.univ L) (x y : E) :\n    f y ≤\n      f x + fderiv ℝ f x (y - x) + ((L : ℝ) / 2) * ‖y - x‖ ^ (2 : ℕ)",
+      "natural_language_context": "Global companion to `is_l_smooth_on_fderiv_descent`: on `Set.univ`, the convex-set descent\nestimate specializes to an unrestricted Fréchet-derivative quadratic upper model.",
+      "source_sha256": "91b92c1e6cad4cfe997d8f6efeef8ef77e7c12b0aec41490584f1db9a4a80ddd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1"
+      ]
+    },
+    {
+      "item_key": "C-2c83215c9a178d2b8b9d78cd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_7.lean",
+      "chapter": "Chap05",
+      "source_name": "is_l_smooth_on_descent_lemma",
+      "kind": "theorem",
+      "line": 136,
+      "original_header": "theorem is_l_smooth_on_descent_lemma {L : NNReal} {D : Set E} {f : E → ℝ}\n    (hD : Convex ℝ D) (hf : is_l_smooth_on f D L)\n    {x y : E} (hx : x ∈ D) (hy : y ∈ D) :\n    f y ≤\n      f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ)",
+      "natural_language_context": "Lemma 5.7: if `D` is convex and `f` is `L`-smooth on `D`, then\n`f y ≤ f x + ⟪∇ f x, y - x⟫ + (L / 2) * ‖x - y‖²` for all `x, y ∈ D`.",
+      "source_sha256": "91b92c1e6cad4cfe997d8f6efeef8ef77e7c12b0aec41490584f1db9a4a80ddd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1"
+      ]
+    },
+    {
+      "item_key": "C-f415f40394d53241b0fb72bf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_7.lean",
+      "chapter": "Chap05",
+      "source_name": "is_l_smooth_on_univ_descent_lemma",
+      "kind": "theorem",
+      "line": 147,
+      "original_header": "theorem is_l_smooth_on_univ_descent_lemma {L : NNReal} {f : E → ℝ}\n    (hf : is_l_smooth_on f Set.univ L) (x y : E) :\n    f y ≤\n      f x + inner ℝ (∇ f x) (y - x) + ((L : ℝ) / 2) * ‖x - y‖ ^ (2 : ℕ)",
+      "natural_language_context": "Global companion to Lemma 5.7: on `Set.univ`, `L`-smoothness gives the quadratic upper model\nwith the ambient gradient field.",
+      "source_sha256": "91b92c1e6cad4cfe997d8f6efeef8ef77e7c12b0aec41490584f1db9a4a80ddd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1"
+      ]
+    }
+  ]
+}

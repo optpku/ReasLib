@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Instances.EReal.Lemmas
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
 

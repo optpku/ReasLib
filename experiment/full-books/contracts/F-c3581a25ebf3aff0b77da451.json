@@ -1,0 +1,196 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+  "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+  "units": [
+    {
+      "item_key": "C-36a2eba0d5a61b66afdf36f3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "erealPosMul_sSup_range",
+      "kind": "lemma",
+      "line": 13,
+      "original_header": "lemma erealPosMul_sSup_range {ι : Sort*} (α : ℝ) (hα : 0 < α) (φ : ι → EReal) :\n    sSup (Set.range fun i ↦ (α : EReal) * φ i) = (α : EReal) * sSup (Set.range φ)",
+      "natural_language_context": "Helper for Proposition 4.7: multiplying by a positive real scalar preserves suprema of\n`EReal` ranges.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-598de5bc0b87951e3e5a6e79",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "erealPosMul_sub",
+      "kind": "lemma",
+      "line": 49,
+      "original_header": "lemma erealPosMul_sub (α : ℝ) (hα : 0 < α) (a b : EReal) :\n    (α : EReal) * (a - b) = (α : EReal) * a - (α : EReal) * b",
+      "natural_language_context": "Helper for Proposition 4.7: a positive finite `EReal` scalar distributes across subtraction.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-7bae33dd11e611327e4221a1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "erealDualPairing_eq_posMul_invSmulPairing",
+      "kind": "lemma",
+      "line": 60,
+      "original_header": "lemma erealDualPairing_eq_posMul_invSmulPairing\n    (α : ℝ) (hα : 0 < α) (y : Module.Dual ℝ E) (x : E) :\n    (y x : EReal) = (α : EReal) * ((((1 / α) • y) x : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.7: dual evaluation can be rewritten by rescaling the dual vector by\n`(1 / α)`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-016225453e4a0a33142d2189",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "erealDualPairing_smul_eq_posMulPairing",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma erealDualPairing_smul_eq_posMulPairing\n    (α : ℝ) (y : Module.Dual ℝ E) (x : E) :\n    (y (α • x) : EReal) = (α : EReal) * (y x : EReal)",
+      "natural_language_context": "Helper for Proposition 4.7: dual evaluation of a scaled primal vector factors out the scalar.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-3118335d62a6d992decbaf82",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "range_comp_invSmul",
+      "kind": "lemma",
+      "line": 88,
+      "original_header": "lemma range_comp_invSmul (α : ℝ) (hα0 : α ≠ 0) (ψ : E → EReal) :\n    Set.range (fun x : E ↦ ψ ((1 / α) • x)) = Set.range ψ",
+      "natural_language_context": "Helper for Proposition 4.7: precomposing with `x ↦ (1 / α) • x` does not change the range of\nan `EReal`-valued function when `α ≠ 0`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-fee3a2fa6981d96634aca43f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_pos_real_mul",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem conjugate_function_pos_real_mul\n    (f : E → EReal) (α : ℝ) (hα : 0 < α) :\n    conjugate_function (fun x ↦ (α : EReal) * f x) =\n      fun y ↦ (α : EReal) * conjugate_function f ((1 / α) • y)",
+      "natural_language_context": "Equation (4.14a) from Proposition 4.7: scaling an extended-real-valued function by a positive\nreal scalar scales its conjugate by the same scalar and rescales the dual argument by `(1 / α)`,\nthe Lean form of `y / α`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-c1f672f386776055e1945960",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_pos_real_precomp_inv_smul",
+      "kind": "theorem",
+      "line": 137,
+      "original_header": "theorem conjugate_function_pos_real_precomp_inv_smul\n    (f : E → EReal) (α : ℝ) (hα : 0 < α) :\n    conjugate_function (fun x ↦ (α : EReal) * f ((1 / α) • x)) =\n      fun y ↦ (α : EReal) * conjugate_function f y",
+      "natural_language_context": "Equation (4.14b) from Proposition 4.7: for a positive real scalar `α`, the conjugate of\n`x ↦ α f ((1 / α) • x)` is `y ↦ α f*(y)`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-fe01f08a68866df42e1d8747",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_pos_real_scaling",
+      "kind": "theorem",
+      "line": 174,
+      "original_header": "theorem conjugate_function_pos_real_scaling\n    (f : E → EReal) (α : ℝ) (hα : 0 < α) :\n    (conjugate_function (fun x ↦ (α : EReal) * f x) =\n        fun y ↦ (α : EReal) * conjugate_function f ((1 / α) • y)) ∧\n      (conjugate_function (fun x ↦ (α : EReal) * f ((1 / α) • x)) =\n        fun y ↦ (α : EReal) * conjugate_function f y)",
+      "natural_language_context": "Proposition 4.7: the Fenchel conjugate intertwines positive scalar multiplication both for\n`x ↦ α f x` and for `x ↦ α f ((1 / α) • x)`, yielding equations (4.14a) and (4.14b).",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-f1657d349c26088e409cf890",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_primal_pos_real_mul",
+      "kind": "theorem",
+      "line": 201,
+      "original_header": "theorem conjugate_function_primal_pos_real_mul\n    (f : E → EReal) (α : ℝ) (hα : 0 < α) :\n    (((α : EReal) • f)∗) = fun y ↦ (α : EReal) * (f∗) ((1 / α) • y)",
+      "natural_language_context": "Primal-space companion to Proposition 4.7 (1): on a real inner product space, the scaled\nprimal Fenchel conjugate `((α : EReal) • f)∗` is `y ↦ α * f∗((1 / α) • y)`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-41d78484d57b1bea11d83681",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_primal_pos_real_precomp_inv_smul",
+      "kind": "theorem",
+      "line": 210,
+      "original_header": "theorem conjugate_function_primal_pos_real_precomp_inv_smul\n    (f : E → EReal) (α : ℝ) (hα : 0 < α) :\n    ((fun x ↦ (α : EReal) * f ((1 / α) • x))∗) = fun y ↦ (α : EReal) * (f∗) y",
+      "natural_language_context": "Primal-space companion to Proposition 4.7 (2): on a real inner product space, the conjugate\nof `x ↦ α f ((1 / α) • x)` is `y ↦ α f∗(y)`.",
+      "source_sha256": "c08b2d8b738028f313492fb7de9fda397695cdddd946cd7b1d832558def38af7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

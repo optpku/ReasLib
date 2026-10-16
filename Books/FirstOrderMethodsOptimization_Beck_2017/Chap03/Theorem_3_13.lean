@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.Rademacher
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9

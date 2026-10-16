@@ -1,0 +1,27 @@
+{
+  "item_key": "F-ca218656c10e48188bc2fd4f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "continuousOn_effective_domain_iff_subtype_seq_tendsto",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.continuousOn_effective_domain_iff_subtype_seq_tendsto",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ac8465add931932506c784c130099d01b7e9979ac9f42a0f430cfc526634d4b7",
+  "source_target_sha256": "af076e76c2f6951098ed6938523a159c1bbff704a199760e5fca18e59b0f0acc"
+}

@@ -1,0 +1,27 @@
+{
+  "item_key": "F-a360e6e0962e83f6d3dee35a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "support_function_unit_simplex_eq_coordinate_max",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.support_function_unit_simplex_eq_coordinate_max",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "32ced553f8b4b26331514da5788f33d8f82047b779aa82e61e5a89df0597c079",
+  "source_target_sha256": "2c672d9edbf1ea21d1085c1ebb26eaed2c7c043f6b3374c641e9dcbef41dd985"
+}

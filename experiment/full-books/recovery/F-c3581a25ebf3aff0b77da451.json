@@ -1,0 +1,81 @@
+{
+  "item_key": "F-c3581a25ebf3aff0b77da451",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "erealPosMul_sSup_range",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.erealPosMul_sSup_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "erealPosMul_sub",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.erealPosMul_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "erealDualPairing_eq_posMul_invSmulPairing",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.erealDualPairing_eq_posMul_invSmulPairing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "erealDualPairing_smul_eq_posMulPairing",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.erealDualPairing_smul_eq_posMulPairing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "range_comp_invSmul",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.range_comp_invSmul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_pos_real_mul",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.conjugate_function_pos_real_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_pos_real_precomp_inv_smul",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.conjugate_function_pos_real_precomp_inv_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_pos_real_scaling",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.conjugate_function_pos_real_scaling",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_primal_pos_real_mul",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.conjugate_function_primal_pos_real_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_primal_pos_real_precomp_inv_smul",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.conjugate_function_primal_pos_real_precomp_inv_smul",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "09f14c42b7e2a60f7106998cb44bd506d698bf8c58ee15597846883055c53e26",
+  "source_target_sha256": "fa35dd06dc26d213413a5d8333dcdecddabba0530311ee2aa6d6b85576b9fed5"
+}

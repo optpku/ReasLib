@@ -1,0 +1,57 @@
+{
+  "item_key": "F-f4eeac02ec770cd14896bb19",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "powerAbsoluteObjective_le_conjugateValue",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.powerAbsoluteObjective_le_conjugateValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerAbsoluteSignExtremizerAbs",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.powerAbsoluteSignExtremizerAbs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerAbsoluteObjective_eq_conjugateValue_atSignExtremizer",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.powerAbsoluteObjective_eq_conjugateValue_atSignExtremizer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "powerAbsoluteObjectiveEReal_isGreatest",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.powerAbsoluteObjectiveEReal_isGreatest",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "power_absolute_function_conjugate_isGreatest",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.power_absolute_function_conjugate_isGreatest",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "power_absolute_function_conjugate_eq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.power_absolute_function_conjugate_eq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7c347f6d1295498ee552e0ae0e268b33e3ab702bc30be8ee5f4d070a259aadda",
+  "source_target_sha256": "f5fe356f711d851d7c859d9c585b963512215cc227ed028af09212f00315a030"
+}

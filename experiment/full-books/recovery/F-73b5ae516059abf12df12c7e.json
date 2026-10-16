@@ -1,0 +1,39 @@
+{
+  "item_key": "F-73b5ae516059abf12df12c7e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Lemma_1_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dualNorm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dualNorm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dualNorm_eq_toContinuousLinearMap_norm",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dualNorm_eq_toContinuousLinearMap_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_apply_le_dual_norm_mul_norm",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.abs_apply_le_dual_norm_mul_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e8afd34b3505d4de08b6df1bfbb38e9aedadef14af967c1eea52d002968ff2fd",
+  "source_target_sha256": "c404f02286ca273ce9abf9dec94e4c0b2ace446cd4d6813fcfd12c10b96621ad"
+}

@@ -1,3 +1,4 @@
+import Mathlib.Analysis.LocallyConvex.Separation
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1

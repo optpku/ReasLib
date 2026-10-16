@@ -1,3 +1,5 @@
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Calculus.Gradient.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6

@@ -1,0 +1,39 @@
+{
+  "item_key": "F-5543acb629298b2cf2aca6d8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_subgradient_at",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_subgradient_at",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_subgradient_at_iff_forall_mem_effective_domain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_subgradient_at_iff_forall_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_subgradient_at_coe_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_subgradient_at_coe_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c262d9deb39e4edc9926415cbe4608d309adc59d46d5086a136507ea6c401dfa",
+  "source_target_sha256": "a9d1f1001d9fd90eaaca67bd170fa92b8864b962c73a46ccf96e13548a1bdbcb"
+}

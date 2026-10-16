@@ -1,0 +1,87 @@
+{
+  "item_key": "F-8a3ac310eb84040f119d2f8c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "radialUnitBallMap",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "hasFDerivAt_sqrtOneAddSqNorm",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasFDerivAt_sqrtOneAddSqNorm\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fderiv_sqrtOneAddSqNorm_eq",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.fderiv_sqrtOneAddSqNorm_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDerivAt_affineLine",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_affineLine\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "radialLineInvCoeff_eq",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialLineInvCoeff_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDerivAt_invSqrtOneAddSqNormAlongLine",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_invSqrtOneAddSqNormAlongLine\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDerivAt_radialUnitBallMapAlongLine",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_radialUnitBallMapAlongLine\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_deriv_radialUnitBallMapAlongLine_le",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.norm_deriv_radialUnitBallMapAlongLine_le\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "radialUnitBallMap_lipschitzOnWith",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap_lipschitzOnWith\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sqrt_one_add_sq_norm_is_l_smooth",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.sqrt_one_add_sq_norm_is_l_smooth",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b93ca3e65b042a2c2bdee164dee78cffaef3b460ec99b2d54cb64bd4491f36d2",
+  "source_target_sha256": "9f7a052caaf726ec5502ce10bffc2607fcd71f91af8fcb789a80e186bbbdfc0a"
+}
