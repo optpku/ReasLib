@@ -1,0 +1,25 @@
+{
+  "item_key": "F-9fe0aaee86c8cf614fba1fce",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsSymmetricFunction",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7e8b6d7aba58637aa245fb87cfdca944175843dce88c9ec10e83ef4b371de8c4",
+  "source_target_sha256": "0c9deadef55df95f27eca8b04fe2b0e51f979ea21abcf366ad458bb213f2b208"
+}

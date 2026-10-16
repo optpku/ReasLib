@@ -1,5 +1,10 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
+module
+
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Linarith
+public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -9,7 +14,7 @@ universe u
 
 open scoped Pointwise RealInnerProductSpace
 
-section
+@[expose] public section Theorem6_13
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
@@ -42,7 +47,7 @@ the proximal points of the scaled function `u ↦ (1 / (c + 1)) g u` at the shif
 minimizer-set identity, the additive constant term is already covered upstream by `prox_add_const`,
 and the textbook condition `c > 0` is stronger than needed: the completed-square argument only
 requires `c + 1 > 0`. -/
-theorem proximal_mapping_quadratic_perturbation
+public theorem proximal_mapping_quadratic_perturbation
     (g : E → EReal) (c : ℝ) (hc : -1 < c) (a x : E) :
     prox[g + fun u ↦ (((c / 2 : ℝ) * ‖u‖ ^ 2 + ⟪a, u⟫ : ℝ) : EReal)] x =
       prox[((c + 1)⁻¹ : EReal) • g] (((c + 1)⁻¹) • (x - a)) := by
@@ -118,4 +123,4 @@ theorem proximal_mapping_quadratic_perturbation
     prox_eq_of_proximal_objective_eq_pos_mul_add_const
       hs hobjective
 
-end
+end Theorem6_13

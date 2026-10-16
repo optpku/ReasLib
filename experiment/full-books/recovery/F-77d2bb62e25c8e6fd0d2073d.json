@@ -1,0 +1,27 @@
+{
+  "item_key": "F-77d2bb62e25c8e6fd0d2073d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_mapping_quadratic_perturbation",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_mapping_quadratic_perturbation",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b5f267f8fd97afbee79b2e49011915e493cf73246320ddcf614446b1a1414dd0",
+  "source_target_sha256": "df49143dc817f13ec96afe13c7d8ecfb965dfc1f92530a5caa33a13694b0c32c"
+}

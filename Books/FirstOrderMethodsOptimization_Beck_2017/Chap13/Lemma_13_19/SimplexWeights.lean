@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Convex.StdSimplex
+import Mathlib.Analysis.SpecialFunctions.Log.Summable
+import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Order.Filter.AtTopBot.Basic
+import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Mathlib.Topology.Order.OrderClosed
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_16
 
 -- Theorem-local helpers for Lemma 13.19.

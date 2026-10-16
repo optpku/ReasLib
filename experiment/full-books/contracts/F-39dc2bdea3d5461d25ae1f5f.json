@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+  "source_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+  "units": [
+    {
+      "item_key": "C-f480f546a2ee48ecd0813528",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+      "chapter": "Chap13",
+      "source_name": "simplex_vertex_weight_recursion",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def simplex_vertex_weight_recursion\n    (lam : ℕ → ℝ) (i : ℕ → Fin l) (w0 : Fin l → ℝ) : ℕ → Fin l → ℝ",
+      "natural_language_context": "Helper for Lemma 13.19: the generic barycentric recursion\n`v^{k+1} = (1 - λ_k) v^k + λ_k e_{i_k}` on the standard simplex.",
+      "source_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7013ecf00e915948050af8e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+      "chapter": "Chap13",
+      "source_name": "simplex_vertex_weight_recursion_mem_stdSimplex",
+      "kind": "lemma",
+      "line": 28,
+      "original_header": "lemma simplex_vertex_weight_recursion_mem_stdSimplex\n    (h_nonneg : ∀ k, 0 ≤ lam k)\n    (h_le_one : ∀ k, lam k ≤ 1) :\n    ∀ k, w[k] ∈ stdSimplex ℝ (Fin l)\n  | 0 => by\n      -- The recursion starts from the initial simplex point.\n      change (v0 : Fin l → ℝ) ∈ stdSimplex ℝ (Fin l)\n      exact v0.property\n  | k + 1 => by\n      have hk",
+      "natural_language_context": "Helper for Lemma 13.19: the generic simplex-weight recursion preserves membership in the\nstandard simplex under `0 ≤ λ_k ≤ 1`.",
+      "source_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-19b9f921ae763cda036435d6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+      "chapter": "Chap13",
+      "source_name": "simplex_vertex_weight_recursion_prod_lower_bound",
+      "kind": "lemma",
+      "line": 71,
+      "original_header": "lemma simplex_vertex_weight_recursion_prod_lower_bound\n    (h_nonneg : ∀ k, 0 ≤ lam k)\n    (h_le_one : ∀ k, lam k ≤ 1) :\n    ∀ k j, (∏ n ∈ Finset.range k, (1 - lam n)) * v0 j ≤ w[k] j\n  | 0, j => by\n      -- The empty product is `1`, so the recursion starts at equality.\n      simp [simplex_vertex_weight_recursion]\n  | k + 1, j => by\n      have hk",
+      "natural_language_context": "Helper for Lemma 13.19: every generic barycentric coordinate stays above the initial\ncoordinate times the complementary product `∏_{n<k} (1 - λ_n)`.",
+      "source_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-70f18d4763b0432978c9c4fe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+      "chapter": "Chap13",
+      "source_name": "simplex_vertex_weight_recursion_lower_bound_of_summable",
+      "kind": "lemma",
+      "line": 100,
+      "original_header": "lemma simplex_vertex_weight_recursion_lower_bound_of_summable\n    (h_nonneg : ∀ k, 0 ≤ lam k)\n    (h_lt_one : ∀ k, lam k < 1)\n    (hs : Summable lam) :\n    ∃ δ > 0, ∀ k j, δ * v0 j ≤ w[k] j",
+      "natural_language_context": "Helper for Lemma 13.19: if the generic stepsizes are summable and satisfy `0 ≤ λ_k < 1`,\nthen every barycentric coordinate stays uniformly above a positive multiple of its initial value.",
+      "source_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_16",
+        "Mathlib"
+      ]
+    }
+  ]
+}

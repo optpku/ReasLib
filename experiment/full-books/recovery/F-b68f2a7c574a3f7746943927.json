@@ -1,0 +1,99 @@
+{
+  "item_key": "F-b68f2a7c574a3f7746943927",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "fenchel_split_lagrangian",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.fenchel_split_lagrangian",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fenchel_split_lagrangian_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.fenchel_split_lagrangian_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_split_lagrangian_eq_neg_conjugate_integrands",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fenchel_split_lagrangian_eq_neg_conjugate_integrands",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_objective",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.fenchel_dual_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fenchel_dual_objective_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.fenchel_dual_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_iSup_add_eq_iSup_prod",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.ereal_iSup_add_eq_iSup_prod",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_sInf_neg",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.ereal_sInf_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affinePairingMinusValue_ne_top_of_proper",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.affinePairingMinusValue_ne_top_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_ne_bot_of_proper",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.conjugate_function_ne_bot_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_split_lagrangian_range_eq_neg_integrand_range",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.fenchel_split_lagrangian_range_eq_neg_integrand_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_objective_eq_sInf_split_lagrangian",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.fenchel_dual_objective_eq_sInf_split_lagrangian",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_problem_value",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.fenchel_dual_problem_value",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fenchel_dual_problem_value_eq_sSup",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.fenchel_dual_problem_value_eq_sSup",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9489efd807def0c81338a385f159c9bc2063f3f71d8fbf4ba534ec0c2dc3d2f2",
+  "source_target_sha256": "1d928fc08028271e26babd3eb49d584ac238dfbe4a0d0904722e373d14800703"
+}

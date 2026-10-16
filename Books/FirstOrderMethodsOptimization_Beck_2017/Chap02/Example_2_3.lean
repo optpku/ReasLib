@@ -315,7 +315,7 @@ theorem truncated_identity_with_origin_value_continuousOn_effective_domain_iff (
 -- `truncated_identity_with_origin_value_continuousOn_effective_domain_iff` at `α = -1 / 10`.
 /-- The parameter choice `α = -1 / 10` gives a closed function that is not continuous on its
 effective domain. -/
-theorem truncated_identity_with_origin_value_neg_tenth_closed_not_continuousOn_effective_domain :
+theorem truncated_identity_with_origin_value_neg_tenth_closed_not_continuousOn :
     LowerSemicontinuous (truncated_identity_with_origin_value (-(1 : ℝ) / 10)) ∧
       ¬ ContinuousOn (truncated_identity_with_origin_value (-(1 : ℝ) / 10))
         (effective_domain (truncated_identity_with_origin_value (-(1 : ℝ) / 10))) := by

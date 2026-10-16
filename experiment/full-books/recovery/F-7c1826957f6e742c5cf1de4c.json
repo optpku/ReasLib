@@ -1,0 +1,27 @@
+{
+  "item_key": "F-7c1826957f6e742c5cf1de4c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_0_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "one_div_nat_sq_partialSums_isBounded",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.one_div_nat_sq_partialSums_isBounded",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d8780a7df88306db6e4a0d59ba06f219a6313cd0e66ca997d1f38c4eae1ff960",
+  "source_target_sha256": "2ac0592402e5e9b37123bac422af012e2b69a461915816cdea972e626a9dfbc1"
+}

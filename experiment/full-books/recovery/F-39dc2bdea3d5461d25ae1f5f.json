@@ -1,0 +1,45 @@
+{
+  "item_key": "F-39dc2bdea3d5461d25ae1f5f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "simplex_vertex_weight_recursion",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.simplex_vertex_weight_recursion",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "simplex_vertex_weight_recursion_mem_stdSimplex",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.simplex_vertex_weight_recursion_mem_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "simplex_vertex_weight_recursion_prod_lower_bound",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.simplex_vertex_weight_recursion_prod_lower_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "simplex_vertex_weight_recursion_lower_bound_of_summable",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.simplex_vertex_weight_recursion_lower_bound_of_summable",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ca5488a19fba651fac13782ed7d471883a5f738e9a0aee8f3df631ef534cfa7c",
+  "source_target_sha256": "6f18c6fa944b6bef689b1edc494ae03c748e42d71f50816ecf49439574b93d73"
+}

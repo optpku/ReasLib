@@ -1,0 +1,195 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+  "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+  "units": [
+    {
+      "item_key": "C-0894f8650200c6cf6fe53784",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping",
+      "kind": "def",
+      "line": 22,
+      "original_header": "def projection_mapping (C : Set E) : E → Set E",
+      "natural_language_context": "The set-valued projection mapping `P_C` sends `x` to the points of `C` minimizing\n`y ↦ ‖y - x‖` over `C`.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4779da3a2b42dd62879b6fff",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_projection_mapping_iff",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "theorem mem_projection_mapping_iff {C : Set E} {x y : E} :\n    y ∈ P[C] x ↔ y ∈ C ∧ IsMinOn (fun z ↦ ‖z - x‖) C y",
+      "natural_language_context": "A point `y` belongs to `P[C] x` exactly when `y ∈ C` and it minimizes the distance from `x`\nover `C`.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-63056fa4175368b0386b732c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_of_mem_projection_mapping",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "theorem mem_of_mem_projection_mapping {C : Set E} {x y : E} (hy : y ∈ P[C] x) :\n    y ∈ C",
+      "natural_language_context": "Every point in the projection set `P[C] x` belongs to `C`.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f48094cb59eb694b45d4fac6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "norm_eq_iInf_of_mem_projection_mapping",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem norm_eq_iInf_of_mem_projection_mapping {C : Set E} {x y : E} (hy : y ∈ P[C] x) :\n    ‖x - y‖ = ⨅ z : C, ‖x - z‖",
+      "natural_language_context": "Any point in `P[C] x` realizes the infimum distance from `x` to `C`.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c1eaec1b1a48198f8c4499ba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_inter_eq_of_projection_mapping_subset",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem projection_mapping_inter_eq_of_projection_mapping_subset\n    (C D : Set E) (x : E)\n    (hproj_nonempty : (P[C] x).Nonempty)\n    (hproj_subset : P[C] x ⊆ D) :\n    P[D ∩ C] x = P[C] x",
+      "natural_language_context": "If `x` has a projection onto `C` and every such projection point already lies in `D`, then\nrestricting `C` to `D ∩ C` does not change the projection set.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-284af025a9cc678237a64e7b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_nonempty_of_nonempty_isClosed",
+      "kind": "theorem",
+      "line": 84,
+      "original_header": "theorem projection_mapping_nonempty_of_nonempty_isClosed [ProperSpace E]\n    (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (x : E) :\n    (P[C] x).Nonempty",
+      "natural_language_context": "In a proper normed additive group, every nonempty closed set has a nonempty projection set.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fad286068b560c27e9ff05ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "eq_of_mem_projection_mapping",
+      "kind": "theorem",
+      "line": 104,
+      "original_header": "theorem eq_of_mem_projection_mapping {C : Set E} (hC_convex : Convex ℝ C) {x u v : E}\n    (hu : u ∈ P[C] x) (hv : v ∈ P[C] x) : u = v",
+      "natural_language_context": "For a convex set `C`, any two points in the projection set `P[C] x` coincide.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73f74c9d75331d26562096e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_subsingleton",
+      "kind": "theorem",
+      "line": 138,
+      "original_header": "theorem projection_mapping_subsingleton\n    (C : Set E) (hC_convex : Convex ℝ C) (x : E) :\n    (P[C] x).Subsingleton",
+      "natural_language_context": "For a convex set `C`, the projection set `P[C] x` is a subsingleton.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31a705396adf72281d81a248",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_extendedIndicator_eq_projection_mapping",
+      "kind": "theorem",
+      "line": 153,
+      "original_header": "theorem prox_extendedIndicator_eq_projection_mapping (C : Set E) (hC : C.Nonempty) (x : E) :\n    prox[extendedIndicator C] x = P[C] x",
+      "natural_language_context": "Theorem 6.24: for a nonempty set `C`, the proximal mapping of the indicator function `δ_C`\ncoincides with the set-valued projection mapping `P_C`.",
+      "source_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

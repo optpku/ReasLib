@@ -1,0 +1,33 @@
+{
+  "item_key": "F-6294c0fefce19aa4da75ff05",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_42.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dualNorm_isGreatest_on_closedBall",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dualNorm_isGreatest_on_closedBall",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_dualNorm_eq_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_dualNorm_eq_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e3f51f52a9507193d4db95ede4ab4f95047daa4f602943f9ec302ac8647baf24",
+  "source_target_sha256": "d4e0cecbc65aa943982454d12faf2c25f393904576bcab3299caa8771ae8fdba"
+}

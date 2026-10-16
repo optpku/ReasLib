@@ -1,10 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
-open scoped BigOperators InnerProduct
+open scoped BigOperators
 
 noncomputable section
 open WithLp (toLp)

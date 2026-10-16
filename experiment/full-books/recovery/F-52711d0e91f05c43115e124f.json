@@ -1,0 +1,51 @@
+{
+  "item_key": "F-52711d0e91f05c43115e124f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "symmetric_schatten_one_norm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.symmetric_schatten_one_norm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetric_schatten_one_norm_def",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.symmetric_schatten_one_norm_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_schatten_one_norm_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.symmetric_schatten_one_norm_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_schatten_one_norm_eq_sum_abs_eigenvalues",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.symmetric_schatten_one_norm_eq_sum_abs_eigenvalues",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_schatten_one_norm_nonneg",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.symmetric_schatten_one_norm_nonneg",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9575df100c8e9b1e6ca86ba5a8f422e7f7049898d235f0459332eaf1b358a235",
+  "source_target_sha256": "213b576db30cf4d47eb2f29d651b4ff9c0297ba08d3a47ff1aea395e184bb98c"
+}

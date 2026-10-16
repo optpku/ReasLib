@@ -1,0 +1,3071 @@
+[
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_zero_eq_singleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_const_eq_singleton"
+      }
+    ],
+    "item_key": "F-6b40d1990c9e08894a11e3be",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "32ce3e332e68acc7060e5e4ed7d0b45bcbea10fea3485ca3890a2daee40f4850",
+    "source_digest_before": "32ce3e332e68acc7060e5e4ed7d0b45bcbea10fea3485ca3890a2daee40f4850",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "3252a3874d545a114ab81ba62f6f70a236e834fa2582319c58d42f4d3f916f95",
+        "before_sha256": "5c40aea50697bf6a9cb03cb5b0379599d72aacc7e1b11310fbda3a3246782e7e",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximal_mapping_scaling_translation"
+      }
+    ],
+    "item_key": "F-3755fe2d0a12ebb4b485852a",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "3252a3874d545a114ab81ba62f6f70a236e834fa2582319c58d42f4d3f916f95",
+    "source_digest_before": "5c40aea50697bf6a9cb03cb5b0379599d72aacc7e1b11310fbda3a3246782e7e",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "df49143dc817f13ec96afe13c7d8ecfb965dfc1f92530a5caa33a13694b0c32c",
+        "before_sha256": "4b3d526a6a32d5f62c6432e9a2e4284df2f39a6663eb3989a70c5b7a8eeda345",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "proximal_mapping_quadratic_perturbation",
+        "owner_file": null,
+        "source_name": "proximal_mapping_quadratic_perturbation"
+      }
+    ],
+    "item_key": "F-77d2bb62e25c8e6fd0d2073d",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "df49143dc817f13ec96afe13c7d8ecfb965dfc1f92530a5caa33a13694b0c32c",
+    "source_digest_before": "4b3d526a6a32d5f62c6432e9a2e4284df2f39a6663eb3989a70c5b7a8eeda345",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "softThreshold"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "softThreshold_apply"
+      }
+    ],
+    "item_key": "F-10c745ce404bdfdfbcd63707",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "b981a61ca0dbbbb2a9f498e799f859dd932deb3ab25341473e5cc6240d27a9bd",
+    "source_digest_before": "b981a61ca0dbbbb2a9f498e799f859dd932deb3ab25341473e5cc6240d27a9bd",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_3.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_3.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "62f92e484180eb3e51fcae56880cb235d1b756a8b476bd40afe462b52ca53eff",
+        "before_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hardThresholdPenalty"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hardThresholdPenalty_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hardThresholdPenalty_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hardThresholdPenalty_of_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_mul_l0Indicator_eq_hardThresholdPenalty"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximal_objective_hardThresholdPenalty_at_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximal_objective_hardThresholdPenalty_at_self_of_ne_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximal_objective_hardThresholdPenalty_of_ne_zero"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "zero_candidate_objective_neg"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "zero_candidate_objective_pos"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "zero_candidate_objective_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_hardThresholdPenalty_eq_hardThresholding"
+      }
+    ],
+    "item_key": "F-c2a38d4969ca292347d756e9",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "62f92e484180eb3e51fcae56880cb235d1b756a8b476bd40afe462b52ca53eff",
+    "source_digest_before": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "f0f28dfaeb6a7f1436fd0baa4ad77921fc963125ac686106638a2e0321399cd2",
+        "before_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "constraint_eq_zero_mem_dual_projected_subgradient_feasible_set",
+        "owner_file": null,
+        "source_name": "constraint_eq_zero_mem_dual_projected_subgradient_feasible_set"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero",
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "dual_projected_subgradient_lagrangian_le_objective_of_feasible",
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_lagrangian_le_objective_of_feasible"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero",
+        "owner_file": null,
+        "source_name": "primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero"
+      }
+    ],
+    "item_key": "F-1a555e80aae544a7d6e8158f",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "f0f28dfaeb6a7f1436fd0baa4ad77921fc963125ac686106638a2e0321399cd2",
+    "source_digest_before": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "838109e9489843a6a1536fdb797d8824a60be0f4bd83d45fbfb9c7110c225b17",
+        "before_sha256": "b09e4a2db28b7e861a5371051f0c93fbbc98767f7f10faef786211c1631b0339",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_1.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "max_infDist_to_family"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "max_infDist_to_family_eq_convex_feasibility_max_distance"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "max_infDist_to_family_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "max_infDist_to_family_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "max_infDist_to_family_eq_zero_of_mem_iInter"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "global_minimizers_max_infDist_to_family"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sInf_range_max_infDist_to_family_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lipschitzWith_max_infDist_to_family"
+      }
+    ],
+    "item_key": "F-092690d3656508f3e16db4e2",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "838109e9489843a6a1536fdb797d8824a60be0f4bd83d45fbfb9c7110c225b17",
+    "source_digest_before": "b09e4a2db28b7e861a5371051f0c93fbbc98767f7f10faef786211c1631b0339",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsPossibleMedian"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "possibleMedianSet"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_possibleMedianSet"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isPossibleMedian_iff"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "card_filter_le_add_card_filter_gt"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "card_filter_lt_add_card_filter_ge"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sub_sub_eq_of_le_left"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "abs_sub_sub_eq_of_le_right"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sumAbsDifferenceNonneg_of_isPossibleMedian_right"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sumAbsDifferenceNonneg_of_isPossibleMedian_left"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "existsStrictDescentRight_of_badLeftCount"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "existsStrictDescentLeft_of_badRightCount"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isMinOn_fermatWeberObjective_one_of_isPossibleMedian"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isPossibleMedian_iff_isMinOn_fermatWeberObjective_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "possibleMedianSet_eq_globalMinimizers_fermatWeberObjective_one"
+      }
+    ],
+    "item_key": "F-dab23e910118e3256f0c3c08",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "4f6eb134635b543496b26c32c13a2ba03b575c729726720e29e7056de8877a5d",
+    "source_digest_before": "4f6eb134635b543496b26c32c13a2ba03b575c729726720e29e7056de8877a5d",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_31.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_31.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "fd12b6720456ad68728ca32ed50b18e016a7829fc4bd8c3451b50c0b4c571e05",
+        "before_sha256": "265e6a0c67018c46557fd5e4ee36acb58a338a605884e972abf5c1315363378f",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_45.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_multiplier_vector"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_multiplier_vector_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_full_average_iterate"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "dual_projected_subgradient_full_average_iterate_zero_constraint",
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_full_average_iterate_eq_weighted_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_partial_average_iterate"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "dual_projected_subgradient_partial_average_iterate_zero_constraint",
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_partial_average_iterate_eq_weighted_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "toNNReal_sub_sq_le_sub_sq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dualProjectedSubgradientPrimalGapLeNegMultiplierPairing"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constraintZeroOfWindowDenomEqZero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positiveConstraintViolationEqZeroOfConstraintEqZero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constraintSeqEqZeroOfLeOfConstraintEqZero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positivePartTestMultiplierSpec"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "windowPenalizedGapLeOfCurrentConstraintEqZero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "windowPenalizedGapLeOfDenomEqZero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "multiplierStepSqDistLe"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "windowMultiplierPairingLe"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "activeWindowAverage_eq_centerMass"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "windowGapWithTestMultiplierLeOfActiveWindow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "windowPenalizedGapLeOfActiveWindow"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fullWindowIndexBridge"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_full_average_gap_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_projected_subgradient_partial_average_gap_le"
+      }
+    ],
+    "item_key": "F-b472df89d83dbd821e94967d",
+    "plan_version": 3,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "fd12b6720456ad68728ca32ed50b18e016a7829fc4bd8c3451b50c0b4c571e05",
+    "source_digest_before": "265e6a0c67018c46557fd5e4ee36acb58a338a605884e972abf5c1315363378f",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_45.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_45.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_source_rate_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_source_rate_objective_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_method_is_admissible"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_link_price_update"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_link_price_update_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_method"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_source_rate_iterate"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_method_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_source_rate_iterate_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_method_succ"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_source_rate_iterate_isMaxOn"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "network_utility_dual_projected_subgradient_method_stepsize_pos"
+      }
+    ],
+    "item_key": "F-8d50a7eace66909f721e3b94",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "8c434e401a17b1cae432401351c2b9133e4b55fe3305b04a2789597fbe0004ae",
+    "source_digest_before": "8c434e401a17b1cae432401351c2b9133e4b55fe3305b04a2789597fbe0004ae",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_16.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_16.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_smallRightInterval_ray_subset_effectiveDomain"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lt_of_diffQuotient_neg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_strict_decrease_along_descent_direction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_strict_decrease_of_is_descent_direction_at"
+      }
+    ],
+    "item_key": "F-d0e3abfa370bd17508bc52fb",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "1b3e59dc05766bbe43726eb02fcc311a520fd09a99f68ca1262d28f39a5e616c",
+    "source_digest_before": "1b3e59dc05766bbe43726eb02fcc311a520fd09a99f68ca1262d28f39a5e616c",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_2.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_2.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "ba35d69ce2f4f4c1de838d503dcb2bea0836fe891cd7166a3367dbf4ff62b60f",
+        "before_sha256": "ea8696a78c1ac85da8bae777cffb35b5db46e13b30c0e86d4eb3c38d428cc6b1",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_17.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsBoundaryNonExtremeOptimalSolution"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "IsBoundaryNonExtremeOptimalSolution.instFactMemConstrainedProblemSolutions",
+        "owner_file": null,
+        "source_name": "instFactMemConstrainedProblemSolutionsOfIsBoundaryNonExtremeOptimalSolution"
+      }
+    ],
+    "item_key": "F-79d6482732430e52a166e44e",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "ba35d69ce2f4f4c1de838d503dcb2bea0836fe891cd7166a3367dbf4ff62b60f",
+    "source_digest_before": "ea8696a78c1ac85da8bae777cffb35b5db46e13b30c0e86d4eb3c38d428cc6b1",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_17.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Assumption_13_17.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mirror_descent_textbook_stepsize"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mirror_descent_textbook_stepsize_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fixed_iteration_uniform_steps_eq_mirror_descent_textbook_stepsize"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mirror_descent_optimal_constant_stepsize_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mirrorDescentUniformObjectiveValueEqTextbookBound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mirror_descent_optimal_constant_stepsize_minimizes_fixed_iteration_bound"
+      }
+    ],
+    "item_key": "F-f7026cde5a0bc5b6bbce7708",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "99887d1fae6daa597c24f1d9357b1a8a18450f42bd74f9090563b79e85d809c9",
+    "source_digest_before": "99887d1fae6daa597c24f1d9357b1a8a18450f42bd74f9090563b79e85d809c9",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_7.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_7.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "f285649f39bfd0047e760f4bfda0222c10f696af0ae3d0dfe494feecf64fb2ac",
+        "before_sha256": "fe2daca20e0d5b5e723437e77d453505e92ebf87b3cf7d8754efca3f008a6ba3",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_based_proximal_gradient_primal_optimal_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dual_based_proximal_gradient_primal_optimal_value_eq_sInf"
+      }
+    ],
+    "item_key": "F-23694b2c1e3aa130f37cfec2",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "f285649f39bfd0047e760f4bfda0222c10f696af0ae3d0dfe494feecf64fb2ac",
+    "source_digest_before": "fe2daca20e0d5b5e723437e77d453505e92ebf87b3cf7d8754efca3f008a6ba3",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "6887a903ca4b06cd953907325905ee54af8e027d6e1a7bfbbc575876d4515de9",
+        "before_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_subproblem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_subproblem_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_argmin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_argmin_def"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_partial_conditional_gradient_argmin_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_gap_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_gap_objective_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_norm_eq_sSup_gap_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_gap_objective_le_of_subproblem_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_gap_objective_isGreatest_of_mem_argmin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_norm_eq_of_mem_argmin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "block_conditional_gradient_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "block_conditional_gradient_norm_eq_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsPartialConditionalGradientSelection"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "partial_conditional_gradient_norm_eq_of_selection"
+      }
+    ],
+    "item_key": "F-43e1c7fff3ce0309f363c864",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "6887a903ca4b06cd953907325905ee54af8e027d6e1a7bfbbc575876d4515de9",
+    "source_digest_before": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "156255d520749ca8ad3abfed92973ae0139d8fb808ff07d3f2c9ce53fcdff60d",
+        "before_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "generalized_conditional_gradient_subproblem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "generalized_conditional_gradient_subproblem_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "generalized_conditional_gradient_argmin"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "generalized_conditional_gradient_argmin_def"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_generalized_conditional_gradient_argmin_iff"
+      }
+    ],
+    "item_key": "F-06ea6da8be2b54d009b688c7",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "156255d520749ca8ad3abfed92973ae0139d8fb808ff07d3f2c9ce53fcdff60d",
+    "source_digest_before": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "3da908a46cfaac117fc0e6c6625c19da47534b7246e31c6c65fd793c42be8407",
+        "before_sha256": "5c2fa53e8ae959957646380eb4cc0e4c577a4c9f57d5a50d6630429a62fd198e",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_22.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsotropicTwoDimensionalTotalVariation.diagonalOffset"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsotropicTwoDimensionalTotalVariation.D"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsotropicTwoDimensionalTotalVariation.K"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsotropicTwoDimensionalTotalVariation.isotropic_diagonal_component"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsotropicTwoDimensionalTotalVariation.isotropic_diagonal_component_def"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isotropic_diagonal_component_apply"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fin_cast_emod_three"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "diagonalOffset_mem_Icc"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sum_pixels_by_diagonal_offset"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "K_eq_filter_emod"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "emod_three_mem_Icc"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "sum_diagonal_offsets_by_residue_class"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isotropic_two_dimensional_total_variation_eq_sum_diagonal_components"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "tv_eq_sum_three_diagonal_components",
+        "owner_file": null,
+        "source_name": "isotropic_two_dimensional_total_variation_eq_sum_three_diagonal_components"
+      }
+    ],
+    "item_key": "F-80aa4bd57f57520bbf9dc5c8",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "3da908a46cfaac117fc0e6c6625c19da47534b7246e31c6c65fd793c42be8407",
+    "source_digest_before": "5c2fa53e8ae959957646380eb4cc0e4c577a4c9f57d5a50d6630429a62fd198e",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_22.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_22.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "2ac0592402e5e9b37123bac422af012e2b69a461915816cdea972e626a9dfbc1",
+        "before_sha256": "725a8c35c30cccd0f14927751058058b4f608ec1a5447a88c366890e1e6be300",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_0_4.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "one_div_nat_sq_partialSums_isBounded"
+      }
+    ],
+    "item_key": "F-7c1826957f6e742c5cf1de4c",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "2ac0592402e5e9b37123bac422af012e2b69a461915816cdea972e626a9dfbc1",
+    "source_digest_before": "725a8c35c30cccd0f14927751058058b4f608ec1a5447a88c366890e1e6be300",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_0_4.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_0_4.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "6f18c6fa944b6bef689b1edc494ae03c748e42d71f50816ecf49439574b93d73",
+        "before_sha256": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "simplex_vertex_weight_recursion"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "simplex_vertex_weight_recursion_mem_stdSimplex"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "simplex_vertex_weight_recursion_prod_lower_bound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "simplex_vertex_weight_recursion_lower_bound_of_summable"
+      }
+    ],
+    "item_key": "F-39dc2bdea3d5461d25ae1f5f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "6f18c6fa944b6bef689b1edc494ae03c748e42d71f50816ecf49439574b93d73",
+    "source_digest_before": "422fa37e55bc0637808c80b05bbd0af9540f6e04ac8b822f401b2f820a6d5dc2",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/SimplexWeights.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "7cf79916f9e9eefbcde5ba58703e8603ca02c5f3013ead904f5488877ddd31de",
+        "before_sha256": "90d3677b6fef62b75750673beb3364ccaf58e255e6706b9beed18d6879ee1665",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/InteriorWeightedSum.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Lemma_13_19_InteriorWeights.strictly_positive_stdSimplex_weighted_sum_mem_interior_convexHull"
+      }
+    ],
+    "item_key": "F-68d847f4808a2d4c444ccf4d",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7cf79916f9e9eefbcde5ba58703e8603ca02c5f3013ead904f5488877ddd31de",
+    "source_digest_before": "90d3677b6fef62b75750673beb3364ccaf58e255e6706b9beed18d6879ee1665",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/InteriorWeightedSum.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/InteriorWeightedSum.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "d42f44c2915045242e06884a32054b682e7864a26b6802420c048a0eca3bcca3",
+        "before_sha256": "8316c0e1eb256ea380aa51ac96fd4d995799b7b44fe512df8ebdb3575f549d41",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_31.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positiveSemidefiniteMatrices"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positiveDefiniteMatrices"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "negativeSemidefiniteMatrices"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "negativeDefiniteMatrices"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_positiveSemidefiniteMatrices_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_positiveDefiniteMatrices_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_negativeSemidefiniteMatrices_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_negativeDefiniteMatrices_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positiveDefiniteMatrices_subset_positiveSemidefiniteMatrices"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "positiveSemidefiniteMatrices_subset_symmetricMatrices"
+      }
+    ],
+    "item_key": "F-81fa9a00df121060c6ddbfae",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d42f44c2915045242e06884a32054b682e7864a26b6802420c048a0eca3bcca3",
+    "source_digest_before": "8316c0e1eb256ea380aa51ac96fd4d995799b7b44fe512df8ebdb3575f549d41",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_31.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_31.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "213b576db30cf4d47eb2f29d651b4ff9c0297ba08d3a47ff1aea395e184bb98c",
+        "before_sha256": "c0f3d7f3796bd3061a92cc740cecdb820046e77780468bbec2b8cff4cba694fd",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "symmetric_schatten_one_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "symmetric_schatten_one_norm_def"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "symmetric_schatten_one_norm_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "symmetric_schatten_one_norm_eq_sum_abs_eigenvalues"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "symmetric_schatten_one_norm_nonneg"
+      }
+    ],
+    "item_key": "F-52711d0e91f05c43115e124f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "213b576db30cf4d47eb2f29d651b4ff9c0297ba08d3a47ff1aea395e184bb98c",
+    "source_digest_before": "c0f3d7f3796bd3061a92cc740cecdb820046e77780468bbec2b8cff4cba694fd",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "dualNorm_isGreatest_on_closedBall"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_dualNorm_eq_apply"
+      }
+    ],
+    "item_key": "F-6294c0fefce19aa4da75ff05",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d4e0cecbc65aa943982454d12faf2c25f393904576bcab3299caa8771ae8fdba",
+    "source_digest_before": "d4e0cecbc65aa943982454d12faf2c25f393904576bcab3299caa8771ae8fdba",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_42.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_42.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "db23aab83e776704ef9071f1dcc0cc4047ffe17eeec9dd8a0723ee967dc1c857",
+        "before_sha256": "4bfb56511ab8c210a7a21017fe431528412577b270022158d7e351389e5fe771",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.qDualNorm",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.qDualNorm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.qInner_invMulVec_eq_dotProduct",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.qInner_invMulVec_eq_dotProduct"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "Matrix.qNorm_eq_sqrt_dotProduct_mulVec_of_posDef",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.qNorm_eq_sqrt_dotProduct_mulVec_of_posDef"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "Matrix.qNorm_invMulVec_eq_sqrt_dotProduct_inv_mulVec",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.qNorm_invMulVec_eq_sqrt_dotProduct_inv_mulVec"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "Matrix.dotProduct_diagonal_mulVec_eq_sum_weight_mul_sq",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dotProduct_diagonal_mulVec_eq_sum_weight_mul_sq"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "Matrix.dotProduct_invDiagonal_mulVec_eq_sum_invWeight_mul_sq",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dotProduct_invDiagonal_mulVec_eq_sum_invWeight_mul_sq"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "Matrix.qDualNorm_eq_sqrt_dotProduct_inv_mulVec",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.qDualNorm_eq_sqrt_dotProduct_inv_mulVec"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.dual_qNorm_eq_qNorm_invMulVec",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dual_qNorm_eq_qNorm_invMulVec"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.dual_qNorm_eq_sqrt_dotProduct_inv_mulVec",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dual_qNorm_eq_sqrt_dotProduct_inv_mulVec"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.dual_qNorm_eq_inv_qNorm",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dual_qNorm_eq_inv_qNorm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.diagonal_qNorm_eq_sqrt_sum_weight_mul_sq",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.diagonal_qNorm_eq_sqrt_sum_weight_mul_sq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "Matrix.dual_diagonal_qNorm_eq_sqrt_sum_invWeight_mul_sq",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+        "source_name": "Matrix.dual_diagonal_qNorm_eq_sqrt_sum_invWeight_mul_sq"
+      }
+    ],
+    "item_key": "F-9694db431a089fefdd0b0e37",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "db23aab83e776704ef9071f1dcc0cc4047ffe17eeec9dd8a0723ee967dc1c857",
+    "source_digest_before": "4bfb56511ab8c210a7a21017fe431528412577b270022158d7e351389e5fe771",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "a80cf05a3e2a8768f18b8ad98a8e76339e543fc2a317cb3d4fe0ed9c84be2699",
+        "before_sha256": "5ccebf3acd3383d91c55b0c025d2f7ec57e113f4cf08b438db1aca7a7d78105b",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_61.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "primalCounterparts"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "norm_apply_le_of_isMaxOn_closedBall"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "norm_le_apply_of_isMaxOn_closedBall"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_Λ_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "norm_eq_one_of_mem_primalCounterparts"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "primalCounterparts_eq_closedBall_of_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "apply_eq_norm_of_mem_primalCounterparts"
+      }
+    ],
+    "item_key": "F-0e7f4d5dba575ba189a18675",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "a80cf05a3e2a8768f18b8ad98a8e76339e543fc2a317cb3d4fe0ed9c84be2699",
+    "source_digest_before": "5ccebf3acd3383d91c55b0c025d2f7ec57e113f4cf08b438db1aca7a7d78105b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_61.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_61.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "0ad0111f45f8f5e3f7970568992768383ff32743e6af6ce72ccafce4caf2a626",
+        "before_sha256": "3803daeebd73c5c15a6975fa81c83491a8c1951eedbdd3c4bbec1f41f49c0e92",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_3.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_of_mem_Ioc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_of_not_mem_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_effective_domain_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_effective_domain_truncated_identity_with_origin_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "preimage_Iic_truncated_identity_with_origin_value_of_lt_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "preimage_Iic_truncated_identity_with_origin_value_of_nonneg_lt"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "preimage_Iic_truncated_identity_with_origin_value_of_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "eqOn_truncated_identity_with_origin_value_update_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "tendsto_update_identity_right_interval_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_lowerSemicontinuous_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_continuousOn_effective_domain_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "truncated_identity_with_origin_value_neg_tenth_closed_not_continuousOn",
+        "owner_file": null,
+        "source_name": "truncated_identity_with_origin_value_neg_tenth_closed_not_continuousOn_effective_domain"
+      }
+    ],
+    "item_key": "F-1d7319529bc86e3883e095f7",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "0ad0111f45f8f5e3f7970568992768383ff32743e6af6ce72ccafce4caf2a626",
+    "source_digest_before": "3803daeebd73c5c15a6975fa81c83491a8c1951eedbdd3c4bbec1f41f49c0e92",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_3.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_3.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isGreatest_supportFunctionImage_zero_of_memPolarCone"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_pos_eval_of_not_memPolarCone"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "supportFunction_eq_top_of_exists_pos_eval"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "support_function_eq_indicatorFunction_polarCone",
+        "owner_file": null,
+        "source_name": "support_function_eq_indicatorFunction_polarCone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "support_function_of_mem_polar_cone",
+        "owner_file": null,
+        "source_name": "support_function_of_mem_polar_cone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "support_function_of_not_mem_polar_cone",
+        "owner_file": null,
+        "source_name": "support_function_of_not_mem_polar_cone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.isCone",
+        "owner_file": null,
+        "source_name": "PointedCone.isCone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.polarCone",
+        "owner_file": null,
+        "source_name": "PointedCone.polarCone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.mem_polarCone",
+        "owner_file": null,
+        "source_name": "PointedCone.mem_polarCone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.support_function_eq_indicatorFunction_polarCone",
+        "owner_file": null,
+        "source_name": "PointedCone.support_function_eq_indicatorFunction_polarCone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.support_function_of_mem_polar_cone",
+        "owner_file": null,
+        "source_name": "PointedCone.support_function_of_mem_polar_cone"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "PointedCone.support_function_of_not_mem_polar_cone",
+        "owner_file": null,
+        "source_name": "PointedCone.support_function_of_not_mem_polar_cone"
+      }
+    ],
+    "item_key": "F-52cb265a1845b2eb3191a95e",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "52464526100e2dc306a3fa5ada23e26f4decf936911e321f8dc4579740ed2e83",
+    "source_digest_before": "52464526100e2dc306a3fa5ada23e26f4decf936911e321f8dc4579740ed2e83",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "extendedIndicator_real_epigraph_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "extendedIndicator_isClosed_real_epigraph_iff_isClosed"
+      }
+    ],
+    "item_key": "F-969255ed5e3f593c0822799e",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7c3ff0b8f7394245b8641cd80e67f7e565419bc3df227739e6b2a8255f434a81",
+    "source_digest_before": "7c3ff0b8f7394245b8641cd80e67f7e565419bc3df227739e6b2a8255f434a81",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/proposition_2_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/proposition_2_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constrained_problem_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constrained_problem_objective_eq_add_extendedIndicator"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constrained_problem_objective_of_mem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "constrained_problem_objective_of_not_mem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_effective_domain_constrained_problem_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "effective_domain_constrained_problem_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "realEpigraph_constrained_problem_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "is_convex_function_constrained_problem_objective"
+      }
+    ],
+    "item_key": "F-1fa82c78718ed3533d6bb30c",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "a37f8bbf07688bf22598f5ae4849e77db50c6c8e3ed262f6599f17222983ddec",
+    "source_digest_before": "a37f8bbf07688bf22598f5ae4849e77db50c6c8e3ed262f6599f17222983ddec",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_15.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_15.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_function_extendedIndicator_eq_support_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_function_extendedIndicator_apply_eq_support_function"
+      }
+    ],
+    "item_key": "F-3ad5cc2f46466f424c3f338b",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+    "source_digest_before": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "normConjugate_eq_zero_of_norm_le_one",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "normConjugate_eq_zero_of_norm_le_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "exists_eval_sub_norm_pos_of_one_lt_norm",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "exists_eval_sub_norm_pos_of_one_lt_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "normConjugateIntegrand_natSmul",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "normConjugateIntegrand_natSmul"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "normConjugate_eq_top_of_one_lt_norm",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "normConjugate_eq_top_of_one_lt_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "norm_conjugate_eq_extendedIndicator_closedBall",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "norm_conjugate_eq_extendedIndicator_closedBall"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "norm_conjugate_apply_eq_extendedIndicator_closedBall",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "norm_conjugate_apply_eq_extendedIndicator_closedBall"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "norm_conjugate_eq_if_norm_le_one",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+        "source_name": "norm_conjugate_eq_if_norm_le_one"
+      }
+    ],
+    "item_key": "F-d110a91a0738e45d50d72bf1",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "f5eb7e48c68963546d6536d0f70e99ef96a54727f423e9f96f7b4512a2678106",
+    "source_digest_before": "f5eb7e48c68963546d6536d0f70e99ef96a54727f423e9f96f7b4512a2678106",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "90a61ae2e968d34315bed5d0161c19545a1bd5d2c872708653e4e7b53d9f2b38",
+        "before_sha256": "61ac4829df0eda9d08a3699b1e50e8efa4f8073b5c2d29454d37e74ab0629d2a",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_5.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "euclideanDistancePotential_eq_halfNormSq_div_two_of_mem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "existsStrictSeparatingInner"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "euclideanDistancePotential_smul_le_of_strictUpperBound"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_euclideanDistancePotential_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_euclideanDistancePotential_apply"
+      }
+    ],
+    "item_key": "F-cc66e96db8d8c9a44235b00e",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "90a61ae2e968d34315bed5d0161c19545a1bd5d2c872708653e4e7b53d9f2b38",
+    "source_digest_before": "61ac4829df0eda9d08a3699b1e50e8efa4f8073b5c2d29454d37e74ab0629d2a",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_5.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_5.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hinge_loss"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hinge_loss_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hingeLossFenchelIntegrand_eq_of_le_one"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hingeLossFenchelIntegrand_eq_of_one_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hingeLossConjugate_eq_of_mem_Icc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hingeLossConjugate_eq_top_of_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hingeLossConjugate_eq_top_of_lt_negOne"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hinge_loss_conjugate_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "hinge_loss_conjugate_eq_dual"
+      }
+    ],
+    "item_key": "F-2dd172149525957c44e219d8",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7068e4a740e71d857cbe337a24034c572707f8593f5270e76e15f16589a7e42b",
+    "source_digest_before": "7068e4a740e71d857cbe337a24034c572707f8593f5270e76e15f16589a7e42b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "02c3642285bcc8911f92db7d2a5453fb8e5312a0853d09921dd50f7434e295a2",
+        "before_sha256": "1c3208da306935c102710aa9c62a41082a76ebe542de72f97cb60d4e97f99f08",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_6.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_symmetricInterval_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_symmetricBox_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isClosed_scalar_abs_le_ennreal"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convex_scalar_abs_le_ennreal"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isClosed_symmetric_abs_box"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convex_symmetric_abs_box"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isClosed_weighted_l1_sublevel"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convex_weighted_l1_sublevel"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_constraint_set"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_weighted_l1_box_constraint_set_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_constraint_set_nonempty_of_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_constraint_set_isClosed"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_constraint_set_convex"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_penalty"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_penalty_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weighted_l1_box_constraint_set_eq_sublevel_weighted_l1_box_penalty"
+      }
+    ],
+    "item_key": "F-72d72a356523d3eab902d188",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "02c3642285bcc8911f92db7d2a5453fb8e5312a0853d09921dd50f7434e295a2",
+    "source_digest_before": "1c3208da306935c102710aa9c62a41082a76ebe542de72f97cb60d4e97f99f08",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_6.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_6.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "ef6d12b25632e421552ed4a9e6ba694bc9b752ec6f7280989b4833d08d4110de",
+        "before_sha256": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping",
+        "owner_file": null,
+        "source_name": "projection_mapping"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "mem_projection_mapping_iff",
+        "owner_file": null,
+        "source_name": "mem_projection_mapping_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "mem_of_mem_projection_mapping",
+        "owner_file": null,
+        "source_name": "mem_of_mem_projection_mapping"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "norm_eq_iInf_of_mem_projection_mapping",
+        "owner_file": null,
+        "source_name": "norm_eq_iInf_of_mem_projection_mapping"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_inter_eq_of_projection_mapping_subset",
+        "owner_file": null,
+        "source_name": "projection_mapping_inter_eq_of_projection_mapping_subset"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_nonempty_of_nonempty_isClosed",
+        "owner_file": null,
+        "source_name": "projection_mapping_nonempty_of_nonempty_isClosed"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "eq_of_mem_projection_mapping",
+        "owner_file": null,
+        "source_name": "eq_of_mem_projection_mapping"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_subsingleton",
+        "owner_file": null,
+        "source_name": "projection_mapping_subsingleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "prox_extendedIndicator_eq_projection_mapping",
+        "owner_file": null,
+        "source_name": "prox_extendedIndicator_eq_projection_mapping"
+      }
+    ],
+    "item_key": "F-a3b689cf64bae30354ae1d1f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "ef6d12b25632e421552ed4a9e6ba694bc9b752ec6f7280989b4833d08d4110de",
+    "source_digest_before": "58e9147687764627c7b78d51aa2569cced23383f6fa5f79047c2f579a6e0316a",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "realEpigraph_eq_toRealEpigraphOnEffectiveDomain"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "weightedValue_eq_coe_toRealCombo"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "isConvexFunction_iff_convexOnToRealOfProper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "is_convex_function_iff_segment_ineq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "segment_ineq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "is_convex_function_iff_convexOn_toReal"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "is_convex_function_iff_convexOn_toReal_of_proper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convexOn_toReal_of_is_convex_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "convexOn_toReal_of_is_convex_function_of_proper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "effective_domain_convex_of_is_convex_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "combo_mem_effective_domain_of_is_convex_function"
+      }
+    ],
+    "item_key": "F-da0b5f3814b11abd5c19757e",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7fdba7d6d1758ef7f649ac06692e3db8aa46b8f59d4b0902540c26cefa98d3a3",
+    "source_digest_before": "7fdba7d6d1758ef7f649ac06692e3db8aa46b8f59d4b0902540c26cefa98d3a3",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_effective_domain_of_mem_realEpigraph"
+      }
+    ],
+    "item_key": "F-b0ac28a23caccb176c69bb71",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "3102e23667cd569e86f82e36de871a82f566c4c15e1a938c076a4a9f5db3e610",
+    "source_digest_before": "3102e23667cd569e86f82e36de871a82f566c4c15e1a938c076a4a9f5db3e610",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_isMinOn_on_compact"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_real_lower_bound_on_compact"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "exists_isMinOn_univ_of_bounded_real_sublevelSets"
+      }
+    ],
+    "item_key": "F-9ba1eca1f0fa834b393776ce",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+    "source_digest_before": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "a1d082f832c98fd3674521a20a149be10c31de1c5babeacfb31a3c4c971a0a04",
+        "before_sha256": "e96b908b4be343d5042401e9cd27d90291165bbe7160c2470023289cdbbe6eef",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_5.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "attains_min_on_closed_set_of_coercive"
+      }
+    ],
+    "item_key": "F-7f6f2c7c48a17f72e28a2433",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "a1d082f832c98fd3674521a20a149be10c31de1c5babeacfb31a3c4c971a0a04",
+    "source_digest_before": "e96b908b4be343d5042401e9cd27d90291165bbe7160c2470023289cdbbe6eef",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_5.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_5.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_dual_objective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_dual_objective_apply"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ereal_iSup_add_eq_iSup_prod"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ereal_sInf_neg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "affinePairingMinusValue_ne_top_of_proper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_function_ne_bot_of_proper"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_split_lagrangian_range_eq_neg_integrand_range"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_dual_objective_eq_sInf_split_lagrangian"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_dual_problem_value"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_dual_problem_value_eq_sSup"
+      }
+    ],
+    "item_key": "F-b68f2a7c574a3f7746943927",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "1d928fc08028271e26babd3eb49d584ac238dfbe4a0d0904722e373d14800703",
+    "source_digest_before": "1d928fc08028271e26babd3eb49d584ac238dfbe4a0d0904722e373d14800703",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_8.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_8.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fenchel_inequality"
+      }
+    ],
+    "item_key": "F-2f69f88493fc53566449df03",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "4aaf7588b179bcc18f53804b9394bc3648941c9b80dba29dd4d9d33d45ec9493",
+    "source_digest_before": "4aaf7588b179bcc18f53804b9394bc3648941c9b80dba29dd4d9d33d45ec9493",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_2.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_2.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "finset_ereal_sum_ne_bot"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "ereal_iSup_add_eq_iSup_prod"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "fin_succ_affine_term_eq_head_add_tail"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_function_separable_sum_finSucc"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "conjugate_function_separable_sum_eq_sum_conjugate_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "lsum_toSpanSingleton_eq_dotProductEquiv"
+      }
+    ],
+    "item_key": "F-0ef426f6c7f2b79d9196b4c2",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+    "source_digest_before": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "69023becfb6fb716bf04785e49b1cae2c4da09fe74b469ed272cbe01781b9618",
+        "before_sha256": "c572a235be3beac9e969444fd1bd29f7b8e7e6ec6fa18c7b6fe92ce1425ebc8b",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_16.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "constant_tuple_inner_eq_sum_inner",
+        "owner_file": null,
+        "source_name": "constant_tuple_inner_eq_sum_inner"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "constant_tuple_norm_sq",
+        "owner_file": null,
+        "source_name": "constant_tuple_norm_sq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sum_average_shift_eq",
+        "owner_file": null,
+        "source_name": "sum_average_shift_eq"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "average_shift_norm_sq_split",
+        "owner_file": null,
+        "source_name": "average_shift_norm_sq_split"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "scaled_objective_on_average_shift",
+        "owner_file": null,
+        "source_name": "scaled_objective_on_average_shift"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "scaled_objective_le_along_sum_fiber",
+        "owner_file": null,
+        "source_name": "scaled_objective_le_along_sum_fiber"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "zero_mem_prox_zero_smul",
+        "owner_file": null,
+        "source_name": "zero_mem_prox_zero_smul"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pullback_minimizer_maps_to_scaled_minimizer"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "pullback_minimizer_eq_average_shift",
+        "owner_file": null,
+        "source_name": "pullback_minimizer_eq_average_shift"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "proximal_mapping_sum_precompose_eq_image",
+        "owner_file": null,
+        "source_name": "proximal_mapping_sum_precompose_eq_image"
+      }
+    ],
+    "item_key": "F-8b390a027cb08c20e2125674",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "69023becfb6fb716bf04785e49b1cae2c4da09fe74b469ed272cbe01781b9618",
+    "source_digest_before": "c572a235be3beac9e969444fd1bd29f7b8e7e6ec6fa18c7b6fe92ce1425ebc8b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_16.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_16.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "9f8229b30f20efb2ebe4187d101b8bfe4512320123dd1c9647b632b6d81c6e3c",
+        "before_sha256": "c9288c3fd48a6e648786e9d31b8c76f616afa8f7fc938066fbd66b2c12b0174b",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "affine_correction_apply"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "adjoint_correction_norm_sq"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "affine_fiber_norm_sq_split"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "scaled_quadratic_on_affine_correction"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "scaled_objective_on_correction"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "scaled_objective_le_along_fiber"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pullback_minimizer_maps_to_scaled_minimizer"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "pullback_minimizer_eq_affine_correction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximal_mapping_precompose_continuousAffineMap"
+      }
+    ],
+    "item_key": "F-a5d6b611a5471bc518796ac9",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "9f8229b30f20efb2ebe4187d101b8bfe4512320123dd1c9647b632b6d81c6e3c",
+    "source_digest_before": "c9288c3fd48a6e648786e9d31b8c76f616afa8f7fc938066fbd66b2c12b0174b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "existsNonnegativeEffectiveDomainPoint"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "scalarProx_nonneg"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "scalarObjective_le_radialObjective"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "proximalObjective_radialLift_eq_scalar"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_norm_composition_eq_piecewise"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_norm_composition_at_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_prox_norm_composition_at_zero_iff"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "prox_norm_composition_of_ne_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "mem_prox_norm_composition_of_ne_zero_iff"
+      }
+    ],
+    "item_key": "F-180e522cef020dfaf6d3577f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "0d250a4d861e4f039c4165eb1af600c8a06e45b0e30783db88616836e4231db3",
+    "source_digest_before": "0d250a4d861e4f039c4165eb1af600c8a06e45b0e30783db88616836e4231db3",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_18.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_18.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "0c9deadef55df95f27eca8b04fe2b0e51f979ea21abcf366ad458bb213f2b208",
+        "before_sha256": "6d11800a6bbf49f6ebab8af365f864b5abbb3275bc1befb0dc4150b083321141",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsSymmetricFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsSymmetricFunction.zero_instance"
+      }
+    ],
+    "item_key": "F-9fe0aaee86c8cf614fba1fce",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "0c9deadef55df95f27eca8b04fe2b0e51f979ea21abcf366ad458bb213f2b208",
+    "source_digest_before": "6d11800a6bbf49f6ebab8af365f864b5abbb3275bc1befb0dc4150b083321141",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "6af1ab56b8ff2852427fd8153bf88eed57cdcff6e92dab86ccd97ec87056df2c",
+        "before_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.IsSpectralFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.isSpectralFunction_iff_exists_associatedFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.matrix_const_zero_isProperExtendedRealFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.singular_coordinate_const_zero_isProperExtendedRealFunction"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.matrix_const_zero_factorization_through_singular_value_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "Matrix.instIsSpectralFunctionOfNatEReal"
+      }
+    ],
+    "item_key": "F-af4679ebcb5ca6b88d828327",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "6af1ab56b8ff2852427fd8153bf88eed57cdcff6e92dab86ccd97ec87056df2c",
+    "source_digest_before": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "IsConstrainedConvexProblem"
+      },
+      {
+        "action": "keep_source",
+        "final_name": null,
+        "owner_file": null,
+        "source_name": "instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB"
+      }
+    ],
+    "item_key": "F-48391e28826c4106faa34725",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d3b7f67fb49767904ac77d2a8248ab07d9ffe2e4f996718e460b1a6323c3230a",
+    "source_digest_before": "d3b7f67fb49767904ac77d2a8248ab07d9ffe2e4f996718e460b1a6323c3230a",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_7.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_7.lean"
+      ],
+      "static_gates": "passed"
+    }
+  }
+]

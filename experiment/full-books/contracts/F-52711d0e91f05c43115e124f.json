@@ -1,0 +1,137 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+  "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+  "units": [
+    {
+      "item_key": "C-c0eab4a2c6ca1f352f726a70",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_schatten_one_norm",
+      "kind": "def",
+      "line": 19,
+      "original_header": "noncomputable def symmetric_schatten_one_norm (X : 𝕊) : ℝ",
+      "natural_language_context": "Definition 7.13: the Schatten `1`-norm on the symmetric matrix space `𝕊^n` is the sum of the\nabsolute values of the ordered eigenvalues of the matrix.",
+      "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0c322f56eb99852312a1f83d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_schatten_one_norm_def",
+      "kind": "theorem",
+      "line": 28,
+      "original_header": "@[simp] theorem symmetric_schatten_one_norm_def (X : 𝕊) :\n    symmetric_schatten_one_norm X = (let hX",
+      "natural_language_context": "The defining formula for `symmetric_schatten_one_norm` is the sum of the absolute values of the\nordered eigenvalues of the symmetric matrix.",
+      "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-38c73735c837cbab9ec879fc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_schatten_one_norm_apply",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "@[simp] theorem symmetric_schatten_one_norm_apply (X : 𝕊) :\n    symmetric_schatten_one_norm X = ∑ i, |X.property.isHermitian.eigenvalues i|",
+      "natural_language_context": "The Schatten `1`-norm of a symmetric matrix is the sum of the absolute values of the ordered\neigenvalues of its canonical Hermitian representative.",
+      "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c91bf2e5555ad0aea16a35cb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_schatten_one_norm_eq_sum_abs_eigenvalues",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "@[simp] theorem symmetric_schatten_one_norm_eq_sum_abs_eigenvalues (X : 𝕊) :\n    ‖X‖ₛ₁ = (let hX",
+      "natural_language_context": "The Schatten `1`-norm of a symmetric matrix is the sum of the absolute values of its ordered\neigenvalues.",
+      "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7bb22b9cf5c7c51ad64f6da9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetric_schatten_one_norm_nonneg",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem symmetric_schatten_one_norm_nonneg (X : 𝕊) :\n    0 ≤ ‖X‖ₛ₁",
+      "natural_language_context": "The Schatten `1`-norm of a symmetric matrix is nonnegative.",
+      "source_sha256": "88875a025ffd19f9db4beaf5ef9565daaaa18eb0fa80d812e79011f7963cef98",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_schatten_one_norm"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_schatten_one_norm_def"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_schatten_one_norm_apply"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_schatten_one_norm_eq_sum_abs_eigenvalues"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "symmetric_schatten_one_norm_nonneg"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "Mathlib"
+      ]
+    }
+  ]
+}

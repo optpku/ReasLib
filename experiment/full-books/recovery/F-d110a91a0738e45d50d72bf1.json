@@ -1,0 +1,63 @@
+{
+  "item_key": "F-d110a91a0738e45d50d72bf1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_18.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "normConjugate_eq_zero_of_norm_le_one",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.normConjugate_eq_zero_of_norm_le_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_eval_sub_norm_pos_of_one_lt_norm",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_eval_sub_norm_pos_of_one_lt_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "normConjugateIntegrand_natSmul",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.normConjugateIntegrand_natSmul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "normConjugate_eq_top_of_one_lt_norm",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.normConjugate_eq_top_of_one_lt_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_conjugate_eq_extendedIndicator_closedBall",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.norm_conjugate_eq_extendedIndicator_closedBall",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_conjugate_apply_eq_extendedIndicator_closedBall",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.norm_conjugate_apply_eq_extendedIndicator_closedBall",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_conjugate_eq_if_norm_le_one",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.norm_conjugate_eq_if_norm_le_one",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "91e1efeae59bb81a328823ebe92a2c846bff4d63e830bf9f97a1742507129826",
+  "source_target_sha256": "f5eb7e48c68963546d6536d0f70e99ef96a54727f423e9f96f7b4512a2678106"
+}

@@ -1,10 +1,14 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_14
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_21
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_22
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_23
+module
+
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_14
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_21
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_22
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_23
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -65,7 +69,7 @@ def dual_projected_subgradient_full_average_iterate (k : ℕ) : E :=
 
 /-- If the full-history window contains a zero-constraint iterate, the repaired average uses the
 current iterate `x^k`. -/
-theorem dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero
+theorem dual_projected_subgradient_full_average_iterate_zero_constraint
     {k : ℕ}
     (hzero : ∃ n : Fin (k + 1), constraintSeq n = 0) :
     dual_projected_subgradient_full_average_iterate (xSel := xSel) (γ := γ) (lam0 := lam0)
@@ -73,6 +77,8 @@ theorem dual_projected_subgradient_full_average_iterate_eq_current_of_exists_con
       (xSeq k : E) := by
   -- The repaired owner is defined by this branch split, so the zero-constraint case simplifies.
   rw [dual_projected_subgradient_full_average_iterate, if_pos hzero]
+alias dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero :=
+  dual_projected_subgradient_full_average_iterate_zero_constraint
 
 /-- When every constraint vector in the full-history window is nonzero, the repaired average is
 exactly the displayed weighted sum from Lemma 8.45. -/
@@ -106,7 +112,7 @@ def dual_projected_subgradient_partial_average_iterate (k : ℕ) : E :=
 
 /-- If the suffix window contains a zero-constraint iterate, the repaired average uses the
 current iterate `x^k`. -/
-theorem dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero
+theorem dual_projected_subgradient_partial_average_iterate_zero_constraint
     {k : ℕ}
     (hzero : ∃ n ∈ Finset.Icc (k / 2) k, constraintSeq n = 0) :
     dual_projected_subgradient_partial_average_iterate (xSel := xSel) (γ := γ) (lam0 := lam0)
@@ -114,6 +120,8 @@ theorem dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_
       (xSeq k : E) := by
   -- The repaired suffix average is also defined by this branch split on zero constraints.
   rw [dual_projected_subgradient_partial_average_iterate, if_pos hzero]
+alias dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero :=
+  dual_projected_subgradient_partial_average_iterate_zero_constraint
 
 /-- When every constraint vector in the suffix window is nonzero, the repaired partial average is
 exactly the displayed weighted sum from Lemma 8.45. -/
@@ -1213,7 +1221,7 @@ theorem dual_projected_subgradient_full_average_gap_le
         (n := n) (k := k) (Nat.le_of_lt_succ n.is_lt) hn
     have havg :
         fullAvg k = (xSeq k : E) :=
-      dual_projected_subgradient_full_average_iterate_eq_current_of_exists_constraint_eq_zero
+      dual_projected_subgradient_full_average_iterate_zero_constraint
         (X := X) (g := g) (xSel := xSel) (γ := γ) (lam0 := lam0) ⟨n, hn⟩
     have hwindow :=
       windowPenalizedGapLeOfCurrentConstraintEqZero
@@ -1289,7 +1297,7 @@ theorem dual_projected_subgradient_partial_average_gap_le
         hnk hconstraint
     have havg :
         partialAvg k = (xSeq k : E) :=
-      dual_projected_subgradient_partial_average_iterate_eq_current_of_exists_constraint_eq_zero
+      dual_projected_subgradient_partial_average_iterate_zero_constraint
         (X := X) (g := g) (xSel := xSel) (γ := γ) (lam0 := lam0) ⟨n, hn, hconstraint⟩
     have hwindow :=
       windowPenalizedGapLeOfCurrentConstraintEqZero
@@ -1336,6 +1344,8 @@ theorem dual_projected_subgradient_partial_average_gap_le
         (X := X) (g := g) (xSel := xSel) (γ := γ) (lam0 := lam0) hactive
     -- On the active suffix window the repaired average is the canonical weighted sum itself.
     simpa [havg] using hwindow
+
+end
 
 end
 

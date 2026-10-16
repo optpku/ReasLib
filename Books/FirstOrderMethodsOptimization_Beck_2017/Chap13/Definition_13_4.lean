@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Analysis.Normed.Group.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 

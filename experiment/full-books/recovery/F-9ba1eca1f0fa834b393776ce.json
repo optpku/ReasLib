@@ -1,0 +1,39 @@
+{
+  "item_key": "F-9ba1eca1f0fa834b393776ce",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_isMinOn_on_compact",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_isMinOn_on_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_real_lower_bound_on_compact",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_real_lower_bound_on_compact",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_isMinOn_univ_of_bounded_real_sublevelSets",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.exists_isMinOn_univ_of_bounded_real_sublevelSets",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "39dd2501fa4e54c7860702901222c1804f31490ce04a26c490098977315c076f",
+  "source_target_sha256": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa"
+}

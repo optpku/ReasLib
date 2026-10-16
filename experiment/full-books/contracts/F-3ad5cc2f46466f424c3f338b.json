@@ -1,0 +1,61 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean",
+  "source_sha256": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+  "units": [
+    {
+      "item_key": "C-03872eea14a9b47304fea5ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_extendedIndicator_eq_support_function",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "theorem conjugate_function_extendedIndicator_eq_support_function (C : Set E) :\n    conjugate_function (δ_ C) = σ_ C",
+      "natural_language_context": "Proposition 4.1: equations (4.2) and (4.3) identify the Fenchel conjugate of the indicator\nfunction `δ_C` with the support function `σ_C`.",
+      "source_sha256": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "conjugate_function_extendedIndicator_eq_support_function"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "conjugate_function_extendedIndicator_apply_eq_support_function"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-e71e1ad0ffb8b44b904c0990",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_extendedIndicator_apply_eq_support_function",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem conjugate_function_extendedIndicator_apply_eq_support_function (C : Set E)\n    (y : Module.Dual ℝ E) :\n    conjugate_function (δ_ C) y = (σ_ C) y",
+      "natural_language_context": "The pointwise form of Proposition 4.1: the Fenchel conjugate of `δ_C` at `y` is the support\nfunction `σ_C (y)`.",
+      "source_sha256": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

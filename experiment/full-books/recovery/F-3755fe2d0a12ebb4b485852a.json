@@ -1,0 +1,27 @@
+{
+  "item_key": "F-3755fe2d0a12ebb4b485852a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_mapping_scaling_translation",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_mapping_scaling_translation",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "3d638187a8d91256d2f0a9ba3671bc313e674294a18faf63cb08d8efc818bcb7",
+  "source_target_sha256": "3252a3874d545a114ab81ba62f6f70a236e834fa2582319c58d42f4d3f916f95"
+}

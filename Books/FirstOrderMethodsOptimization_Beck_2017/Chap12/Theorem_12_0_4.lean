@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Topology.Algebra.InfiniteSum.NatInt
+import Mathlib.Topology.MetricSpace.Bounded
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_0_2
 
 -- Declarations for this item will be appended below by the statement pipeline.

@@ -1,0 +1,51 @@
+{
+  "item_key": "F-cc66e96db8d8c9a44235b00e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "euclideanDistancePotential_eq_halfNormSq_div_two_of_mem",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.euclideanDistancePotential_eq_halfNormSq_div_two_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsStrictSeparatingInner",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.existsStrictSeparatingInner",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclideanDistancePotential_smul_le_of_strictUpperBound",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.euclideanDistancePotential_smul_le_of_strictUpperBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedIndicator",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.conjugate_euclideanDistancePotential_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_quadratic_distance_apply_eq_half_squared_norm_add_extendedIndicator",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.conjugate_euclideanDistancePotential_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "cf0fa768c6f53ca6429beb5fe895b972da71296c2be96dffc916f01679a6022f",
+  "source_target_sha256": "90a61ae2e968d34315bed5d0161c19545a1bd5d2c872708653e4e7b53d9f2b38"
+}

@@ -1,7 +1,14 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_13
+module
+
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.NormNum.Basic
+public import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_13
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -37,7 +44,7 @@ private def diagonalOffset (ij : PixelIndex) : ℤ :=
   (ij.2 : ℤ) - ij.1
 
 /-- The set `D_k` of matrix indices lying on the diagonal with offset `k = j - i`. -/
-def D (m n : ℕ) (k : ℤ) : Finset (Fin m × Fin n) :=
+@[no_expose] def D (m n : ℕ) (k : ℤ) : Finset (Fin m × Fin n) :=
   (Finset.univ : Finset (Fin m × Fin n)).filter fun ij ↦ diagonalOffset ij = k
 
 /-- The residue-class block `K_(i+1)` in the partition of diagonal offsets
@@ -265,7 +272,7 @@ theorem isotropic_two_dimensional_total_variation_eq_sum_diagonal_components
 -- three-term `Fin 3` sum with `Fin.sum_univ_three`.
 /-- The isotropic total variation splits as the sum of the three diagonal components
 `ψ[0] + ψ[1] + ψ[2]`. -/
-theorem isotropic_two_dimensional_total_variation_eq_sum_three_diagonal_components
+theorem tv_eq_sum_three_diagonal_components
     (x : Mmn) :
     TV_I x = ψ[0] x + ψ[1] x + ψ[2] x := by
   -- Expand the `Fin 3` index set into the three residue-class components.

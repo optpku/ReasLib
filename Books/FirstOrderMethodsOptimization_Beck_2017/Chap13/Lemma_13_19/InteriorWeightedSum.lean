@@ -1,11 +1,21 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Algebra.BigOperators.Field
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Data.Finset.BooleanAlgebra
+import Mathlib.Data.Finset.Lattice.Fold
+import Mathlib.Data.Set.Image
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.NormNum
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.Closure
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_18
 
 -- Theorem-local interior-geometry helper for Lemma 13.19.
 
 noncomputable section
 
-open Matrix
 open scoped BigOperators
 
 namespace Lemma_13_19_InteriorWeights

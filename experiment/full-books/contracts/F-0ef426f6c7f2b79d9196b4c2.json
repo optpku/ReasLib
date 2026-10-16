@@ -1,0 +1,126 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+  "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+  "units": [
+    {
+      "item_key": "C-8876417341fe7093c9f66d98",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "finset_ereal_sum_ne_bot",
+      "kind": "lemma",
+      "line": 24,
+      "original_header": "lemma finset_ereal_sum_ne_bot {κ : Type*} (s : Finset κ) (φ : κ → EReal)\n    (hφ : ∀ i ∈ s, φ i ≠ ⊥) :\n    s.sum φ ≠ ⊥",
+      "natural_language_context": "Helper for Theorem 4.3: a finite sum of `EReal` terms stays away from `⊥` if each summand\nstays away from `⊥`.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-e484d6c4e3167d3f2e61b974",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "ereal_iSup_add_eq_iSup_prod",
+      "kind": "lemma",
+      "line": 34,
+      "original_header": "private lemma ereal_iSup_add_eq_iSup_prod {α β : Type*} (u : α → EReal) (v : β → EReal) :\n    (⨆ a, u a) + ⨆ b, v b = ⨆ p : α × β, u p.1 + v p.2",
+      "natural_language_context": "Helper for Theorem 4.3: the sum of two indexed suprema in `EReal` is the supremum over the\nproduct index of the pointwise sums.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-3269e071bb69a4108e10a3e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "fin_succ_affine_term_eq_head_add_tail",
+      "kind": "lemma",
+      "line": 51,
+      "original_header": "lemma fin_succ_affine_term_eq_head_add_tail\n    {n : ℕ} {E : Fin (n + 1) → Type u}\n    [∀ i, AddCommGroup (E i)] [∀ i, Module ℝ (E i)]\n    (f : ∀ i, E i → EReal) (h_proper : ∀ i, IsProperExtendedRealFunction (f i))\n    (y : ∀ i, Module.Dual ℝ (E i)) (x : ∀ i, E i) :\n    (((LinearMap.lsum ℝ E ℝ y) x : ℝ) : EReal) - ∑ i, f i (x i) =\n      ((y 0 (x 0) : EReal) - f 0 (x 0)) +\n        ((((LinearMap.lsum ℝ (fun i : Fin n ↦ E i.succ) ℝ (fun i ↦ y i.succ))\n            (fun i ↦ x i.succ) : ℝ) : EReal) -\n          ∑ i : Fin n, f i.succ (x i.succ))",
+      "natural_language_context": "Helper for Theorem 4.3: on `Fin (n + 1)`, the affine perturbation defining the conjugate of a\nseparable sum splits into the head coordinate term plus the tail-block perturbation.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-0b212d63570cc0a4c9279f45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_separable_sum_finSucc",
+      "kind": "lemma",
+      "line": 84,
+      "original_header": "lemma conjugate_function_separable_sum_finSucc\n    {n : ℕ} {E : Fin (n + 1) → Type u}\n    [∀ i, AddCommGroup (E i)] [∀ i, Module ℝ (E i)]\n    (f : ∀ i, E i → EReal) (h_proper : ∀ i, IsProperExtendedRealFunction (f i))\n    (y : ∀ i, Module.Dual ℝ (E i)) :\n    conjugate_function (fun x : ∀ i, E i ↦ ∑ i, f i (x i)) (LinearMap.lsum ℝ E ℝ y) =\n      conjugate_function (f 0) (y 0) +\n        conjugate_function\n          (fun x : ∀ i : Fin n, E i.succ ↦ ∑ i, f i.succ (x i))\n          (LinearMap.lsum ℝ (fun i : Fin n ↦ E i.succ) ℝ (fun i ↦ y i.succ))",
+      "natural_language_context": "Helper for Theorem 4.3: the conjugate of the `(n + 1)`-block separable sum splits into the\nhead conjugate plus the conjugate of the tail separable sum.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-be53d71a93764c20de3f7207",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_separable_sum_eq_sum_conjugate_function",
+      "kind": "theorem",
+      "line": 150,
+      "original_header": "theorem conjugate_function_separable_sum_eq_sum_conjugate_function\n    (f : ∀ i, E i → EReal) (h_proper : ∀ i, IsProperExtendedRealFunction (f i))\n    (y : ∀ i, Module.Dual ℝ (E i)) :\n    conjugate_function (fun x : ∀ i, E i ↦ ∑ i, f i (x i)) (LinearMap.lsum ℝ E ℝ y) =\n      ∑ i, conjugate_function (f i) (y i)",
+      "natural_language_context": "Theorem 4.3: if each coordinate function is proper, then the conjugate of the\nfinite separable sum on the product space, evaluated at the canonical product dual\n`LinearMap.lsum ℝ E ℝ y` determined by the coordinate dual vectors, is the sum of the\ncoordinatewise conjugates.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-b799d587aac8cf766ccba7e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+      "chapter": "Chap04",
+      "source_name": "lsum_toSpanSingleton_eq_dotProductEquiv",
+      "kind": "theorem",
+      "line": 179,
+      "original_header": "theorem lsum_toSpanSingleton_eq_dotProductEquiv (y : ι → ℝ) :\n    LinearMap.lsum ℝ (fun _ : ι ↦ ℝ) ℝ\n        (fun i ↦ LinearMap.toSpanSingleton ℝ ℝ (y i)) =\n      dotProductEquiv ℝ ι y",
+      "natural_language_context": "Companion bridge: on a finite real coordinate space `ι → ℝ`, the product dual obtained from\nthe coordinate functionals `LinearMap.toSpanSingleton ℝ ℝ (y i)` is exactly the Euclidean pairing\ndual `dotProductEquiv ℝ ι y`.",
+      "source_sha256": "5c8e00dd4224dec00436f754b34e019e8d9437417246d226d888d74dc42661fc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

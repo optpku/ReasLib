@@ -1,0 +1,69 @@
+{
+  "item_key": "F-1fa82c78718ed3533d6bb30c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "constrained_problem_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.constrained_problem_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "constrained_problem_objective_eq_add_extendedIndicator",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.constrained_problem_objective_eq_add_extendedIndicator",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constrained_problem_objective_of_mem",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.constrained_problem_objective_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constrained_problem_objective_of_not_mem",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.constrained_problem_objective_of_not_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_effective_domain_constrained_problem_objective",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.mem_effective_domain_constrained_problem_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "effective_domain_constrained_problem_objective",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.effective_domain_constrained_problem_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realEpigraph_constrained_problem_objective",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.realEpigraph_constrained_problem_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_convex_function_constrained_problem_objective",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.is_convex_function_constrained_problem_objective",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fb943cd9a0e666b17fb1baa43de63808474209f4298ca67f83fe05e53b9f6f48",
+  "source_target_sha256": "a37f8bbf07688bf22598f5ae4849e77db50c6c8e3ed262f6599f17222983ddec"
+}

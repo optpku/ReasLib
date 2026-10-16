@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Algebra.Group.Pi.Units
+import Mathlib.Data.Real.StarOrdered
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_18
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1
 import Mathlib.Analysis.Normed.Module.FiniteDimension

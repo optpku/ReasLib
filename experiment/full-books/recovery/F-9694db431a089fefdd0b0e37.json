@@ -1,0 +1,93 @@
+{
+  "item_key": "F-9694db431a089fefdd0b0e37",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.qDualNorm",
+      "certificate": "Matrix.recovered_0",
+      "public_reference": "_root_.Matrix.qDualNorm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Matrix.qInner_invMulVec_eq_dotProduct",
+      "certificate": "Matrix.recovered_1",
+      "public_reference": "_root_.Matrix.qInner_invMulVec_eq_dotProduct",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qNorm_eq_sqrt_dotProduct_mulVec_of_posDef",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10.0.qNorm_eq_sqrt_dotProduct_mulVec_of_posDef\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qNorm_invMulVec_eq_sqrt_dotProduct_inv_mulVec",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10.0.qNorm_invMulVec_eq_sqrt_dotProduct_inv_mulVec\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_diagonal_mulVec_eq_sum_weight_mul_sq",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10.0.dotProduct_diagonal_mulVec_eq_sum_weight_mul_sq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_invDiagonal_mulVec_eq_sum_invWeight_mul_sq",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10.0.dotProduct_invDiagonal_mulVec_eq_sum_invWeight_mul_sq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qDualNorm_eq_sqrt_dotProduct_inv_mulVec",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10.0.qDualNorm_eq_sqrt_dotProduct_inv_mulVec\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_qNorm_eq_qNorm_invMulVec",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.dual_qNorm_eq_qNorm_invMulVec",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_qNorm_eq_sqrt_dotProduct_inv_mulVec",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.dual_qNorm_eq_sqrt_dotProduct_inv_mulVec",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_qNorm_eq_inv_qNorm",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dual_qNorm_eq_inv_qNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "diagonal_qNorm_eq_sqrt_sum_weight_mul_sq",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.diagonal_qNorm_eq_sqrt_sum_weight_mul_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_diagonal_qNorm_eq_sqrt_sum_invWeight_mul_sq",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.dual_diagonal_qNorm_eq_sqrt_sum_invWeight_mul_sq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9c80784335d16fe276c288f916c13e6408d250d39f05a3ad0b3deef66de490f6",
+  "source_target_sha256": "db23aab83e776704ef9071f1dcc0cc4047ffe17eeec9dd8a0723ee967dc1c857"
+}

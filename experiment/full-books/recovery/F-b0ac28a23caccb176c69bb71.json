@@ -1,0 +1,27 @@
+{
+  "item_key": "F-b0ac28a23caccb176c69bb71",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example2_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_effective_domain_of_mem_realEpigraph",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_effective_domain_of_mem_realEpigraph",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "29cda03ef3a8848dab19bde12d3e20b54b3b29567aef6f52fc29ee8817bc58d3",
+  "source_target_sha256": "3102e23667cd569e86f82e36de871a82f566c4c15e1a938c076a4a9f5db3e610"
+}

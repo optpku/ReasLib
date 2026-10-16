@@ -1,0 +1,45 @@
+{
+  "item_key": "F-d0e3abfa370bd17508bc52fb",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_smallRightInterval_ray_subset_effectiveDomain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_smallRightInterval_ray_subset_effectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lt_of_diffQuotient_neg",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.lt_of_diffQuotient_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_strict_decrease_along_descent_direction",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.exists_strict_decrease_along_descent_direction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_strict_decrease_of_is_descent_direction_at",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.exists_strict_decrease_of_is_descent_direction_at",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2bf7ee69822f4726aa887aa98ac6caad06cce5f7c3ee24bf071a1aa55d34bb2a",
+  "source_target_sha256": "1b3e59dc05766bbe43726eb02fcc311a520fd09a99f68ca1262d28f39a5e616c"
+}

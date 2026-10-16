@@ -1,0 +1,117 @@
+{
+  "item_key": "F-72d72a356523d3eab902d188",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_symmetricInterval_iff",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.mem_symmetricInterval_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_symmetricBox_iff",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.mem_symmetricBox_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_scalar_abs_le_ennreal",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.isClosed_scalar_abs_le_ennreal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convex_scalar_abs_le_ennreal",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.convex_scalar_abs_le_ennreal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_symmetric_abs_box",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.isClosed_symmetric_abs_box\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convex_symmetric_abs_box",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.convex_symmetric_abs_box\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isClosed_weighted_l1_sublevel",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.isClosed_weighted_l1_sublevel\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convex_weighted_l1_sublevel",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6.0.convex_weighted_l1_sublevel\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_constraint_set",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.weighted_l1_box_constraint_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_weighted_l1_box_constraint_set_iff",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.mem_weighted_l1_box_constraint_set_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_constraint_set_nonempty_of_nonneg",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.weighted_l1_box_constraint_set_nonempty_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_constraint_set_isClosed",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.weighted_l1_box_constraint_set_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_constraint_set_convex",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.weighted_l1_box_constraint_set_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_penalty",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.weighted_l1_box_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "weighted_l1_box_penalty_apply",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.weighted_l1_box_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_constraint_set_eq_sublevel_weighted_l1_box_penalty",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.weighted_l1_box_constraint_set_eq_sublevel_weighted_l1_box_penalty",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "33619233db72d54c126a702dd53149fbf3151ed951318a4a76298401462d83e9",
+  "source_target_sha256": "02c3642285bcc8911f92db7d2a5453fb8e5312a0853d09921dd50f7434e295a2"
+}

@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+  "source_sha256": "6d11800a6bbf49f6ebab8af365f864b5abbb3275bc1befb0dc4150b083321141",
+  "units": [
+    {
+      "item_key": "C-ba17caf871931794e7713c72",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+      "chapter": "Chap07",
+      "source_name": "IsSymmetricFunction",
+      "kind": "class",
+      "line": 20,
+      "original_header": "class IsSymmetricFunction (𝒜 : Set (Matrix.orthogonalGroup ι ℝ))\n    (f : (ι → ℝ) → EReal) : Prop extends IsProperExtendedRealFunction f where\n  map_smul (A : Matrix.orthogonalGroup ι ℝ) (hA : A ∈ 𝒜) (x : ι → ℝ) :\n    f (A • x) = f x\n\n/-- The constant zero extended-real-valued function is symmetric with respect to any family of\northogonal matrices. -/",
+      "natural_language_context": "Definition 7.1: a proper extended-real-valued function on `ι → ℝ` is symmetric with respect to\na family `𝒜` of orthogonal matrices if it is invariant under the action of every element of `𝒜`.",
+      "source_sha256": "6d11800a6bbf49f6ebab8af365f864b5abbb3275bc1befb0dc4150b083321141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-734c92ac0bdc8325aac8111d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+      "chapter": "Chap07",
+      "source_name": null,
+      "kind": "instance",
+      "line": 27,
+      "original_header": "instance (𝒜 : Set (Matrix.orthogonalGroup ι ℝ)) :\n    IsSymmetricFunction 𝒜 (fun _ : ι → ℝ ↦ (0 : EReal))",
+      "natural_language_context": "The constant zero extended-real-valued function is symmetric with respect to any family of\northogonal matrices.",
+      "source_sha256": "6d11800a6bbf49f6ebab8af365f864b5abbb3275bc1befb0dc4150b083321141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,21 @@
-import Mathlib
-import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
-import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
+module
+
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Set.Defs
+public import Mathlib.Data.Set.Operations
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+public import Mathlib.Order.ConditionallyCompletePartialOrder.Basic
+public import Mathlib.Order.Filter.Extr
+public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
+public import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+@[expose] public section
 noncomputable section
 
 universe u v
@@ -264,4 +276,5 @@ theorem partial_conditional_gradient_norm_eq_of_selection
       partial_conditional_gradient_gap_objective g block_gradient x i (selection i x) :=
   partial_conditional_gradient_norm_eq_of_mem_argmin (hselection i x)
 
+end
 end

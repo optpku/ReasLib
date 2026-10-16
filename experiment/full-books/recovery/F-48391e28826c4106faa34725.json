@@ -1,0 +1,31 @@
+{
+  "item_key": "F-48391e28826c4106faa34725",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsConstrainedConvexProblem",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.instFactConstrainedConvexOptimalSetNonemptyAndOptimalValueIsGLB",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e0b8b4f0c66683387b1f5a3e792eb13ac919c3689a7d40e8c7d795595525ce9c",
+  "source_target_sha256": "d3b7f67fb49767904ac77d2a8248ab07d9ffe2e4f996718e460b1a6323c3230a"
+}

@@ -1,0 +1,33 @@
+{
+  "item_key": "F-3ad5cc2f46466f424c3f338b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "conjugate_function_extendedIndicator_eq_support_function",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.conjugate_function_extendedIndicator_eq_support_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_extendedIndicator_apply_eq_support_function",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conjugate_function_extendedIndicator_apply_eq_support_function",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "cd12a65dc1f926c7bd5ff65544c4482c108a736ba0f76eebdb04f24f9bfc36e1",
+  "source_target_sha256": "061619ae3c8ca842c707b19a727402d291ef9c464e3a41901070f5d06d392d39"
+}

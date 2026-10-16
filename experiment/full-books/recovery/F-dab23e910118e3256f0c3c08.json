@@ -1,0 +1,111 @@
+{
+  "item_key": "F-dab23e910118e3256f0c3c08",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_31.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsPossibleMedian",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.IsPossibleMedian",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "possibleMedianSet",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.possibleMedianSet",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_possibleMedianSet",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_possibleMedianSet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isPossibleMedian_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isPossibleMedian_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "card_filter_le_add_card_filter_gt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.card_filter_le_add_card_filter_gt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "card_filter_lt_add_card_filter_ge",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.card_filter_lt_add_card_filter_ge",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_sub_sub_eq_of_le_left",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.abs_sub_sub_eq_of_le_left",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_sub_sub_eq_of_le_right",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.abs_sub_sub_eq_of_le_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sumAbsDifferenceNonneg_of_isPossibleMedian_right",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.sumAbsDifferenceNonneg_of_isPossibleMedian_right",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sumAbsDifferenceNonneg_of_isPossibleMedian_left",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.sumAbsDifferenceNonneg_of_isPossibleMedian_left",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsStrictDescentRight_of_badLeftCount",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.existsStrictDescentRight_of_badLeftCount",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsStrictDescentLeft_of_badRightCount",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.existsStrictDescentLeft_of_badRightCount",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_fermatWeberObjective_one_of_isPossibleMedian",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.isMinOn_fermatWeberObjective_one_of_isPossibleMedian",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isPossibleMedian_iff_isMinOn_fermatWeberObjective_one",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.isPossibleMedian_iff_isMinOn_fermatWeberObjective_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "possibleMedianSet_eq_globalMinimizers_fermatWeberObjective_one",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.possibleMedianSet_eq_globalMinimizers_fermatWeberObjective_one",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4577d7e07a3772b73178ad0a697cbbb6b405cf120f53adabd60e3458978f07ab",
+  "source_target_sha256": "4f6eb134635b543496b26c32c13a2ba03b575c729726720e29e7056de8877a5d"
+}

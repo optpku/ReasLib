@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Topology.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Analysis.Convex.Extreme
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_5
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -33,12 +35,16 @@ class IsBoundaryNonExtremeOptimalSolution
   mem_frontier : xStar ∈ frontier Ω
   not_mem_extremePoints : xStar ∉ Ω.extremePoints ℝ
 
+namespace IsBoundaryNonExtremeOptimalSolution
+
 /-- A boundary non-extreme optimal solution canonically provides the chosen optimizer as a
 solution of the constrained problem. -/
-instance instFactMemConstrainedProblemSolutionsOfIsBoundaryNonExtremeOptimalSolution
+instance instFactMemConstrainedProblemSolutions
     {F : E → α} {Ω : Set E} {xStar : E}
     [h : IsBoundaryNonExtremeOptimalSolution F Ω xStar] :
     Fact (xStar ∈ constrained_problem_solutions F Ω) where
   out := h.mem_constrained_problem_solutions
+
+end IsBoundaryNonExtremeOptimalSolution
 
 end

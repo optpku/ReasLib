@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Data.Real.Sqrt
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.Ring
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -6,8 +9,6 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 noncomputable section
 
 universe u
-
-open scoped Pointwise
 
 section
 

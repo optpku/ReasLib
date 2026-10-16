@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Algebra.Star.Module
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30
 
 -- Declarations for this item will be appended below by the statement pipeline.

@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Data.Matrix.Action
+import Mathlib.Data.EReal.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Module.RCLike.Real
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 
 -- Declarations for this item will be appended below by the statement pipeline.

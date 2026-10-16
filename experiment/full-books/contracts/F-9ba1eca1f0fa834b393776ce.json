@@ -1,0 +1,66 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+  "source_sha256": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+  "units": [
+    {
+      "item_key": "C-c57fd9d749f46bef9cdabed9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+      "chapter": "Chap02",
+      "source_name": "exists_isMinOn_on_compact",
+      "kind": "theorem",
+      "line": 16,
+      "original_header": "theorem exists_isMinOn_on_compact (f : E → EReal) (C : Set E)\n    (h_lsc : LowerSemicontinuousOn f C)\n    (hC : IsCompact C)\n    (hCdom : (C ∩ effective_domain f).Nonempty) :\n    ∃ x ∈ C ∩ effective_domain f, IsMinOn f C x",
+      "natural_language_context": "Theorem 2.4 (2): if `f` is lower semicontinuous on a compact set `C` and `C` meets the\neffective domain of `f`, then `f` attains its minimum on `C`, and the minimizer can be chosen in\nthe effective domain.",
+      "source_sha256": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-f72cdc8873dbe71d887c3ca6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+      "chapter": "Chap02",
+      "source_name": "exists_real_lower_bound_on_compact",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem exists_real_lower_bound_on_compact (f : E → EReal) (C : Set E)\n    (h_lsc : LowerSemicontinuousOn f C)\n    (h_ne_bot : ∀ x ∈ C, f x ≠ ⊥)\n    (hC : IsCompact C) :\n    ∃ m : ℝ, ∀ x ∈ C, (m : EReal) ≤ f x",
+      "natural_language_context": "Theorem 2.4 (1): if `f` is lower semicontinuous on a compact set `C`, never takes the value\n`-∞` on `C`, then `f` admits a real lower bound on `C`.",
+      "source_sha256": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    },
+    {
+      "item_key": "C-f9e352cd4da6b451fa7d81ee",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_4.lean",
+      "chapter": "Chap02",
+      "source_name": "exists_isMinOn_univ_of_bounded_real_sublevelSets",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem exists_isMinOn_univ_of_bounded_real_sublevelSets (f : E → EReal)\n    (hproper : IsProperExtendedRealFunction f) (h_lsc : LowerSemicontinuous f)\n    (hlevel : ∀ a : ℝ, Bornology.IsBounded {x | f x ≤ (a : EReal)}) :\n    ∃ x ∈ effective_domain f, IsMinOn f Set.univ x",
+      "natural_language_context": "A proper lower-semicontinuous extended-real-valued function on a proper pseudometric space,\nwhose real sublevel sets are all bounded, attains its minimum on `univ`. The minimizer can be\nchosen in the effective domain.",
+      "source_sha256": "d39eef5bb34e8fa9d314d8b4521e29af57f5ec34aa88cc50740845f9af349eaa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2"
+      ]
+    }
+  ]
+}

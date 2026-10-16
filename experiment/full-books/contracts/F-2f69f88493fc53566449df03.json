@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_2.lean",
+  "source_sha256": "0f4f21cbacd738b910df0b6e690bcd1e4f0b6f9cae08965aa9ddd509a2ac39c7",
+  "units": [
+    {
+      "item_key": "C-df2829719046d930725f7541",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_2.lean",
+      "chapter": "Chap04",
+      "source_name": "fenchel_inequality",
+      "kind": "theorem",
+      "line": 24,
+      "original_header": "theorem fenchel_inequality (f : E → EReal) (x : E) (y : Module.Dual ℝ E)\n    (hproper : IsProperExtendedRealFunction f) :\n    f x + conjugate_function f y ≥ (y x : EReal)",
+      "natural_language_context": "Proposition 4.2: Fenchel's inequality. For a proper extended-real-valued function `f`, the sum\nof `f x` and its conjugate at `y` dominates the dual pairing `⟨y, x⟩`, written here as `y x`.",
+      "source_sha256": "0f4f21cbacd738b910df0b6e690bcd1e4f0b6f9cae08965aa9ddd509a2ac39c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+  "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+  "units": [
+    {
+      "item_key": "C-2dbd11cbd1f272addff7b328",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_subproblem",
+      "kind": "abbrev",
+      "line": 36,
+      "original_header": "abbrev partial_conditional_gradient_subproblem\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) : Ei i → EReal",
+      "natural_language_context": "The `i`-th block linearized subproblem at `x`, namely\n`v ↦ ⟪v, ∇_i f(x)⟫ + g_i(v)`. This is the Chapter 10 composite objective specialized to the\nblock-affine term `v ↦ ⟪v, ∇_i f(x)⟫`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-180e3e90fe12dfca8abd6e04",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_subproblem_apply",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "@[simp] theorem partial_conditional_gradient_subproblem_apply\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) (v : Ei i) :\n    partial_conditional_gradient_subproblem g block_gradient x i v =\n      ((inner ℝ v (block_gradient i x) : ℝ) : EReal) + g i v",
+      "natural_language_context": "Evaluating the `i`-th block linearized subproblem at `v` gives\n`⟪v, ∇_i f(x)⟫ + g_i(v)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b445db31247ed58d979598ae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_argmin",
+      "kind": "abbrev",
+      "line": 58,
+      "original_header": "abbrev partial_conditional_gradient_argmin\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) : Set (Ei i)",
+      "natural_language_context": "The `i`-th block argmin set consists of the minimizers of the block linearized subproblem\n`v ↦ ⟪v, ∇_i f(x)⟫ + g_i(v)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-59402afb1e3dc2230edce62c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_argmin_def",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "theorem partial_conditional_gradient_argmin_def\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) :\n    partial_conditional_gradient_argmin g block_gradient x i =\n      unconstrained_problem_solutions\n        (partial_conditional_gradient_subproblem g block_gradient x i)",
+      "natural_language_context": "The Chapter 13 block argmin set is exactly the Chapter 8 unconstrained solution set of the\n`i`-th block linearized subproblem.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c457d4d24ed08913606c5161",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "mem_partial_conditional_gradient_argmin_iff",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "@[simp] theorem mem_partial_conditional_gradient_argmin_iff\n    {g : (i : ι) → Ei i → EReal}\n    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    {x : (j : ι) → Ei j} {i : ι} {v : Ei i} :\n    v ∈ partial_conditional_gradient_argmin g block_gradient x i ↔\n      IsMinOn (partial_conditional_gradient_subproblem g block_gradient x i) Set.univ v",
+      "natural_language_context": "A point `v` lies in the `i`-th block argmin set exactly when it globally minimizes the block\nlinearized subproblem.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bab78127ca38a833077c3f9b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_gap_objective",
+      "kind": "def",
+      "line": 91,
+      "original_header": "def partial_conditional_gradient_gap_objective\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) : Ei i → EReal",
+      "natural_language_context": "The `i`-th block gap objective at `x`, namely the value of the block linearized subproblem at\n`x_i` minus its value at `v`. Equivalently, this is\n`v ↦ ⟪∇_i f(x), x_i - v⟫ + g_i(x_i) - g_i(v)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6ceac902f7e6784ab80dd332",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_gap_objective_apply",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem partial_conditional_gradient_gap_objective_apply\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) (v : Ei i) :\n    partial_conditional_gradient_gap_objective g block_gradient x i v =\n      ((inner ℝ (block_gradient i x) (x i - v) : ℝ) : EReal) + g i (x i) - g i v",
+      "natural_language_context": "Evaluating the `i`-th block gap objective at `v` gives\n`⟪∇_i f(x), x_i - v⟫ + g_i(x_i) - g_i(v)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a53863ab0407f200e20b7b01",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_norm",
+      "kind": "def",
+      "line": 137,
+      "original_header": "def partial_conditional_gradient_norm\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) : EReal",
+      "natural_language_context": "Definition 13.17: the `i`-th partial conditional-gradient norm `S_i(x)` is the supremum of\nthe block gap objective\n`v ↦ ⟪∇_i f(x), x_i - v⟫ + g_i(x_i) - g_i(v)` over the `i`-th block space.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-273a054ac2f34ac432623113",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_norm_eq_sSup_gap_objective",
+      "kind": "theorem",
+      "line": 153,
+      "original_header": "theorem partial_conditional_gradient_norm_eq_sSup_gap_objective\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) (i : ι) :\n    Sᵇ[g, block_gradient; i](x) =\n      sSup (Set.range (partial_conditional_gradient_gap_objective g block_gradient x i))",
+      "natural_language_context": "The partial conditional-gradient norm is the supremum of the values of the block gap objective\nover all block search points.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-499047ebe3ef6d8f9d00864a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_gap_objective_le_of_subproblem_le",
+      "kind": "lemma",
+      "line": 163,
+      "original_header": "lemma partial_conditional_gradient_gap_objective_le_of_subproblem_le\n    {g : (i : ι) → Ei i → EReal}\n    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    {x : (j : ι) → Ei j} {i : ι} {y z : Ei i}\n    (hzy :\n      partial_conditional_gradient_subproblem g block_gradient x i z ≤\n        partial_conditional_gradient_subproblem g block_gradient x i y) :\n    partial_conditional_gradient_gap_objective g block_gradient x i y ≤\n      partial_conditional_gradient_gap_objective g block_gradient x i z",
+      "natural_language_context": "Helper for Definition 13.17: if one block subproblem value is no larger than another, then\nthe corresponding gap value is no smaller.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6e767d02c76a89a1b422572c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_gap_objective_isGreatest_of_mem_argmin",
+      "kind": "theorem",
+      "line": 182,
+      "original_header": "theorem partial_conditional_gradient_gap_objective_isGreatest_of_mem_argmin\n    {g : (i : ι) → Ei i → EReal}\n    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    {x : (j : ι) → Ei j} {i : ι} {v : Ei i}\n    (hv : v ∈ partial_conditional_gradient_argmin g block_gradient x i) :\n    IsGreatest (Set.range (partial_conditional_gradient_gap_objective g block_gradient x i))\n      (partial_conditional_gradient_gap_objective g block_gradient x i v)",
+      "natural_language_context": "Any minimizer of the `i`-th block linearized subproblem realizes a global maximum of the\ncorresponding block gap objective.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-46f7d82aba7978af4c0b58f7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_norm_eq_of_mem_argmin",
+      "kind": "theorem",
+      "line": 202,
+      "original_header": "theorem partial_conditional_gradient_norm_eq_of_mem_argmin\n    {g : (i : ι) → Ei i → EReal}\n    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    {x : (j : ι) → Ei j} {i : ι} {v : Ei i}\n    (hv : v ∈ partial_conditional_gradient_argmin g block_gradient x i) :\n    Sᵇ[g, block_gradient; i](x) =\n      partial_conditional_gradient_gap_objective g block_gradient x i v",
+      "natural_language_context": "If `v` minimizes the `i`-th block linearized subproblem, then `S_i(x)` is exactly the gap\nvalue at `v`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d8f0be4e108a1f7a2342933f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "block_conditional_gradient_norm",
+      "kind": "def",
+      "line": 220,
+      "original_header": "def block_conditional_gradient_norm\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) : EReal",
+      "natural_language_context": "The total block conditional-gradient norm `S(x)` is the sum of the partial norms `S_i(x)` over\nall blocks.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-47271297fa15543a457dcb42",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "block_conditional_gradient_norm_eq_sum",
+      "kind": "theorem",
+      "line": 234,
+      "original_header": "theorem block_conditional_gradient_norm_eq_sum\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (x : (j : ι) → Ei j) :\n    Sᵇ[g, block_gradient](x) =\n      ∑ i : ι, Sᵇ[g, block_gradient; i](x)",
+      "natural_language_context": "Expanding the total block conditional-gradient norm gives the sum of the partial norms\n`∑ i, S_i(x)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f5276456260c50f4131b435a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "IsPartialConditionalGradientSelection",
+      "kind": "def",
+      "line": 246,
+      "original_header": "def IsPartialConditionalGradientSelection\n    (g : (i : ι) → Ei i → EReal)\n    (block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i)\n    (selection : (i : ι) → ((j : ι) → Ei j) → Ei i) : Prop",
+      "natural_language_context": "A partial conditional-gradient selection chooses, for every block `i` and point `x`, one\nminimizer of the `i`-th block linearized subproblem.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26819aad5d903ee0524e2530",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_17.lean",
+      "chapter": "Chap13",
+      "source_name": "partial_conditional_gradient_norm_eq_of_selection",
+      "kind": "theorem",
+      "line": 257,
+      "original_header": "theorem partial_conditional_gradient_norm_eq_of_selection\n    {g : (i : ι) → Ei i → EReal}\n    {block_gradient : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    {selection : (i : ι) → ((j : ι) → Ei j) → Ei i}\n    (hselection : IsPartialConditionalGradientSelection g block_gradient selection)\n    (x : (j : ι) → Ei j) (i : ι) :\n    Sᵇ[g, block_gradient; i](x) =\n      partial_conditional_gradient_gap_objective g block_gradient x i (selection i x)",
+      "natural_language_context": "A chosen partial conditional-gradient selection realizes each partial norm `S_i(x)` as the gap\nvalue at the selected point `p_i(x)`.",
+      "source_sha256": "ec2f0ad1a8190118a5d7a0e7ae72df9d2a5691ef22d3ac54ad5744627ccd265c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

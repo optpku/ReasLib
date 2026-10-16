@@ -1,0 +1,75 @@
+{
+  "item_key": "F-a3b689cf64bae30354ae1d1f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "projection_mapping",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.projection_mapping",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_projection_mapping_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_projection_mapping_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_of_mem_projection_mapping",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_of_mem_projection_mapping",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_eq_iInf_of_mem_projection_mapping",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.norm_eq_iInf_of_mem_projection_mapping",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_inter_eq_of_projection_mapping_subset",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.projection_mapping_inter_eq_of_projection_mapping_subset",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_nonempty_of_nonempty_isClosed",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.projection_mapping_nonempty_of_nonempty_isClosed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_of_mem_projection_mapping",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.eq_of_mem_projection_mapping",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_subsingleton",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.projection_mapping_subsingleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_extendedIndicator_eq_projection_mapping",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.prox_extendedIndicator_eq_projection_mapping",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "78177218f455abd324154b5115fba53ecd31f8ad2eae821636e3409820c28947",
+  "source_target_sha256": "ef6d12b25632e421552ed4a9e6ba694bc9b752ec6f7280989b4833d08d4110de"
+}

@@ -1,0 +1,297 @@
+{
+  "updated_at": "2026-10-16T22:55:17.258671+00:00",
+  "batch": "full-books-batch-012",
+  "roles": {
+    "a": {
+      "sessions": 37,
+      "completed_sessions": 37,
+      "elapsed_seconds": 5268.002998828888,
+      "tool_seconds": 713.1149959564209,
+      "model_transport_client_wait_seconds": 4554.888002872467,
+      "tool_calls": {
+        "exec_command": 624,
+        "write_stdin": 8,
+        "lean_diagnostic_messages": 3,
+        "lean_file_outline": 1
+      },
+      "tool_symptoms": {
+        "lean_error": 24,
+        "tool_nonzero_exit": 20,
+        "missing_dependency": 12
+      },
+      "review_verdicts": {},
+      "blocking_finding_codes": {},
+      "planner_contract_error_codes": {},
+      "modes": {
+        "implement": {
+          "calls": 37,
+          "elapsed_seconds": 5268.002998828888,
+          "tool_seconds": 713.1149959564209,
+          "verdicts": {}
+        }
+      }
+    },
+    "p": {
+      "sessions": 126,
+      "completed_sessions": 126,
+      "elapsed_seconds": 40819.618000268936,
+      "tool_seconds": 2178.7910001277924,
+      "model_transport_client_wait_seconds": 38640.827000141144,
+      "tool_calls": {
+        "exec_command": 3327,
+        "lean_leansearch": 7,
+        "lean_loogle": 11,
+        "lean_local_search": 6,
+        "lean_diagnostic_messages": 5,
+        "lean_file_outline": 2,
+        "lean_run_code": 4,
+        "lean_leanfinder": 1,
+        "lean_lean_search_local": 1,
+        "get_goal": 2,
+        "write_stdin": 7
+      },
+      "tool_symptoms": {
+        "tool_nonzero_exit": 132,
+        "lean_error": 107,
+        "missing_dependency": 57,
+        "tool_timeout": 1
+      },
+      "review_verdicts": {
+        "PLAN": 38,
+        "REVISE": 13,
+        "BLOCKED": 1,
+        "APPROVED": 69
+      },
+      "blocking_finding_codes": {
+        "namespace": 17,
+        "scope": 1,
+        "import-layer": 4,
+        "module-layout": 2,
+        "integration_quality_gate_failed": 1
+      },
+      "planner_contract_error_codes": {
+        "unclassified_contract_error": 6,
+        "json_object_prefix_required": 9,
+        "library_owner_path_violation": 1,
+        "unknown_schema_fields": 1
+      },
+      "modes": {
+        "initial_plan": {
+          "calls": 71,
+          "elapsed_seconds": 29236.46600008011,
+          "tool_seconds": 1698.562000989914,
+          "verdicts": {
+            "PLAN": 38,
+            "APPROVED": 29
+          }
+        },
+        "post_change_audit": {
+          "calls": 55,
+          "elapsed_seconds": 11583.152000188828,
+          "tool_seconds": 480.2289991378784,
+          "verdicts": {
+            "REVISE": 13,
+            "BLOCKED": 1,
+            "APPROVED": 40
+          }
+        }
+      }
+    }
+  },
+  "agent_p_calls_per_item": {
+    "F-b472df89d83dbd821e94967d": {
+      "initial_plan": 2,
+      "post_change_audit": 7
+    },
+    "F-9694db431a089fefdd0b0e37": {
+      "initial_plan": 4,
+      "post_change_audit": 5
+    },
+    "F-0e7f4d5dba575ba189a18675": {
+      "initial_plan": 2,
+      "post_change_audit": 4
+    },
+    "F-6b40d1990c9e08894a11e3be": {
+      "initial_plan": 1
+    },
+    "F-a3b689cf64bae30354ae1d1f": {
+      "initial_plan": 2,
+      "post_change_audit": 2
+    },
+    "F-3ad5cc2f46466f424c3f338b": {
+      "initial_plan": 1
+    },
+    "F-7c1826957f6e742c5cf1de4c": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-06ea6da8be2b54d009b688c7": {
+      "initial_plan": 2,
+      "post_change_audit": 1
+    },
+    "F-7f6f2c7c48a17f72e28a2433": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-72d72a356523d3eab902d188": {
+      "post_change_audit": 4,
+      "initial_plan": 1
+    },
+    "F-77d2bb62e25c8e6fd0d2073d": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-cc66e96db8d8c9a44235b00e": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-092690d3656508f3e16db4e2": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-23694b2c1e3aa130f37cfec2": {
+      "post_change_audit": 1,
+      "initial_plan": 2
+    },
+    "F-8b390a027cb08c20e2125674": {
+      "post_change_audit": 3,
+      "initial_plan": 1
+    },
+    "F-d110a91a0738e45d50d72bf1": {
+      "initial_plan": 2
+    },
+    "F-f7026cde5a0bc5b6bbce7708": {
+      "initial_plan": 2
+    },
+    "F-6294c0fefce19aa4da75ff05": {
+      "initial_plan": 1
+    },
+    "F-2f69f88493fc53566449df03": {
+      "initial_plan": 3
+    },
+    "F-969255ed5e3f593c0822799e": {
+      "initial_plan": 2
+    },
+    "F-b0ac28a23caccb176c69bb71": {
+      "initial_plan": 1
+    },
+    "F-180e522cef020dfaf6d3577f": {
+      "initial_plan": 1
+    },
+    "F-52cb265a1845b2eb3191a95e": {
+      "initial_plan": 1
+    },
+    "F-10c745ce404bdfdfbcd63707": {
+      "initial_plan": 1
+    },
+    "F-9fe0aaee86c8cf614fba1fce": {
+      "initial_plan": 3,
+      "post_change_audit": 2
+    },
+    "F-dab23e910118e3256f0c3c08": {
+      "initial_plan": 2
+    },
+    "F-2dd172149525957c44e219d8": {
+      "initial_plan": 3
+    },
+    "F-81fa9a00df121060c6ddbfae": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-1d7319529bc86e3883e095f7": {
+      "initial_plan": 1,
+      "post_change_audit": 2
+    },
+    "F-af4679ebcb5ca6b88d828327": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-8d50a7eace66909f721e3b94": {
+      "initial_plan": 1
+    },
+    "F-1a555e80aae544a7d6e8158f": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-a5d6b611a5471bc518796ac9": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-79d6482732430e52a166e44e": {
+      "post_change_audit": 2,
+      "initial_plan": 3
+    },
+    "F-80aa4bd57f57520bbf9dc5c8": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-48391e28826c4106faa34725": {
+      "initial_plan": 2
+    },
+    "F-9ba1eca1f0fa834b393776ce": {
+      "initial_plan": 1
+    },
+    "F-68d847f4808a2d4c444ccf4d": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-3755fe2d0a12ebb4b485852a": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-0ef426f6c7f2b79d9196b4c2": {
+      "initial_plan": 1
+    },
+    "F-da0b5f3814b11abd5c19757e": {
+      "initial_plan": 1
+    },
+    "F-d0e3abfa370bd17508bc52fb": {
+      "initial_plan": 1
+    },
+    "F-c2a38d4969ca292347d756e9": {
+      "post_change_audit": 2,
+      "initial_plan": 2
+    },
+    "F-43e1c7fff3ce0309f363c864": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-39dc2bdea3d5461d25ae1f5f": {
+      "post_change_audit": 3,
+      "initial_plan": 2
+    },
+    "F-52711d0e91f05c43115e124f": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-b68f2a7c574a3f7746943927": {
+      "initial_plan": 1
+    },
+    "F-1fa82c78718ed3533d6bb30c": {
+      "initial_plan": 1
+    }
+  },
+  "repeated_initial_plan_calls": 23,
+  "repeated_post_change_audit_calls": 28,
+  "accepted_native_metrics": {
+    "accepted_items": 48,
+    "provider_retries": 0,
+    "infrastructure_retries": 0,
+    "compile_gate_seconds": 455.4920654129237,
+    "lock_wait_seconds": 0.1889292187988758,
+    "role_seconds": {
+      "P": 34336.788200066425,
+      "A": 4762.112887916155,
+      "B": 0
+    },
+    "scope": "Accepted results only; does not count historical failed attempts as accepted."
+  },
+  "measurement": "Union of tool call-to-output intervals through the last recorded event; remainder includes model, network and client overhead, not pure reasoning. Unlogged live tails are excluded. Review codes are reviewer claims, not independently proven defects. Parallel worker seconds are not wall-clock seconds.",
+  "agent_p_native_time_attribution": {
+    "native_role_seconds": 34336.788200066425,
+    "recorded_model_transport_client_wait_seconds": 38640.827000141144,
+    "recorded_tool_seconds": 2178.7910001277924,
+    "unattributed_startup_shutdown_or_unmatched_seconds": 0,
+    "scope": "Native accepted-role total versus recorded sessions; overlap from historical failed attempts may prevent a complete partition."
+  }
+}

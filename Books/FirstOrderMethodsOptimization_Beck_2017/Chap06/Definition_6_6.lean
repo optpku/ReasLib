@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.NNReal.Basic
+import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Topology.Order.Basic
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Topology.Constructions
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 

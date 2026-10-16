@@ -1,0 +1,226 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+  "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+  "units": [
+    {
+      "item_key": "C-11dcb4e929c1d7a0ef4b19ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "realEpigraph_eq_toRealEpigraphOnEffectiveDomain",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "private theorem realEpigraph_eq_toRealEpigraphOnEffectiveDomain\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :\n    {p : E × ℝ | f p.1 ≤ (p.2 : EReal)} =\n      {p : E × ℝ | p.1 ∈ effective_domain f ∧ (f p.1).toReal ≤ p.2}",
+      "natural_language_context": "Helper for Definition 2.7: under domainwise exclusion of `⊥`, the real epigraph\n`{(x, r) | f x ≤ r}` agrees with the epigraph of the finite-valued restriction\n`x ↦ (f x).toReal` on `effective_domain f`.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-6bc09babb71d342da30df44e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "weightedValue_eq_coe_toRealCombo",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "private theorem weightedValue_eq_coe_toRealCombo\n    {x y : E} (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f)\n    (h_ne_bot : ∀ z ∈ effective_domain f, f z ≠ ⊥) {t : ℝ} :\n    (t : EReal) * f x + (1 - t : EReal) * f y =\n      ((t * (f x).toReal + (1 - t) * (f y).toReal : ℝ) : EReal)",
+      "natural_language_context": "Helper for Definition 2.7: on the effective domain, the weighted extended-real value is the\ncoercion of the corresponding weighted real combination of `toReal` values.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-21d4a933bfcccacaefb8b89f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "isConvexFunction_iff_convexOnToRealOfProper",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "private theorem isConvexFunction_iff_convexOnToRealOfProper\n    [IsProperExtendedRealFunction f] :\n    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)",
+      "natural_language_context": "Helper for Definition 2.7: properness lets the `toReal` convexity bridge be used before the\npublic companion theorem is introduced below.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-0ae33b3e5579ebd46f5d06bc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "is_convex_function_iff_segment_ineq",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "theorem is_convex_function_iff_segment_ineq [IsProperExtendedRealFunction f] :\n    is_convex_function f ↔\n      ∀ x ∈ effective_domain f, ∀ y ∈ effective_domain f, ∀ {t : ℝ},\n        t ∈ Set.Icc (0 : ℝ) 1 →\n        f (t • x + (1 - t) • y) ≤ (t : EReal) * f x + (1 - t : EReal) * f y",
+      "natural_language_context": "Definition 2.7: for a proper extended-real-valued function, convexity is equivalent to the\ntwo-point Jensen inequality along every segment between points of `effective_domain f` with weight\nin `[0, 1]`.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-33883242fadb0f60c36f82f9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "is_convex_function.segment_ineq",
+      "kind": "theorem",
+      "line": 176,
+      "original_header": "theorem segment_ineq [IsProperExtendedRealFunction f] (hf : is_convex_function f)\n    {x y : E} (hx : x ∈ effective_domain f) (hy : y ∈ effective_domain f)\n    {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :\n    f (t • x + (1 - t) • y) ≤ (t : EReal) * f x + (1 - t : EReal) * f y",
+      "natural_language_context": "Callable companion to `is_convex_function_iff_segment_ineq`: a proper convex\nextended-real-valued function satisfies the textbook two-point Jensen inequality on its effective\ndomain.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-8e8c080273233e608c47f5c2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "is_convex_function_iff_convexOn_toReal",
+      "kind": "theorem",
+      "line": 191,
+      "original_header": "theorem is_convex_function_iff_convexOn_toReal\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :\n    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)",
+      "natural_language_context": "Companion bridge: if an extended-real-valued function never takes the value `-∞` on its\neffective domain, then the source Jensen formulation is equivalent to convexity of the finite-valued\nrestriction `x ↦ (f x).toReal` on that domain.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-45d766b338d490c7201b909a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "is_convex_function_iff_convexOn_toReal_of_proper",
+      "kind": "theorem",
+      "line": 200,
+      "original_header": "theorem is_convex_function_iff_convexOn_toReal_of_proper (f : E → EReal)\n    [IsProperExtendedRealFunction f] :\n    is_convex_function f ↔ ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)",
+      "natural_language_context": "For a proper extended-real-valued function, the `toReal` bridge needs no extra `-∞`\nhypothesis: properness already rules out `⊥` everywhere.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-974a7d7d9b2413fde565db0a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "convexOn_toReal_of_is_convex_function",
+      "kind": "theorem",
+      "line": 209,
+      "original_header": "theorem convexOn_toReal_of_is_convex_function (hf : is_convex_function f)\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :\n    ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)",
+      "natural_language_context": "If a convex extended-real-valued function never takes the value `-∞` on its effective domain,\nthen its finite-valued restriction is convex on that domain.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-3090a2561c1ede20a5eacbac",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "convexOn_toReal_of_is_convex_function_of_proper",
+      "kind": "theorem",
+      "line": 217,
+      "original_header": "theorem convexOn_toReal_of_is_convex_function_of_proper (f : E → EReal)\n    [IsProperExtendedRealFunction f] (hf : is_convex_function f) :\n    ConvexOn ℝ (effective_domain f) (fun x ↦ (f x).toReal)",
+      "natural_language_context": "If a proper extended-real-valued function is convex, then its finite-valued restriction is\nconvex on its effective domain.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-1024e53b7acdbc3847830b29",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "effective_domain_convex_of_is_convex_function",
+      "kind": "theorem",
+      "line": 226,
+      "original_header": "theorem effective_domain_convex_of_is_convex_function (hf : is_convex_function f) :\n    Convex ℝ (effective_domain f)",
+      "natural_language_context": "If an extended-real-valued function is convex, then its effective domain is a convex set.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    },
+    {
+      "item_key": "C-9c859e27bb32e367de6ce6e2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "combo_mem_effective_domain_of_is_convex_function",
+      "kind": "theorem",
+      "line": 251,
+      "original_header": "theorem combo_mem_effective_domain_of_is_convex_function (hf : is_convex_function f)\n    {x y : E} (hx : x ∈ effective_domain f)\n    (hy : y ∈ effective_domain f) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :\n    t • x + (1 - t) • y ∈ effective_domain f",
+      "natural_language_context": "If an extended-real-valued function is convex and finite at two points of its effective\ndomain, then it is also finite at every convex combination of those points with weight in `[0,\n1]`.",
+      "source_sha256": "afc80d3e93f7d3f39875274a41abee53e2101a00a79143e1e8fb281e024704b6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6"
+      ]
+    }
+  ]
+}

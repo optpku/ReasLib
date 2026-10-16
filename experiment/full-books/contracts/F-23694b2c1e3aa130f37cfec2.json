@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean",
+  "source_sha256": "b634bc058ea4284613c9c220999933e18bc3a4fdbde390d6b69e8420fd3e45cf",
+  "units": [
+    {
+      "item_key": "C-546303c7b80a67dc729513e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_primal_optimal_value",
+      "kind": "def",
+      "line": 35,
+      "original_header": "noncomputable def dual_based_proximal_gradient_primal_optimal_value\n    (f : E → EReal) (g : Y → EReal) (A : E → Y) : EReal",
+      "natural_language_context": "The optimal value `f_opt` of the dual-based primal model is the infimum of the range of the\nprimal objective `x ↦ f x + g (A x)`.",
+      "source_sha256": "b634bc058ea4284613c9c220999933e18bc3a4fdbde390d6b69e8420fd3e45cf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-936fe34ed2f27d4c971ffe62",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_primal_optimal_value_eq_sInf",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_primal_optimal_value_eq_sInf\n    (f : E → EReal) (g : Y → EReal) (A : E → Y) :\n    dual_based_proximal_gradient_primal_optimal_value f g A =\n      sInf (range (composite_model_objective f (g ∘ A)))",
+      "natural_language_context": "Expanding the primal optimal value gives the infimum of the attained objective values.",
+      "source_sha256": "b634bc058ea4284613c9c220999933e18bc3a4fdbde390d6b69e8420fd3e45cf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

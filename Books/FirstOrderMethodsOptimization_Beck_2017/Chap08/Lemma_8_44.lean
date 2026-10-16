@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.NNReal.Defs
+import Mathlib.Order.Filter.Extr
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Tactic.Linarith
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
 
 -- Declarations for this item will be appended below by the statement pipeline.

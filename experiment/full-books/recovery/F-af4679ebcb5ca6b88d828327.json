@@ -1,0 +1,53 @@
+{
+  "item_key": "F-af4679ebcb5ca6b88d828327",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "Matrix.IsSpectralFunction",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "Matrix.isSpectralFunction_iff_exists_associatedFunction",
+      "certificate": "Matrix.recovered_1",
+      "public_reference": "_root_.Matrix.isSpectralFunction_iff_exists_associatedFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.matrix_const_zero_isProperExtendedRealFunction",
+      "certificate": "Matrix.recovered_2",
+      "public_reference": "_root_.Matrix.matrix_const_zero_isProperExtendedRealFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.singular_coordinate_const_zero_isProperExtendedRealFunction",
+      "certificate": "Matrix.recovered_3",
+      "public_reference": "_root_.Matrix.singular_coordinate_const_zero_isProperExtendedRealFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Matrix.matrix_const_zero_factorization_through_singular_value_function",
+      "certificate": "Matrix.recovered_4",
+      "public_reference": "_root_.Matrix.matrix_const_zero_factorization_through_singular_value_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b0e83fd95e83c79275675537de7eaec24fee7f8fdb75f724d5bc6b007478745e",
+  "source_target_sha256": "6af1ab56b8ff2852427fd8153bf88eed57cdcff6e92dab86ccd97ec87056df2c"
+}

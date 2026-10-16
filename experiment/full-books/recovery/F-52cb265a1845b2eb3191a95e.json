@@ -1,0 +1,93 @@
+{
+  "item_key": "F-52cb265a1845b2eb3191a95e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isGreatest_supportFunctionImage_zero_of_memPolarCone",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3.0.isGreatest_supportFunctionImage_zero_of_memPolarCone\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_pos_eval_of_not_memPolarCone",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3.0.exists_pos_eval_of_not_memPolarCone\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "supportFunction_eq_top_of_exists_pos_eval",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3.0.supportFunction_eq_top_of_exists_pos_eval\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_eq_indicatorFunction_polarCone",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.support_function_eq_indicatorFunction_polarCone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_of_mem_polar_cone",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.support_function_of_mem_polar_cone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_of_not_mem_polar_cone",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.support_function_of_not_mem_polar_cone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PointedCone.isCone",
+      "certificate": "PointedCone.recovered_6",
+      "public_reference": "_root_.PointedCone.isCone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PointedCone.polarCone",
+      "certificate": "PointedCone.recovered_7",
+      "public_reference": "_root_.PointedCone.polarCone",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "PointedCone.mem_polarCone",
+      "certificate": "PointedCone.recovered_8",
+      "public_reference": "_root_.PointedCone.mem_polarCone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PointedCone.support_function_eq_indicatorFunction_polarCone",
+      "certificate": "PointedCone.recovered_9",
+      "public_reference": "_root_.PointedCone.support_function_eq_indicatorFunction_polarCone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PointedCone.support_function_of_mem_polar_cone",
+      "certificate": "PointedCone.recovered_10",
+      "public_reference": "_root_.PointedCone.support_function_of_mem_polar_cone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PointedCone.support_function_of_not_mem_polar_cone",
+      "certificate": "PointedCone.recovered_11",
+      "public_reference": "_root_.PointedCone.support_function_of_not_mem_polar_cone",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "be6e2741eadaa202a5f204d46648047796a6a42028c21b5aea37bd0e31b405d4",
+  "source_target_sha256": "52464526100e2dc306a3fa5ada23e26f4decf936911e321f8dc4579740ed2e83"
+}

@@ -1,0 +1,75 @@
+{
+  "item_key": "F-180e522cef020dfaf6d3577f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_18.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "existsNonnegativeEffectiveDomainPoint",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.existsNonnegativeEffectiveDomainPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalarProx_nonneg",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.scalarProx_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalarObjective_le_radialObjective",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.scalarObjective_le_radialObjective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximalObjective_radialLift_eq_scalar",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.proximalObjective_radialLift_eq_scalar",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_composition_eq_piecewise",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.prox_norm_composition_eq_piecewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_composition_at_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.prox_norm_composition_at_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_norm_composition_at_zero_iff",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.mem_prox_norm_composition_at_zero_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_composition_of_ne_zero",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.prox_norm_composition_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_norm_composition_of_ne_zero_iff",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.mem_prox_norm_composition_of_ne_zero_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "aa305bce95521830f6711d8ef90415e5bfc7ecccd0b9a10e5a7834cccd0426d6",
+  "source_target_sha256": "0d250a4d861e4f039c4165eb1af600c8a06e45b0e30783db88616836e4231db3"
+}

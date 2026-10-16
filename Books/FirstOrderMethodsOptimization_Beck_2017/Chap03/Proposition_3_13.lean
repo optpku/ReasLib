@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Gradient.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 

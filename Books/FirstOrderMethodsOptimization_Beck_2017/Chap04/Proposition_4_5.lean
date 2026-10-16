@@ -87,7 +87,7 @@ lemma euclideanDistancePotential_smul_le_of_strictUpperBound
 /-- Proposition 4.5: for a nonempty closed convex set `C` in a Euclidean space, the conjugate of
 `x ↦ 1/2 ‖x‖² - 1/2 d(x, C)²`, expressed through the Chapter 2 owner
 `euclidean_distance_potential`, is `y ↦ 1/2 ‖y‖² + (δ_ C) y`. -/
-theorem conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedIndicator
+theorem conjugate_euclideanDistancePotential_eq
     (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) :
     ((fun x ↦ (euclidean_distance_potential C x : EReal))∗) =
       fun y ↦ (((1 / 2 : ℝ) * ‖y‖ ^ 2 : ℝ) : EReal) + (δ_ C) y := by
@@ -171,13 +171,13 @@ theorem conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedI
       (le_trans hwitness (le_sSup ⟨(n : ℝ) • u, rfl⟩))
 
 /-- Pointwise form of Proposition 4.5 on the Chapter 4 primal conjugate owner `f∗`. -/
-theorem conjugate_function_quadratic_distance_apply_eq_half_squared_norm_add_extendedIndicator
+theorem conjugate_euclideanDistancePotential_apply
     (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
     (y : E) :
     ((fun x ↦ (euclidean_distance_potential C x : EReal))∗) y =
       (((1 / 2 : ℝ) * ‖y‖ ^ 2 : ℝ) : EReal) + (δ_ C) y := by
   simpa using congrArg (fun f : E → EReal ↦ f y)
-    (conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedIndicator
+    (conjugate_euclideanDistancePotential_eq
       C hC_nonempty hC_closed hC_convex)
 
 end

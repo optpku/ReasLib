@@ -1,0 +1,87 @@
+{
+  "item_key": "F-da0b5f3814b11abd5c19757e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "realEpigraph_eq_toRealEpigraphOnEffectiveDomain",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7.0.realEpigraph_eq_toRealEpigraphOnEffectiveDomain\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weightedValue_eq_coe_toRealCombo",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7.0.weightedValue_eq_coe_toRealCombo\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isConvexFunction_iff_convexOnToRealOfProper",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7.0.isConvexFunction_iff_convexOnToRealOfProper\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_convex_function_iff_segment_ineq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_convex_function_iff_segment_ineq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_convex_function.segment_ineq",
+      "certificate": "is_convex_function.recovered_4",
+      "public_reference": "_root_.is_convex_function.segment_ineq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_convex_function_iff_convexOn_toReal",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.is_convex_function_iff_convexOn_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_convex_function_iff_convexOn_toReal_of_proper",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.is_convex_function_iff_convexOn_toReal_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_toReal_of_is_convex_function",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.convexOn_toReal_of_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_toReal_of_is_convex_function_of_proper",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.convexOn_toReal_of_is_convex_function_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "effective_domain_convex_of_is_convex_function",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.effective_domain_convex_of_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "combo_mem_effective_domain_of_is_convex_function",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.combo_mem_effective_domain_of_is_convex_function",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "79f7125d73c0e9d081b6f5aca7e110abfcc17a14620f75a9788c2c756e4e6e8f",
+  "source_target_sha256": "7fdba7d6d1758ef7f649ac06692e3db8aa46b8f59d4b0902540c26cefa98d3a3"
+}

@@ -1,0 +1,75 @@
+{
+  "item_key": "F-a5d6b611a5471bc518796ac9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "affine_correction_apply",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.affine_correction_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "adjoint_correction_norm_sq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.adjoint_correction_norm_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affine_fiber_norm_sq_split",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.affine_fiber_norm_sq_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_quadratic_on_affine_correction",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.scaled_quadratic_on_affine_correction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_objective_on_correction",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.scaled_objective_on_correction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_objective_le_along_fiber",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.scaled_objective_le_along_fiber",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pullback_minimizer_maps_to_scaled_minimizer",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.pullback_minimizer_maps_to_scaled_minimizer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pullback_minimizer_eq_affine_correction",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.pullback_minimizer_eq_affine_correction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_mapping_precompose_continuousAffineMap",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.proximal_mapping_precompose_continuousAffineMap",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a46772bd5dacb661bd91d712a1094d3d0b54714e1c182680ae3dd47d4d7f5e3f",
+  "source_target_sha256": "9f8229b30f20efb2ebe4187d101b8bfe4512320123dd1c9647b632b6d81c6e3c"
+}

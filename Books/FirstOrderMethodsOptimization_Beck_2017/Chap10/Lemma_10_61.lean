@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Analysis.Normed.Group.Real
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

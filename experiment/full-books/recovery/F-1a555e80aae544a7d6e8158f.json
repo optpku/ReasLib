@@ -1,0 +1,45 @@
+{
+  "item_key": "F-1a555e80aae544a7d6e8158f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "constraint_eq_zero_mem_dual_projected_subgradient_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.constraint_eq_zero_mem_dual_projected_subgradient_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_lagrangian_le_objective_of_feasible",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.dual_projected_subgradient_lagrangian_le_objective_of_feasible",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a450b442be44ad4168965f6becc69a2bf89f635124b92123f20417622dd0fc63",
+  "source_target_sha256": "f0f28dfaeb6a7f1436fd0baa4ad77921fc963125ac686106638a2e0321399cd2"
+}

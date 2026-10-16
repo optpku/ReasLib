@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+  "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+  "units": [
+    {
+      "item_key": "C-5169780e16947f9f1562bb14",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_subproblem",
+      "kind": "abbrev",
+      "line": 34,
+      "original_header": "abbrev generalized_conditional_gradient_subproblem\n    (f : E → ℝ) (g : E → EReal) (x : E) : E → EReal",
+      "natural_language_context": "The generalized conditional-gradient linearized subproblem at `x`, namely the objective\n`p ↦ ⟪p, ∇ f(x)⟫ + g(p)`. This is the Chapter 10 composite objective specialized to the affine\nlinearization term `p ↦ ⟪p, ∇ f(x)⟫`.",
+      "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-353ce5a391b98ddcd1a8ee1f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_subproblem_apply",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "@[simp] theorem generalized_conditional_gradient_subproblem_apply\n    (f : E → ℝ) (g : E → EReal) (x p : E) :\n    generalized_conditional_gradient_subproblem f g x p =\n      ((inner ℝ p (∇ f x) : ℝ) : EReal) + g p",
+      "natural_language_context": "Evaluating the generalized conditional-gradient subproblem at `p` gives\n`⟪p, ∇ f(x)⟫ + g(p)`.",
+      "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2a03560f3d2739953525ff6a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_argmin",
+      "kind": "abbrev",
+      "line": 51,
+      "original_header": "abbrev generalized_conditional_gradient_argmin\n    (f : E → ℝ) (g : E → EReal) (x : E) : Set E",
+      "natural_language_context": "Definition 13.4: the chapter notation `p(x) ∈ arg min_p {⟪p, ∇ f(x)⟫ + g(p)}` is formalized\nas the Chapter 8 unconstrained solution set of the generalized conditional-gradient linearized\nsubproblem at `x`, without choosing a canonical minimizer.",
+      "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2693a9e68540cf27dc89aafb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_argmin_def",
+      "kind": "theorem",
+      "line": 59,
+      "original_header": "theorem generalized_conditional_gradient_argmin_def\n    (f : E → ℝ) (g : E → EReal) (x : E) :\n    generalized_conditional_gradient_argmin f g x =\n      unconstrained_problem_solutions (generalized_conditional_gradient_subproblem f g x)",
+      "natural_language_context": "The Chapter 13 argmin set is exactly the Chapter 8 unconstrained solution set of the\ngeneralized conditional-gradient linearized subproblem.",
+      "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-39c3ccedf3283b09c465f61d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_4.lean",
+      "chapter": "Chap13",
+      "source_name": "mem_generalized_conditional_gradient_argmin_iff",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "@[simp] theorem mem_generalized_conditional_gradient_argmin_iff\n    {f : E → ℝ} {g : E → EReal} {x p : E} :\n    p ∈ generalized_conditional_gradient_argmin f g x ↔\n      IsMinOn (generalized_conditional_gradient_subproblem f g x) Set.univ p",
+      "natural_language_context": "A point `p` belongs to `generalized_conditional_gradient_argmin f g x` exactly when it\nglobally minimizes the objective `q ↦ ⟪q, ∇ f(x)⟫ + g(q)`.",
+      "source_sha256": "c4f8627e41bc7e7eb3d644267ddc95eed94f9b1e314b2fd57027a4d62cbc7070",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

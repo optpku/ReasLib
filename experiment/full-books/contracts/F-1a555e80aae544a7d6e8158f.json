@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+  "source_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+  "units": [
+    {
+      "item_key": "C-76689806820214dda6e2f79e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+      "chapter": "Chap08",
+      "source_name": "constraint_eq_zero_mem_dual_projected_subgradient_feasible_set",
+      "kind": "lemma",
+      "line": 30,
+      "original_header": "lemma constraint_eq_zero_mem_dual_projected_subgradient_feasible_set\n    {X : Set E} {g : Fin m → E → ℝ} {xBar : E}\n    (hxBar : xBar ∈ X) (hzero : ∀ i : Fin m, g i xBar = 0) :\n    xBar ∈ dual_projected_subgradient_feasible_set X g",
+      "natural_language_context": "Helper for Lemma 8.44: if `xBar ∈ X` and every constraint value at `xBar` is zero, then\n`xBar` belongs to the primal feasible set.",
+      "source_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85631e8f0ae648fc6409f98c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+      "chapter": "Chap08",
+      "source_name": "dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "lemma dual_projected_subgradient_lagrangian_eq_objective_of_constraint_eq_zero\n    {f : E → ℝ} {g : Fin m → E → ℝ} {lamBar : Fin m → NNReal} {xBar : E}\n    (hzero : ∀ i : Fin m, g i xBar = 0) :\n    dual_projected_subgradient_lagrangian f g lamBar xBar = f xBar",
+      "natural_language_context": "Helper for Lemma 8.44: the Lagrangian value at a point with vanishing constraints equals the\nobjective value at that point.",
+      "source_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f558f0b0d6b268dea4755b7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+      "chapter": "Chap08",
+      "source_name": "dual_projected_subgradient_lagrangian_le_objective_of_feasible",
+      "kind": "lemma",
+      "line": 53,
+      "original_header": "lemma dual_projected_subgradient_lagrangian_le_objective_of_feasible\n    {X : Set E} {f : E → ℝ} {g : Fin m → E → ℝ} {lamBar : Fin m → NNReal} {x : E}\n    (hx : x ∈ dual_projected_subgradient_feasible_set X g) :\n    dual_projected_subgradient_lagrangian f g lamBar x ≤ f x",
+      "natural_language_context": "Helper for Lemma 8.44: every feasible point has Lagrangian value at most its objective value,\nbecause the multiplier vector is nonnegative and the constraint values are nonpositive.",
+      "source_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2a97fa39f9fcde7b8dd83e27",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+      "chapter": "Chap08",
+      "source_name": "primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "theorem primal_optimality_of_lagrangian_isMinOn_of_constraint_eq_zero\n    {X : Set E} {f : E → ℝ} {g : Fin m → E → ℝ} {lamBar : Fin m → NNReal} {xBar : E}\n    (hxBar : xBar ∈ X)\n    (hmin : IsMinOn (dual_projected_subgradient_lagrangian f g lamBar) X xBar)\n    (hzero : ∀ i : Fin m, g i xBar = 0) :\n    xBar ∈ dual_projected_subgradient_feasible_set X g ∧\n      IsMinOn f (dual_projected_subgradient_feasible_set X g) xBar",
+      "natural_language_context": "Lemma 8.44: if `xBar` minimizes the Lagrangian `f(x) + λ̄ᵀ g(x)` over `X` for some\nnonnegative multiplier vector `λ̄` and satisfies `g(xBar) = 0`, then `xBar` is feasible for the\nprimal problem and minimizes `f` on the feasible set `{x ∈ X | g_i(x) ≤ 0}`.",
+      "source_sha256": "74724a780e06d4dae000d3e762fafb0404eb4ab4533d7ad3641e001a58b60e7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41",
+        "Mathlib"
+      ]
+    }
+  ]
+}

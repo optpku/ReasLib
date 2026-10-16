@@ -1,0 +1,186 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+  "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+  "units": [
+    {
+      "item_key": "C-9bc30b07cf435dd75598a4e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hinge_loss",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def hinge_loss : ℝ → EReal",
+      "natural_language_context": "The hinge-loss example `x ↦ max (1 - x, 0)`, viewed as an `EReal`-valued function.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-2f0ed946d6b8d709bb72fb4f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hinge_loss_apply",
+      "kind": "theorem",
+      "line": 24,
+      "original_header": "@[simp] theorem hinge_loss_apply (x : ℝ) :\n    hinge_loss x = (max (1 - x) 0 : EReal)",
+      "natural_language_context": "Evaluating `hinge_loss` at `x` returns `max (1 - x, 0)` as an extended real number.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-0e8896631cdd0cec9a1bec96",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hingeLossFenchelIntegrand_eq_of_le_one",
+      "kind": "lemma",
+      "line": 30,
+      "original_header": "lemma hingeLossFenchelIntegrand_eq_of_le_one {x y : ℝ} (hx : x ≤ 1) :\n    ((toDualMap ℝ ℝ y x : EReal) - hinge_loss x) = ((((1 + y) * x - 1 : ℝ)) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.9: on the region `x ≤ 1`, the Fenchel integrand for `hinge_loss`\nreduces to the affine function `((1 + y) * x - 1)`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-e294cb7838c20f10f617fb79",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hingeLossFenchelIntegrand_eq_of_one_le",
+      "kind": "lemma",
+      "line": 42,
+      "original_header": "lemma hingeLossFenchelIntegrand_eq_of_one_le {x y : ℝ} (hx : 1 ≤ x) :\n    ((toDualMap ℝ ℝ y x : EReal) - hinge_loss x) = (((x * y : ℝ)) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.9: on the region `1 ≤ x`, the Fenchel integrand for `hinge_loss`\nreduces to the affine function `x * y`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-8e6cfdf322b40596e66d0b84",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hingeLossConjugate_eq_of_mem_Icc",
+      "kind": "lemma",
+      "line": 53,
+      "original_header": "lemma hingeLossConjugate_eq_of_mem_Icc {y : ℝ} (hy : y ∈ Set.Icc (-1 : ℝ) 0) :\n    (hinge_loss∗) y = (y : EReal)",
+      "natural_language_context": "Helper for Proposition 4.9: if `y ∈ [-1, 0]`, then the conjugate of `hinge_loss` is finite\nand equals `y`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-2be0f3bcc90b6ea8455b754f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hingeLossConjugate_eq_top_of_pos",
+      "kind": "lemma",
+      "line": 80,
+      "original_header": "lemma hingeLossConjugate_eq_top_of_pos {y : ℝ} (hy : 0 < y) :\n    (hinge_loss∗) y = ⊤",
+      "natural_language_context": "Helper for Proposition 4.9: if `0 < y`, then the conjugate of `hinge_loss` is `⊤`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-c8572ce65690237d1662c32e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hingeLossConjugate_eq_top_of_lt_negOne",
+      "kind": "lemma",
+      "line": 106,
+      "original_header": "lemma hingeLossConjugate_eq_top_of_lt_negOne {y : ℝ} (hy : y < -1) :\n    (hinge_loss∗) y = ⊤",
+      "natural_language_context": "Helper for Proposition 4.9: if `y < -1`, then the conjugate of `hinge_loss` is `⊤`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-7b2c9fda7f1f849ec5dc44a9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hinge_loss_conjugate_eq",
+      "kind": "theorem",
+      "line": 144,
+      "original_header": "theorem hinge_loss_conjugate_eq (y : ℝ) :\n    (hinge_loss∗) y = (y : EReal) + (δ_ (Set.Icc (-1 : ℝ) 0)) y",
+      "natural_language_context": "Proposition 4.9: the convex conjugate `hinge_loss∗` of the hinge loss\n`x ↦ max (1 - x, 0)` is the affine function `y` plus the indicator\n`δ_ (Set.Icc (-1) 0)`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-47fe8996479696d20c94bee9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_9.lean",
+      "chapter": "Chap04",
+      "source_name": "hinge_loss_conjugate_eq_dual",
+      "kind": "theorem",
+      "line": 168,
+      "original_header": "theorem hinge_loss_conjugate_eq_dual (y : ℝ) :\n    conjugate_function hinge_loss (toDualMap ℝ ℝ y) =\n      (y : EReal) + (δ_ (Set.Icc (-1 : ℝ) 0)) y",
+      "natural_language_context": "Companion bridge: the dual-space Chapter 4 owner `conjugate_function hinge_loss`,\nspecialized along `toDualMap ℝ ℝ`, agrees with the primal-space formula from\n`hinge_loss_conjugate_eq`.",
+      "source_sha256": "ab965e4273ee24e3761ae9dafb881e8c54428a0babe0b2b03691b2082041c6a4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

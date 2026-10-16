@@ -1,0 +1,270 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+  "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+  "units": [
+    {
+      "item_key": "C-d04a660461f0a1d7fa673ab1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "hardThresholdPenalty",
+      "kind": "def",
+      "line": 21,
+      "original_header": "noncomputable def hardThresholdPenalty (lam : ℝ) : ℝ → EReal",
+      "natural_language_context": "The shifted scalar penalty `J`, written directly in the `EReal` codomain used by `prox`,\nas the weighted nonzero indicator shifted by the constant `λ`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d5d94ed0f4b3528a0e9e533e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "hardThresholdPenalty_apply",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem hardThresholdPenalty_apply (lam t : ℝ) :\n    hardThresholdPenalty lam t = (lam * l0Indicator t - lam : EReal)",
+      "natural_language_context": "Evaluating `hardThresholdPenalty` expands to the shifted weighted scalar `ℓ₀` penalty.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-49de9e43059606e92e20b05e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "hardThresholdPenalty_zero",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "@[simp] theorem hardThresholdPenalty_zero (lam : ℝ) :\n    hardThresholdPenalty lam 0 = (-lam : EReal)",
+      "natural_language_context": "At the origin, `hardThresholdPenalty` equals the negative shift `-λ`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-adfe0419e79b30bf6cafa255",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "hardThresholdPenalty_of_ne_zero",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "@[simp] theorem hardThresholdPenalty_of_ne_zero (lam : ℝ) {t : ℝ} (ht : t ≠ 0) :\n    hardThresholdPenalty lam t = 0",
+      "natural_language_context": "Away from the origin, `hardThresholdPenalty` vanishes.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-16954553a87e2fea6e8ee565",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_mul_l0Indicator_eq_hardThresholdPenalty",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem prox_mul_l0Indicator_eq_hardThresholdPenalty (lam : ℝ) :\n    prox[fun t : ℝ ↦ (lam * l0Indicator t : EReal)] =\n      prox[hardThresholdPenalty lam]",
+      "natural_language_context": "The weighted scalar `ℓ₀` penalty `t ↦ λ l₀(t)` and the shifted penalty `J` from Example 6.10\nhave the same proximal mapping, because they differ only by the additive constant `λ`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a79437f8633ac9cca67ab300",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "proximal_objective_hardThresholdPenalty_at_zero",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "private theorem proximal_objective_hardThresholdPenalty_at_zero (lam s : ℝ) :\n    proximal_objective (hardThresholdPenalty lam) s 0 =\n      (((1 / 2 : ℝ) * s ^ (2 : ℕ) - lam : ℝ) : EReal)",
+      "natural_language_context": "Helper for Example 6.10: at the exceptional candidate `t = 0`, the proximal objective of the\nshifted `ℓ₀` penalty is the scalar value `s² / 2 - λ`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8437979a9b046fc096c9d5cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "proximal_objective_hardThresholdPenalty_at_self_of_ne_zero",
+      "kind": "theorem",
+      "line": 67,
+      "original_header": "private theorem proximal_objective_hardThresholdPenalty_at_self_of_ne_zero\n    (lam s : ℝ) (hs : s ≠ 0) :\n    proximal_objective (hardThresholdPenalty lam) s s = 0",
+      "natural_language_context": "Helper for Example 6.10: at the nonzero candidate `t = s`, the quadratic remainder vanishes,\nso the proximal objective is `0`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a2cbeb31c34fdbdafd49b495",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "proximal_objective_hardThresholdPenalty_of_ne_zero",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "private theorem proximal_objective_hardThresholdPenalty_of_ne_zero\n    (lam s t : ℝ) (ht : t ≠ 0) :\n    proximal_objective (hardThresholdPenalty lam) s t =\n      ((((1 / 2 : ℝ) * ‖t - s‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Example 6.10: every nonzero candidate lies on the purely quadratic branch of the\nproximal objective for the shifted `ℓ₀` penalty.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b84b3de1a8f347ff0ba51f87",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "zero_candidate_objective_neg",
+      "kind": "theorem",
+      "line": 86,
+      "original_header": "private theorem zero_candidate_objective_neg\n    (lam s : ℝ) (hlam : 0 ≤ lam) (hs : |s| < Real.sqrt (2 * lam)) :\n    (1 / 2 : ℝ) * s ^ (2 : ℕ) - lam < 0",
+      "natural_language_context": "Helper for Example 6.10: below the threshold `√(2 λ)`, the exceptional value\n`s² / 2 - λ` is strictly negative.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a3140d11ff3c81333c182c1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "zero_candidate_objective_pos",
+      "kind": "theorem",
+      "line": 103,
+      "original_header": "private theorem zero_candidate_objective_pos\n    (lam s : ℝ) (hlam : 0 ≤ lam) (hs : Real.sqrt (2 * lam) < |s|) :\n    0 < (1 / 2 : ℝ) * s ^ (2 : ℕ) - lam",
+      "natural_language_context": "Helper for Example 6.10: above the threshold `√(2 λ)`, the exceptional value\n`s² / 2 - λ` is strictly positive.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c3df17e926c28a26f35ef9de",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "zero_candidate_objective_eq_zero",
+      "kind": "theorem",
+      "line": 120,
+      "original_header": "private theorem zero_candidate_objective_eq_zero\n    (lam s : ℝ) (hlam : 0 ≤ lam) (hs : |s| = Real.sqrt (2 * lam)) :\n    (1 / 2 : ℝ) * s ^ (2 : ℕ) - lam = 0",
+      "natural_language_context": "Helper for Example 6.10: exactly on the threshold `√(2 λ)`, the exceptional value\n`s² / 2 - λ` vanishes.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-64eeb8e388e1f1ed9a1c3523",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_10.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_hardThresholdPenalty_eq_hardThresholding",
+      "kind": "theorem",
+      "line": 140,
+      "original_header": "theorem prox_hardThresholdPenalty_eq_hardThresholding (lam : ℝ) (hlam : 0 ≤ lam) (s : ℝ) :\n    prox[hardThresholdPenalty lam] s = 𝓗[Real.sqrt (2 * lam)] s",
+      "natural_language_context": "Example 6.10: if `0 ≤ λ`, then the proximal mapping of the shifted scalar `ℓ₀` penalty `J`\nis exactly the hard-thresholding operator `𝓗[√(2 λ)]`.",
+      "source_sha256": "3d7eb924c68660262ea38b77cb980daa5bb3d6b680ea13cce552010937a789cb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

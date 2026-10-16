@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+  "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+  "units": [
+    {
+      "item_key": "C-5995aa10f016cafa5afae53d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.IsSpectralFunction",
+      "kind": "class",
+      "line": 23,
+      "original_header": "class IsSpectralFunction (g : Matrix (Fin m) (Fin n) ℝ → EReal) : Prop\n    extends IsProperExtendedRealFunction g where\n  associatedFunction_exists :\n    ∃ f : (Fin (min m n) → ℝ) → EReal,\n      IsProperExtendedRealFunction f ∧ g = f ∘ singular_value_function\n\n-- Proof sketch: unpack the class definition; it records exactly the properness of `g` together\n-- with the existence of a proper associated function on singular-value coordinates whose\n-- composition with `singular_value_function` recovers `g`.\n/-- A function on real `m × n` matrices is spectral exactly when it is proper and equals a proper\nassociated function on singular-value coordinates composed with `singular_value_function`. -/",
+      "natural_language_context": "Definition 7.18: a proper extended-real-valued function on `ℝ^(m × n)` is spectral when it\nfactors through the singular-value function via some proper extended-real-valued function on\n`ℝ^(min m n)`; any such factor is an associated function.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4c879ca53378d749450df3b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.isSpectralFunction_iff_exists_associatedFunction",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "theorem isSpectralFunction_iff_exists_associatedFunction\n    (g : Matrix (Fin m) (Fin n) ℝ → EReal) :\n    IsSpectralFunction g ↔\n      IsProperExtendedRealFunction g ∧\n        ∃ f : (Fin (min m n) → ℝ) → EReal,\n          IsProperExtendedRealFunction f ∧ g = f ∘ singular_value_function",
+      "natural_language_context": "A function on real `m × n` matrices is spectral exactly when it is proper and equals a proper\nassociated function on singular-value coordinates composed with `singular_value_function`.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c96765142658156982418dc1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.matrix_const_zero_isProperExtendedRealFunction",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem matrix_const_zero_isProperExtendedRealFunction :\n    IsProperExtendedRealFunction (fun _ : Matrix (Fin m) (Fin n) ℝ ↦ (0 : EReal))",
+      "natural_language_context": "Helper for Definition 7.18: the constant zero extended-real-valued function on real\n`m × n` matrices is proper.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5cacca0e8392cbaf85f25de",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.singular_coordinate_const_zero_isProperExtendedRealFunction",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem singular_coordinate_const_zero_isProperExtendedRealFunction :\n    IsProperExtendedRealFunction (fun _ : (Fin (min m n) → ℝ) ↦ (0 : EReal))",
+      "natural_language_context": "Helper for Definition 7.18: the constant zero function on singular-value coordinates is\nproper.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfe792b553bdf14aed2805a3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": "Matrix.matrix_const_zero_factorization_through_singular_value_function",
+      "kind": "theorem",
+      "line": 78,
+      "original_header": "theorem matrix_const_zero_factorization_through_singular_value_function :\n    (fun _ : Matrix (Fin m) (Fin n) ℝ ↦ (0 : EReal)) =\n      (fun _ : (Fin (min m n) → ℝ) ↦ (0 : EReal)) ∘ singular_value_function",
+      "natural_language_context": "Helper for Definition 7.18: composing the constant zero singular-value profile with the\nsingular-value function still gives the constant zero matrix-valued function.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26f624ccd75d7fc82a6561e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_18.lean",
+      "chapter": "Chap07",
+      "source_name": null,
+      "kind": "instance",
+      "line": 89,
+      "original_header": "instance : IsSpectralFunction (fun _ : Matrix (Fin m) (Fin n) ℝ ↦ (0 : EReal))",
+      "natural_language_context": "The constant zero extended-real-valued function on real `m × n` matrices is spectral.",
+      "source_sha256": "c2eb4a3fe24649ae581989994c303610905d150e57adccb5086219e1fc6b7213",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15",
+        "Mathlib"
+      ]
+    }
+  ]
+}
