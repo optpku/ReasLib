@@ -1,7 +1,18 @@
-import Mathlib
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Analysis.Normed.Group.Defs
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Order.Interval.Set.Defs
+public import Mathlib.Tactic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+@[expose] public section
 universe u v
 
 open scoped BigOperators

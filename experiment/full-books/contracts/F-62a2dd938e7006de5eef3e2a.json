@@ -1,0 +1,63 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+  "source_sha256": "3224459bcd1fa7e5c809438cf8bd89f406a3eb4fb8d8baacc21678fe93de5bdf",
+  "units": [
+    {
+      "item_key": "C-25f1545e78662b3998ae5776",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "partialAveragingFeasibleSet",
+      "kind": "def",
+      "line": 27,
+      "original_header": "def partialAveragingFeasibleSet {m : ℕ} (X : Set E) (g : Fin m → E → ℝ) : Set E",
+      "natural_language_context": "The feasible set determined by the ambient constraint set `X` and inequality family `g`.",
+      "source_sha256": "3224459bcd1fa7e5c809438cf8bd89f406a3eb4fb8d8baacc21678fe93de5bdf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b96efa34757f67872105cdc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "rate_bound_le_epsilon_of_iteration_count",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "theorem rate_bound_le_epsilon_of_iteration_count\n    (M ε : ℝ) (k : ℕ) (hM : 0 ≤ M) (hε : 0 < ε)\n    (hk : M ^ (2 : ℕ) / ε ^ (2 : ℕ) - 1 ≤ (k : ℝ)) :\n    M / Real.sqrt ((k : ℝ) + 1) ≤ ε",
+      "natural_language_context": "The standard iteration threshold `M² / ε² - 1 ≤ k` implies the corresponding rate bound\n`M / √(k + 1) ≤ ε`.",
+      "source_sha256": "3224459bcd1fa7e5c809438cf8bd89f406a3eb4fb8d8baacc21678fe93de5bdf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d9ef20f352b8afdd0980e8f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "partial_averaging_iterate_mem_feasible_sublevel_set_of_iteration_count",
+      "kind": "theorem",
+      "line": 72,
+      "original_header": "theorem partial_averaging_iterate_mem_feasible_sublevel_set_of_iteration_count\n    {X : Set E} {f : E → ℝ} {g : Fin m → E → ℝ}\n    (fOpt M ε : ℝ) (k : ℕ)\n    (hM : 0 ≤ M) (hε : 0 < ε)\n    (h_rate : f x̄[k] - fOpt ≤ M / Real.sqrt ((k : ℝ) + 1))\n    (h_feasible : x̄[k] ∈ partialAveragingFeasibleSet X g)\n    (hk : M ^ (2 : ℕ) / ε ^ (2 : ℕ) - 1 ≤ (k : ℝ)) :\n    x̄[k] ∈\n      partialAveragingFeasibleSet X g ∩\n        (fun y ↦ (f y : EReal)) ⁻¹' Set.Iic (fOpt + ε : EReal)",
+      "natural_language_context": "Proposition 8.12: if the partial-averaging iterate\n`x̄^k = ∑_{n=[k/2]}^k η_n^k x^n` is feasible and its objective gap is bounded by\n`M / √(k + 1)`, then the usual threshold `M² / ε² - 1 ≤ k` guarantees that `x̄^k` lies in the\nfeasible `(fOpt + ε)`-sublevel set. In particular, the required number of iterations is of order\n`1 / ε²`.",
+      "source_sha256": "3224459bcd1fa7e5c809438cf8bd89f406a3eb4fb8d8baacc21678fe93de5bdf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib"
+      ]
+    }
+  ]
+}

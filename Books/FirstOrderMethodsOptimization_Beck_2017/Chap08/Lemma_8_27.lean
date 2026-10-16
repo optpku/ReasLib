@@ -1,10 +1,13 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Data.Real.Sqrt
-import Mathlib.NumberTheory.Harmonic.Bounds
-import Mathlib.Tactic
+module
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Data.Real.Sqrt
+public import Mathlib.NumberTheory.Harmonic.Bounds
+public import Mathlib.Tactic
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -468,4 +471,5 @@ lemma harmonic_half_tail_ratio_le_log_three_bound
       field_simp [show Real.sqrt ((k : ℝ) + 2) ≠ 0 by positivity]
     simpa [hrewrite] using hratio
 
+end
 end

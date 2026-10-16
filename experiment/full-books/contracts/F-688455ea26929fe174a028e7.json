@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/HalfSquaredDiameterBound.lean",
+  "source_sha256": "3efdf35d39a65feb65ac7f6faaeb9a37c36d913044517f203f2c9f2a2a6fe8c3",
+  "units": [
+    {
+      "item_key": "C-079a20ce85beb2d82ff70296",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/HalfSquaredDiameterBound.lean",
+      "chapter": "Chap08",
+      "source_name": "Set.HasHalfSquaredDiameterBound",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def HasHalfSquaredDiameterBound (C : Set E) (Θ : ℝ) : Prop",
+      "natural_language_context": "A feasible set `C` has half-squared-diameter bound `Θ` when every pair of points in `C`\nsatisfies `(1 / 2) * ‖x - y‖² ≤ Θ`. This is the explicit datum used in the Chapter 8 projected\nsubgradient rates.",
+      "source_sha256": "3efdf35d39a65feb65ac7f6faaeb9a37c36d913044517f203f2c9f2a2a6fe8c3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Group.Continuity",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Topology.Order.Compact"
+      ]
+    },
+    {
+      "item_key": "C-ed108937a1f9c1f5edf04b3e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/HalfSquaredDiameterBound.lean",
+      "chapter": "Chap08",
+      "source_name": "Set.HasHalfSquaredDiameterBound.bound",
+      "kind": "theorem",
+      "line": 23,
+      "original_header": "theorem HasHalfSquaredDiameterBound.bound\n    {C : Set E} {Θ : ℝ} (hΘ : C.HasHalfSquaredDiameterBound Θ)\n    {x y : E} (hx : x ∈ C) (hy : y ∈ C) :\n    (1 / 2 : ℝ) * ‖x - y‖ ^ (2 : ℕ) ≤ Θ",
+      "natural_language_context": "Specializing a half-squared-diameter bound to concrete points of `C` gives the displayed\ndistance estimate.",
+      "source_sha256": "3efdf35d39a65feb65ac7f6faaeb9a37c36d913044517f203f2c9f2a2a6fe8c3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Group.Continuity",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Topology.Order.Compact"
+      ]
+    },
+    {
+      "item_key": "C-2b82e2586b55f0d67baee3e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/HalfSquaredDiameterBound.lean",
+      "chapter": "Chap08",
+      "source_name": "exists_half_squared_diameter_bound_of_isCompact",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem exists_half_squared_diameter_bound_of_isCompact\n    (C : Set E) (hC_compact : IsCompact C) :\n    ∃ Θ : ℝ, C.HasHalfSquaredDiameterBound Θ",
+      "natural_language_context": "A compact feasible set admits a finite half-squared-diameter bound.",
+      "source_sha256": "3efdf35d39a65feb65ac7f6faaeb9a37c36d913044517f203f2c9f2a2a6fe8c3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Group.Continuity",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Topology.Order.Compact"
+      ]
+    },
+    {
+      "item_key": "C-418777c47f679c280b7dde2d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/HalfSquaredDiameterBound.lean",
+      "chapter": "Chap08",
+      "source_name": "half_sqdist_to_optimal_point_le_of_half_squared_diameter_bound",
+      "kind": "theorem",
+      "line": 57,
+      "original_header": "theorem half_sqdist_to_optimal_point_le_of_half_squared_diameter_bound\n    (C XStar : Set E) {Θ : ℝ}\n    (hXStar_subset : XStar ⊆ C)\n    (hΘ : C.HasHalfSquaredDiameterBound Θ)\n    (x0 : C) {xStar : E} (hxStar : xStar ∈ XStar) :\n    (1 / 2 : ℝ) * ‖(x0 : E) - xStar‖ ^ (2 : ℕ) ≤ Θ",
+      "natural_language_context": "Any half-squared-diameter bound on `C` controls the initial-distance term to an optimal point,\nwhich is the quantity appearing in projected-subgradient complexity estimates.",
+      "source_sha256": "3efdf35d39a65feb65ac7f6faaeb9a37c36d913044517f203f2c9f2a2a6fe8c3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "Mathlib.Analysis.Normed.Group.Continuity",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Topology.Order.Compact"
+      ]
+    }
+  ]
+}

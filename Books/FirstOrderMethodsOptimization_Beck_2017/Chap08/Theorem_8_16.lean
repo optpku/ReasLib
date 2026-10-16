@@ -1,6 +1,13 @@
-import Mathlib
+module
+
+public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Topology.MetricSpace.Basic
+public import Mathlib.Topology.Bases
+public import Mathlib.Topology.Order.MonotoneConvergence
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 universe u
 
@@ -85,5 +92,7 @@ theorem tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo
   -- subsequential distance limit to full convergence of the original sequence.
   refine ⟨y, hyCluster, ?_⟩
   exact tendsto_of_antitone_dist_subseq_tendsto_zero hAnti hSubseq
+
+end
 
 end

@@ -1,0 +1,33 @@
+{
+  "item_key": "F-76a710cb56771cb337ada39a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sup'_le_sum_univ",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sup'_le_sum_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_le_card_nsmul_sup'_univ",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.sum_le_card_nsmul_sup'_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_div_max_mem_Icc",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.sum_div_max_mem_Icc",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "47effa1ded19559db0a9649abf07e27823de45476a76b712f4aa0de9d0063ec1",
+  "source_target_sha256": "db73ea47059e3926f1b4d2494316c55216ceef67a7ea223220050e7736b8e466"
+}

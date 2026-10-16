@@ -1,12 +1,12 @@
-import Mathlib.Analysis.Normed.Group.Continuity
-import Mathlib.Analysis.Normed.Module.Basic
-import Mathlib.Topology.Order.Compact
+module
+
+public import Mathlib.Analysis.Normed.Group.Continuity
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Order.Compact
 
 universe u
 
-noncomputable section
-
-section
+@[expose] public noncomputable section
 
 variable {E : Type u} [NormedAddCommGroup E]
 

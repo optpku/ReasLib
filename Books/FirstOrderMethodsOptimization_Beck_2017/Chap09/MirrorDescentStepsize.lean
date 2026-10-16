@@ -1,5 +1,9 @@
-import Mathlib.Analysis.Normed.Group.Basic
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+module
+
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Analysis.SpecialFunctions.Sqrt
+
+@[expose] public section
 
 noncomputable section
 
@@ -56,5 +60,7 @@ fallback formula `√(2σ) / (L_f √(k + 1))`. -/
     intro hzero
     exact hg (by simpa [norm_eq_zero] using hzero)
   simp [mirror_descent_adaptive_stepsize, hnorm]
+
+end
 
 end

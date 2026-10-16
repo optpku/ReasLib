@@ -1,4 +1,11 @@
-import Mathlib
+module
+
+public import Mathlib.Data.NNReal.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Order.Interval.Set.Defs
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -69,5 +76,7 @@ theorem sum_div_max_mem_Icc
             rw [nsmul_eq_mul]
       _ = (m : NNReal) * Finset.univ.sup' Finset.univ_nonempty a := by
             simp [Finset.card_univ, Fintype.card_fin]
+
+end
 
 end

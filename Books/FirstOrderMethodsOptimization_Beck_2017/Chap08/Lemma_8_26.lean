@@ -1,6 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Data.Int.Interval
+public import Mathlib.Tactic
 
 -- Declarations for this item will be appended below by the statement pipeline.
+
+@[expose] public section
 
 open scoped Interval
 
@@ -91,5 +97,7 @@ theorem sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn
       _ ≤ ∫ t in (((a - 1 : ℤ) : ℝ))..((((a - 1 : ℤ) : ℝ)) + n), f t := by
         exact h_right_window'.sum_le_integral
       _ = ∫ t in (((a - 1 : ℤ) : ℝ))..(b : ℝ), f t := by rw [h_end_left]
+
+end
 
 end

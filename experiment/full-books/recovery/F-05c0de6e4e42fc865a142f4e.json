@@ -1,0 +1,39 @@
+{
+  "item_key": "F-05c0de6e4e42fc865a142f4e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_16.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dist_antitone_of_fejer_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dist_antitone_of_fejer_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subseq_dist_tendsto_zero_of_mapClusterPt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.subseq_dist_tendsto_zero_of_mapClusterPt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_of_antitone_dist_subseq_tendsto_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.tendsto_of_antitone_dist_subseq_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0b3c69ed48972402210a72aea7c170b999cbfbf7037457599fe86bd12836ff82",
+  "source_target_sha256": "4d8efed2ee8dd881221c91d9df536005edf8ca3dfdf0c2f56abdab749efe19a9"
+}

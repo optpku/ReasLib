@@ -1,8 +1,15 @@
-import Mathlib
+module
+
+public import Mathlib.Order.ConditionallyCompleteLattice.Finset
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Data.Fintype.Basic
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
 universe u v
+
+@[expose] public section
 
 section
 
@@ -75,5 +82,7 @@ theorem lipschitzWith_max_distance_to_sets (S : ι → Set α) :
   exact
     LipschitzWith.of_le_add (f := max_distance_to_sets S)
       (fun x y ↦ max_distance_to_sets_le_add_dist (S := S) (x := x) (y := y))
+
+end
 
 end

@@ -1,0 +1,81 @@
+{
+  "item_key": "F-7bc33108d4f60709b0cd905f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "fixed_iteration_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.fixed_iteration_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fixed_iteration_uniform_steps",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.fixed_iteration_uniform_steps",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "fixed_iteration_uniform_steps_eq_const",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.fixed_iteration_uniform_steps_eq_const",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixed_iteration_uniform_steps_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.fixed_iteration_uniform_steps_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixed_iteration_uniform_steps_pos",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.fixed_iteration_uniform_steps_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_pos_of_pos",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.sum_pos_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixedIterationObjectiveGeReducedObjective",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.fixedIterationObjectiveGeReducedObjective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixedIterationReducedObjectiveGeOptimalValue",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.fixedIterationReducedObjectiveGeOptimalValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixedIterationUniformObjectiveEqOptimalValue",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.fixedIterationUniformObjectiveEqOptimalValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixed_iteration_objective_minimized_by_uniform_steps",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.fixed_iteration_objective_minimized_by_uniform_steps",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fixed_iteration_objective_uniform_step_value",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.fixed_iteration_objective_uniform_step_value",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8ac89b4cdb064e3f24c1f8a527b9908a4a16317b79454660c1aed1efd22a1b5f",
+  "source_target_sha256": "7fa0f302e150547aa4fed287cdcda41ab5808742d06cc831520b1c7ff7af810f"
+}

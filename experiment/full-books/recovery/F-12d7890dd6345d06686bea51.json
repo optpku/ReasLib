@@ -1,0 +1,35 @@
+{
+  "item_key": "F-12d7890dd6345d06686bea51",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "composite_model_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.composite_model_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "composite_model_objective_eq_add",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.composite_model_objective_eq_add",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "composite_model_objective_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.composite_model_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_composite_model_objective_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isMinOn_composite_model_objective_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dc39191bf55fec7537eb718fe8ad55825aa53691626b2d34800398b158cb86c8",
+  "source_target_sha256": "292c88f8ea59ebaef04b2ab8fe91b5e228879f3dd26620eed9b5c480618e6e21"
+}

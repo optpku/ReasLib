@@ -1,0 +1,21 @@
+{
+  "item_key": "F-2d858edd58699ecd3fdc6c6e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_26.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b6176c4fa87ceb7daa86c11520a0f37c471e283e5b00e35f2ba5bacd727c7eba",
+  "source_target_sha256": "4c16a19fa0587507efbb0de34f7e1000b9a99d37dd1562f709a5ca375c9ddb51"
+}

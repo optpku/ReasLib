@@ -1,4 +1,14 @@
-import Mathlib
+module
+
+public import Mathlib.Analysis.Convex.Continuous
+public import Mathlib.Analysis.Convex.Function
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.Order.Filter.Extr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Order.IntermediateValue
+
+@[expose] public section
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -161,7 +171,7 @@ solution `yTilde`, then exactly one of the following holds for the two-constrain
 (i) `f2 yTilde ≤ 0` and the optimal solution set is `{yTilde}`;
 (ii) `0 < f2 yTilde` and the optimal solution set is the maximizer set on the boundary
 `f2 = 0`. -/
-theorem optimalSolutionSet_xor_singleton_or_boundary_of_unique_one_constraint_solution
+theorem optimalSolutionSet_xor_singleton_or_boundary
     (g f1 f2 : E → ℝ) (hg_concave : ConcaveOn ℝ Set.univ g)
     (hf1_convex : ConvexOn ℝ Set.univ f1) (hf2_convex : ConvexOn ℝ Set.univ f2)
     (yTilde : E)
@@ -267,5 +277,7 @@ theorem optimalSolutionSet_xor_singleton_or_boundary_of_unique_one_constraint_so
               hx hx_f2_lt hyTilde_f2_pos
           exact (lt_of_lt_of_le hx_lt_z ((isMaxOn_iff.mp hy_isMaxBoundary) z hz_boundary)).le
     exact Or.inr ⟨hboundary, fun hsingleton ↦ not_lt_of_ge hsingleton.1 hyTilde_f2_pos⟩
+
+end
 
 end
