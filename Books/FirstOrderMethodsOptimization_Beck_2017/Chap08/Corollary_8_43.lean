@@ -2,6 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_42
+import ReasLib.Analysis.Optimization.StrictFeasibilityMargin
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -53,7 +54,7 @@ theorem norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier
     simp [hq_eq]
   -- The corollary is exactly Theorem 8.42 specialized to the optimal level `μ = fOpt`.
   exact
-    norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set
+    norm_le_div_strict_feasibility_margin
       X f g fOpt xBar lam hxBar hgBar hsuperlevel
 
 end

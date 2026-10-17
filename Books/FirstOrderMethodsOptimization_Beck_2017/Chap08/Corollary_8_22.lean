@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16

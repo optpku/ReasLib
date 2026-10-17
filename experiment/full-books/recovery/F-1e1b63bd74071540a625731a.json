@@ -1,0 +1,33 @@
+{
+  "item_key": "F-1e1b63bd74071540a625731a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "has_directional_derivative_at_of_mem_interior_of_hasLineDerivAt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.has_directional_derivative_at_of_mem_interior_of_hasLineDerivAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directional_derivative_eq_of_mem_interior_of_hasFDerivAt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.directional_derivative_eq_of_mem_interior_of_hasFDerivAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "bfc97b869a0ee59c08602e69552356463dd8451d64573774fabcbe61a438b33f",
+  "source_target_sha256": "132cf82d59cb543e81e112cb9b3aae03be71a26b530ae875b0a80d0b9da35101"
+}

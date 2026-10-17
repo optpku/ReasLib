@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14
@@ -1553,9 +1554,9 @@ theorem cbpg_objective_gap_le_max_geometric_or_sublinear_of_initial_sublevel_rad
         (x0 := x0)
         Rα hRα
   have hmain :=
-    nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence
+    QuadraticStepRecurrence.le_max_geometric_or_sublinear
       (a := fun n ↦ Δ[n])
-      (γ := γ)
+      (γ := (γ : ℝ)) (hγ := PosReal.coe_pos γ)
       (cbpg_objective_gap_nonneg (hconvex := hconvex) (x0 := x0))
       hstep
       hk

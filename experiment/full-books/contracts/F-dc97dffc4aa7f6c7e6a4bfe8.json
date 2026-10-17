@@ -1,0 +1,106 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+  "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+  "units": [
+    {
+      "item_key": "C-319179a7157ae720ee8e54d5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+      "chapter": "Chap10",
+      "source_name": "max_row_residual_coordinate_method",
+      "kind": "def",
+      "line": 35,
+      "original_header": "def max_row_residual_coordinate_method\n    (A : Fin n → E) (b : Fin n → ℝ) (Lf1 : PosReal)\n    (i : ℕ → E → Fin n) (x0 : E) : ℕ → E\n  | 0 => x0\n  | k + 1 =>\n      let xk",
+      "natural_language_context": "Algorithm 10.65: given row vectors `A_i`, affine offsets `b_i`, a positive parameter\n`L_f^(1)`, an initial point `x^0 = x0`, and a rule selecting an index `i_k`, Algorithm G1\ngenerates the iterate sequence by keeping all coordinates except the selected one fixed and\nupdating\n`x_(i_k)^(k+1) = x_(i_k)^k - (1 / L_f^(1)) (A_(i_k) x^k + b_(i_k))`.",
+      "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c5e8e76dcf4f7368e00dab3b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+      "chapter": "Chap10",
+      "source_name": "max_row_residual_coordinate_method_is_admissible",
+      "kind": "def",
+      "line": 47,
+      "original_header": "def max_row_residual_coordinate_method_is_admissible\n    (A : Fin n → E) (b : Fin n → ℝ) (Lf1 : PosReal)\n    (i : ℕ → E → Fin n) (x0 : E) : Prop",
+      "natural_language_context": "An index-selection rule is admissible for Algorithm G1 when, at each iterate `x^k`, the\nselected index `i_k` attains the maximum of the residual profile\n`j ↦ |A_j x^k + b_j|`.",
+      "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7071a94df95c4ac687ae9e7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+      "chapter": "Chap10",
+      "source_name": "max_row_residual_coordinate_method_zero",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem max_row_residual_coordinate_method_zero :\n    x[0] = x0",
+      "natural_language_context": "The Algorithm G1 iterate sequence starts at the prescribed initial point `x^0 = x0`.",
+      "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-99352b4d82fc84cacd339e3e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+      "chapter": "Chap10",
+      "source_name": "max_row_residual_coordinate_method_succ",
+      "kind": "theorem",
+      "line": 71,
+      "original_header": "theorem max_row_residual_coordinate_method_succ (k : ℕ) :\n    x[k + 1] =\n      x[k] + Pi.single (i k x[k])\n        (- (dotProduct (A (i k x[k])) x[k] + b (i k x[k])) / (Lf1 : ℝ))",
+      "natural_language_context": "One step of Algorithm G1 adds the single-coordinate displacement\n`-((A_(i_k) x^k + b_(i_k)) / L_f^(1)) e_(i_k)`, equivalently updating only the selected\ncoordinate `i_k` and leaving all others unchanged.",
+      "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a141ebfd2ebddf414b8b5f4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+      "chapter": "Chap10",
+      "source_name": "max_row_residual_coordinate_method_selected_index_maximizes",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem max_row_residual_coordinate_method_selected_index_maximizes\n    (h : max_row_residual_coordinate_method_is_admissible A b Lf1 i x0) (k : ℕ) (j : Fin n) :\n    |dotProduct (A j) x[k] + b j| ≤ |dotProduct (A (i k x[k])) x[k] + b (i k x[k])|",
+      "natural_language_context": "Under the admissibility condition, the selected index at iteration `k` has residual at least\nas large as every competing index.",
+      "source_sha256": "6f1d806f138286be0b51bb56797bb92a4bd3b08180e56e0943658837e26ad3bc",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

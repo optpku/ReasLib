@@ -1,0 +1,63 @@
+{
+  "item_key": "F-bf55a25edd5e3811ba5a044e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "set_nonempty_of_mem",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.Set.nonempty_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_sum_stochastic_subgradient_bound_constant",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.finite_sum_stochastic_subgradient_bound_constant",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_sum_stochastic_projected_subgradient_stepsize",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.finite_sum_stochastic_projected_subgradient_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_sum_stochastic_projected_subgradient_stepsize_eq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.finite_sum_stochastic_projected_subgradient_stepsize_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_sum_stochastic_projected_subgradient_method",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.finite_sum_stochastic_projected_subgradient_method",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_sum_stochastic_projected_subgradient_method_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.finite_sum_stochastic_projected_subgradient_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_sum_stochastic_projected_subgradient_method_succ",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.finite_sum_stochastic_projected_subgradient_method_succ",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "59b9e66e239d387a6a59f3a05b5680e1e013af8ce010d46ea509edb7b2295e4d",
+  "source_target_sha256": "909ca382c7714d181668ca556d4007d467316da86c7c688c58f27619805d1a6b"
+}

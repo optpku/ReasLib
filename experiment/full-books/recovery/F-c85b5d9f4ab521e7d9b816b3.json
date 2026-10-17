@@ -1,0 +1,63 @@
+{
+  "item_key": "F-c85b5d9f4ab521e7d9b816b3",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "twoSidedSoftThreshold",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.twoSidedSoftThreshold",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "signType_sign_coe_eq_real_sign",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5.0.signType_sign_coe_eq_real_sign\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_soft_thresholding_eq_posPart_sub",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5.0.abs_soft_thresholding_eq_posPart_sub\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_soft_thresholding_mul_real_sign_eq_soft_threshold",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5.0.abs_soft_thresholding_mul_real_sign_eq_soft_threshold\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoSidedSoftThreshold_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.twoSidedSoftThreshold_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoSidedSoftThreshold_top",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.twoSidedSoftThreshold_top",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoSidedSoftThreshold_top_const",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.twoSidedSoftThreshold_top_const",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "528b4e511be98c14b9787fb1b1c20cc0e2ec30d35dd5c7b0e83a85a27be38513",
+  "source_target_sha256": "d4d24c68a97704b090f5793c90d983c518a8014036e06140e41c489d60047146"
+}

@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_12.lean",
+  "source_sha256": "132cf82d59cb543e81e112cb9b3aae03be71a26b530ae875b0a80d0b9da35101",
+  "units": [
+    {
+      "item_key": "C-fb75c48aecaf03783b6f675b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_12.lean",
+      "chapter": "Chap03",
+      "source_name": "has_directional_derivative_at_of_mem_interior_of_hasLineDerivAt",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "theorem has_directional_derivative_at_of_mem_interior_of_hasLineDerivAt\n    (hx : x ∈ interior (finite_domain f))\n    {d : E} {ℓ : ℝ}\n    (hd : HasLineDerivAt ℝ (fun y ↦ (f y).toReal) ℓ x d) :\n    has_directional_derivative_at f x d (ℓ : EReal)",
+      "natural_language_context": "If `x` lies in the interior of the finite domain and the real-valued restriction of `f` has\nline derivative `ℓ` at `x` in the direction `d`, then the chapter directional derivative exists\nwith value `ℓ`.",
+      "source_sha256": "132cf82d59cb543e81e112cb9b3aae03be71a26b530ae875b0a80d0b9da35101",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_8"
+      ]
+    },
+    {
+      "item_key": "C-1a396cee49bbdbe14a4bb879",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_12.lean",
+      "chapter": "Chap03",
+      "source_name": "directional_derivative_eq_of_mem_interior_of_hasFDerivAt",
+      "kind": "theorem",
+      "line": 66,
+      "original_header": "theorem directional_derivative_eq_of_mem_interior_of_hasFDerivAt\n    {g : StrongDual ℝ E}\n    (hx : x ∈ interior (finite_domain f))\n    (hg : HasFDerivAt (fun y ↦ (f y).toReal) g x) (d : E) :\n    directional_derivative f x d = (g d : EReal)",
+      "natural_language_context": "Theorem 3.12: if `x` lies in the interior of the finite domain and the real-valued restriction\nof `f` has Fréchet derivative `g` at `x`, then for every direction `d` the directional derivative\nof `f` at `x` along `d` is the pairing `g d`.",
+      "source_sha256": "132cf82d59cb543e81e112cb9b3aae03be71a26b530ae875b0a80d0b9da35101",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_8"
+      ]
+    }
+  ]
+}

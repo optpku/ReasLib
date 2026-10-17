@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
@@ -545,7 +546,8 @@ lemma two_block_objective_gap_le_of_quadratic_recurrence
         ((8 * min (L1 : ℝ) (L2 : ℝ) * ((R : ℝ) ^ (2 : ℕ))) / ((k - 1 : ℕ) : ℝ)) := by
   -- Apply Lemma 11.7 directly to the two-block objective-gap sequence.
   have hmain :=
-    _root_.nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence
+    _root_.QuadraticStepRecurrence.le_max_geometric_or_sublinear
+      (γ := (γ : ℝ)) (hγ := PosReal.coe_pos γ)
       ha_nonneg
       hstep
       hk

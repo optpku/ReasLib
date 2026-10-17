@@ -1,0 +1,27 @@
+{
+  "item_key": "F-4eac6a0d6c8408494cc3fb52",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "support_function_unit_simplex_eq_coordinate_sup'",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.support_function_unit_simplex_eq_coordinate_sup'",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4463187d10422ddc35223c3fb99dfd771d2749419a344061288f789f86dda701",
+  "source_target_sha256": "ef6d760f3ba21843dcebc132b44aacc4b1846997d5576dd61d666791d96b219f"
+}

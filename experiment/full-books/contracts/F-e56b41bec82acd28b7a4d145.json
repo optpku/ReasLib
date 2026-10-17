@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1_1.lean",
+  "source_sha256": "d3d1a372460b2fc9d5ecf13331a2af284ff522d32c700241cf6def5603bc44cd",
+  "units": [
+    {
+      "item_key": "C-246f845b59d856783e54ede1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1_1.lean",
+      "chapter": "Chap12",
+      "source_name": "qualification_nonempty_iff_exists_ri_map_eq",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem qualification_nonempty_iff_exists_ri_map_eq\n    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) :\n    (intrinsicInterior ℝ (effective_domain f) ∩\n      A ⁻¹' intrinsicInterior ℝ (effective_domain g)).Nonempty ↔\n      ∃ xHat ∈ intrinsicInterior ℝ (effective_domain f),\n        ∃ zHat ∈ intrinsicInterior ℝ (effective_domain g), A xHat = zHat",
+      "natural_language_context": "The relative-interior qualification for the linear map `A` is equivalent to the source wording\nthat there exist `x̂ ∈ ri(dom f)` and `ẑ ∈ ri(dom g)` with `A x̂ = ẑ`.",
+      "source_sha256": "d3d1a372460b2fc9d5ecf13331a2af284ff522d32c700241cf6def5603bc44cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7"
+      ]
+    },
+    {
+      "item_key": "C-23fe5c43db79ea3ed2c10883",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1_1.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBasedProximalGradientProblem",
+      "kind": "class",
+      "line": 54,
+      "original_header": "class IsDualBasedProximalGradientProblem\n    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) (σ : PosReal) : Prop\n    extends IsProperExtendedRealFunction f where\n  f_closed : LowerSemicontinuous f\n  f_strongly_convex :\n    StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal)\n  g_proper : IsProperExtendedRealFunction g\n  g_closed : LowerSemicontinuous g\n  g_convex : is_convex_function g\n  qualification :\n    (intrinsicInterior ℝ (effective_domain f) ∩\n      A ⁻¹' intrinsicInterior ℝ (effective_domain g)).Nonempty\n\nnamespace IsDualBasedProximalGradientProblem\n\n/-- Assumption 12.1 packages primal strong convexity together with the relative-interior\nqualification used throughout the Chapter 12 duality arguments. -/",
+      "natural_language_context": "Definition 12.1.1: Assumption 12.1 means that `f : E → (-∞, ∞]` is proper, closed, and\n`σ`-strongly convex for a positive parameter `σ : PosReal`; `g : V → (-∞, ∞]` is proper, closed,\nand convex; `A : E →ₗ[ℝ] V` is linear; and the relative interiors of `dom f` and `dom g` satisfy\nthe qualification `ri (dom f) ∩ A⁻¹' (ri (dom g)) ≠ ∅`, equivalently there exist\n`x̂ ∈ ri(dom f)` and `ẑ ∈ ri(dom g)` with `A x̂ = ẑ`.",
+      "source_sha256": "d3d1a372460b2fc9d5ecf13331a2af284ff522d32c700241cf6def5603bc44cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7"
+      ]
+    },
+    {
+      "item_key": "C-4099739cf79e8ad87bcab1f2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1_1.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBasedProximalGradientProblem.strongConvexOn_and_qualification",
+      "kind": "theorem",
+      "line": 71,
+      "original_header": "theorem strongConvexOn_and_qualification\n    {f : E → EReal} {g : V → EReal} {A : E →ₗ[ℝ] V} {σ : PosReal}\n    (h : IsDualBasedProximalGradientProblem f g A σ) :\n    StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal) ∧\n      (intrinsicInterior ℝ (effective_domain f) ∩\n        A ⁻¹' intrinsicInterior ℝ (effective_domain g)).Nonempty",
+      "natural_language_context": "Assumption 12.1 packages primal strong convexity together with the relative-interior\nqualification used throughout the Chapter 12 duality arguments.",
+      "source_sha256": "d3d1a372460b2fc9d5ecf13331a2af284ff522d32c700241cf6def5603bc44cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7"
+      ]
+    },
+    {
+      "item_key": "C-75fcb33be000873c5a69b620",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_1_1.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBasedProximalGradientProblem.exists_mem_intrinsicInterior_map_eq",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem exists_mem_intrinsicInterior_map_eq\n    {f : E → EReal} {g : V → EReal} {A : E →ₗ[ℝ] V} {σ : PosReal}\n    (h : IsDualBasedProximalGradientProblem f g A σ) :\n    ∃ xHat ∈ intrinsicInterior ℝ (effective_domain f),\n      ∃ zHat ∈ intrinsicInterior ℝ (effective_domain g), A xHat = zHat",
+      "natural_language_context": "Assumption 12.1 provides a point `x̂ ∈ ri(dom f)` whose image `A x̂` lies in\n`ri(dom g)`. Equivalently, there exist `x̂ ∈ ri(dom f)` and `ẑ ∈ ri(dom g)` with `A x̂ = ẑ`.",
+      "source_sha256": "d3d1a372460b2fc9d5ecf13331a2af284ff522d32c700241cf6def5603bc44cd",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7"
+      ]
+    }
+  ]
+}

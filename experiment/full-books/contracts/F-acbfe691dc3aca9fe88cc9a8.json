@@ -1,0 +1,160 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+  "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+  "units": [
+    {
+      "item_key": "C-236412dc524ef10f5ef73315",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "hasGradientAt_half_squared_norm_div_two",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "theorem hasGradientAt_half_squared_norm_div_two (x : E) :\n    HasGradientAt (fun y : E ↦ ‖y‖ ^ 2 / 2) x x",
+      "natural_language_context": "The half squared norm `x ↦ ‖x‖² / 2` has gradient witness `x` at every point of a real inner\nproduct space.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-e84d6a7753252c9ce26edbb7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "gradient_half_squared_norm_div_two",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "@[simp] theorem gradient_half_squared_norm_div_two (x : E) :\n    ∇ (fun y : E ↦ ‖y‖ ^ 2 / 2) x = x",
+      "natural_language_context": "Companion gradient formula for `x ↦ ‖x‖² / 2`.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-6facbaaf7bd8a4a6c0b09e76",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "hasGradientAt_euclidean_distance_potential",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem hasGradientAt_euclidean_distance_potential (x : E) :\n    HasGradientAt (euclidean_distance_potential C) (P x) x",
+      "natural_language_context": "Owner form for Proposition 5.4 (1): the Chapter 2 potential\n`x ↦ (‖x‖² - d_C(x)²) / 2` has gradient witness `P_C(x)` at every point.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-2fc0faf121e8b4a3d4ff7a1f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "gradient_euclidean_distance_potential_eq_metricProjection",
+      "kind": "theorem",
+      "line": 71,
+      "original_header": "theorem gradient_euclidean_distance_potential_eq_metricProjection (x : E) :\n    ∇ (euclidean_distance_potential C) x = P x",
+      "natural_language_context": "Proposition 5.4 (1): for a nonempty closed convex set `C` in a Euclidean space, the gradient\nof `euclidean_distance_potential C` is the metric projection `P_C(x)`.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-7d3efc5e51df4ccb98e0cada",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "euclidean_distance_potential_is_l_smooth_of_nonempty_closed",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "private theorem euclidean_distance_potential_is_l_smooth_of_nonempty_closed\n    (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) :\n    is_l_smooth_on (euclidean_distance_potential C) Set.univ 1",
+      "natural_language_context": "",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-27f6b16cfb2c32b9b74f3eac",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "euclidean_distance_potential_is_l_smooth_on",
+      "kind": "theorem",
+      "line": 102,
+      "original_header": "theorem euclidean_distance_potential_is_l_smooth_on (C : Set E) (hC_convex : Convex ℝ C) :\n    is_l_smooth_on (euclidean_distance_potential C) Set.univ 1",
+      "natural_language_context": "Proposition 5.4 (2): for a convex set `C` in a Euclidean space,\n`euclidean_distance_potential C` is globally `1`-smooth. This removes the source's redundant\nnonempty/closed hypotheses, since `d_C = d_closure C` and the empty-set case is just the half\nsquared norm.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    },
+    {
+      "item_key": "C-53eeb48db1637697037142e2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_4.lean",
+      "chapter": "Chap05",
+      "source_name": "norm_gradient_euclidean_distance_potential_sub_le",
+      "kind": "theorem",
+      "line": 124,
+      "original_header": "theorem norm_gradient_euclidean_distance_potential_sub_le\n    (C : Set E) (hC_convex : Convex ℝ C) (x y : E) :\n    ‖∇ (euclidean_distance_potential C) x - ∇ (euclidean_distance_potential C) y‖ ≤ ‖x - y‖",
+      "natural_language_context": "Companion consequence for Proposition 5.4 (2): the gradient field of\n`euclidean_distance_potential C` satisfies the displayed `1`-Lipschitz bound.",
+      "source_sha256": "42fd6573aafba0cf8bfcc294c52ce9694fbccbe15bcf38196b5dc254caab0e14",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4"
+      ]
+    }
+  ]
+}

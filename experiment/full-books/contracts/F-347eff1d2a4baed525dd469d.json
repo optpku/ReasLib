@@ -1,0 +1,106 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+  "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+  "units": [
+    {
+      "item_key": "C-da9e2acdc924382b1a530a6a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "chapter": "Chap06",
+      "source_name": "huber_function",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def huber_function (μ : PosReal) : E → ℝ",
+      "natural_language_context": "Definition 6.8: for a positive smoothing parameter `μ`, the Huber function is the radial\npiecewise function that equals `(1 / (2 * μ)) ‖x‖²` on the closed ball `‖x‖ ≤ μ` and\n`‖x‖ - μ / 2` outside that ball.",
+      "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-51d8d60d532bf9aef46df4f3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "chapter": "Chap06",
+      "source_name": "huber_function_apply",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "@[simp] theorem huber_function_apply (μ : PosReal) (x : E) :\n    H[μ] x =\n      if ‖x‖ ≤ μ then (1 / (2 * μ)) * ‖x‖ ^ (2 : ℕ) else ‖x‖ - μ / 2",
+      "natural_language_context": "Evaluating the Huber function at `x` gives its defining piecewise radial formula.",
+      "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f17a657b9efee4d357b52cba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "chapter": "Chap06",
+      "source_name": "huber_function_def",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "@[simp] theorem huber_function_def (μ : PosReal) :\n    (H[μ] : E → ℝ) =\n      fun x ↦ if ‖x‖ ≤ μ then (1 / (2 * μ)) * ‖x‖ ^ (2 : ℕ) else ‖x‖ - μ / 2",
+      "natural_language_context": "The notation `H[μ]` denotes the Huber function with parameter `μ`, written in its defining\npiecewise radial form.",
+      "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ce70a59f9f384a244c8a7100",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "chapter": "Chap06",
+      "source_name": "huber_function_of_norm_le",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "theorem huber_function_of_norm_le (μ : PosReal) {x : E} (hx : ‖x‖ ≤ μ) :\n    H[μ] x = (1 / (2 * μ)) * ‖x‖ ^ (2 : ℕ)",
+      "natural_language_context": "On the closed ball `‖x‖ ≤ μ`, the Huber function agrees with its quadratic branch.",
+      "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ee16e48ab4fe06b755a7583a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "chapter": "Chap06",
+      "source_name": "huber_function_of_mu_lt_norm",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem huber_function_of_mu_lt_norm (μ : PosReal) {x : E} (hx : μ < ‖x‖) :\n    H[μ] x = ‖x‖ - μ / 2",
+      "natural_language_context": "Outside the closed ball `‖x‖ ≤ μ`, the Huber function agrees with its affine branch.",
+      "source_sha256": "bd3b3a1cc01b8121d0188938bc49b28f2a3937df5d87725eafbf07d50542f75f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

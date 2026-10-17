@@ -2,6 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_14
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_42
+import ReasLib.Analysis.Optimization.StrictFeasibilityMargin
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Corollary_8_43
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_44
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_45
@@ -438,7 +439,7 @@ lemma distanceToDualOptimalMultiplierLeRadius
         have hnorm_curr :
             ‖lamVecSeq n‖ ≤
               (f xBar - (qOpt - γ n * L / 2)) / strict_feasibility_margin g xBar :=
-          norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set
+          norm_le_div_strict_feasibility_margin
             X f g (qOpt - γ n * L / 2) xBar (lamVecSeq n) hxBar hgBar hsuperlevel
         have hstep :
             ‖lamVecSeq (n + 1)‖ ≤ ‖lamVecSeq n‖ + γ n :=

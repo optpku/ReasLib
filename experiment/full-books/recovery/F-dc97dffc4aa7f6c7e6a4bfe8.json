@@ -1,0 +1,51 @@
+{
+  "item_key": "F-dc97dffc4aa7f6c7e6a4bfe8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_65.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "max_row_residual_coordinate_method",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.max_row_residual_coordinate_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "max_row_residual_coordinate_method_is_admissible",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.max_row_residual_coordinate_method_is_admissible",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "max_row_residual_coordinate_method_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.max_row_residual_coordinate_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "max_row_residual_coordinate_method_succ",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.max_row_residual_coordinate_method_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "max_row_residual_coordinate_method_selected_index_maximizes",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.max_row_residual_coordinate_method_selected_index_maximizes",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a17c5dbe58bfd355b387099f9101043c35ea62f7c1d14f0cebe73b7e489f24c1",
+  "source_target_sha256": "ea5f939659e3a2782b23ce5e5ea4b06349f2d6defed6f2483ed316f0ce52e411"
+}

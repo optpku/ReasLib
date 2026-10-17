@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_16
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
@@ -3497,9 +3498,9 @@ theorem cyclic_dual_gap_le_max_geometric_or_sublinear (k : ℕ) (hk : 2 ≤ k) :
         max
           (((1 / 2 : ℝ) ^ (((k - 1 : ℕ) : ℝ) / 2)) * Δ 0)
           (4 * (γ : ℝ) / (((k - 1 : ℕ) : ℝ))) :=
-    nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence
+    QuadraticStepRecurrence.le_max_geometric_or_sublinear
       (a := Δ)
-      (γ := γ)
+      (γ := (γ : ℝ)) (hγ := PosReal.coe_pos γ)
       hnonneg
       hrecurrence_gamma
       hk

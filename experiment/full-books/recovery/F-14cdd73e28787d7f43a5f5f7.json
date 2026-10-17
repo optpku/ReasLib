@@ -1,0 +1,45 @@
+{
+  "item_key": "F-14cdd73e28787d7f43a5f5f7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "finite_intersection_projection_primal_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.finite_intersection_projection_primal_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_intersection_projection_primal_point_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.finite_intersection_projection_primal_point_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "finite_intersection_projection_dual_update",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.finite_intersection_projection_dual_update",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "finite_intersection_projection_dual_update_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.finite_intersection_projection_dual_update_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "65b4ec26dd040ac39fd24419aabe539e0558daff9eb19162089101af6d876d9b",
+  "source_target_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826"
+}

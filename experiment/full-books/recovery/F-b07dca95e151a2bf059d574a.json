@@ -1,0 +1,75 @@
+{
+  "item_key": "F-b07dca95e151a2bf059d574a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Corollary_5_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "hessian_matrix",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.hessian_matrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "hessian_matrix_isHermitian",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.hessian_matrix_isHermitian",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "midpointPullbackSecondDeriv_eq_fourHessianQuadratic",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.midpointPullbackSecondDeriv_eq_fourHessianQuadratic",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hessianBilinear_isPosSemidef",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.hessianBilinear_isPosSemidef",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hessianMatrix_posSemidef",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.hessianMatrix_posSemidef",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.hessianMatrix_toEuclideanCLM_eq_continuousLinearMapOfHessian",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hessianOperatorNNNorm_eq_hessianMatrixNNNorm",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.hessianOperatorNNNorm_eq_hessianMatrixNNNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hessianMatrix_nnnorm_le_iff_topEigenvalue_le",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.hessianMatrix_nnnorm_le_iff_topEigenvalue_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convex_is_l_smooth_iff_hessian_max_eigenvalue_le",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.convex_is_l_smooth_iff_hessian_max_eigenvalue_le",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "caf88ede18545b6be6739d4d6dd2ba9d24534e78a2c9e8e20535839a2811fdf0",
+  "source_target_sha256": "57bb1ea9ab48783612760b8e40782f5e0e86f323db3db72fc638f394e5b09127"
+}

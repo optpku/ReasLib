@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.NNReal.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Linarith
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 

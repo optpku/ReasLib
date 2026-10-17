@@ -1,0 +1,69 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_1.lean",
+  "source_sha256": "cc6e57872f0ca63683712bc59cd1646708c28bb8f7155cf772b93faeee5b9b9d",
+  "units": [
+    {
+      "item_key": "C-56c5f5c2e6dbc433982e3a28",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": "IsConditionalGradientProblem",
+      "kind": "class",
+      "line": 27,
+      "original_header": "class IsConditionalGradientProblem (f : E → EReal) (C : Set E) : Prop where\n  f_ne_bot (x : E) : f x ≠ ⊥\n  constraint_nonempty : C.Nonempty\n  constraint_convex : Convex ℝ C\n  constraint_compact : IsCompact C\n  f_convex : is_convex_function f\n  feasible_subset_effective_domain : C ⊆ effective_domain f\n  f_effective_domain_open : IsOpen (effective_domain f)\n  f_toReal_differentiableOn_effective_domain :\n    DifferentiableOn ℝ (fun x ↦ (f x).toReal) (effective_domain f)\n\n/-- A conditional-gradient problem canonically makes the objective `f` a proper\nextended-real-valued function. -/",
+      "natural_language_context": "Definition 13.1: the conditional-gradient problem `min {f x | x ∈ C}` has a nonempty convex\ncompact feasible set `C` in a normed real vector space `E`, an extended-real-valued convex objective\n`f : E → (-∞, ∞]`, the feasibility condition `C ⊆ dom f`, an open effective domain `dom f`, and\ndifferentiability of `f.toReal` on `dom f`.",
+      "source_sha256": "cc6e57872f0ca63683712bc59cd1646708c28bb8f7155cf772b93faeee5b9b9d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cc560a789c564f2eed56d1c7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": null,
+      "kind": "instance",
+      "line": 40,
+      "original_header": "instance {f : E → EReal} {C : Set E} (h : IsConditionalGradientProblem f C) :\n    IsProperExtendedRealFunction f where\n  ne_bot",
+      "natural_language_context": "A conditional-gradient problem canonically makes the objective `f` a proper\nextended-real-valued function.",
+      "source_sha256": "cc6e57872f0ca63683712bc59cd1646708c28bb8f7155cf772b93faeee5b9b9d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f5933b5f0b9bb6646d369b9c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": "IsConditionalGradientProblem.feasible_subset_interior_effective_domain",
+      "kind": "theorem",
+      "line": 51,
+      "original_header": "theorem IsConditionalGradientProblem.feasible_subset_interior_effective_domain\n    {f : E → EReal} {C : Set E} (h : IsConditionalGradientProblem f C) :\n    C ⊆ interior (effective_domain f)",
+      "natural_language_context": "A conditional-gradient problem places every feasible point in the interior of the effective\ndomain of the objective.",
+      "source_sha256": "cc6e57872f0ca63683712bc59cd1646708c28bb8f7155cf772b93faeee5b9b9d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "item_key": "F-2ac33fc719f8018cde54da36",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "separableSum",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.separableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "separableSum_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.separableSum_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PiLp.separableSum",
+      "certificate": "PiLp.recovered_2",
+      "public_reference": "_root_.PiLp.separableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "PiLp.separableSum_apply",
+      "certificate": "PiLp.recovered_3",
+      "public_reference": "_root_.PiLp.separableSum_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "PiLp.instIsProperExtendedRealFunctionSeparableSum",
+      "certificate": "PiLp.recovered_4",
+      "public_reference": "_root_.PiLp.instIsProperExtendedRealFunctionSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "PiLp.instFactLowerSemicontinuousSeparableSum",
+      "certificate": "PiLp.recovered_5",
+      "public_reference": "_root_.PiLp.instFactLowerSemicontinuousSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "PiLp.instFactIsConvexFunctionSeparableSum",
+      "certificate": "PiLp.recovered_6",
+      "public_reference": "_root_.PiLp.instFactIsConvexFunctionSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ereal_coe_sum",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.ereal_coe_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "separable_proximal_objective_eq_sum_coordinate_objectives",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.separable_proximal_objective_eq_sum_coordinate_objectives",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_sum_ne_bot",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.ereal_sum_ne_bot",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_sum_lt_top",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.ereal_sum_lt_top",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "separableSum_proper",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.separableSum_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "instIsProperExtendedRealFunctionSeparableSum",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.instIsProperExtendedRealFunctionSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "coordinate_objective_lt_top_of_isMinOn_separable",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.coordinate_objective_lt_top_of_isMinOn_separable",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_proximal_objective_separable_iff",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.isMinOn_proximal_objective_separable_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_separableSum_eq_coordinatewise",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.prox_separableSum_eq_coordinatewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_separableSum_iff",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.mem_prox_separableSum_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "45fff18c9bea1ed79645d654688942107761ee0dd779ac00ce929f8f63a0d16f",
+  "source_target_sha256": "6f126ad85e0b3ecf70f89d7429d6ed8ca8b747432e39a979ccda401e81f4e69b"
+}

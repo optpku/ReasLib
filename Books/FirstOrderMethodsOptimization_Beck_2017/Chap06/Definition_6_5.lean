@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.NNReal.Defs
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.Real.Sign
+import Mathlib.Order.Interval.Set.ProjIcc
+import Mathlib.Tactic.Positivity
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3
 
@@ -98,7 +102,7 @@ the `i`-th coordinate. -/
 @[simp] theorem twoSidedSoftThreshold_apply
     (ω : ι → NNReal) (α : ι → ENNReal) (x : E) (i : ι) :
     𝓢[ω, α] x i =
-      (if hα : α i = ⊤ then
+      (if α i = ⊤ then
          |𝒯[(ω i : ℝ)] (x i)|
        else
          Set.projIcc 0 (α i).toReal (by positivity) |𝒯[(ω i : ℝ)] (x i)|) *

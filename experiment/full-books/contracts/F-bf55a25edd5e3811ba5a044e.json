@@ -1,0 +1,146 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+  "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+  "units": [
+    {
+      "item_key": "C-1a0f1894c373c5348ae28264",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "set_nonempty_of_mem",
+      "kind": "theorem",
+      "line": 16,
+      "original_header": "theorem set_nonempty_of_mem {C : Set E} (x0 : C) : C.Nonempty",
+      "natural_language_context": "A feasible point `x0 : C` canonically witnesses that the feasible set `C` is nonempty.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "reuse_existing",
+          "final_name": "Set.nonempty_of_mem",
+          "owner_file": null,
+          "source_name": "set_nonempty_of_mem"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-b96f1c5a693bc58e0317f6d2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_subgradient_bound_constant",
+      "kind": "def",
+      "line": 36,
+      "original_header": "def finite_sum_stochastic_subgradient_bound_constant {m : ℕ} (L : Fin m → ℝ) : ℝ",
+      "natural_language_context": "The finite-sum stochastic subgradient bound constant\n`L̃_f = √m * √(∑ i, L_i^2)` from Algorithm 8.12.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-c4404198039e939a5307497d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_projected_subgradient_stepsize",
+      "kind": "def",
+      "line": 40,
+      "original_header": "def finite_sum_stochastic_projected_subgradient_stepsize {m : ℕ}\n    (Θ : ℝ) (L : Fin m → ℝ) (k : ℕ) : ℝ",
+      "natural_language_context": "The textbook stepsize `√(2 Θ m) / (L̃_f √(k + 1))` used in Algorithm 8.12.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-806ad4c89a9e9a4a8b98bf50",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_projected_subgradient_stepsize_eq",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "@[simp] theorem finite_sum_stochastic_projected_subgradient_stepsize_eq {m : ℕ}\n    (Θ : ℝ) (L : Fin m → ℝ) (k : ℕ) :\n    finite_sum_stochastic_projected_subgradient_stepsize Θ L k =\n      Real.sqrt (2 * Θ * (m : ℝ)) /\n        (finite_sum_stochastic_subgradient_bound_constant L * Real.sqrt (k + 1 : ℝ))",
+      "natural_language_context": "The named Algorithm 8.12 stepsize is exactly the textbook formula\n`√(2 Θ m) / (L̃_f √(k + 1))`.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-2b7fa9e6c540c11ce961e04e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_projected_subgradient_method",
+      "kind": "abbrev",
+      "line": 59,
+      "original_header": "abbrev finite_sum_stochastic_projected_subgradient_method {m : ℕ} (C : Set E)\n    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (Θ : ℝ) (L : Fin m → ℝ) (i : ℕ → Ω → Fin m) (g : ℕ → C → Fin m → E) (x0 : C) :\n    ℕ → Ω → C",
+      "natural_language_context": "Algorithm 8.12: for a closed convex feasible set `C`, a feasible initial point `x0`,\ncomponentwise subgradient choices `g k x j`, and a sampled index rule `i_k`, the stochastic\nprojected subgradient method for a finite-sum objective is the Algorithm 8.10 iteration\nspecialized to the sampled direction `g k x (i_k ω)` and the stepsize\n`√(2 Θ m) / (L̃_f √(k + 1))`, where `L̃_f = √m * √(∑ i, L_i^2)`.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-34a7ce5acaa5667944af13a7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_projected_subgradient_method_zero",
+      "kind": "theorem",
+      "line": 82,
+      "original_header": "@[simp] theorem finite_sum_stochastic_projected_subgradient_method_zero (ω : Ω) :\n    x[0] ω = x0",
+      "natural_language_context": "The finite-sum stochastic projected-subgradient sequence starts from the prescribed feasible\ninitial point at every sample `ω`.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    },
+    {
+      "item_key": "C-0387c0254968e1ef48d26256",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "finite_sum_stochastic_projected_subgradient_method_succ",
+      "kind": "theorem",
+      "line": 97,
+      "original_header": "theorem finite_sum_stochastic_projected_subgradient_method_succ (k : ℕ) (ω : Ω) :\n    x[k + 1] ω =\n      metricProjection C (set_nonempty_of_mem x0) hC_closed hC_convex\n        (x[k] ω -\n          (Real.sqrt (2 * Θ * (m : ℝ)) /\n              (finite_sum_stochastic_subgradient_bound_constant L * Real.sqrt (k + 1 : ℝ))) •\n            g k (x[k] ω) (i k ω))",
+      "natural_language_context": "One step of Algorithm 8.12 applies the metric projection onto `C` to the current sample\niterate minus the sampled component subgradient scaled by\n`√(2 Θ m) / (L̃_f √(k + 1))`.",
+      "source_sha256": "27b2f4a6d49110fffb3c8977d7cb3278ff1814e9281569c237ab0912840c8b47",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10"
+      ]
+    }
+  ]
+}

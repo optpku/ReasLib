@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+  "source_sha256": "77365ca19e19beac7791e8a8019b3615c6a55a70fc7d812aa556e695885e24e8",
+  "units": [
+    {
+      "item_key": "C-aa5decf731cc1262cab1ea54",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+      "chapter": "Chap06",
+      "source_name": "smul_iInf_eq_iInf_smul_of_posreal",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma smul_iInf_eq_iInf_smul_of_posreal {ι : Sort*} (g : ι → EReal) (lam : PosReal) :\n    ((lam : EReal) * (⨅ i, g i)) = ⨅ i, (lam : EReal) * g i",
+      "natural_language_context": "Helper for Lemma 6.57: multiplying an `EReal` infimum by a positive finite scalar can be\ndone pointwise under the infimum sign.",
+      "source_sha256": "77365ca19e19beac7791e8a8019b3615c6a55a70fc7d812aa556e695885e24e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e9e0f010ba0f974006dab3c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+      "chapter": "Chap06",
+      "source_name": "smul_infimal_convolution_eq_infimal_convolution_smul",
+      "kind": "lemma",
+      "line": 49,
+      "original_header": "lemma smul_infimal_convolution_eq_infimal_convolution_smul\n    (h1 h2 : E → EReal) (lam : PosReal) :\n    (lam : EReal) • (h1 □ h2) = ((lam : EReal) • h1) □ ((lam : EReal) • h2)",
+      "natural_language_context": "Helper for Lemma 6.57: positive scaling distributes over infimal convolution.",
+      "source_sha256": "77365ca19e19beac7791e8a8019b3615c6a55a70fc7d812aa556e695885e24e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d01bfdb83c60e3654ee37bf0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+      "chapter": "Chap06",
+      "source_name": "smul_moreau_quadratic_kernel_eq_moreau_quadratic_kernel_div",
+      "kind": "lemma",
+      "line": 73,
+      "original_header": "lemma smul_moreau_quadratic_kernel_eq_moreau_quadratic_kernel_div (μ lam : PosReal) :\n    (lam : EReal) • (ω(μ) : E → EReal) = ω(μ / lam)",
+      "natural_language_context": "Helper for Lemma 6.57: scaling the Moreau quadratic kernel by `λ` replaces `μ` with `μ / λ`.",
+      "source_sha256": "77365ca19e19beac7791e8a8019b3615c6a55a70fc7d812aa556e695885e24e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c13afc36c2d18cdfd31f5105",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+      "chapter": "Chap06",
+      "source_name": "smul_moreau_envelope_eq_moreau_envelope_scaled_function",
+      "kind": "theorem",
+      "line": 89,
+      "original_header": "theorem smul_moreau_envelope_eq_moreau_envelope_scaled_function\n    (f : E → EReal) (μ lam : PosReal) :\n    (lam : EReal) • M[μ, f] =\n      M[μ / lam, (lam : EReal) • f]",
+      "natural_language_context": "Lemma 6.57: scaling the Moreau envelope by a positive scalar `λ` is the same as taking the\nMoreau envelope of the scaled function `λ f` with parameter `μ / λ`. The textbook proper,\nclosed, and convex hypotheses on `f` are redundant for this scaling identity, and the owner-level\nequality itself does not need a separate positivity hypothesis on `μ` because that is already\nencoded by `μ : PosReal`.",
+      "source_sha256": "77365ca19e19beac7791e8a8019b3615c6a55a70fc7d812aa556e695885e24e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

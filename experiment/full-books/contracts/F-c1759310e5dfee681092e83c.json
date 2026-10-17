@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_2.lean",
+  "source_sha256": "74a571c698e7db8c27c104ae3563f5b690cbef442e23eb39d14d234129985222",
+  "units": [
+    {
+      "item_key": "C-0504205ec4d8311b9c1e6b3a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_2.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_inner_eq_singleton_sub",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem prox_inner_eq_singleton_sub (a x : E) :\n    prox[fun u ↦ ((⟪a, u⟫ : ℝ) : EReal)] x = {x - a}",
+      "natural_language_context": "Proposition 6.2.2: for the linear functional `u ↦ ⟪a, u⟫_ℝ`, the proximal mapping at `x` is\nthe singleton `{x - a}`. Equivalently, the proximal operator of this rank-one functional\ntranslates `x` by `-a`.",
+      "source_sha256": "74a571c698e7db8c27c104ae3563f5b690cbef442e23eb39d14d234129985222",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dfbf94f2196042459cfa16a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_2.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_inner_add_const_eq_singleton_sub",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem prox_inner_add_const_eq_singleton_sub (a x : E) (b : ℝ) :\n    prox[fun u ↦ ((⟪a, u⟫ + b : ℝ) : EReal)] x = {x - a}",
+      "natural_language_context": "For the affine function `u ↦ ⟪a, u⟫_ℝ + b`, the proximal mapping at `x` is still the singleton\n`{x - a}`; the additive constant is derived data and does not affect `prox`.",
+      "source_sha256": "74a571c698e7db8c27c104ae3563f5b690cbef442e23eb39d14d234129985222",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.Group.Pi.Basic
+import Mathlib.Algebra.Notation.Pi.Basic
+import Mathlib.Data.Matrix.Mul
+import Mathlib.Data.Real.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 
 -- Declarations for this item will be appended below by the statement pipeline.

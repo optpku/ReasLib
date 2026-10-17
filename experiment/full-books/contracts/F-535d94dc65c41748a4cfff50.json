@@ -1,0 +1,216 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+  "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+  "units": [
+    {
+      "item_key": "C-7c52d70b14486a0147c512a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg",
+      "kind": "structure",
+      "line": 26,
+      "original_header": "structure IsSmoothApproximationNonneg (h hμ : E → ℝ) (α β : NNReal) (μ : PosReal) : Prop where\n  convex : ConvexOn ℝ Set.univ hμ\n  lower_le (x : E) : hμ x ≤ h x\n  upper_le (x : E) : h x ≤ hμ x + (β : ℝ) * (μ : ℝ)\n  smooth : is_l_smooth_on hμ Set.univ (α / toNNReal μ)\n\n/-- A function `hμ` is a `1 / μ`-smooth approximation of `h` with positive parameters `(α, β)`.\nThis is the textbook source-facing view of `IsSmoothApproximationNonneg`, obtained by coercing the\nparameters to `NNReal`. -/",
+      "natural_language_context": "A function `hμ` is a `1 / μ`-smooth approximation of `h` with nonnegative parameters\n`(α, β)` when it is convex, lies between `h` and `h + β μ`, and is globally `(α / μ)`-smooth.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7dc28cd29bfab98af2b1ed8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximation",
+      "kind": "abbrev",
+      "line": 35,
+      "original_header": "abbrev IsSmoothApproximation (h hμ : E → ℝ) (α β μ : PosReal) : Prop",
+      "natural_language_context": "A function `hμ` is a `1 / μ`-smooth approximation of `h` with positive parameters `(α, β)`.\nThis is the textbook source-facing view of `IsSmoothApproximationNonneg`, obtained by coercing the\nparameters to `NNReal`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cb0d4e7c988ca82e2ccb9b16",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximation.toNonneg",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem toNonneg\n    {h hμ : E → ℝ} {α β μ : PosReal} (hh : IsSmoothApproximation h hμ α β μ) :\n    IsSmoothApproximationNonneg h hμ (toNNReal α) (toNNReal β) μ",
+      "natural_language_context": "A positive-parameter smooth approximation is also a nonnegative-parameter smooth approximation\nafter coercing the parameters to `NNReal`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-64061695d08899f158a8e684",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_nonneg",
+      "kind": "def",
+      "line": 53,
+      "original_header": "def is_smoothable_nonneg (h : E → ℝ) (α β : NNReal) : Prop",
+      "natural_language_context": "A function `h : E → ℝ` is nonnegatively `(α, β)`-smoothable if for every `μ > 0` there exists\na `1 / μ`-smooth approximation of `h` with nonnegative parameters `(α, β)`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6f1f1281265fd5ea441487ae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable",
+      "kind": "abbrev",
+      "line": 59,
+      "original_header": "abbrev is_smoothable (h : E → ℝ) (α β : PosReal) : Prop",
+      "natural_language_context": "Definition 10.43: a function `h : E → ℝ` is `(α, β)`-smoothable if for every `μ > 0` there\nexists a `1 / μ`-smooth approximation of `h` with parameters `(α, β)`. This is the textbook\npositive-parameter view of `is_smoothable_nonneg`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a6b6db7973c86b19a559f947",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_nonneg_convex",
+      "kind": "theorem",
+      "line": 66,
+      "original_header": "theorem is_smoothable_nonneg_convex\n    {h : E → ℝ} {α β : NNReal} (hh : is_smoothable_nonneg h α β) :\n    ConvexOn ℝ Set.univ h",
+      "natural_language_context": "A nonnegatively smoothable function is convex on the whole ambient space.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df8819ead315450f75592424",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_convex",
+      "kind": "theorem",
+      "line": 102,
+      "original_header": "theorem is_smoothable_convex\n    {h : E → ℝ} {α β : PosReal} (hh : is_smoothable h α β) :\n    ConvexOn ℝ Set.univ h",
+      "natural_language_context": "A smoothable function is convex on the whole ambient space.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-63032a33f5b81be8b6b66413",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_nonneg_exists_smooth_approximation",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem is_smoothable_nonneg_exists_smooth_approximation\n    {h : E → ℝ} {α β : NNReal} (hh : is_smoothable_nonneg h α β) (μ : PosReal) :\n    ∃ hμ : E → ℝ, IsSmoothApproximationNonneg h hμ α β μ",
+      "natural_language_context": "For every positive parameter `μ`, a nonnegatively smoothable function admits a\n`1 / μ`-smooth approximation with the same parameters `(α, β)`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df88a147ac2a8b06322322a6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_exists_smooth_approximation",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem is_smoothable_exists_smooth_approximation\n    {h : E → ℝ} {α β : PosReal} (hh : is_smoothable h α β) (μ : PosReal) :\n    ∃ hμ : E → ℝ, IsSmoothApproximation h hμ α β μ",
+      "natural_language_context": "For every positive parameter `μ`, a smoothable function admits a `1 / μ`-smooth approximation\nwith the same parameters `(α, β)`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-00f1490331cc372293271582",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_43.lean",
+      "chapter": "Chap10",
+      "source_name": "is_smoothable_to_nonneg",
+      "kind": "theorem",
+      "line": 125,
+      "original_header": "theorem is_smoothable_to_nonneg\n    {h : E → ℝ} {α β : PosReal} (hh : is_smoothable h α β) :\n    is_smoothable_nonneg h (toNNReal α) (toNNReal β)",
+      "natural_language_context": "A positively parametrized smoothable function is also nonnegatively smoothable after coercing\nits parameters to `NNReal`.",
+      "source_sha256": "d3825616768f42e02583b2c8751107661c5364c0198943001e3873917add33a0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

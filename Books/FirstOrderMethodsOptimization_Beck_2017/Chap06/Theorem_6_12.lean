@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Data.EReal.Inv
+import Mathlib.Algebra.Group.Pointwise.Set.Scalar
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.NormNum
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_11
 
 -- Declarations for this item will be appended below by the statement pipeline.

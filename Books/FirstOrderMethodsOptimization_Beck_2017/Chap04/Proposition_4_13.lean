@@ -214,7 +214,7 @@ theorem convex_quadratic_function_conjugate_eq_of_mem_quadratic_affine_range
 -- `y - b`; along its scalar multiples the Fenchel objective tends to `∞`, so the supremum is `⊤`.
 /-- Outside the affine set `b + Range(A)`, the conjugate of the positive-semidefinite quadratic is
 `∞`. -/
-theorem convex_quadratic_function_conjugate_eq_top_of_not_mem_quadratic_affine_range
+theorem convex_quadratic_function_conjugate_eq_top
     (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.PosSemidef) (b y : E) (c : ℝ)
     (hy : y ∉ quadratic_affine_range A b) :
     ((fun z : E ↦ (quadratic_affine_function A b c z : EReal))∗) y = ⊤ := by
@@ -330,7 +330,7 @@ theorem convex_quadratic_function_conjugate_eq
   · intro hy
     -- Outside the affine range, the kernel-ray argument gives the `∞` branch directly.
     exact
-      convex_quadratic_function_conjugate_eq_top_of_not_mem_quadratic_affine_range
+      convex_quadratic_function_conjugate_eq_top
         A hA b y c hy
 
 end

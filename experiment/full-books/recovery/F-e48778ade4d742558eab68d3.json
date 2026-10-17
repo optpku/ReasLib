@@ -1,0 +1,27 @@
+{
+  "item_key": "F-e48778ade4d742558eab68d3",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_mapping_smul_precompose_inv_smul",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_mapping_smul_precompose_inv_smul",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0d0b26e7932cf07ab7e44de209a7ba7f63b93b374396ffbeade0af4efaf55a99",
+  "source_target_sha256": "5a8c3bce09ed6b6f83386553c5cadaee5ee153f869f80eed72cd13e6c12e242e"
+}

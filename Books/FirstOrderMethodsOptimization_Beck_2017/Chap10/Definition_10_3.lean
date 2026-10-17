@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.NNReal.Defs
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Topology.Semicontinuity.Defs
+import Mathlib.Order.Bounds.Defs
+import Mathlib.Topology.Closure
+import Mathlib.Analysis.Convex.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
@@ -74,7 +81,7 @@ instance instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem
   h.f_proper
 
 /-- The nonsmooth term of a composite smooth minimization problem is proper. -/
-instance instIsProperExtendedRealFunctionRightOfIsCompositeSmoothMinimizationProblem
+instance instIsProperExtendedRealFunctionRight
     (h : IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :
     IsProperExtendedRealFunction g :=
   h.g_proper

@@ -1,0 +1,61 @@
+{
+  "item_key": "F-d64b11e60b7a13d1c59e9260",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.f_effective_domain_nonempty",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_1",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.f_effective_domain_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.f_proper",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_2",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.f_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_3",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.instIsProperExtendedRealFunctionOfIsCompositeSmoothMinimizationProblem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.instIsProperExtendedRealFunctionRightOfIsCompositeSmoothMinimizationProblem",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_4",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.instIsProperExtendedRealFunctionRight",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.instFactLowerSemicontinuousRightOfIsCompositeSmoothMinimizationProblem",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_5",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.instFactLowerSemicontinuousRightOfIsCompositeSmoothMinimizationProblem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsCompositeSmoothMinimizationProblem.instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem",
+      "certificate": "IsCompositeSmoothMinimizationProblem.recovered_6",
+      "public_reference": "_root_.IsCompositeSmoothMinimizationProblem.instFactIsConvexFunctionRightOfIsCompositeSmoothMinimizationProblem",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fdf0f96521df6f9fb1712fbaea9cb4555f86976cb85243deff7947c0107a18c5",
+  "source_target_sha256": "37b9281f8da8e3568769616c1b0b53b67d55862b00e6642c7b7f6bf6ad5c83a1"
+}

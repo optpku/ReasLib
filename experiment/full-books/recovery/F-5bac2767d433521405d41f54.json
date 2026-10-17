@@ -1,0 +1,87 @@
+{
+  "item_key": "F-5bac2767d433521405d41f54",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "toERealIsConvexFunction",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.toERealIsConvexFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsFiberLtOfSInfRangeLt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.existsFiberLtOfSInfRangeLt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "erealLeCoeOfForallPosAdd",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.erealLeCoeOfForallPosAdd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialInfimumOnSecondComboLeAddEps",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.partialInfimumOnSecondComboLeAddEps",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialInfimumOnSecondIsConvex",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.partialInfimumOnSecondIsConvex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partialIInfOnSecondIsConvex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.partialIInfOnSecondIsConvex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimalConvolutionKernelConvex",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.infimalConvolutionKernelConvex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimalConvolution_eq_bot_of_exists_eq_bot",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.infimalConvolution_eq_bot_of_exists_eq_bot",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "forall_eq_top_of_not_effectiveDomain_nonempty",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.forall_eq_top_of_not_effectiveDomain_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimal_convolution_is_convex_of_proper",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.infimal_convolution_is_convex_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimal_convolution_is_convex",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.infimal_convolution_is_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "88d205687d2baf995f3647bf69d7121e03e5914bcd761edb40a8f5987dacf10b",
+  "source_target_sha256": "a4bbe0ac224395ee011b6a5964b8bd68e9dbc4e09a61f42f453845541c2926db"
+}

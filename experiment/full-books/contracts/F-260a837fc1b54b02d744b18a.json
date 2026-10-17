@@ -1,0 +1,306 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+  "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+  "units": [
+    {
+      "item_key": "C-2586955aebf592734a5041d1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "halvingCount",
+      "kind": "abbrev",
+      "line": 27,
+      "original_header": "abbrev halvingCount (a : ℕ → ℝ) (m : ℕ) : ℕ",
+      "natural_language_context": "Helper for Lemma 11.7: the number of halving steps among the first `m` transitions.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40d962e169e2adaffa9f7f52",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "strictHalfRatioCount",
+      "kind": "abbrev",
+      "line": 32,
+      "original_header": "abbrev strictHalfRatioCount (a : ℕ → ℝ) (m : ℕ) : ℕ",
+      "natural_language_context": "Helper for Lemma 11.7: the number of strict-half-ratio steps among the first `m`\ntransitions.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-76fe09a30d26e56915ac6916",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "quadratic_step_recurrence_antitone",
+      "kind": "lemma",
+      "line": 36,
+      "original_header": "lemma quadratic_step_recurrence_antitone\n    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / (γ : ℝ)) * (a (k + 1)) ^ 2) :\n    Antitone a",
+      "natural_language_context": "Helper for Lemma 11.7: the quadratic recurrence makes the sequence antitone.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-217ae81cd9200a59f77df0b9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "halvingCount_succ",
+      "kind": "lemma",
+      "line": 48,
+      "original_header": "private lemma halvingCount_succ (m : ℕ) :\n    halvingCount a (m + 1) =\n      halvingCount a m + if a (m + 1) ≤ a m / 2 then 1 else 0",
+      "natural_language_context": "Helper for Lemma 11.7: the halving-step count gains one exactly when the latest step halves.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-041be92eb867aacf14d40e7a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "strictHalfRatioCount_succ",
+      "kind": "lemma",
+      "line": 60,
+      "original_header": "private lemma strictHalfRatioCount_succ (m : ℕ) :\n    strictHalfRatioCount a (m + 1) =\n      strictHalfRatioCount a m + if a m / 2 < a (m + 1) then 1 else 0",
+      "natural_language_context": "Helper for Lemma 11.7: the strict-half-ratio count gains one exactly when the latest step is\nstrictly above the half ratio.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1c2e99f941ece61b25c5c34b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "halvingCount_add_strictHalfRatioCount_eq",
+      "kind": "lemma",
+      "line": 72,
+      "original_header": "private lemma halvingCount_add_strictHalfRatioCount_eq (m : ℕ) :\n    halvingCount a m + strictHalfRatioCount a m = m",
+      "natural_language_context": "Helper for Lemma 11.7: each prefix step is either a halving step or a strict-half-ratio\nstep, so the two counts partition the prefix.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5b12a218bf1448407c2cd52b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "reciprocal_increment_ge_one_div_two_gamma_of_strict_half_ratio",
+      "kind": "lemma",
+      "line": 80,
+      "original_header": "lemma reciprocal_increment_ge_one_div_two_gamma_of_strict_half_ratio\n    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / (γ : ℝ)) * (a (k + 1)) ^ 2)\n    (k : ℕ)\n    (hak : 0 < a k)\n    (hak_succ : 0 < a (k + 1))\n    (hhalf : a k / 2 < a (k + 1)) :\n    1 / (2 * (γ : ℝ)) ≤ 1 / a (k + 1) - 1 / a k",
+      "natural_language_context": "Helper for Lemma 11.7: a strict-half-ratio step yields a uniform reciprocal increment.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-312785d35a89310632ae6a77",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "geometric_prefix_bound_of_halving_count",
+      "kind": "lemma",
+      "line": 121,
+      "original_header": "lemma geometric_prefix_bound_of_halving_count\n    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / (γ : ℝ)) * (a (k + 1)) ^ 2)\n    (m : ℕ) :\n    a m ≤ ((1 / 2 : ℝ) ^ halvingCount a m) * a 0",
+      "natural_language_context": "Helper for Lemma 11.7: every halving step contributes one factor `1 / 2` to the prefix\nbound.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ad50453ef6e5555b3e2b1444",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "reciprocal_prefix_bound_of_strict_half_ratio_count",
+      "kind": "lemma",
+      "line": 151,
+      "original_header": "lemma reciprocal_prefix_bound_of_strict_half_ratio_count\n    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / (γ : ℝ)) * (a (k + 1)) ^ 2)\n    (m : ℕ) (hm_pos : 0 < a m) :\n    (strictHalfRatioCount a m : ℝ) / (2 * (γ : ℝ)) ≤ 1 / a m - 1 / a 0",
+      "natural_language_context": "Helper for Lemma 11.7: every strict-half-ratio step contributes one reciprocal increment of\nsize at least `1 / (2γ)`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3deba92da7c3f96a3f4ba34c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "half_count_dichotomy_of_partition",
+      "kind": "lemma",
+      "line": 188,
+      "original_header": "private lemma half_count_dichotomy_of_partition {h r m : ℕ} (hsum : h + r = m) :\n    ((m : ℝ) / 2 ≤ h) ∨ ((m : ℝ) / 2 ≤ r)",
+      "natural_language_context": "Helper for Lemma 11.7: if the halving and strict-half-ratio counts partition a prefix, then at\nleast one of the two counts is at least half of the prefix length.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-366ee3ac9752537d039310dd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "geometric_branch_le_target_of_halving_count",
+      "kind": "lemma",
+      "line": 201,
+      "original_header": "private lemma geometric_branch_le_target_of_halving_count\n    {a0 : ℝ} (ha0 : 0 ≤ a0) {h m : ℕ}\n    (hhalf : ((m : ℝ) / 2 ≤ h)) :\n    ((1 / 2 : ℝ) ^ h) * a0 ≤ ((1 / 2 : ℝ) ^ ((m : ℝ) / 2)) * a0",
+      "natural_language_context": "Helper for Lemma 11.7: once at least half of the first `m` steps are halving steps, the\ngeometric prefix bound is at most the textbook target `((1 / 2) ^ (m / 2)) * a0`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-30b4c7d086caa0c7198c20b8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "sublinear_branch_le_target_of_strict_half_ratio_count",
+      "kind": "lemma",
+      "line": 214,
+      "original_header": "private lemma sublinear_branch_le_target_of_strict_half_ratio_count\n    {x : ℝ} (hx : 0 < x) {r m : ℕ} (hm : 1 ≤ m)\n    (hhalf : ((m : ℝ) / 2 ≤ r))\n    (hrecip : (r : ℝ) / (2 * (γ : ℝ)) ≤ 1 / x) :\n    x ≤ 4 * (γ : ℝ) / (m : ℝ)",
+      "natural_language_context": "Helper for Lemma 11.7: once at least half of the first `m` steps are strict-half-ratio steps,\nthe reciprocal prefix bound inverts to the textbook sublinear target `4γ / m`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8750b4ae868fe4ba4c40c0d8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "geometric_term_le_epsilon_of_log_bound",
+      "kind": "lemma",
+      "line": 249,
+      "original_header": "lemma geometric_term_le_epsilon_of_log_bound\n    {a0 : ℝ} (ha0 : 0 < a0) (ε : PosReal) {m : ℕ}\n    (hlog :\n      (2 / Real.log 2) * (Real.log a0 + Real.log (1 / (ε : ℝ))) ≤ (m : ℝ)) :\n    ((1 / 2 : ℝ) ^ ((m : ℝ) / 2)) * a0 ≤ ε",
+      "natural_language_context": "Helper for Lemma 11.7: the logarithmic lower bound on the iteration count forces the\ngeometric term below `ε`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eae8064408376978f94ada34",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence",
+      "kind": "lemma",
+      "line": 324,
+      "original_header": "lemma nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence\n    {n : ℕ} (hn : 2 ≤ n) :\n    a n ≤\n      max (((1 / 2 : ℝ) ^ (((n - 1 : ℕ) : ℝ) / 2)) * a 0)\n        (4 * (γ : ℝ) / ((n - 1 : ℕ) : ℝ))",
+      "natural_language_context": "Lemma 11.7 (1): if a nonnegative scalar sequence satisfies\n`a k - a (k + 1) ≥ (1 / γ) * a (k + 1)^2` for every `k` and some positive `γ`, then for every\n`n ≥ 2` one has\n`a n ≤ max {((1 / 2)^((n - 1) / 2)) * a 0, 4γ / (n - 1)}`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-06cd41203073f4876488e240",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "chapter": "Chap11",
+      "source_name": "nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence",
+      "kind": "lemma",
+      "line": 407,
+      "original_header": "lemma nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence\n    (ε : PosReal)\n    {n : ℕ}\n    (hn :\n      max\n          ((2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / (ε : ℝ))))\n          (4 * (γ : ℝ) / (ε : ℝ)) +\n        1 ≤\n        (n : ℝ)) :\n    a n ≤ ε",
+      "natural_language_context": "Lemma 11.7 (2): if `ε > 0` and\n`n ≥ max {(2 / log 2) * (log (a 0) + log (1 / ε)), 4γ / ε} + 1`,\nthen the same recurrence implies `a n ≤ ε`.",
+      "source_sha256": "9736c885b2f79fc90ef8bcdeb34e118ff270471a583376f683ea45e93eb5e141",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

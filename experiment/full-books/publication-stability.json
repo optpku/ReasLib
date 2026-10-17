@@ -1,6 +1,6 @@
 {
-  "started_at": "2026-10-16T22:47:15.438500+00:00",
-  "baseline_fingerprint": "45b8096f77af870f11fb970bcbe70fe8ddccd6cd60c807a542a6fe12d52c1bf9",
+  "started_at": "2026-10-17T05:50:18.055246+00:00",
+  "baseline_fingerprint": "0bd28c54a93c22844f5dd9c44c31bc657d6ebddafe3b284189cce058b0b71cc3",
   "batches": [
     {
       "batch": "full-books-batch-001",
@@ -61,9 +61,14 @@
       "batch": "full-books-batch-012",
       "total": 48,
       "strict_accepted": 48
+    },
+    {
+      "batch": "full-books-batch-013",
+      "total": 48,
+      "strict_accepted": 48
     }
   ],
-  "completed_at": "2026-10-16T22:55:22.456074+00:00",
+  "completed_at": "2026-10-17T05:59:44.216495+00:00",
   "status": "stable",
   "source_and_receipt_bytes_unchanged": true
 }

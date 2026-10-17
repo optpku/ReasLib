@@ -1,0 +1,45 @@
+{
+  "item_key": "F-b6009ab47f871662674b6cec",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "conjugate_function_strongDual",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.conjugate_function_strongDual",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conjugate_function_strongDual_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conjugate_function_strongDual_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_effective_domain_conjugate_function_strongDual",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_effective_domain_conjugate_function_strongDual",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugateFunctionStrongDual_closedConvex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.conjugateFunctionStrongDual_closedConvex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6b2c4c5b537061a34aed02398384a6b3c3c737dbe4dbecd722e8ae83c6276fe4",
+  "source_target_sha256": "47e5d035002ad815ebe1ad8cb8b3786bf63dfe07ef877ce9eff6c648abc799cc"
+}

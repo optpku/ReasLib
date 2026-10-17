@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Order.Filter.Extr
+import Mathlib.Topology.Semicontinuity.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6

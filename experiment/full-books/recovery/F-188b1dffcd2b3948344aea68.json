@@ -1,0 +1,43 @@
+{
+  "item_key": "F-188b1dffcd2b3948344aea68",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsDualBlockProximalGradientProblem",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "qualification_nonempty_iff_exists_mem_intrinsicInterior",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.qualification_nonempty_iff_exists_mem_intrinsicInterior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsDualBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem",
+      "certificate": "IsDualBlockProximalGradientProblem.recovered_2",
+      "public_reference": "_root_.IsDualBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsDualBlockProximalGradientProblem.exists_mem_intrinsicInterior",
+      "certificate": "IsDualBlockProximalGradientProblem.recovered_3",
+      "public_reference": "_root_.IsDualBlockProximalGradientProblem.exists_mem_intrinsicInterior",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "993d89125270ae9f0d2dde4f121583ee9ccbe4c351379ab7c8a48a73d0feb2c0",
+  "source_target_sha256": "d2a7957fcf59c30b57f72017046de230524754dc46eda894286c94adfc3d1327"
+}

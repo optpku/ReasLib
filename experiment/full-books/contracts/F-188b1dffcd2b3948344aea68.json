@@ -1,0 +1,98 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+  "source_sha256": "2f1f86c88610df4d259ae04a059779ddb6a0855fd5b7fefbd4de9db364b7bb09",
+  "units": [
+    {
+      "item_key": "C-466f4ee032d7a610020e1705",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBlockProximalGradientProblem",
+      "kind": "class",
+      "line": 34,
+      "original_header": "class IsDualBlockProximalGradientProblem\n    {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) (σ : PosReal) : Prop\n    extends IsProperExtendedRealFunction f where\n  f_closed : LowerSemicontinuous f\n  f_strongly_convex :\n    StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal)\n  g_proper (i : Fin p) : IsProperExtendedRealFunction (g i)\n  g_closed (i : Fin p) : LowerSemicontinuous (g i)\n  g_convex (i : Fin p) : is_convex_function (g i)\n  qualification :\n    (intrinsicInterior ℝ (effective_domain f) ∩\n      ⋂ i : Fin p, intrinsicInterior ℝ (effective_domain (g i))).Nonempty\n\n/-- The block relative-interior qualification is equivalent to the source wording that there is a\npoint lying in `ri (dom f)` and in `ri (dom gᵢ)` for every block `i`. -/",
+      "natural_language_context": "Definition 12.15: Assumption 12.14 for the dual block proximal-gradient model says that\n`f : E → (-∞, ∞]` is proper, closed, and `σ`-strongly convex for a positive parameter\n`σ : PosReal`; each `gᵢ : E → (-∞, ∞]` is proper, closed, and convex; and the qualification\n`ri (dom f) ∩ ⋂ i, ri (dom gᵢ) ≠ ∅` holds.",
+      "source_sha256": "2f1f86c88610df4d259ae04a059779ddb6a0855fd5b7fefbd4de9db364b7bb09",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b7b83802c9c94cb6e722c209",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "qualification_nonempty_iff_exists_mem_intrinsicInterior",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "theorem qualification_nonempty_iff_exists_mem_intrinsicInterior\n    {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) :\n    (intrinsicInterior ℝ (effective_domain f) ∩\n      ⋂ i : Fin p, intrinsicInterior ℝ (effective_domain (g i))).Nonempty ↔\n      ∃ xHat,\n        xHat ∈ intrinsicInterior ℝ (effective_domain f) ∧\n        ∀ i : Fin p, xHat ∈ intrinsicInterior ℝ (effective_domain (g i))",
+      "natural_language_context": "The block relative-interior qualification is equivalent to the source wording that there is a\npoint lying in `ri (dom f)` and in `ri (dom gᵢ)` for every block `i`.",
+      "source_sha256": "2f1f86c88610df4d259ae04a059779ddb6a0855fd5b7fefbd4de9db364b7bb09",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-75e9b366cb7574afd2b3065f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem",
+      "kind": "instance",
+      "line": 66,
+      "original_header": "instance instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem\n    {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}\n    (h : IsDualBlockProximalGradientProblem f g σ) :\n    IsProperExtendedRealFunction f",
+      "natural_language_context": "Assumption 12.14 canonically provides properness of the primal term `f`.",
+      "source_sha256": "2f1f86c88610df4d259ae04a059779ddb6a0855fd5b7fefbd4de9db364b7bb09",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-21a96ed7170d990cbeb16f65",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBlockProximalGradientProblem.exists_mem_intrinsicInterior",
+      "kind": "theorem",
+      "line": 74,
+      "original_header": "theorem exists_mem_intrinsicInterior\n    {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}\n    (h : IsDualBlockProximalGradientProblem f g σ) :\n    ∃ xHat,\n      xHat ∈ intrinsicInterior ℝ (effective_domain f) ∧\n      ∀ i : Fin p, xHat ∈ intrinsicInterior ℝ (effective_domain (g i))",
+      "natural_language_context": "Assumption 12.14 provides a point lying in `ri (dom f)` and in every block relative interior\n`ri (dom gᵢ)`.",
+      "source_sha256": "2f1f86c88610df4d259ae04a059779ddb6a0855fd5b7fefbd4de9db364b7bb09",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

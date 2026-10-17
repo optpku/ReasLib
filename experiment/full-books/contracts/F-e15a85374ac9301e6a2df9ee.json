@@ -1,0 +1,204 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+  "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+  "units": [
+    {
+      "item_key": "C-ef667e35accfe5bdda21239d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "IsStdSimplexMultiplier",
+      "kind": "def",
+      "line": 30,
+      "original_header": "def IsStdSimplexMultiplier\n    (xStar g : Fin n → ℝ) (μ : ℝ) : Prop",
+      "natural_language_context": "The simplex multiplier condition says that a coordinate vector `g` is constant on the positive\nsupport of `xStar` with common value `μ`, and that the remaining coordinates are bounded below by\n`μ`.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-f14ef92332e1f5ec2c35b1fc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "IsStdSimplexMultiplier.eq_of_pos",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma eq_of_pos {μ : ℝ} (h : IsStdSimplexMultiplier xStar g μ) (i : Fin n)\n    (hi : 0 < xStar i) :\n    g i = μ",
+      "natural_language_context": "",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-e9b253f09e4db0ff70003bbf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "IsStdSimplexMultiplier.le_of_eq_zero",
+      "kind": "lemma",
+      "line": 42,
+      "original_header": "lemma le_of_eq_zero {μ : ℝ} (h : IsStdSimplexMultiplier xStar g μ) (i : Fin n)\n    (hi : xStar i = 0) :\n    μ ≤ g i",
+      "natural_language_context": "",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-26cd5e2c40fbfe03eca4eff0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_forall_dotProduct_sub_nonneg",
+      "kind": "lemma",
+      "line": 51,
+      "original_header": "private lemma neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_forall_dotProduct_sub_nonneg\n    (hxStar : xStar ∈ Δ) :\n    -dotProductEquiv ℝ (Fin n) g ∈ N[Δ](xStar) ↔\n      ∀ x ∈ Δ, 0 ≤ dotProduct g (x - xStar)",
+      "natural_language_context": "Helper for Proposition 3.34: normal-cone membership for `-dotProductEquiv ℝ (Fin n) g` is the\nsame as the source variational inequality on the simplex.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-1c1a08f5df633ed5561a3a67",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "exists_pos_of_mem_stdSimplex",
+      "kind": "lemma",
+      "line": 66,
+      "original_header": "lemma exists_pos_of_mem_stdSimplex (hxStar : xStar ∈ Δ) :\n    ∃ i : Fin n, 0 < xStar i",
+      "natural_language_context": "Helper for Proposition 3.34: a point of the simplex has at least one positive coordinate.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-9768f332b3cf3e690508f602",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "shiftMass_mem_stdSimplex",
+      "kind": "lemma",
+      "line": 77,
+      "original_header": "lemma shiftMass_mem_stdSimplex (hxStar : xStar ∈ Δ) (i j : Fin n) {ε : ℝ}\n    (hε_nonneg : 0 ≤ ε) (hε_le : ε ≤ xStar i) :\n    xStar + ε • (Pi.single j 1 - Pi.single i 1) ∈ Δ",
+      "natural_language_context": "Helper for Proposition 3.34: moving mass from coordinate `i` to coordinate `j` by an amount\n`ε` bounded by `xStar i` keeps the point inside the simplex.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-fab83a8c5caa38512a4e6016",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "dotProduct_shiftMass_sub",
+      "kind": "lemma",
+      "line": 105,
+      "original_header": "lemma dotProduct_shiftMass_sub (i j : Fin n) (ε : ℝ) :\n    dotProduct g ((xStar + ε • (Pi.single j 1 - Pi.single i 1)) - xStar) =\n      ε * (g j - g i)",
+      "natural_language_context": "Helper for Proposition 3.34: the mass-transfer perturbation turns the variational inequality\ninto the scalar comparison `ε * (g j - g i)`.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-3a772219bc159ea444e439f8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier",
+      "kind": "theorem",
+      "line": 130,
+      "original_header": "theorem neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier\n    (hxStar : xStar ∈ Δ) :\n    -dotProductEquiv ℝ (Fin n) g ∈ N[Δ](xStar) ↔\n      ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ",
+      "natural_language_context": "Normal-cone form of the simplex multiplier criterion: for a feasible point\n`xStar ∈ stdSimplex ℝ (Fin n)`, the negative Euclidean-dual vector corresponding to `g` lies in the\nnormal cone of the simplex at `xStar` if and only if `g` satisfies the scalar simplex multiplier\ncondition.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    },
+    {
+      "item_key": "C-2071d480ef90d28cfa5b7919",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_34.lean",
+      "chapter": "Chap03",
+      "source_name": "dotProduct_sub_nonneg_on_stdSimplex_iff_exists_multiplier",
+      "kind": "theorem",
+      "line": 205,
+      "original_header": "theorem dotProduct_sub_nonneg_on_stdSimplex_iff_exists_multiplier\n    (hxStar : xStar ∈ Δ) :\n    (∀ x ∈ Δ, 0 ≤ dotProduct g (x - xStar)) ↔\n      ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ",
+      "natural_language_context": "Proposition 3.34: for a point `xStar` of the unit simplex `Δ_n`, the condition\n`gᵀ (x - xStar) ≥ 0` for every `x ∈ Δ_n` is equivalent to the existence of a scalar `μ` such that\n`g i = μ` whenever `xStar i > 0` and `μ ≤ g i` whenever `xStar i = 0`. This is the source-facing\nvariational-inequality view of the normal-cone statement\n`neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier`.",
+      "source_sha256": "38a52a90b3028c8bb00a9d4fd50f7f8d00ad2d88221a5c70aeb58ccae1770ac4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_3",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.LinearAlgebra.Matrix.Dual",
+        "Mathlib.Tactic.Recall"
+      ]
+    }
+  ]
+}

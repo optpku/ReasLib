@@ -1,0 +1,81 @@
+{
+  "item_key": "F-58593afc5ca1e5e0b9b31a35",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "metricProjection_sqdist_drop_le",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.metricProjection_sqdist_drop_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_sqdist_step_le",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.alternating_projection_sqdist_step_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_prefix_sqdist_le",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.alternating_projection_prefix_sqdist_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_sum_sq_infDist_le",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.alternating_projection_sum_sq_infDist_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_fejer",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.alternating_projection_fejer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_infDist_tendsto_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.alternating_projection_infDist_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_exists_prefix_iterate_infDist_le",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.alternating_projection_exists_prefix_iterate_infDist_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_has_mapClusterPt",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.alternating_projection_has_mapClusterPt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_cluster_point_mem_intersection",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.alternating_projection_cluster_point_mem_intersection",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_projection_tendsto_point_in_intersection",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.alternating_projection_tendsto_point_in_intersection",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "37126fc61b0021ad97b3a5978319156609b89303c865d9a002ebfe2bd167d64c",
+  "source_target_sha256": "3c980cab80d452152d75563df35f95fb08a7af8dc2d143b74b665aaf2a50659c"
+}

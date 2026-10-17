@@ -1,0 +1,177 @@
+{
+  "item_key": "F-81be1e11fd00f64c39a7af0f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "nonnegative_linear_penalty",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.nonnegative_linear_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "nonnegative_linear_penalty_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.nonnegative_linear_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isProper_nonnegative_linear_penalty",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.isProper_nonnegative_linear_penalty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolute_value_penalty",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.absolute_value_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "absolute_value_penalty_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.absolute_value_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_cubic_penalty",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.nonnegative_cubic_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "nonnegative_cubic_penalty_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.nonnegative_cubic_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isProper_nonnegative_cubic_penalty",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.isProper_nonnegative_cubic_penalty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_cubic_candidate_root_eq",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.nonnegative_cubic_candidate_root_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_cubic_objective_gap",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.nonnegative_cubic_objective_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_log_barrier_candidate_pos",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.scalar_log_barrier_candidate_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_log_barrier_candidate_root_eq",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.scalar_log_barrier_candidate_root_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_log_barrier_objective_gap",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.scalar_log_barrier_objective_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_nonnegative_linear_penalty_eq_singleton_posPart_sub",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.prox_nonnegative_linear_penalty_eq_singleton_posPart_sub",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolute_value_penalty_objective_gap_pos",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.absolute_value_penalty_objective_gap_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolute_value_penalty_objective_gap_mid",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.absolute_value_penalty_objective_gap_mid",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolute_value_penalty_objective_gap_neg",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.absolute_value_penalty_objective_gap_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_absolute_value_penalty_eq_singleton_soft_thresholding",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.prox_absolute_value_penalty_eq_singleton_soft_thresholding",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_nonnegative_cubic_penalty_eq_singleton",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.prox_nonnegative_cubic_penalty_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_scalar_log_barrier_penalty_eq_singleton",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.prox_scalar_log_barrier_penalty_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_interval_mem_iff_mem_Icc_toReal",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.nonnegative_interval_mem_iff_mem_Icc_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_interval_projection_gap",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.nonnegative_interval_projection_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_interval_projection_eq_of_sq_eq",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.nonnegative_interval_projection_eq_of_sq_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_ray_projection_gap",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.nonnegative_ray_projection_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonnegative_ray_projection_eq_of_sq_eq",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.nonnegative_ray_projection_eq_of_sq_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_nonnegative_interval_indicator_eq_singleton",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.prox_nonnegative_interval_indicator_eq_singleton",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c6b95df12df8db98a0c2ebd1466a5f2f6a8d61deaef524a2f42f3d0702e8131a",
+  "source_target_sha256": "3c4973c0a9b69b9b9f116c25803c45b1a609b622a11563b90bfe87c857636ecc"
+}

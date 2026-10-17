@@ -1,0 +1,75 @@
+{
+  "item_key": "F-b6081de57c61990afc52cd63",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_42.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_objective_superlevel_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_objective_superlevel_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_dual_objective_superlevel_set",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_dual_objective_superlevel_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strict_feasibility_margin",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.strict_feasibility_margin",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "strict_feasibility_margin_def",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.strict_feasibility_margin_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strict_feasibility_margin_pos",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.strict_feasibility_margin_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strict_feasibility_margin_le_neg_constraint",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.strict_feasibility_margin_le_neg_constraint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.sum_le_div_strict_feasibility_margin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_le_sum_coords_of_nonneg",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.norm_le_sum_coords_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.norm_le_div_strict_feasibility_margin",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4a541d08ba2c320b84b3c2a6e823db976ffc13afd8b6e56db59e1f6da1ff8dad",
+  "source_target_sha256": "fa2dabb8f92b10a0b9265c9b8631c4f99a1ae02d92f8e6087f7d81f46cd1298b"
+}

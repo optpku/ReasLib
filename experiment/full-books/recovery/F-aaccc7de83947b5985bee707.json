@@ -1,0 +1,57 @@
+{
+  "item_key": "F-aaccc7de83947b5985bee707",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_gradient_step",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_gradient_step",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_proximal_gradient_step_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_proximal_gradient_step_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_proximal_gradient_trajectory",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_proximal_gradient_trajectory",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_proximal_gradient_trajectory_step",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_proximal_gradient_trajectory_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_gradient_trajectory_mem_interior_effective_domain",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.proximal_gradient_trajectory_mem_interior_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_gradient_trajectory_iterate",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.proximal_gradient_trajectory_iterate",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4ab682786d2adf9824d7c6d04709cee25f809efa89573132d82714300d44b853",
+  "source_target_sha256": "60449d5ae73fa36f442880c16f70484efff7771bfba8e902c3ce84a7340c409d"
+}

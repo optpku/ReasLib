@@ -1,4 +1,18 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Set.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Image
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.Group.Unbundled.Basic
+import Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import ReasLib.Analysis.Optimization.StrictFeasibilityMargin
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.DualConstraintVector
 
@@ -41,53 +55,34 @@ nonnegative and satisfies `μ ≤ q(λ)`. -/
         (μ : EReal) ≤ lagrangian_dual_objective X f (dual_constraint_vector g) lam := by
   rfl
 
-/-- The smallest strict-feasibility slack `min_i {-g_i(x)}` of the constraint family `g` at the
-point `x`. -/
-def strict_feasibility_margin [NeZero m] (g : Fin m → E → ℝ) (x : E) : ℝ :=
-  ((Finset.univ).image fun i : Fin m ↦ -g i x).min'
-    (Finset.univ_nonempty.image fun i : Fin m ↦ -g i x)
+/- Theorem 8.42 (strict_feasibility_margin): the strict-feasibility slack `min_i {-g_i(x)}` of
+the coordinatewise constraint family `g` at `x`. -/
+#check (strict_feasibility_margin : ∀ {E : Type u} {m : ℕ} [NeZero m],
+    (Fin m → E → ℝ) → E → ℝ)
 
--- Proof sketch: unfold `strict_feasibility_margin`; it is definitionally the finite minimum of
--- the values `-g i x` over the nonempty index set `Fin m`.
-/-- `strict_feasibility_margin g x` is the finite minimum of the slacks `-g_i(x)`. -/
-@[simp] theorem strict_feasibility_margin_def [NeZero m]
-    (g : Fin m → E → ℝ) (x : E) :
-    strict_feasibility_margin g x =
-      ((Finset.univ).image fun i : Fin m ↦ -g i x).min'
-        (Finset.univ_nonempty.image fun i : Fin m ↦ -g i x) := by
-  rfl
+/- Theorem 8.42 (strict_feasibility_margin_def): the slack equals the finite minimum of the slack
+set. -/
+#check (strict_feasibility_margin_def :
+    ∀ {E : Type u} {m : ℕ} [NeZero m] (g : Fin m → E → ℝ) (x : E),
+      strict_feasibility_margin g x =
+        ((Finset.univ).image fun i : Fin m ↦ -g i x).min'
+          (Finset.univ_nonempty.image fun i : Fin m ↦ -g i x))
 
-/-- Helper for Theorem 8.42: strict feasibility makes the common slack
-`strict_feasibility_margin g xBar` positive. -/
-lemma strict_feasibility_margin_pos [NeZero m]
-    {g : Fin m → E → ℝ} {xBar : E}
-    (hgBar : ∀ i : Fin m, g i xBar < 0) :
-    0 < strict_feasibility_margin g xBar := by
-  -- The minimum slack is itself one of the slacks `-g_i(xBar)`, and each such slack is positive.
-  rw [strict_feasibility_margin_def]
-  rcases Finset.mem_image.mp
-      (Finset.min'_mem
-        ((Finset.univ).image fun i : Fin m ↦ -g i xBar)
-        (Finset.univ_nonempty.image fun i : Fin m ↦ -g i xBar)) with
-    ⟨i, -, hi⟩
-  rw [← hi]
-  exact neg_pos.mpr (hgBar i)
+/- Theorem 8.42 (strict_feasibility_margin_pos): a strictly feasible point has positive slack. -/
+#check (strict_feasibility_margin_pos :
+    ∀ {E : Type u} {m : ℕ} [NeZero m] {g : Fin m → E → ℝ} {x : E},
+      (∀ i : Fin m, g i x < 0) → 0 < strict_feasibility_margin g x)
 
-/-- Helper for Theorem 8.42: the strict-feasibility margin is bounded above by each individual
-slack `-g_i(xBar)`. -/
-lemma strict_feasibility_margin_le_neg_constraint [NeZero m]
-    {g : Fin m → E → ℝ} {xBar : E} (i : Fin m) :
-    strict_feasibility_margin g xBar ≤ -g i xBar := by
-  -- The minimum of the finite slack set is below every element of that set.
-  rw [strict_feasibility_margin_def]
-  exact Finset.min'_le
-    ((Finset.univ).image fun j : Fin m ↦ -g j xBar)
-    (-g i xBar)
-    (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩)
+/- Theorem 8.42 (strict_feasibility_margin_le_neg_constraint): the slack is bounded above by
+every individual slack. -/
+#check (strict_feasibility_margin_le_neg_constraint :
+    ∀ {E : Type u} {m : ℕ} [NeZero m] {g : Fin m → E → ℝ} {x : E} (i : Fin m),
+      strict_feasibility_margin g x ≤ -g i x)
+
 
 /-- Helper for Theorem 8.42: the source inequality first bounds the coordinate sum of a
 superlevel multiplier by the Slater margin. -/
-lemma sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set
+lemma sum_le_div_strict_feasibility_margin
     [NeZero m]
     {X : Set E} {f : E → ℝ} {g : Fin m → E → ℝ} {μ : ℝ}
     {xBar : E} {lam : Λ}
@@ -182,7 +177,7 @@ lemma norm_le_sum_coords_of_nonneg
 /-- Theorem 8.42: if `xBar ∈ X` is a strict feasible point, as supplied by Assumption 8.41(E),
 then every multiplier `λ` in the superlevel set `S_μ` of the dual objective satisfies the
 Euclidean-norm bound `‖λ‖ ≤ (f(xBar) - μ) / min_i {-g_i(xBar)}`. -/
-theorem norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set
+theorem norm_le_div_strict_feasibility_margin
     [NeZero m]
     (X : Set E) (f : E → ℝ) (g : Fin m → E → ℝ) (μ : ℝ) (xBar : E) (lam : Λ)
     (hxBar : xBar ∈ X)
@@ -194,7 +189,7 @@ theorem norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_s
   calc
     ‖lam‖ ≤ ∑ i, lam i := norm_le_sum_coords_of_nonneg hnonneg
     _ ≤ (f xBar - μ) / strict_feasibility_margin g xBar :=
-      sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set
+      sum_le_div_strict_feasibility_margin
         (hxBar := hxBar) (hgBar := hgBar) hLam
 
 end

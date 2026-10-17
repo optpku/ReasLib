@@ -1,0 +1,169 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+  "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+  "units": [
+    {
+      "item_key": "C-ec2ce39e424291965ee54589",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_step",
+      "kind": "def",
+      "line": 25,
+      "original_header": "def proximal_gradient_step (f g : E → EReal) (x : E) (L : PosReal) : Set E",
+      "natural_language_context": "The admissible next iterates of one proximal-gradient step from `x` with curvature parameter\n`L` are the proximal points of `(1 / L) g` at the forward gradient point\n`x - (1 / L) ∇ (f.toReal)(x)`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-58e06f130489d365ec0c41e8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "mem_proximal_gradient_step_iff",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "@[simp] theorem mem_proximal_gradient_step_iff\n    {f g : E → EReal} {x xNext : E} {L : PosReal} :\n    xNext ∈ proximal_gradient_step f g x L ↔\n      xNext ∈ prox[((((1 / L : PosReal) : EReal) • g))]\n        (x - (1 / L : ℝ) • ∇ (fun y ↦ (f y).toReal) x)",
+      "natural_language_context": "A point belongs to `proximal_gradient_step f g x L` exactly when it is a proximal point of the\nscaled function `(1 / L) g` at `x - (1 / L) ∇ (f.toReal)(x)`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66fbfbafe7d9f90d6d4afef4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "is_proximal_gradient_trajectory",
+      "kind": "def",
+      "line": 43,
+      "original_header": "def is_proximal_gradient_trajectory\n    (f g : E → EReal) (x : ℕ → E) (L : ℕ → PosReal) : Prop",
+      "natural_language_context": "Algorithm 10.1: a sequence `x^k` follows the proximal gradient method for the composite\nobjective `f + g` with positive parameters `L_k` when, at every iteration `k`, the current\niterate lies in `int(dom(f))` and the next iterate satisfies\n`x^(k+1) ∈ prox_{(1 / L_k) g}(x^k - (1 / L_k) ∇ f(x^k))`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-195ac3c1106a65f610d5aaaf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "is_proximal_gradient_trajectory_step",
+      "kind": "theorem",
+      "line": 53,
+      "original_header": "theorem is_proximal_gradient_trajectory_step\n    {f g : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_proximal_gradient_trajectory f g x L) (k : ℕ) :\n    x k ∈ interior (effective_domain f) ∧\n      x (k + 1) ∈ proximal_gradient_step f g (x k) (L k)",
+      "natural_language_context": "A proximal-gradient trajectory satisfies the interior-domain requirement and the proximal\nupdate rule at each iteration `k`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "mem_proximal_gradient_step_iff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_proximal_gradient_trajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_proximal_gradient_trajectory_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_trajectory_mem_interior_effective_domain"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_trajectory_iterate"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f056021ca1a0eaff6e093b35",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_trajectory_mem_interior_effective_domain",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem proximal_gradient_trajectory_mem_interior_effective_domain\n    {f g : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ) :\n    x k ∈ interior (effective_domain f)",
+      "natural_language_context": "The current iterate of a proximal-gradient trajectory lies in `interior (effective_domain f)`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-69f47f4348a96934aad72ae1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_1.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_trajectory_iterate",
+      "kind": "def",
+      "line": 70,
+      "original_header": "def proximal_gradient_trajectory_iterate\n    {f g : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ) :\n    interior (effective_domain f)",
+      "natural_language_context": "The iterate `x^k` of a proximal-gradient trajectory, viewed as a point of\n`interior (effective_domain f)`.",
+      "source_sha256": "59cf4eba4516b13096e5c9cad854bb7180a5c0f97db74ecae58ff757b086a109",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

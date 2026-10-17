@@ -1,0 +1,63 @@
+{
+  "item_key": "F-5a0948bf388af3d6624d0924",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "conjugateFunctionPrimal_eq_iSupAffinePieces",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_1.0.conjugateFunctionPrimal_eq_iSupAffinePieces\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isConvexFunction_erealConst",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_1.0.isConvexFunction_erealConst\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affinePairingSubReal_closed_and_convex",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_1.0.affinePairingSubReal_closed_and_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affinePairingMinusValue_closed_and_convex",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_1.0.affinePairingMinusValue_closed_and_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_closed_and_convex",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.conjugate_function_closed_and_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_lowerSemicontinuous",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.conjugate_function_lowerSemicontinuous",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_convex",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.conjugate_function_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "16d23c6b2b9ae88a578e6fea5853c47748b089e41aac09512195f7f0646524f8",
+  "source_target_sha256": "e310ceacd65b99db99883c4144652284ee7d27e4ed30a71f28d91a8b99fc0c6b"
+}

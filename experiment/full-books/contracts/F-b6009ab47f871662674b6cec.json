@@ -1,0 +1,119 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+  "source_sha256": "0dac51877760d0bd182d0e754ee937ced8ef12876922334ba40e52f28a4d7f3c",
+  "units": [
+    {
+      "item_key": "C-bd8b547d61d1e0e97fe87d26",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+      "chapter": "Chap05",
+      "source_name": "conjugate_function_strongDual",
+      "kind": "abbrev",
+      "line": 26,
+      "original_header": "noncomputable abbrev conjugate_function_strongDual (f : E → EReal) : StrongDual ℝ E → EReal",
+      "natural_language_context": "The Fenchel conjugate on the continuous dual, obtained by restricting the Chapter 4 owner\n`conjugate_function` along the canonical coercion `StrongDual ℝ E → Module.Dual ℝ E`.",
+      "source_sha256": "0dac51877760d0bd182d0e754ee937ced8ef12876922334ba40e52f28a4d7f3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "Mathlib.Topology.Instances.EReal.Lemmas"
+      ]
+    },
+    {
+      "item_key": "C-e8e9305356989d5ef186d297",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+      "chapter": "Chap05",
+      "source_name": "conjugate_function_strongDual_apply",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "@[simp] theorem conjugate_function_strongDual_apply (f : E → EReal) (y : StrongDual ℝ E) :\n    conjugate_function_strongDual f y = conjugate_function f y",
+      "natural_language_context": "Evaluating the continuous-dual Fenchel conjugate is the same as evaluating the Chapter 4 owner\nat the underlying algebraic functional.",
+      "source_sha256": "0dac51877760d0bd182d0e754ee937ced8ef12876922334ba40e52f28a4d7f3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "Mathlib.Topology.Instances.EReal.Lemmas"
+      ]
+    },
+    {
+      "item_key": "C-766144b6f7b2e0c2ed59a5f7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+      "chapter": "Chap05",
+      "source_name": "mem_effective_domain_conjugate_function_strongDual",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "@[simp] theorem mem_effective_domain_conjugate_function_strongDual\n    {f : E → EReal} {y : StrongDual ℝ E} :\n    y ∈ effective_domain (conjugate_function_strongDual f) ↔\n      conjugate_function_strongDual f y < ⊤",
+      "natural_language_context": "Membership in the finite-valued domain of the continuous-dual Fenchel conjugate is exactly the\nexpected pointwise finiteness condition.",
+      "source_sha256": "0dac51877760d0bd182d0e754ee937ced8ef12876922334ba40e52f28a4d7f3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "Mathlib.Topology.Instances.EReal.Lemmas"
+      ]
+    },
+    {
+      "item_key": "C-009c4cdfacec62e8fd90989e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/ConjugateFunctionStrongDual.lean",
+      "chapter": "Chap05",
+      "source_name": "conjugateFunctionStrongDual_closedConvex",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem conjugateFunctionStrongDual_closedConvex (f : E → EReal) :\n    LowerSemicontinuous (conjugate_function_strongDual f) ∧\n      is_convex_function (conjugate_function_strongDual f)",
+      "natural_language_context": "The continuous-dual Fenchel conjugate is lower semicontinuous and convex. This is the\ncanonical `StrongDual ℝ E` analogue of Chapter 4's conjugate closed/convex owner theorem, so\ndownstream Chapter 5 files should reuse it instead of reproving the same affine-supremum argument\nlocally.",
+      "source_sha256": "0dac51877760d0bd182d0e754ee937ced8ef12876922334ba40e52f28a4d7f3c",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "conjugate_function_strongDual"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "conjugate_function_strongDual_apply"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "mem_effective_domain_conjugate_function_strongDual"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "conjugateFunctionStrongDual_closedConvex"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "Mathlib.Topology.Instances.EReal.Lemmas"
+      ]
+    }
+  ]
+}

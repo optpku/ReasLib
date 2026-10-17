@@ -1,0 +1,153 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+  "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+  "units": [
+    {
+      "item_key": "C-e5728e0c6d96ed5649895073",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "twoSidedSoftThreshold",
+      "kind": "def",
+      "line": 31,
+      "original_header": "def twoSidedSoftThreshold (ω : ι → NNReal) (α : ι → ENNReal) : E → E",
+      "natural_language_context": "Definition 6.5: for a lower-threshold family `ω : ι → NNReal` and an upper-bound family\n`α : ι → ENNReal`, the two-sided soft-thresholding operator acts coordinatewise on the canonical\n`L²` product `PiLp 2 (fun _ : ι ↦ ℝ)`; its value at `i` is the truncated magnitude obtained from\n`|x i|`, lower threshold `ω i`, and upper bound `α i`, multiplied by `Real.sign (x i)`.\nSpecializing to `EuclideanSpace ℝ ι`, and then to `ι = Fin n`, recovers the textbook operator on\n`ℝ^n`, with `α i = ∞` allowed.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b114ef3a16b784c547fc0e0a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "signType_sign_coe_eq_real_sign",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "private theorem signType_sign_coe_eq_real_sign (t : ℝ) :\n    (((SignType.sign t : SignType) : ℝ)) = Real.sign t",
+      "natural_language_context": "Helper for Definition 6.5: the `SignType.sign` coercion agrees with `Real.sign` on `ℝ`.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-58ec0a9006632df0981070cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "abs_soft_thresholding_eq_posPart_sub",
+      "kind": "theorem",
+      "line": 60,
+      "original_header": "private theorem abs_soft_thresholding_eq_posPart_sub\n    (μ : NNReal) (t : ℝ) :\n    |𝒯[(μ : ℝ)] t| = max (|t| - (μ : ℝ)) 0",
+      "natural_language_context": "Helper for Definition 6.5: the magnitude of scalar soft-thresholding is the positive-part\nradius `max (|t| - μ) 0`.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9f48b3e6c9585842b54a1425",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "abs_soft_thresholding_mul_real_sign_eq_soft_threshold",
+      "kind": "theorem",
+      "line": 84,
+      "original_header": "private theorem abs_soft_thresholding_mul_real_sign_eq_soft_threshold\n    (μ : NNReal) (t : ℝ) :\n    |𝒯[(μ : ℝ)] t| * Real.sign t = 𝒯[(μ : ℝ)] t",
+      "natural_language_context": "Helper for Definition 6.5: in the unbounded branch, the magnitude/sign display collapses to\nordinary scalar soft-thresholding.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-847dfae8fee79da154aaab16",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "twoSidedSoftThreshold_apply",
+      "kind": "theorem",
+      "line": 98,
+      "original_header": "@[simp] theorem twoSidedSoftThreshold_apply\n    (ω : ι → NNReal) (α : ι → ENNReal) (x : E) (i : ι) :\n    𝓢[ω, α] x i =\n      (if hα : α i = ⊤ then\n         |𝒯[(ω i : ℝ)] (x i)|\n       else\n         Set.projIcc 0 (α i).toReal (by positivity) |𝒯[(ω i : ℝ)] (x i)|) *\n        Real.sign (x i)",
+      "natural_language_context": "Evaluating `𝓢[ω, α]` at coordinate `i` gives the scalar truncated magnitude times the sign of\nthe `i`-th coordinate.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-48f7243dd1c7e87afa87773c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "twoSidedSoftThreshold_top",
+      "kind": "theorem",
+      "line": 114,
+      "original_header": "@[simp] theorem twoSidedSoftThreshold_top\n    (ω : ι → NNReal) (x : E) :\n    (fun i ↦ 𝓢[ω, fun _ ↦ (⊤ : ENNReal)] x i) =\n      fun i ↦ 𝒯[(ω i : ℝ)] (x i)",
+      "natural_language_context": "With no upper clipping, the two-sided soft-thresholding operator reduces coordinatewise to the\nscalar soft-thresholding map from Definition 6.2.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2cb4acf99e8cdef5ab05344c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_5.lean",
+      "chapter": "Chap06",
+      "source_name": "twoSidedSoftThreshold_top_const",
+      "kind": "theorem",
+      "line": 137,
+      "original_header": "@[simp] theorem twoSidedSoftThreshold_top_const\n    (ω : NNReal) :\n    𝓢[(fun _ : ι ↦ ω), fun _ ↦ (⊤ : ENNReal)] = T_[(ω : ℝ)]",
+      "natural_language_context": "The unclipped constant-threshold specialization of Definition 6.5 is exactly the vector\nsoft-thresholding owner `T_[·]` from Definition 6.3.",
+      "source_sha256": "82ae4e8b9d8b314e45516805d4f2927960baded03e10048b6f1afde39c618551",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3",
+        "Mathlib"
+      ]
+    }
+  ]
+}

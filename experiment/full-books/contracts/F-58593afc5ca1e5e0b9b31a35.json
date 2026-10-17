@@ -1,0 +1,226 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+  "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+  "units": [
+    {
+      "item_key": "C-127f0f893be55079403d1c29",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "metricProjection_sqdist_drop_le",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma metricProjection_sqdist_drop_le {C : Set E}\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    {x y : E} (hy : y ∈ C) :\n    dist (metricProjection C hC_nonempty hC_closed hC_convex x : E) y ^ (2 : ℕ) +\n        infDist x C ^ (2 : ℕ) ≤\n      dist x y ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Corollary 8.22: one metric-projection step decreases the squared distance to each\npoint of the set by at least the squared distance from the current point to the set.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11ef28750530a8cbf6253054",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_sqdist_step_le",
+      "kind": "lemma",
+      "line": 85,
+      "original_header": "lemma alternating_projection_sqdist_step_le {s : E} (hs : s ∈ S₁ ∩ S₂) (k : ℕ) :\n    dist (x[k + 1] : E) s ^ (2 : ℕ) ≤\n      dist (x[k] : E) s ^ (2 : ℕ) - infDist (x[k] : E) S₁ ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Corollary 8.22: one full alternating-projection step decreases the squared distance\nto every point of `S₁ ∩ S₂` by at least the squared distance to `S₁`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f30f9a4f266ec10996e292cd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_prefix_sqdist_le",
+      "kind": "lemma",
+      "line": 118,
+      "original_header": "lemma alternating_projection_prefix_sqdist_le {s : E} (hs : s ∈ S₁ ∩ S₂) (K : ℕ) :\n    (Finset.sum (Finset.range (K + 1)) fun i ↦ infDist (x[i] : E) S₁ ^ (2 : ℕ)) +\n        dist (x[K + 1] : E) s ^ (2 : ℕ) ≤\n      dist (x0 : E) s ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Corollary 8.22: the prefix sum of squared distances to `S₁`, together with the\ncurrent squared distance to a point of `S₁ ∩ S₂`, is controlled by the initial squared distance.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5cad3c9efebcf7d720fbe94b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_sum_sq_infDist_le",
+      "kind": "lemma",
+      "line": 161,
+      "original_header": "lemma alternating_projection_sum_sq_infDist_le {s : E} (hs : s ∈ S₁ ∩ S₂) (K : ℕ) :\n    Finset.sum (Finset.range (K + 1)) (fun i ↦ infDist (x[i] : E) S₁ ^ (2 : ℕ)) ≤\n      dist (x0 : E) s ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Corollary 8.22: the telescoping estimate bounds every prefix sum of the squared\ndistances to `S₁` by the initial squared distance to `S₁ ∩ S₂`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b8e92f2e57891d67e42766a4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_fejer",
+      "kind": "lemma",
+      "line": 174,
+      "original_header": "lemma alternating_projection_fejer {s : E} (hs : s ∈ S₁ ∩ S₂) (k : ℕ) :\n    dist (x[k + 1] : E) s ≤ dist (x[k] : E) s",
+      "natural_language_context": "Helper for Corollary 8.22: the alternating-projection sequence is Fejér monotone with respect\nto `S₁ ∩ S₂`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66d0dad19c5fb5ebd7cc2a0e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_infDist_tendsto_zero",
+      "kind": "lemma",
+      "line": 190,
+      "original_header": "lemma alternating_projection_infDist_tendsto_zero :\n    Filter.Tendsto (fun k ↦ infDist (x[k] : E) S₁) Filter.atTop (nhds 0)",
+      "natural_language_context": "Helper for Corollary 8.22: the distance from the alternating-projection iterates to `S₁`\nconverges to zero.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3262b6c762e1682a4af15a70",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_exists_prefix_iterate_infDist_le",
+      "kind": "theorem",
+      "line": 239,
+      "original_header": "theorem alternating_projection_exists_prefix_iterate_infDist_le (k : ℕ) :\n    ∃ n ≤ k,\n      infDist (x[n] : E) S₁ ≤ infDist (x0 : E) (S₁ ∩ S₂) / Real.sqrt (k + 1)",
+      "natural_language_context": "Corollary 8.22 (1): among the first `k + 1` iterates of the alternating projection method,\nthere is an iterate whose distance to `S₁` is at most\n`d_{S₁ ∩ S₂}(x^0) / √(k + 1)`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-80c4e8b16c43e7716822a973",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_has_mapClusterPt",
+      "kind": "lemma",
+      "line": 335,
+      "original_header": "lemma alternating_projection_has_mapClusterPt :\n    ∃ y : E, MapClusterPt y Filter.atTop (fun n ↦ (x[n] : E))",
+      "natural_language_context": "Helper for Corollary 8.22: finite-dimensional compactness provides a sequential cluster point\nfor the alternating-projection trajectory.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e2ad33d9d9e46bf1b578cc94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_cluster_point_mem_intersection",
+      "kind": "lemma",
+      "line": 365,
+      "original_header": "lemma alternating_projection_cluster_point_mem_intersection {y : E}\n    (hyCluster : MapClusterPt y Filter.atTop (fun n ↦ (x[n] : E))) :\n    y ∈ S₁ ∩ S₂",
+      "natural_language_context": "Helper for Corollary 8.22: every sequential cluster point of the alternating-projection\ntrajectory lies in `S₁ ∩ S₂`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ac5eb2b1b32396604f48d5b4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_22.lean",
+      "chapter": "Chap08",
+      "source_name": "alternating_projection_tendsto_point_in_intersection",
+      "kind": "theorem",
+      "line": 405,
+      "original_header": "theorem alternating_projection_tendsto_point_in_intersection :\n    ∃ xStar : E,\n      xStar ∈ S₁ ∩ S₂ ∧\n        Filter.Tendsto (fun k ↦ (x[k] : E)) Filter.atTop (nhds xStar)",
+      "natural_language_context": "Corollary 8.22 (2): the alternating projection sequence converges to a point of\n`S₁ ∩ S₂`.",
+      "source_sha256": "0c320818961dc7b3114b0418c4924b15429fe8fcffaa22939c3ad4adb025d1d4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    }
+  ]
+}

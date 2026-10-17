@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Intrinsic
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Topology.Semicontinuity.Defs
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6

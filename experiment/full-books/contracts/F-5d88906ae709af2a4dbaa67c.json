@@ -1,0 +1,146 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+  "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+  "units": [
+    {
+      "item_key": "C-96905e44dc1c6b0e870bba60",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_step",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def affine_gradient_step\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) : E →ᵃ[ℝ] E",
+      "natural_language_context": "The affine one-step update `x ↦ x - (1 / L_f^{(2)}) (A x + b)` used by Algorithm G2, viewed\nas an affine self-map of a real module.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-843563c6ba89c8ce719a985e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_step_apply",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "@[simp] theorem affine_gradient_step_apply\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x : E) :\n    affine_gradient_step A b Lf2 x =\n      x - (Lf2⁻¹ : ℝ) • (A x + b)",
+      "natural_language_context": "Evaluating `affine_gradient_step` at `x` gives the formula\n`x - (1 / L_f^{(2)}) (A x + b)`.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e50f8923e5a35b5f5646e1d0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_method",
+      "kind": "def",
+      "line": 44,
+      "original_header": "def affine_gradient_method\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x0 : E) : ℕ → E\n  | 0 => x0\n  | k + 1 => affine_gradient_step A b Lf2 (affine_gradient_method A b Lf2 x0 k)\n\n/-- The affine-gradient sequence agrees with the autonomous iterate view\n`x^k = (affine_gradient_step A b L_f^{(2)})^[k] (x^0)`. -/",
+      "natural_language_context": "Algorithm 10.64: given an initialization `x^0 = x0`, a linear map `A`, an offset `b`, and a\npositive parameter `L_f^{(2)}`, Algorithm G2 generates iterates by the recursion\n`x^(k+1) = x^k - (1 / L_f^{(2)}) (A x^k + b)` in the ambient real module.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8bd29da59fa56471705d2fc3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_method_def",
+      "kind": "theorem",
+      "line": 51,
+      "original_header": "theorem affine_gradient_method_def\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x0 : E) :\n    affine_gradient_method A b Lf2 x0 =\n      fun k ↦ Nat.iterate (affine_gradient_step A b Lf2) k x0",
+      "natural_language_context": "The affine-gradient sequence agrees with the autonomous iterate view\n`x^k = (affine_gradient_step A b L_f^{(2)})^[k] (x^0)`.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f25018833fa826b867a385dc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_method_zero",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "@[simp] theorem affine_gradient_method_zero\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x0 : E) :\n    affine_gradient_method A b Lf2 x0 0 = x0",
+      "natural_language_context": "The affine-gradient method starts at the prescribed initialization `x^0 = x0`.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aca7bc27839386fd3d8f9bf8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_method_succ",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "@[simp] theorem affine_gradient_method_succ\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x0 : E) (k : ℕ) :\n    affine_gradient_method A b Lf2 x0 (k + 1) =\n      affine_gradient_step A b Lf2 (affine_gradient_method A b Lf2 x0 k)",
+      "natural_language_context": "Each successor iterate of the affine-gradient method is obtained by applying the one-step\naffine update to the current iterate.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-799a30003cd720c5947bc309",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_64.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_gradient_method_update",
+      "kind": "theorem",
+      "line": 79,
+      "original_header": "theorem affine_gradient_method_update\n    (A : E →ₗ[ℝ] E) (b : E) (Lf2 : PosReal) (x0 : E) (k : ℕ) :\n    affine_gradient_method A b Lf2 x0 (k + 1) =\n      affine_gradient_method A b Lf2 x0 k -\n        (Lf2⁻¹ : ℝ) • (A (affine_gradient_method A b Lf2 x0 k) + b)",
+      "natural_language_context": "The affine-gradient iterates satisfy the textbook general step\n`x^(k+1) = x^k - (1 / L_f^{(2)}) (A x^k + b)`.",
+      "source_sha256": "11c7c80cce0bad458539aaf2078fe2133246353a0835a0ec11ed45c24bfe2b11",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

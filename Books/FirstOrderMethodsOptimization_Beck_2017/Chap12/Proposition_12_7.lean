@@ -1,3 +1,4 @@
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8
 

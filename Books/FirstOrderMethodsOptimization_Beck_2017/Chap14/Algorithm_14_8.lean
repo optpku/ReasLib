@@ -1,6 +1,6 @@
-import Mathlib
 import Mathlib.Data.EReal.Basic
 import Mathlib.Order.Filter.Extr
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.MkIffOfInductiveProp
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1

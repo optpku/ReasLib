@@ -1,0 +1,33 @@
+{
+  "item_key": "F-43dd37e1e922995df7da4d0c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_70.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "reciprocal_step_of_quadratic_decrease",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_70.0.reciprocal_step_of_quadratic_decrease\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sequence_le_gamma_div_of_step_difference_ge_inv_mul_sq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.sequence_le_gamma_div_of_step_difference_ge_inv_mul_sq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8544932971f16c58b4d877af6e061f79e21ccc0faf8072d8951eaf644cbbb097",
+  "source_target_sha256": "8e91ae7a5b87e5e423dd74d3db7812a6162043562b5445891620009676494613"
+}

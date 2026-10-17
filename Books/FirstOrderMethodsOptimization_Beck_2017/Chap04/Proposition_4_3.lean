@@ -209,7 +209,7 @@ lemma conjugateSupportFunction_eq_top_of_not_mem
 /-- Proposition 4.3: the Fenchel conjugate of the primal support function `σ[C]` is
 `δ_ (closure (convexHull ℝ C))`. The textbook states this for nonempty `C`, but
 the same identity remains valid for arbitrary `C`. -/
-theorem conjugate_function_support_function_eq_extendedIndicator_closure_convexHull
+theorem conjugateSupportFunction_eq_extendedIndicator
     (C : Set E) :
     (σ[C]∗) = δ_ (closure (convexHull ℝ C)) := by
   let K : Set E := closure (convexHull ℝ C)
@@ -241,6 +241,6 @@ theorem conjugate_function_support_function_eq_extendedIndicator_closure_convexH
     (C : Set E) (x : E) :
     (σ[C]∗) x = (δ_ (closure (convexHull ℝ C))) x := by
   simpa using
-    congrFun (conjugate_function_support_function_eq_extendedIndicator_closure_convexHull C) x
+    congrFun (conjugateSupportFunction_eq_extendedIndicator C) x
 
 end

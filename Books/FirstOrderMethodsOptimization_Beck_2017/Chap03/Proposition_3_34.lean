@@ -48,7 +48,7 @@ end IsStdSimplexMultiplier
 
 /-- Helper for Proposition 3.34: normal-cone membership for `-dotProductEquiv ℝ (Fin n) g` is the
 same as the source variational inequality on the simplex. -/
-private lemma neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_forall_dotProduct_sub_nonneg
+private lemma neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     (hxStar : xStar ∈ Δ) :
     -dotProductEquiv ℝ (Fin n) g ∈ N[Δ](xStar) ↔
       ∀ x ∈ Δ, 0 ≤ dotProduct g (x - xStar) := by
@@ -132,7 +132,7 @@ theorem neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier
     -dotProductEquiv ℝ (Fin n) g ∈ N[Δ](xStar) ↔
       ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
   -- Rewrite once to the source-facing variational inequality and prove the coordinate criterion.
-  rw [neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_forall_dotProduct_sub_nonneg
+  rw [neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     hxStar]
   constructor
   · intro h
@@ -207,7 +207,7 @@ theorem dotProduct_sub_nonneg_on_stdSimplex_iff_exists_multiplier
     (∀ x ∈ Δ, 0 ≤ dotProduct g (x - xStar)) ↔
       ∃ μ : ℝ, IsStdSimplexMultiplier xStar g μ := by
   -- Rewrite the owner theorem back into the source-facing variational inequality.
-  rw [← neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_forall_dotProduct_sub_nonneg
+  rw [← neg_mem_normal_cone_iff_forall_dotProduct_sub_nonneg
     hxStar]
   exact neg_dotProductEquiv_mem_normal_cone_stdSimplex_iff_exists_multiplier hxStar
 

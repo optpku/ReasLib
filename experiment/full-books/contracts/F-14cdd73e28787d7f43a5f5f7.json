@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+  "source_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826",
+  "units": [
+    {
+      "item_key": "C-402d5a8530abb6fb1c07eaf3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_projection_primal_point",
+      "kind": "def",
+      "line": 17,
+      "original_header": "def finite_intersection_projection_primal_point\n    (d : E) (y : Fin p → E) : E",
+      "natural_language_context": "The shared step-(a) primal point `x = ∑ i, y_i + d` attached to the current block vector\n`y ∈ E^p`.",
+      "source_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "item_key": "C-1ebf9d8155325640bf3465f0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_projection_primal_point_eq",
+      "kind": "theorem",
+      "line": 22,
+      "original_header": "@[simp] theorem finite_intersection_projection_primal_point_eq\n    (d : E) (y : Fin p → E) :\n    finite_intersection_projection_primal_point d y = (∑ i, y i) + d",
+      "natural_language_context": "Expanding the shared primal point gives the textbook affine sum `∑ i, y_i + d`.",
+      "source_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "item_key": "C-c3d19bc7227533f9a1108177",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_projection_dual_update",
+      "kind": "def",
+      "line": 37,
+      "original_header": "def finite_intersection_projection_dual_update\n    (C : Fin p → Set E) (hC_nonempty : ∀ i, (C i).Nonempty) (hC_closed : ∀ i, IsClosed (C i))\n    (hC_convex : ∀ i, Convex ℝ (C i)) (L : PosReal) (x : E) (y : Fin p → E) :\n    Fin p → E",
+      "natural_language_context": "The shared componentwise projection-gradient update from a primal point `x` and current block\nvector `y`. Its `i`th coordinate is\n`y_i - (1 / L) x + (1 / L) P_{C_i}(x - L y_i)`.",
+      "source_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "item_key": "C-b88f63a301ca15a56b420783",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7/ProjectionStep.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_projection_dual_update_apply",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "@[simp] theorem finite_intersection_projection_dual_update_apply\n    (C : Fin p → Set E) (hC_nonempty : ∀ i, (C i).Nonempty) (hC_closed : ∀ i, IsClosed (C i))\n    (hC_convex : ∀ i, Convex ℝ (C i)) (L : PosReal) (x : E) (y : Fin p → E) (i : Fin p) :\n    finite_intersection_projection_dual_update C hC_nonempty hC_closed hC_convex L x y i =\n      y i - (1 / L : ℝ) • x +\n        (1 / L : ℝ) •\n          Pp[C i, hC_nonempty i, hC_closed i, hC_convex i] (x - (L : ℝ) • y i)",
+      "natural_language_context": "Evaluating the shared projection-gradient update at index `i` gives the textbook coordinate\nformula `y_i - (1 / L) x + (1 / L) P_{C_i}(x - L y_i)`.",
+      "source_sha256": "88d24d5f3fccfcec38e48b1f9bf3caf79aa9a9551e4f14eabb537849df41b826",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    }
+  ]
+}

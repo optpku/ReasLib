@@ -1,0 +1,45 @@
+{
+  "item_key": "F-60bd4490c8f0f6a00902792a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_57.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "smul_iInf_eq_iInf_smul_of_posreal",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.smul_iInf_eq_iInf_smul_of_posreal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "smul_infimal_convolution_eq_infimal_convolution_smul",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.smul_infimal_convolution_eq_infimal_convolution_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "smul_moreau_quadratic_kernel_eq_moreau_quadratic_kernel_div",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.smul_moreau_quadratic_kernel_eq_moreau_quadratic_kernel_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "smul_moreau_envelope_eq_moreau_envelope_scaled_function",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.smul_moreau_envelope_eq_moreau_envelope_scaled_function",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "75cfce7ff054828fee017c443d57950952a1ba61df270588b6c05f17418ec941",
+  "source_target_sha256": "aea3ce6556985d97e0ae3296e3573b3e2897c1b5c7bd29d8b3a81aca00a07c13"
+}
