@@ -1,0 +1,45 @@
+{
+  "item_key": "F-dbc336b11db807fed36746fa",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "convex_support_toReal_at_basepoint",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.convex_support_toReal_at_basepoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "objective_minus_gap_le_objective_value",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.objective_minus_gap_le_objective_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gap_objective_le_conditional_gradient_norm",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.gap_objective_le_conditional_gradient_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_gap_ge_objective_gap",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.generalized_conditional_gradient_gap_ge_objective_gap",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f04cd5a37de0da5650ce53e180f78b2406e285a614c0a1846148e99cd26022c2",
+  "source_target_sha256": "c91f94e6ab1f2d55ef8e8cedba6c046cc4d32aa1bf75759aee6c3dc418217fe5"
+}

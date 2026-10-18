@@ -1,0 +1,27 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_16.lean",
+  "source_sha256": "1dd66a7ca8265198d3816e71bf186c2ddec07705572517bc74e18247223ac57c",
+  "units": [
+    {
+      "item_key": "C-745afe2f6acb1b7b6994b730",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_16.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_sum_objective_eq_separableSum_comp_const",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem finite_sum_objective_eq_separableSum_comp_const\n    {p : ℕ} (g : Fin p → E → EReal) :\n    finite_sum_objective g = separableSum g ∘ Function.const (Fin p)",
+      "natural_language_context": "The Definition 12.14 finite-sum term is the separable block sum evaluated on the diagonal\nembedding `x ↦ (x, ..., x)`.",
+      "source_sha256": "1dd66a7ca8265198d3816e71bf186c2ddec07705572517bc74e18247223ac57c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "Mathlib"
+      ]
+    }
+  ]
+}

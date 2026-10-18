@@ -1,0 +1,27 @@
+{
+  "item_key": "F-f7068b05bac7a17b17fe9ce8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_16.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "finite_sum_objective_eq_separableSum_comp_const",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.finite_sum_objective_eq_separableSum_comp_const",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5ca9c2b1c444c88fec59d97f24b4acd8bbcf3e6b915244e0ce7f06150041c2a7",
+  "source_target_sha256": "d910b08fc9c8b57edc625e9aeec7ff5e42bbfb5ccb269a017dcd32f10a79d610"
+}

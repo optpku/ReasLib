@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+  "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+  "units": [
+    {
+      "item_key": "C-16e6cabb9096fe19842f3b4b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_eq_bot_of_exists_eq_bot",
+      "kind": "lemma",
+      "line": 21,
+      "original_header": "lemma moreau_envelope_eq_bot_of_exists_eq_bot\n    {F : Type*} [NormedAddCommGroup F] {f : F → EReal}\n    (hbot : ∃ u, f u = ⊥) (μ : PosReal) (x : F) :\n    M[μ, f] x = ⊥",
+      "natural_language_context": "Helper for Theorem 6.58: if `f` attains `⊥`, then every Moreau envelope value of `f` is\nalready `⊥`.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    },
+    {
+      "item_key": "C-e0763891843999848b86cd50",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "separable_moreau_objective_eq_sum_coordinate_objectives",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma separable_moreau_objective_eq_sum_coordinate_objectives\n    (f : ∀ i, E i → EReal) (μ : PosReal) (x u : PiLp (2 : ENNReal) E) :\n    PiLp.separableSum f u + ((((1 / (2 * μ) : ℝ) * ‖x - u‖ ^ (2 : ℕ)) : ℝ) : EReal) =\n      ∑ i, (f i (u i) + ((((1 / (2 * μ) : ℝ) * ‖x i - u i‖ ^ (2 : ℕ)) : ℝ) : EReal))",
+      "natural_language_context": "Helper for Theorem 6.58: the penalized objective for `PiLp.separableSum f` splits into the\nsum of the coordinatewise penalized objectives.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    },
+    {
+      "item_key": "C-d040d88b12816f645a73e552",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "iInf_prod_add_eq_add_iInf_of_ne_bot_of_lt_top_witness",
+      "kind": "lemma",
+      "line": 56,
+      "original_header": "lemma iInf_prod_add_eq_add_iInf_of_ne_bot_of_lt_top_witness\n    {α β : Type*} (g : α → EReal) (h : β → EReal)\n    (hg_ne_bot : ∀ a, g a ≠ ⊥)\n    (hg_dom : ∃ a, g a < ⊤) (hh_dom : ∃ b, h b < ⊤) :\n    (⨅ p : α × β, g p.1 + h p.2) = (⨅ a, g a) + ⨅ b, h b",
+      "natural_language_context": "Helper for Theorem 6.58: under the no-`⊥` and finite-value-witness hypotheses, the infimum of\nan independent two-block objective separates into the sum of the two coordinate infima.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    },
+    {
+      "item_key": "C-3d527f64cb4590ac5b4477f3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "iInf_sum_fin_eq_sum_iInf_of_ne_bot_of_lt_top_witness",
+      "kind": "lemma",
+      "line": 135,
+      "original_header": "lemma iInf_sum_fin_eq_sum_iInf_of_ne_bot_of_lt_top_witness :\n    ∀ {n : ℕ} {A : Fin n → Type*} (G : ∀ i, A i → EReal),\n      (∀ i a, G i a ≠ ⊥) →\n      (∀ i, ∃ a, G i a < ⊤) →\n      (⨅ u : (i : Fin n) → A i, ∑ i, G i (u i)) = ∑ i, ⨅ a, G i a\n  | 0, A, G, hG_ne_bot, hG_dom => by\n      -- The empty product has one point and both sides reduce to the empty sum.\n      simp\n  | n + 1, A, G, hG_ne_bot, hG_dom => by\n      rw [show (⨅ u : (i : Fin (n + 1)) → A i, ∑ i, G i (u i)) =\n          (⨅ p : A 0 × ((i : Fin n) → A i.succ), G 0 p.1 + ∑ i, G i.succ (p.2 i)) by\n            refine Equiv.iInf_congr (Fin.consEquiv A).symm ?_\n            intro u\n            simp [Fin.sum_univ_succ, Fin.tail]]\n      -- Split the head coordinate from the tail coordinates, then apply the two-block lemma.\n      rw [iInf_prod_add_eq_add_iInf_of_ne_bot_of_lt_top_witness\n        (g",
+      "natural_language_context": "Helper for Theorem 6.58: on a finite `Fin n` product, the infimum of a sum of independent\ncoordinate objectives equals the sum of the coordinate infima.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    },
+    {
+      "item_key": "C-b91740e5ba04eee488a0b0f2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "iInf_sum_pi_eq_sum_iInf_of_ne_bot_of_lt_top_witness",
+      "kind": "lemma",
+      "line": 172,
+      "original_header": "lemma iInf_sum_pi_eq_sum_iInf_of_ne_bot_of_lt_top_witness\n    {κ : Type*} [Fintype κ] {A : κ → Type*} (G : ∀ i, A i → EReal)\n    (hG_ne_bot : ∀ i a, G i a ≠ ⊥) (hG_dom : ∀ i, ∃ a, G i a < ⊤) :\n    (⨅ u : (i : κ) → A i, ∑ i, G i (u i)) = ∑ i, ⨅ a, G i a",
+      "natural_language_context": "Helper for Theorem 6.58: for any finite index type, the infimum of a sum of independent\ncoordinate objectives equals the sum of the coordinate infima under the standard `EReal`\nno-`⊥` and finite-value-witness hypotheses.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    },
+    {
+      "item_key": "C-2a87d2605ef8384c80cb6791",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_58.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_separableSum_eq_sum",
+      "kind": "theorem",
+      "line": 219,
+      "original_header": "theorem moreau_envelope_separableSum_eq_sum\n    (f : ∀ i, E i → EReal) (hdom : ∀ i, (effective_domain (f i)).Nonempty)\n    (μ : PosReal) (x : PiLp (2 : ENNReal) E) :\n    M[μ, PiLp.separableSum f] x = ∑ i, M[μ, f i] (x i)",
+      "natural_language_context": "Theorem 6.58: the Moreau envelope of a finite separable sum on `PiLp (2 : ENNReal) E`\nis the sum of the coordinatewise Moreau envelopes. This is the product-space rendering of\n`M_f^μ (x₁, …, x_m) = ∑ i, M_{f_i}^μ (x_i)`.",
+      "source_sha256": "ea101a69dca801c277be4ecb9a41cd8ce0a493d86b10d8bd6929a53c4b838c52",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    }
+  ]
+}

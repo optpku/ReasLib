@@ -1,0 +1,48 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_5.lean",
+  "source_sha256": "17b37a8648d67abca5b45bd18d35fd40d20e8f2e0098cfac9a5880aeea4d06d6",
+  "units": [
+    {
+      "item_key": "C-348220abb0247090dbc4f6e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "IsGeneralizedConditionalGradientSelection",
+      "kind": "def",
+      "line": 34,
+      "original_header": "def IsGeneralizedConditionalGradientSelection\n    (f g : E → EReal) (p : effective_domain f → E) : Prop",
+      "natural_language_context": "A generalized conditional-gradient selection chooses, for every `x ∈ dom(f)`, a minimizer of\nthe linearized subproblem from Definition 13.4.",
+      "source_sha256": "17b37a8648d67abca5b45bd18d35fd40d20e8f2e0098cfac9a5880aeea4d06d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ecb9e900d8e8db5aa9979f94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_norm_eq_of_selection",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem generalized_conditional_gradient_norm_eq_of_selection\n    {p : effective_domain f → E}\n    (hselection : IsGeneralizedConditionalGradientSelection f g p) (x : effective_domain f) :\n    S[(fun y ↦ (f y).toReal), g](x) =\n      generalized_conditional_gradient_gap_objective\n        (fun y ↦ (f y).toReal) g x (p x)",
+      "natural_language_context": "A chosen generalized conditional-gradient selection realizes the canonical norm from Text 13.2\nas the gap objective evaluated at the selected minimizer.",
+      "source_sha256": "17b37a8648d67abca5b45bd18d35fd40d20e8f2e0098cfac9a5880aeea4d06d6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

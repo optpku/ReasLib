@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Data.EReal.Basic
+import Mathlib.Topology.MetricSpace.ProperSpace
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_13
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27
 
@@ -33,7 +35,7 @@ coordinate closed half-space `coordinateHalfSpace a b`, then projecting onto the
 the box does not change the projected set. This is the finite-index owner-level form, matching
 the Chapter 1 half-space owner and the Chapter 6 box owner directly rather than a
 numbered-coordinate model. -/
-theorem projection_mapping_halfSpace_inter_box_eq_box_projection_mapping_of_projection_subset
+theorem projection_mapping_halfSpace_inter_box_eq_box
     (a : E) (b : ℝ) (l u : ι → EReal)
     (x : E)
     (hfeas : P[Box[l,u]] x ⊆ coordinateHalfSpace a b) :

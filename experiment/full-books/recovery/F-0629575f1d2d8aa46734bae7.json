@@ -1,0 +1,45 @@
+{
+  "item_key": "F-0629575f1d2d8aa46734bae7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_based_proximal_gradient_lagrangian",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_based_proximal_gradient_lagrangian",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_lagrangian_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_based_proximal_gradient_lagrangian_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_lagrangian_eq_affine_split",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.dual_based_proximal_gradient_lagrangian_eq_affine_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_lagrangian_eq_dualMap_form",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.dual_based_proximal_gradient_lagrangian_eq_dualMap_form",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "205cbd0cc223c914b5f59a239714edce225b0591f011b184bcba1a138556cbb0",
+  "source_target_sha256": "4c488df7c3d9b5b8b21fa012ad7b745eed3a095e859b9323315e31d9d6e9ecdd"
+}

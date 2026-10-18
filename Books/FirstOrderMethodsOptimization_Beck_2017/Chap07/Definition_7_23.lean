@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Matrix.Spectrum
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8
 

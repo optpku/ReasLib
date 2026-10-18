@@ -1,0 +1,45 @@
+{
+  "item_key": "F-472ec8089e2f35c30d87bc21",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_5.0.gap_integrand_eq_affine_add_conjugate\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_gap_range_eq_affine_shift",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_5.0.generalized_conditional_gradient_gap_range_eq_affine_shift\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_sSup_affine_shift",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_5.0.ereal_sSup_affine_shift\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_eq_inner_add_value_add_conjugate",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.generalized_conditional_gradient_norm_eq_inner_add_value_add_conjugate",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "07bef9b6ab37267f3a35409df273a2da747b8c6ed5b9b919fe0085f3362eeb73",
+  "source_target_sha256": "fda321f9383f937a9e96d9d06aafa18cb9af74cdb60a7825d45392fc80185024"
+}

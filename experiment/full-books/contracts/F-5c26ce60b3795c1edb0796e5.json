@@ -1,0 +1,345 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+  "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+  "units": [
+    {
+      "item_key": "C-327800a802eeae8d0d6adbd0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant",
+      "kind": "def",
+      "line": 40,
+      "original_header": "def dual_based_proximal_gradient_dual_lipschitz_constant\n    (A : E →L[ℝ] V) (σ : PosReal) : ℝ",
+      "natural_language_context": "The dual smoothness bound `L_F = ‖A‖² / σ` attached to the dual representation.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-cac2c5d6d5b21af208698c16",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant_eq",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem dual_based_proximal_gradient_dual_lipschitz_constant_eq\n    (A : E →L[ℝ] V) (σ : PosReal) :\n    dual_based_proximal_gradient_dual_lipschitz_constant A σ =\n      ‖A‖ ^ (2 : ℕ) / (σ : ℝ)",
+      "natural_language_context": "Expanding the dual smoothness bound gives the textbook value `‖A‖² / σ`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "DualBasedProximalGradientDualStepsizeParameter"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "DualBasedProximalGradientDualStepsizeParameter.lower_bound"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_dual_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "mem_dual_based_proximal_gradient_dual_step_iff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_dual_based_proximal_gradient_dual_trajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_dual_based_proximal_gradient_dual_trajectory_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_dual_based_proximal_gradient_dual_trajectory_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_dual_based_proximal_gradient_dual_trajectory.toIsProximalGradientTrajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter_lower_bound"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-005d9ca1e9a050a8f695a9b5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "DualBasedProximalGradientDualStepsizeParameter",
+      "kind": "abbrev",
+      "line": 55,
+      "original_header": "abbrev DualBasedProximalGradientDualStepsizeParameter\n    (A : E →L[ℝ] V) (σ : PosReal)",
+      "natural_language_context": "An admissible constant parameter for the dual proximal-gradient method is a positive real\n`L` satisfying the textbook lower bound `L_F = ‖A‖² / σ ≤ L`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-7aeb7c161791c042e7e6eead",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "DualBasedProximalGradientDualStepsizeParameter.lower_bound",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "theorem lower_bound\n    {A : E →L[ℝ] V} {σ : PosReal}\n    (L : DualBasedProximalGradientDualStepsizeParameter A σ) :\n    dual_based_proximal_gradient_dual_lipschitz_constant A σ ≤ (L : ℝ)",
+      "natural_language_context": "Every admissible dual proximal-gradient parameter satisfies `‖A‖² / σ ≤ L`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-00cbb13b79c569fbfa9ae36e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_step",
+      "kind": "def",
+      "line": 75,
+      "original_header": "def dual_based_proximal_gradient_dual_step\n    (G : V → EReal) (gradF : V → V) (L : PosReal) (yk : V) : Set V",
+      "natural_language_context": "The admissible next dual iterates from `y^k` are the proximal points of `(1 / L) G` at the\nforward-gradient point `y^k - (1 / L) gradF(y^k)`, where `gradF` represents the gradient of the\nsmooth term `F`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-5972ab971a94f1fb4becff94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "mem_dual_based_proximal_gradient_dual_step_iff",
+      "kind": "theorem",
+      "line": 83,
+      "original_header": "@[simp] theorem mem_dual_based_proximal_gradient_dual_step_iff\n    {G : V → EReal} {gradF : V → V} {L : PosReal} {yk yNext : V} :\n    yNext ∈ dual_based_proximal_gradient_dual_step G gradF L yk ↔\n      yNext ∈ prox[((((1 / L : PosReal) : EReal) • G))]\n        (yk - (1 / L : ℝ) • gradF yk)",
+      "natural_language_context": "A point belongs to the dual proximal-gradient step set exactly when it is a proximal point of\n`(1 / L) G` at `y^k - (1 / L) gradF(y^k)`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-97ab677bd8ef95c27357d3d6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory",
+      "kind": "class",
+      "line": 94,
+      "original_header": "class is_dual_based_proximal_gradient_dual_trajectory\n    (F G : V → EReal) [InnerProductSpace ℝ V] [CompleteSpace V]\n    {A : E →L[ℝ] V} {σ : PosReal}\n    (L : DualBasedProximalGradientDualStepsizeParameter A σ)\n    (y : ℕ → V) (y0 : V) : Prop where\n  zero_eq : y 0 = y0\n  trajectory : is_proximal_gradient_trajectory F G y (fun _ ↦ (L : PosReal))\n\n-- Proof sketch: extract the initialization equation from the first conjunct of\n-- `is_dual_based_proximal_gradient_dual_trajectory`.\n/-- A dual proximal-gradient trajectory starts from the prescribed initial point `y^0 = y0`. -/",
+      "natural_language_context": "Algorithm 12.1: given an initial point `y^0 = y0` and a constant admissible parameter\n`L ≥ ‖A‖² / σ`, a sequence `y` is a dual proximal-gradient trajectory for the dual representation\nfor the dual objective `F + G` when it starts at `y0` and follows the canonical proximal-gradient\ntrajectory for `F + G` with the constant parameter `L`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-106287470be03456208ec73a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory_zero",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem is_dual_based_proximal_gradient_dual_trajectory_zero\n    {F G : V → EReal} [InnerProductSpace ℝ V] [CompleteSpace V]\n    {A : E →L[ℝ] V} {σ : PosReal}\n    {L : DualBasedProximalGradientDualStepsizeParameter A σ}\n    {y : ℕ → V} {y0 : V}\n    (h : is_dual_based_proximal_gradient_dual_trajectory F G L y y0) :\n    y 0 = y0",
+      "natural_language_context": "A dual proximal-gradient trajectory starts from the prescribed initial point `y^0 = y0`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-2d4bd83e3bc5138554d062ee",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory_step",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem is_dual_based_proximal_gradient_dual_trajectory_step\n    {F G : V → EReal} [InnerProductSpace ℝ V] [CompleteSpace V]\n    {A : E →L[ℝ] V} {σ : PosReal}\n    {L : DualBasedProximalGradientDualStepsizeParameter A σ}\n    {y : ℕ → V} {y0 : V}\n    (h : is_dual_based_proximal_gradient_dual_trajectory F G L y y0)\n    (k : ℕ) :\n    y k ∈ interior (effective_domain F) ∧\n      y (k + 1) ∈ proximal_gradient_step F G (y k) (L : PosReal)",
+      "natural_language_context": "At every iteration `k`, a dual proximal-gradient trajectory satisfies the Chapter 10\ninterior-domain condition and the constant-stepsize proximal-gradient update for `F + G`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-58fa33715ff78c516579ea94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step",
+      "kind": "theorem",
+      "line": 140,
+      "original_header": "theorem dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step\n    (F G : V → EReal) (L : PosReal)\n    (yk : V) :\n    dual_based_proximal_gradient_dual_step\n        G\n        (fun y : V ↦ ∇ (fun z : V ↦ (F z).toReal) y)\n        L\n        yk =\n      proximal_gradient_step F G yk L",
+      "natural_language_context": "The Chapter 12 dual-step formula with the canonical gradient of `F` is exactly the Chapter 10\nproximal-gradient step for the composite objective `F + G`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-aec9fa0972ef9e400aec0385",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory.toIsProximalGradientTrajectory",
+      "kind": "theorem",
+      "line": 155,
+      "original_header": "theorem is_dual_based_proximal_gradient_dual_trajectory.toIsProximalGradientTrajectory\n    {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {F G : V → EReal} {A : E →L[ℝ] V} {σ : PosReal}\n    {L : DualBasedProximalGradientDualStepsizeParameter A σ}\n    {y : ℕ → V} {y0 : V}\n    (h : is_dual_based_proximal_gradient_dual_trajectory F G L y y0) :\n    is_proximal_gradient_trajectory F G y (fun _ ↦ (L : PosReal))",
+      "natural_language_context": "A Chapter 12 dual proximal-gradient trajectory is, by construction, the corresponding Chapter\n10 proximal-gradient trajectory with constant parameter `L`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-568cb737dd207466aba0a962",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter_lower_bound",
+      "kind": "theorem",
+      "line": 173,
+      "original_header": "theorem dual_based_proximal_gradient_identity_stepsize_parameter_lower_bound\n    (σ : PosReal) :\n    dual_based_proximal_gradient_dual_lipschitz_constant\n        (ContinuousLinearMap.id ℝ E) σ ≤ ((σ⁻¹ : PosReal) : ℝ)",
+      "natural_language_context": "The reciprocal parameter `σ⁻¹` is an admissible dual proximal-gradient stepsize for the\nidentity map.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    },
+    {
+      "item_key": "C-efb4d7219be9ebdd2d8c61ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter",
+      "kind": "abbrev",
+      "line": 190,
+      "original_header": "abbrev dual_based_proximal_gradient_identity_stepsize_parameter\n    (σ : PosReal) :\n    DualBasedProximalGradientDualStepsizeParameter\n      (ContinuousLinearMap.id ℝ E) σ",
+      "natural_language_context": "The canonical admissible dual proximal-gradient stepsize parameter for the identity map is\nthe reciprocal value `σ⁻¹`.",
+      "source_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1"
+      ]
+    }
+  ]
+}

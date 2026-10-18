@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import Mathlib.Analysis.Normed.Lp.PiLp
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
@@ -438,7 +439,7 @@ theorem mirror_descent_step_eq_exponentiated_gradient
       simpa [yShift] using hle
     have hsoft_shift :
         xNext.ofLp = softmax_point yShift :=
-      eq_softmax_of_mem_stdSimplex_and_isMinOn_stdSimplex_entropyLinearObjective
+      softmax_eq_of_min
         (y := yShift) (xstar := xNext.ofLp) hxNext_simplex hmin_linear
     exact hsoft_shift.trans hsoftmax_shift
   · intro hsoft

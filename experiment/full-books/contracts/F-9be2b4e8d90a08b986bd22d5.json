@@ -1,0 +1,248 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+  "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+  "units": [
+    {
+      "item_key": "C-9c86f6a1e0c43dcfdb784d44",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrt_alpha_sq_add_norm_sq_function",
+      "kind": "def",
+      "line": 18,
+      "original_header": "def sqrt_alpha_sq_add_norm_sq_function (α : ℝ) : E → EReal",
+      "natural_language_context": "The function `x ↦ √(α² + ‖x‖²)`, regarded as an `EReal`-valued function so it can be fed to\nthe chapter owner `conjugate_function`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-7279112e0e35d69b1e9df34f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrt_alpha_sq_add_norm_sq_function_apply",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "theorem sqrt_alpha_sq_add_norm_sq_function_apply (α : ℝ) (x : E) :\n    sqrt_alpha_sq_add_norm_sq_function α x =\n      ((Real.sqrt (α ^ (2 : ℕ) + ‖x‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Evaluating `sqrt_alpha_sq_add_norm_sq_function α` at `x` gives the `EReal` lift of\n`√(α² + ‖x‖²)`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-047e5ba1eadf5dd49f4d25e1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrt_alpha_sq_add_norm_sq_function_toReal",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "@[simp] theorem sqrt_alpha_sq_add_norm_sq_function_toReal (α : ℝ) (x : E) :\n    (sqrt_alpha_sq_add_norm_sq_function α x).toReal =\n      Real.sqrt (α ^ (2 : ℕ) + ‖x‖ ^ (2 : ℕ))",
+      "natural_language_context": "The values of `sqrt_alpha_sq_add_norm_sq_function α` are finite, so `toReal` recovers the\nunderlying square-root expression.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-c154d88621bfc5da93edd7ea",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrt_alpha_sq_add_norm_sq_function_eq_pos_real_mul_precomp_inv_smul",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "theorem sqrt_alpha_sq_add_norm_sq_function_eq_pos_real_mul_precomp_inv_smul\n    (α : ℝ) (hα : 0 < α) (x : E) :\n    sqrt_alpha_sq_add_norm_sq_function α x =\n      (α : EReal) * sqrt_alpha_sq_add_norm_sq_function 1 ((1 / α) • x)",
+      "natural_language_context": "For `α > 0`, evaluating `sqrt_alpha_sq_add_norm_sq_function α` at `x` is the same as\nevaluating the unit profile `sqrt_alpha_sq_add_norm_sq_function 1` at `(1 / α) • x` and then\nscaling by `α`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-c397408814ad541dde839fd0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "scalarSqrtObjective_eq_optimizer",
+      "kind": "lemma",
+      "line": 83,
+      "original_header": "lemma scalarSqrtObjective_eq_optimizer\n    (s : ℝ) (hs0 : 0 ≤ s) (hs1 : s < 1) :\n    let r",
+      "natural_language_context": "Helper for Proposition 4.21: the strict interior optimizer of\n`r ↦ s * r - √(1 + r²)` attains the value `-√(1 - s²)` for `0 ≤ s < 1`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-d898fe473223263d6465634e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrtOneAddNormSqFunction_integrand_smul_unit",
+      "kind": "lemma",
+      "line": 121,
+      "original_header": "lemma sqrtOneAddNormSqFunction_integrand_smul_unit\n    (y : Module.Dual ℝ E) {u : E} (hu_norm : ‖u‖ = 1)\n    (hu_dual : y u = dualNorm y) (t : ℝ) (ht : 0 ≤ t) :\n    ((y (t • u) : EReal) - sqrt_alpha_sq_add_norm_sq_function 1 (t • u)) =\n      (((t * dualNorm y - Real.sqrt (1 + t ^ (2 : ℕ)) : ℝ)) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.21: along a unit witness `u` with `y u = ‖y‖_*`, the Fenchel\nintegrand of `x ↦ √(1 + ‖x‖²)` at the ray `t • u` reduces to the scalar objective\n`t * ‖y‖_* - √(1 + t²)`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-fb9a550ecced8a9df02996b0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "rayDifference_eq_negInv",
+      "kind": "lemma",
+      "line": 136,
+      "original_header": "lemma rayDifference_eq_negInv (n : ℕ) :\n    (n : ℝ) - Real.sqrt (1 + (n : ℝ) ^ (2 : ℕ)) =\n      -(1 / ((n : ℝ) + Real.sqrt (1 + (n : ℝ) ^ (2 : ℕ))))",
+      "natural_language_context": "Helper for Proposition 4.21: the boundary ray difference\n`n - √(1 + n²)` is the negative reciprocal of `n + √(1 + n²)`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-31c55e6ae7ee27e2e739c0d3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrtOneAddNormSqFunction_conjugate_eq_of_dualNorm_le_one",
+      "kind": "lemma",
+      "line": 155,
+      "original_header": "lemma sqrtOneAddNormSqFunction_conjugate_eq_of_dualNorm_le_one\n    (y : Module.Dual ℝ E) (hy : dualNorm y ≤ 1) :\n    conjugate_function (sqrt_alpha_sq_add_norm_sq_function (E",
+      "natural_language_context": "Helper for Proposition 4.21: on the closed dual unit ball, the conjugate of\n`x ↦ √(1 + ‖x‖²)` is `-√(1 - ‖y‖_*²)`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-ae8abbd195ad7b1059b71021",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrtOneAddNormSqFunction_conjugate_eq_top_of_one_lt_dualNorm",
+      "kind": "lemma",
+      "line": 287,
+      "original_header": "lemma sqrtOneAddNormSqFunction_conjugate_eq_top_of_one_lt_dualNorm\n    (y : Module.Dual ℝ E) (hy : 1 < dualNorm y) :\n    conjugate_function (sqrt_alpha_sq_add_norm_sq_function (E",
+      "natural_language_context": "Helper for Proposition 4.21: outside the closed dual unit ball, the conjugate of\n`x ↦ √(1 + ‖x‖²)` is `⊤`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-67b3b2537fcdd5d2b92d7105",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrtOneAddNormSqFunction_conjugate_eq",
+      "kind": "lemma",
+      "line": 334,
+      "original_header": "lemma sqrtOneAddNormSqFunction_conjugate_eq\n    (y : Module.Dual ℝ E) :\n    conjugate_function (sqrt_alpha_sq_add_norm_sq_function (E",
+      "natural_language_context": "Helper for Proposition 4.21: the unit profile `x ↦ √(1 + ‖x‖²)` has conjugate\n`-√(1 - ‖y‖_*²)` on the dual unit ball and `∞` outside.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    },
+    {
+      "item_key": "C-a345ddf094d6cfd7f6a3a672",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_21.lean",
+      "chapter": "Chap04",
+      "source_name": "sqrt_alpha_sq_add_norm_sq_function_conjugate_eq",
+      "kind": "theorem",
+      "line": 354,
+      "original_header": "theorem sqrt_alpha_sq_add_norm_sq_function_conjugate_eq\n    (α : ℝ) (hα : 0 < α) (y : Module.Dual ℝ E) :\n    conjugate_function (sqrt_alpha_sq_add_norm_sq_function α) y =\n      if dualNorm y ≤ 1 then\n        ((-α * Real.sqrt (1 - dualNorm y ^ (2 : ℕ)) : ℝ) : EReal)\n      else ⊤",
+      "natural_language_context": "Proposition 4.21: for `α > 0`, the Fenchel conjugate of `g_α(x) = √(α² + ‖x‖²)` is\n`-α √(1 - ‖y‖_*²)` on the dual unit ball and `∞` outside it, where `‖y‖_*` is `dualNorm y`.",
+      "source_sha256": "fd180c89cb57b9a1f4664e5d77136bae4c58bc2c95e1197a14032e29a88bcfbb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_7"
+      ]
+    }
+  ]
+}

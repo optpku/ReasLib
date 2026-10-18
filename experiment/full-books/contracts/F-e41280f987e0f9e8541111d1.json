@@ -1,0 +1,139 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+  "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+  "units": [
+    {
+      "item_key": "C-e6d58e35e0194c45586bdf03",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_hyperplane_ones_iff_sum_eq_one",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "private lemma mem_hyperplane_ones_iff_sum_eq_one (x : X) :\n    toLp 2 x ∈ (hyperplane e 1 : Set E) ↔ ∑ i, x i = 1",
+      "natural_language_context": "",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "mem_hyperplane_ones_iff_sum_eq_one"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    },
+    {
+      "item_key": "C-9cdffba4a31a20f7482714d8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "stdSimplex_image_eq_hyperplane_inter_nonnegativeOrthant",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "private lemma stdSimplex_image_eq_hyperplane_inter_nonnegativeOrthant :\n    Δ = (hyperplane e 1 : Set E) ∩ K",
+      "natural_language_context": "",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    },
+    {
+      "item_key": "C-ed8fb9dceec73b7c29a427c2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "convex_nonnegativeOrthantImage",
+      "kind": "lemma",
+      "line": 63,
+      "original_header": "private lemma convex_nonnegativeOrthantImage : Convex ℝ K",
+      "natural_language_context": "",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    },
+    {
+      "item_key": "C-44cd0804a8540d57a1aed51a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "inner_le_zero_of_mem_nonnegativeOrthant",
+      "kind": "lemma",
+      "line": 66,
+      "original_header": "private lemma inner_le_zero_of_mem_nonnegativeOrthant\n    (z v : X) (hv : v ∈ Set.Ici (0 : X)) :\n    inner ℝ (toLp 2 (z - z⁺)) (toLp 2 (v - z⁺)) ≤ 0",
+      "natural_language_context": "",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    },
+    {
+      "item_key": "C-f95af90fbd180f9f43912213",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_nonnegativeOrthantImage_eq_singleton_posPart",
+      "kind": "theorem",
+      "line": 84,
+      "original_header": "private theorem projection_mapping_nonnegativeOrthantImage_eq_singleton_posPart (z : E) :\n    P[K] z = {toLp 2 z.ofLp⁺}",
+      "natural_language_context": "",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    },
+    {
+      "item_key": "C-fd13880805831a47e5dd77a5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_29.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_stdSimplex_eq_singleton_posPart_sub_smul_one",
+      "kind": "theorem",
+      "line": 106,
+      "original_header": "theorem projection_mapping_stdSimplex_eq_singleton_posPart_sub_smul_one\n    (x : E) (μ : ℝ) (hμ : ∑ i, ((x.ofLp - μ • (1 : X))⁺) i = 1) :\n    P[Δ] x = {toLp 2 ((x.ofLp - μ • (1 : X))⁺)}",
+      "natural_language_context": "Corollary 6.29: on the intrinsic Euclidean product `E = EuclideanSpace ℝ ι`, the projection\nonto the transported standard simplex `Δ = toLp 2 '' stdSimplex ℝ ι` is the singleton\n`{toLp 2 ((x.ofLp - μ • 1)⁺)}` whenever the shifted positive-part point has coordinate sum `1`.\nFor `ι = Fin n`, this is the textbook Euclidean simplex projection formula on `ℝ^n`.",
+      "source_sha256": "7f7aca51da3b9b5c3af0e6bb0d1922dc5bb922deefcfe2cd8b79b27204d33694",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_41"
+      ]
+    }
+  ]
+}

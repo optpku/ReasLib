@@ -1,0 +1,63 @@
+{
+  "item_key": "F-1e04ad9be0596c58a96d332a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsSmoothApproximationNonneg.is_l_smooth_on_nonneg_weighted_sum",
+      "certificate": "IsSmoothApproximationNonneg.recovered_0",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.is_l_smooth_on_nonneg_weighted_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.fderiv_comp_continuousAffineMap",
+      "certificate": "IsSmoothApproximationNonneg.recovered_1",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.fderiv_comp_continuousAffineMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.continuousAffineMap_norm_sub_le",
+      "certificate": "IsSmoothApproximationNonneg.recovered_2",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.continuousAffineMap_norm_sub_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.is_l_smooth_on_precompose_continuousAffineMap",
+      "certificate": "IsSmoothApproximationNonneg.recovered_3",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.is_l_smooth_on_precompose_continuousAffineMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.nonneg_weighted_sum",
+      "certificate": "IsSmoothApproximationNonneg.recovered_4",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.nonneg_weighted_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.precompose_continuousAffineMap",
+      "certificate": "IsSmoothApproximationNonneg.recovered_5",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.precompose_continuousAffineMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSmoothApproximationNonneg.precompose_linearMap_add",
+      "certificate": "IsSmoothApproximationNonneg.recovered_6",
+      "public_reference": "_root_.IsSmoothApproximationNonneg.precompose_linearMap_add",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fd18362bb45cd3f86e2dfcbfb07c7080f990258a78186ecb25cde8db53e64fd3",
+  "source_target_sha256": "2fdb313fab38f78e81d5e4061008ff48ae276377abdb729780fbc040b9fa9378"
+}

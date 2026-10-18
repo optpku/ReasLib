@@ -1,0 +1,167 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+  "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+  "units": [
+    {
+      "item_key": "C-2a0790eb2db5e775c41ef5cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_quadratic_kernel_ne_bot",
+      "kind": "lemma",
+      "line": 18,
+      "original_header": "lemma moreau_quadratic_kernel_ne_bot (μ : PosReal) : ∀ z : E, ω(μ) z ≠ ⊥",
+      "natural_language_context": "Helper for Corollary 6.56: the Moreau quadratic kernel only takes finite real values, so it\nnever attains `⊥`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "moreau_quadratic_kernel_ne_bot"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c6eee064100c35b6187af7f0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "dual_pairing_sub_moreau_quadratic_le",
+      "kind": "lemma",
+      "line": 32,
+      "original_header": "lemma dual_pairing_sub_moreau_quadratic_le\n    (μ : PosReal) (y : StrongDual ℝ E) (x : E) :\n    ((y x : ℝ) : EReal) - ω(μ) x ≤ ω(1 / μ) y",
+      "natural_language_context": "Helper for Corollary 6.56: every dual-pairing term in the quadratic conjugand is bounded above\nby the quadratic value `ω(1 / μ) y`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f95832e7eeca37042e0a54be",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "dual_pairing_sub_moreau_quadratic_eq_scaled_apply",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "lemma dual_pairing_sub_moreau_quadratic_eq_scaled_apply\n    (μ : PosReal) (y : StrongDual ℝ E) (u : E) (hu : ‖u‖ = 1) :\n    (((y (((μ : ℝ) * (y u)) • u) : ℝ) : EReal) - ω(μ) (((μ : ℝ) * (y u)) • u)) =\n      ((((μ : ℝ) / 2) * (y u) ^ (2 : ℕ) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Corollary 6.56: evaluating the quadratic conjugand at the scaled vector\n`μ (y u) u` yields the exact quadratic lower-bound value `(μ / 2) (y u)^2`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-53859270e65cc9da81c6853d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "strict_lower_bound_lt_conjugand",
+      "kind": "lemma",
+      "line": 95,
+      "original_header": "lemma strict_lower_bound_lt_conjugand\n    (μ : PosReal) (y : StrongDual ℝ E) (r : ℝ)\n    (hr_nonneg : 0 ≤ r) (hr_lt : ((2 * r) / (μ : ℝ)) < ‖y‖ ^ (2 : ℕ)) :\n    ∃ x : E, (r : EReal) < ((y x : ℝ) : EReal) - ω(μ) x",
+      "natural_language_context": "Helper for Corollary 6.56: every strict lower target below `ω(1 / μ) y` is attained strictly\nbelow the quadratic conjugate supremum by a suitable test point.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c337e4eee96c1dfc99b6a331",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "conjugate_moreau_quadratic_kernel_eq_inv",
+      "kind": "lemma",
+      "line": 142,
+      "original_header": "lemma conjugate_moreau_quadratic_kernel_eq_inv\n    (μ : PosReal) (y : StrongDual ℝ E) :\n    conjugate_function (ω(μ)) (y : Module.Dual ℝ E) = ω(1 / μ) y",
+      "natural_language_context": "Helper for Corollary 6.56: the Fenchel conjugate of the Moreau quadratic kernel `ω(μ)` on the\ncontinuous dual is the reciprocal-parameter kernel `ω(1 / μ)`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74b51c915b7521942a711eb2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "conjugate_moreau_envelope_eq_add_quadratic",
+      "kind": "theorem",
+      "line": 225,
+      "original_header": "theorem conjugate_moreau_envelope_eq_add_quadratic\n    (f : E → EReal) (hf_ne_bot : ∀ x, f x ≠ ⊥) (μ : PosReal) (x : E) :\n    ((M[μ, f])∗) x = (f∗) x + ω(1 / μ) x",
+      "natural_language_context": "Corollary 6.56: if `f` never takes the value `⊥` and `μ > 0`, then the Fenchel conjugate of\nthe Moreau envelope, viewed on the primal space through `toDualMap ℝ E`, is the conjugate of `f`\nplus the chapter quadratic owner `ω(1 / μ) x`, i.e. `(μ / 2) ‖x‖²`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1ceb2cc671c525fa5e6fe5bd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_56.lean",
+      "chapter": "Chap06",
+      "source_name": "conjugate_moreau_envelope_strongDual_eq_add_quadratic",
+      "kind": "theorem",
+      "line": 277,
+      "original_header": "theorem conjugate_moreau_envelope_strongDual_eq_add_quadratic\n    (f : E → EReal) (hf_ne_bot : ∀ x, f x ≠ ⊥) (μ : PosReal) (y : StrongDual ℝ E) :\n    conjugate_function (M[μ, f]) y =\n      conjugate_function f y + ω(1 / μ) y",
+      "natural_language_context": "Continuous-dual bridge form of Corollary 6.56: if `f` never takes the value `⊥` and `μ > 0`,\nthen the Fenchel conjugate of the Moreau envelope on `StrongDual ℝ E` is the conjugate of `f`\nplus the chapter quadratic owner `ω(1 / μ) y`.",
+      "source_sha256": "2f764e40b905716c6612f02442de998b19677ae52d9bb682f1df0415a789f742",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "Mathlib"
+      ]
+    }
+  ]
+}

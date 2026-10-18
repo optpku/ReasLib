@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Data.NNReal.Basic
+import Mathlib.Data.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_61
 

@@ -1,0 +1,27 @@
+{
+  "item_key": "F-e36e77d34665631d0d14fbfd",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "value_function_monotone",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.value_function_monotone",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f42129cc7c7e96c847092f50842de247c2f55dbf902b875d54f9c19f30f5ea2d",
+  "source_target_sha256": "8a328c619aa471ac298e1b1080e7f796000889cef30d4f9532b429aa9683998a"
+}

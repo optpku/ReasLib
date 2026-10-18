@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Group.Real
+import Mathlib.Analysis.Normed.Operator.NNNorm
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Real.Sqrt
+import Mathlib.LinearAlgebra.Dual.Defs
+import Mathlib.Tactic.Convert
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7

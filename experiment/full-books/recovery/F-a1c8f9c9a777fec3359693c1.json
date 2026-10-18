@@ -1,0 +1,51 @@
+{
+  "item_key": "F-a1c8f9c9a777fec3359693c1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_53.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "smul_extendedIndicator_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.smul_extendedIndicator_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_scaledExtendedIndicator_eq_singleton_metricProjection",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.prox_scaledExtendedIndicator_eq_singleton_metricProjection",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "metricProjection_penalty_eq_quadratic_infDist",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.metricProjection_penalty_eq_quadratic_infDist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_extendedIndicator_eq_indicator_metricProjection_add_sq_dist",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.moreau_envelope_extendedIndicator_eq_indicator_add_sq_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_extendedIndicator_eq_half_sq_infDist",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.moreau_envelope_extendedIndicator_eq_half_sq_infDist",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8fb4520a79b7719025998944686c6f46edebcbb2c6ca98c5b2f627342a71ff98",
+  "source_target_sha256": "7bf5ff84684d66876898d8036de74a8f6da40f8323334e95f2f5c5bf143fc572"
+}

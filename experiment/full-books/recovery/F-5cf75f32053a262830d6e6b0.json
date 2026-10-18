@@ -1,0 +1,27 @@
+{
+  "item_key": "F-5cf75f32053a262830d6e6b0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_61.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "prox_extendedIndicator_eq_singleton_metricProjection",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.prox_extendedIndicator_eq_singleton_metricProjection",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d16df544257e7433bdd8b2a3996a86db821a1cab236636a19ae7adb4c5a65846",
+  "source_target_sha256": "a93b1b6685a2cbf004347c2dbb12bc34de26fd3dc0aa4de5dd60d6d4180025e0"
+}

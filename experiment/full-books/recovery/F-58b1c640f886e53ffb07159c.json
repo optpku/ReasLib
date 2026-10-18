@@ -1,0 +1,33 @@
+{
+  "item_key": "F-58b1c640f886e53ffb07159c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_real_has_directional_derivative_at_of_convex_interior_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_real_has_directional_derivative_at_of_convex_interior_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_real_has_directional_derivative_at_of_proper_convex_interior_point",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_real_has_directional_derivative_at_of_proper_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c11a4ce4b5a12bbf3d5a937394eee39968466a4d0a67a36c29a169ff0e3b4f76",
+  "source_target_sha256": "546ab64a7f827050ef03b8a69658df7127cb82c9e5a57843d40a3bee13115d10"
+}

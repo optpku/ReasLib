@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Topology.Instances.EReal.Lemmas
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1
 

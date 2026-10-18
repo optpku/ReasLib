@@ -1,0 +1,57 @@
+{
+  "item_key": "F-12ca98162738cb308e1fe2a4",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "composite_model_objective_separableSum_apply",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.composite_model_objective_separableSum_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_coordinate_embedding_apply_same",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.block_coordinate_embedding_apply_same",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_coordinate_embedding_apply_ne",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.block_coordinate_embedding_apply_ne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_partial_gradient",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.block_partial_gradient",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_partial_gradient_eq_gradient",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.block_partial_gradient_eq_gradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradient_eq_block_partial_gradient",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.gradient_eq_block_partial_gradient",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e0c2b1c6abfb91997e48f7577b62f87a8defd35b106cf359a5a29e40b01f5f13",
+  "source_target_sha256": "ef65b1018d15b7801d0a8c10259347d22b8ed3ed0531f9d4d060fbb8a5144b77"
+}

@@ -1,0 +1,57 @@
+{
+  "item_key": "F-28eca5894cd8b01fd2d05de5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_66.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proximal_gradient_curvature_model",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proximal_gradient_curvature_model",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proximal_gradient_curvature_model_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.proximal_gradient_curvature_model_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "forward_shift_norm_sq_expansion",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.forward_shift_norm_sq_expansion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_univ_iff_of_pos_mul_add_const",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.isMinOn_univ_iff_of_pos_mul_add_const",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_gradient_forward_objective_eq_scaled_curvature_model",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.proximal_gradient_forward_objective_eq_scaled_curvature_model",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_proximal_gradient_step_iff_isMinOn_curvature_model",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_proximal_gradient_step_iff_isMinOn_curvature_model",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4f750508b6b97edf1ae7ba2493a532bf72ba78c78c3c3b3a1cc786a22c07a63f",
+  "source_target_sha256": "dd6d598f08cd8a07a07a30483c5aae1f471bbb2cc5dccfb5ddd1b757951da944"
+}

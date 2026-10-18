@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Analysis.Convex.Intrinsic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_5

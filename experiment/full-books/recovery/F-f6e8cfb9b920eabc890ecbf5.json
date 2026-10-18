@@ -1,0 +1,39 @@
+{
+  "item_key": "F-f6e8cfb9b920eabc890ecbf5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "subdifferential_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.subdifferential_domain",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_subdifferential_domain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_subdifferential_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_domain_subset_effective_domain",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.subdifferential_domain_subset_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b26af835c8e3f832aaa3a6e77105efc95758ac0fce470b2fce82b9832c1ec368",
+  "source_target_sha256": "89e6775412eb04676ec81a479b19cec8d1810702d1d71642331fca6438f6b0d9"
+}

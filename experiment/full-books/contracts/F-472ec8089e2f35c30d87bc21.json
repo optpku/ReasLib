@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+  "source_sha256": "6dc9c592cc21dbedd064e5090c1411c24d2a7eb6408336d17e0a9573ba244ce0",
+  "units": [
+    {
+      "item_key": "C-a8ec196eaf2b2852cd2a8228",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand",
+      "kind": "lemma",
+      "line": 35,
+      "original_header": "private lemma generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand\n    (x p : E) :\n    ((inner ℝ (∇ f₀ x) (x - p) : ℝ) : EReal) + g x - g p =\n      (((inner ℝ (∇ f₀ x) x : ℝ) : EReal) + g x) +\n        (((inner ℝ (-∇ f₀ x) p : ℝ) : EReal) - g p)",
+      "natural_language_context": "Helper for Lemma 13.5: the generalized conditional-gradient gap integrand splits into the\n`x`-dependent affine term and the residual conjugate integrand.",
+      "source_sha256": "6dc9c592cc21dbedd064e5090c1411c24d2a7eb6408336d17e0a9573ba244ce0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a43953eef4175dab7f1d7f28",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_gap_range_eq_affine_shift",
+      "kind": "lemma",
+      "line": 62,
+      "original_header": "private lemma generalized_conditional_gradient_gap_range_eq_affine_shift\n    (x : E) :\n    Set.range (fun p ↦ ((inner ℝ (∇ f₀ x) (x - p) : ℝ) : EReal) + g x - g p) =\n      (fun z : EReal ↦ (((inner ℝ (∇ f₀ x) x : ℝ) : EReal) + g x) + z) ''\n        Set.range (fun p ↦ ((inner ℝ (-∇ f₀ x) p : ℝ) : EReal) - g p)",
+      "natural_language_context": "Helper for Lemma 13.5: the gap-integrand range is the affine shift of the conjugate-integrand\nrange.",
+      "source_sha256": "6dc9c592cc21dbedd064e5090c1411c24d2a7eb6408336d17e0a9573ba244ce0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-775db27009ff1fd094cae70d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "ereal_sSup_affine_shift",
+      "kind": "lemma",
+      "line": 81,
+      "original_header": "private lemma ereal_sSup_affine_shift (c : EReal) (s : Set EReal) :\n    sSup ((fun z : EReal ↦ c + z) '' s) = c + sSup s",
+      "natural_language_context": "Helper for Lemma 13.5: taking the supremum of an affine translate of a set of extended reals\nadds the same affine constant to the supremum.",
+      "source_sha256": "6dc9c592cc21dbedd064e5090c1411c24d2a7eb6408336d17e0a9573ba244ce0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-64c075f6b1932a71fd069cd2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_5.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_norm_eq_inner_add_value_add_conjugate",
+      "kind": "theorem",
+      "line": 148,
+      "original_header": "theorem generalized_conditional_gradient_norm_eq_inner_add_value_add_conjugate\n    (x : E) :\n    S[f₀, g](x) =\n      ((inner ℝ (∇ f₀ x) x : ℝ) : EReal) +\n        g x +\n          (g∗) (-∇ f₀ x)",
+      "natural_language_context": "Lemma 13.5: the generalized conditional-gradient norm rewrites as the affine term\n`⟪∇ f(x), x⟫ + g(x)` plus the Fenchel conjugate value `g∗(-∇ f(x))`, where the gradient is taken\nfor the real-valued map `y ↦ (f y).toReal`.",
+      "source_sha256": "6dc9c592cc21dbedd064e5090c1411c24d2a7eb6408336d17e0a9573ba244ce0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

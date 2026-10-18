@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14
 

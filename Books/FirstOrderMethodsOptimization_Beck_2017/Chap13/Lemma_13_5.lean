@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Analysis.Normed.Group.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2
 
@@ -32,7 +35,7 @@ local notation "f₀" => fun y ↦ EReal.toReal (f y)
 
 /-- Helper for Lemma 13.5: the generalized conditional-gradient gap integrand splits into the
 `x`-dependent affine term and the residual conjugate integrand. -/
-private lemma generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand
+private lemma gap_integrand_eq_affine_add_conjugate
     (x p : E) :
     ((inner ℝ (∇ f₀ x) (x - p) : ℝ) : EReal) + g x - g p =
       (((inner ℝ (∇ f₀ x) x : ℝ) : EReal) + g x) +
@@ -69,11 +72,11 @@ private lemma generalized_conditional_gradient_gap_range_eq_affine_shift
   constructor
   · rintro ⟨p, rfl⟩
     refine ⟨_, ⟨p, rfl⟩, ?_⟩
-    exact generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand
+    exact gap_integrand_eq_affine_add_conjugate
       f g x p |>.symm
   · rintro ⟨_, ⟨p, rfl⟩, rfl⟩
     refine ⟨p, ?_⟩
-    exact generalized_conditional_gradient_gap_integrand_eq_affine_add_conjugate_integrand
+    exact gap_integrand_eq_affine_add_conjugate
       f g x p
 
 /-- Helper for Lemma 13.5: taking the supremum of an affine translate of a set of extended reals

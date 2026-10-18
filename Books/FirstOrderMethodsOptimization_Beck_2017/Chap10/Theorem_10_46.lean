@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Affine
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43
 
 -- Declarations for this item will be appended below by the statement pipeline.

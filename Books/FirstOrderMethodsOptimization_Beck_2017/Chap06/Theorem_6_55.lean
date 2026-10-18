@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.LocallyConvex.Separation
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Analysis.Convex.Mul
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2

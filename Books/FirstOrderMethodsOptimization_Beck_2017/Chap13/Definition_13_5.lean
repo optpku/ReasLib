@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2
 

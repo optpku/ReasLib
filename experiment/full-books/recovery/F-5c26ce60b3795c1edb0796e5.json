@@ -1,0 +1,97 @@
+{
+  "item_key": "F-5c26ce60b3795c1edb0796e5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_based_proximal_gradient_dual_lipschitz_constant",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_dual_lipschitz_constant_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_based_proximal_gradient_dual_lipschitz_constant_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "DualBasedProximalGradientDualStepsizeParameter",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.DualBasedProximalGradientDualStepsizeParameter",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "DualBasedProximalGradientDualStepsizeParameter.lower_bound",
+      "certificate": "DualBasedProximalGradientDualStepsizeParameter.recovered_3",
+      "public_reference": "_root_.DualBasedProximalGradientDualStepsizeParameter.lower_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_dual_step",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.dual_based_proximal_gradient_dual_step",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_dual_based_proximal_gradient_dual_step_iff",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_dual_based_proximal_gradient_dual_step_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory_zero",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.is_dual_based_proximal_gradient_dual_trajectory_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory_step",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.is_dual_based_proximal_gradient_dual_trajectory_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dual_based_proximal_gradient_dual_step_eq_proximal_gradient_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_dual_based_proximal_gradient_dual_trajectory.toIsProximalGradientTrajectory",
+      "certificate": "is_dual_based_proximal_gradient_dual_trajectory.recovered_10",
+      "public_reference": "_root_.is_dual_based_proximal_gradient_dual_trajectory.toIsProximalGradientTrajectory",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter_lower_bound",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.dual_based_proximal_gradient_identity_stepsize_parameter_lower_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_based_proximal_gradient_identity_stepsize_parameter",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.dual_based_proximal_gradient_identity_stepsize_parameter",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a4f84176e15cc19bb961254feac217cd84a88f89d61653350dd32be32c7b2576",
+  "source_target_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d"
+}

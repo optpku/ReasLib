@@ -1,0 +1,27 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_32.lean",
+  "source_sha256": "c3ec23e81656084505876de31e60b7be0b6786d510afef2b7cb5fa1d8c396f73",
+  "units": [
+    {
+      "item_key": "C-ee148e5a6d68bb52fefff7f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_32.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_halfSpace_inter_box_eq_box_projection_mapping_of_projection_subset",
+      "kind": "theorem",
+      "line": 36,
+      "original_header": "theorem projection_mapping_halfSpace_inter_box_eq_box_projection_mapping_of_projection_subset\n    (a : E) (b : ℝ) (l u : ι → EReal)\n    (x : E)\n    (hfeas : P[Box[l,u]] x ⊆ coordinateHalfSpace a b) :\n    P[(coordinateHalfSpace a b ∩ Box[l,u])] x =\n      P[Box[l,u]] x",
+      "natural_language_context": "Example 6.32, feasible branch: if the box projection `P[Box[ℓ,u]] x` already lies in the\ncoordinate closed half-space `coordinateHalfSpace a b`, then projecting onto the intersection with\nthe box does not change the projected set. This is the finite-index owner-level form, matching\nthe Chapter 1 half-space owner and the Chapter 6 box owner directly rather than a\nnumbered-coordinate model.",
+      "source_sha256": "c3ec23e81656084505876de31e60b7be0b6786d510afef2b7cb5fa1d8c396f73",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27",
+        "Mathlib"
+      ]
+    }
+  ]
+}

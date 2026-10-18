@@ -1,0 +1,72 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_9.lean",
+  "source_sha256": "fff2e36ef8c0593130210d8de28f265b6a651acf4b9b254ed26073d5f7cb4153",
+  "units": [
+    {
+      "item_key": "C-05226d90478f47cfe64723cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_9.lean",
+      "chapter": "Chap02",
+      "source_name": "support_function_unit_ball_eq_dualNorm",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "theorem support_function_unit_ball_eq_dualNorm (y : Module.Dual ℝ E) :\n    support_function (closedBall (0 : E) 1) y = (dualNorm y : EReal)",
+      "natural_language_context": "Example 2.9 (1): the support function of the closed unit ball of a normed space is the dual\nnorm.",
+      "source_sha256": "fff2e36ef8c0593130210d8de28f265b6a651acf4b9b254ed26073d5f7cb4153",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9"
+      ]
+    },
+    {
+      "item_key": "C-9aa1dd218a4a4efc98cdeef3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_9.lean",
+      "chapter": "Chap02",
+      "source_name": "support_function_lp_unit_ball_eq_conjugate_lp_norm",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem support_function_lp_unit_ball_eq_conjugate_lp_norm\n    (hpq : ENNReal.HolderConjugate p q) (y : Fin n → ℝ) :\n    support_function {x : Fin n → ℝ | ‖toLp p x‖ ≤ 1} (dotProductBilin ℝ ℝ y) =\n      (‖toLp q y‖ : EReal)",
+      "natural_language_context": "Example 2.9 (2): in `ℝ^n` with the `l_p` norm, the support function of the closed unit ball is\nthe conjugate `l_q` norm.",
+      "source_sha256": "fff2e36ef8c0593130210d8de28f265b6a651acf4b9b254ed26073d5f7cb4153",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9"
+      ]
+    },
+    {
+      "item_key": "C-61731f136be305cb943702dc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_9.lean",
+      "chapter": "Chap02",
+      "source_name": "support_function_posDef_unit_ball_eq_sqrt_dotProduct_inv_mulVec",
+      "kind": "theorem",
+      "line": 194,
+      "original_header": "theorem support_function_posDef_unit_ball_eq_sqrt_dotProduct_inv_mulVec\n    (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (y : Fin n → ℝ) :\n    support_function {x : Fin n → ℝ | Q.qNorm hQ x ≤ 1} (dotProductBilin ℝ ℝ y) =\n      (Real.sqrt (dotProduct y (Q⁻¹.mulVec y)) : EReal)",
+      "natural_language_context": "Example 2.9 (3): for the norm induced by a positive definite matrix `Q`, the support function\nof the closed unit ball is the `Q⁻¹`-norm, written here as `√(yᵀ Q⁻¹ y)`.",
+      "source_sha256": "fff2e36ef8c0593130210d8de28f265b6a651acf4b9b254ed26073d5f7cb4153",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9"
+      ]
+    }
+  ]
+}

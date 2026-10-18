@@ -1,0 +1,45 @@
+{
+  "item_key": "F-7ea13046efc3bd4c2b251cf0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "infimal_convolution_extendedIndicator_norm_eq_infDist",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.infimal_convolution_extendedIndicator_norm_eq_infDist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_isConvexFunction_of_convex",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.extendedIndicator_isConvexFunction_of_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "effectiveDomain_infimalConvolutionExtendedIndicatorNorm_eq_univ",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.effectiveDomain_infimalConvolutionExtendedIndicatorNorm_eq_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_infDist",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.convexOn_infDist",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "709eb3cc3272892ebe78b59a644dfea7b40d77ff0b2547dd6faddbf7ec912c09",
+  "source_target_sha256": "09170c5035566a8a9c65d17d05de2c50b2eefd5a300ab22072c4c37f86a940cf"
+}

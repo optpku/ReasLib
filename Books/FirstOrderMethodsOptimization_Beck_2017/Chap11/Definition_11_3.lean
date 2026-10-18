@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 

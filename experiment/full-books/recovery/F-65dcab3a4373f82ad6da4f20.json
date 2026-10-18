@@ -1,0 +1,91 @@
+{
+  "item_key": "F-65dcab3a4373f82ad6da4f20",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "symmetricEigenvalues_7_23",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.symmetricEigenvalues_7_23",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetricEigenvalues_7_23_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.symmetricEigenvalues_7_23_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "HasPermutationSymmetricEigenvalueFactorization",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "diagonal_mem_symmetricMatrices",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.diagonal_mem_symmetricMatrices\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "descendingDiagonalMatrix",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.descendingDiagonalMatrix\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "antitone_descendingRearrangement",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.antitone_descendingRearrangement\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "diagonal_eigenvalues_zero_indexed",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.diagonal_eigenvalues_zero_indexed\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetricEigenvalues_descendingDiagonalMatrix_eq_comp_perm",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.symmetricEigenvalues_descendingDiagonalMatrix_eq_comp_perm\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "descendingRearrangement_idem",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_23.0.descendingRearrangement_idem\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "HasPermutationSymmetricEigenvalueFactorization.isProper",
+      "certificate": "HasPermutationSymmetricEigenvalueFactorization.recovered_9",
+      "public_reference": "_root_.HasPermutationSymmetricEigenvalueFactorization.isProper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsSymmetricSpectralFunction",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d6d8ae3a03bb8427f02999399fce286e33fba44ffe717576f4dc3548e353cca3",
+  "source_target_sha256": "36386f4c48aca7d2c6d0f5350c9f9d35c758ab28a5350af6d8994318ef9d0f4e"
+}

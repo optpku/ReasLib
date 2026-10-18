@@ -1,0 +1,43 @@
+{
+  "item_key": "F-02f06031f8773f12e960f7b6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/AlternatingMinimizationCompositeModel.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IsAlternatingMinimizationCompositeModel",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "IsAlternatingMinimizationCompositeModel.f_effective_domain_nonempty",
+      "certificate": "IsAlternatingMinimizationCompositeModel.recovered_1",
+      "public_reference": "_root_.IsAlternatingMinimizationCompositeModel.f_effective_domain_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsAlternatingMinimizationCompositeModel.f_proper",
+      "certificate": "IsAlternatingMinimizationCompositeModel.recovered_2",
+      "public_reference": "_root_.IsAlternatingMinimizationCompositeModel.f_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsAlternatingMinimizationCompositeModel.instIsProperExtendedRealFunctionOfIsAlternatingMinimizationCompositeModel",
+      "certificate": "IsAlternatingMinimizationCompositeModel.recovered_3",
+      "public_reference": "_root_.IsAlternatingMinimizationCompositeModel.instIsProperExtendedRealFunction",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "954316afe8319ff37720a7e3d8496b9e5a4daebd53daae194d923349a351bf14",
+  "source_target_sha256": "e0dde3320dd1d02791e9523ea5c1e5f8dee8b038b6c0793df1a85b704788376f"
+}

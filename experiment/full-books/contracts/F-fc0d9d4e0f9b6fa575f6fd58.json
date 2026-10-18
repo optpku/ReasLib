@@ -1,0 +1,29 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_46.lean",
+  "source_sha256": "6843e7cb8def15b4b8cf6ab4e3eb460f2e8b1284a55092cf9fb5b8388015d635",
+  "units": [
+    {
+      "item_key": "C-c578cb6fe7dc98fa6bc4f7bc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_46.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_support_function_eq_singleton_sub_smul_metricProjection",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem prox_support_function_eq_singleton_sub_smul_metricProjection\n    (lam : PosReal) (x : E) :\n    prox[(((lam : ℝ) : EReal) • σ[C])] x =\n      {x - (lam : ℝ) •\n        (metricProjectionOfComplete C hC_nonempty hC_complete hC_convex\n          ((lam : ℝ)⁻¹ • x) : E)}",
+      "natural_language_context": "Theorem 6.46: prox of support functions. If `C` is a nonempty complete convex subset of a\nreal inner product space and `lam : PosReal` encodes a positive scalar `λ`, then the\nproximal set of the scaled support function `λ σ_C` at `x` is the singleton containing\n`x - λ P_C(x / λ)`, written in Lean using the canonical owners `σ[C]` and\n`metricProjectionOfComplete`. The familiar\nclosed-subset-in-a-complete-space statement is the direct specialization obtained from\n`metricProjection`. This is the chapter's set-valued rendering of the textbook identity\n`prox_{λ σ_C}(x) = x - λ P_C(x / λ)`.",
+      "source_sha256": "6843e7cb8def15b4b8cf6ab4e3eb460f2e8b1284a55092cf9fb5b8388015d635",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25"
+      ]
+    }
+  ]
+}

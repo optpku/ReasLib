@@ -1,0 +1,63 @@
+{
+  "item_key": "F-6fde7101647c13fa1ef72cd6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_55.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "exists_affine_minorant_of_proper_closed_convex",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.exists_affine_minorant_of_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_penalized_objective_bounded_below",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.moreau_penalized_objective_bounded_below",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_ne_top_of_proper",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.moreau_envelope_ne_top_of_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_ne_bot_of_proper_closed_convex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.moreau_envelope_ne_bot_of_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_eq_real_of_proper_convex",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.moreau_envelope_eq_real_of_proper_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_is_convex_of_convex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.moreau_envelope_is_convex_of_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_toReal_convexOn_of_proper_convex",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.moreau_envelope_toReal_convexOn_of_proper_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "65d55819317762791bd98455fa56125d841db2acb815d9dc9747feed4e10993c",
+  "source_target_sha256": "7c8616b44207d9efd5817e485b9f8e32bcd1fc473e4e837c4997d2403d8c9cf9"
+}

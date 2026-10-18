@@ -241,7 +241,7 @@ lemma entropyLinearObjective_softmax_le
 -- every softmax ratio must equal `1`.
 /-- Helper for Proposition 3.35: a simplex point with the same objective value as the softmax
 point must equal that softmax point. -/
-lemma eq_softmax_of_memStdSimplex_of_entropyLinearObjective_eq_softmax
+lemma softmax_eq_of_objective_eq
     (y x : Fin n → ℝ) (hx : x ∈ stdSimplex ℝ (Fin n))
     (heq : entropy_linear_objective y x = entropy_linear_objective y (softmax_point y)) :
     x = softmax_point y := by
@@ -366,7 +366,7 @@ theorem isMinOn_stdSimplex_entropyLinearObjective_pos
       entropy_linear_objective y xstar ≤ entropy_linear_objective y (softmax_point y) :=
     hmin' _ hsoft_mem
   have hsoft_eq : xstar = softmax_point y :=
-    eq_softmax_of_memStdSimplex_of_entropyLinearObjective_eq_softmax (y := y) (x := xstar)
+    softmax_eq_of_objective_eq (y := y) (x := xstar)
       hxstar_mem (le_antisymm hxstar_le hsoft_le)
   -- Identify the minimizer with the softmax point, then read off coordinate positivity.
   intro i
@@ -376,7 +376,7 @@ theorem isMinOn_stdSimplex_entropyLinearObjective_pos
 `entropy_linear_objective y`, equivalently
 `x ↦ ∑ i, x i * log (x i) - ∑ i, y i * x i`, on the unit simplex
 `Δ_n = stdSimplex ℝ (Fin n)`, then `xstar` is the softmax point `softmax_point y`. -/
-theorem eq_softmax_of_isMinOn_stdSimplex_entropyLinearObjective
+theorem softmax_eq_of_min_pos
     (y xstar : Fin n → ℝ)
     (hxstar_mem : xstar ∈ stdSimplex ℝ (Fin n))
     (hxstar_pos : ∀ i, 0 < xstar i)
@@ -393,19 +393,19 @@ theorem eq_softmax_of_isMinOn_stdSimplex_entropyLinearObjective
       entropy_linear_objective y xstar ≤ entropy_linear_objective y (softmax_point y) :=
     hmin' _ hsoft_mem
   -- The positivity hypothesis is compatible with the stronger equality-case argument on the simplex.
-  exact eq_softmax_of_memStdSimplex_of_entropyLinearObjective_eq_softmax (y := y) (x := xstar)
+  exact softmax_eq_of_objective_eq (y := y) (x := xstar)
     hxstar_mem (le_antisymm hxstar_le hsoft_le)
 
 /-- Companion corollary: the stronger local API can recover the textbook positivity premise
 from simplex optimality before applying Proposition 3.35. -/
-theorem eq_softmax_of_mem_stdSimplex_and_isMinOn_stdSimplex_entropyLinearObjective
+theorem softmax_eq_of_min
     (y xstar : Fin n → ℝ)
     (hxstar_mem : xstar ∈ stdSimplex ℝ (Fin n))
     (hmin : IsMinOn (entropy_linear_objective y) (stdSimplex ℝ (Fin n)) xstar) :
     xstar = softmax_point y := by
   -- First recover positivity from optimality, then invoke the textbook softmax characterization.
   exact
-    eq_softmax_of_isMinOn_stdSimplex_entropyLinearObjective (y := y) (xstar := xstar)
+    softmax_eq_of_min_pos (y := y) (xstar := xstar)
       hxstar_mem
       (isMinOn_stdSimplex_entropyLinearObjective_pos (y := y) (xstar := xstar) hxstar_mem hmin)
       hmin

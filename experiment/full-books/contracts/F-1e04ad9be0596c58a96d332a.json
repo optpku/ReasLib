@@ -1,0 +1,146 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+  "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+  "units": [
+    {
+      "item_key": "C-d74fa15f6b232024dd89b4c0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.is_l_smooth_on_nonneg_weighted_sum",
+      "kind": "lemma",
+      "line": 29,
+      "original_header": "lemma is_l_smooth_on_nonneg_weighted_sum\n    {f1 f2 : E → ℝ} {L1 L2 gamma1 gamma2 : NNReal}\n    (hs1 : is_l_smooth_on f1 Set.univ L1)\n    (hs2 : is_l_smooth_on f2 Set.univ L2) :\n    is_l_smooth_on\n      (fun x ↦ (gamma1 : ℝ) * f1 x + (gamma2 : ℝ) * f2 x)\n      Set.univ\n      (gamma1 * L1 + gamma2 * L2)",
+      "natural_language_context": "Helper for Theorem 10.46: a nonnegative weighted sum of globally smooth functions is globally\nsmooth, with smoothness constant given by the same weighted sum.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfa1b03ce1b925d560561a3a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.fderiv_comp_continuousAffineMap",
+      "kind": "lemma",
+      "line": 99,
+      "original_header": "lemma fderiv_comp_continuousAffineMap\n    {f : V → ℝ} {φ : E →ᴬ[ℝ] V} {x : E}\n    (hf : DifferentiableAt ℝ f (φ x)) :\n    fderiv ℝ (fun z ↦ f (φ z)) x = (fderiv ℝ f (φ x)).comp φ.contLinear",
+      "natural_language_context": "Helper for Theorem 10.46: differentiating a real-valued function after precomposition by a\ncontinuous affine map amounts to composing the derivative with the affine map's linear part.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24115296b4fe6a36fff12414",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.continuousAffineMap_norm_sub_le",
+      "kind": "lemma",
+      "line": 110,
+      "original_header": "lemma continuousAffineMap_norm_sub_le\n    (φ : E →ᴬ[ℝ] V) (x y : E) :\n    ‖φ x - φ y‖ ≤ ‖φ.contLinear‖ * ‖x - y‖",
+      "natural_language_context": "Helper for Theorem 10.46: the displacement of a continuous affine map is controlled by the\noperator norm of its linear part.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-632265a74ce540d886151b2f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.is_l_smooth_on_precompose_continuousAffineMap",
+      "kind": "lemma",
+      "line": 122,
+      "original_header": "lemma is_l_smooth_on_precompose_continuousAffineMap\n    {f : V → ℝ} {φ : E →ᴬ[ℝ] V} {L : NNReal}\n    (hs : is_l_smooth_on f Set.univ L) :\n    is_l_smooth_on\n      (fun x ↦ f (φ x))\n      Set.univ\n      (L * ‖φ.contLinear‖₊ ^ (2 : ℕ))",
+      "natural_language_context": "Helper for Theorem 10.46: precomposing a globally smooth function with a continuous affine map\nmultiplies the smoothness constant by the square of the operator norm of the linear part.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a4c7205d199f680326f6098",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.nonneg_weighted_sum",
+      "kind": "theorem",
+      "line": 173,
+      "original_header": "theorem nonneg_weighted_sum\n    {h1 h1μ h2 h2μ : E → ℝ} {α1 β1 α2 β2 : NNReal} {μ : PosReal}\n    (hh1 : IsSmoothApproximationNonneg h1 h1μ α1 β1 μ)\n    (hh2 : IsSmoothApproximationNonneg h2 h2μ α2 β2 μ)\n    (gamma1 gamma2 : NNReal) :\n    IsSmoothApproximationNonneg\n      (fun x ↦ (gamma1 : ℝ) * h1 x + (gamma2 : ℝ) * h2 x)\n      (fun x ↦ (gamma1 : ℝ) * h1μ x + (gamma2 : ℝ) * h2μ x)\n      (gamma1 * α1 + gamma2 * α2)\n      (gamma1 * β1 + gamma2 * β2)\n      μ",
+      "natural_language_context": "Theorem 10.46 (1): a nonnegative linear combination of two `1 / μ`-smooth approximations is a\n`1 / μ`-smooth approximation of the corresponding nonnegative linear combination, with parameters\nobtained by the same linear combination.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-405bde694087326b84f3a5b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.precompose_continuousAffineMap",
+      "kind": "theorem",
+      "line": 218,
+      "original_header": "theorem precompose_continuousAffineMap\n    {h hμ : V → ℝ} {α β : NNReal} {μ : PosReal}\n    (hh : IsSmoothApproximationNonneg h hμ α β μ)\n    (φ : E →ᴬ[ℝ] V) :\n    IsSmoothApproximationNonneg\n      (fun x ↦ h (φ x))\n      (fun x ↦ hμ (φ x))\n      (α * ‖φ.contLinear‖₊ ^ (2 : ℕ))\n      β\n      μ",
+      "natural_language_context": "Theorem 10.46 (2): precomposing a `1 / μ`-smooth approximation with a continuous affine map\n`φ` multiplies the smoothness parameter by `‖φ.contLinear‖²` and leaves the error parameter\nunchanged.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-31f7fdc3cccd9fd4d9852070",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_46.lean",
+      "chapter": "Chap10",
+      "source_name": "IsSmoothApproximationNonneg.precompose_linearMap_add",
+      "kind": "theorem",
+      "line": 248,
+      "original_header": "theorem precompose_linearMap_add\n    {h hμ : V → ℝ} {α β : NNReal} {μ : PosReal}\n    (hh : IsSmoothApproximationNonneg h hμ α β μ)\n    (A : E →L[ℝ] V) (b : V) :\n    IsSmoothApproximationNonneg\n      (fun x ↦ h (A x + b))\n      (fun x ↦ hμ (A x + b))\n      (α * ‖A‖₊ ^ (2 : ℕ))\n      β\n      μ",
+      "natural_language_context": "Source-facing specialization of Theorem 10.46 (2) to affine maps written as `x ↦ A x + b`.",
+      "source_sha256": "370611483892023d0edb9d279e2b79358a6f77fa49cea69fd8ae0f03a16dad9e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_12.lean",
+  "source_sha256": "525723e30416843d158b9d3cca19118787f120a944a25c2867e22b599e94c8db",
+  "units": [
+    {
+      "item_key": "C-e557d96e00e2d5679eb31ead",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_12.lean",
+      "chapter": "Chap12",
+      "source_name": "two_dimensional_total_variation_denoising_objective",
+      "kind": "abbrev",
+      "line": 37,
+      "original_header": "abbrev two_dimensional_total_variation_denoising_objective\n    (TV : Mmn → ℝ) (d : Mmn) (lam : PosReal) : Mmn → EReal",
+      "natural_language_context": "Definition 12.12: the two-dimensional total variation denoising problem is the minimization\nof the Chapter 12 denoising objective specialized to the matrix space, the identity map, and a\nmatrix-side regularizer.",
+      "source_sha256": "525723e30416843d158b9d3cca19118787f120a944a25c2867e22b599e94c8db",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_10",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-11b97474c0f53cf445ef815e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_12.lean",
+      "chapter": "Chap12",
+      "source_name": "two_dimensional_total_variation_denoising_objective_apply",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "@[simp] theorem two_dimensional_total_variation_denoising_objective_apply\n    (TV : Mmn → ℝ) (d x : Mmn) (lam : PosReal) :\n    two_dimensional_total_variation_denoising_objective TV d lam x =\n      ((‖x - d‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) + ↑((lam : ℝ) * TV x)",
+      "natural_language_context": "Evaluating the companion `EReal` denoising objective at `x` gives\n`(1 / 2) ‖x - d‖_F^2 + λ TV(x)`.",
+      "source_sha256": "525723e30416843d158b9d3cca19118787f120a944a25c2867e22b599e94c8db",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_10",
+        "Mathlib"
+      ]
+    }
+  ]
+}

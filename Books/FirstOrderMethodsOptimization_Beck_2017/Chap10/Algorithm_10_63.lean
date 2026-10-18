@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Basic
+import Mathlib.Analysis.Calculus.FDeriv.Comp
+import Mathlib.Analysis.Calculus.FDeriv.Equiv
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.Normed.Lp.WithLp
+import Mathlib.Data.Real.Sign
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_61
 
@@ -533,7 +541,7 @@ theorem non_euclidean_gradient_method_is_admissible_of_coordinate_maximizers
 /-- Along the canonical owner trajectory, the selected signed coordinate vector is a primal
 counterpart of the current `ℓ∞` gradient coefficient vector whenever the selected coordinate
 maximizes the absolute gradient coordinate. -/
-theorem coordinate_counterpart_mem_primalCounterparts_along_non_euclidean_gradient_method
+theorem coordinate_counterpart_mem_primalCounterparts
     (h :
       ∀ k : ℕ, ∀ j : ι, |(∇ f x₂[k]) j| ≤ |(∇ f x₂[k]) (iSel k x₂[k])|)
     (k : ℕ) :

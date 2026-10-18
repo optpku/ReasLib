@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Order.Group.PosPart
+import Mathlib.Analysis.Normed.Module.Convex
+import Mathlib.Data.Matrix.Mul
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.Order.Interval.Set.ProjIcc
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_13
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_8
@@ -291,7 +296,7 @@ lemma affine_correction_residual_orthogonal_to_feasible_directions
 `affine_linear_constraint_set A b = {y : A y = b}` is the singleton given by the standard affine
 correction
 `x - Aᵀ (A Aᵀ)⁻¹ (A x - b)`. -/
-lemma projection_mapping_affine_linear_constraint_set_eq_singleton_affineCorrection
+lemma projection_mapping_affineLinearConstraintSet_eq_singleton
     (A : Matrix ι κ ℝ) (hAA : Invertible (A * Aᵀ)) (b : F) (x : E) :
     P[((fun y : E ↦ y.ofLp) ⁻¹' affine_linear_constraint_set A b)] x =
       {WithLp.toLp (p := (2 : ENNReal))

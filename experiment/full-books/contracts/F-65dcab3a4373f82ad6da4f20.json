@@ -1,0 +1,279 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+  "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+  "units": [
+    {
+      "item_key": "C-ba078ad66c6a0e4909611430",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetricEigenvalues_7_23",
+      "kind": "def",
+      "line": 19,
+      "original_header": "noncomputable def symmetricEigenvalues_7_23 (X : 𝕊) : Fin n → ℝ",
+      "natural_language_context": "The ordered eigenvalue map on the symmetric matrix space `𝕊^n`, sending `X` to the decreasingly\nordered list of its real eigenvalues indexed by `Fin n`.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-03cc046e3514e05e0f63dbd3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetricEigenvalues_7_23_apply",
+      "kind": "theorem",
+      "line": 26,
+      "original_header": "theorem symmetricEigenvalues_7_23_apply (X : 𝕊) (i : Fin n) :\n    symmetricEigenvalues_7_23 X i = (X.property.isHermitian).eigenvalues i",
+      "natural_language_context": "Evaluating `symmetricEigenvalues X` at `i` gives the `i`-th entry of the canonical decreasing\neigenvalue list of the symmetric matrix `X`.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5e2a1a7cb796d3ff49cc6aae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "HasPermutationSymmetricEigenvalueFactorization",
+      "kind": "inductive",
+      "line": 33,
+      "original_header": "inductive HasPermutationSymmetricEigenvalueFactorization (g : 𝕊 → EReal) : Prop\n  | mk\n      (associatedFunction : (Fin n → ℝ) → EReal)\n      (associatedFunction_isProper : IsProperExtendedRealFunction associatedFunction)\n      (associatedFunction_isPermutationSymmetric :\n        IsPermutationSymmetricFunction associatedFunction)\n      (comp_eq : g = associatedFunction ∘ symmetricEigenvalues_7_23) :\n      HasPermutationSymmetricEigenvalueFactorization g",
+      "natural_language_context": "A proper permutation-symmetric eigenvalue factorization of `g` consists of an associated\nfunction on `ℝ^n` whose composition with `symmetricEigenvalues` recovers `g`.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e2dbdd111107232084a06341",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "diagonal_mem_symmetricMatrices",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "private theorem diagonal_mem_symmetricMatrices (x : Fin n → ℝ) :\n    Matrix.diagonal (x↓) ∈ symmetricMatrices n",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-000bca37d478cf54853ff680",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "descendingDiagonalMatrix",
+      "kind": "def",
+      "line": 49,
+      "original_header": "private noncomputable def descendingDiagonalMatrix (x : Fin n → ℝ) : 𝕊",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed4421e4ced7bbec624be0fa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "antitone_descendingRearrangement",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "private theorem antitone_descendingRearrangement (x : Fin n → ℝ) : Antitone (x↓)",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-301fe08a42f8dab302effcb9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "diagonal_eigenvalues_zero_indexed",
+      "kind": "theorem",
+      "line": 57,
+      "original_header": "private theorem diagonal_eigenvalues_zero_indexed (x : Fin n → ℝ) :\n    let A : Matrix (Fin n) (Fin n) ℝ",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f92b48a775f1b8d27f7e19a3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "symmetricEigenvalues_descendingDiagonalMatrix_eq_comp_perm",
+      "kind": "theorem",
+      "line": 96,
+      "original_header": "private theorem symmetricEigenvalues_descendingDiagonalMatrix_eq_comp_perm (x : Fin n → ℝ) :\n    ∃ σ : Equiv.Perm (Fin n), symmetricEigenvalues_7_23 (descendingDiagonalMatrix x) = x↓ ∘ σ",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7eb2e13e04238033928bddae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "descendingRearrangement_idem",
+      "kind": "theorem",
+      "line": 115,
+      "original_header": "private theorem descendingRearrangement_idem (x : Fin n → ℝ) : (x↓)↓ = x↓",
+      "natural_language_context": "",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4006eef2e34afca2f6bab68e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "HasPermutationSymmetricEigenvalueFactorization.isProper",
+      "kind": "theorem",
+      "line": 127,
+      "original_header": "theorem HasPermutationSymmetricEigenvalueFactorization.isProper\n    {g : 𝕊 → EReal} (hg : HasPermutationSymmetricEigenvalueFactorization g) :\n    IsProperExtendedRealFunction g",
+      "natural_language_context": "A permutation-symmetric eigenvalue factorization forces the target function on `𝕊^n` to be\nproper.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d098cfc67a305dcbce161b0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": "IsSymmetricSpectralFunction",
+      "kind": "class",
+      "line": 160,
+      "original_header": "class IsSymmetricSpectralFunction (g : 𝕊 → EReal) : Prop where\n  has_permutation_symmetric_eigenvalue_factorization :\n    HasPermutationSymmetricEigenvalueFactorization g\n\n/-- A symmetric spectral function on `𝕊^n` is proper because its defining eigenvalue factorization\nuses a proper associated function on `ℝ^n`. -/",
+      "natural_language_context": "Definition 7.23: a proper extended-real-valued function on `𝕊^n` is a symmetric spectral\nfunction when it is the composition of the ordered eigenvalue map with some proper permutation\nsymmetric function on `ℝ^n`.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-84cf7f16751fcdceb3c440f5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": null,
+      "kind": "instance",
+      "line": 166,
+      "original_header": "instance (g : 𝕊 → EReal) [hg : IsSymmetricSpectralFunction g] :\n    IsProperExtendedRealFunction g",
+      "natural_language_context": "A symmetric spectral function on `𝕊^n` is proper because its defining eigenvalue factorization\nuses a proper associated function on `ℝ^n`.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-711757143be7d69cb09b0302",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_23.lean",
+      "chapter": "Chap07",
+      "source_name": null,
+      "kind": "instance",
+      "line": 174,
+      "original_header": "instance : IsSymmetricSpectralFunction (fun _ : 𝕊 ↦ (0 : EReal))",
+      "natural_language_context": "The constant zero extended-real-valued function on `𝕊^n` is a symmetric spectral function.",
+      "source_sha256": "d9acf0484b0ee46b4936437f6e475c1b259b7a4a4f54312397be18d9e72d354f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8",
+        "Mathlib"
+      ]
+    }
+  ]
+}

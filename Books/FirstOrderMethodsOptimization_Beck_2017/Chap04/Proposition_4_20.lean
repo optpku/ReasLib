@@ -137,7 +137,7 @@ theorem negative_sqrt_alpha_sq_sub_norm_sq_extension_eq_pos_real_mul_unit_ball
 /-- Proposition 4.20: for `α > 0`, if `f_α` is the function equal to `-√(α² - ‖x‖²)` on the
 closed ball of radius `α` and `∞` outside, then its Fenchel conjugate at `y ∈ E*` is
 `α √(1 + ‖y‖_*²)`. -/
-theorem conjugate_negative_sqrt_alpha_sq_sub_norm_sq_extension_eq_alpha_mul_sqrt_one_add_dualNorm_sq
+theorem negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq
     (α : ℝ) (hα : 0 < α) (y : Module.Dual ℝ E) :
     conjugate_function (negative_sqrt_alpha_sq_sub_norm_sq_extension α) y =
       ((α * Real.sqrt (1 + dualNorm y ^ (2 : ℕ)) : ℝ) : EReal) := by
@@ -166,5 +166,9 @@ theorem conjugate_negative_sqrt_alpha_sq_sub_norm_sq_extension_eq_alpha_mul_sqrt
     _ = ((α * Real.sqrt (1 + dualNorm y ^ (2 : ℕ)) : ℝ) : EReal) := by
           congr 1
           rw [add_comm]
+
+@[deprecated negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq (since := "2026-10-18")]
+alias conjugate_negative_sqrt_alpha_sq_sub_norm_sq_extension_eq_alpha_mul_sqrt_one_add_dualNorm_sq :=
+  negative_sqrt_alpha_sq_sub_norm_sq_extension_conjugate_eq
 
 end

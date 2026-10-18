@@ -72,7 +72,7 @@ theorem exists_real_has_directional_derivative_at_of_convex_interior_point
 /-- Theorem 3.8: if `f` is a proper convex extended-real-valued function and `x` lies in the
 interior of `effective_domain f`, then for every direction `d` there is a finite real number that
 is the directional derivative of `f` at `x` along `d`. -/
-theorem exists_real_has_directional_derivative_at_of_proper_convex_interior_point
+theorem exists_real_has_directional_derivative_at_of_proper_convex
     [IsProperExtendedRealFunction f] (hconvex : is_convex_function f)
     (hx : x ∈ interior (effective_domain f)) :
     ∃ ℓ : ℝ, has_directional_derivative_at f x d ℓ := by
@@ -80,5 +80,7 @@ theorem exists_real_has_directional_derivative_at_of_proper_convex_interior_poin
   have hxFinite : x ∈ interior (finite_domain f) := by
     simpa [finite_domain_eq_effective_domain h_ne_bot] using hx
   exact exists_real_has_directional_derivative_at_of_convex_interior_point f x d hconvex hxFinite
+
+@[deprecated exists_real_has_directional_derivative_at_of_proper_convex (since := "2026-10-18")] alias exists_real_has_directional_derivative_at_of_proper_convex_interior_point := exists_real_has_directional_derivative_at_of_proper_convex
 
 end

@@ -1,0 +1,93 @@
+{
+  "item_key": "F-23e3423c660af3e7d06052aa",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_17.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "absolute_value_penalty_one_comp_innerSL_apply",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.absolute_value_penalty_one_comp_innerSL_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rank_one_section",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.rank_one_section",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "inner_rank_one_section_eq",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.inner_rank_one_section_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rank_one_section_norm_sq_split",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.rank_one_section_norm_sq_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_abs_inner_on_section",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.proximal_objective_abs_inner_on_section",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_abs_inner_split",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.proximal_objective_abs_inner_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rank_one_section_objective_le",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.rank_one_section_objective_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pullback_minimizer_maps_to_scalar_minimizer",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.pullback_minimizer_maps_to_scalar_minimizer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pullback_minimizer_eq_rank_one_section",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.pullback_minimizer_eq_rank_one_section",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_minimizer_lifts_to_pullback_minimizer",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.scalar_minimizer_lifts_to_pullback_minimizer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_abs_inner_eq_image_scalar_prox",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.prox_abs_inner_eq_image_scalar_prox",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_abs_inner_eq_singleton_soft_thresholding_correction",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.prox_abs_inner_eq_singleton_soft_thresholding_correction",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a9c6f18b285193270f0e5b973b982f24f7a1e5ee8a5422fa0a3038849f207e61",
+  "source_target_sha256": "704c7e63260eefb78f3eb955a708317704a7808befe4cb549187dfa3831d8d1c"
+}

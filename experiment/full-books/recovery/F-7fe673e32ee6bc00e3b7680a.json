@@ -1,0 +1,39 @@
+{
+  "item_key": "F-7fe673e32ee6bc00e3b7680a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_65.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "scaled_primal_counterpart_pairing",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.scaled_primal_counterpart_pairing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_primal_counterpart_norm_sq_le",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.scaled_primal_counterpart_norm_sq_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_sufficient_decrease",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.non_euclidean_gradient_method_sufficient_decrease",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "63b9f6e7dffe4d99816fe5ceea20e257770ff05b8849d23bef0d9cd9650f406f",
+  "source_target_sha256": "4c56be6667f25b5eca7f5970b828c92873e0861983d0cc297535bb4ba9613094"
+}

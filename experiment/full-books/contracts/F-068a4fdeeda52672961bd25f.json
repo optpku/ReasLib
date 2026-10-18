@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Remark_6_7.lean",
+  "source_sha256": "4bee1158d6765013ee5892872e96e554f6825111787aec82ea241005c6cf55f0",
+  "units": [
+    {
+      "item_key": "C-15288dc029de45e41d23410a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Remark_6_7.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_separableSum_eq_singleton_iff_coordinatewise",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem prox_separableSum_eq_singleton_iff_coordinatewise\n    (f : ∀ i, E i → EReal) (hf_proper : ∀ i, IsProperExtendedRealFunction (f i))\n    (x y : PiLp (2 : ENNReal) E) :\n    prox[PiLp.separableSum f] x = {y} ↔\n      ∀ i : ι, prox[f i] (x i) = {y i}",
+      "natural_language_context": "Remark 6.7: for a separable function on a finite `L²` product, the set-valued proximal\nidentity from Theorem 6.6 is equivalent to the singleton statement that the proximal point at `x`\nis the point whose `i`-th coordinate is the proximal point of the `i`-th summand `f i` at `x i`.\nSpecializing to `E i = ℝ`, this gives the textbook vector formula on `EuclideanSpace ℝ ι`, and\nfor `ι = Fin n` it is `prox_f(x) = (prox_{f_i}(x_i))_{i=1}^n`.",
+      "source_sha256": "4bee1158d6765013ee5892872e96e554f6825111787aec82ea241005c6cf55f0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6"
+      ]
+    }
+  ]
+}

@@ -71,7 +71,7 @@ lemma metricProjection_penalty_eq_quadratic_infDist
 /-- Example 6.53 (1): in a complete real inner-product space, if `C` is nonempty, closed, and
 convex, then the Moreau envelope of `δ_ C` can be written pointwise using the metric projection
 `P_C`. -/
-theorem moreau_envelope_extendedIndicator_eq_indicator_metricProjection_add_sq_dist
+theorem moreau_envelope_extendedIndicator_eq_indicator_add_sq_dist
     (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
     (μ : PosReal) (x : E) :
     M[μ, δ_ C] x =
@@ -97,7 +97,7 @@ theorem moreau_envelope_extendedIndicator_eq_half_sq_infDist
           ((((1 / (2 * μ) : ℝ) *
             ‖x - Pp[C, hC_nonempty, hC_closed, hC_convex] x‖ ^ (2 : ℕ)) : ℝ) : EReal) := by
           simpa using
-            moreau_envelope_extendedIndicator_eq_indicator_metricProjection_add_sq_dist
+            moreau_envelope_extendedIndicator_eq_indicator_add_sq_dist
               C hC_nonempty hC_closed hC_convex μ x
     _ = ((((1 / (2 * μ) : ℝ) *
           ‖x - Pp[C, hC_nonempty, hC_closed, hC_convex] x‖ ^ (2 : ℕ)) : ℝ) : EReal) := by

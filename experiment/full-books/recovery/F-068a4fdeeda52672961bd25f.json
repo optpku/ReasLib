@@ -1,0 +1,27 @@
+{
+  "item_key": "F-068a4fdeeda52672961bd25f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Remark_6_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "prox_separableSum_eq_singleton_iff_coordinatewise",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.prox_separableSum_eq_singleton_iff_coordinatewise",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1aaee277a87ae1d7764f66da0794c6016af7647ce67ec01d78150ca767b64b15",
+  "source_target_sha256": "4bee1158d6765013ee5892872e96e554f6825111787aec82ea241005c6cf55f0"
+}

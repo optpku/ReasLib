@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+  "source_sha256": "3e807a316da56b9580df21db2bbcecf137e50974ed458ee5084b9becfa6c7ed0",
+  "units": [
+    {
+      "item_key": "C-1462f92f0b8194ffcb95dd53",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrangian",
+      "kind": "def",
+      "line": 37,
+      "original_header": "def dual_based_proximal_gradient_lagrangian\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)\n    (x : E) (z : Y) (y : Module.Dual ℝ Y) : EReal",
+      "natural_language_context": "Definition 12.3: the Lagrangian for the split model `min_{x,z} f x + g z` with constraint\n`A x - z = 0` and dual variable `y ∈ Y*` is\n`L(x, z; y) = f x + g z - ⟪y, A x - z⟫`, expressed using the canonical dual evaluation pairing.",
+      "source_sha256": "3e807a316da56b9580df21db2bbcecf137e50974ed458ee5084b9becfa6c7ed0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_2"
+      ]
+    },
+    {
+      "item_key": "C-9c1039fa1dd15034451e6402",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrangian_apply",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_lagrangian_apply\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)\n    (x : E) (z : Y) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_lagrangian f g A x z y =\n      composite_model_objective (f ∘ Prod.fst) (g ∘ Prod.snd) (x, z) -\n        (y (A x - z) : EReal)",
+      "natural_language_context": "Evaluating the Chapter 12 Lagrangian gives the split objective value minus the dual pairing of\nthe residual `A x - z`.",
+      "source_sha256": "3e807a316da56b9580df21db2bbcecf137e50974ed458ee5084b9becfa6c7ed0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_2"
+      ]
+    },
+    {
+      "item_key": "C-e2c210111efe517d8100f973",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrangian_eq_affine_split",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem dual_based_proximal_gradient_lagrangian_eq_affine_split\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)\n    (x : E) (z : Y) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_lagrangian f g A x z y =\n      (f x - ((A.dualMap y) x : EReal)) + (g z + (y z : EReal))",
+      "natural_language_context": "The split Lagrangian separates into the two affine perturbations that later produce the dual\nobjective `-f*(Aᵀ y) - g*(-y)`.",
+      "source_sha256": "3e807a316da56b9580df21db2bbcecf137e50974ed458ee5084b9becfa6c7ed0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_2"
+      ]
+    },
+    {
+      "item_key": "C-ed07eee65360124d8aae946b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_3.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrangian_eq_dualMap_form",
+      "kind": "theorem",
+      "line": 79,
+      "original_header": "theorem dual_based_proximal_gradient_lagrangian_eq_dualMap_form\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)\n    (x : E) (z : Y) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_lagrangian f g A x z y =\n      f x + g z - ((A.dualMap y) x : EReal) + (y z : EReal)",
+      "natural_language_context": "The Lagrangian admits the textbook transpose rewrite\n`L(x, z; y) = f x + g z - (Aᵀ y)(x) + y(z)`.",
+      "source_sha256": "3e807a316da56b9580df21db2bbcecf137e50974ed458ee5084b9becfa6c7ed0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_2"
+      ]
+    }
+  ]
+}

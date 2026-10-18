@@ -1,4 +1,17 @@
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Algebra.Order.Rearrangement
+import Mathlib.Analysis.Convex.Birkhoff
+import Mathlib.Analysis.Convex.DoublyStochasticMatrix
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.InnerProductSpace.Spectrum
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Matrix.Permutation
+import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.LinearAlgebra.UnitaryGroup
+import Mathlib.Order.Monotone.Monovary
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_33
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
@@ -485,7 +498,7 @@ lemma exists_orthogonal_diagonalization_with_symmetric_eigenvalue_function
 
 /-- Helper for Theorem 7.2: after diagonalizing `Y` in the ordered eigenvalue basis, the trace
 pairing with an orthogonal conjugate of `diag x` is the Euclidean pairing `⟨x, λ(Y)⟩`. -/
-lemma trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function
+lemma trace_diagonal_mul_eq_dotProduct
     (U : Matrix.orthogonalGroup (Fin n) ℝ) (Y : 𝕊)
     (hY : (Y : Mₙ) = (U : Mₙ) * Matrix.diagonal (symmetric_eigenvalue_function Y) * (U : Mₙ)ᵀ)
     (x : Fin n → ℝ) :
@@ -521,6 +534,9 @@ lemma trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function
     (Matrix.diagonal x * Matrix.diagonal (symmetric_eigenvalue_function Y)) ((U : Mₙ)ᵀ)]
   rw [hU]
   simp [Matrix.trace_diagonal, dotProduct]
+
+@[deprecated trace_diagonal_mul_eq_dotProduct (since := "2026-10-18")]
+alias trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function := trace_diagonal_mul_eq_dotProduct
 
 -- Proof sketch: prove the two inequalities from the textbook. For the `≤` direction, expand the
 -- left-hand conjugate on `𝕊` using the Frobenius/trace pairing identified by `toDualMap`, apply
@@ -600,7 +616,7 @@ theorem spectral_conjugate_formula
       have htrace :
           Matrix.trace (((U : Mₙ) * Matrix.diagonal (x↓) * (U : Mₙ)ᵀ) * (Y : Mₙ)) =
             dotProduct (x↓) (symmetric_eigenvalue_function Y) :=
-        trace_orthogonal_diagonal_mul_eq_dotProduct_symmetric_eigenvalue_function U Y hY (x↓)
+        trace_diagonal_mul_eq_dotProduct U Y hY (x↓)
       have hspec :
           symmetric_eigenvalue_function Z = x↓ :=
         orthogonal_diagonal_symmetric_eigenvalue_function_eq_of_antitone U (x↓)
