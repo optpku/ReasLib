@@ -1,0 +1,57 @@
+{
+  "item_key": "F-a6e3f22428e455fb2a8ad84d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "lineMapDerivAtZero_eq_innerGradient",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.lineMapDerivAtZero_eq_innerGradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strictConvexOnSegmentLineMap",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.strictConvexOnSegmentLineMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_pos_of_ne_of_strictConvexOn",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.bregmanDistance_pos_of_ne_of_strictConvexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_nonneg_of_convexOn",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.bregmanDistance_nonneg_of_convexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_eq_zero_iff_eq_of_strictConvexOn",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.bregmanDistance_eq_zero_iff_eq_of_strictConvexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_nonneg_and_eq_zero_iff",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.bregmanDistance_nonneg_and_eq_zero_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dc50ccd3fee982d76e9eb49812dfb91061c3772473e20873122fb4611f1749ad",
+  "source_target_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7"
+}

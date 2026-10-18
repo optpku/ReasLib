@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_48.lean",
+  "source_sha256": "d46fecff8175ae496a7e6d3eb6a5ea49bec659b6456e0b72ff7342af20e18f92",
+  "units": [
+    {
+      "item_key": "C-cfb554840294d340d8c51859",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_48.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_norm",
+      "kind": "def",
+      "line": 27,
+      "original_header": "def affine_norm (A : E →L[ℝ] F) (b : F) : E → ℝ",
+      "natural_language_context": "The affine norm `x ↦ ‖A x + b‖`, with values in `ℝ`. On Euclidean spaces this is the\ntextbook affine norm model.",
+      "source_sha256": "d46fecff8175ae496a7e6d3eb6a5ea49bec659b6456e0b72ff7342af20e18f92",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23c2b94cb4243cf3fc08f48e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_48.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_norm_smooth_approximation",
+      "kind": "def",
+      "line": 32,
+      "original_header": "def affine_norm_smooth_approximation (A : E →L[ℝ] F) (b : F) (μ : PosReal) :\n    E → ℝ",
+      "natural_language_context": "The radial smoothing of the affine norm with parameter `μ`:\n`x ↦ √(‖A x + b‖² + μ²) - μ`.",
+      "source_sha256": "d46fecff8175ae496a7e6d3eb6a5ea49bec659b6456e0b72ff7342af20e18f92",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5c1bf8cc138770e236afa656",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_48.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_norm_smooth_approximation_apply",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp] theorem affine_norm_smooth_approximation_apply\n    (A : E →L[ℝ] F) (b : F) (μ : PosReal) (x : E) :\n    affine_norm_smooth_approximation A b μ x =\n      Real.sqrt (‖A x + b‖ ^ (2 : ℕ) + (μ : ℝ) ^ (2 : ℕ)) - μ",
+      "natural_language_context": "Evaluating `affine_norm_smooth_approximation A b μ` at `x` gives the textbook\nformula `√(‖A x + b‖² + μ²) - μ`.",
+      "source_sha256": "d46fecff8175ae496a7e6d3eb6a5ea49bec659b6456e0b72ff7342af20e18f92",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1841dae9ded220531d21ddc2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_48.lean",
+      "chapter": "Chap10",
+      "source_name": "affine_norm_smooth_approximation_is_smooth_approximation",
+      "kind": "theorem",
+      "line": 59,
+      "original_header": "theorem affine_norm_smooth_approximation_is_smooth_approximation\n    (A : E →L[ℝ] F) (b : F) (μ : PosReal) :\n    IsSmoothApproximationNonneg\n      (affine_norm A b)\n      (affine_norm_smooth_approximation A b μ)\n      (‖A‖₊ ^ (2 : ℕ))\n      1\n      μ",
+      "natural_language_context": "Example 10.48: for a continuous linear map into a proper real inner-product space, hence in\nparticular for matrices between finite-dimensional Euclidean spaces, the function\n`x ↦ √(‖A x + b‖² + μ²) - μ` is a\n`1 / μ`-smooth approximation of `x ↦ ‖A x + b‖` with parameters `(‖A‖², 1)`.",
+      "source_sha256": "d46fecff8175ae496a7e6d3eb6a5ea49bec659b6456e0b72ff7342af20e18f92",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    }
+  ]
+}

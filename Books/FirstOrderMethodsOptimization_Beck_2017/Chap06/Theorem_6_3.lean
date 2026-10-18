@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Geometry.Euclidean.Triangle
+import Mathlib.Tactic.FunProp
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Corollary_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
@@ -18,11 +20,6 @@ open Set Filter EuclideanGeometry
 section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
-
-#check IsProperExtendedRealFunction
-#check is_convex_function
-#check proximal_objective
-#check mem_proximal_mapping_iff
 
 /- Theorem 6.3 is `source-facing` for the chapter's proximal-operator API. The domain is convex
 analysis for extended-real-valued functions on a proper real inner product space. The owner

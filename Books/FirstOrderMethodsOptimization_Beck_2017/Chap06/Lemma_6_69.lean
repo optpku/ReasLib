@@ -1,7 +1,21 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.WithTop
+import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+import Mathlib.Analysis.Convex.StdSimplex
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.Fintype.Basic
+import Mathlib.Order.CompleteLattice.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_11
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

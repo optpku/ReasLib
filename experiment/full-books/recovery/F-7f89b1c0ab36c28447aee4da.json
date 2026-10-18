@@ -1,0 +1,99 @@
+{
+  "item_key": "F-7f89b1c0ab36c28447aee4da",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_51.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sum_k_largest_abs",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sum_k_largest_abs",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "hC_nonempty",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.hC_nonempty\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hC_closed",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.hC_closed\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hC_convex",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.hC_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "constraintProjectionPoint",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.constraintProjectionPoint\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "exists_capped_simplex_extension",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.exists_capped_simplex_extension\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_k_largest_abs_stabilizes_above_card",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.sum_k_largest_abs_stabilizes_above_card\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_box_l1_constraint_stabilizes_above_card",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.unit_box_l1_constraint_stabilizes_above_card\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_constraint_set_le_sum_k_largest_abs_of_le_card",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.support_function_constraint_set_le_sum_k_largest_abs_of_le_card\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_k_largest_abs_le_support_function_constraint_set_of_le_card",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.sum_k_largest_abs_le_support_function_constraint_set_of_le_card\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_k_largest_abs_eq_support_function_constraint_set_of_le_card",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51.0.sum_k_largest_abs_eq_support_function_constraint_set_of_le_card\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_k_largest_abs_eq_support_function_constraint_set",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.sum_k_largest_abs_eq_support_function_constraint_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_sum_k_largest_abs_eq_singleton_sub_smul_metricProjection",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.prox_sum_k_largest_abs_eq_singleton_sub_smul_metricProjection",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "19bb1d107e35873d003743033144029c869b592751d69f6f5d89746b919a15ca",
+  "source_target_sha256": "c48794a4710d2017dd86c4359b2590340f451ee5531f31b8e8de62c666cac432"
+}

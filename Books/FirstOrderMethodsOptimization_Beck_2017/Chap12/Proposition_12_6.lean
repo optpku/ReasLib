@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Matrix.Normed
+import Mathlib.Analysis.Normed.Lp.ProdLp
+import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.Topology.Algebra.MulAction
+import Mathlib.Analysis.Normed.Operator.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4
 
 -- Declarations for this item will be appended below by the statement pipeline.

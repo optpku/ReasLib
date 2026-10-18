@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+  "source_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f",
+  "units": [
+    {
+      "item_key": "C-891ce60b198acc59586c0bcf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+      "chapter": "Chap09",
+      "source_name": "secondProxObjective",
+      "kind": "def",
+      "line": 14,
+      "original_header": "def secondProxObjective (ψ ω : E → EReal) (b : E) : E → EReal",
+      "natural_language_context": "The second-prox objective in the minimization identity (9.15), for a penalty `ψ`, Bregman\npotential `ω`, and base point `b`.",
+      "source_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2"
+      ]
+    },
+    {
+      "item_key": "C-fc47b148216cde7476d87ce0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+      "chapter": "Chap09",
+      "source_name": "SecondProxObjective.apply",
+      "kind": "theorem",
+      "line": 20,
+      "original_header": "@[simp] theorem apply (ψ ω : E → EReal) (b x : E) :\n    secondProxObjective ψ ω b x = ψ x + B[ω] x b",
+      "natural_language_context": "Evaluating the objective in (9.15) gives `ψ(x) + B[ω] x b`.",
+      "source_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2"
+      ]
+    },
+    {
+      "item_key": "C-660cfd84637b8607941e315a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+      "chapter": "Chap09",
+      "source_name": "SecondProxObjective.effectiveDomain",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "@[simp] theorem effectiveDomain (ψ ω : E → EReal) (b : E) :\n    effective_domain (secondProxObjective ψ ω b) = effective_domain ψ",
+      "natural_language_context": "The finite Bregman term does not change the effective domain of the penalty.",
+      "source_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2"
+      ]
+    },
+    {
+      "item_key": "C-2e6e3a108fbf89363d9f0780",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+      "chapter": "Chap09",
+      "source_name": "SecondProxObjective.minimizer_mem_effective_domain",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "theorem minimizer_mem_effective_domain\n    (hψ : IsProperExtendedRealFunction ψ)\n    (ha : IsMinOn (secondProxObjective ψ ω b) Set.univ a) :\n    a ∈ effective_domain ψ",
+      "natural_language_context": "A global minimizer of the second-prox objective for a proper penalty lies in the penalty's\neffective domain.",
+      "source_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2"
+      ]
+    }
+  ]
+}

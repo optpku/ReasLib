@@ -243,7 +243,7 @@ lemma dualProjectedSubgradientPerturbationValue_zero_eq_fOpt
 
 /-- Helper for Theorem 8.20: the origin lies in the intrinsic interior of the effective domain of
 the specialized perturbation value function. -/
-lemma zero_mem_intrinsicInterior_dualProjectedSubgradientPerturbationValue_effectiveDomain
+lemma zero_mem_intrinsicInterior_effectiveDomain
     (h_problem : IsDualProjectedSubgradientProblem X XStar f g fOpt) :
     (0 : Λ) ∈
       intrinsicInterior ℝ
@@ -325,7 +325,7 @@ lemma zero_mem_intrinsicInterior_dualProjectedSubgradientPerturbationValue_effec
 
 /-- Helper for Theorem 8.20: a subgradient of the specialized perturbation value function at the
 origin produces a coordinatewise nonnegative multiplier vector. -/
-lemma dualProjectedSubgradientMultiplier_mem_feasible_of_mem_subdifferential_zero
+lemma dualMultiplier_mem_feasible_of_mem_subdifferential_zero
     (h_problem : IsDualProjectedSubgradientProblem X XStar f g fOpt)
     {phi : Module.Dual ℝ Λ}
     (hphi :
@@ -494,13 +494,13 @@ lemma existsDualOptimalMultiplier_eq_fOpt
       (g := g) (fOpt := fOpt) h_problem
   have hzero_intrinsic :
       (0 : Λ) ∈ intrinsicInterior ℝ (effective_domain p) :=
-    zero_mem_intrinsicInterior_dualProjectedSubgradientPerturbationValue_effectiveDomain
+    zero_mem_intrinsicInterior_effectiveDomain
       (X := X) (XStar := XStar) (f := f) (g := g) (fOpt := fOpt) h_problem
   rcases subdifferential_nonempty_at_relativeInterior_point p 0 hp_convex hzero_intrinsic with
     ⟨phi, hphi⟩
   let lamStar : Λ := dualProjectedSubgradientMultiplierOfFunctional phi
   have hlamStar_feasible : lamStar ∈ dual_problem_feasible_set m :=
-    dualProjectedSubgradientMultiplier_mem_feasible_of_mem_subdifferential_zero
+    dualMultiplier_mem_feasible_of_mem_subdifferential_zero
       (X := X) (XStar := XStar) (f := f) (g := g) (fOpt := fOpt) h_problem hphi
   have hq_ge : (fOpt : EReal) ≤ q lamStar := by
     rcases h_problem.slater_condition_on_X with ⟨xBar, hxBar, _⟩

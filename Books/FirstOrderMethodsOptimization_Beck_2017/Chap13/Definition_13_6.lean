@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Algebra.Module.Defs
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.NNReal.Defs
+import Mathlib.Order.Filter.Extr
+import Mathlib.Order.Interval.Set.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2
 

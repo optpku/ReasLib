@@ -1,0 +1,446 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+  "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+  "units": [
+    {
+      "item_key": "C-8f708a0e058f00eb00a11f7c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedAddCommGroupMatrix",
+      "kind": "instance",
+      "line": 41,
+      "original_header": "local instance instProposition126NormedAddCommGroupMatrix : NormedAddCommGroup Mmn",
+      "natural_language_context": "The matrix space `ℝ^(m × n)` carries its canonical Frobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2e8427ac6c3d00b4eb1171ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedSpaceMatrix",
+      "kind": "instance",
+      "line": 45,
+      "original_header": "local instance instProposition126NormedSpaceMatrix : NormedSpace ℝ Mmn",
+      "natural_language_context": "Scalar multiplication on `ℝ^(m × n)` is compatible with the Frobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df377d7918999c1a1426d2de",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedAddCommGroupHorizontalMatrix",
+      "kind": "instance",
+      "line": 49,
+      "original_header": "local instance instProposition126NormedAddCommGroupHorizontalMatrix : NormedAddCommGroup Hmn",
+      "natural_language_context": "The horizontal-difference matrix space carries its canonical Frobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7005328ad240699acfcd3bbf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedSpaceHorizontalMatrix",
+      "kind": "instance",
+      "line": 54,
+      "original_header": "local instance instProposition126NormedSpaceHorizontalMatrix : NormedSpace ℝ Hmn",
+      "natural_language_context": "Scalar multiplication on the horizontal-difference matrix space is compatible with the\nFrobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e98a0f3adff09bf736a5320a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedAddCommGroupVerticalMatrix",
+      "kind": "instance",
+      "line": 58,
+      "original_header": "local instance instProposition126NormedAddCommGroupVerticalMatrix : NormedAddCommGroup Vmn",
+      "natural_language_context": "The vertical-difference matrix space carries its canonical Frobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5b78e9c8702e0b7240a9889d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedSpaceVerticalMatrix",
+      "kind": "instance",
+      "line": 63,
+      "original_header": "local instance instProposition126NormedSpaceVerticalMatrix : NormedSpace ℝ Vmn",
+      "natural_language_context": "Scalar multiplication on the vertical-difference matrix space is compatible with the\nFrobenius norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a2aca12b8698643899f8b847",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedAddCommGroupTVSpace",
+      "kind": "instance",
+      "line": 68,
+      "original_header": "local instance instProposition126NormedAddCommGroupTVSpace : NormedAddCommGroup TVSpace",
+      "natural_language_context": "The codomain `WithLp 2 (Hmn × Vmn)` is measured using the Frobenius norms on the horizontal and\nvertical difference spaces.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3342bacc82464b803aa353d8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormedSpaceTVSpace",
+      "kind": "instance",
+      "line": 73,
+      "original_header": "local instance instProposition126NormedSpaceTVSpace : NormedSpace ℝ TVSpace",
+      "natural_language_context": "Scalar multiplication on the `L²` product of horizontal and vertical difference matrices is\ncompatible with those Frobenius norms.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b0bf02b806447111211edcfa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126IsTopologicalAddGroupTVSpace",
+      "kind": "instance",
+      "line": 78,
+      "original_header": "local instance instProposition126IsTopologicalAddGroupTVSpace :\n    IsTopologicalAddGroup TVSpace",
+      "natural_language_context": "Addition and negation on the `L²` product are continuous for its transported product\ntopology.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d5818c574bcb829f8df095f4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126ContinuousSMulTVSpace",
+      "kind": "instance",
+      "line": 85,
+      "original_header": "local instance instProposition126ContinuousSMulTVSpace : ContinuousSMul ℝ TVSpace",
+      "natural_language_context": "Scalar multiplication is continuous for the transported `L²` product topology.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f44501b4e1d3599a8b667212",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "instProposition126NormContinuousLinearMap",
+      "kind": "instance",
+      "line": 89,
+      "original_header": "local instance instProposition126NormContinuousLinearMap : Norm (Mmn →L[ℝ] TVSpace)",
+      "natural_language_context": "Operator norms on maps into the transported `L²` product use the standard supremum norm.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-483b1ac0f17ed8526bf18a15",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "matrix_frobenius_norm_sq_eq_sum_sq",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma matrix_frobenius_norm_sq_eq_sum_sq\n    (x : Mmn) :\n    ‖x‖ ^ (2 : ℕ) = ∑ i, ∑ j, x i j ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Proposition 12.6: squaring the Frobenius norm of a real matrix recovers the sum of\nthe squares of its entries.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-50f74ce974851fb60c97ec6b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "horizontal_matrix_frobenius_norm_sq_eq_sum_sq",
+      "kind": "lemma",
+      "line": 112,
+      "original_header": "lemma horizontal_matrix_frobenius_norm_sq_eq_sum_sq\n    (x : Hmn) :\n    ‖x‖ ^ (2 : ℕ) = ∑ i, ∑ j, x i j ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Proposition 12.6: the same Frobenius-square identity for horizontal-difference\nmatrices.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-52f9205c6252ec1778ce23c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "vertical_matrix_frobenius_norm_sq_eq_sum_sq",
+      "kind": "lemma",
+      "line": 129,
+      "original_header": "lemma vertical_matrix_frobenius_norm_sq_eq_sum_sq\n    (x : Vmn) :\n    ‖x‖ ^ (2 : ℕ) = ∑ i, ∑ j, x i j ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Proposition 12.6: the same Frobenius-square identity for vertical-difference\nmatrices.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-49a9791708cf86e1bc691b62",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "sq_sub_le_two_mul_add_sq",
+      "kind": "lemma",
+      "line": 146,
+      "original_header": "lemma sq_sub_le_two_mul_add_sq (a b : ℝ) :\n    (a - b) ^ (2 : ℕ) ≤ 2 * (a ^ (2 : ℕ) + b ^ (2 : ℕ))",
+      "natural_language_context": "Helper for Proposition 12.6: each squared difference is bounded by twice the sum of the\nendpoint squares.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-47579d33ccae1cd908c934cb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "fin_castLE_sub_one_eq_castSucc",
+      "kind": "lemma",
+      "line": 153,
+      "original_header": "lemma fin_castLE_sub_one_eq_castSucc {k : ℕ} (j : Fin k) :\n    Fin.castLE (Nat.sub_le (k + 1) 1) j = j.castSucc",
+      "natural_language_context": "Helper for Proposition 12.6: in `Fin (k + 1)`, the truncated index `castLE` is just\n`castSucc`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3e7e706d9fcf4edc6881d797",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "fin_add_one_eq_succ",
+      "kind": "lemma",
+      "line": 159,
+      "original_header": "lemma fin_add_one_eq_succ {k : ℕ} (j : Fin k) :\n    (⟨(j : ℕ) + 1, by omega⟩ : Fin (k + 1)) = j.succ",
+      "natural_language_context": "Helper for Proposition 12.6: the explicit successor index agrees with `Fin.succ`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a42208923c6870b793f69fe2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "two_dimensional_total_variation_difference_norm_sq_eq_edge_sums",
+      "kind": "lemma",
+      "line": 166,
+      "original_header": "lemma two_dimensional_total_variation_difference_norm_sq_eq_edge_sums\n    (x : Mmn) :\n    ‖A[m, n] x‖ ^ (2 : ℕ) =\n      (∑ i : Fin m, ∑ j : Fin (n - 1),\n        (x i (Fin.castLE (Nat.sub_le n 1) j) - x i ⟨(j : ℕ) + 1, by omega⟩) ^ (2 : ℕ)) +\n      (∑ i : Fin (m - 1), ∑ j : Fin n,\n        (x (Fin.castLE (Nat.sub_le m 1) i) j - x ⟨(i : ℕ) + 1, by omega⟩ j) ^ (2 : ℕ))",
+      "natural_language_context": "Helper for Proposition 12.6: `‖A x‖²` is the sum of the horizontal and vertical edge-square\ntotals from the textbook formula.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-635d15833b6611016664905b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "horizontal_edge_square_sum_le_four_mul_frobenius_sq",
+      "kind": "lemma",
+      "line": 191,
+      "original_header": "lemma horizontal_edge_square_sum_le_four_mul_frobenius_sq\n    (x : Mmn) :\n    (∑ i : Fin m, ∑ j : Fin (n - 1),\n      2 * (x i (Fin.castLE (Nat.sub_le n 1) j) ^ (2 : ℕ) +\n        x i ⟨(j : ℕ) + 1, by omega⟩ ^ (2 : ℕ))) ≤\n      4 * ∑ i : Fin m, ∑ j : Fin n, x i j ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Proposition 12.6: the horizontally adjacent endpoint-square sum with the textbook\nprefactor is bounded by `4‖x‖²`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7ac248e385b21dc88dff3ab5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "vertical_edge_square_sum_le_four_mul_frobenius_sq",
+      "kind": "lemma",
+      "line": 257,
+      "original_header": "lemma vertical_edge_square_sum_le_four_mul_frobenius_sq\n    (x : Mmn) :\n    (∑ i : Fin (m - 1), ∑ j : Fin n,\n      2 * (x (Fin.castLE (Nat.sub_le m 1) i) j ^ (2 : ℕ) +\n        x ⟨(i : ℕ) + 1, by omega⟩ j ^ (2 : ℕ))) ≤\n      4 * ∑ i : Fin m, ∑ j : Fin n, x i j ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Proposition 12.6: the vertically adjacent endpoint-square sum with the textbook\nprefactor is bounded by `4‖x‖²`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-76a3cf9190d3819460bcfa0c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "two_dimensional_total_variation_difference_norm_sq_le_eight_mul_norm_sq",
+      "kind": "theorem",
+      "line": 327,
+      "original_header": "theorem two_dimensional_total_variation_difference_norm_sq_le_eight_mul_norm_sq\n    (x : Mmn) :\n    ‖A[m, n] x‖ ^ (2 : ℕ) ≤ 8 * ‖x‖ ^ (2 : ℕ)",
+      "natural_language_context": "The discrete two-dimensional TV difference operator satisfies the pointwise bound\n`‖A[m, n] x‖² ≤ 8 ‖x‖²`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0f506d3f38ba1ef5a7002909",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_6.lean",
+      "chapter": "Chap12",
+      "source_name": "two_dimensional_total_variation_difference_opNorm_sq_le_eight",
+      "kind": "theorem",
+      "line": 375,
+      "original_header": "theorem two_dimensional_total_variation_difference_opNorm_sq_le_eight :\n    ‖(A[m, n]).toContinuousLinearMap‖ ^ (2 : ℕ) ≤\n      8",
+      "natural_language_context": "Proposition 12.6: the discrete horizontal-vertical first-difference operator `A` on\n`ℝ^(m × n)` satisfies the operator-norm bound `‖A‖² ≤ 8`.",
+      "source_sha256": "a9db5ed2f4abbd9395cefdb7dd53b8cfe454883e1cb5c6ba8ccc016bb961fec3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

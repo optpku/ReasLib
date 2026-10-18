@@ -1,0 +1,45 @@
+{
+  "item_key": "F-f3a5707532cc166150eac3f5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_block_duplication_adjoint_apply",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_block_duplication_adjoint_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_duplication_linear_adjoint_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_block_duplication_linear_adjoint_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_block_separable_regularizer_eq_singleton_iff_coordinatewise",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.prox_block_separable_regularizer_eq_singleton_iff_coordinatewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_block_separable_regularizer_eq_coordinatewise",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.prox_block_separable_regularizer_eq_coordinatewise",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "344a27df369454837ee82a5927bcc58c133931b8f102ad176c45aea2915915a3",
+  "source_target_sha256": "db65edbeb5d24a4a38db25664d91ea913f113091778da3e85a61320301806593"
+}

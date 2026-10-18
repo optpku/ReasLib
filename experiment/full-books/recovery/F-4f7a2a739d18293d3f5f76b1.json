@@ -1,0 +1,147 @@
+{
+  "item_key": "F-4f7a2a739d18293d3f5f76b1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "instTheorem75NormedAddCommGroupMatrix",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.instTheorem75NormedAddCommGroupMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "instTheorem75NormedSpaceMatrix",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.instTheorem75NormedSpaceMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "instTheorem75InnerProductSpaceMatrix",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.instTheorem75InnerProductSpaceMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.rectangularDiagonalProfile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.rectangularDiagonalProfile_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalProfileMap",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.orthogonalRectangularDiagonalProfileMap",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalProfileMap_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.orthogonalRectangularDiagonalProfileMap_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_conjTranspose_mul_eq_squared_tail",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.rectangularDiagonalProfile_conjTranspose_mul_eq_squared_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "squared_tail_antitone_rectangularProfile",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.squared_tail_antitone_rectangularProfile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "diagonal_eigenvalues_zero_indexed_eq_rectangularProfile",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.diagonal_eigenvalues_zero_indexed_eq_rectangularProfile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_function_rectangularDiagonalProfile_eq_of_nonneg_antitone",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.singular_value_function_rectangularDiagonalProfile_eq_of_nonneg_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "function_descendingRearrangement_eq_descendingRearrangement",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.function_descendingRearrangement_eq_descendingRearrangement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "antitone_function_descendingRearrangement",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.antitone_function_descendingRearrangement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_le_dotProduct_function_descendingRearrangement",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.dotProduct_le_dotProduct_function_descendingRearrangement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrix_inner_eq_sum_mul_rectangular",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.matrix_inner_eq_sum_mul_rectangular",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toDualMap_apply_eq_trace_transpose_mul",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.toDualMap_apply_eq_trace_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.singular_value_diagonal_matrix_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_orthogonal_rectangular_diagonalization_with_singular_value_function",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.exists_orthogonal_rectangular_diagonalization",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_antitone",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.singular_value_function_orthogonalRectangularDiagonalProfileMap_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonneg_antitone",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.trace_profileMap_transpose_mul_eq_dotProduct",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrix_spectral_conjugate_formula",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.matrix_spectral_conjugate_formula",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "021b1a56957fdd442fd2a737cf8adf3507f7e68140abd10019d4d28f544e8a1a",
+  "source_target_sha256": "4bed61723fa620cca36baedd6a22c2e6715c1ffa5c4d59a22a5311fe5a124b98"
+}

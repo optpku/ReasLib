@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_1.lean",
+  "source_sha256": "f8fa0e3ffb772c08846d292592dd86dc40ec8f8937ce5a272ddbb10d17a88162",
+  "units": [
+    {
+      "item_key": "C-de1b6ba0538c79b942785ccd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "is_convex_function_of_subgradient_exists_on_effective_domain",
+      "kind": "lemma",
+      "line": 32,
+      "original_header": "lemma is_convex_function_of_subgradient_exists_on_effective_domain\n    (hdom : Convex ℝ (effective_domain f))\n    (hsubgrad : ∀ x ∈ effective_domain f, ∃ g : Module.Dual ℝ E, g ∈ subdifferential f x) :\n    is_convex_function f",
+      "natural_language_context": "Lemma 3.1: if an extended-real-valued function has convex effective domain and admits a\nsubgradient at every point of its effective domain, then the function is convex.",
+      "source_sha256": "f8fa0e3ffb772c08846d292592dd86dc40ec8f8937ce5a272ddbb10d17a88162",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_6"
+      ]
+    }
+  ]
+}

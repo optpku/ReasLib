@@ -1,0 +1,72 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_59.lean",
+  "source_sha256": "7299bcb7227912dee810a33d8ae015929359d127afd9e99de139a57dd3548a51",
+  "units": [
+    {
+      "item_key": "C-03aa459ad90d1d8caf717611",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_59.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_l1_sum_eq_sum_coordinate_moreau",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "theorem moreau_envelope_l1_sum_eq_sum_coordinate_moreau\n    (μ : PosReal) (x : E) :\n    M[μ, fun y : E ↦ (‖y‖₁ : EReal)] x = ∑ i, M[μ, absolute_value_penalty 1] (x i)",
+      "natural_language_context": "The Moreau envelope of the finite-product `ℓ¹` penalty `x ↦ ‖x‖₁ = ∑ i |x_i|` splits as the\nsum of the coordinatewise Moreau envelopes of the scalar absolute-value penalty `t ↦ |t|`.",
+      "source_sha256": "7299bcb7227912dee810a33d8ae015929359d127afd9e99de139a57dd3548a51",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_54",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_58",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e3092992a54231f85e1b49e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_59.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_l1_sum_eq_sum_huber",
+      "kind": "theorem",
+      "line": 59,
+      "original_header": "theorem moreau_envelope_l1_sum_eq_sum_huber\n    (μ : PosReal) (x : E) :\n    M[μ, fun y : E ↦ (‖y‖₁ : EReal)] x = ∑ i, (H[μ] (x i) : EReal)",
+      "natural_language_context": "Example 6.59: for the finite-product `ℓ¹` penalty `f(x) = ‖x‖₁ = ∑ i |x_i|`, the Moreau\nenvelope at `x` is the sum of the scalar Huber values on the coordinates:\n`M_f^μ(x) = ∑ i, M_{|·|}^μ(x_i) = ∑ i, H[μ] (x_i)`.",
+      "source_sha256": "7299bcb7227912dee810a33d8ae015929359d127afd9e99de139a57dd3548a51",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_54",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_58",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-40d32a5488a6f61176fe8016",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_59.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_l1_sum_toReal_eq_sum_huber",
+      "kind": "theorem",
+      "line": 72,
+      "original_header": "theorem moreau_envelope_l1_sum_toReal_eq_sum_huber\n    (μ : PosReal) (x : E) :\n    (M[μ, fun y : E ↦ (‖y‖₁ : EReal)] x).toReal = ∑ i, H[μ] (x i)",
+      "natural_language_context": "Applying `EReal.toReal` to the finite-product `ℓ¹` Moreau-envelope identity yields the\nreal-valued Huber expansion `M_f^μ(x) = ∑ i, H[μ] (x_i)`.",
+      "source_sha256": "7299bcb7227912dee810a33d8ae015929359d127afd9e99de139a57dd3548a51",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_54",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_58",
+        "Mathlib"
+      ]
+    }
+  ]
+}

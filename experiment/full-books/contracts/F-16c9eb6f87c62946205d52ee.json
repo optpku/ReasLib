@@ -1,0 +1,226 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+  "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+  "units": [
+    {
+      "item_key": "C-1f9b0ed120f4039859efa3b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_failure_ii_objective_eq_zero_iff",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "lemma alternating_minimization_failure_ii_objective_eq_zero_iff\n    (x : ℝ × ℝ) :\n    alternating_minimization_failure_ii_objective x = 0 ↔ x = 0",
+      "natural_language_context": "Helper for Proposition 14.1: the real-valued counterexample objective vanishes exactly at the\norigin.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-4a066c2c7f97a03d9a25498e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_line_value",
+      "kind": "lemma",
+      "line": 67,
+      "original_header": "lemma alternating_minimization_counterexample_line_value\n    (α : ℝ) :\n    alternating_minimization_failure_ii_objective (-4 * α, 3 * α) = 10 * |α|",
+      "natural_language_context": "Helper for Proposition 14.1: the objective value along the distinguished line\n`(-4 * α, 3 * α)` is `10 * |α|`.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-f647e88bccdeeef3f4777fc1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_x1_section_lower_bound",
+      "kind": "lemma",
+      "line": 84,
+      "original_header": "lemma alternating_minimization_counterexample_x1_section_lower_bound\n    (α y : ℝ) :\n    10 * |α| ≤ alternating_minimization_failure_ii_objective (y, 3 * α)",
+      "natural_language_context": "Helper for Proposition 14.1: with the second coordinate fixed at `3 * α`, the objective is\nbounded below by `10 * |α|`.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-0dfd1176902405be9797a576",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_x2_section_lower_bound",
+      "kind": "lemma",
+      "line": 109,
+      "original_header": "lemma alternating_minimization_counterexample_x2_section_lower_bound\n    (α y : ℝ) :\n    10 * |α| ≤ alternating_minimization_failure_ii_objective (-4 * α, y)",
+      "natural_language_context": "Helper for Proposition 14.1: with the first coordinate fixed at `-4 * α`, the objective is\nbounded below by `10 * |α|`.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-83c72c4ff26f4aec59f4ea58",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_unique_minimizer",
+      "kind": "theorem",
+      "line": 137,
+      "original_header": "theorem alternating_minimization_counterexample_unique_minimizer\n    (x : ℝ × ℝ) :\n    IsMinOn F Set.univ x ↔ x = 0",
+      "natural_language_context": "First claim of Proposition 14.1: the counterexample objective has the origin as its unique\nglobal minimizer.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-3fd00b07288224f514d8df1c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_is_coordinatewise_minimum",
+      "kind": "theorem",
+      "line": 173,
+      "original_header": "theorem alternating_minimization_counterexample_is_coordinatewise_minimum\n    (α : ℝ) :\n    is_coordinatewise_minimum F₂ (two_block_alternating_minimization_state (-4 * α) (3 * α))",
+      "natural_language_context": "Proposition 14.1 (2): every point `(-4 * α, 3 * α)` on the distinguished line is a\ncoordinate-wise minimum of the counterexample objective in the Chapter 14 two-block owner sense.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-e00791765e600bdbf43e8569",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_line_mem_effective_domain",
+      "kind": "theorem",
+      "line": 266,
+      "original_header": "theorem alternating_minimization_counterexample_line_mem_effective_domain\n    (α : ℝ) :\n    (-4 * α, 3 * α) ∈ effective_domain F",
+      "natural_language_context": "Source-facing companion: every point `(-4 * α, 3 * α)` on the distinguished line lies in the\neffective domain of the counterexample objective.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-a841367a80f12e7580d0395d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_sections_isMinOn",
+      "kind": "theorem",
+      "line": 275,
+      "original_header": "theorem alternating_minimization_counterexample_sections_isMinOn\n    (α : ℝ) :\n    IsMinOn (two_block_alternating_minimization_x1_objective F g₀ g₀ (3 * α)) Set.univ\n      (-4 * α) ∧\n      IsMinOn (two_block_alternating_minimization_x2_objective F g₀ g₀ (-4 * α)) Set.univ\n        (3 * α)",
+      "natural_language_context": "Source-facing companion: along the distinguished line, the two textbook section objectives are\nglobally minimized at their displayed coordinates.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-f76750c4132f2e99c9f00d50",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_x1_section_isMinOn",
+      "kind": "theorem",
+      "line": 297,
+      "original_header": "theorem alternating_minimization_counterexample_x1_section_isMinOn\n    (α : ℝ) :\n    IsMinOn (two_block_alternating_minimization_x1_objective F g₀ g₀ (3 * α)) Set.univ\n      (-4 * α)",
+      "natural_language_context": "Source-facing companion: along the distinguished line, the textbook `x₁`-section of the\ncounterexample objective is globally minimized at `-4 * α`.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    },
+    {
+      "item_key": "C-53e257b88b0a18317e18b91f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_1.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_counterexample_x2_section_isMinOn",
+      "kind": "theorem",
+      "line": 305,
+      "original_header": "theorem alternating_minimization_counterexample_x2_section_isMinOn\n    (α : ℝ) :\n    IsMinOn (two_block_alternating_minimization_x2_objective F g₀ g₀ (-4 * α)) Set.univ\n      (3 * α)",
+      "natural_language_context": "Source-facing companion: along the distinguished line, the textbook `x₂`-section of the\ncounterexample objective is globally minimized at `3 * α`.",
+      "source_sha256": "ac69934b1733e189bf4a3983c38ec6c698a3f80a58aea81b66778c4150d6aefa",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_4"
+      ]
+    }
+  ]
+}

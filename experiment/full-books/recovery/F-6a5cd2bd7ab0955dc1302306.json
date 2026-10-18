@@ -1,0 +1,105 @@
+{
+  "item_key": "F-6a5cd2bd7ab0955dc1302306",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_71.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "support_mask",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.support_mask\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "support_indicator",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.support_indicator\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_sparse_image_iff_exists_card_eq_zero_off_support",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.mem_sparse_image_iff_exists_card_eq_zero_off_support\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_indicator_mem_constraint",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.support_indicator_mem_constraint\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_abs_le_sum_k_largest_abs_of_card_eq",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.sum_abs_le_sum_k_largest_abs_of_card_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sdiff_card_eq_of_card_eq",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.sdiff_card_eq_of_card_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_sdiff_le_of_pairwise_le",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.sum_sdiff_le_of_pairwise_le\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_le_of_exchange_property",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.sum_le_of_exchange_property\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mask_distance_sq_decomposition",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.mask_distance_sq_decomposition\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mask_residual_sq_total",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.mask_residual_sq_total\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_le_of_swapped_residual_sq_le",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.abs_le_of_swapped_residual_sq_le\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_le_of_top_sum_swap",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.abs_le_of_top_sum_swap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_k_largest_abs_le_support_sum_of_swap_condition",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71.0.sum_k_largest_abs_le_support_sum_of_swap_condition\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_sSparseVectors_eq_top_abs_coordinate_projections",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.projection_mapping_sSparseVectors_eq_top_abs_coordinate_projections",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "551fe87f00874a5e31c4a014576f088de9b667453ab95b4a9dcf2d65f34e973d",
+  "source_target_sha256": "8afecd95c42a253180979a164b7a0a6f32f8f43be0914e85405f01b8854e6b33"
+}

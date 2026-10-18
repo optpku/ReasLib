@@ -1,0 +1,384 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+  "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+  "units": [
+    {
+      "item_key": "C-811026881d2169f4f9eb5b9b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_even_edge_lt",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "theorem one_dimensional_total_variation_split_even_edge_lt\n    (i : Fin ((n + 1) / 2)) :\n    2 * i.1 < n",
+      "natural_language_context": "Helper for Definition 12.20: the `i`-th even-starting adjacent edge gives a valid edge index\nfor the one-dimensional TV difference operator on `ℝ^(n+1)`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23b99e3783465c02a87eaeb9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_even_edge",
+      "kind": "def",
+      "line": 47,
+      "original_header": "def one_dimensional_total_variation_split_even_edge\n    (i : Fin ((n + 1) / 2)) : Fin n",
+      "natural_language_context": "Helper for Definition 12.20: the `i`-th even-starting adjacent edge of `D[n + 1]`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5650cd4fefc6b7aeb13ebd5d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_even_edge_val",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "@[simp] theorem one_dimensional_total_variation_split_even_edge_val\n    (i : Fin ((n + 1) / 2)) :\n    (one_dimensional_total_variation_split_even_edge i).1 = 2 * i.1",
+      "natural_language_context": "Helper for Definition 12.20: the even-start edge index has underlying value `2 i`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2af1e2e4525af56784e3081c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_odd_edge_lt",
+      "kind": "theorem",
+      "line": 61,
+      "original_header": "theorem one_dimensional_total_variation_split_odd_edge_lt\n    (i : Fin (n / 2)) :\n    2 * i.1 + 1 < n",
+      "natural_language_context": "Helper for Definition 12.20: the `i`-th odd-starting adjacent edge gives a valid edge index\nfor the one-dimensional TV difference operator on `ℝ^(n+1)`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-034690faaab830792ebaa422",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_odd_edge",
+      "kind": "def",
+      "line": 69,
+      "original_header": "def one_dimensional_total_variation_split_odd_edge\n    (i : Fin (n / 2)) : Fin n",
+      "natural_language_context": "Helper for Definition 12.20: the `i`-th odd-starting adjacent edge of `D[n + 1]`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-301d34b31cdb6496eca07fd5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_odd_edge_val",
+      "kind": "theorem",
+      "line": 74,
+      "original_header": "@[simp] theorem one_dimensional_total_variation_split_odd_edge_val\n    (i : Fin (n / 2)) :\n    (one_dimensional_total_variation_split_odd_edge i).1 = 2 * i.1 + 1",
+      "natural_language_context": "Helper for Definition 12.20: the odd-start edge index has underlying value `2 i + 1`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4423957bd82ad4efa659e45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_even_edge_penalty",
+      "kind": "def",
+      "line": 82,
+      "original_header": "def one_dimensional_total_variation_split_even_edge_penalty\n    (lam : PosReal) : En → EReal",
+      "natural_language_context": "Helper for Definition 12.20: the first split block\n`g₁(x) = λ ∑ |x_(2 i) - x_(2 i + 1)|`, written as the sum over the even-start adjacent edges of\n`D[n + 1]`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cd0fdcd4d7146f392b07a3cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_even_edge_penalty_apply",
+      "kind": "theorem",
+      "line": 92,
+      "original_header": "@[simp] theorem one_dimensional_total_variation_split_even_edge_penalty_apply\n    (lam : PosReal) (x : En) :\n    one_dimensional_total_variation_split_even_edge_penalty lam x =\n      (((lam : ℝ) *\n          ∑ i : Fin ((n + 1) / 2),\n            |D[n + 1] x (one_dimensional_total_variation_split_even_edge i)| : ℝ) : EReal)",
+      "natural_language_context": "Helper for Definition 12.20: evaluating the even-start split penalty gives the scaled sum over\nthe even-start adjacent edges.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-92420a1e69ba5b105c9ada44",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_odd_edge_penalty",
+      "kind": "def",
+      "line": 103,
+      "original_header": "def one_dimensional_total_variation_split_odd_edge_penalty\n    (lam : PosReal) : En → EReal",
+      "natural_language_context": "Helper for Definition 12.20: the second split block\n`g₂(x) = λ ∑ |x_(2 i + 1) - x_(2 i + 2)|`, written as the sum over the odd-start adjacent edges\nof `D[n + 1]`.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b812759439d3d964eaddfd03",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_odd_edge_penalty_apply",
+      "kind": "theorem",
+      "line": 113,
+      "original_header": "@[simp] theorem one_dimensional_total_variation_split_odd_edge_penalty_apply\n    (lam : PosReal) (x : En) :\n    one_dimensional_total_variation_split_odd_edge_penalty lam x =\n      (((lam : ℝ) *\n          ∑ i : Fin (n / 2),\n            |D[n + 1] x (one_dimensional_total_variation_split_odd_edge i)| : ℝ) : EReal)",
+      "natural_language_context": "Helper for Definition 12.20: evaluating the odd-start split penalty gives the scaled sum over\nthe odd-start adjacent edges.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c9de580a0d6cd6e6248c6fc6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_split_penalties_apply",
+      "kind": "theorem",
+      "line": 128,
+      "original_header": "@[simp] theorem one_dimensional_total_variation_split_penalties_apply\n    (lam : PosReal) (x : En) :\n    finite_sum_objective G[lam] x =\n      one_dimensional_total_variation_split_even_edge_penalty lam x +\n        one_dimensional_total_variation_split_odd_edge_penalty lam x",
+      "natural_language_context": "Evaluating the canonical finite-sum aggregate of the two split penalties gives the sum of the\neven-edge and odd-edge blocks.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0089189caa1dda5dd5653173",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "alternating_edge_index",
+      "kind": "def",
+      "line": 139,
+      "original_header": "private def alternating_edge_index :\n    Fin ((n + 1) / 2) ⊕ Fin (n / 2) → Fin n",
+      "natural_language_context": "Helper for Definition 12.20: the even-edge and odd-edge families together enumerate all\nadjacent-edge indices.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-180995a10c0e4399104fcb3d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "alternating_edge_index_bijective",
+      "kind": "theorem",
+      "line": 146,
+      "original_header": "private theorem alternating_edge_index_bijective :\n    Function.Bijective (@alternating_edge_index n)",
+      "natural_language_context": "Helper for Definition 12.20: the parity split of adjacent-edge indices is bijective.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8fb8967415d63be76bdbb366",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum",
+      "kind": "theorem",
+      "line": 204,
+      "original_header": "theorem adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum\n    (x : En) :\n    (∑ e : Fin n, |D[n + 1] x e|) =\n      (∑ i : Fin ((n + 1) / 2),\n        |D[n + 1] x (one_dimensional_total_variation_split_even_edge i)|) +\n      (∑ i : Fin (n / 2),\n        |D[n + 1] x (one_dimensional_total_variation_split_odd_edge i)|)",
+      "natural_language_context": "Helper for Definition 12.20: the absolute first-difference sum splits into its even-start and\nodd-start edge blocks.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7e695211df8ec63736df2e4c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_eq_even_edge_abs_sum_add_odd_edge_abs_sum",
+      "kind": "theorem",
+      "line": 233,
+      "original_header": "theorem one_dimensional_total_variation_eq_even_edge_abs_sum_add_odd_edge_abs_sum\n    (x : En) :\n    one_dimensional_total_variation x =\n      (∑ i : Fin ((n + 1) / 2),\n        |D[n + 1] x (one_dimensional_total_variation_split_even_edge i)|) +\n      (∑ i : Fin (n / 2),\n        |D[n + 1] x (one_dimensional_total_variation_split_odd_edge i)|)",
+      "natural_language_context": "Helper for Definition 12.20: the total-variation seminorm is the sum of the even-start and\nodd-start edge absolute-value blocks.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-22787931b6bd86b7e015e074",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_penalty_eq_split_penalties",
+      "kind": "theorem",
+      "line": 246,
+      "original_header": "theorem one_dimensional_total_variation_penalty_eq_split_penalties\n    (lam : PosReal) (x : En) :\n    ↑((lam : ℝ) * one_dimensional_total_variation x) =\n      one_dimensional_total_variation_split_even_edge_penalty lam x +\n        one_dimensional_total_variation_split_odd_edge_penalty lam x",
+      "natural_language_context": "The full one-dimensional total-variation penalty splits into the sum of the even-edge and\nodd-edge penalties.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-00c69467d54d1336e7ec9785",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_denoising_fits_dual_block_model",
+      "kind": "theorem",
+      "line": 263,
+      "original_header": "theorem one_dimensional_total_variation_denoising_fits_dual_block_model\n    (d : En) (lam : PosReal) :\n    one_dimensional_total_variation_denoising_objective d lam =\n      composite_model_objective\n        (denoising_data_fidelity d)\n        (finite_sum_objective G[lam])",
+      "natural_language_context": "Definition 12.20 [Splitting of the one-dimensional total variation denoising objective]:\nthe one-dimensional total-variation denoising objective is exactly the Chapter 12.14\ntwo-block composite objective whose block family is given by the even-edge and odd-edge split\npenalties.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d3e79935247954d552cebca9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_20.lean",
+      "chapter": "Chap12",
+      "source_name": "one_dimensional_total_variation_denoising_objective_apply_eq_split_penalties",
+      "kind": "theorem",
+      "line": 278,
+      "original_header": "theorem one_dimensional_total_variation_denoising_objective_apply_eq_split_penalties\n    (d x : En) (lam : PosReal) :\n    one_dimensional_total_variation_denoising_objective d lam x =\n      denoising_data_fidelity d x +\n        one_dimensional_total_variation_split_even_edge_penalty lam x +\n        one_dimensional_total_variation_split_odd_edge_penalty lam x",
+      "natural_language_context": "Pointwise form of Definition 12.20: evaluating the one-dimensional total-variation denoising\nobjective gives the quadratic fidelity term plus the even-edge and odd-edge split penalties.",
+      "source_sha256": "bcc8a9a521bb233adfe0b973ddfc4c18891c47b202130d8f24abafadc89fb8ad",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -55,20 +55,21 @@ theorem subdifferential_domain_nonempty_of_proper_convex
 -- subdifferential is empty off the effective domain.
 /-- Owner-level companion: a convex extended-real-valued function with nonempty effective domain
 has a point of its effective domain where the subdifferential is nonempty. -/
-theorem exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty
+theorem exists_subdifferentiable_point_in_effective_domain_of_convex
     (f : E → EReal) (hconv : is_convex_function f) (hdom : (effective_domain f).Nonempty) :
     ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty := by
   rcases subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty f hconv hdom with
       ⟨x, hx⟩
   refine ⟨x, subdifferential_domain_subset_effective_domain hx, ?_⟩
   exact (mem_subdifferential_domain).1 hx
+alias exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty := exists_subdifferentiable_point_in_effective_domain_of_convex
 
 /-- Source-facing corollary: any proper convex extended-real-valued function has a point of its
 effective domain where the subdifferential is nonempty. -/
 theorem exists_subdifferentiable_point_in_effective_domain_of_proper_convex
     (f : E → EReal) (hf : IsProperExtendedRealFunction f) (hconv : is_convex_function f) :
     ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty :=
-  exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty f
+  exists_subdifferentiable_point_in_effective_domain_of_convex f
     hconv hf.effective_domain_nonempty
 
 end

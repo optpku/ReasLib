@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-10-18T18:18:42.108237+00:00",
+  "scheduler": "external_dependency_completion",
+  "submitted": 48,
+  "completed": 48,
+  "successor_admissions": 11,
+  "successors_started_while_other_tasks_active": 11,
+  "dependency_ready_to_admission_median_seconds": 0.00036899999997785926,
+  "dependency_ready_to_admission_max_seconds": 502.28806799999995,
+  "unsafe_dependency_starts": [],
+  "scope": "scheduler admission; excludes worker locks and agent execution"
+}

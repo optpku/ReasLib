@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.ProdL2
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_33
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_12.Spaces
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4
@@ -207,7 +208,7 @@ abbrev zero_padded_divergence (z : DualSpace m n) : MatrixSpace m n :=
 
 /-- Helper for Proposition 12.5: the Hilbert adjoint agrees with the zero-padded divergence matrix
 on every entry. -/
-lemma two_dimensional_total_variation_difference_adjoint_eq_zero_padded_divergence
+lemma adjoint_eq_zero_padded_divergence
     (z : DualSpace m n) :
     Aᵀ[m, n] z = zero_padded_divergence m n z := by
   apply ext_inner_left ℝ
@@ -275,7 +276,7 @@ theorem two_dimensional_total_variation_difference_adjoint_apply
   -- Read off the coordinate formula from the global adjoint identification.
   simpa [zero_padded_divergence, pred_sub_index] using
     congr_fun (congr_fun
-      (two_dimensional_total_variation_difference_adjoint_eq_zero_padded_divergence m n z) i) j
+      (adjoint_eq_zero_padded_divergence m n z) i) j
 
 -- Proof sketch: specialize `two_dimensional_total_variation_difference_adjoint_apply` to the
 -- canonical `L²` owner point `WithLp.toLp 2 (p, q)`, then simplify the `fst`/`snd` projections.

@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Logic.Basic
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic.Abel
+import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1
 

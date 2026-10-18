@@ -1,0 +1,57 @@
+{
+  "item_key": "F-6d9562a8b2190bae5fcd86ea",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_60.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "least_squares_loss",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.least_squares_loss",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "analysis_l1_penalty",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.analysis_l1_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ambient_l1_regularizer",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.ambient_l1_regularizer",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "least_squares_loss_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.least_squares_loss_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "analysis_l1_penalty_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.analysis_l1_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ambient_l1_regularizer_apply",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.ambient_l1_regularizer_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f29c08956f7cb7e0f3798faeca5e0caef67914284c5028202be147886d892cbb",
+  "source_target_sha256": "1952052c3852d07efc71d6f446686d4dc23a9681046b69f645ee952e64cf6b53"
+}

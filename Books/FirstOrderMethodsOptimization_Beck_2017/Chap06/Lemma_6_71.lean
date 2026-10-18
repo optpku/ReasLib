@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Ring.Finset
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Algebra.Group.Indicator
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Finset.Max
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_51
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24

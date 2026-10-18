@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_13
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2
@@ -34,9 +33,10 @@ term inline. -/
 -- condition to an argmin condition by negating the objective, expand the denoising owner through
 -- `denoising_problem_objective_apply`, and complete the square to identify the resulting
 -- minimizer set with the Chapter 6 proximal objective for `g₁` at `d + w`.
+namespace DenoisingPrimal
 /-- Proposition 12.9: for the Chapter 12 denoising objective with identity forward map, the
 step-(a) argmax set is exactly the proximal set `prox[g1] (d + w)`. -/
-theorem dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_eq_prox
+theorem argmax_eq_prox
     (g1 : E → EReal) (d w : E) :
     dual_proximal_gradient_primal_x_argmax
       (denoising_problem_objective d g1 id)
@@ -111,16 +111,17 @@ theorem dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_eq_pr
         proximal_mapping_quadratic_perturbation g1 0 hc (-w) d
 
 -- Proof sketch: rewrite membership using
--- `dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_eq_prox`.
+-- `DenoisingPrimal.argmax_eq_prox`.
 /-- Membership in the denoising step-(a) argmax set is equivalent to membership in the proximal
 set `prox[g1] (d + w)`. -/
-@[simp] theorem mem_dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_iff
+@[simp] theorem mem_argmax_iff
     {g1 : E → EReal} {d w u : E} :
     u ∈ dual_proximal_gradient_primal_x_argmax
       (denoising_problem_objective d g1 id)
       (LinearMap.id : E →ₗ[ℝ] E)
       w ↔
       u ∈ prox[g1] (d + w) := by
-  rw [dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_eq_prox]
+  rw [argmax_eq_prox]
 
+end DenoisingPrimal
 end

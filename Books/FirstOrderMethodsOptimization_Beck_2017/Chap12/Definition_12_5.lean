@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.EReal.Operations
+import Mathlib.LinearAlgebra.Dual.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -63,11 +64,13 @@ owner `composite_model_objective` applied to the Chapter 12 dual terms `F` and `
 #check composite_model_objective
 #check composite_model_objective_apply
 
+namespace DualBasedProximalGradient
+
 -- Proof sketch: unfold the split terms `F` and `G` and the Chapter 12.4 owner `q`, then apply
 -- `EReal.neg_sub` under the local non-`⊥` hypotheses that rule out the mixed infinite case.
 /-- When the two split summands avoid `⊥`, their canonical Chapter 10 sum agrees pointwise with
 the bridge/view `-q(y)`. -/
-theorem dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective
+theorem sum_eq_neg_lagrange_dual_objective
     (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)
     (hF : dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)
     (hG : dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :
@@ -94,7 +97,7 @@ theorem dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objecti
 -- apply the order-duality identity `sInf (-s) = -sSup s`.
 /-- If the split summands are never `⊥`, the infimum of the dual minimization objective is the
 negation of the canonical dual maximization value from Definition 12.4. -/
-theorem dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_problem_value
+theorem infimum_eq_neg_lagrange_dual_problem_value
     (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)
     (hF : ∀ y, dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)
     (hG : ∀ y, dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :
@@ -114,7 +117,7 @@ theorem dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_pro
     ext z
     constructor
     · rintro ⟨y, rfl⟩
-      rw [dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective
+      rw [sum_eq_neg_lagrange_dual_objective
         f g A y (hF y) (hG y)]
       simp [Set.mem_neg]
     · intro hz
@@ -122,11 +125,16 @@ theorem dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_pro
         simpa [Set.mem_neg] using hz
       rcases hz' with ⟨y, hy⟩
       refine ⟨y, ?_⟩
-      rw [dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective
+      rw [sum_eq_neg_lagrange_dual_objective
         f g A y (hF y) (hG y)]
       simpa using congrArg Neg.neg hy
   rw [hrange]
   exact ereal_sInf_neg
     (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A))
 
+end DualBasedProximalGradient
+
 end
+
+notation "dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective" => DualBasedProximalGradient.sum_eq_neg_lagrange_dual_objective
+notation "dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_problem_value" => DualBasedProximalGradient.infimum_eq_neg_lagrange_dual_problem_value

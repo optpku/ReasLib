@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Convex.Function
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Data.EReal.Basic
@@ -270,7 +271,7 @@ lemma euclidean_epigraph_penalty_proper_closed_convex
       simp [effective_domain, euclidean_epigraph_penalty]
   have hcont_g : Continuous g := by
     -- A convex real-valued function on finite-dimensional Euclidean space is continuous.
-    simpa [continuousOn_univ] using hg_convex.continuousOn
+    simpa [continuousOn_univ] using (ConvexOn.continuousOn isOpen_univ hg_convex)
   have hcont_base : Continuous (fun p : EP ↦ euclideanProductBase p) := by
     -- The base projection is coordinatewise continuous.
     change Continuous
@@ -755,7 +756,7 @@ lemma real_toEReal_proper_closed_convex
     real_toEReal_proper g
   have hcont : Continuous g := by
     -- Finite-dimensional convex functions are continuous on all of `E`.
-    simpa [continuousOn_univ] using hg_convex.continuousOn
+    simpa [continuousOn_univ] using (ConvexOn.continuousOn isOpen_univ hg_convex)
   have hclosed : LowerSemicontinuous (fun y : E ↦ (g y : EReal)) := by
     -- Lower semicontinuity comes from continuity of the real-valued lift.
     exact (continuous_coe_real_ereal.comp hcont).lowerSemicontinuous

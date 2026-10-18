@@ -1,0 +1,69 @@
+{
+  "item_key": "F-2be8a6adc94ff15ffa396287",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "polytope_quadratic_feasible_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.polytope_quadratic_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_objective",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.polytope_quadratic_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_objective_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.polytope_quadratic_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_problem",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.polytope_quadratic_problem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_problem_of_mem",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.polytope_quadratic_problem_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_problem_of_not_mem",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.polytope_quadratic_problem_of_not_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_optimal_value",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.polytope_quadratic_optimal_value",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_optimal_value_eq_sInf",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.polytope_quadratic_optimal_value_eq_sInf",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "946e8c741f39babc3724ec7fb5aa48a1ccca6d52d7166acc9caed60fd90ba040",
+  "source_target_sha256": "ca7bd4c21d5421c5d6989e39358bc36c304da6148fdbc84fd2ed5eb817e3b084"
+}

@@ -1,0 +1,207 @@
+{
+  "item_key": "F-d6bfda6560f59708c60c42d6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_lt",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_val",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_val",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_odd_edge_lt",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.one_dimensional_total_variation_odd_edge_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_odd_edge",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.one_dimensional_total_variation_odd_edge",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_odd_edge_val",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.one_dimensional_total_variation_odd_edge_val",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_penalty",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_penalty_apply",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_odd_edge_penalty",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.one_dimensional_total_variation_odd_edge_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_odd_edge_penalty_apply",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.one_dimensional_total_variation_odd_edge_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_left_val",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_left_val",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_right_val",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_right_val",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "evenEdgeProxSummand",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_11.0.evenEdgeProxSummand\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_prox_point",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_prox_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_prox_point_eq",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_prox_point_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prepend_pair",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.prepend_pair",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "prepend_pair_zero",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.prepend_pair_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prepend_pair_one",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.prepend_pair_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prepend_pair_double_tail",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.prepend_pair_double_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prepend_pair_head_pair",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.prepend_pair_head_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prepend_pair_reconstruct",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.prepend_pair_reconstruct",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_penalty_eq_head_pair_add_tail",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_penalty_eq_head_pair_add_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_prox_point_eq_cons_pair_prox_point",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.OneDimTVEvenEdge.prox_point_eq_cons_pair_prox_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_prox_point_eq_prepend_pair",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_prox_point_eq_prepend_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_double_tail_norm_sq_split",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.one_dimensional_total_variation_double_tail_norm_sq_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_proximal_objective_split",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_proximal_objective_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_proximal_objective_prepend_pair",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.OneDimTVEvenEdge.proximal_objective_prepend_pair",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pair_difference_proximal_objective_eq_coe",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.pair_difference_proximal_objective_eq_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "one_dimensional_total_variation_even_edge_proximal_objective_eq_coe",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.one_dimensional_total_variation_even_edge_proximal_objective_eq_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair_double_tail",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.OneDimTVEvenEdge.mem_prox_iff_head_pair_double_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_one_dimensional_total_variation_even_edge_penalty_eq_singleton",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.prox_one_dimensional_total_variation_even_edge_penalty_eq_singleton",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e68c29bde5ac9694b2e0b7561e94fa60d0abb1cb28373cdd9c625cc79fd0887a",
+  "source_target_sha256": "b39aa251463c2f8337634462fcfbfcdf5a5571fee50d0bb5007c83764b6508e8"
+}

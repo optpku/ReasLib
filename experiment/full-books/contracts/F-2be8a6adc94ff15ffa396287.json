@@ -1,0 +1,182 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+  "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+  "units": [
+    {
+      "item_key": "C-79b1808e267eac13c185c077",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_feasible_set",
+      "kind": "def",
+      "line": 43,
+      "original_header": "def polytope_quadratic_feasible_set (a : Fin l → E) : Set E",
+      "natural_language_context": "The feasible set `Ω = conv{a₁, …, a_l}` for the finite-hull quadratic problem.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4a59aca686140fe116c54c6a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_objective",
+      "kind": "abbrev",
+      "line": 48,
+      "original_header": "abbrev polytope_quadratic_objective\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) : E → ℝ",
+      "natural_language_context": "The quadratic objective `f_q(x) = (1 / 2) xᵀ Q x + bᵀ x` attached to a matrix `Q` and linear\nterm `b`.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eaf0b2d8dc055f91c25b5feb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_objective_apply",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "@[simp] theorem polytope_quadratic_objective_apply\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b x : E) :\n    polytope_quadratic_objective Q b x =\n      (1 / 2 : ℝ) * dotProduct x (Q *ᵥ x) + dotProduct b x",
+      "natural_language_context": "Evaluating `polytope_quadratic_objective Q b` at `x` gives the textbook formula\n`(1 / 2) xᵀ Q x + bᵀ x`.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e8f694120883ed3aa6a5bf2b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_problem",
+      "kind": "abbrev",
+      "line": 66,
+      "original_header": "abbrev polytope_quadratic_problem\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) (a : Fin l → E) : E → EReal",
+      "natural_language_context": "Definition 13.10: the quadratic program (13.32) on `ℝ^n`, with matrix `Q`, linear term `b`,\nand feasible set `Ω = conv{a₁, a₂, …, a_l}`, is the constrained objective obtained by restricting\n`x ↦ (1 / 2) xᵀ Q x + bᵀ x` to `Ω`. In the textbook setting, later results further assume\n`Q ∈ 𝕊_{++}^n`.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2391eb3b226f93386a9344bf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_problem_of_mem",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "@[simp] theorem polytope_quadratic_problem_of_mem\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) (a : Fin l → E) {x : E}\n    (hx : x ∈ polytope_quadratic_feasible_set a) :\n    polytope_quadratic_problem Q b a x = polytope_quadratic_objective Q b x",
+      "natural_language_context": "On the feasible set `Ω`, the quadratic problem agrees with the quadratic objective `f_q`.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-800b698d08d0f105a7c5fcce",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_problem_of_not_mem",
+      "kind": "theorem",
+      "line": 87,
+      "original_header": "@[simp] theorem polytope_quadratic_problem_of_not_mem\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) (a : Fin l → E) {x : E}\n    (hx : x ∉ polytope_quadratic_feasible_set a) :\n    polytope_quadratic_problem Q b a x = ⊤",
+      "natural_language_context": "Outside the feasible set `Ω`, the quadratic problem takes the infeasible value `⊤`.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e4a47073308ece462720def",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_optimal_value",
+      "kind": "def",
+      "line": 96,
+      "original_header": "def polytope_quadratic_optimal_value\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) (a : Fin l → E) : EReal",
+      "natural_language_context": "The optimal value `f_opt` of the finite-hull quadratic problem is the infimum of the attained\nvalues of its constrained objective.",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0a213fb0f69edb5a12eafbae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "polytope_quadratic_optimal_value_eq_sInf",
+      "kind": "theorem",
+      "line": 104,
+      "original_header": "theorem polytope_quadratic_optimal_value_eq_sInf\n    (Q : Matrix (Fin n) (Fin n) ℝ) (b : E) (a : Fin l → E) :\n    polytope_quadratic_optimal_value Q b a =\n      sInf (Set.range (polytope_quadratic_problem Q b a))",
+      "natural_language_context": "Expanding `polytope_quadratic_optimal_value Q b a` gives the `sInf` of the values of the\nquadratic problem (13.32).",
+      "source_sha256": "888b3fef112a7c660e6e1abeebedc5157c87b95ae7b869fe3f6d77c347edd588",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

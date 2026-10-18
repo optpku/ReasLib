@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19
 
@@ -230,7 +233,7 @@ theorem adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum
 
 /-- Helper for Definition 12.20: the total-variation seminorm is the sum of the even-start and
 odd-start edge absolute-value blocks. -/
-theorem one_dimensional_total_variation_eq_even_edge_abs_sum_add_odd_edge_abs_sum
+theorem total_variation_eq_even_odd_edge_abs_sum
     (x : En) :
     one_dimensional_total_variation x =
       (∑ i : Fin ((n + 1) / 2),
@@ -253,7 +256,7 @@ theorem one_dimensional_total_variation_penalty_eq_split_penalties
     one_dimensional_total_variation_split_odd_edge_penalty_apply, ← EReal.coe_add]
   -- Collapse the total-variation term to the same pair of edge blocks before distributing `λ`.
   congr 1
-  rw [one_dimensional_total_variation_eq_even_edge_abs_sum_add_odd_edge_abs_sum]
+  rw [total_variation_eq_even_odd_edge_abs_sum]
   rw [mul_add]
 
 /-- Definition 12.20 [Splitting of the one-dimensional total variation denoising objective]:
@@ -275,7 +278,7 @@ theorem one_dimensional_total_variation_denoising_fits_dual_block_model
 
 /-- Pointwise form of Definition 12.20: evaluating the one-dimensional total-variation denoising
 objective gives the quadratic fidelity term plus the even-edge and odd-edge split penalties. -/
-theorem one_dimensional_total_variation_denoising_objective_apply_eq_split_penalties
+theorem denoising_objective_apply_eq_split_penalties
     (d x : En) (lam : PosReal) :
     one_dimensional_total_variation_denoising_objective d lam x =
       denoising_data_fidelity d x +

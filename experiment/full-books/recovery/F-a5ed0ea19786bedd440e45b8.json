@@ -1,0 +1,45 @@
+{
+  "item_key": "F-a5ed0ea19786bedd440e45b8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Objective.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "secondProxObjective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.secondProxObjective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SecondProxObjective.apply",
+      "certificate": "SecondProxObjective.recovered_1",
+      "public_reference": "_root_.SecondProxObjective.apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SecondProxObjective.effectiveDomain",
+      "certificate": "SecondProxObjective.recovered_2",
+      "public_reference": "_root_.SecondProxObjective.effectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SecondProxObjective.minimizer_mem_effective_domain",
+      "certificate": "SecondProxObjective.recovered_3",
+      "public_reference": "_root_.SecondProxObjective.minimizer_mem_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "56979c5c2c4ad33aecf4606385ef624854f46aa9ec47416f983d3cc197406da6",
+  "source_target_sha256": "5a2dcfc2f13a5d2279db71dcc8b2195d19904ab9e5e2e34e62fb4ab49432f81f"
+}

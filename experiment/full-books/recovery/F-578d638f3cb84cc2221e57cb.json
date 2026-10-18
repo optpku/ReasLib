@@ -1,0 +1,33 @@
+{
+  "item_key": "F-578d638f3cb84cc2221e57cb",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_eq_prox",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.DenoisingPrimal.argmax_eq_prox",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_dual_proximal_gradient_primal_x_argmax_denoising_problem_objective_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.DenoisingPrimal.mem_argmax_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d0dea37c61c11fe4b20d3480da6b5595de338e59164d0a8f173b6340bc114620",
+  "source_target_sha256": "72a17e0b341e4a3204e2da630727df1d9560c37781f96d362a2ebe492a98dc73"
+}

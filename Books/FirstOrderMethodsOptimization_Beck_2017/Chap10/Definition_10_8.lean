@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_66
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2

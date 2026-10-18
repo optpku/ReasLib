@@ -1,0 +1,358 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+  "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+  "units": [
+    {
+      "item_key": "C-a51d724e2174e90994138b39",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_block_step",
+      "kind": "def",
+      "line": 44,
+      "original_header": "def alternating_minimization_block_step\n    (F : BlockSpace → EReal) (xk z : BlockSpace) (i : Fin p) : Set BlockSpace",
+      "natural_language_context": "The admissible next inner states after updating block `i` from the current auxiliary point `z`\nwith outer iterate `xk`: choose a minimizer `ỹ` of the one-block objective and set the next point\nto `z + 𝒰[i] (ỹ - x_i^k)`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c9e1faffb375cd2b8603a562",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "mem_alternating_minimization_block_step_iff",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "@[simp] theorem mem_alternating_minimization_block_step_iff\n    {F : BlockSpace → EReal} {xk z xNext : BlockSpace} {i : Fin p} :\n    xNext ∈ alternating_minimization_block_step F xk z i ↔\n      ∃ y : Ei i,\n        IsMinOn (fun y ↦ F (z + 𝒰[i] (y - xk i))) Set.univ y ∧\n          xNext = z + 𝒰[i] (y - xk i)",
+      "natural_language_context": "A point belongs to the one-block update set exactly when it is obtained from the current\nauxiliary state `z` by replacing the `i`-th block with some minimizer of\n`y ↦ F(z + 𝒰[i] (y - x_i^k))`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d9e39da6002124a244ae08e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory",
+      "kind": "class",
+      "line": 69,
+      "original_header": "class is_alternating_minimization_alternative_trajectory\n    (F : BlockSpace → EReal) (x0 : BlockSpace) (x : ℕ → BlockSpace)\n    (xAux : ℕ → Fin (p + 1) → BlockSpace) : Prop where\n  zero_eq : x 0 = x0\n  start_eq : ∀ k : ℕ, xAux k 0 = x k\n  block_mem : ∀ k : ℕ, ∀ i : Fin p,\n    xAux k i.succ ∈\n      alternating_minimization_block_step F (x k) (xAux k i.castSucc) i\n  terminal_eq : ∀ k : ℕ, x (k + 1) = xAux k (Fin.last p)\n\n/-- The source-facing alternative trajectory owner exposes its defining clauses to typeclass\nsearch. -/",
+      "natural_language_context": "Algorithm 14.2: sequences of outer iterates `x^k` and auxiliary states `x^{k,i}` follow the\nalternating minimization method in alternative form from initialization `x⁰ = x0` when, for every\nouter iteration `k`, one has `x^{k,0} = x^k`, each inner successor state `x^{k,i}` is obtained\nfrom `x^{k,i-1}` by updating block `i` with a minimizer of\n`y ↦ F(x^{k,i-1} + 𝒰[i] (y - x_i^k))`, and the next outer iterate is the terminal inner state\n`x^(k+1) = x^{k,p}`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2fede0e15edf6903cf712579",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "instFactAlternatingMinimizationAlternativeTrajectoryClauses",
+      "kind": "instance",
+      "line": 81,
+      "original_header": "instance instFactAlternatingMinimizationAlternativeTrajectoryClauses\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    [h : is_alternating_minimization_alternative_trajectory F x0 x xAux] :\n    Fact\n      (x 0 = x0 ∧\n        ∀ k : ℕ,\n          xAux k 0 = x k ∧\n            (∀ i : Fin p,\n              xAux k i.succ ∈\n                alternating_minimization_block_step F (x k) (xAux k i.castSucc) i) ∧\n            x (k + 1) = xAux k (Fin.last p)) where\n  out",
+      "natural_language_context": "The source-facing alternative trajectory owner exposes its defining clauses to typeclass\nsearch.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5adb1fbac847670e87f2b6c7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory_zero",
+      "kind": "theorem",
+      "line": 99,
+      "original_header": "theorem is_alternating_minimization_alternative_trajectory_zero\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux) :\n    x 0 = x0",
+      "natural_language_context": "An alternating-minimization trajectory in alternative form starts from the prescribed outer\niterate `x⁰ = x0`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "alternating_minimization_block_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "mem_alternating_minimization_block_step_iff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "instFactAlternatingMinimizationAlternativeTrajectoryClauses"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory_step"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "alternative_trajectory_coordinate_before_own_update"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "alternative_trajectory_coordinate_preserved_to_last"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "alternative_trajectory_updated_value_eq_next_coordinate"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory_auxiliary_iterate"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "explicit_block_update_eq_partial_state"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory_block_isMinOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_alternating_minimization_alternative_trajectory_toTrajectory"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ed3272421b4efc2047c14b4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory_step",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem is_alternating_minimization_alternative_trajectory_step\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux) (k : ℕ) :\n    xAux k 0 = x k ∧\n      (∀ i : Fin p,\n        xAux k i.succ ∈\n          alternating_minimization_block_step F (x k) (xAux k i.castSucc) i) ∧\n      x (k + 1) = xAux k (Fin.last p)",
+      "natural_language_context": "At each outer iteration `k`, the auxiliary cycle starts at `x^{k,0} = x^k`, every block\nsuccessor `x^{k,i}` belongs to the corresponding one-block update set, and the next outer iterate\nis the terminal state `x^(k+1) = x^{k,p}`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9e34f3635a672451c9ce2c06",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternative_trajectory_coordinate_before_own_update",
+      "kind": "theorem",
+      "line": 124,
+      "original_header": "theorem alternative_trajectory_coordinate_before_own_update\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux)\n    (k : ℕ) (i : Fin p) :\n    xAux k i.castSucc i = x k i",
+      "natural_language_context": "Helper for Algorithm 14.2: before block `i` is updated, the `i`-th coordinate of the\nauxiliary state still matches the old outer iterate `x^k`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8752ee9de96a7ba4de78110c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternative_trajectory_coordinate_preserved_to_last",
+      "kind": "theorem",
+      "line": 163,
+      "original_header": "theorem alternative_trajectory_coordinate_preserved_to_last\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux)\n    (k : ℕ) (i : Fin p) :\n    xAux k (Fin.last p) i = xAux k i.succ i",
+      "natural_language_context": "Helper for Algorithm 14.2: after block `i` is updated, later block updates preserve its\ncoordinate all the way to the terminal inner state `x^{k,p}`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-644173eacda11bf06e758fad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternative_trajectory_updated_value_eq_next_coordinate",
+      "kind": "theorem",
+      "line": 216,
+      "original_header": "theorem alternative_trajectory_updated_value_eq_next_coordinate\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux)\n    (k : ℕ) (i : Fin p) {y : Ei i}\n    (hyEq : xAux k i.succ = xAux k i.castSucc + 𝒰[i] (y - x k i)) :\n    y = x (k + 1) i",
+      "natural_language_context": "Helper for Algorithm 14.2: the block value chosen when updating block `i` is exactly the\n`i`-th coordinate of the next outer iterate `x^(k+1)`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-569df6e90603a18392c604ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory_auxiliary_iterate",
+      "kind": "theorem",
+      "line": 250,
+      "original_header": "theorem is_alternating_minimization_alternative_trajectory_auxiliary_iterate\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux)\n    (k : ℕ) (i : Fin (p + 1)) :\n    xAux k i = alternating_minimization_auxiliary_iterate x k i",
+      "natural_language_context": "Along an alternative-form trajectory, the explicit auxiliary states coincide with the canonical\nmixed states from Definition 14.1.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da0cf7ca3814aa40cd05cc2f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "explicit_block_update_eq_partial_state",
+      "kind": "lemma",
+      "line": 279,
+      "original_header": "lemma explicit_block_update_eq_partial_state\n    {x : ℕ → BlockSpace} (k : ℕ) (i : Fin p) (y : Ei i) :\n    alternating_minimization_auxiliary_iterate x k i.castSucc + 𝒰[i] (y - x k i) =\n      WithLp.toLp 2\n        (alternating_minimization_partial_state\n          (fun j ↦ x k j)\n          (fun j ↦ x (k + 1) j)\n          i\n          y)",
+      "natural_language_context": "Helper for Algorithm 14.2: the explicit affine block update from the textbook agrees with the\ncanonical Chapter 14 mixed state `alternating_minimization_partial_state`.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8ba9e5d70c0b557c5d3a4f78",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory_block_isMinOn",
+      "kind": "theorem",
+      "line": 308,
+      "original_header": "theorem is_alternating_minimization_alternative_trajectory_block_isMinOn\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux) (k : ℕ) (i : Fin p) :\n    IsMinOn\n      (alternating_minimization_block_objective\n        (fun z : (j : Fin p) → Ei j ↦ F (WithLp.toLp 2 z))\n        (fun j ↦ x k j)\n        (fun j ↦ x (k + 1) j)\n        i)\n      Set.univ\n      (x (k + 1) i)",
+      "natural_language_context": "Every alternative-form trajectory satisfies the canonical Algorithm 14.1 blockwise minimization\ncondition for the coordinate view of the same outer iterates.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ef5de1fbc96ad53354edcf64",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_alternating_minimization_alternative_trajectory_toTrajectory",
+      "kind": "theorem",
+      "line": 340,
+      "original_header": "theorem is_alternating_minimization_alternative_trajectory_toTrajectory\n    {F : BlockSpace → EReal} {x0 : BlockSpace} {x : ℕ → BlockSpace}\n    {xAux : ℕ → Fin (p + 1) → BlockSpace}\n    (hx0 : x0 ∈ effective_domain F)\n    (h : is_alternating_minimization_alternative_trajectory F x0 x xAux) :\n    is_alternating_minimization_trajectory\n      (fun z : (i : Fin p) → Ei i ↦ F (WithLp.toLp 2 z))\n      (fun k i ↦ x k i)",
+      "natural_language_context": "If the prescribed initialization `x0` lies in `dom(F)`, an alternative-form trajectory induces\nthe canonical Algorithm 14.1 trajectory on the coordinate view of the same outer iterates.",
+      "source_sha256": "7032c432838e08a3a1c006e4a145e439ca51840bcf0731bcc8836e0010899f9c",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Definition_14_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

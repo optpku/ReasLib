@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+  "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+  "units": [
+    {
+      "item_key": "C-bdd525252df91a2435317239",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_projection_stepsize_lower_bound",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "theorem finite_intersection_projection_stepsize_lower_bound\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1) :\n    (p : ℝ) ≤ (L : ℝ)",
+      "natural_language_context": "For the diagonal duplication map from Proposition 12.8, every admissible Chapter 12.1\nstepsize parameter satisfies the textbook lower bound `p ≤ L`.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-e4bcbf5fedf479c9830595ab",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_dual_projection_gradient_method",
+      "kind": "def",
+      "line": 58,
+      "original_header": "def finite_intersection_dual_projection_gradient_method\n    (C : Fin p → Set E) (hC_nonempty : ∀ i, (C i).Nonempty) (hC_closed : ∀ i, IsClosed (C i))\n    (hC_convex : ∀ i, Convex ℝ (C i))\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1)\n    (d : E) (y0 : Fin p → E) :\n    ℕ → Fin p → E\n  | 0 => y0\n  | k + 1 =>\n      let yk",
+      "natural_language_context": "Algorithm 12.7: for a finite family of nonempty closed convex sets `C₁, …, C_p`, a point\n`d`, an admissible constant parameter `L ≥ p`, and an initialization `y⁰ ∈ E^p`, the dual\nprojection-gradient method\ngenerates dual iterates by\n`y_i^(k+1) = y_i^k - (1 / L) x^k + (1 / L) P_{C_i}(x^k - L y_i^k)`,\nwhere `x^k = ∑ i, y_i^k + d`.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-4ab294cbcbce81fa74fc5df6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_dual_projection_gradient_primal_iterates",
+      "kind": "def",
+      "line": 74,
+      "original_header": "def finite_intersection_dual_projection_gradient_primal_iterates\n    (C : Fin p → Set E) (hC_nonempty : ∀ i, (C i).Nonempty) (hC_closed : ∀ i, IsClosed (C i))\n    (hC_convex : ∀ i, Convex ℝ (C i))\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1)\n    (d : E) (y0 : Fin p → E) :\n    ℕ → E",
+      "natural_language_context": "The primal iterate `x^k` attached to the dual projection-gradient method is the affine sum\n`x^k = ∑ i, y_i^k + d` of the current dual block vector and the data point `d`.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-331bca553f76c2b036ef9edd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_dual_projection_gradient_method_zero",
+      "kind": "theorem",
+      "line": 101,
+      "original_header": "@[simp] theorem finite_intersection_dual_projection_gradient_method_zero :\n    y[0] = y0",
+      "natural_language_context": "The dual projection-gradient sequence starts at the prescribed initialization `y⁰`.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-30e114b8b8c5ff2532a03a83",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_dual_projection_gradient_primal_iterates_eq",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem finite_intersection_dual_projection_gradient_primal_iterates_eq (k : ℕ) :\n    x[k] = finite_intersection_projection_primal_point d y[k]",
+      "natural_language_context": "The primal iterates are obtained by applying the shared finite-intersection primal-point owner\nto the current dual iterate.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-451e2f43a46b6d9bd6ef31d2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_dual_projection_gradient_method_succ",
+      "kind": "theorem",
+      "line": 115,
+      "original_header": "theorem finite_intersection_dual_projection_gradient_method_succ (k : ℕ) :\n    y[k + 1] =\n      finite_intersection_projection_dual_update C hC_nonempty hC_closed hC_convex L x[k] y[k]",
+      "natural_language_context": "Each successor dual iterate is obtained by applying the shared finite-intersection\nprojection-gradient update to `x^k` and `y^k`.",
+      "source_sha256": "288eb67d3ac9aa527546d6da9dc72af5295de9225ba4ca0415088fccd9237a64",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    }
+  ]
+}

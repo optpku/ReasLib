@@ -1,0 +1,51 @@
+{
+  "item_key": "F-aefe353e381d3763d4923256",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "generalized_conditional_gradient_argmin_mem_effective_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.generalized_conditional_gradient_argmin_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_segment_eq_convex_combo",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conditional_gradient_segment_eq_convex_combo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_segment_quadratic_rewrite",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.conditional_gradient_segment_quadratic_rewrite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_segment_convex_bound",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.generalized_conditional_gradient_segment_convex_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_fundamental_inequality",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.generalized_conditional_gradient_fundamental_inequality",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "73b2789cc747f23c2638d799d14ad9853b596e5df01aa4a805df66c5134c6820",
+  "source_target_sha256": "18f2f7b45c481af2eacbd3160323ef6bda7fc850d7221179a00c4889e5218d09"
+}

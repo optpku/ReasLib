@@ -1,0 +1,215 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+  "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+  "units": [
+    {
+      "item_key": "C-93db71cb920a800533e6997e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternatingMinimizationRecoverLimitArgminAlongPrefixState.",
+      "kind": "theorem",
+      "line": 3,
+      "original_header": "private theorem alternatingMinimizationRecoverLimitArgminAlongPrefixState.{u} : ∀ {p : ℕ} {Ei : Fin p → Type u}\n  [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n  (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n  LowerSemicontinuous F →\n    ContinuousOn F (effective_domain F) →\n      (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n        is_alternating_minimization_trajectory F x →\n          ∀ {xBar : (j : Fin p) → Ei j} (i : Fin p) {ψ : ℕ → ℕ},\n            Filter.Tendsto (fun m => alternating_minimization_prefix_state x (ψ m) ↑i) Filter.atTop (nhds xBar) →\n              (∀ ⦃zi : Ei i⦄,\n                  Function.update xBar i zi ∈ effective_domain F →\n                    F (Function.update xBar i zi) < ↑(F (x 0)).toReal →\n                      ∀ s ∈ nhds zi,\n                        {xBase |\n                            ∃ zi' ∈ s,\n                              Function.update xBase i zi' ∈ effective_domain F ∧\n                                F (Function.update xBase i zi') < ↑(F (x 0)).toReal} ∈\n                          nhds xBar) →\n                ∃ φ,\n                    ∃ (_ : StrictMono φ),\n                    ∃ ziLimit ∈ alternating_minimization_argmin F xBar i,\n                      Filter.Tendsto (fun m => x (ψ (φ m) + 1) i) Filter.atTop (nhds ziLimit) ∧\n                        ∀ (m : ℕ),\n                          Function.update\n                              (alternating_minimization_prefix_state x (ψ (φ m)) ↑i)\n                              i\n                              (x (ψ (φ m) + 1) i) ∈\n                            effective_domain F",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-304b5e5c8b4d6d8e18e40aaf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_limit_block_argmin_of_strictRecovery.",
+      "kind": "theorem",
+      "line": 224,
+      "original_header": "private theorem alternating_minimization_limit_block_argmin_of_strictRecovery.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          is_alternating_minimization_trajectory F x →\n            ∀ (xBar y : (j : Fin p) → Ei j) (i : Fin p) {ψ : ℕ → ℕ},\n              xBar ∈ effective_domain F →\n                Inseparable y (Function.update xBar i (y i)) →\n                  Filter.Tendsto (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                    Filter.atTop (nhds xBar) →\n                    Filter.Tendsto (fun m => alternating_minimization_prefix_state x (ψ m) (↑i + 1))\n                      Filter.atTop (nhds y) →\n                      Filter.Tendsto\n                          (fun m => F (alternating_minimization_prefix_state x (ψ m) (↑i + 1)))\n                          Filter.atTop (nhds (F xBar)) →\n                        (∀ ⦃zi : Ei i⦄,\n                            Function.update xBar i zi ∈ effective_domain F →\n                              F (Function.update xBar i zi) < F xBar →\n                                ∀ s ∈ nhds zi,\n                                  {xBase |\n                                      ∃ zi' ∈ s,\n                                        Function.update xBase i zi' ∈ effective_domain F ∧\n                                          F (Function.update xBase i zi') < F xBar} ∈\n                                    nhds xBar) →\n                          y i ∈ alternating_minimization_argmin F xBar i",
+      "natural_language_context": "Helper for Theorem 14.3: once strict fixed-base competitors can be recovered along nearby\nstage-`i` bases, the stage-`i+1` limit coordinate belongs to the fixed-base block argmin.",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-f821d0dcaf6cc98d34f9d29c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_limit_block_argmin.",
+      "kind": "theorem",
+      "line": 341,
+      "original_header": "private theorem alternating_minimization_limit_block_argmin.{u} : ∀ {p : ℕ} {Ei : Fin p → Type u}\n  [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n  (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n  LowerSemicontinuous F →\n    ContinuousOn F (effective_domain F) →\n      (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n        is_alternating_minimization_trajectory F x →\n          ∀ (xBar y : (j : Fin p) → Ei j) (i : Fin p) {ψ : ℕ → ℕ},\n            xBar ∈ effective_domain F →\n              Inseparable y (Function.update xBar i (y i)) →\n                Filter.Tendsto (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                  Filter.atTop (nhds xBar) →\n                  Filter.Tendsto (fun m => alternating_minimization_prefix_state x (ψ m) (↑i + 1))\n                    Filter.atTop (nhds y) →\n                    Filter.Tendsto\n                        (fun m => F (alternating_minimization_prefix_state x (ψ m) (↑i + 1)))\n                        Filter.atTop (nhds (F xBar)) →\n                      (∀ ⦃zi : Ei i⦄,\n                          Function.update xBar i zi ∈ effective_domain F →\n                            F (Function.update xBar i zi) < F xBar →\n                              ∀ s ∈ nhds zi,\n                                {xBase |\n                                    ∃ zi' ∈ s,\n                                      Function.update xBase i zi' ∈ effective_domain F ∧\n                                        F (Function.update xBase i zi') < F xBar} ∈\n                                  nhds xBar) →\n                        y i ∈ alternating_minimization_argmin F xBar i",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-c6c199e39271fa914aa97e9d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "AlternatingMinimization.ClusterPoint.mem_effective_domain_of_initial_sublevel.",
+      "kind": "theorem",
+      "line": 375,
+      "original_header": "theorem AlternatingMinimization.ClusterPoint.mem_effective_domain_of_initial_sublevel.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u} [inst : (i : Fin p) → PseudoMetricSpace (Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        is_alternating_minimization_trajectory F x →\n          ∀ {xBar : (i : Fin p) → Ei i},\n            MapClusterPt xBar Filter.atTop x → xBar ∈ effective_domain F",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-6e2205dd68dbde7c66315c5a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_stage_succ_objective_tendsto.",
+      "kind": "theorem",
+      "line": 408,
+      "original_header": "theorem alternating_minimization_prefix_state_stage_succ_objective_tendsto.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      ContinuousOn F (effective_domain F) →\n        is_alternating_minimization_trajectory F x →\n          ∀ {ψ : ℕ → ℕ},\n            StrictMono ψ →\n              ∀ (i : Fin p) {xBar : (j : Fin p) → Ei j},\n                xBar ∈ effective_domain F →\n                  Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                    Filter.Tendsto\n                        (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                        Filter.atTop (nhds xBar) →\n                      Filter.Tendsto\n                          (fun m => F (alternating_minimization_prefix_state x (ψ m) (↑i + 1)))\n                          Filter.atTop (nhds (F xBar))",
+      "natural_language_context": "Helper for Theorem 14.3: once the outer iterates and the stage-`i` prefix states converge to\nthe same cluster point, the stage-`i+1` objective values converge to that cluster value as well.",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-0e8eaf2632a86b31d3377137",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_limit_value_eq_cluster_value.",
+      "kind": "theorem",
+      "line": 462,
+      "original_header": "theorem alternating_minimization_prefix_state_limit_value_eq_cluster_value.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      ContinuousOn F (effective_domain F) →\n        is_alternating_minimization_trajectory F x →\n          ∀ {ψ : ℕ → ℕ},\n            StrictMono ψ →\n              ∀ (i : Fin p) {xBar y : (j : Fin p) → Ei j},\n                xBar ∈ effective_domain F →\n                  Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                    Filter.Tendsto\n                        (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                        Filter.atTop (nhds xBar) →\n                      Filter.Tendsto\n                          (fun m => alternating_minimization_prefix_state x (ψ m) (↑i + 1))\n                          Filter.atTop (nhds y) →\n                        Inseparable y (Function.update xBar i (y i)) →\n                          y i ∈ alternating_minimization_argmin F xBar i →\n                            F (Function.update xBar i (y i)) = F xBar",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-e95b1dcc0718259a6da01810",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_limit_update_argmin_and_value_of_strictRecovery.",
+      "kind": "theorem",
+      "line": 554,
+      "original_header": "theorem alternating_minimization_prefix_state_limit_update_argmin_and_value_of_strictRecovery.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          is_alternating_minimization_trajectory F x →\n            ∀ {ψ : ℕ → ℕ},\n              StrictMono ψ →\n                ∀ (i : Fin p) {xBar y : (j : Fin p) → Ei j},\n                  xBar ∈ effective_domain F →\n                    Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                      Filter.Tendsto\n                          (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                          Filter.atTop (nhds xBar) →\n                        Filter.Tendsto\n                            (fun m => alternating_minimization_prefix_state x (ψ m) (↑i + 1))\n                            Filter.atTop (nhds y) →\n                          (∀ ⦃zi : Ei i⦄,\n                              Function.update xBar i zi ∈ effective_domain F →\n                                F (Function.update xBar i zi) < F xBar →\n                                  ∀ s ∈ nhds zi,\n                                    {xBase |\n                                        ∃ zi' ∈ s,\n                                          Function.update xBase i zi' ∈ effective_domain F ∧\n                                            F (Function.update xBase i zi') < F xBar} ∈\n                                      nhds xBar) →\n                            Inseparable y (Function.update xBar i (y i)) ∧\n                              y i ∈ alternating_minimization_argmin F xBar i ∧\n                                F (Function.update xBar i (y i)) = F xBar",
+      "natural_language_context": "Helper for Theorem 14.3: the stage-`i+1` limit package recovers both the fixed-base argmin\nfact and the value identity once strict competitors admit the local recovery premise.",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-6bb63e29546fdaab700d5c96",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_limit_update_argmin_and_value.",
+      "kind": "theorem",
+      "line": 607,
+      "original_header": "theorem alternating_minimization_prefix_state_limit_update_argmin_and_value.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n            is_alternating_minimization_trajectory F x →\n              ∀ {ψ : ℕ → ℕ},\n                StrictMono ψ →\n                  ∀ (i : Fin p) {xBar y : (j : Fin p) → Ei j},\n                    xBar ∈ effective_domain F →\n                      Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                        Filter.Tendsto\n                            (fun m => alternating_minimization_prefix_state x (ψ m) ↑i)\n                            Filter.atTop (nhds xBar) →\n                          Filter.Tendsto\n                              (fun m => alternating_minimization_prefix_state x (ψ m) (↑i + 1))\n                              Filter.atTop (nhds y) →\n                            (∀ ⦃zi : Ei i⦄,\n                                Function.update xBar i zi ∈ effective_domain F →\n                                  F (Function.update xBar i zi) < F xBar →\n                                    ∀ s ∈ nhds zi,\n                                      {xBase |\n                                          ∃ zi' ∈ s,\n                                            Function.update xBase i zi' ∈ effective_domain F ∧\n                                              F (Function.update xBase i zi') < F xBar} ∈\n                                        nhds xBar) →\n                              Inseparable y (Function.update xBar i (y i)) ∧\n                                y i ∈ alternating_minimization_argmin F xBar i ∧\n                                  F (Function.update xBar i (y i)) = F xBar",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-d892a25fbfb18860cd892be8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point_of_strictRecovery.",
+      "kind": "theorem",
+      "line": 650,
+      "original_header": "theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point_of_strictRecovery.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          (∀ xBar ∈ effective_domain F, ∀ (i : Fin p),\n            (alternating_minimization_argmin F xBar i).Subsingleton) →\n            (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n              is_alternating_minimization_trajectory F x →\n                ∀ {xBar : (i : Fin p) → Ei i},\n                  MapClusterPt xBar Filter.atTop x →\n                    ∀ {ψ : ℕ → ℕ},\n                      StrictMono ψ →\n                        ∀ {n : ℕ} (hn : n < p),\n                          Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                            Filter.Tendsto\n                                (fun m => alternating_minimization_prefix_state x (ψ m) n)\n                                Filter.atTop (nhds xBar) →\n                              (∀ ⦃zi : Ei ⟨n, hn⟩⦄,\n                                  Function.update xBar ⟨n, hn⟩ zi ∈ effective_domain F →\n                                    F (Function.update xBar ⟨n, hn⟩ zi) < F xBar →\n                                      ∀ s ∈ nhds zi,\n                                        {xBase |\n                                            ∃ zi' ∈ s,\n                                              Function.update xBase ⟨n, hn⟩ zi' ∈\n                                                effective_domain F ∧\n                                                F (Function.update xBase ⟨n, hn⟩ zi') <\n                                                  F xBar} ∈\n                                          nhds xBar) →\n                                ∃ ψ' : ℕ → ℕ,\n                                  StrictMono ψ' ∧\n                                    Filter.Tendsto (fun m => x (ψ' m)) Filter.atTop\n                                      (nhds xBar) ∧\n                                      Filter.Tendsto\n                                          (fun m =>\n                                            alternating_minimization_prefix_state x (ψ' m)\n                                              (n + 1))\n                                          Filter.atTop\n                                          (nhds xBar) ∧\n                                        xBar ⟨n, hn⟩ ∈\n                                          alternating_minimization_argmin F xBar ⟨n, hn⟩",
+      "natural_language_context": "Helper for `alternatingMinimizationRecoverLimitArgminAlongPrefixState`: if the stage-`n`\ncluster point admits strict competitor recovery, then a refined stage-`n+1` subsequence\nconverges back to the same cluster point and forces the `n`th coordinate into the fixed-base\nblock argmin.",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-ac90dc9d6f01d1a902412c7c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point.",
+      "kind": "theorem",
+      "line": 745,
+      "original_header": "theorem alternating_minimization_prefix_state_stage_succ_refine_to_cluster_point.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          (∀ xBar ∈ effective_domain F, ∀ (i : Fin p),\n            (alternating_minimization_argmin F xBar i).Subsingleton) →\n            (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n              is_alternating_minimization_trajectory F x →\n                ∀ {xBar : (i : Fin p) → Ei i},\n                  MapClusterPt xBar Filter.atTop x →\n                    ∀ {ψ : ℕ → ℕ},\n                      StrictMono ψ →\n                        ∀ {n : ℕ} (hn : n < p),\n                          Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) →\n                            Filter.Tendsto\n                                (fun m => alternating_minimization_prefix_state x (ψ m) n)\n                                Filter.atTop (nhds xBar) →\n                              (∀ ⦃zi : Ei ⟨n, hn⟩⦄,\n                                  Function.update xBar ⟨n, hn⟩ zi ∈ effective_domain F →\n                                    F (Function.update xBar ⟨n, hn⟩ zi) < F xBar →\n                                      ∀ s ∈ nhds zi,\n                                        {xBase |\n                                            ∃ zi' ∈ s,\n                                              Function.update xBase ⟨n, hn⟩ zi' ∈\n                                                effective_domain F ∧\n                                                F (Function.update xBase ⟨n, hn⟩ zi') <\n                                                  F xBar} ∈\n                                          nhds xBar) →\n                                ∃ ψ' : ℕ → ℕ,\n                                  StrictMono ψ' ∧\n                                    Filter.Tendsto (fun m => x (ψ' m)) Filter.atTop (nhds xBar) ∧\n                                      Filter.Tendsto\n                                          (fun m =>\n                                            alternating_minimization_prefix_state x (ψ' m)\n                                              (n + 1))\n                                          Filter.atTop (nhds xBar) ∧\n                                        xBar ⟨n, hn⟩ ∈\n                                          alternating_minimization_argmin F xBar ⟨n, hn⟩",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    },
+    {
+      "item_key": "C-c9304351d68c00948d263dc6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3_Helpers/Recovery.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_prefix_state_stage_induction_invariant.",
+      "kind": "theorem",
+      "line": 793,
+      "original_header": "theorem alternating_minimization_prefix_state_stage_induction_invariant.{u} :\n    ∀ {p : ℕ} {Ei : Fin p → Type u}\n      [inst : (i : Fin p) → PseudoMetricSpace (Ei i)] [ProperSpace ((i : Fin p) → Ei i)]\n      (F : ((i : Fin p) → Ei i) → EReal) (x : ℕ → (i : Fin p) → Ei i),\n      LowerSemicontinuous F →\n        ContinuousOn F (effective_domain F) →\n          (∀ xBar ∈ effective_domain F, ∀ (i : Fin p),\n            (alternating_minimization_argmin F xBar i).Subsingleton) →\n            (∀ (α : ℝ), Bornology.IsBounded {x | F x ≤ ↑α}) →\n              is_alternating_minimization_trajectory F x →\n                (∀ {xBar : (i : Fin p) → Ei i},\n                    xBar ∈ effective_domain F →\n                      ∀ (i : Fin p) ⦃zi : Ei i⦄,\n                        Function.update xBar i zi ∈ effective_domain F →\n                          F (Function.update xBar i zi) < F xBar →\n                            ∀ s ∈ nhds zi,\n                              {xBase |\n                                  ∃ zi' ∈ s,\n                                    Function.update xBase i zi' ∈ effective_domain F ∧\n                                      F (Function.update xBase i zi') < F xBar} ∈\n                                nhds xBar) →\n                ∀ {xBar : (i : Fin p) → Ei i},\n                  MapClusterPt xBar Filter.atTop x →\n                    ∀ n : ℕ, n ≤ p →\n                      ∃ ψ : ℕ → ℕ,\n                        StrictMono ψ ∧\n                          Filter.Tendsto (fun m => x (ψ m)) Filter.atTop (nhds xBar) ∧\n                                Filter.Tendsto\n                                    (fun m => alternating_minimization_prefix_state x (ψ m) n)\n                                    Filter.atTop (nhds xBar) ∧\n                                  ∀ (j : Fin p),\n                                    ↑j < n → xBar j ∈ alternating_minimization_argmin F xBar j",
+      "natural_language_context": "",
+      "source_sha256": "561021bbd949a76826cda7d546371bc5f969eb800995585402aa7b58eb93a796",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Theorem_14_3_Helpers.PrefixState"
+      ]
+    }
+  ]
+}

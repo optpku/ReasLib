@@ -1,0 +1,129 @@
+{
+  "item_key": "F-100670e6be422ac8492d3e93",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Algorithm_14_8/PairBridge.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "twoBlockAlternatingMinimizationSmoothTerm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationSmoothTerm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockAlternatingMinimizationPenalties",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationPenalties",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockAlternatingMinimizationOptimalSet",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationOptimalSet",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockAlternatingMinimizationGlobalSmoothness",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationGlobalSmoothness",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockX1PartialInfimum",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.twoBlockX1PartialInfimum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockX2PartialInfimum",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.twoBlockX2PartialInfimum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockX1InactiveMarginal",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.twoBlockX1InactiveMarginal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockX2InactiveMarginal",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.twoBlockX2InactiveMarginal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockX1PartialInfimum_apply",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.twoBlockX1PartialInfimum_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoBlockX2PartialInfimum_apply",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.twoBlockX2PartialInfimum_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoBlockX1InactiveMarginal_apply",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.twoBlockX1InactiveMarginal_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoBlockX2InactiveMarginal_apply",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.twoBlockX2InactiveMarginal_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoBlockAlternatingMinimizationSpaceNormedAddCommGroup",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationSpaceNormedAddCommGroup",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "twoBlockAlternatingMinimizationSpaceNormedSpace",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.twoBlockAlternatingMinimizationSpaceNormedSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "joint_convex_split_objective_is_convex_function",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.joint_convex_split_objective_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_slice_support_with_frozen_inactive_penalty",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.active_slice_support_with_frozen_inactive_penalty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inactive_slice_support_of_zero_subgradient",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.inactive_slice_support_of_zero_subgradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pair_support_of_active_slice_subgradient_and_inactive_zero_subgradient",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.pair_support_of_active_slice_subgradient_and_inactive_zero_subgradient",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "bf6d06f1641b9cc533301a46e7d0eb1370d9096918feffd0809432604a2826bf",
+  "source_target_sha256": "6ad8c8df032dc3a8734b3db1a6af9d3e298afda436fd2c2150be7fd51b16e6b4"
+}

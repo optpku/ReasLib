@@ -1,0 +1,39 @@
+{
+  "item_key": "F-3b55b0769c809c53295d28f2",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_59.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "moreau_envelope_l1_sum_eq_sum_coordinate_moreau",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.moreau_envelope_l1_sum_eq_sum_coordinate_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_l1_sum_eq_sum_huber",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.moreau_envelope_l1_sum_eq_sum_huber",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_l1_sum_toReal_eq_sum_huber",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.moreau_envelope_l1_sum_toReal_eq_sum_huber",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d5cbbe273f088aa74ad618cedbd710a363144ba14b7b554b5c555df692cb22ce",
+  "source_target_sha256": "fd8c74a056fdea097f1a74ddb6c8240614e94167eff72093642b1706b696d5c5"
+}

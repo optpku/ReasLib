@@ -1,0 +1,43 @@
+{
+  "item_key": "F-48072d0ab416df279c4961f0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_randomized_generalized_block_conditional_gradient_trajectory_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory_argmin",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_randomized_generalized_block_conditional_gradient_trajectory_argmin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory_step",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_randomized_generalized_block_conditional_gradient_trajectory_step",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2143a047e250d8fe52c6e5581fa2615765f37873be346c5d1cf9241900de6fb5",
+  "source_target_sha256": "48eaafa6137a10d15218ffe2e0d4c7725e3eb774c9b6359b582abef6c039ccb9"
+}

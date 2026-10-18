@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+  "source_sha256": "7fb82dd87e000e45e3f0914062354fc54a3bf06e4398ba1e8c35e67886c5e04c",
+  "units": [
+    {
+      "item_key": "C-72c6c5224f3d9d91b33ada23",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_adjoint_apply",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "theorem dual_block_duplication_adjoint_apply\n    {p : ℕ} (y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :\n    (dual_block_duplication E p).adjoint y =\n      ∑ i : Fin p, y i",
+      "natural_language_context": "Proposition 12.7 (2): the Hilbert adjoint of the diagonal duplication operator sends\n`y = (y₁, ..., y_p)` to the block sum `∑ i, y_i`.",
+      "source_sha256": "7fb82dd87e000e45e3f0914062354fc54a3bf06e4398ba1e8c35e67886c5e04c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-b2c0f912ca4172f79918476a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_linear_adjoint_apply",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "theorem dual_block_duplication_linear_adjoint_apply\n    {p : ℕ} (y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :\n    ((dual_block_duplication E p).toLinearMap).adjoint y =\n      ∑ i : Fin p, y i",
+      "natural_language_context": "Companion bridge for Proposition 12.7 (2): the Hilbert adjoint formula for the diagonal\nduplication operator, restated for the `LinearMap.adjoint` of the underlying linear map.",
+      "source_sha256": "7fb82dd87e000e45e3f0914062354fc54a3bf06e4398ba1e8c35e67886c5e04c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-88c4f80bc3e86e39a92fad30",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "prox_block_separable_regularizer_eq_singleton_iff_coordinatewise",
+      "kind": "theorem",
+      "line": 96,
+      "original_header": "theorem prox_block_separable_regularizer_eq_singleton_iff_coordinatewise\n    {p : ℕ} (g : E → EReal) (hg_proper : IsProperExtendedRealFunction g)\n    (v y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :\n    prox[PiLp.separableSum (fun _ : Fin p ↦ g)] v = {y} ↔\n      ∀ i : Fin p, prox[g] (v i) = {y i}",
+      "natural_language_context": "Proposition 12.7 (3): for the block-separable regularizer\n`(y₁, ..., y_p) ↦ ∑ i, g (y_i)`, the Chapter 6 proximal mapping on the Hilbert product is the\ntuple of the coordinate proximal points exactly when each coordinate proximal set is the singleton\n`{y_i}`.",
+      "source_sha256": "7fb82dd87e000e45e3f0914062354fc54a3bf06e4398ba1e8c35e67886c5e04c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    },
+    {
+      "item_key": "C-bd9fe87380fe5862e60c2fcb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_7.lean",
+      "chapter": "Chap12",
+      "source_name": "prox_block_separable_regularizer_eq_coordinatewise",
+      "kind": "theorem",
+      "line": 107,
+      "original_header": "theorem prox_block_separable_regularizer_eq_coordinatewise\n    {p : ℕ} (g : E → EReal) (hg_proper : IsProperExtendedRealFunction g)\n    (v : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :\n    prox[PiLp.separableSum (fun _ : Fin p ↦ g)] v =\n      {y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E) | ∀ i : Fin p, y i ∈ prox[g] (v i)}",
+      "natural_language_context": "Helper for Proposition 12.7: the proximal set of the constant block-separable regularizer is\nthe product of the coordinate proximal sets.",
+      "source_sha256": "7fb82dd87e000e45e3f0914062354fc54a3bf06e4398ba1e8c35e67886c5e04c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8"
+      ]
+    }
+  ]
+}

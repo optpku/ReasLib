@@ -1,0 +1,45 @@
+{
+  "item_key": "F-2f2deaca4f818e9f275d6246",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_domain_nonempty_of_proper_convex",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.subdifferential_domain_nonempty_of_proper_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.exists_subdifferentiable_point_in_effective_domain_of_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_subdifferentiable_point_in_effective_domain_of_proper_convex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.exists_subdifferentiable_point_in_effective_domain_of_proper_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "519fb93a6796d97c72eee82f332286a96e8a11d14974220b3d66219e154784bd",
+  "source_target_sha256": "bcb1b9dd996e15190f67e8fe1f3db8b21fd19dfab02ce7d3830ed57e0b692727"
+}

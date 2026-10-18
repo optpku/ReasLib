@@ -1,0 +1,126 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+  "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+  "units": [
+    {
+      "item_key": "C-87cdab318d008c133432b6f4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "lineMapDerivAtZero_eq_innerGradient",
+      "kind": "lemma",
+      "line": 23,
+      "original_header": "lemma lineMapDerivAtZero_eq_innerGradient\n    (ω : E → ℝ) {x y : E} (hy_diff : DifferentiableAt ℝ ω y) :\n    HasDerivAt (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))\n      (inner ℝ (∇ ω y) (x - y)) 0",
+      "natural_language_context": "Helper for Text 9.1: differentiating `ω` along the segment from `y` to `x` at `0` recovers the\ngradient pairing `⟪∇ ω y, x - y⟫`.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    },
+    {
+      "item_key": "C-3cf98d02ddd44969b7c1684e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "strictConvexOnSegmentLineMap",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "lemma strictConvexOnSegmentLineMap\n    (ω : E → ℝ) (D : Set E) (hω : StrictConvexOn ℝ D ω) {x y : E}\n    (hx : x ∈ D) (hy : y ∈ D) (hxy : x ≠ y) :\n    StrictConvexOn ℝ (Set.Icc (0 : ℝ) 1) (fun t : ℝ ↦ ω (AffineMap.lineMap y x t))",
+      "natural_language_context": "Helper for Text 9.1: a strictly convex function stays strictly convex when restricted to the\naffine segment joining two distinct points of its domain.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    },
+    {
+      "item_key": "C-2ada5ef4357ff02c6e7e4547",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_pos_of_ne_of_strictConvexOn",
+      "kind": "lemma",
+      "line": 68,
+      "original_header": "lemma bregmanDistance_pos_of_ne_of_strictConvexOn\n    (ω : E → ℝ) (D : Set E) (hω : StrictConvexOn ℝ D ω) {x y : E}\n    (hx : x ∈ D) (hy : y ∈ D) (hy_diff : DifferentiableAt ℝ ω y) (hxy : x ≠ y) :\n    0 < B[ω] x y",
+      "natural_language_context": "Helper for Text 9.1: strict convexity makes the Bregman distance strictly positive away from\nthe diagonal.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    },
+    {
+      "item_key": "C-a587ba740c031749dadb3322",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_nonneg_of_convexOn",
+      "kind": "theorem",
+      "line": 96,
+      "original_header": "theorem bregmanDistance_nonneg_of_convexOn\n    (ω : E → ℝ) (D : Set E) (hω : ConvexOn ℝ D ω) {x y : E}\n    (hx : x ∈ D) (hy : y ∈ D) (hy_diff : DifferentiableAt ℝ ω y) :\n    0 ≤ B[ω] x y",
+      "natural_language_context": "If `ω` is convex on `D` and differentiable at `y ∈ D`, then the associated Bregman distance\nfrom `x ∈ D` to `y` is nonnegative.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    },
+    {
+      "item_key": "C-8125253bbf42bb47f7b4b8c3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_eq_zero_iff_eq_of_strictConvexOn",
+      "kind": "theorem",
+      "line": 132,
+      "original_header": "theorem bregmanDistance_eq_zero_iff_eq_of_strictConvexOn\n    (ω : E → ℝ) (D : Set E) (hω : StrictConvexOn ℝ D ω) {x y : E}\n    (hx : x ∈ D) (hy : y ∈ D) (hy_diff : DifferentiableAt ℝ ω y) :\n    B[ω] x y = 0 ↔ x = y",
+      "natural_language_context": "If `ω` is strictly convex on `D` and differentiable at `y ∈ D`, then the associated Bregman\ndistance from `x ∈ D` to `y` vanishes exactly on the diagonal.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    },
+    {
+      "item_key": "C-b6cc5b50af8a0793a7dc8874",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_1.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_nonneg_and_eq_zero_iff",
+      "kind": "theorem",
+      "line": 150,
+      "original_header": "theorem bregmanDistance_nonneg_and_eq_zero_iff\n    (ω : E → ℝ) (D : Set E) (hω : StrictConvexOn ℝ D ω) {x y : E}\n    (hx : x ∈ D) (hy : y ∈ D) (hy_diff : DifferentiableAt ℝ ω y) :\n    0 ≤ B[ω] x y ∧ (B[ω] x y = 0 ↔ x = y)",
+      "natural_language_context": "Text 9.1, specialized at a fixed pair `(x, y)`: if `ω` is strictly convex on `D` and\ndifferentiable at `y ∈ D`, then the associated Bregman distance from `x` to `y` is nonnegative,\nand it vanishes exactly on the diagonal.",
+      "source_sha256": "a5aa3ce18dc20dc3ca0473d877d8c73c85f0a61153840b2c8bf1d24f90f36cb7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "Mathlib.Analysis.Convex.Deriv"
+      ]
+    }
+  ]
+}

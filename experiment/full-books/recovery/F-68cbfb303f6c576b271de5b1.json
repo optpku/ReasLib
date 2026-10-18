@@ -1,0 +1,111 @@
+{
+  "item_key": "F-68cbfb303f6c576b271de5b1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_14.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "negative_entropy_on_stdSimplex_toReal_of_mem",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.negative_entropy_on_stdSimplex_toReal_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_mul_log_sub_half_sq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.convexOn_mul_log_sub_half_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_square_defect_eq",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.weighted_square_defect_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordEntropyGap_ge_weightedSquareDefect",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.coordEntropyGap_ge_weightedSquareDefect",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropyJensenGap_ge_l2Square",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.entropyJensenGap_ge_l2Square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "simplexCoords_eq_zero_of_add_eq_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.simplexCoords_eq_zero_of_add_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segmentSupportSum_eq_one",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.segmentSupportSum_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segmentCoordinate_pos_of_mem_support",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.segmentCoordinate_pos_of_mem_support",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weightedL1Square_le_segmentReciprocalForm",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.weightedL1Square_le_segmentReciprocalForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segmentEntropySum_eq_fullEntropySum",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.segmentEntropySum_eq_fullEntropySum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "segmentCoordMulLog_hasDerivWithinAt2",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.segmentCoordMulLog_hasDerivWithinAt2",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropySliceConvexOn_activeSupport",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.entropySliceConvexOn_activeSupport",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropyJensenGap_ge_l1Square",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.entropyJensenGap_ge_l1Square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_on_stdSimplex_is_one_strongly_convex_l1",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.negative_entropy_on_stdSimplex_is_one_strongly_convex_l1",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_on_stdSimplex_is_one_strongly_convex_l2",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.negative_entropy_on_stdSimplex_is_one_strongly_convex_l2",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "88b8020a4934afc89442900bdee9dc0bc5bdf391da6be85f80c01c8ad95c1b3e",
+  "source_target_sha256": "5211687b978bae2005a11936ad550d44d8847cc09c8c7350f6226acaca433ed6"
+}

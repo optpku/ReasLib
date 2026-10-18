@@ -1,0 +1,45 @@
+{
+  "item_key": "F-aec44f9e1aba231d72717704",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Definition_15_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "basis_pursuit_problem",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.basis_pursuit_problem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "basis_pursuit_problem_of_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.basis_pursuit_problem_of_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "basis_pursuit_problem_of_ne",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.basis_pursuit_problem_of_ne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "basis_pursuit_problem_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.basis_pursuit_problem_apply",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "27088736d3f6b4618915c1df50a02ee31bc3629fb0f8a19e48d38ca28c2eae9e",
+  "source_target_sha256": "44be9d094173af00b07317d8bfb79cb0f3f1f395f34cac22e8c9e3c2daba6a62"
+}

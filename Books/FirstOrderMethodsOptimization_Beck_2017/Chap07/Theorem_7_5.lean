@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_33
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
@@ -6,6 +5,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4
+import Mathlib.Data.List.GetD
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -370,16 +370,18 @@ lemma toDualMap_apply_eq_trace_transpose_mul (X Y : 𝕄) :
 
 /-- Helper for Theorem 7.5: the rectangular diagonal singular-value matrix from Theorem 7.4 is
 the local rectangular diagonal profile applied to `singular_value_function`. -/
-lemma singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function
+lemma singular_value_diagonal_matrix_eq
     (Y : 𝕄) :
     singular_value_diagonal_matrix Y = rectangularDiagonalProfile (singular_value_function Y) := by
   -- Both source-facing diagonal matrices are defined by the same entrywise formula.
   ext i j
   simp [singular_value_diagonal_matrix, rectangularDiagonalProfile]
 
+@[deprecated singular_value_diagonal_matrix_eq (since := "2026-10-19")] alias singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function := singular_value_diagonal_matrix_eq
+
 /-- Helper for Theorem 7.5: every real rectangular matrix admits an orthogonal diagonalization
 whose rectangular diagonal is exactly its singular-value vector. -/
-lemma exists_orthogonal_rectangular_diagonalization_with_singular_value_function
+lemma exists_orthogonal_rectangular_diagonalization
     (Y : 𝕄) :
     ∃ U : Matrix.orthogonalGroup (Fin m) ℝ,
       ∃ V : Matrix.orthogonalGroup (Fin n) ℝ,
@@ -398,11 +400,13 @@ lemma exists_orthogonal_rectangular_diagonalization_with_singular_value_function
           ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ) := hY
     _ = orthogonalRectangularDiagonalProfileMap U V (singular_value_function Y) := by
           rw [orthogonalRectangularDiagonalProfileMap_apply,
-            singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function]
+            singular_value_diagonal_matrix_eq]
+
+@[deprecated exists_orthogonal_rectangular_diagonalization (since := "2026-10-19")] alias exists_orthogonal_rectangular_diagonalization_with_singular_value_function := exists_orthogonal_rectangular_diagonalization
 
 /-- Helper for Theorem 7.5: orthogonal left/right factors do not change a nonnegative antitone
 rectangular diagonal singular-value profile. -/
-lemma singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_antitone
+lemma singular_value_function_orthogonalRectangularDiagonalProfileMap_eq
     (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : Fin (min m n) → ℝ) (hx_nonneg : ∀ i, 0 ≤ x i) (hx_antitone : Antitone x) :
     singular_value_function (orthogonalRectangularDiagonalProfileMap U V x) = x := by
@@ -514,10 +518,12 @@ lemma singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_anti
   -- Nonnegative numbers with the same square are equal.
   nlinarith
 
+@[deprecated singular_value_function_orthogonalRectangularDiagonalProfileMap_eq (since := "2026-10-19")] alias singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_antitone := singular_value_function_orthogonalRectangularDiagonalProfileMap_eq
+
 /-- Helper for Theorem 7.5: once `Y` is written in ordered singular-value coordinates, pairing it
 with another matrix sharing the same orthogonal factors reduces to the Euclidean dot product of
 the two diagonal profiles. -/
-lemma trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonneg_antitone
+lemma trace_profileMap_transpose_mul_eq_dotProduct
     (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ) (Y : 𝕄)
     (hY : Y = orthogonalRectangularDiagonalProfileMap U V (singular_value_function Y))
     (x : Fin (min m n) → ℝ) (hx_nonneg : ∀ i, 0 ≤ x i) (hx_antitone : Antitone x) :
@@ -545,14 +551,14 @@ lemma trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonn
         rectangularDiagonalProfile x := by
     -- Rewrite the imported singular-value diagonal through the already identified profile `x`.
     simpa [hxσ] using
-      singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function
+      singular_value_diagonal_matrix_eq
         (rectangularDiagonalProfile x)
   have hDY :
       singular_value_diagonal_matrix (rectangularDiagonalProfile (singular_value_function Y)) =
         rectangularDiagonalProfile (singular_value_function Y) := by
     -- The same identification applies to the diagonal model of `σ(Y)`.
     simpa [hσYdiag] using
-      singular_value_diagonal_matrix_eq_rectangularDiagonal_singular_value_function
+      singular_value_diagonal_matrix_eq
         (rectangularDiagonalProfile (singular_value_function Y))
   have hdiag :
       Matrix.trace
@@ -651,6 +657,8 @@ lemma trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonn
           simp [hV, Matrix.mul_assoc]
     _ = dotProduct x (singular_value_function Y) := hdiag
 
+@[deprecated trace_profileMap_transpose_mul_eq_dotProduct (since := "2026-10-19")] alias trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonneg_antitone := trace_profileMap_transpose_mul_eq_dotProduct
+
 /- Theorem 7.5 is `source-facing` in the rectangular spectral-function API. The relevant owner
 declarations are Chapter 4's `conjugate_function`, Chapter 7's `singular_value_function`, and
 Chapter 7's `Function.IsAbsolutelyPermutationSymmetric`. The theorem itself is the matrix analogue
@@ -708,7 +716,7 @@ theorem matrix_spectral_conjugate_formula
   · refine sSup_le ?_
     rintro z ⟨x, rfl⟩
     obtain ⟨U, V, hY⟩ :=
-      exists_orthogonal_rectangular_diagonalization_with_singular_value_function Y
+      exists_orthogonal_rectangular_diagonalization Y
     let xCanon : Fin (min m n) → ℝ :=
       Function.descendingRearrangement (fun i ↦ |x i|)
     let Z : 𝕄 := orthogonalRectangularDiagonalProfileMap U V xCanon
@@ -772,13 +780,13 @@ theorem matrix_spectral_conjugate_formula
         Matrix.trace (Zᵀ * Y) = dotProduct xCanon (singular_value_function Y) := by
       -- Pair the canonical witness matrix with the ordered singular-value decomposition of `Y`.
       simpa [Z] using
-        trace_orthogonalRectangularDiagonalMap_transpose_mul_eq_dotProduct_of_nonneg_antitone
+        trace_profileMap_transpose_mul_eq_dotProduct
           U V Y hY xCanon hxCanon_nonneg hxCanon_antitone
     have hspec :
         singular_value_function Z = xCanon := by
       -- The witness matrix has singular-value profile exactly `|x|↓`.
       simpa [Z] using
-        singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_antitone
+        singular_value_function_orthogonalRectangularDiagonalProfileMap_eq
           U V xCanon hxCanon_nonneg hxCanon_antitone
     have hpair :
         ((((dotProductEquiv ℝ (Fin (min m n)) (singular_value_function Y)) xCanon : ℝ) : EReal)) =

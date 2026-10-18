@@ -1,0 +1,27 @@
+{
+  "item_key": "F-5c9c17fc66faf29c2ea66b7f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "relativeInterior_effective_domain_subset_subdifferential_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.relativeInterior_effective_domain_subset_subdifferential_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4a60541bc763b08431bde9d1fc943ec22c1b08cf0b547258fd199ec92b0939a5",
+  "source_target_sha256": "ab020b39ba67ae585ae87d9da084a59ee55f7d95ebf7046b8752910cae51caa6"
+}

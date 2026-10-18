@@ -1,0 +1,126 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+  "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+  "units": [
+    {
+      "item_key": "C-976a03a0167ed45a3101ab1e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_F_term",
+      "kind": "def",
+      "line": 34,
+      "original_header": "def dual_based_proximal_gradient_dual_F_term\n    (f : E → EReal) (A : E →ₗ[ℝ] Y) : Module.Dual ℝ Y → EReal",
+      "natural_language_context": "The textbook term `F(y) = f*(Aᵀ y)` in the dual-based proximal gradient dual model, expressed\nthrough the canonical pullback `A.dualMap` on the algebraic dual.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a60a30db162588831e496bbc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_F_term_apply",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_dual_F_term_apply\n    (f : E → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_dual_F_term f A y =\n      conjugate_function f (A.dualMap y)",
+      "natural_language_context": "Evaluating the textbook `F`-term gives `f*(Aᵀ y)` via `conjugate_function`.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a691627786c5fc1d33d661a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_G_term",
+      "kind": "def",
+      "line": 48,
+      "original_header": "def dual_based_proximal_gradient_dual_G_term\n    (g : Y → EReal) : Module.Dual ℝ Y → EReal",
+      "natural_language_context": "The textbook term `G(y) = g*(-y)` in the dual-based proximal gradient dual model.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7b149587ad3024f615caa66d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_G_term_apply",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_dual_G_term_apply\n    (g : Y → EReal) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_dual_G_term g y =\n      conjugate_function g (-y)",
+      "natural_language_context": "Evaluating the textbook `G`-term gives `g*(-y)` via `conjugate_function`.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b479e4da8364db73c727a84c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective",
+      "kind": "theorem",
+      "line": 70,
+      "original_header": "theorem dual_based_proximal_gradient_dual_terms_sum_eq_neg_lagrange_dual_objective\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)\n    (hF : dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)\n    (hG : dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :\n    composite_model_objective\n        (dual_based_proximal_gradient_dual_F_term f A)\n        (dual_based_proximal_gradient_dual_G_term g) y =\n      -dual_based_proximal_gradient_lagrange_dual_objective f g A y",
+      "natural_language_context": "When the two split summands avoid `⊥`, their canonical Chapter 10 sum agrees pointwise with\nthe bridge/view `-q(y)`.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5144400bd4b6ef188c0b95f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_5.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_problem_value",
+      "kind": "theorem",
+      "line": 97,
+      "original_header": "theorem dual_based_proximal_gradient_dual_terms_infimum_eq_neg_lagrange_dual_problem_value\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y)\n    (hF : ∀ y, dual_based_proximal_gradient_dual_F_term f A y ≠ ⊥)\n    (hG : ∀ y, dual_based_proximal_gradient_dual_G_term g y ≠ ⊥) :\n    sInf\n        (Set.range\n          (composite_model_objective\n            (dual_based_proximal_gradient_dual_F_term f A)\n            (dual_based_proximal_gradient_dual_G_term g))) =\n      -dual_based_proximal_gradient_lagrange_dual_problem_value f g A",
+      "natural_language_context": "If the split summands are never `⊥`, the infimum of the dual minimization objective is the\nnegation of the canonical dual maximization value from Definition 12.4.",
+      "source_sha256": "f70c28f51bd7af2c94626019a1dd3515232873e080db84a5e0699ee0d807de08",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Module.LinearMap.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.EReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8
 

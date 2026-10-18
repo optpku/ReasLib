@@ -1,0 +1,246 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+  "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+  "units": [
+    {
+      "item_key": "C-d4664569ebc87a416ab22ae1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def log_sum_exp_function : E → EReal",
+      "natural_language_context": "The log-sum-exp function `x ↦ log (∑ j, exp (x_j))` on `ℝ^n`, regarded as an\n`EReal`-valued function so that its Fenchel conjugate is expressed by `conjugate_function`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-f9b28438ef9730261cffe653",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function_apply",
+      "kind": "theorem",
+      "line": 32,
+      "original_header": "@[simp] theorem log_sum_exp_function_apply (x : E) :\n    log_sum_exp_function x = ((Real.log (∑ j : Fin n, Real.exp (x j)) : ℝ) : EReal)",
+      "natural_language_context": "Evaluating `log_sum_exp_function` at `x` gives `log (∑ j, exp (x_j))`, viewed in `EReal`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-e0d8753efba3bbde12d8965b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeEntropyOnStdSimplex_isProper",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "private theorem negativeEntropyOnStdSimplex_isProper :\n    IsProperExtendedRealFunction (negative_entropy_on_stdSimplex n)",
+      "natural_language_context": "Helper for Proposition 4.17: `negative_entropy_on_stdSimplex n` is proper because it never\ntakes the value `⊥` and is finite at the softmax point of the zero vector.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-bcd268eb6539ec9ab2498501",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "logSumExpObjective_le_negativeEntropy_of_memStdSimplex",
+      "kind": "theorem",
+      "line": 60,
+      "original_header": "private theorem logSumExpObjective_le_negativeEntropy_of_memStdSimplex\n    {y x : E} (hy : y ∈ stdSimplex ℝ (Fin n)) :\n    (((dotProductEquiv ℝ (Fin n) y x : ℝ) : EReal) - log_sum_exp_function x) ≤\n      ((∑ i, y i * Real.log (y i) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.17: on simplex points, every affine-minus-log-sum-exp value is\nbounded above by the entropy sum `∑ i, y i * log (y i)`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-eee20571b2b9e4ecefe172bc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "logSumExpOnConstVector",
+      "kind": "theorem",
+      "line": 88,
+      "original_header": "private theorem logSumExpOnConstVector (c : ℝ) :\n    log_sum_exp_function (fun _ : Fin n ↦ c) = ((c + Real.log (n : ℝ) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.17: a constant vector `x_i = c` has log-sum-exp value\n`c + log n`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-add3d0f23dea74cb3728a6dc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "constantVectorObjective_value",
+      "kind": "theorem",
+      "line": 102,
+      "original_header": "private theorem constantVectorObjective_value\n    (y : E) (c : ℝ) :\n    (((dotProductEquiv ℝ (Fin n) y) (fun _ : Fin n ↦ c) : ℝ) : EReal) -\n        log_sum_exp_function (fun _ : Fin n ↦ c) =\n      (((c * (∑ i, y i - 1) - Real.log (n : ℝ) : ℝ)) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.17: the conjugate objective on a constant vector reduces to the\nlinear slope `c * (∑ i, y i - 1)` minus the offset `log n`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-136a61107aff6d60596e7a21",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "existsLogSumExpWitness_gt_of_ltEntropy_onStdSimplex",
+      "kind": "theorem",
+      "line": 131,
+      "original_header": "private theorem existsLogSumExpWitness_gt_of_ltEntropy_onStdSimplex\n    {y : E} (hy : y ∈ stdSimplex ℝ (Fin n)) {r : ℝ}\n    (hr : r < ∑ i, y i * Real.log (y i)) :\n    ∃ x : E, (r : EReal) < (((dotProductEquiv ℝ (Fin n) y x : ℝ) : EReal) - log_sum_exp_function x)",
+      "natural_language_context": "Helper for Proposition 4.17: every strict lower real bound below the entropy value on the\nsimplex is exceeded by an explicit logarithmic witness.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-c2f3fc5dc5e844fd370f1bbd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "logSumExpConjugate_eq_top_of_notMemStdSimplex",
+      "kind": "theorem",
+      "line": 211,
+      "original_header": "private theorem logSumExpConjugate_eq_top_of_notMemStdSimplex\n    {y : E} (hy : y ∉ stdSimplex ℝ (Fin n)) :\n    conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) = ⊤",
+      "natural_language_context": "Helper for Proposition 4.17: outside the simplex, the defining supremum for the conjugate of\n`log_sum_exp_function` is unbounded above, so the conjugate value is `⊤`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-48ff23bf18f76cdfd72d139d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function_conjugate",
+      "kind": "theorem",
+      "line": 355,
+      "original_header": "theorem log_sum_exp_function_conjugate :\n    (fun y : E ↦ conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y)) =\n      negative_entropy_on_stdSimplex n",
+      "natural_language_context": "Proposition 4.17: the Fenchel conjugate of the log-sum-exp function on `ℝ^n`, evaluated via\nthe Euclidean pairing `dotProductEquiv`, is the simplex-constrained negative entropy\n`negative_entropy_on_stdSimplex n`. Equivalently, this is the entropy expression\n`∑ i, y_i log y_i` on the standard simplex `Δ_n = stdSimplex ℝ (Fin n)` and `∞` outside the\nsimplex.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-69d6b2744791355e6f3b6b8d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function_conjugate_eq",
+      "kind": "theorem",
+      "line": 379,
+      "original_header": "theorem log_sum_exp_function_conjugate_eq (y : E) :\n    conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) =\n      negative_entropy_on_stdSimplex n y",
+      "natural_language_context": "Pointwise form of Proposition 4.17.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-cbd8dcca18069a4cc3ee1778",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function_conjugate_of_mem",
+      "kind": "theorem",
+      "line": 386,
+      "original_header": "@[simp] theorem log_sum_exp_function_conjugate_of_mem\n    {y : E} (hy : y ∈ stdSimplex ℝ (Fin n)) :\n    conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) =\n      ((∑ i, y i * Real.log (y i) : ℝ) : EReal)",
+      "natural_language_context": "On `stdSimplex ℝ (Fin n)`, the conjugate of `log_sum_exp_function` is the entropy sum\n`∑ i, y i * log (y i)`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    },
+    {
+      "item_key": "C-b6410e0f548caf1274eb0347",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_17.lean",
+      "chapter": "Chap04",
+      "source_name": "log_sum_exp_function_conjugate_of_not_mem",
+      "kind": "theorem",
+      "line": 394,
+      "original_header": "@[simp] theorem log_sum_exp_function_conjugate_of_not_mem\n    {y : E} (hy : y ∉ stdSimplex ℝ (Fin n)) :\n    conjugate_function log_sum_exp_function (dotProductEquiv ℝ (Fin n) y) = ⊤",
+      "natural_language_context": "Outside `stdSimplex ℝ (Fin n)`, the conjugate of `log_sum_exp_function` is `∞`.",
+      "source_sha256": "a3a656612e05d19bdfd0330fe4d2bc65af4782e87ee290302cfe644de97ab23f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_2"
+      ]
+    }
+  ]
+}

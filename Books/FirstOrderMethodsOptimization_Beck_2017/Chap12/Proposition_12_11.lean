@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_10
 
@@ -294,10 +299,11 @@ theorem one_dimensional_total_variation_even_edge_penalty_eq_head_pair_add_tail
   rw [hhead, htail]
   simp [mul_add]
 
+namespace OneDimTVEvenEdge
 /-- Helper for Proposition 12.11: on `ℝ^(n+2)`, the explicit even-edge proximal point is the
 pairwise proximal point on the first two coordinates followed by the even-edge proximal point on
 the double tail. -/
-theorem one_dimensional_total_variation_even_edge_prox_point_eq_cons_pair_prox_point
+theorem prox_point_eq_cons_pair_prox_point
     (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 2))) :
     one_dimensional_total_variation_even_edge_prox_point lam x =
       toLp 2
@@ -485,6 +491,7 @@ theorem one_dimensional_total_variation_even_edge_prox_point_eq_cons_pair_prox_p
         simpa [one_dimensional_total_variation_even_edge_prox_point_eq, Finset.sum_apply,
           Fin.tail, add_assoc, Pi.single_apply] using htail_coord
       simpa [Finset.sum_apply, add_assoc] using hcoord
+end OneDimTVEvenEdge
 
 /-- Helper for Proposition 12.11: the explicit proximal point is the canonical `prepend_pair`
 reassembly of the head-pair proximal point and the recursive tail proximal point. -/
@@ -497,7 +504,7 @@ theorem one_dimensional_total_variation_even_edge_prox_point_eq_prepend_pair
           (toLp 2 (Fin.tail (Fin.tail x)))) := by
   -- Repackage the coordinatewise `Fin.cons` description through the canonical builder.
   simpa [prepend_pair] using
-    (one_dimensional_total_variation_even_edge_prox_point_eq_cons_pair_prox_point lam x)
+    (OneDimTVEvenEdge.prox_point_eq_cons_pair_prox_point lam x)
 
 /-- Helper for Proposition 12.11: in `ℝ^(n+2)`, the squared Euclidean distance splits into the
 two head-coordinate contributions and the squared norm of the double-tail difference. -/
@@ -576,9 +583,10 @@ theorem one_dimensional_total_variation_even_edge_proximal_objective_split
   rw [hnorm]
   simp [add_assoc, add_left_comm, add_comm]
 
+namespace OneDimTVEvenEdge
 /-- Helper for Proposition 12.11: specializing the objective split to a rebuilt vector records
 the source decomposition into a head pair problem and a recursive tail problem. -/
-theorem one_dimensional_total_variation_even_edge_proximal_objective_prepend_pair
+theorem proximal_objective_prepend_pair
     (lam : PosReal) (x : EuclideanSpace ℝ (Fin (n + 2)))
     (p : EuclideanSpace ℝ (Fin 2)) (w : EuclideanSpace ℝ (Fin n)) :
     proximal_objective (@one_dimensional_total_variation_even_edge_penalty (n + 2) lam) x
@@ -592,6 +600,7 @@ theorem one_dimensional_total_variation_even_edge_proximal_objective_prepend_pai
     fin_cases i <;> simp
   rw [one_dimensional_total_variation_even_edge_proximal_objective_split]
   simp [hp]
+end OneDimTVEvenEdge
 
 /-- Helper for Proposition 12.11: the pair proximal objective is always finite, so it can be
 cancelled as a real summand in `EReal` inequalities. -/
@@ -616,9 +625,10 @@ theorem one_dimensional_total_variation_even_edge_proximal_objective_eq_coe
   simp [proximal_objective_apply, one_dimensional_total_variation_even_edge_penalty_apply,
     EReal.coe_add]
 
+namespace OneDimTVEvenEdge
 /-- Helper for Proposition 12.11: on `ℝ^(n+2)`, proximal membership factorizes into the head pair
 problem and the recursive double-tail problem. -/
-theorem mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair_double_tail
+theorem mem_prox_iff_head_pair_double_tail
     (lam : PosReal) (x u : EuclideanSpace ℝ (Fin (n + 2))) :
     u ∈ prox[@one_dimensional_total_variation_even_edge_penalty (n + 2) lam] x ↔
       toLp 2 ![u 0, u 1] ∈ prox[pair_difference_penalty (lam : ℝ)] (toLp 2 ![x 0, x 1]) ∧
@@ -648,7 +658,7 @@ theorem mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair
                 (@one_dimensional_total_variation_even_edge_penalty (n) lam)
                 (toLp 2 (Fin.tail (Fin.tail x))) w := by
         simpa [v] using
-          (@one_dimensional_total_variation_even_edge_proximal_objective_prepend_pair
+          (@proximal_objective_prepend_pair
             (n) lam x (toLp 2 ![u 0, u 1]) w)
       rw [hu_split, hv_split] at huv
       obtain ⟨r, hr⟩ :=
@@ -675,7 +685,7 @@ theorem mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair
                 (@one_dimensional_total_variation_even_edge_penalty (n) lam)
                 (toLp 2 (Fin.tail (Fin.tail x))) (toLp 2 (Fin.tail (Fin.tail u))) := by
         simpa [v] using
-          (@one_dimensional_total_variation_even_edge_proximal_objective_prepend_pair
+          (@proximal_objective_prepend_pair
             (n) lam x p (toLp 2 (Fin.tail (Fin.tail u))))
       rw [hu_split, hv_split] at huv
       obtain ⟨r, hr⟩ :=
@@ -698,6 +708,7 @@ theorem mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair
     have hhead_le := hhead_min (toLp 2 ![v 0, v 1])
     have htail_le := htail_min (toLp 2 (Fin.tail (Fin.tail v)))
     exact add_le_add hhead_le htail_le
+end OneDimTVEvenEdge
 
 -- Proof sketch: use the separability of `one_dimensional_total_variation_even_edge_penalty lam`
 -- across the
@@ -751,7 +762,7 @@ theorem prox_one_dimensional_total_variation_even_edge_penalty_eq_singleton
                 prox[@one_dimensional_total_variation_even_edge_penalty (n) lam]
                   (toLp 2 (Fin.tail (Fin.tail x))) := by
           exact
-            (@mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair_double_tail
+            (@OneDimTVEvenEdge.mem_prox_iff_head_pair_double_tail
               (n) lam x u).1 hu
         rcases hu_factor with ⟨hhead_min, htail_min⟩
         have hhead_eq :
@@ -781,7 +792,7 @@ theorem prox_one_dimensional_total_variation_even_edge_penalty_eq_singleton
         rw [Set.mem_singleton_iff] at hu
         subst hu
         apply
-          (@mem_prox_one_dimensional_total_variation_even_edge_penalty_iff_head_pair_double_tail
+          (@OneDimTVEvenEdge.mem_prox_iff_head_pair_double_tail
             (n) lam x
             (@one_dimensional_total_variation_even_edge_prox_point (n + 2) lam x)).2
         have hhead_min :

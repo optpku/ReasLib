@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Hull
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Matrix.Mul
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2

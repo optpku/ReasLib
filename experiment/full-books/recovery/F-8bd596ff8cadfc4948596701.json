@@ -1,0 +1,105 @@
+{
+  "item_key": "F-8bd596ff8cadfc4948596701",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Definition_13_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "conditional_gradient_predefined_diminishing_stepsize",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.conditional_gradient_predefined_diminishing_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conditional_gradient_predefined_diminishing_stepsize_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conditional_gradient_predefined_diminishing_stepsize_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.conditional_gradient_adaptive_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize_eq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.conditional_gradient_adaptive_stepsize_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize_eq_one_of_eq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.conditional_gradient_adaptive_stepsize_eq_one_of_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize_eq_one_of_Lf_eq_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.conditional_gradient_adaptive_stepsize_eq_one_of_Lf_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize_of_ne",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.conditional_gradient_adaptive_stepsize_of_ne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_exact_line_search_stepsizes",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.conditional_gradient_exact_line_search_stepsizes",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_conditional_gradient_exact_line_search_stepsizes_iff",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.mem_conditional_gradient_exact_line_search_stepsizes_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "uses_generalized_conditional_gradient_predefined_stepsize_rule",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.uses_generalized_conditional_gradient_predefined_stepsize_rule",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uses_generalized_conditional_gradient_exact_line_search_rule",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.uses_generalized_conditional_gradient_exact_line_search_rule",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uses_generalized_conditional_gradient_adaptive_stepsize_rule",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.uses_generalized_conditional_gradient_adaptive_stepsize_rule",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uses_generalized_conditional_gradient_adaptive_or_exact_stepsize_rule",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.uses_generalized_conditional_gradient_adaptive_or_exact_stepsize_rule",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "uses_generalized_conditional_gradient_standard_stepsize_rule",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.uses_generalized_conditional_gradient_standard_stepsize_rule",
+      "method": "original_definition_rfl"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "177c3bdc4c915967fa20ab89b2b9deeba247a504f1211a2a9ba5932de472397e",
+  "source_target_sha256": "24a39e4b9b1617ea24190c5dcad996ff93cdb96be3035bdc96114823da4bbec3"
+}

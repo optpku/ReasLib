@@ -1,0 +1,45 @@
+{
+  "item_key": "F-18d8d96f11f4b1d5e04ad896",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "strongDualSubdifferential_nonempty_at_interior_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.strongDualSubdifferential_nonempty_at_interior_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_biUnion_nonempty_of_nonempty_subset_interior",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.subdifferential_biUnion_nonempty_of_nonempty_subset_interior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_biUnion_isBounded_of_isCompact_subset_interior",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.subdifferential_biUnion_isBounded_of_isCompact_subset_interior",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7d6f29b838a0ac720a1db957dc1b80e6a54f20443670ee312bcf4931a360d8a2",
+  "source_target_sha256": "2a1f026955a9de1b2dd2cfb07c13b09e1d2417b595fc9fe14119f0a746565747"
+}

@@ -1,0 +1,93 @@
+{
+  "item_key": "F-082ad0fa6438c0179607afa0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Remark_5_18.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "l1_norm_eq_one_of_mem_stdSimplex",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.l1_norm_eq_one_of_mem_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "l1_norm_sq_eq_one_of_mem_stdSimplex",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.l1_norm_sq_eq_one_of_mem_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_sub_alpha_l1Square_eq_sub_alpha_of_mem_stdSimplex",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.negative_entropy_sub_alpha_l1Square_eq_sub_alpha_of_mem_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_sub_alpha_l1Square_eqOn_sub_alpha_stdSimplex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.negative_entropy_sub_alpha_l1Square_eqOn_sub_alpha_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.negative_entropy_sub_alpha_l1Square_convexOn_stdSimplex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropyValue_singleVertex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.entropyValue_singleVertex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoVertexMidpoint_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.twoVertexMidpoint_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoVertexDifference_apply",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.twoVertexDifference_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropyValue_twoVertexMidpoint",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.entropyValue_twoVertexMidpoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "l1Norm_twoVertexDifference",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.l1Norm_twoVertexDifference",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_two_strongConvexOn_negative_entropy_sub_two_l1Square",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.not_two_strongConvexOn_negative_entropy_sub_two_l1Square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_forall_pos_strongConvexOn_negative_entropy_sub_alpha_l1Square",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.not_forall_pos_strongConvexOn_negative_entropy_sub_alpha_l1Square",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4ebb5ceee14bcd7107853e61c86f19bc5a66eb0fc0579c0ead67fdc1265dff69",
+  "source_target_sha256": "45d6ffe9719ef849499f7b42a3f9e058af1ea383dd167f41127650fd3d2ae582"
+}
