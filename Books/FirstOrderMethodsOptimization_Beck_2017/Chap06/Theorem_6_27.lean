@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Data.EReal.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Tactic.Linarith
+import Mathlib.Topology.MetricSpace.ProperSpace
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24
@@ -150,7 +156,7 @@ already lies in the coordinate hyperplane, then projecting `x` onto the intersec
 coordinate hyperplane agrees with projecting `x - μ • a` onto `C`. The coordinate predicates are
 pulled back along `ofLp`, so the owner `P[...]` is the Euclidean `L²` projection matching the
 textbook statement. -/
-theorem projection_mapping_coordinateHyperplane_inter_eq_shifted_projection_mapping
+theorem projection_mapping_coordinateHyperplane_inter_eq_shifted
     (a : X) (b : ℝ) (C : Set X) (x : E) (μ : ℝ)
     (hproj_nonempty : (P[((fun y : E ↦ y.ofLp) ⁻¹' C)] (x - μ • toLp 2 a)).Nonempty)
     (hμ : P[((fun y : E ↦ y.ofLp) ⁻¹' C)] (x - μ • toLp 2 a) ⊆
@@ -184,7 +190,7 @@ lemma preimage_box_nonempty_of_box_nonempty (l u : ι → EReal)
 `H_(a,b) ∩ Box[ℓ,u]`. If the shifted box projection set already satisfies the hyperplane equation,
 then the projection of `x` onto the pulled-back hyperplane-box intersection equals the projection
 of `x - μ a` onto the pulled-back box. -/
-theorem projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mapping
+theorem projection_mapping_hyperplane_inter_box_eq_shifted_box
     (a : X) (b : ℝ) (l u : ι → EReal) (x : E) (μ : ℝ)
     (hμ : P[((fun y : E ↦ y.ofLp) ⁻¹' Box[l,u])] (x - μ • toLp 2 a) ⊆
       ((fun y : E ↦ y.ofLp) ⁻¹' coordinateHyperplane a b)) :
@@ -211,7 +217,7 @@ theorem projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mappin
     -- The shifted box projection is nonempty, so the coordinate hyperplane transport theorem
     -- applies directly.
     exact
-      projection_mapping_coordinateHyperplane_inter_eq_shifted_projection_mapping
+      projection_mapping_coordinateHyperplane_inter_eq_shifted
         a b (Box[l,u]) x μ hproj_nonempty hμ
   · have hbox_empty : (Box[l,u] : Set X) = ∅ := Set.not_nonempty_iff_eq_empty.mp hbox
     -- If the box is empty, both the box and the hyperplane-box intersection have empty
@@ -220,3 +226,5 @@ theorem projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mappin
     simp [projection_mapping, hbox_empty]
 
 end
+
+notation "projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mapping" => projection_mapping_hyperplane_inter_box_eq_shifted_box

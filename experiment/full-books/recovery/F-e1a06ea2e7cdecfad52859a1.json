@@ -1,0 +1,30 @@
+{
+  "item_key": "F-e1a06ea2e7cdecfad52859a1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "SubgradientSelection",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "certificate": "recovered_1",
+      "method": "original_instance_reconstruction_with_evaluation_law"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "3f8b81f6098e3d8211b99aa1de20bfa2749e027b31faeceae7117daf7e5960c0",
+  "source_target_sha256": "54adc7dde1468c8a315a28dbd62101ac396ae91478a35360d23ecda09f03c983"
+}

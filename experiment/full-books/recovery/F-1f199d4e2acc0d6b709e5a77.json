@@ -1,0 +1,27 @@
+{
+  "item_key": "F-1f199d4e2acc0d6b709e5a77",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dualNorm_isGreatest_on_unit_sphere",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dualNorm_isGreatest_on_unit_sphere",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6e060525eec27a61d0929fb8f6c6e841510c0d79153f9e5bd38149698c73e50d",
+  "source_target_sha256": "532f558f14378bfe9d5715e720cd702a5006f8441bb46550c2644f0caf6ec2cf"
+}

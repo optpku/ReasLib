@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.LinearAlgebra.Dual.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -22,9 +23,9 @@ structure SubgradientSelection (f : E → EReal) (C : Set E) where
   toFun : C → Module.Dual ℝ E
   mem_subdifferential : ∀ x : C, toFun x ∈ subdifferential f x.1
 
-/-- A subgradient selection is canonically used as the underlying function `C → E*`. -/
-instance {f : E → EReal} {C : Set E} :
-    CoeFun (SubgradientSelection f C) (fun _ ↦ ↥C → Module.Dual ℝ E) where
-  coe s := s.toFun
+/-- A subgradient selection is evaluated at a feasible point by returning the chosen subgradient. -/
+def SubgradientSelection.eval {f : E → EReal} {C : Set E} (s : SubgradientSelection f C)
+    (x : C) : Module.Dual ℝ E :=
+  s.toFun x
 
 end

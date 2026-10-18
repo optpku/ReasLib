@@ -1,0 +1,27 @@
+{
+  "item_key": "F-a7879e28689f8df8089511d0",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "subdifferential_extended_indicator_eq_normal_cone",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.subdifferential_extended_indicator_eq_normal_cone",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d317bb76af8a73d9b4e8fae3b7ddd54db6046e4fecb2983af8c07d5fc73e2a87",
+  "source_target_sha256": "f135d8e2a57a5bc70451b465865179da88e8bd9572fb75ab47295b993780468e"
+}

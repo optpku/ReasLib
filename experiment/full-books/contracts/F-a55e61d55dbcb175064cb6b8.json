@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+  "source_sha256": "4a3593506246ab2835c141bf16f08acd00d55d84f8b28943996ca3ef51cfbde9",
+  "units": [
+    {
+      "item_key": "C-079d5a54aca19104b94b0406",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+      "chapter": "Chap03",
+      "source_name": "is_stationary_point",
+      "kind": "def",
+      "line": 32,
+      "original_header": "def is_stationary_point (f g : E → EReal) (x : E) : Prop",
+      "natural_language_context": "Definition 3.17: the stationarity condition for the composite objective `f + g` says that\n`f` is differentiable at `x` in the sense of Definition 3.10 and the continuous-dual vector\nrepresented by the negative gradient `-∇ f(x)` belongs to the owner subdifferential `∂ g(x)`. In\nthe textbook setting, `f` is proper, `g` is proper convex, and `dom(g) ⊆ interior (dom(f))`.",
+      "source_sha256": "4a3593506246ab2835c141bf16f08acd00d55d84f8b28943996ca3ef51cfbde9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-5f1fbff3df84ab0a0ec2e0d5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+      "chapter": "Chap03",
+      "source_name": "is_stationary_point_iff",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp] theorem is_stationary_point_iff {f g : E → EReal} {x : E} :\n    is_stationary_point f g x ↔\n      is_differentiable_at f x ∧\n        (-toDual ℝ E (∇ (fun y ↦ (f y).toReal) x) : Module.Dual ℝ E) ∈ subdifferential g x",
+      "natural_language_context": "Unfolding `is_stationary_point` gives the chapter differentiability condition for `f` at `x`\ntogether with membership of the negative gradient in the owner subdifferential of `g` at `x`.",
+      "source_sha256": "4a3593506246ab2835c141bf16f08acd00d55d84f8b28943996ca3ef51cfbde9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    }
+  ]
+}

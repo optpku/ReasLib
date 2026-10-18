@@ -18,7 +18,7 @@ Domain sampling in the relevant optimization owner layer:
 - `composite_model_objective` from Chapter 10 for the composite objective `f + g`;
 - the Chapter 10 bridge theorems
   `unconstrained_problem_solutions_constrained_problem_objective_eq` and
-  `unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq`.
+  `unconstrained_problem_solutions_composite_indicator_eq`.
 
 Primitive data are only `f`, `C`, and the indicator specialization `g = extendedIndicator C`.
 The Chapter 10 solution-set equalities are the owner-level statements; the `IsMinOn` lemmas below
@@ -31,7 +31,7 @@ bridge in Chapter 10. -/
 
 /- Definition 13.9: after specializing the nonsmooth term to `extendedIndicator C`, the composite
 model already has the canonical owner-level solution-set bridge in Chapter 10. -/
-#check unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+#check unconstrained_problem_solutions_composite_indicator_eq
 
 /-- If the feasible set meets the effective domain of `f`, then minimizing the constrained
 objective on `E` is exactly being a feasible minimizer of `f` on `C`. -/
@@ -51,7 +51,7 @@ theorem isMinOn_composite_model_objective_extendedIndicator_iff
     IsMinOn (composite_model_objective f (extendedIndicator C)) Set.univ x ↔
       x ∈ C ∧ IsMinOn f C x := by
   rw [← mem_unconstrained_problem_solutions_iff,
-    unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+    unconstrained_problem_solutions_composite_indicator_eq
       f C hC_dom h_ne_bot,
     mem_constrained_problem_solutions_iff]
 

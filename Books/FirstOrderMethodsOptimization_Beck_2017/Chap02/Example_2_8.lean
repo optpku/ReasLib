@@ -92,7 +92,7 @@ private theorem supportFunction_singleton_eq_eval (x₀ : κ → ℝ) :
 -- along this translation gives the stated affine shift formula.
 /-- Translating the homogeneous solution set by a particular solution `x₀` adds the evaluation
 `y ↦ y x₀` to the support function. -/
-theorem support_function_affine_linear_constraint_set_eq_eval_add_support_function_homogeneous
+theorem support_affine_linear_constraint_set_eq_eval_add_homogeneous
     (B : Matrix ι κ ℝ) (b : ι → ℝ) (x₀ : κ → ℝ)
     (hx₀ : x₀ ∈ affine_linear_constraint_set B b) :
     support_function (affine_linear_constraint_set B b) =
@@ -231,7 +231,7 @@ theorem polar_cone_homogeneous_linear_constraint_set_eq_transpose_range_dual
 /-- Example 2.8: if `x₀` satisfies `B x₀ = b`, then the support function of
 `C = {x | B x = b}` is the affine functional `y ↦ y x₀` plus the indicator of the dual-space
 realization of `Range(Bᵀ)`. -/
-theorem support_function_affine_linear_constraint_set_eq_eval_add_indicator_transpose_range_dual
+theorem support_affine_linear_constraint_set_eq_eval_add_indicator_dual
     (B : Matrix ι κ ℝ) (b : ι → ℝ) (x₀ : κ → ℝ)
     (hx₀ : x₀ ∈ affine_linear_constraint_set B b) :
     support_function (affine_linear_constraint_set B b) =
@@ -249,7 +249,7 @@ theorem support_function_affine_linear_constraint_set_eq_eval_add_indicator_tran
   calc
     support_function (affine_linear_constraint_set B b)
         = fun y ↦ (y x₀ : EReal) + support_function (homogeneous_linear_constraint_set B) y :=
-            support_function_affine_linear_constraint_set_eq_eval_add_support_function_homogeneous
+            support_affine_linear_constraint_set_eq_eval_add_homogeneous
               B b x₀ hx₀
     _ = fun y ↦ (y x₀ : EReal) + (δ_ (polar_cone (homogeneous_linear_constraint_set B))) y := by
           -- Replace the homogeneous support function by the cone indicator formula.

@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean",
+  "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+  "units": [
+    {
+      "item_key": "C-94545028160780802707ded4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean",
+      "chapter": "Chap13",
+      "source_name": "is_generalized_conditional_gradient_trajectory",
+      "kind": "class",
+      "line": 39,
+      "original_header": "class is_generalized_conditional_gradient_trajectory\n    (f : E → ℝ) (g : E → EReal) (x p : ℕ → E) (t : ℕ → Set.Icc (0 : ℝ) 1) : Prop where\n  /-- The initial iterate lies in `dom(g)`. -/\n  zero_mem_effective_domain : x 0 ∈ effective_domain g\n  /-- At each iteration, the chosen search point solves the canonical Chapter 13 linearized\n  subproblem. -/\n  argmin_mem (k : ℕ) :\n    p k ∈ generalized_conditional_gradient_argmin f g (x k)\n  /-- At each iteration, the next iterate is obtained by the convex-combination update along the\n  chosen search point. -/\n  step_eq (k : ℕ) :\n    x (k + 1) = x k + (t k : ℝ) • (p k - x k)\n\n-- Proof sketch: extract the initialization clause from the first conjunct of\n-- `is_generalized_conditional_gradient_trajectory`.\n/-- A generalized conditional-gradient trajectory starts from a point of `dom(g)`. -/",
+      "natural_language_context": "Algorithm 13.2: a triple of sequences `(xᵏ, pᵏ, tₖ)` follows the generalized conditional\ngradient method for the composite objective `f + g` when `x⁰ ∈ dom(g)`, each\n`pᵏ ∈ argmin_p {⟪p, ∇ f(xᵏ)⟫ + g(p)}`, each `tₖ ∈ [0, 1]`, and\n`xᵏ⁺¹ = xᵏ + tₖ (pᵏ - xᵏ)`. The primitive trajectory data are the initial-domain condition, the\nchosen argmin point at each step, and the affine update equality; the paired step statement is\nderived API.",
+      "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4"
+      ]
+    },
+    {
+      "item_key": "C-ff285e14387e79253dfba646",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean",
+      "chapter": "Chap13",
+      "source_name": "is_generalized_conditional_gradient_trajectory_zero",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "theorem is_generalized_conditional_gradient_trajectory_zero\n    {f : E → ℝ} {g : E → EReal} {x p : ℕ → E}\n    {t : ℕ → Set.Icc (0 : ℝ) 1}\n    (h : is_generalized_conditional_gradient_trajectory f g x p t) :\n    x 0 ∈ effective_domain g",
+      "natural_language_context": "A generalized conditional-gradient trajectory starts from a point of `dom(g)`.",
+      "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "is_generalized_conditional_gradient_trajectory",
+          "owner_file": null,
+          "source_name": "is_generalized_conditional_gradient_trajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_generalized_conditional_gradient_trajectory_zero",
+          "owner_file": null,
+          "source_name": "is_generalized_conditional_gradient_trajectory_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_generalized_conditional_gradient_trajectory_argmin",
+          "owner_file": null,
+          "source_name": "is_generalized_conditional_gradient_trajectory_argmin"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_generalized_conditional_gradient_trajectory_step",
+          "owner_file": null,
+          "source_name": "is_generalized_conditional_gradient_trajectory_step"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4"
+      ]
+    },
+    {
+      "item_key": "C-18705878593a8c0c3c5bab32",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean",
+      "chapter": "Chap13",
+      "source_name": "is_generalized_conditional_gradient_trajectory_argmin",
+      "kind": "theorem",
+      "line": 66,
+      "original_header": "theorem is_generalized_conditional_gradient_trajectory_argmin\n    {f : E → ℝ} {g : E → EReal} {x p : ℕ → E}\n    {t : ℕ → Set.Icc (0 : ℝ) 1}\n    (h : is_generalized_conditional_gradient_trajectory f g x p t) (k : ℕ) :\n    p k ∈ generalized_conditional_gradient_argmin f g (x k)",
+      "natural_language_context": "At each iteration `k`, a generalized conditional-gradient trajectory chooses a minimizer\n`pᵏ` of the canonical linearized subproblem at `xᵏ`.",
+      "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4"
+      ]
+    },
+    {
+      "item_key": "C-f594c85fdfe906bfb30d13b5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_2.lean",
+      "chapter": "Chap13",
+      "source_name": "is_generalized_conditional_gradient_trajectory_step",
+      "kind": "theorem",
+      "line": 78,
+      "original_header": "theorem is_generalized_conditional_gradient_trajectory_step\n    {f : E → ℝ} {g : E → EReal} {x p : ℕ → E}\n    {t : ℕ → Set.Icc (0 : ℝ) 1}\n    (h : is_generalized_conditional_gradient_trajectory f g x p t) (k : ℕ) :\n    p k ∈ generalized_conditional_gradient_argmin f g (x k) ∧\n      x (k + 1) = x k + (t k : ℝ) • (p k - x k)",
+      "natural_language_context": "At each iteration `k`, a generalized conditional-gradient trajectory chooses a minimizer\n`pᵏ` of the linearized subproblem at `xᵏ` and updates by\n`xᵏ⁺¹ = xᵏ + tₖ (pᵏ - xᵏ)`, with `tₖ ∈ [0, 1]` encoded by the type of `t k`.",
+      "source_sha256": "e19a8d2173915549a81461604a5f9f6e0da181881fcd978c1838056770e8c0df",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4"
+      ]
+    }
+  ]
+}

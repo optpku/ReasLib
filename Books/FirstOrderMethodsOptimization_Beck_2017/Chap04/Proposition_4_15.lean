@@ -1,6 +1,7 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_22
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3
+import ReasLib.Analysis.Real.ExtendedSupInf
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -27,16 +28,9 @@ the scalar barrier `negative_log_barrier` over the coordinates. -/
 def sum_negative_log_barrier (n : ℕ) : (Fin n → ℝ) → EReal :=
   fun x ↦ ∑ i, negative_log_barrier (x i)
 
-/-- Helper for Proposition 4.15: coercing a finite real sum into `EReal` agrees with summing the
-coerced real terms. -/
-lemma ereal_coe_finset_sum {α : Type*} (s : Finset α) (φ : α → ℝ) :
-    ((s.sum φ : ℝ) : EReal) = s.sum (fun i ↦ ((φ i : ℝ) : EReal)) := by
-  classical
-  -- Push the coercion through the finite sum one inserted term at a time.
-  refine Finset.induction_on s ?_ ?_
-  · simp
-  · intro a s ha hs
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, EReal.coe_add, hs]
+/- Proposition 4.15: -/
+#check (ereal_coe_finset_sum : ∀ {α : Type*} (s : Finset α) (φ : α → ℝ),
+    ((s.sum φ : ℝ) : EReal) = s.sum (fun i ↦ ((φ i : ℝ) : EReal)))
 
 /-- Helper for Proposition 4.15: the scalar negative-log barrier is proper as an extended-real
 function. -/

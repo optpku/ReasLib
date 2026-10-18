@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Group.Uniform
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Corollary_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1

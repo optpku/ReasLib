@@ -1,0 +1,253 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+  "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+  "units": [
+    {
+      "item_key": "C-5badaf125a12bab550a4fc30",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_scalar",
+      "kind": "def",
+      "line": 27,
+      "original_header": "def negative_entropy_scalar : ℝ → EReal",
+      "natural_language_context": "The scalar negative-entropy integrand `t ↦ t log t` on `[0, ∞)`, extended by `∞` on the\nnegative ray.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-f4180dd1294e5b4498ceed78",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_scalar_of_nonneg",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "@[simp] theorem negative_entropy_scalar_of_nonneg {t : ℝ} (ht : 0 ≤ t) :\n    negative_entropy_scalar t = ((t * Real.log t : ℝ) : EReal)",
+      "natural_language_context": "On the nonnegative ray, `negative_entropy_scalar` is the finite value `t log t`.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-ef024b6236e979424787d835",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_scalar_of_neg",
+      "kind": "theorem",
+      "line": 36,
+      "original_header": "@[simp] theorem negative_entropy_scalar_of_neg {t : ℝ} (ht : t < 0) :\n    negative_entropy_scalar t = ⊤",
+      "natural_language_context": "On the negative ray, `negative_entropy_scalar` takes the value `∞`.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-2953b6026298ea36a9d08750",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_function",
+      "kind": "def",
+      "line": 42,
+      "original_header": "def negative_entropy_function (n : ℕ) : EuclideanSpace ℝ (Fin n) → EReal",
+      "natural_language_context": "The coordinatewise negative entropy on `ℝ^n`, modeled as `Fin n → ℝ` and extended by `∞`\noutside the nonnegative orthant.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-5252f9087de43949b9a7e762",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_function_apply",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "@[simp] theorem negative_entropy_function_apply (x : E) :\n    negative_entropy_function n x = ∑ i, negative_entropy_scalar (x i)",
+      "natural_language_context": "Evaluating `negative_entropy_function n` at `x` sums the scalar negative-entropy integrand over\nthe coordinates.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-624b539545d3019f5734e705",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeEntropyScalar_isProper",
+      "kind": "lemma",
+      "line": 53,
+      "original_header": "lemma negativeEntropyScalar_isProper : IsProperExtendedRealFunction negative_entropy_scalar",
+      "natural_language_context": "Helper for Proposition 4.14: the scalar negative-entropy integrand is proper, so the\ncoordinatewise separable-sum conjugacy theorem applies to it.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-d501dce937367e9493999638",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeEntropyObjective_le_expShift",
+      "kind": "lemma",
+      "line": 70,
+      "original_header": "lemma negativeEntropyObjective_le_expShift {s t : ℝ} (ht : 0 ≤ t) :\n    s * t - t * Real.log t ≤ Real.exp (s - 1)",
+      "natural_language_context": "Helper for Proposition 4.14: the scalar Fenchel objective is globally bounded above by\n`exp (s - 1)` on the nonnegative ray.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-80c5b20a642548ee880ab02f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeEntropyObjective_eq_expShift_atExp",
+      "kind": "lemma",
+      "line": 104,
+      "original_header": "lemma negativeEntropyObjective_eq_expShift_atExp (s : ℝ) :\n    s * Real.exp (s - 1) - Real.exp (s - 1) * Real.log (Real.exp (s - 1)) =\n      Real.exp (s - 1)",
+      "natural_language_context": "Helper for Proposition 4.14: the scalar Fenchel objective attains the value `exp (s - 1)` at\nthe point `t = exp (s - 1)`.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-a9c6642e7f5bd046bdadcdae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "realToDualMap_apply_eq_mul",
+      "kind": "lemma",
+      "line": 112,
+      "original_header": "lemma realToDualMap_apply_eq_mul (s t : ℝ) :\n    ((InnerProductSpace.toDualMap ℝ ℝ) s) t = s * t",
+      "natural_language_context": "Helper for Proposition 4.14: on `ℝ`, the Riesz-map pairing is ordinary multiplication.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-e0e5f588fd169744244b475f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negativeEntropyScalarObjectiveEReal_isGreatest",
+      "kind": "lemma",
+      "line": 118,
+      "original_header": "lemma negativeEntropyScalarObjectiveEReal_isGreatest (s : ℝ) :\n    IsGreatest\n      (Set.range\n        (fun t : ℝ ↦ ((((InnerProductSpace.toDualMap ℝ ℝ) s) t : ℝ) : EReal) -\n          negative_entropy_scalar t))\n      (((Real.exp (s - 1) : ℝ) : EReal))",
+      "natural_language_context": "Helper for Proposition 4.14: the scalar Fenchel objective range has greatest element\n`exp (s - 1)` after coercing to `EReal`.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-db4a0604cb453391715e485a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_scalar_conjugate_eq",
+      "kind": "theorem",
+      "line": 154,
+      "original_header": "theorem negative_entropy_scalar_conjugate_eq (s : ℝ) :\n    (negative_entropy_scalar∗) s = ((Real.exp (s - 1) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.14: the scalar Fenchel conjugate of the negative-entropy integrand is\n`s ↦ exp (s - 1)`.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-f3e724f0353472b89a2cc92d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_function_conjugate_eq_sum_scalar_conjugates",
+      "kind": "theorem",
+      "line": 169,
+      "original_header": "theorem negative_entropy_function_conjugate_eq_sum_scalar_conjugates\n    (y : E) :\n    ((negative_entropy_function n)∗) y = ∑ i, (negative_entropy_scalar∗) (y i)",
+      "natural_language_context": "Helper for Proposition 4.14: on `ℝ^n`, modeled as `Fin n → ℝ`, the primal Fenchel conjugate\nof the coordinatewise negative entropy is the sum of the scalar conjugates on the coordinates.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    },
+    {
+      "item_key": "C-5cfdd9c5ac11c169c25bce39",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_14.lean",
+      "chapter": "Chap04",
+      "source_name": "negative_entropy_function_conjugate_eq_sum_exp",
+      "kind": "theorem",
+      "line": 241,
+      "original_header": "theorem negative_entropy_function_conjugate_eq_sum_exp\n    (y : E) :\n    ((negative_entropy_function n)∗) y = ∑ i, ((Real.exp (y i - 1) : ℝ) : EReal)",
+      "natural_language_context": "Proposition 4.14: the conjugate of the coordinatewise negative entropy on `ℝ^n` is the sum of\nthe exponentials `exp (y_i - 1)` over the coordinates.",
+      "source_sha256": "bf68050ab1af77e3af7b27dd7297f3c0dda5dc432ab37a1e53dd9298153a405d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3"
+      ]
+    }
+  ]
+}

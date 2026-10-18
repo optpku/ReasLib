@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.Order.ConditionallyCompleteLattice.Indexed
+import Mathlib.Order.Filter.Extr
+import Mathlib.Topology.MetricSpace.HausdorffDistance
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24
 

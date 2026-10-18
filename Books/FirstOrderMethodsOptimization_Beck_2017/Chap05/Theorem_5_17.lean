@@ -51,6 +51,7 @@ lemma sub_coe_neBot_of_neBot {a : EReal} {r : ℝ} (ha : a ≠ ⊥) :
         simpa using (EReal.coe_sub a r).symm]
       exact EReal.coe_ne_bot _
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 /-- Helper for Theorem 5.17: subtracting a finite real-valued shift preserves the effective
 domain of an extended-real-valued function that never takes the value `⊥`. -/
 lemma effective_domain_sub_coe_eq
@@ -78,6 +79,7 @@ lemma effective_domain_sub_coe_eq
     rw [hshift]
     exact EReal.coe_ne_top _
 
+omit [NormedAddCommGroup E] [InnerProductSpace ℝ E] in
 /-- Helper for Theorem 5.17: on the effective domain, subtracting a finite real-valued shift
 commutes with `EReal.toReal`. -/
 lemma toReal_sub_coe_eq

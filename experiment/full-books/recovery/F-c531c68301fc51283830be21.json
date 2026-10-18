@@ -1,0 +1,27 @@
+{
+  "item_key": "F-c531c68301fc51283830be21",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "directional_derivative_pointwise_max_eq_sup'_active_gradient_pairings",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.directional_derivative_pointwise_max_eq_sup'_active_gradient_pairings",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b41198d1de0e55f6262464194b7dd088bbf148f1111fe176826048336ee0a48b",
+  "source_target_sha256": "946d2553ecc29b3151848b13cf4e3a575a7fd149f8f1d54d40c077fceb1fe0f1"
+}

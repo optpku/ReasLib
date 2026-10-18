@@ -1,0 +1,196 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+  "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+  "units": [
+    {
+      "item_key": "C-6d85d17b39d575185e9091f8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential",
+      "kind": "abbrev",
+      "line": 24,
+      "original_header": "abbrev strongDualSubdifferential (f : E → EReal) (x : E) : Set (StrongDual ℝ E)",
+      "natural_language_context": "The continuous-dual view of `subdifferential f x`, obtained by restricting the chapter's\nsource-facing subdifferential along the canonical coercion `StrongDual ℝ E → Module.Dual ℝ E`.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-ab9fc0b01ead07dc589e0025",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_strongDualSubdifferential",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "@[simp] theorem mem_strongDualSubdifferential\n    {f : E → EReal} {x : E} {g : StrongDual ℝ E} :\n    g ∈ ∂ₛ f(x) ↔ (g : Module.Dual ℝ E) ∈ ∂ f(x)",
+      "natural_language_context": "Membership in `strongDualSubdifferential f x` means that the underlying algebraic-dual\nfunctional belongs to the owner subdifferential `subdifferential f x`.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-a2435491a2beadf6c11934f9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "isClosed_subgradientSupportHalfspace",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "private lemma isClosed_subgradientSupportHalfspace\n    (f : E → EReal) (x y : E) :\n    IsClosed {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y}",
+      "natural_language_context": "Helper for Theorem 3.1: each pointwise support inequality defines a closed half-space in the\nstrong dual.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-d335cee26699917013613713",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential_eq_iInter_supportHalfspaces",
+      "kind": "lemma",
+      "line": 59,
+      "original_header": "private lemma strongDualSubdifferential_eq_iInter_supportHalfspaces\n    (f : E → EReal) (x : E) (hx : x ∈ effective_domain f) :\n    ∂ₛ f(x) = ⋂ y : E, {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y}",
+      "natural_language_context": "Helper for Theorem 3.1: once `x ∈ effective_domain f`, the strong-dual subdifferential is the\nintersection of its pointwise support half-spaces.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-42f1b48ea6c16f4a2e0eb26d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential_linearPreimage",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "private lemma strongDualSubdifferential_linearPreimage\n    (f : E → EReal) (x : E) :\n    ∂ₛ f(x) =\n      (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] Module.Dual ℝ E) ⁻¹' ∂ f(x)",
+      "natural_language_context": "Helper for Theorem 3.1: `∂ₛ f(x)` is the linear preimage of the owner subdifferential along\nthe canonical coercion `StrongDual ℝ E →ₗ[ℝ] Module.Dual ℝ E`.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-f3ddae63e76d2d73b0d3be63",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "isClosed_subdifferential",
+      "kind": "theorem",
+      "line": 82,
+      "original_header": "theorem isClosed_subdifferential (f : E → EReal) (x : E) :\n    IsClosed (∂ₛ f(x))",
+      "natural_language_context": "Theorem 3.1 (1): for an extended-real-valued function, the continuous-dual subdifferential\n`∂ₛ f(x)` is a closed subset of the dual space.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-773ac74bad3569783441694a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "convex_strongDualSubdifferential",
+      "kind": "theorem",
+      "line": 95,
+      "original_header": "theorem convex_strongDualSubdifferential (f : E → EReal) (x : E) :\n    Convex ℝ (∂ₛ f(x))",
+      "natural_language_context": "Theorem 3.1 (2): for an extended-real-valued function, the continuous-dual subdifferential\n`∂ₛ f(x)` is a convex subset of the dual space.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-f85ee08807c994b9dc2d3ade",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential_eq_image_subdifferential",
+      "kind": "theorem",
+      "line": 112,
+      "original_header": "theorem strongDualSubdifferential_eq_image_subdifferential\n    (f : E → EReal) (x : E) :\n    ∂ₛ f(x) =\n      (LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) ''\n        ∂ f(x)",
+      "natural_language_context": "In finite dimensions, every algebraic functional is continuous, so the strong-dual view of\n`subdifferential f x` is exactly its image under the canonical equivalence\n`LinearMap.toContinuousLinearMap`.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-3c9a3f95fbf16b91f47d24df",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "euclideanSubdifferential",
+      "kind": "abbrev",
+      "line": 138,
+      "original_header": "abbrev euclideanSubdifferential (f : E → EReal) (x : E) : Set E",
+      "natural_language_context": "The Euclidean/vector-side view of `subdifferential f x`, obtained by transporting the Chapter\n3 strong-dual bridge `strongDualSubdifferential f x` back to vectors through the Riesz map. This\nis a `bridge/view` API; `subdifferential` remains the owner abstraction.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    },
+    {
+      "item_key": "C-8474d9e8450496c89f0466fe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_euclideanSubdifferential_iff",
+      "kind": "theorem",
+      "line": 143,
+      "original_header": "@[simp] theorem mem_euclideanSubdifferential_iff\n    {f : E → EReal} {x z : E} :\n    z ∈ euclideanSubdifferential f x ↔\n      toDualMap ℝ E z ∈ strongDualSubdifferential f x",
+      "natural_language_context": "Membership in `euclideanSubdifferential f x` is definitionally membership of the corresponding\nRiesz functional in `strongDualSubdifferential f x`.",
+      "source_sha256": "30fa73cba09684e0bc18fe4a79e79e15a40daddc12147fa3248f11bb3f633440",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2"
+      ]
+    }
+  ]
+}

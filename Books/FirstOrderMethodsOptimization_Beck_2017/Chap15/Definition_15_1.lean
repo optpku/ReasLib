@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Data.EReal.Basic
+import Mathlib.Topology.Semicontinuity.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15

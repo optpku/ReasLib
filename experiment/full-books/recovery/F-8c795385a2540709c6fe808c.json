@@ -1,0 +1,39 @@
+{
+  "item_key": "F-8c795385a2540709c6fe808c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_4_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "unconstrained_problem_solutions_constrained_problem_objective_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.unconstrained_problem_solutions_constrained_problem_objective_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.unconstrained_problem_solutions_composite_indicator_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem",
+      "certificate": "IsConstrainedConvexProblem.recovered_2",
+      "public_reference": "_root_.IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "37174239480d87bd6fb1898c049f863aee068c0dd2c95020f80a597b165961b9",
+  "source_target_sha256": "b91e1bddeab0782ca18b3b0f2b35035b97d72dddabe39e53d695589a62758e02"
+}

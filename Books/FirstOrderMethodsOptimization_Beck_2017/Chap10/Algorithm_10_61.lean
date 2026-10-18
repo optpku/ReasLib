@@ -1,6 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_61
+import ReasLib.Analysis.Optimization.NonEuclideanGradientMethod
 
 local notation "Λ[" a "]" => primalCounterparts a
 
@@ -36,27 +37,22 @@ a rule `counterpart` selecting a primal counterpart of the current derivative, t
 gradient method generates iterates by
 `x^(k+1) = x^k - (‖f'(x^k)‖_* / L_k) f'(x^k)^†`. -/
 def non_euclidean_gradient_method
-    (f : E → ℝ) (counterpart : ℕ → E → E) (L : ℕ → PosReal) (x0 : E) : ℕ → E
-  | 0 => x0
-  | k + 1 =>
-      let xk := non_euclidean_gradient_method f counterpart L x0 k
-      xk - (‖fderiv ℝ f xk‖_* / (L k : ℝ)) • counterpart k xk
+    (f : E → ℝ) (counterpart : ℕ → E → E) (L : ℕ → PosReal) (x0 : E) : ℕ → E :=
+  NonEuclideanGradientMethod.iterate f counterpart (fun k => (L k : ℝ)) x0
 
 /-- The chosen primal-counterpart sequence along the non-Euclidean gradient trajectory generated
 by `counterpart`, `L`, and `x0`. -/
 def non_euclidean_gradient_method_counterpart_sequence
     (f : E → ℝ) (counterpart : ℕ → E → E) (L : ℕ → PosReal) (x0 : E) : ℕ → E :=
-  fun k ↦ counterpart k (non_euclidean_gradient_method f counterpart L x0 k)
+  NonEuclideanGradientMethod.counterpartSequence f counterpart (fun k => (L k : ℝ)) x0
 
 /-- A counterpart-selection rule is admissible for the non-Euclidean gradient method when, along
 the generated trajectory, each selected vector belongs to the primal-counterpart set
 `Λ_{f'(x^k)}` of the current Fréchet derivative. -/
 def non_euclidean_gradient_method_is_admissible
     (f : E → ℝ) (counterpart : ℕ → E → E) (L : ℕ → PosReal) (x0 : E) : Prop :=
-  ∀ k : ℕ,
-    let xk := non_euclidean_gradient_method f counterpart L x0 k
-    DifferentiableAt ℝ f xk ∧
-      counterpart k xk ∈ Λ[fderiv ℝ f xk]
+  NonEuclideanGradientMethod.IsAdmissible (fun y => primalCounterparts (fderiv ℝ f y)) f
+    counterpart (fun k => (L k : ℝ)) x0
 
 section Theorems
 
@@ -70,8 +66,8 @@ local notation "xDagger" => non_euclidean_gradient_method_counterpart_sequence f
 /-- The non-Euclidean gradient method starts at the prescribed initial point `x^0 = x0`. -/
 @[simp] theorem non_euclidean_gradient_method_zero
     :
-    x 0 = x0 :=
-  rfl
+    x 0 = x0 := by
+  exact NonEuclideanGradientMethod.iterate_zero f counterpart (fun k => (L k : ℝ)) x0
 
 -- Proof sketch: unfold the recursive definition of `non_euclidean_gradient_method` at `k + 1`;
 -- the successor branch is exactly the textbook update formula evaluated at the current iterate
@@ -80,15 +76,15 @@ local notation "xDagger" => non_euclidean_gradient_method_counterpart_sequence f
 `(‖f'(x^k)‖_* / L_k) f'(x^k)^†` from the current iterate. -/
 theorem non_euclidean_gradient_method_succ
     (k : ℕ) :
-    x (k + 1) = x k - (‖fderiv ℝ f (x k)‖_* / (L k : ℝ)) • counterpart k (x k) :=
-  rfl
+    x (k + 1) = x k - (‖fderiv ℝ f (x k)‖_* / (L k : ℝ)) • counterpart k (x k) := by
+  exact NonEuclideanGradientMethod.iterate_succ f counterpart (fun k => (L k : ℝ)) x0 k
 
 /-- Evaluating the counterpart sequence at `k` recovers the chosen primal counterpart at the
 `k`th iterate of the non-Euclidean gradient method. -/
 @[simp] theorem non_euclidean_gradient_method_counterpart_sequence_apply
     (k : ℕ) :
-    xDagger k = counterpart k (x k) :=
-  rfl
+    xDagger k = counterpart k (x k) := by
+  exact NonEuclideanGradientMethod.counterpartSequence_apply f counterpart (fun k => (L k : ℝ)) x0 k
 
 -- Proof sketch: unfold `non_euclidean_gradient_method_is_admissible`, then specialize the
 -- defining condition at the index `k` and extract its differentiability component.
@@ -96,8 +92,9 @@ theorem non_euclidean_gradient_method_succ
 the non-Euclidean gradient method. -/
 theorem non_euclidean_gradient_method_differentiableAt
     (h : non_euclidean_gradient_method_is_admissible f counterpart L x0) (k : ℕ) :
-    DifferentiableAt ℝ f (x k) :=
-  (h k).1
+    DifferentiableAt ℝ f (x k) := by
+  exact NonEuclideanGradientMethod.differentiableAt
+    (target := fun y => primalCounterparts (fderiv ℝ f y)) (L := fun k => (L k : ℝ)) h k
 
 -- Proof sketch: unfold `non_euclidean_gradient_method_is_admissible`, then specialize the
 -- defining condition at the index `k` and extract the primal-counterpart membership component.
@@ -105,15 +102,13 @@ theorem non_euclidean_gradient_method_differentiableAt
 primal-counterpart set `Λ_{f'(x^k)}` of the current derivative. -/
 theorem non_euclidean_gradient_method_counterpart_mem
     (h : non_euclidean_gradient_method_is_admissible f counterpart L x0) (k : ℕ) :
-    counterpart k (x k) ∈ Λ[fderiv ℝ f (x k)] :=
-  (h k).2
+    counterpart k (x k) ∈ Λ[fderiv ℝ f (x k)] := by
+  exact NonEuclideanGradientMethod.counterpart_mem
+    (target := fun y => primalCounterparts (fderiv ℝ f y)) (L := fun k => (L k : ℝ)) h k
 
-/-- Under the admissibility condition, the chosen counterpart sequence takes values in the
-primal-counterpart sets of the Fréchet derivatives along the generated trajectory. -/
-theorem non_euclidean_gradient_method_counterpart_sequence_mem_primalCounterparts
-    (h : non_euclidean_gradient_method_is_admissible f counterpart L x0) (k : ℕ) :
-    xDagger k ∈ Λ[fderiv ℝ f (x k)] := by
-  simpa using non_euclidean_gradient_method_counterpart_mem h k
+/- Algorithm 10.61: under the admissibility condition, the chosen counterpart sequence takes
+values in the primal-counterpart sets of the Fréchet derivatives along the generated trajectory. -/
+#check (NonEuclideanGradientMethod.counterpartSequence_mem (target := fun y => primalCounterparts (fderiv ℝ f y)) (f := f) (counterpart := counterpart) (L := fun k => (L k : ℝ)) (x0 := x0) : ∀ (h : non_euclidean_gradient_method_is_admissible f counterpart L x0) (k : ℕ), xDagger k ∈ Λ[fderiv ℝ f (x k)])
 
 end Theorems
 

@@ -1,0 +1,35 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_40.lean",
+  "source_sha256": "0c758e1402cff995f61594a41d0180e8874dae62ef3b0f79fed712911ce4920e",
+  "units": [
+    {
+      "item_key": "C-a018e89e2b09ecb9e84383a3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_40.lean",
+      "chapter": "Chap06",
+      "source_name": "isMinOn_univ_iff_prox_eq_singleton_self",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "theorem isMinOn_univ_iff_prox_eq_singleton_self\n    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)\n    (hf_convex : is_convex_function f) (x : E) :\n    IsMinOn f Set.univ x ↔ prox[f] x = {x}",
+      "natural_language_context": "Corollary 6.40: for a proper convex extended-real-valued function, a point `x` is a global\nminimizer of `f` if and only if `x` is a fixed point of the proximal mapping, expressed in the\nchapter's set-valued API as `prox[f] x = {x}`.",
+      "source_sha256": "0c758e1402cff995f61594a41d0180e8874dae62ef3b0f79fed712911ce4920e",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "isMinOn_univ_iff_prox_eq_singleton_self"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

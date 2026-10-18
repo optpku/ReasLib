@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.LinearAlgebra.Matrix.Dual
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Algebra.Order.Pi
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -10,6 +12,8 @@ noncomputable section
 -- `dotProductEquiv ℝ (Fin n) : ℝ^n ≃ₗ (ℝ^n)*`, membership in the polar cone is exactly
 -- coordinatewise nonpositivity, so the indicator becomes the one of the Euclidean-dual image of
 -- `Set.Iic 0`.
+namespace NonnegativeOrthant
+
 private theorem polar_cone_nonnegative_orthant_eq_image_nonpositive_orthant (n : ℕ) :
     polar_cone (Set.Ici (0 : Fin n → ℝ)) =
       dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ) := by
@@ -30,7 +34,7 @@ private theorem polar_cone_nonnegative_orthant_eq_image_nonpositive_orthant (n :
 
 /-- Proposition 2.4: in `ℝ^n`, under the Euclidean identification of the dual with `ℝ^n`, the
 support function of the nonnegative orthant is the indicator function of the nonpositive orthant. -/
-theorem support_function_nonnegative_orthant_eq_indicator_nonpositive_dual_orthant
+theorem support_function_eq_indicator_nonpositive
     (n : ℕ) :
     support_function (Set.Ici (0 : Fin n → ℝ)) =
       δ_(dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ)) := by
@@ -46,3 +50,4 @@ theorem support_function_nonnegative_orthant_eq_indicator_nonpositive_dual_ortha
     _ = δ_(dotProductEquiv ℝ (Fin n) '' Set.Iic (0 : Fin n → ℝ)) := by
           congr 1
           simpa using polar_cone_nonnegative_orthant_eq_image_nonpositive_orthant n
+end NonnegativeOrthant

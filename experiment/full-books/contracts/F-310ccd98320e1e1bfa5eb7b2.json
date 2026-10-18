@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+  "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+  "units": [
+    {
+      "item_key": "C-50fccbce9a8692f47d5d7f2b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal",
+      "kind": "abbrev",
+      "line": 14,
+      "original_header": "abbrev toEReal (ω : E → ℝ) : E → EReal",
+      "natural_language_context": "The canonical extended-real-valued lift of a real-valued potential.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    },
+    {
+      "item_key": "C-66bfb97c15d55cc4ed1888bf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal_apply",
+      "kind": "theorem",
+      "line": 18,
+      "original_header": "@[simp] theorem toEReal_apply (ω : E → ℝ) (x : E) :\n    ω.toEReal x = ω x",
+      "natural_language_context": "Evaluating the canonical extended-real-valued lift of a real-valued potential.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    },
+    {
+      "item_key": "C-8a0765751954173082aed19a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal_isProper",
+      "kind": "theorem",
+      "line": 29,
+      "original_header": "theorem toEReal_isProper (ω : E → ℝ) :\n    IsProperExtendedRealFunction ω.toEReal",
+      "natural_language_context": "A real-valued function, viewed in `EReal`, is proper.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    },
+    {
+      "item_key": "C-48938cdbe12a811c092450c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal_lowerSemicontinuous_of_continuous",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem toEReal_lowerSemicontinuous_of_continuous\n    {ω : E → ℝ} (hω : Continuous ω) :\n    LowerSemicontinuous ω.toEReal",
+      "natural_language_context": "Continuity of a real-valued function implies lower semicontinuity of its canonical\n`EReal` coercion.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    },
+    {
+      "item_key": "C-98aa50d61d57395467891a50",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal_lowerSemicontinuous_of_lipschitz",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem toEReal_lowerSemicontinuous_of_lipschitz\n    {ω : E → ℝ} {L : NNReal} (hω : LipschitzWith L ω) :\n    LowerSemicontinuous ω.toEReal",
+      "natural_language_context": "A Lipschitz real-valued function remains lower semicontinuous after coercion to `EReal`.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    },
+    {
+      "item_key": "C-0f5d2baeab71ef6277726903",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/FunctionToEReal.lean",
+      "chapter": "Chap02",
+      "source_name": "Function.toEReal_isConvexFunction",
+      "kind": "theorem",
+      "line": 70,
+      "original_header": "theorem toEReal_isConvexFunction\n    {ω : E → ℝ} (hω : ConvexOn ℝ Set.univ ω) :\n    is_convex_function ω.toEReal",
+      "natural_language_context": "A convex real-valued function remains convex after coercion to `EReal`.",
+      "source_sha256": "c0015a04c4a2f717c1f41ce110f40e34be677eead8091d65e19fe79ac6f9cc30",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7"
+      ]
+    }
+  ]
+}

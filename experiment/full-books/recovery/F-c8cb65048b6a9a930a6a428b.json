@@ -1,0 +1,45 @@
+{
+  "item_key": "F-c8cb65048b6a9a930a6a428b",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "valueNeBotOfMemInteriorFiniteDomain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.valueNeBotOfMemInteriorFiniteDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDirectionalDerivativeAtOfHasDerivWithinAtIoi",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.hasDirectionalDerivativeAtOfHasDerivWithinAtIoi",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "value_ge_value_add_directional_derivative_at_interior_finite_domain",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.value_ge_value_add_directional_derivative_at_interior_finite_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "value_ge_value_add_directional_derivative_of_mem_effective_domain",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.value_ge_value_add_directional_derivative_of_mem_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a10031fb28799f8ad463e721003cb105b4f8823e1d9d73d9b568bf8290399d9f",
+  "source_target_sha256": "51540178ab93a678f3993bf8fc4074cbbde426671aded6001d2e432272ac402f"
+}

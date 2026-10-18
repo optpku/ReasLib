@@ -1,0 +1,69 @@
+{
+  "item_key": "F-6c33fbb8428663cfdf1659b9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_27.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "projection_mapping_eq_of_pairwise_norm_comparison",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27.0.projection_mapping_eq_of_pairwise_norm_comparison\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_le_norm_sub_smul_iff_of_mem_hyperplane",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_27.0.norm_le_norm_sub_smul_iff_of_mem_hyperplane\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_eq_shifted_projection_mapping_of_subset_hyperplane",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.projection_mapping_eq_shifted_projection_mapping_of_subset_hyperplane",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_hyperplane_inter_eq_shifted_projection_mapping",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.projection_mapping_hyperplane_inter_eq_shifted_projection_mapping",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "preimage_coordinateHyperplane_eq_hyperplane",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.preimage_coordinateHyperplane_eq_hyperplane",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_coordinateHyperplane_inter_eq_shifted_projection_mapping",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.projection_mapping_coordinateHyperplane_inter_eq_shifted",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "preimage_box_nonempty_of_box_nonempty",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.preimage_box_nonempty_of_box_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_hyperplane_inter_box_eq_shifted_box_projection_mapping",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.projection_mapping_hyperplane_inter_box_eq_shifted_box",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "be83554777e631b5293e0d651d12fdb04e78251f68ea9d3674aab83c64d82787",
+  "source_target_sha256": "a53beccf7e9d3287cbb26871ce0af7e49c14570f4a132500073b9fc3656b85ed"
+}

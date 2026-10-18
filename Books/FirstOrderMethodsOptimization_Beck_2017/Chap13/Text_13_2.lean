@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Order.Filter.Extr
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4
 
 -- Declarations for this item will be appended below by the statement pipeline.

@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+  "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+  "units": [
+    {
+      "item_key": "C-d10cf1a52d3587ec987f6f37",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+      "chapter": "Chap04",
+      "source_name": "quadraticFenchelObjective_le_halfDualNormSq",
+      "kind": "lemma",
+      "line": 27,
+      "original_header": "lemma quadraticFenchelObjective_le_halfDualNormSq\n    (y : Module.Dual ℝ E) (x : E) :\n    ((y x : EReal) - ((((1 / 2 : ℝ) * ‖x‖ ^ (2 : ℕ)) : ℝ) : EReal)) ≤\n      ((((1 / 2 : ℝ) * dualNorm y ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.22: each Fenchel objective value for\n`x ↦ (1 / 2) * ‖x‖²` is bounded above by `(1 / 2) * ‖y‖_*²`.",
+      "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-e1181a50f2012a2e47af8ded",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+      "chapter": "Chap04",
+      "source_name": "existsUnitDualNormWitnessOfPos",
+      "kind": "lemma",
+      "line": 44,
+      "original_header": "lemma existsUnitDualNormWitnessOfPos\n    (y : Module.Dual ℝ E) (hy : 0 < dualNorm y) :\n    ∃ u : E, ‖u‖ = 1 ∧ y u = dualNorm y",
+      "natural_language_context": "Helper for Proposition 4.22: a positive dual norm is attained by a unit vector.",
+      "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-381d316811f4268c2c71c64d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+      "chapter": "Chap04",
+      "source_name": "quadraticFenchelObjective_eq_halfDualNormSq_atScaledWitness",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma quadraticFenchelObjective_eq_halfDualNormSq_atScaledWitness\n    (y : Module.Dual ℝ E) {u : E} (hu_norm : ‖u‖ = 1)\n    (hu_dual : y u = dualNorm y) :\n    ((y (dualNorm y • u) : EReal) -\n        ((((1 / 2 : ℝ) * ‖dualNorm y • u‖ ^ (2 : ℕ)) : ℝ) : EReal)) =\n      ((((1 / 2 : ℝ) * dualNorm y ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Proposition 4.22: the scaled unit witness `dualNorm y • u` attains the value\n`(1 / 2) * ‖y‖_*²` when `u` realizes the dual norm on the unit sphere.",
+      "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-f8d665dcdc09745a0cfbf634",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+      "chapter": "Chap04",
+      "source_name": "half_squared_norm_conjugate_eq_half_dualNorm_sq",
+      "kind": "theorem",
+      "line": 91,
+      "original_header": "theorem half_squared_norm_conjugate_eq_half_dualNorm_sq\n    (y : Module.Dual ℝ E) :\n    conjugate_function (fun x : E ↦ ((((1 / 2 : ℝ) * ‖x‖ ^ (2 : ℕ)) : ℝ) : EReal)) y =\n      ((((1 / 2 : ℝ) * dualNorm y ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Proposition 4.22 (`prop:4.22`): for `f(x) = (1 / 2) * ‖x‖ ^ 2`, the Fenchel conjugate\n`f*` is `y ↦ (1 / 2) * ‖y‖_* ^ 2`.",
+      "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    },
+    {
+      "item_key": "C-1a2de9365a0c8253d8eede34",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_primal_half_squared_norm_eq_half_norm_sq",
+      "kind": "theorem",
+      "line": 133,
+      "original_header": "theorem conjugate_function_primal_half_squared_norm_eq_half_norm_sq\n    (x : E) :\n    ((fun z : E ↦ ((((1 / 2 : ℝ) * ‖z‖ ^ (2 : ℕ)) : ℝ) : EReal))∗) x =\n      ((((1 / 2 : ℝ) * ‖x‖ ^ (2 : ℕ)) : ℝ) : EReal)",
+      "natural_language_context": "Primal-space companion to Proposition 4.22: on a finite-dimensional real inner product space,\nthe Fenchel conjugate of `x ↦ (1 / 2) * ‖x‖ ^ 2`, viewed through `toDualMap ℝ E`, is again\n`x ↦ (1 / 2) * ‖x‖ ^ 2`.",
+      "source_sha256": "d6053d885f234e3b562e86996c644a8799ca93807c2827626f14ef04505de2a9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Lemma_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1"
+      ]
+    }
+  ]
+}

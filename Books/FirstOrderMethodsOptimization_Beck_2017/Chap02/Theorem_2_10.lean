@@ -260,7 +260,7 @@ theorem continuousOn_effective_domain_of_lowerSemicontinuous_convex_univariate
 
 /-- Companion bridge: if `f` never takes the value `⊥` on `effective_domain f`, then the
 finite-valued restriction `x ↦ (f x).toReal` is continuous on `effective_domain f`. -/
-theorem continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+theorem continuousOn_toReal_effective_domain
     {f : ℝ → EReal} (h_closed : LowerSemicontinuous f) (h_convex : is_convex_function f)
     (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :
     ContinuousOn (fun x ↦ (f x).toReal) (effective_domain f) := by
@@ -269,10 +269,18 @@ theorem continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univa
 
 /-- Proper specialization of the `toReal` bridge in Theorem 2.10: properness supplies the exact
 `⊥`-exclusion hypothesis needed for `EReal.toReal`. -/
-theorem continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper
+theorem continuousOn_toReal_effective_domain_of_proper
     {f : ℝ → EReal} [IsProperExtendedRealFunction f] (h_closed : LowerSemicontinuous f)
     (h_convex : is_convex_function f) :
     ContinuousOn (fun x ↦ (f x).toReal) (effective_domain f) := by
   -- Properness globally rules out `⊥`, so the generic `toReal` bridge applies directly.
-  exact continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+  exact continuousOn_toReal_effective_domain
     h_closed h_convex (fun x _ ↦ IsProperExtendedRealFunction.ne_bot (f := f) x)
+
+@[deprecated continuousOn_toReal_effective_domain (since := "2026-10-17")]
+alias continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate :=
+  continuousOn_toReal_effective_domain
+
+@[deprecated continuousOn_toReal_effective_domain_of_proper (since := "2026-10-17")]
+alias continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper :=
+  continuousOn_toReal_effective_domain_of_proper

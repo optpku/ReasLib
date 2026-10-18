@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Fin.Rev
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.LinearAlgebra.Matrix.Permutation
+import Mathlib.LinearAlgebra.UnitaryGroup
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

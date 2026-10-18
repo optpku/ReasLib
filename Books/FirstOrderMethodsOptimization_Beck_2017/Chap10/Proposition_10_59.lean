@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Group.Real
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_61
 
 local notation "Λ[" a "]" => primalCounterparts a

@@ -1,3 +1,5 @@
+import Mathlib.Data.EReal.Operations
+import Mathlib.LinearAlgebra.Dual.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_2
 
 -- Declarations for this item will be appended below by the statement pipeline.

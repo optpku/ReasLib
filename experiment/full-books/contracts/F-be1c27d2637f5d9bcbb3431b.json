@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_2.lean",
+  "source_sha256": "805a6cd9621544a490dee870f0aab58a54831f008ee22ad102c8e5ea46661b3f",
+  "units": [
+    {
+      "item_key": "C-3b598df9e48f46a13b710032",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_primal_optimal_value_eq_split_infimum",
+      "kind": "theorem",
+      "line": 43,
+      "original_header": "theorem dual_based_proximal_gradient_primal_optimal_value_eq_split_infimum\n    (f : E → EReal) (g : Y → EReal) (A : E → Y) :\n    dual_based_proximal_gradient_primal_optimal_value f g A =\n      sInf (Set.image (composite_model_objective (f ∘ Prod.fst) (g ∘ Prod.snd))\n        (univ.graphOn A))",
+      "natural_language_context": "Definition 12.2: the primal problem `min_x (f x + g (A x))` can equivalently be rewritten as\nminimizing the split objective `(x, z) ↦ f x + g z` over the graph-feasible pairs satisfying\n`A x = z`.",
+      "source_sha256": "805a6cd9621544a490dee870f0aab58a54831f008ee22ad102c8e5ea46661b3f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

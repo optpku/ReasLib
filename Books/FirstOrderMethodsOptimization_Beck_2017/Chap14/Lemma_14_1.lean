@@ -1,4 +1,10 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Logic.Function.Basic
+import Mathlib.Order.Filter.Extr
+import Mathlib.Topology.Constructions
+import Mathlib.Topology.MetricSpace.Bounded
+import Mathlib.Topology.Semicontinuity.Basic
+import Mathlib.Topology.Bornology.Constructions
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1
@@ -79,8 +85,6 @@ variable [∀ i, PseudoMetricSpace (Ei i)]
 
 /- Lemma 14.1 uses Chapter 2's compact minimization owner
 `exists_isMinOn_on_compact` on a bounded real sublevel set of the fixed-block objective. -/
-#check exists_isMinOn_on_compact
-
 -- Proof sketch: the fixed-base slice `yi ↦ F (Function.update xBar i yi)` is the composition of
 -- `F` with the continuous block-update section `yi ↦ Function.update xBar i yi`.
 /-- Helper for Lemma 14.1: composing a lower-semicontinuous objective with the fixed-base block

@@ -1,0 +1,51 @@
+{
+  "item_key": "F-1c8ee0defd433f51db8ef05c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Proposition_10_59.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "normalized_norm_eq_one",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.normalized_norm_eq_one",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "normalized_toDualMap_mem_primalCounterparts",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.normalized_toDualMap_mem_primalCounterparts",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "normalized_inner_eq_one_of_mem_primalCounterparts",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.normalized_inner_eq_one_of_mem_primalCounterparts",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_normalized_of_mem_primalCounterparts_toDualMap",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.eq_normalized_of_mem_primalCounterparts_toDualMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "primalCounterparts_toDualMap_eq_singleton_normalized",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.primalCounterparts_toDualMap_eq_singleton_normalized",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "73b9de26ffd808fe2fef8c187780844bf6a51315088a9b272d78f3e429390564",
+  "source_target_sha256": "4e3505f8a56ac1e7a86eb8ccae4e4ef2d0875dcfcce61fa1de391860b70c704d"
+}

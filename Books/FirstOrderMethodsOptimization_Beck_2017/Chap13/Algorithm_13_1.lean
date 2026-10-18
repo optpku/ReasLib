@@ -62,7 +62,7 @@ theorem mem_generalized_conditional_gradient_argmin_extendedIndicator_iff
         (fun q ↦ ((inner ℝ q (∇ (fun x ↦ (f x).toReal) xk) : ℝ) : EReal))
         (extendedIndicator C)) ↔
       p ∈ C ∧ IsMinOn (fun q ↦ inner ℝ q (∇ (fun x ↦ (f x).toReal) xk)) C p
-  rw [unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+  rw [unconstrained_problem_solutions_composite_indicator_eq
       (fun q ↦ ((inner ℝ q (∇ (fun x ↦ (f x).toReal) xk) : ℝ) : EReal))
       C
       ⟨z, hz, by simp [effective_domain]⟩

@@ -58,7 +58,7 @@ theorem unconstrained_problem_solutions_constrained_problem_objective_eq
 /-- Under the standard side condition excluding the value `-∞` off the feasible set, the Chapter
 10 composite model with `g = extendedIndicator C` has the same solution set as the constrained
 problem `min {f x : x ∈ C}`. -/
-theorem unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+theorem unconstrained_problem_solutions_composite_indicator_eq
     (f : E → EReal) (C : Set E) (hC_dom : (C ∩ effective_domain f).Nonempty)
     (h_ne_bot : ∀ y ∉ C, f y ≠ ⊥) :
     unconstrained_problem_solutions (composite_model_objective f (extendedIndicator C)) =
@@ -138,7 +138,7 @@ theorem IsConstrainedConvexProblem.toIsCompositeSmoothMinimizationProblem
               (composite_model_objective f (extendedIndicator C)) := by
             symm
             exact
-              unconstrained_problem_solutions_composite_model_objective_extendedIndicator_eq
+              unconstrained_problem_solutions_composite_indicator_eq
                 f C hC_dom h_ne_bot_off
       optimal_set_nonempty := h_problem.optimal_set_nonempty
       optimal_value_isGLB := by

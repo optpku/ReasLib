@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean",
+  "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+  "units": [
+    {
+      "item_key": "C-fb69cc7db8fe82b337003363",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean",
+      "chapter": "Chap05",
+      "source_name": "effective_domain_add_eq_inter",
+      "kind": "theorem",
+      "line": 29,
+      "original_header": "private theorem effective_domain_add_eq_inter\n    {f g : E → EReal} (hf_ne_bot : ∀ x, f x ≠ ⊥) (hg_ne_bot : ∀ x, g x ≠ ⊥) :\n    effective_domain (fun x ↦ f x + g x) = effective_domain f ∩ effective_domain g",
+      "natural_language_context": "Helper for Lemma 5.20: excluding `⊥` for both summands identifies the finite domain of\n`x ↦ f x + g x` with the intersection of the finite domains of `f` and `g`.",
+      "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "effective_domain_add_eq_inter"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "toReal_add_eq_of_mem_effective_domain_add"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_strongly_convex_function_add_of_convexOn_toReal"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_strongly_convex_function_add_of_is_convex_function"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16"
+      ]
+    },
+    {
+      "item_key": "C-c56f72427526932e07b99563",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean",
+      "chapter": "Chap05",
+      "source_name": "toReal_add_eq_of_mem_effective_domain_add",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "private theorem toReal_add_eq_of_mem_effective_domain_add\n    {f g : E → EReal} (hf_ne_bot : ∀ x, f x ≠ ⊥) (hg_ne_bot : ∀ x, g x ≠ ⊥)\n    {x : E} (hx : x ∈ effective_domain (fun z ↦ f z + g z)) :\n    (f x + g x).toReal = (f x).toReal + (g x).toReal",
+      "natural_language_context": "Helper for Lemma 5.20: on the effective domain of `f + g`, `toReal` splits the sum into the\nsum of the finite `toReal` values of `f` and `g`.",
+      "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16"
+      ]
+    },
+    {
+      "item_key": "C-09834293b8aac4b507b1d0e1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean",
+      "chapter": "Chap05",
+      "source_name": "is_strongly_convex_function_add_of_convexOn_toReal",
+      "kind": "theorem",
+      "line": 73,
+      "original_header": "theorem is_strongly_convex_function_add_of_convexOn_toReal\n    {f g : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ)\n    (hg_ne_bot : ∀ x, g x ≠ ⊥)\n    (hg : ConvexOn ℝ (effective_domain g) (fun x ↦ (g x).toReal)) :\n    is_strongly_convex_function (fun x ↦ f x + g x) σ",
+      "natural_language_context": "Lemma 5.20: if `f` is `σ`-strongly convex and the finite-valued restriction\n`x ↦ (g x).toReal` is convex on `effective_domain g`, with `g` never equal to `⊥`, then `f + g`\nis `σ`-strongly convex.",
+      "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16"
+      ]
+    },
+    {
+      "item_key": "C-da78db6959efa3e555e1eb8a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_20.lean",
+      "chapter": "Chap05",
+      "source_name": "is_strongly_convex_function_add_of_is_convex_function",
+      "kind": "theorem",
+      "line": 158,
+      "original_header": "theorem is_strongly_convex_function_add_of_is_convex_function\n    {f g : E → EReal} {σ : ℝ} (hf : is_strongly_convex_function f σ)\n    (hg : is_convex_function g) (hg_ne_bot : ∀ x, g x ≠ ⊥) :\n    is_strongly_convex_function (fun x ↦ f x + g x) σ",
+      "natural_language_context": "Companion wrapper for Lemma 5.20: the Chapter 2 owner `is_convex_function g` supplies the\n`ConvexOn` hypothesis on `x ↦ (g x).toReal`, so the bridge theorem above yields the source-facing\nperturbation statement.",
+      "source_sha256": "a1657224967fe06429ead242c1882cbd31c46f7b0e43a3d7038203b0eccbe592",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16"
+      ]
+    }
+  ]
+}

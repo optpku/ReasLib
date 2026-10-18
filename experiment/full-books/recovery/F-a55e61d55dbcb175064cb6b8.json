@@ -1,0 +1,33 @@
+{
+  "item_key": "F-a55e61d55dbcb175064cb6b8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_stationary_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_stationary_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_stationary_point_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_stationary_point_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d205534e77518dba1af667f48903edeb27b22feef910edf5ed0bc4938b9f1c80",
+  "source_target_sha256": "dcdabe383e9fca0b14433ffceb1ad6bd5fc5a4ede846fb02aa3c9022cb62d6ec"
+}

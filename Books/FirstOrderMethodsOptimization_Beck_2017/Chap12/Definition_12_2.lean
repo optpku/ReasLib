@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.Set.Operations
+import Mathlib.Data.Set.Prod
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

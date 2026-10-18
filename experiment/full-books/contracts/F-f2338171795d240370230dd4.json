@@ -1,0 +1,126 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+  "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+  "units": [
+    {
+      "item_key": "C-cb15dfdd5028c61c8b73aec4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "dotProduct_transpose_mulVec_eq_dotProduct_smul",
+      "kind": "lemma",
+      "line": 19,
+      "original_header": "private lemma dotProduct_transpose_mulVec_eq_dotProduct_smul\n    (A : Matrix.orthogonalGroup (Fin n) ℝ) (y z : Fin n → ℝ) :\n    dotProduct y ((A : Matrix (Fin n) (Fin n) ℝ).transpose.mulVec z) =\n      dotProduct (A • y) z",
+      "natural_language_context": "Helper for Theorem 7.9: moving an orthogonal matrix from the second dot-product input to the\nfirst input amounts to applying the matrix itself.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    },
+    {
+      "item_key": "C-33755b5d51f9d7609c055125",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "orthogonal_mulVec_transpose_mulVec",
+      "kind": "lemma",
+      "line": 29,
+      "original_header": "private lemma orthogonal_mulVec_transpose_mulVec\n    (A : Matrix.orthogonalGroup (Fin n) ℝ) (z : Fin n → ℝ) :\n    (A : Matrix (Fin n) (Fin n) ℝ).mulVec\n        ((A : Matrix (Fin n) (Fin n) ℝ).transpose.mulVec z) = z",
+      "natural_language_context": "Helper for Theorem 7.9: an orthogonal matrix followed by its transpose acts as the identity on\n`ℝ^n`.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    },
+    {
+      "item_key": "C-afb6b551ebc71b3e51257c95",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "theorem7_9_orthogonal_transpose_mulVec_mulVec",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "private lemma theorem7_9_orthogonal_transpose_mulVec_mulVec\n    (A : Matrix.orthogonalGroup (Fin n) ℝ) (x : Fin n → ℝ) :\n    ((A : Matrix (Fin n) (Fin n) ℝ).transpose).mulVec\n        ((A : Matrix (Fin n) (Fin n) ℝ).mulVec x) = x",
+      "natural_language_context": "Helper for Theorem 7.9: the transpose of an orthogonal matrix is its inverse action on\n`ℝ^n`.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    },
+    {
+      "item_key": "C-17a65857c593b16b5455ae59",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "conjugate_integrand_range_precompose_orthogonal_eq",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "private lemma conjugate_integrand_range_precompose_orthogonal_eq\n    (A : Matrix.orthogonalGroup (Fin n) ℝ) (f : (Fin n → ℝ) → EReal)\n    (y : Fin n → ℝ) :\n    Set.range\n        (fun x : Fin n → ℝ ↦\n          (((dotProductEquiv ℝ (Fin n) y) x : ℝ) : EReal) - f (A • x)) =\n      Set.range\n        (fun z : Fin n → ℝ ↦\n          (((dotProductEquiv ℝ (Fin n) (A • y)) z : ℝ) : EReal) - f z)",
+      "natural_language_context": "Helper for Theorem 7.9: orthogonal precomposition preserves the range of the conjugate\nintegrand after the matching change of variables.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    },
+    {
+      "item_key": "C-d6ef294dc1c57c2da133c766",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "theorem7_9_conjugate_function_precompose_orthogonal_eq",
+      "kind": "lemma",
+      "line": 105,
+      "original_header": "lemma theorem7_9_conjugate_function_precompose_orthogonal_eq\n    (A : Matrix.orthogonalGroup (Fin n) ℝ) (f : (Fin n → ℝ) → EReal)\n    (y : Fin n → ℝ) :\n    conjugate_function (fun x : Fin n → ℝ ↦ f (A • x))\n        (dotProductEquiv ℝ (Fin n) y) =\n      conjugate_function f (dotProductEquiv ℝ (Fin n) (A • y))",
+      "natural_language_context": "Helper for Theorem 7.9: precomposing by an orthogonal matrix transports the conjugate point by\nthat same matrix.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    },
+    {
+      "item_key": "C-436181ae9cc00bb1a66448bd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_9.lean",
+      "chapter": "Chap07",
+      "source_name": "conjugate_function_eq_conjugate_function_orthogonal_mulVec",
+      "kind": "theorem",
+      "line": 122,
+      "original_header": "theorem conjugate_function_eq_conjugate_function_orthogonal_mulVec\n    (𝒜 : Set (Matrix.orthogonalGroup (Fin n) ℝ)) (f : (Fin n → ℝ) → EReal)\n    (hf : IsSymmetricFunction 𝒜 f) :\n    ∀ A : Matrix.orthogonalGroup (Fin n) ℝ, A ∈ 𝒜 →\n      ∀ y : Fin n → ℝ,\n        conjugate_function f (dotProductEquiv ℝ (Fin n) (A • y)) =\n          conjugate_function f (dotProductEquiv ℝ (Fin n) y)",
+      "natural_language_context": "Theorem 7.9: if `f` is symmetric with respect to `𝒜`, then its Fenchel conjugate, viewed on\n`ℝ^n` through `dotProductEquiv`, is invariant under every orthogonal matrix in `𝒜`.",
+      "source_sha256": "cab35972c9974ac399c8e1ac59ee4acfa3ffa30462f072989f1a0c88d28499af",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1"
+      ]
+    }
+  ]
+}

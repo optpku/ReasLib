@@ -1,0 +1,206 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+  "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+  "units": [
+    {
+      "item_key": "C-40ff7dc9ae0a586de25b0050",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "WeightedSpace",
+      "kind": "def",
+      "line": 33,
+      "original_header": "private def WeightedSpace (_H : Matrix (Fin m) (Fin m) ℝ) (_hH : _H.PosDef) : Type",
+      "natural_language_context": "Helper for Proposition 3.13: a separate type alias lets the weighted norm coexist with the\nambient Euclidean norm on `ℝ^m`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-53808cf3c954eaf25bd1edd7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "weightedSpaceNormedAddCommGroup",
+      "kind": "instance",
+      "line": 38,
+      "original_header": "private instance weightedSpaceNormedAddCommGroup\n    (Q : Matrix (Fin m) (Fin m) ℝ) (hQ : Q.PosDef) :\n    NormedAddCommGroup (WeightedSpace Q hQ)",
+      "natural_language_context": "Helper for Proposition 3.13: the weighted alias inherits the norm induced by the positive\ndefinite matrix.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-04415aa152527413dced234f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "weightedSpaceInnerProductSpace",
+      "kind": "instance",
+      "line": 44,
+      "original_header": "private instance weightedSpaceInnerProductSpace\n    (Q : Matrix (Fin m) (Fin m) ℝ) (hQ : Q.PosDef) :\n    InnerProductSpace ℝ (WeightedSpace Q hQ)",
+      "natural_language_context": "Helper for Proposition 3.13: the weighted alias carries the `Q`-inner product.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-7219ca5bd632e215e3021ee8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "weightedSpaceFiniteDimensional",
+      "kind": "instance",
+      "line": 50,
+      "original_header": "private instance weightedSpaceFiniteDimensional\n    (Q : Matrix (Fin m) (Fin m) ℝ) (hQ : Q.PosDef) :\n    FiniteDimensional ℝ (WeightedSpace Q hQ)",
+      "natural_language_context": "Helper for Proposition 3.13: the weighted alias is still finite-dimensional over `ℝ`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-997f72afdc7aa7f59f8d4938",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "weightedToEuclidean",
+      "kind": "abbrev",
+      "line": 58,
+      "original_header": "private noncomputable abbrev weightedToEuclidean :\n    WeightedSpace H hH ≃L[ℝ] (Fin m → ℝ)",
+      "natural_language_context": "Helper for Proposition 3.13: the identity map from the `H`-weighted model of `ℝ^m` to the\nambient Euclidean model is a continuous linear equivalence.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-a26383bc3f769c5178bc8425",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "Matrix.HasQGradientAt",
+      "kind": "abbrev",
+      "line": 70,
+      "original_header": "abbrev HasQGradientAt (Q : Matrix (Fin m) (Fin m) ℝ) (hQ : Q.PosDef)\n    (f : (Fin m → ℝ) → ℝ) (g x : Fin m → ℝ) : Prop",
+      "natural_language_context": "`HasGradientAt` computed in the `Q`-inner product induced by\n`Matrix.toInnerProductSpace`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-d8b2e69c99c06241268b83a8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "Matrix.qGradient",
+      "kind": "abbrev",
+      "line": 81,
+      "original_header": "noncomputable abbrev qGradient (Q : Matrix (Fin m) (Fin m) ℝ) (hQ : Q.PosDef)\n    (f : (Fin m → ℝ) → ℝ) (x : Fin m → ℝ) : Fin m → ℝ",
+      "natural_language_context": "The gradient of `f` at `x` computed in the `Q`-inner product induced by\n`Matrix.toInnerProductSpace`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-2657fa9f9b279ef7242df288",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "weighted_toDual_inv_mulVec_eq_dotProductBilin",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "private lemma weighted_toDual_inv_mulVec_eq_dotProductBilin\n    (D : Fin m → ℝ) :\n    let e : WeightedSpace H hH ≃L[ℝ] (Fin m → ℝ)",
+      "natural_language_context": "Helper for Proposition 3.13: in the `H`-weighted geometry, the Riesz functional of\n`(H⁻¹).mulVec D` is the Euclidean dot-product functional represented by `D`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-fdbc113fe63c32c30e15472d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "hasGradientAt_inv_mulVec_of_posDef_matrix_inner",
+      "kind": "theorem",
+      "line": 110,
+      "original_header": "theorem hasGradientAt_inv_mulVec_of_posDef_matrix_inner\n    {f : (Fin m → ℝ) → ℝ} {x D : Fin m → ℝ}\n    (hD : HasFDerivAt f (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ D)) x) :\n    H.HasQGradientAt hH f ((H⁻¹).mulVec D) x",
+      "natural_language_context": "Under the `H`-weighted inner product on `ℝ^m`, a Euclidean derivative represented by `D`\ncorresponds to the gradient vector `(H⁻¹).mulVec D`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    },
+    {
+      "item_key": "C-664eec6de793ad701f4ed1bf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_13.lean",
+      "chapter": "Chap03",
+      "source_name": "gradient_eq_inv_mulVec_of_posDef_matrix_inner",
+      "kind": "theorem",
+      "line": 146,
+      "original_header": "theorem gradient_eq_inv_mulVec_of_posDef_matrix_inner\n    {f : (Fin m → ℝ) → ℝ} {x D : Fin m → ℝ}\n    (hD : HasFDerivAt f (LinearMap.toContinuousLinearMap (dotProductBilin ℝ ℝ D)) x) :\n    H.qGradient hH f x = (H⁻¹).mulVec D",
+      "natural_language_context": "Proposition 3.13: if the Fréchet derivative of `f` at `x` is represented by `D` through the\nstandard Euclidean dot product on `ℝ^m`, then replacing the inner product by\n`⟪u, v⟫ = dotProduct u (H.mulVec v)` for a positive definite matrix `H` changes the gradient to\n`(H⁻¹).mulVec D`.",
+      "source_sha256": "52f4cf719ff6966325c3d47d3d7bd28b3da1ed3be02160bfa0ced2c5141fb5e5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_10",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ]
+    }
+  ]
+}

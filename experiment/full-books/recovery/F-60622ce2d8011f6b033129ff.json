@@ -1,0 +1,75 @@
+{
+  "item_key": "F-60622ce2d8011f6b033129ff",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_61.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "non_euclidean_gradient_method",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.non_euclidean_gradient_method",
+      "method": "original_definition_equality"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_counterpart_sequence",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.non_euclidean_gradient_method_counterpart_sequence",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_is_admissible",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.non_euclidean_gradient_method_is_admissible",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_zero",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.non_euclidean_gradient_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_succ",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.non_euclidean_gradient_method_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_counterpart_sequence_apply",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.non_euclidean_gradient_method_counterpart_sequence_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_differentiableAt",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.non_euclidean_gradient_method_differentiableAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_counterpart_mem",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.non_euclidean_gradient_method_counterpart_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_gradient_method_counterpart_sequence_mem_primalCounterparts",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.NonEuclideanGradientMethod.counterpartSequence_mem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7ab0fd29fda3fc71584188885a70a2aecbdb6a912b10ec2d5a36823332946df5",
+  "source_target_sha256": "3cfc11bcd55cdb8feb758109549bdf91fc1808bd5b83ea88af025ce7eba9e828"
+}

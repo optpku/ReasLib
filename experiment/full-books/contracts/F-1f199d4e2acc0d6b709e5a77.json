@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_7.lean",
+  "source_sha256": "532f558f14378bfe9d5715e720cd702a5006f8441bb46550c2644f0caf6ec2cf",
+  "units": [
+    {
+      "item_key": "C-506d7c881391bf3c5ad486f7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_7.lean",
+      "chapter": "Chap01",
+      "source_name": "dualNorm_isGreatest_on_unit_sphere",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "theorem dualNorm_isGreatest_on_unit_sphere (y : Module.Dual ℝ E) :\n    IsGreatest (y '' Metric.sphere (0 : E) 1) (dualNorm y)",
+      "natural_language_context": "Proposition 1.7: the dual norm of `y ∈ E*` can be computed by maximizing the canonical pairing\nover the unit sphere, not just over the closed unit ball. Equivalently, `‖y‖_*` is the greatest\nvalue of `y x` for `x` on `Metric.sphere (0 : E) 1`.",
+      "source_sha256": "532f558f14378bfe9d5715e720cd702a5006f8441bb46550c2644f0caf6ec2cf",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42
+import ReasLib.Analysis.Normed.Dual
 
 open scoped BigOperators
 
@@ -14,18 +15,14 @@ variable {E : ι → Type u}
 variable [∀ i, NormedAddCommGroup (E i)]
 variable [∀ i, NormedSpace ℝ (E i)]
 
-/-- The coordinatewise pairing functional associated to a finite family of linear functionals on
-the product `∏ i, E i`. -/
-def piDualPairing
-    (v : ∀ i, Module.Dual ℝ (E i)) : Module.Dual ℝ (∀ i, E i) :=
-  ∑ i, (v i).comp (LinearMap.proj i)
+/- Proposition 1.11 -/
+#check (piDualPairing :
+    (∀ i, Module.Dual ℝ (E i)) → Module.Dual ℝ (∀ i, E i))
 
-/-- Evaluation of `piDualPairing` is the coordinatewise sum of the factor
-functionals. -/
-@[simp] theorem piDualPairing_apply
-    (v : ∀ i, Module.Dual ℝ (E i)) (u : ∀ i, E i) :
-    piDualPairing v u = ∑ i, v i (u i) := by
-  simp [piDualPairing]
+/- Proposition 1.11 -/
+#check (piDualPairing_apply :
+    ∀ (v : ∀ i, Module.Dual ℝ (E i)) (u : ∀ i, E i),
+      piDualPairing v u = ∑ i, v i (u i))
 
 /-- The underlying real-valued weight carried by a strictly positive weight family. -/
 abbrev positiveWeight (ω : ι → Set.Ioi (0 : ℝ)) (i : ι) : ℝ := ω i

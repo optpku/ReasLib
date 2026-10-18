@@ -1,0 +1,61 @@
+{
+  "item_key": "F-61b72d3c0ba2033db7648504",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Definition_15_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "admm_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.admm_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "admm_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.admm_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_feasible_set",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.admm_feasible_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_admm_feasible_set",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_admm_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_problem_value",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.admm_problem_value",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "admm_problem_value_eq_sInf",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.admm_problem_value_eq_sInf",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsADMMConvexObjectivePair",
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9444fe9ca07f7826eaa9318ba06acecfea76fd56be54e1b74533be47f2e3c53f",
+  "source_target_sha256": "8a7987514303e8932df78c67f6b34aaa2d2db50834a6862308289c49398dfe4d"
+}

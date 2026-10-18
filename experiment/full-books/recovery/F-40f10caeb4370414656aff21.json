@@ -1,0 +1,39 @@
+{
+  "item_key": "F-40f10caeb4370414656aff21",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Text_13_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isMinOn_composite_model_objective_univ_iff_isMinOn_effective_domain_local",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.isMinOn_composite_model_objective_univ_iff_isMinOn_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsGeneralizedConditionalGradientProblem.composite_model_objective_lowerSemicontinuousOn_effective_domain",
+      "certificate": "IsGeneralizedConditionalGradientProblem.recovered_1",
+      "public_reference": "_root_.IsGeneralizedConditionalGradientProblem.composite_model_objective_lowerSemicontinuousOn_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_optimal_set_nonempty",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.generalized_conditional_gradient_optimal_set_nonempty",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dff4606dfa3dd64aa43c74767b327dc2fc534b9495c89508398dfa7c19291b8d",
+  "source_target_sha256": "476114ada29c427f7cec27bac7e461ef84240824f24305b2fc015f4e4330158d"
+}

@@ -1,0 +1,69 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Text_13_1.lean",
+  "source_sha256": "da1ffffd2530fb996d803d77e5f782e3ad327f51a8f804760509a70083ee26c6",
+  "units": [
+    {
+      "item_key": "C-78618c6ed53c753cdab41b5c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Text_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": "isMinOn_composite_model_objective_univ_iff_isMinOn_effective_domain_local",
+      "kind": "theorem",
+      "line": 16,
+      "original_header": "private theorem isMinOn_composite_model_objective_univ_iff_isMinOn_effective_domain_local\n    (hf_ne_bot : ∀ y, f y ≠ ⊥) {xStar : E} :\n    IsMinOn (composite_model_objective f g) Set.univ xStar ↔\n      IsMinOn (composite_model_objective f g) (effective_domain g) xStar",
+      "natural_language_context": "Minimizing `f + g` globally is equivalent to minimizing it on `effective_domain g` when\n`f` never takes the value `-∞`.",
+      "source_sha256": "da1ffffd2530fb996d803d77e5f782e3ad327f51a8f804760509a70083ee26c6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f36ae357339017572bb94c0b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Text_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": "IsGeneralizedConditionalGradientProblem.composite_model_objective_lowerSemicontinuousOn_effective_domain",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem composite_model_objective_lowerSemicontinuousOn_effective_domain\n    (h : IsGeneralizedConditionalGradientProblem f g Lf) :\n    LowerSemicontinuousOn (composite_model_objective f g) (effective_domain g)",
+      "natural_language_context": "Under Assumption 13.1, the composite objective `F(x) = f(x) + g(x)` is lower semicontinuous on\nthe compact feasible core `effective_domain g`.",
+      "source_sha256": "da1ffffd2530fb996d803d77e5f782e3ad327f51a8f804760509a70083ee26c6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1cbfd53c71ddc3584cb94178",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Text_13_1.lean",
+      "chapter": "Chap13",
+      "source_name": "generalized_conditional_gradient_optimal_set_nonempty",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "theorem generalized_conditional_gradient_optimal_set_nonempty\n    (h : IsGeneralizedConditionalGradientProblem f g Lf) :\n    (unconstrained_problem_solutions (composite_model_objective f g)).Nonempty",
+      "natural_language_context": "Text 13.1: under Assumption 13.1 (A) and (B), the optimal set `X^*` of the composite\noptimization problem `min_x {F(x) ≡ f(x) + g(x)}` is nonempty.",
+      "source_sha256": "da1ffffd2530fb996d803d77e5f782e3ad327f51a8f804760509a70083ee26c6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "item_key": "F-b1032112fcbbea099c436531",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "lpPairingDual",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.lpPairingDual",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "lpPairingDual_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.lpPairingDual_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "real_sign_mul_eq_abs",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.real_sign_mul_eq_abs\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "abs_sign_le_one",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.abs_sign_le_one\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linf_norm_eq_abs_of_coordinate_maximizer",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.linf_norm_eq_abs_of_coordinate_maximizer\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lpPairingDualClosedBallImage_eq_coordinateUnitImage",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.lpPairingDualClosedBallImage_eq_coordinateUnitImage\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unitLpPairingSsupEqDualNormAux",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.unitLpPairingSsupEqDualNormAux\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_lpPairingDual_one_eq_linf",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.dualNorm_lpPairingDual_one_eq_linf\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordinateSignVector_norm_le_one",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.coordinateSignVector_norm_le_one\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_lpPairingDual_top_eq_l1",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.dualNorm_lpPairingDual_top_eq_l1\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_lpPairingDual_eq_conjExponentLp_of_one_lt_toReal",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.dualNorm_lpPairingDual_eq_conjExponentLp_of_one_lt_toReal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNormLpPairingDualEqConjExponentLpNormAux",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.dualNormLpPairingDualEqConjExponentLpNormAux\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unitLpPairingSsupEqConjExponentLpNormAux",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.unitLpPairingSsupEqConjExponentLpNormAux\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_lpPairingDual_eq_conjExponent_lp_norm",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.dualNorm_lpPairingDual_eq_conjExponent_lp_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_lp_pairing_sSup_eq_dualNorm",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.unit_lp_pairing_sSup_eq_dualNorm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_lp_pairing_sSup_eq_conjExponent_lp_norm",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.unit_lp_pairing_sSup_eq_conjExponent_lp_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ENNReal.HolderConjugate.oneLeLeft",
+      "certificate": "ENNReal.HolderConjugate.recovered_16",
+      "public_reference": "_root_.ENNReal.HolderConjugate.oneLeLeft",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ENNReal.HolderConjugate.factOneLeLeft",
+      "certificate": "ENNReal.HolderConjugate.recovered_17",
+      "public_reference": "_root_.ENNReal.HolderConjugate.factOneLeLeft",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ENNReal.HolderConjugate.oneLeRight",
+      "certificate": "ENNReal.HolderConjugate.recovered_18",
+      "public_reference": "_root_.ENNReal.HolderConjugate.oneLeRight",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ENNReal.HolderConjugate.factOneLeRight",
+      "certificate": "ENNReal.HolderConjugate.recovered_19",
+      "public_reference": "_root_.ENNReal.HolderConjugate.factOneLeRight",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "conjExponent_eq_of_holderConjugate",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9.0.conjExponent_eq_of_holderConjugate\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_lpPairingDual_eq_conjugate_lp_norm",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.dualNorm_lpPairingDual_eq_conjugate_lp_norm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "unit_lp_pairing_sSup_eq_conjugate_lp_norm",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.unit_lp_pairing_sSup_eq_conjugate_lp_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e5deac3d885332ac2b63af088134137e05caa9853352da07538ebe22d6f759f8",
+  "source_target_sha256": "bfb5cd248c581caadfc04728c00e1f7e45021b309edc82305d2084a098a6c03c"
+}

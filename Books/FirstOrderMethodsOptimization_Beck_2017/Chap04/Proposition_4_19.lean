@@ -196,7 +196,7 @@ lemma unitBallBarrierAttainsTargetValue (y : Module.Dual ℝ E) :
 -- `α = dualNorm y / √(dualNorm y ^ 2 + 1)`, giving the value `√(dualNorm y ^ 2 + 1)`.
 /-- Proposition 4.19: for the function equal to `-√(1 - ‖x‖²)` on the closed unit ball and `∞`
 outside it, the Fenchel conjugate at a dual vector `y ∈ E*` is `√(‖y‖_*² + 1)`. -/
-theorem conjugate_negative_sqrt_one_sub_norm_sq_extension_eq_sqrt_dualNorm_sq_add_one
+theorem negative_sqrt_one_sub_norm_sq_extension_conjugate_eq
     (y : Module.Dual ℝ E) :
     conjugate_function negative_sqrt_one_sub_norm_sq_extension y =
       ((Real.sqrt (dualNorm y ^ (2 : ℕ) + 1) : ℝ) : EReal) := by
@@ -242,5 +242,9 @@ theorem conjugate_negative_sqrt_one_sub_norm_sq_extension_eq_sqrt_dualNorm_sq_ad
         ((Real.sqrt (dualNorm y ^ (2 : ℕ) + 1) : ℝ) : EReal)
     rw [conjugateObjective_onClosedUnitBall y hx]
     exact hvalue
+
+@[deprecated negative_sqrt_one_sub_norm_sq_extension_conjugate_eq (since := "2026-10-17")]
+alias conjugate_negative_sqrt_one_sub_norm_sq_extension_eq_sqrt_dualNorm_sq_add_one :=
+  negative_sqrt_one_sub_norm_sq_extension_conjugate_eq
 
 end

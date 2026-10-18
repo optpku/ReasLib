@@ -1,0 +1,93 @@
+{
+  "item_key": "F-ff89299cf2294acbefacd86e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_6_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "negative_sqrt_extension",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.negative_sqrt_extension",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "negative_sqrt_extension_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.negative_sqrt_extension_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_sqrt_extension_of_nonneg",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.negative_sqrt_extension_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_sqrt_extension_of_neg",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.negative_sqrt_extension_of_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_sqrt_extension_effective_domain_eq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.negative_sqrt_extension_effective_domain_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_effective_domain_negative_sqrt_extension",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_effective_domain_negative_sqrt_extension",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeSqrtExtension_neBotOnEffectiveDomain",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.negativeSqrtExtension_neBotOnEffectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeSqrtExtension_toReal_eqOnIci",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.negativeSqrtExtension_toReal_eqOnIci",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "realDual_apply_eq_mul_applyOne",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.realDual_apply_eq_mul_applyOne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeSqrtSmallWitness_ltLinearSlope",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.negativeSqrtSmallWitness_ltLinearSlope",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_sqrt_extension_is_convex_function",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.negative_sqrt_extension_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_sqrt_extension_subdifferential_zero",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.negative_sqrt_extension_subdifferential_zero",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "44162666e252519de6d901542c26e2c3c886c8f04ec0fe7f40e4e57051b33622",
+  "source_target_sha256": "57e0bf6b3b41049b3ac83cc7dec5c8a4ea3f10e9cc18a517ce95296b1a57be65"
+}

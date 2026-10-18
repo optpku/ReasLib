@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-16T20:17:46.785775+00:00",
+  "updated_at": "2026-10-17T08:00:30.592428+00:00",
   "batch": "full-books-batch-011",
   "roles": {
     "a": {
@@ -30,16 +30,16 @@
       }
     },
     "p": {
-      "sessions": 95,
-      "completed_sessions": 95,
-      "elapsed_seconds": 33683.45000076294,
-      "tool_seconds": 1801.7439980506897,
-      "model_transport_client_wait_seconds": 31881.70600271225,
+      "sessions": 96,
+      "completed_sessions": 96,
+      "elapsed_seconds": 34081.55500078201,
+      "tool_seconds": 1858.4599981307983,
+      "model_transport_client_wait_seconds": 32223.095002651215,
       "tool_calls": {
-        "exec_command": 2617,
+        "exec_command": 2644,
         "lean_leansearch": 19,
         "lean_loogle": 24,
-        "write_stdin": 11,
+        "write_stdin": 13,
         "lean_local_search": 8,
         "lean_diagnostic_messages": 15,
         "lean_verify": 6,
@@ -49,12 +49,12 @@
       },
       "tool_symptoms": {
         "lean_error": 87,
-        "tool_nonzero_exit": 89,
+        "tool_nonzero_exit": 90,
         "missing_dependency": 53,
         "tool_transport": 3
       },
       "review_verdicts": {
-        "APPROVED": 66,
+        "APPROVED": 67,
         "PLAN": 24,
         "REVISE": 1
       },
@@ -71,11 +71,11 @@
       },
       "modes": {
         "initial_plan": {
-          "calls": 67,
-          "elapsed_seconds": 28454.55300092697,
-          "tool_seconds": 1533.703997373581,
+          "calls": 68,
+          "elapsed_seconds": 28852.658000946045,
+          "tool_seconds": 1590.4199974536896,
           "verdicts": {
-            "APPROVED": 39,
+            "APPROVED": 40,
             "PLAN": 24
           }
         },
@@ -151,6 +151,10 @@
     "F-bec1482aa1124fa60fe4adae": {
       "initial_plan": 4
     },
+    "F-73b5ae516059abf12df12c7e": {
+      "initial_plan": 2,
+      "post_change_audit": 1
+    },
     "F-1d3e017b2d8bf3daaf489adb": {
       "initial_plan": 2,
       "post_change_audit": 1
@@ -181,10 +185,6 @@
     },
     "F-f4eeac02ec770cd14896bb19": {
       "initial_plan": 1
-    },
-    "F-73b5ae516059abf12df12c7e": {
-      "initial_plan": 1,
-      "post_change_audit": 1
     },
     "F-a360e6e0962e83f6d3dee35a": {
       "initial_plan": 1,
@@ -257,27 +257,27 @@
       "initial_plan": 1
     }
   },
-  "repeated_initial_plan_calls": 19,
+  "repeated_initial_plan_calls": 20,
   "repeated_post_change_audit_calls": 8,
   "accepted_native_metrics": {
     "accepted_items": 48,
     "provider_retries": 0,
     "infrastructure_retries": 0,
-    "compile_gate_seconds": 500.7819226253778,
-    "lock_wait_seconds": 0.2812951095402241,
+    "compile_gate_seconds": 501.01063081715256,
+    "lock_wait_seconds": 0.28005520161241293,
     "role_seconds": {
-      "P": 36033.72479597293,
-      "A": 3502.7244187146425,
+      "P": 35485.01252228301,
+      "A": 3051.7617041077465,
       "B": 0
     },
     "scope": "Accepted results only; does not count historical failed attempts as accepted."
   },
   "measurement": "Union of tool call-to-output intervals through the last recorded event; remainder includes model, network and client overhead, not pure reasoning. Unlogged live tails are excluded. Review codes are reviewer claims, not independently proven defects. Parallel worker seconds are not wall-clock seconds.",
   "agent_p_native_time_attribution": {
-    "native_role_seconds": 36033.72479597293,
-    "recorded_model_transport_client_wait_seconds": 31881.70600271225,
-    "recorded_tool_seconds": 1801.7439980506897,
-    "unattributed_startup_shutdown_or_unmatched_seconds": 2350.274795209989,
+    "native_role_seconds": 35485.01252228301,
+    "recorded_model_transport_client_wait_seconds": 32223.095002651215,
+    "recorded_tool_seconds": 1858.4599981307983,
+    "unattributed_startup_shutdown_or_unmatched_seconds": 1403.4575215009972,
     "scope": "Native accepted-role total versus recorded sessions; overlap from historical failed attempts may prevent a complete partition."
   }
 }

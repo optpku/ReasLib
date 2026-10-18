@@ -1,0 +1,51 @@
+{
+  "item_key": "F-71181af55c4e24306b7f68fd",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_22.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "quadraticFenchelObjective_le_halfDualNormSq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.quadraticFenchelObjective_le_halfDualNormSq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsUnitDualNormWitnessOfPos",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.existsUnitDualNormWitnessOfPos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticFenchelObjective_eq_halfDualNormSq_atScaledWitness",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.quadraticFenchelObjective_eq_halfDualNormSq_atScaledWitness",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "half_squared_norm_conjugate_eq_half_dualNorm_sq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.half_squared_norm_conjugate_eq_half_dualNorm_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_primal_half_squared_norm_eq_half_norm_sq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.conjugate_function_primal_half_squared_norm_eq_half_norm_sq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "248a8cbf499d2144590ca9a18ae4f79f8ac5eb5420c58de584056818f4181ba5",
+  "source_target_sha256": "5c385298a3652e559e9fea0481476df827d0880b57676818008a2f214e7b442f"
+}

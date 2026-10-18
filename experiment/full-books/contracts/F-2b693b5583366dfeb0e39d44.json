@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_41.lean",
+  "source_sha256": "6ba0512499674c2f63806ee62497e88bab38d25688c0f979c07d080239730459",
+  "units": [
+    {
+      "item_key": "C-50eef992be916361a7279d30",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_41.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_projection_mapping_iff_inner_le_zero",
+      "kind": "theorem",
+      "line": 28,
+      "original_header": "theorem mem_projection_mapping_iff_inner_le_zero\n    (C : Set E) (hC_convex : Convex ℝ C) (x : E) {u : E} (hu : u ∈ C) :\n    u ∈ P[C] x ↔ ∀ y ∈ C, inner ℝ (x - u) (y - u) ≤ 0",
+      "natural_language_context": "Helper for Theorem 6.41: for a convex set `C`, a point `u ∈ C` belongs to the projection set\n`P[C] x` exactly when it satisfies the Hilbert-space variational inequality against every point of\n`C`.",
+      "source_sha256": "6ba0512499674c2f63806ee62497e88bab38d25688c0f979c07d080239730459",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-aa0593d97925dfef1682c71b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_41.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_eq_singleton_iff_inner_le_zero",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem projection_mapping_eq_singleton_iff_inner_le_zero\n    (C : Set E) (hC_convex : Convex ℝ C) (x : E) {u : E} (hu : u ∈ C) :\n    P[C] x = {u} ↔ ∀ y ∈ C, inner ℝ (x - u) (y - u) ≤ 0",
+      "natural_language_context": "Theorem 6.41: second projection theorem. For a convex set `C` and a point `u ∈ C`, the\nequality `P[C] x = {u}` holds if and only if `inner ℝ (x - u) (y - u) ≤ 0` for every `y ∈ C`.\nThe usual nonempty and closed hypotheses are unnecessary for this variational characterization\nonce a candidate point `u ∈ C` is fixed.",
+      "source_sha256": "6ba0512499674c2f63806ee62497e88bab38d25688c0f979c07d080239730459",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "Mathlib"
+      ]
+    }
+  ]
+}

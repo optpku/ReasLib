@@ -115,7 +115,7 @@ lemma non_euclidean_gradient_step_decrease_ge_dual_norm_sq
       (fun n ↦ by
         -- Admissibility places the chosen counterpart in the primal-counterpart set.
         simpa using
-          (non_euclidean_gradient_method_counterpart_sequence_mem_primalCounterparts hadm n))
+          (non_euclidean_gradient_method_counterpart_mem hadm n))
       hstepsize k
 
 /-- Helper for Theorem 10.67: if the Fréchet derivative vanishes at iterate `k`, then the next

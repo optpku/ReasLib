@@ -1,0 +1,87 @@
+{
+  "item_key": "F-58eb0aed5eae967f35538fe9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "piDualPairing",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.piDualPairing",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "piDualPairing_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.piDualPairing_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveWeight",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.positiveWeight",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "positiveWeight_pos",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.positiveWeight_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compositeWeightedL2PiLpPairing",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.compositeWeightedL2PiLpPairing",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "compositeWeightedL2PiLpPairing_apply",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.compositeWeightedL2PiLpPairing_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "compositeWeightedL2PiLpPairing_apply_bridge",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.compositeWeightedL2PiLpPairing_apply_bridge",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_piDualPairing_sSup_eq_dualNorm_compositeWeightedL2PiLpPairing",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.unit_piDualPairing_sSup_eq_dualNorm_compositeWeightedL2PiLpPairing",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_compositeWeightedL2UnitBall_piDualPairing_eq_weightedDualNormSum",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_11.0.exists_compositeWeightedL2UnitBall_piDualPairing_eq_weightedDualNormSum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualNorm_compositeWeightedL2PiLpPairing_eq_sqrt_sum_invWeight_mul_sq",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dualNorm_compositeWeightedL2PiLpPairing_eq_sqrt_sum_invWeight_mul_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_piDualPairing_sSup_eq_sqrt_sum_invWeight_mul_sq",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.unit_piDualPairing_sSup_eq_sqrt_sum_invWeight_mul_sq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1e417bfdffce2fc0bf527ab6e62d6fb7ad227631a58bd8ace2b8b268634142b8",
+  "source_target_sha256": "38de186a17019e3c11cf4323d5720d1444e9a997929fdeebf82e65139043ba8b"
+}

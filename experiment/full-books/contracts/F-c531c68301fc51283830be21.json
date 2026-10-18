@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_11.lean",
+  "source_sha256": "6c547868f02ab30bb7162180d72484a5c1827c235d38d5ec2a83ce2fb8b9ecd1",
+  "units": [
+    {
+      "item_key": "C-77d48d8c40e666ca67d6952a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_11.lean",
+      "chapter": "Chap03",
+      "source_name": "directional_derivative_pointwise_max_eq_sup'_active_gradient_pairings",
+      "kind": "theorem",
+      "line": 40,
+      "original_header": "theorem directional_derivative_pointwise_max_eq_sup'_active_gradient_pairings\n    (f : ι → E → EReal) (x d : E) (hdiff : ∀ i : ι, is_differentiable_at (f i) x) :\n    directional_derivative (fun y ↦ ⨆ i : ι, f i y) x d =\n      iSup fun i : {i : ι // f i x = iSup fun j : ι ↦ f j x} ↦\n        ((⟪∇ (fun y ↦ (f i y).toReal) x, d⟫ : ℝ) : EReal)",
+      "natural_language_context": "Proposition 3.11: if each function in a finite family of extended-real-valued functions is\ndifferentiable at `x` in the sense of Definition 3.10, then the directional derivative of the\npointwise maximum is the maximum of the active gradient pairings `⟪∇ f_i(x), d⟫`.",
+      "source_sha256": "6c547868f02ab30bb7162180d72484a5c1827c235d38d5ec2a83ce2fb8b9ecd1",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9"
+      ]
+    }
+  ]
+}

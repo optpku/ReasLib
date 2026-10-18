@@ -1,4 +1,6 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Basic
+import Mathlib.Analysis.InnerProductSpace.Projection.Minimal
+import Mathlib.Order.Filter.Extr
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24
 
 -- Declarations for this item will be appended below by the statement pipeline.

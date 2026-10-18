@@ -1,0 +1,27 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_25.lean",
+  "source_sha256": "bce65ff5a3a5a373d4c0ed3acf2a7093fa6541114e3bd2d3fdf842d69836c1eb",
+  "units": [
+    {
+      "item_key": "C-d07e7278449b47ef199c8ee4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_25.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_eq_singleton_of_nonempty_closed_convex",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "theorem projection_mapping_eq_singleton_of_nonempty_closed_convex\n    (x : E) : P[C] x = {Pp[C, hC_nonempty, hC_closed, hC_convex] x}",
+      "natural_language_context": "Theorem 6.25: first projection theorem. If `C` is a nonempty closed convex subset of a\ncomplete real inner product space, then the projection set `P[C] x` is the singleton\ncontaining the canonical metric projection `P_C(x)`.",
+      "source_sha256": "bce65ff5a3a5a373d4c0ed3acf2a7093fa6541114e3bd2d3fdf842d69836c1eb",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "Mathlib"
+      ]
+    }
+  ]
+}

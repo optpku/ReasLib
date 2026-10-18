@@ -142,7 +142,7 @@ theorem polar_cone_matrix_nonpositive_cone_eq_transpose_nonnegative_dual_cone
 -- `polar_cone_matrix_nonpositive_cone_eq_transpose_nonnegative_dual_cone`.
 /-- Example 2.7: for `S = {x : ℝ^n | A *ᵥ x ≤ 0}`, the support function `σ_S` is the indicator
 function of the Euclidean-dual image `{(Aᵀ *ᵥ λ) | λ ∈ ℝ^m_+}`. -/
-theorem support_function_matrix_nonpositive_cone_eq_indicator_transpose_nonnegative_dual_cone
+theorem support_function_eq_indicator_polar_cone
     (A : Matrix (Fin m) (Fin n) ℝ) :
     σ_ (matrix_nonpositive_cone A) = δ_(transpose_nonnegative_dual_cone A) :=
     by

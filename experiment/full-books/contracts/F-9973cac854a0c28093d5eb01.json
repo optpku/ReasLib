@@ -1,0 +1,213 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+  "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+  "units": [
+    {
+      "item_key": "C-75ee0574f9bbca6b0d8f9322",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "matrix_nonpositive_cone",
+      "kind": "abbrev",
+      "line": 22,
+      "original_header": "abbrev matrix_nonpositive_cone (A : Matrix (Fin m) (Fin n) ℝ) : PointedCone ℝ (Fin n → ℝ)",
+      "natural_language_context": "The cone cut out by the coordinatewise inequalities `A *ᵥ x ≤ 0`, realized as the preimage of\nthe positive cone under the matrix linear map.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-e1885b0833555f62f094e172",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "transpose_nonnegative_dual_cone",
+      "kind": "abbrev",
+      "line": 27,
+      "original_header": "abbrev transpose_nonnegative_dual_cone (A : Matrix (Fin m) (Fin n) ℝ) :\n    Set (Module.Dual ℝ (Fin n → ℝ))",
+      "natural_language_context": "The Euclidean-dual realization of `transpose_nonnegative_cone A`, transported along\n`dotProductEquiv ℝ (Fin n)`.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-6e5f1ee3764694528212e453",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "mem_matrix_nonpositive_cone",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem mem_matrix_nonpositive_cone (A : Matrix (Fin m) (Fin n) ℝ) (x : Fin n → ℝ) :\n    x ∈ matrix_nonpositive_cone A ↔ A *ᵥ x ≤ (0 : Fin m → ℝ)",
+      "natural_language_context": "",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-f8cc58eb6fa0a7450c0daebf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "mem_transpose_nonnegative_dual_cone",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem mem_transpose_nonnegative_dual_cone\n    (A : Matrix (Fin m) (Fin n) ℝ) (y : Module.Dual ℝ (Fin n → ℝ)) :\n    y ∈ transpose_nonnegative_dual_cone A ↔\n      ∃ z ∈ Set.Ici (0 : Fin m → ℝ), dotProductEquiv ℝ (Fin n) (Aᵀ *ᵥ z) = y",
+      "natural_language_context": "",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-12b68675cb15de1fcf0c5e42",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "dotProduct_dotProductEquiv_symm_apply",
+      "kind": "theorem",
+      "line": 63,
+      "original_header": "theorem dotProduct_dotProductEquiv_symm_apply\n    (y : Module.Dual ℝ (Fin n → ℝ)) (x : Fin n → ℝ) :\n    dotProduct ((dotProductEquiv ℝ (Fin n)).symm y) x = y x",
+      "natural_language_context": "Helper for Example 2.7: the coordinate representative of a dual vector evaluates on `x` by the\nusual dot product.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-7c90ba05cba3c77754106af8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "mem_polar_cone_matrix_nonpositive_cone_iff",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "theorem mem_polar_cone_matrix_nonpositive_cone_iff\n    (A : Matrix (Fin m) (Fin n) ℝ) (y : Module.Dual ℝ (Fin n → ℝ)) :\n    y ∈ (matrix_nonpositive_cone A).polarCone ↔\n      ∀ x : Fin n → ℝ, A *ᵥ x ≤ (0 : Fin m → ℝ) →\n        dotProduct ((dotProductEquiv ℝ (Fin n)).symm y) x ≤ 0",
+      "natural_language_context": "Helper for Example 2.7: membership in the polar cone of `matrix_nonpositive_cone A` is the\nFarkas-style implication written in coordinates through `dotProductEquiv ℝ (Fin n)`.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-705f39403d4d81d1300e9331",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "farkasImplication_iff_memTransposeNonnegativeDualCone",
+      "kind": "theorem",
+      "line": 103,
+      "original_header": "theorem farkasImplication_iff_memTransposeNonnegativeDualCone\n    (A : Matrix (Fin m) (Fin n) ℝ) (y : Module.Dual ℝ (Fin n → ℝ)) :\n    (∀ x : Fin n → ℝ, A *ᵥ x ≤ (0 : Fin m → ℝ) →\n        dotProduct ((dotProductEquiv ℝ (Fin n)).symm y) x ≤ 0) ↔\n      y ∈ transpose_nonnegative_dual_cone A",
+      "natural_language_context": "Helper for Example 2.7: the Farkas implication for the representing vector of `y` is exactly\nmembership of `y` in the Euclidean-dual transpose cone.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-d194f15c5df054a3f074a56f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "polar_cone_matrix_nonpositive_cone_eq_transpose_nonnegative_dual_cone",
+      "kind": "theorem",
+      "line": 129,
+      "original_header": "theorem polar_cone_matrix_nonpositive_cone_eq_transpose_nonnegative_dual_cone\n    (A : Matrix (Fin m) (Fin n) ℝ) :\n    (matrix_nonpositive_cone A).polarCone = transpose_nonnegative_dual_cone A",
+      "natural_language_context": "The polar cone of the matrix inequality set consists exactly of Euclidean-dual vectors of the\nform `Aᵀ *ᵥ λ` with `λ ≥ 0`.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    },
+    {
+      "item_key": "C-3e4ac0f378e6358487e5a08c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+      "chapter": "Chap02",
+      "source_name": "support_function_matrix_nonpositive_cone_eq_indicator_transpose_nonnegative_dual_cone",
+      "kind": "theorem",
+      "line": 145,
+      "original_header": "theorem support_function_matrix_nonpositive_cone_eq_indicator_transpose_nonnegative_dual_cone\n    (A : Matrix (Fin m) (Fin n) ℝ) :\n    σ_ (matrix_nonpositive_cone A) = δ_(transpose_nonnegative_dual_cone A)",
+      "natural_language_context": "Example 2.7: for `S = {x : ℝ^n | A *ᵥ x ≤ 0}`, the support function `σ_S` is the indicator\nfunction of the Euclidean-dual image `{(Aᵀ *ᵥ λ) | λ ∈ ℝ^m_+}`.",
+      "source_sha256": "761629af39dafe3ed99d60d936c1ba936078aff5766bd6d0014d879a00bf9537",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3"
+      ]
+    }
+  ]
+}

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Algebra.Order.CompleteField
 public import Mathlib.Data.EReal.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
 @[expose] public section ExtendedReals
 
@@ -79,5 +80,14 @@ public lemma extendedInf_not_bddBelow {A : Set ℝ} (hA : ¬ BddBelow A) :
   have hchain : (r : EReal) < (r : EReal) :=
     lt_trans (lt_trans hr (h_lt n)) hneg
   exact lt_irrefl _ hchain
+
+/-- Coercing a finite sum of real numbers into EReal equals the sum of the coerced real terms. -/
+public lemma ereal_coe_finset_sum {α : Type*} (s : Finset α) (φ : α → ℝ) :
+    ((s.sum φ : ℝ) : EReal) = s.sum (fun i ↦ ((φ i : ℝ) : EReal)) := by
+  classical
+  refine Finset.induction_on s ?_ ?_
+  · simp
+  · intro a s ha hs
+    rw [Finset.sum_insert ha, Finset.sum_insert ha, EReal.coe_add, hs]
 
 end ExtendedReals
