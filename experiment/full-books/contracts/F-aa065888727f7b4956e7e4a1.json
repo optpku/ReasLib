@@ -1,0 +1,216 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+  "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+  "units": [
+    {
+      "item_key": "C-0282ecd5641b5e8331b0a8d7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_penalty",
+      "kind": "def",
+      "line": 32,
+      "original_header": "def pair_difference_penalty (lam : ℝ) : E2 → EReal",
+      "natural_language_context": "The Euclidean two-coordinate penalty `(u, v) ↦ λ |u - v|`.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fb6604e974646b105fef5b59",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_penalty_eq_abs_inner",
+      "kind": "theorem",
+      "line": 37,
+      "original_header": "theorem pair_difference_penalty_eq_abs_inner (lam : ℝ) (hlam : 0 ≤ lam) :\n    pair_difference_penalty lam =\n      absolute_value_penalty 1 ∘ innerSL ℝ (toLp 2 ![lam, -lam])",
+      "natural_language_context": "For `λ ≥ 0`, the two-coordinate penalty is the rank-one absolute-value penalty attached to the\nvector `(λ, -λ)`.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0100c97e195ee1525c165fd9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_prox_correction",
+      "kind": "def",
+      "line": 54,
+      "original_header": "def pair_difference_prox_correction (lam y z : ℝ) : ℝ",
+      "natural_language_context": "The scalar shrinkage correction in Proposition 12.10.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d7039bcbaf4c14feded7814f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_prox_point",
+      "kind": "def",
+      "line": 58,
+      "original_header": "def pair_difference_prox_point (lam y z : ℝ) : E2",
+      "natural_language_context": "The explicit proximal point from Proposition 12.10.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7bf6d12c8cf2ec4378c0134e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_posPart_scale",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "private lemma pair_difference_posPart_scale (lam t : ℝ) (hlam : 0 ≤ lam) :\n    (lam * t)⁺ = lam * t⁺",
+      "natural_language_context": "",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ef51877db10e270e540bd521",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_sign_scale",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "private lemma pair_difference_sign_scale (lam y z : ℝ) (hlam : 0 < lam) :\n    Real.sign (lam * y - lam * z) = Real.sign (y - z)",
+      "natural_language_context": "",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5ceb00238b185e744520b163",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_real_sign_eq_signType",
+      "kind": "lemma",
+      "line": 87,
+      "original_header": "private lemma pair_difference_real_sign_eq_signType (r : ℝ) :\n    Real.sign r = (((SignType.sign r : SignType) : ℝ))",
+      "natural_language_context": "",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ed0e35682c91130775cbdb00",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "pair_difference_scaled_numerator",
+      "kind": "lemma",
+      "line": 97,
+      "original_header": "private lemma pair_difference_scaled_numerator (lam y z : ℝ) (hlam : 0 < lam) :\n    (|lam * y - lam * z| - 2 * lam ^ 2)⁺ *\n        (((SignType.sign (lam * y - lam * z) : SignType) : ℝ)) -\n        (lam * y - lam * z) =\n      lam * (((|y - z| - 2 * lam)⁺ * (((SignType.sign (y - z) : SignType) : ℝ))) - (y - z))",
+      "natural_language_context": "",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c1ef9a69369a74de8b0de8a0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "prox_pair_difference_penalty_eq_singleton_soft_thresholding",
+      "kind": "theorem",
+      "line": 122,
+      "original_header": "theorem prox_pair_difference_penalty_eq_singleton_soft_thresholding\n    (lam y z : ℝ) (hlam : 0 < lam) :\n    prox[pair_difference_penalty lam] (toLp 2 ![y, z]) =\n      {(toLp 2 ![y, z]) +\n        (((𝒯[2 * lam ^ 2] (lam * y - lam * z) - (lam * y - lam * z)) / (2 * lam ^ 2)) •\n          (toLp 2 ![lam, -lam]))}",
+      "natural_language_context": "Proposition 12.10 (1) in the Chapter 6 soft-thresholding form: for `λ > 0`, the proximal mapping\nof `(u, v) ↦ λ |u - v|` at `(y, z)` is the singleton given by the rank-one soft-thresholding\ncorrection along `(λ, -λ)`.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c7210513d89d420f15155b64",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_10.lean",
+      "chapter": "Chap12",
+      "source_name": "prox_pair_difference_penalty_eq_singleton",
+      "kind": "theorem",
+      "line": 153,
+      "original_header": "theorem prox_pair_difference_penalty_eq_singleton\n    (lam : ℝ) (hlam : 0 ≤ lam) (y z : ℝ) :\n    prox[pair_difference_penalty lam] (toLp 2 ![y, z]) =\n      {pair_difference_prox_point lam y z}",
+      "natural_language_context": "Proposition 12.10 (2): for `λ ≥ 0`, the proximal mapping of `(u, v) ↦ λ |u - v|` at `(y, z)` is\nthe singleton containing the explicit shrinkage point from the textbook sign/positive-part\nformula.",
+      "source_sha256": "e506efe08cacdb3e570a9b5fd9ca55e24e463940e9be2197f925c76534a00231",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

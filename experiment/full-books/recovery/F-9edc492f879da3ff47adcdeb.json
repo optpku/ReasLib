@@ -1,0 +1,69 @@
+{
+  "item_key": "F-9edc492f879da3ff47adcdeb",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_54.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "quadratic_branch_le_penalized_norm",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.quadratic_branch_le_penalized_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affine_branch_le_penalized_norm",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.affine_branch_le_penalized_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "huber_function_le_norm_penalty_penalized",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.huber_function_le_norm_penalty_penalized",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_penalty_penalized_eq_huber_at_radial_candidate",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.norm_penalty_penalized_eq_huber_at_radial_candidate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coe_huber_function_apply_piecewise",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.coe_huber_function_apply_piecewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_norm_penalty_eq_huber_function",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.moreau_envelope_norm_penalty_eq_huber_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_norm_penalty_eq_piecewise",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.moreau_envelope_norm_penalty_eq_piecewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_norm_penalty_toReal_eq_huber_function",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.moreau_envelope_norm_penalty_toReal_eq_huber_function",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c74524d9a8a8d21e382954a4663e3946dc65d64e74d655809d48088204afe5f0",
+  "source_target_sha256": "0ff172f26eee798c8db026019d932cc290c78309d12066592b5b6a2331952f68"
+}

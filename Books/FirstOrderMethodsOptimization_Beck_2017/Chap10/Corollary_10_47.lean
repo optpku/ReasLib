@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.FDeriv.Affine
+import Mathlib.Analysis.Normed.Operator.Basic
+import Mathlib.Data.NNReal.Basic
+import Mathlib.Data.Real.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46
 
 -- Declarations for this item will be appended below by the statement pipeline.

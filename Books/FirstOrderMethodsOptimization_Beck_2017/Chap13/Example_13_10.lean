@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Order.Filter.Extr
+import Mathlib.Topology.MetricSpace.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1
@@ -65,7 +72,7 @@ theorem neg_normalized_gradient_mem_primalCounterparts
 -- characterization `mem_Λ_iff` for `toDualMap ℝ E (-∇ f(x))`.
 /-- For the unit-ball constrained problem, the Chapter 13 conditional-gradient oracle set is
 exactly the Chapter 10 unit-ball primal-counterpart set for the negative gradient functional. -/
-theorem mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts
+theorem unit_ball_argmin_iff_mem_primalCounterparts
     {f : E → ℝ} {x p : E} :
     p ∈ generalized_conditional_gradient_argmin f (extendedIndicator B) x ↔
       p ∈ Λ[toDualMap ℝ E (-∇ f x)] := by
@@ -111,15 +118,21 @@ theorem mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCoun
           neg_le_neg hq_le
         simpa [InnerProductSpace.toDualMap_apply_apply, real_inner_comm] using hneg_le
 
+@[deprecated unit_ball_argmin_iff_mem_primalCounterparts (since := "2026-10-18")] theorem mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts
+    {f : E → ℝ} {x p : E} :
+    p ∈ generalized_conditional_gradient_argmin f (extendedIndicator B) x ↔
+      p ∈ Λ[toDualMap ℝ E (-∇ f x)] :=
+  unit_ball_argmin_iff_mem_primalCounterparts
+
 -- Proof sketch: combine the previous Chapter 10 membership theorem with the bridge theorem
 -- identifying the Chapter 13 unit-ball argmin owner with `Λ[toDualMap ℝ E (-∇ f x)]`.
 /-- The normalized negative gradient is a valid Chapter 13 conditional-gradient oracle choice for
 the unit-ball constrained problem. -/
-theorem neg_normalized_gradient_mem_unit_ball_generalized_conditional_gradient_argmin
+theorem neg_normalized_gradient_mem_unit_ball_argmin
     (f : E → ℝ) (x : E) :
     -((‖∇ f x‖)⁻¹ • ∇ f x) ∈ generalized_conditional_gradient_argmin
       f (extendedIndicator B) x := by
-  rw [mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts]
+  rw [unit_ball_argmin_iff_mem_primalCounterparts]
   exact neg_normalized_gradient_mem_primalCounterparts f x
 
 /-- Helper for Example 13.10: pairing the gradient with its normalized direction yields its norm.
@@ -148,13 +161,13 @@ lemma inner_gradient_normalized_eq_norm
 /-- Example 13.10 (1): for the unit-ball constrained problem, the canonical conditional-gradient
 gap `S[f, δ_B](x)` is `⟪∇ f(x), x⟫ + ‖∇ f(x)‖`. Equivalently, the normalized negative gradient is
 the corresponding oracle choice realizing this gap. -/
-theorem unit_ball_generalized_conditional_gradient_norm_eq_inner_gradient_add_norm
+theorem unit_ball_gap_eq_inner_gradient_add_norm
     (f : E → ℝ) {x : E} (hx : x ∈ B) :
     S[f, extendedIndicator B](x) =
       ((inner ℝ (∇ f x) x + ‖∇ f x‖ : ℝ) : EReal) := by
   let p : E := -((‖∇ f x‖)⁻¹ • ∇ f x)
   have hp_argmin : p ∈ generalized_conditional_gradient_argmin f (extendedIndicator B) x := by
-    simpa [p] using neg_normalized_gradient_mem_unit_ball_generalized_conditional_gradient_argmin f x
+    simpa [p] using neg_normalized_gradient_mem_unit_ball_argmin f x
   have hp_primal : p ∈ Λ[toDualMap ℝ E (-∇ f x)] := by
     simpa [p] using neg_normalized_gradient_mem_primalCounterparts f x
   have hpB : p ∈ B :=

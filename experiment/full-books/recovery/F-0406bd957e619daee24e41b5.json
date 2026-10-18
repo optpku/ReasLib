@@ -1,0 +1,75 @@
+{
+  "item_key": "F-0406bd957e619daee24e41b5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_2_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "convexFunctionNeBotOfMemInteriorFiniteDomain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.convexFunctionNeBotOfMemInteriorFiniteDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "properExtendedRealFunctionOfConvexInteriorFiniteDomain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.properExtendedRealFunctionOfConvexInteriorFiniteDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eventuallyMemFiniteDomainAlong",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.eventuallyMemFiniteDomainAlong",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directionalDerivativeIsProperExtendedRealFunction",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.directionalDerivativeIsProperExtendedRealFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directionalDerivativeSegmentIneq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.directionalDerivativeSegmentIneq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDirectionalDerivativeAtNonnegSmul",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.hasDirectionalDerivativeAtNonnegSmul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directional_derivative_is_convex_function",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.directional_derivative_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directional_derivative_nonneg_smul",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.directional_derivative_nonneg_smul",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "eef3ebcf1788961afda32ae4e119e65039686065786961c104b894e69d06c31a",
+  "source_target_sha256": "2e8bc62a818cb250e8893e51b45e576672dc09ea06a75f4f276c4054cacda7b6"
+}

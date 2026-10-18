@@ -1,0 +1,27 @@
+{
+  "item_key": "F-9243eda3eb1461f6b588eefa",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isotropic_two_dimensional_total_variation_denoising_objective_formula",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.isotropic_two_dimensional_total_variation_denoising_objective_formula",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ff6fbe5523872d4d1414b639fcbe27576ce0d6186cd482dae73e6b85d23394b0",
+  "source_target_sha256": "12bdb2ec3e3f9a61fb0aaf99b7671a350694a37538d5bff7ea1804c1706b4f5c"
+}

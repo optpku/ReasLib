@@ -1,0 +1,99 @@
+{
+  "item_key": "F-f6af8348b7b64cc27718cfc6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "symmetric_matrix_min_eigenvalue",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.symmetric_matrix_min_eigenvalue",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "Matrix.PosDef.isSymm",
+      "certificate": "Matrix.PosDef.recovered_1",
+      "public_reference": "_root_.Matrix.PosDef.isSymm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrixIsHermitianOfIsSymmReal",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.matrixIsHermitianOfIsSymmReal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticAffineFunctionOnL2SubHalfSigmaNormSq",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.quadraticAffineFunctionOnL2SubHalfSigmaNormSq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticAffineFunctionOnL2Gap",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.quadraticAffineFunctionOnL2Gap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticAffineFunctionOnL2ConvexOn_iff_posSemidef",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.quadraticAffineFunctionOnL2ConvexOn_iff_posSemidef\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalarMatrixLe_iff_le_symmetricMatrixMinEigenvalue",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.scalarMatrixLe_iff_le_symmetricMatrixMinEigenvalue\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexOn_univ_of_subsingleton",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.strongConvexOn_univ_of_subsingleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subsingletonQuadraticStrongConvexExists_iff_posDef",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_11.0.subsingletonQuadraticStrongConvexExists_iff_posDef\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_affine_function_on_l2_strongConvexOn_iff_posSemidef_shift",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.quadratic_affine_function_on_l2_strongConvexOn_iff_posSemidef_shift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_affine_function_on_l2_strongConvexOn_iff_le_min_eigenvalue",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.quadratic_affine_function_on_l2_strongConvexOn_iff_le_min_eigenvalue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_affine_function_on_l2_exists_pos_strongConvexOn_iff_posDef",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.quadratic_affine_function_on_l2_exists_pos_strongConvexOn_iff_posDef",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_matrix_min_eigenvalue_isGreatest_strongConvexity_parameter",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.symmetric_matrix_min_eigenvalue_isGreatest_strongConvexity_parameter",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "766c0eaac2f8f0f91bbd579aebf1c06877144141c7b8b2ee43ccb554bd9b7942",
+  "source_target_sha256": "c3d4650204188335cee8b5b4f8a798f2db20ab3ed36de988a3b862650dae5538"
+}

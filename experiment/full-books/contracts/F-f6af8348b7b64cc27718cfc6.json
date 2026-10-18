@@ -1,0 +1,279 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+  "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+  "units": [
+    {
+      "item_key": "C-53a554df173510e1abfe44c7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "symmetric_matrix_min_eigenvalue",
+      "kind": "def",
+      "line": 36,
+      "original_header": "noncomputable def symmetric_matrix_min_eigenvalue (A : Matrix (Fin n) (Fin n) ℝ)\n    (hA : A.IsSymm) (hn : 0 < n) : ℝ",
+      "natural_language_context": "The smallest eigenvalue of a real symmetric `n × n` matrix, using the canonical descending\nHermitian spectrum endpoint `⊤` when `n > 0`.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-7bd45aa62110b8b7f3165273",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "Matrix.PosDef.isSymm",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem Matrix.PosDef.isSymm {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.PosDef) : A.IsSymm",
+      "natural_language_context": "Companion bridge: a positive-definite real matrix is symmetric, so the source-facing\n`symmetric_matrix_min_eigenvalue` applies without an extra symmetry hypothesis.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-c3296753748d8c25a0355331",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "matrixIsHermitianOfIsSymmReal",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "private theorem matrixIsHermitianOfIsSymmReal\n    {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsSymm) : A.IsHermitian",
+      "natural_language_context": "Helper for Proposition 5.11: a real symmetric matrix is Hermitian.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-ed33444c2c9ca680da970020",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadraticAffineFunctionOnL2SubHalfSigmaNormSq",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "private theorem quadraticAffineFunctionOnL2SubHalfSigmaNormSq\n    (A : Matrix (Fin n) (Fin n) ℝ) (b : X) (c σ : ℝ) (x : EuclideanSpace ℝ (Fin n)) :\n    quadratic_affine_function_on_lp (2 : ENNReal) A b c x - σ / 2 * ‖x‖ ^ (2 : ℕ) =\n      quadratic_affine_function_on_lp (2 : ENNReal) (A - σ • 1) b c x",
+      "natural_language_context": "Helper for Proposition 5.11: subtracting `(σ / 2) * ‖x‖²` from the `ℓ₂` quadratic replaces\n`A` by the shifted matrix `A - σ I`.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-ffad22f690295e5474cec139",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadraticAffineFunctionOnL2Gap",
+      "kind": "theorem",
+      "line": 72,
+      "original_header": "private theorem quadraticAffineFunctionOnL2Gap\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (b : X) (c α β : ℝ)\n    (hab : α + β = 1) (x y : EuclideanSpace ℝ (Fin n)) :\n    α * quadratic_affine_function_on_lp (2 : ENNReal) A b c x +\n        β * quadratic_affine_function_on_lp (2 : ENNReal) A b c y -\n        quadratic_affine_function_on_lp (2 : ENNReal) A b c (α • x + β • y) =\n      (α * β / 2) * dotProduct (x - y).ofLp (A *ᵥ (x - y).ofLp)",
+      "natural_language_context": "Helper for Proposition 5.11: the weighted Jensen gap of the Euclidean quadratic owner is the\nquadratic form of `A` evaluated on `x - y`.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-bd864f05768bb7909870999b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadraticAffineFunctionOnL2ConvexOn_iff_posSemidef",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "private theorem quadraticAffineFunctionOnL2ConvexOn_iff_posSemidef\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (b : X) (c : ℝ) :\n    ConvexOn ℝ Set.univ (quadratic_affine_function_on_lp (2 : ENNReal) A b c) ↔ A.PosSemidef",
+      "natural_language_context": "Helper for Proposition 5.11: the Euclidean quadratic owner is convex exactly when its\nHessian matrix is positive semidefinite.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-5c97a9c9729c6b43a0f0bcdf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "scalarMatrixLe_iff_le_symmetricMatrixMinEigenvalue",
+      "kind": "theorem",
+      "line": 152,
+      "original_header": "private theorem scalarMatrixLe_iff_le_symmetricMatrixMinEigenvalue\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (hn : 0 < n) (σ : ℝ) :\n    σ • (1 : Matrix (Fin n) (Fin n) ℝ) ≤ A ↔ σ ≤ symmetric_matrix_min_eigenvalue A hA hn",
+      "natural_language_context": "Helper for Proposition 5.11: under matrix order, `σ I ≤ A` is equivalent to the smallest\nordered Hermitian eigenvalue of `A` being at least `σ`.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-865a14cffa6fb823a4e86fd5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "strongConvexOn_univ_of_subsingleton",
+      "kind": "theorem",
+      "line": 191,
+      "original_header": "private theorem strongConvexOn_univ_of_subsingleton\n    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Subsingleton E]\n    (σ : ℝ) (f : E → ℝ) : StrongConvexOn Set.univ σ f",
+      "natural_language_context": "Helper for Proposition 5.11: on a subsingleton real inner product space, every real-valued\nfunction is strongly convex with any modulus because every segment is constant.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-859839c31ede432724e85400",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "subsingletonQuadraticStrongConvexExists_iff_posDef",
+      "kind": "theorem",
+      "line": 212,
+      "original_header": "private theorem subsingletonQuadraticStrongConvexExists_iff_posDef\n    (A : Matrix (Fin n) (Fin n) ℝ) (b : X) (c : ℝ) (hn : ¬ 0 < n) :\n    (∃ σ : ℝ, 0 < σ ∧\n      StrongConvexOn Set.univ σ (quadratic_affine_function_on_lp (2 : ENNReal) A b c)) ↔\n      A.PosDef",
+      "natural_language_context": "Helper for Proposition 5.11: in dimension `0`, positive-modulus strong convexity and matrix\npositive definiteness are both vacuous.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-ec0526a2fb36010bfdb047fe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadratic_affine_function_on_l2_strongConvexOn_iff_posSemidef_shift",
+      "kind": "theorem",
+      "line": 240,
+      "original_header": "theorem quadratic_affine_function_on_l2_strongConvexOn_iff_posSemidef_shift\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (b : X) (c σ : ℝ) :\n    StrongConvexOn Set.univ σ (quadratic_affine_function_on_lp (2 : ENNReal) A b c) ↔\n      (A - σ • 1).PosSemidef",
+      "natural_language_context": "Proposition 5.11 (1): for the quadratic function `x ↦ (1 / 2) xᵀ A x + bᵀ x + c` on `ℝ^n`\nequipped with the `ℓ₂` norm, strong convexity with parameter `σ` is equivalent to the shifted\nsymmetric matrix `A - σ I` being positive semidefinite.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-9aa78ca8d000c9e8831e2be5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadratic_affine_function_on_l2_strongConvexOn_iff_le_min_eigenvalue",
+      "kind": "theorem",
+      "line": 270,
+      "original_header": "theorem quadratic_affine_function_on_l2_strongConvexOn_iff_le_min_eigenvalue\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (hn : 0 < n) (b : X) (c σ : ℝ) :\n    StrongConvexOn Set.univ σ (quadratic_affine_function_on_lp (2 : ENNReal) A b c) ↔\n      σ ≤ symmetric_matrix_min_eigenvalue A hA hn",
+      "natural_language_context": "Proposition 5.11 (2): for a real symmetric quadratic form, the strong-convexity modulus `σ`\nis admissible exactly when it does not exceed the smallest eigenvalue of the Hessian matrix `A`.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-838c30c7a04b8b78535dfefd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "quadratic_affine_function_on_l2_exists_pos_strongConvexOn_iff_posDef",
+      "kind": "theorem",
+      "line": 289,
+      "original_header": "theorem quadratic_affine_function_on_l2_exists_pos_strongConvexOn_iff_posDef\n    (A : Matrix (Fin n) (Fin n) ℝ) (hA : A.IsSymm) (b : X) (c : ℝ) :\n    (∃ σ : ℝ, 0 < σ ∧\n      StrongConvexOn Set.univ σ (quadratic_affine_function_on_lp (2 : ENNReal) A b c)) ↔\n      A.PosDef",
+      "natural_language_context": "Proposition 5.11 (3): the quadratic function `x ↦ (1 / 2) xᵀ A x + bᵀ x + c` on `ℝ^n` is\nstrongly convex for some positive modulus if and only if its symmetric Hessian matrix `A` is\npositive definite.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    },
+    {
+      "item_key": "C-e77c89f74f02cafc13c2cd4f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Proposition_5_11.lean",
+      "chapter": "Chap05",
+      "source_name": "symmetric_matrix_min_eigenvalue_isGreatest_strongConvexity_parameter",
+      "kind": "theorem",
+      "line": 329,
+      "original_header": "theorem symmetric_matrix_min_eigenvalue_isGreatest_strongConvexity_parameter\n    (A : Matrix (Fin n) (Fin n) ℝ) (hn : 0 < n) (hApos : A.PosDef) (b : X) (c : ℝ) :\n    IsGreatest\n      {σ : ℝ | 0 < σ ∧\n        StrongConvexOn Set.univ σ (quadratic_affine_function_on_lp (2 : ENNReal) A b c)}\n      (symmetric_matrix_min_eigenvalue A hApos.isSymm hn)",
+      "natural_language_context": "Proposition 5.11 (4): if the quadratic Hessian matrix `A` is positive definite, then its\nsmallest eigenvalue is the largest positive strong-convexity parameter of the associated quadratic\nfunction on `ℝ^n` with the `ℓ₂` norm.",
+      "source_sha256": "c002b65549f9bef1dddc632597071fcade6b3438f8a33574b725c346b8baf6da",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "Mathlib.Analysis.Convex.Strong",
+        "Mathlib.Analysis.Matrix.Spectrum"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+  "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+  "units": [
+    {
+      "item_key": "C-430657ea348015289de2b478",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance",
+      "kind": "def",
+      "line": 29,
+      "original_header": "def bregmanDistance (ω : E → EReal) (x y : E) : ℝ",
+      "natural_language_context": "The Bregman-distance component of Definition 9.2: the Bregman distance associated with a\nproper closed convex potential `ω`,\nviewed as a totalized real-valued function with intended source domain\n`dom(ω) × dom(∂ ω)`, is\n`B_ω(x, y) = ω(x) - ω(y) - ⟪∇ω(y), x - y⟫` on finite points.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-2ab68d9d3be736d2156667c1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_def",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "@[simp] theorem bregmanDistance_def (ω : E → EReal) (x y : E) :\n    B[ω] x y =\n      (ω x).toReal - (ω y).toReal - inner ℝ (∇ (fun z ↦ (ω z).toReal) y) (x - y)",
+      "natural_language_context": "The defining formula for `bregmanDistance` at `(x, y)` is\n`ω(x) - ω(y) - ⟪∇ω(y), x - y⟫` on finite points.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-028b0e582f0994653648d841",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_self_eq_zero",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "@[simp] theorem bregmanDistance_self_eq_zero (ω : E → EReal) (x : E) :\n    B[ω] x x = 0",
+      "natural_language_context": "The Bregman distance of a point from itself is zero.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-11c3ce96fc4357148a9de383",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_eq_zero_of_eq",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem bregmanDistance_eq_zero_of_eq (ω : E → EReal) {x y : E} (hxy : x = y) :\n    B[ω] x y = 0",
+      "natural_language_context": "If the two arguments coincide, then the Bregman distance vanishes.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "bregmanDistance"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "bregmanDistance_def"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "bregmanDistance_self_eq_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "bregmanDistance_eq_zero_of_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "bregmanDistance_apply_real"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsBregmanPotentialOn"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "IsBregmanPotentialOn.strongConvexOn_add_indicator"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "effectiveDomainAddIndicator_eq"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "toRealAddIndicator_eqOn"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-3f4a27db2d90c91a056d4cd3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_apply_real",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "@[simp] theorem bregmanDistance_apply_real (ω : E → ℝ) (x y : E) :\n    B[ω] x y = ω x - ω y - inner ℝ (∇ ω y) (x - y)",
+      "natural_language_context": "For a real-valued potential, the Chapter 9 Bregman distance specializes to the textbook\nformula `ω(x) - ω(y) - ⟪∇ω(y), x - y⟫`.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-597c56cdb475d1a3052185ba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "IsBregmanPotentialOn",
+      "kind": "class",
+      "line": 77,
+      "original_header": "class IsBregmanPotentialOn (ω : E → EReal) (C : Set E) (σ : ℝ) : Prop\n    extends IsProperExtendedRealFunction ω where\n  closed : LowerSemicontinuous ω\n  convex : is_convex_function ω\n  differentiableOn_subdifferential_domain :\n    DifferentiableOn ℝ (fun x ↦ (ω x).toReal) (subdifferential_domain ω)\n  subset_effective_domain : C ⊆ effective_domain ω\n  sigma_pos : 0 < σ\n  strongConvexOn : StrongConvexOn C σ (fun x ↦ (ω x).toReal)\n\n/-- Helper for Definition 9.2: for a Bregman potential on `C`, the constrained potential\n`ω + δ_ C` has effective domain exactly `C`. -/",
+      "natural_language_context": "A Bregman potential on `C` with modulus `σ` is proper, closed, convex, differentiable on\n`dom(∂ ω)`, contains `C` in `dom(ω)`, and has `ω.toReal` `σ`-strongly convex on `C`. The\nequivalent constrained-potential formulation for `ω + δ_C` is derived below.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-533afdd01041e5a562c5f6a8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "effectiveDomainAddIndicator_eq",
+      "kind": "theorem",
+      "line": 89,
+      "original_header": "private theorem effectiveDomainAddIndicator_eq\n    {ω : E → EReal} {C : Set E} {σ : ℝ} (hω : IsBregmanPotentialOn ω C σ) :\n    effective_domain (ω + δ_ C) = C",
+      "natural_language_context": "Helper for Definition 9.2: for a Bregman potential on `C`, the constrained potential\n`ω + δ_ C` has effective domain exactly `C`.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-6f681245f6b740f3482e6314",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "toRealAddIndicator_eqOn",
+      "kind": "theorem",
+      "line": 110,
+      "original_header": "private theorem toRealAddIndicator_eqOn\n    {ω : E → EReal} {C : Set E} :\n    Set.EqOn (fun x ↦ ((ω + δ_ C) x).toReal) (fun x ↦ (ω x).toReal) C",
+      "natural_language_context": "Helper for Definition 9.2: on feasible points, the constrained potential `ω + δ_ C` has the\nsame real value as `ω`.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    },
+    {
+      "item_key": "C-ea465376852503f490bfad48",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+      "chapter": "Chap09",
+      "source_name": "IsBregmanPotentialOn.strongConvexOn_add_indicator",
+      "kind": "theorem",
+      "line": 124,
+      "original_header": "theorem IsBregmanPotentialOn.strongConvexOn_add_indicator\n    {ω : E → EReal} {C : Set E} {σ : ℝ} (hω : IsBregmanPotentialOn ω C σ) :\n    StrongConvexOn (effective_domain (ω + δ_ C)) σ\n      (fun x ↦ ((ω + δ_ C) x).toReal)",
+      "natural_language_context": "Definition 9.2: a Bregman potential on `C` yields the constrained-potential\nstrong-convexity statement for `ω + δ_C` on its effective domain, matching the textbook package\nof standing assumptions via the canonical constrained-potential view.",
+      "source_sha256": "34cd1ec9041b73123ec7bd841c163868c63550b3dba0ec13e68cf834e6773a35",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6"
+      ]
+    }
+  ]
+}

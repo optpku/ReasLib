@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Convex.Deriv
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3

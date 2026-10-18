@@ -1,0 +1,146 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+  "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+  "units": [
+    {
+      "item_key": "C-f98b1c0f195e19944e9daf24",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_objective",
+      "kind": "def",
+      "line": 28,
+      "original_header": "def dual_based_proximal_gradient_lagrange_dual_objective\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : Module.Dual ℝ Y → EReal",
+      "natural_language_context": "Helper for Definition 12.4: the canonical dual-space realization of the Lagrange dual\nobjective, written with the Chapter 4 conjugate owner and the pullback `A.dualMap`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-87fc4ad54a74bae0077a4baf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_objective_apply",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_lagrange_dual_objective_apply\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y) :\n    dual_based_proximal_gradient_lagrange_dual_objective f g A y =\n      -conjugate_function f (A.dualMap y) - conjugate_function g (-y)",
+      "natural_language_context": "Evaluating the Lagrange dual objective at `y` gives `-f*(Aᵀ y) - g*(-y)`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-8075e6cf93a911d2b9bbd0b0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_objective_primal",
+      "kind": "abbrev",
+      "line": 51,
+      "original_header": "abbrev dual_based_proximal_gradient_lagrange_dual_objective_primal\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : Y → EReal",
+      "natural_language_context": "The source-space Lagrange dual objective for Definition 12.4 is\n`q(y) = -f*(Aᵀ y) - g*(-y)`, with `Aᵀ y` realized by `A.adjoint y` under the chapter's\ninner-product identifications.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-04604016e5655cdeb367287c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_objective_primal_apply",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_lagrange_dual_objective_primal_apply\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Y) :\n    dual_based_proximal_gradient_lagrange_dual_objective_primal f g A y =\n      -(f∗) (A.adjoint y) - (g∗) (-y)",
+      "natural_language_context": "Evaluating the Chapter 12 dual objective on the primal-space variable `y` gives the source\nformula `q(y) = -f*(Aᵀ y) - g*(-y)`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-57057c07675d7d68ed9e70c8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_objective_eq_sInf_lagrangian_formula",
+      "kind": "theorem",
+      "line": 89,
+      "original_header": "theorem dual_based_proximal_gradient_lagrange_dual_objective_eq_sInf_lagrangian_formula\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)\n    (hf_proper : IsProperExtendedRealFunction f) (hg_proper : IsProperExtendedRealFunction g) :\n    dual_based_proximal_gradient_lagrange_dual_objective f g A y =\n      sInf (Set.range fun xz : E × Y ↦\n        dual_based_proximal_gradient_lagrangian f g A xz.1 xz.2 y)",
+      "natural_language_context": "Definition 12.4: for proper extended-real-valued `f` and `g`, minimizing the Definition 12.3\nLagrangian over `(x, z)` yields the dual objective `q(y)`. This is the Chapter 12 analogue of the\nChapter 4 split Fenchel identity `q(y) = inf_{x,z} L(x, z; y)`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-681221c81d4523f2a1dcbd5d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_problem_value",
+      "kind": "def",
+      "line": 200,
+      "original_header": "def dual_based_proximal_gradient_lagrange_dual_problem_value\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) : EReal",
+      "natural_language_context": "The optimal value `q_opt` of the Lagrange dual problem is the supremum of the range of the\ndual objective `q`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    },
+    {
+      "item_key": "C-c4c872d4f170bc67dcf0effe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_lagrange_dual_problem_value_eq_sSup",
+      "kind": "theorem",
+      "line": 205,
+      "original_header": "@[simp] theorem dual_based_proximal_gradient_lagrange_dual_problem_value_eq_sSup\n    (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) :\n    dual_based_proximal_gradient_lagrange_dual_problem_value f g A =\n      sSup (Set.range (dual_based_proximal_gradient_lagrange_dual_objective f g A))",
+      "natural_language_context": "Expanding `q_opt` gives the supremum of the attained values of the dual objective `q`.",
+      "source_sha256": "d55bd892e420f2f30150153e911cc0b6f9b6b2d549830511ea3684b1d0fc0b5f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_3"
+      ]
+    }
+  ]
+}

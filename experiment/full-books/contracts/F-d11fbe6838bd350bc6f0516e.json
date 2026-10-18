@@ -1,0 +1,44 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+  "source_sha256": "43469287ff4cffcef950c4eb3dcc374af8b0587479c46c27c29dbf2437b9ee27",
+  "units": [
+    {
+      "item_key": "C-742870f279fcb2822585f84a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": "SubgradientNormBoundOn",
+      "kind": "structure",
+      "line": 21,
+      "original_header": "structure SubgradientNormBoundOn (f : E → EReal) (C : Set E) where\n  L_f : ℝ\n  L_f_pos : 0 < L_f\n  norm_le {x : E} {g : StrongDual ℝ E}\n      (hx : x ∈ C) (hg : g ∈ strongDualSubdifferential f x) : ‖g‖ ≤ L_f\n\n/-- A subgradient norm bound is canonically used as its underlying bound constant `L_f`. -/",
+      "natural_language_context": "Assumption 8.12: a subgradient norm bound on `f` over `C` consists of a constant `L_f > 0`\nsuch that every continuous-dual subgradient of `f` at every point of `C` has norm at most\n`L_f`.",
+      "source_sha256": "43469287ff4cffcef950c4eb3dcc374af8b0587479c46c27c29dbf2437b9ee27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1"
+      ]
+    },
+    {
+      "item_key": "C-debd6ab80902df1e44030dde",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+      "chapter": "Chap08",
+      "source_name": null,
+      "kind": "instance",
+      "line": 28,
+      "original_header": "instance {f : E → EReal} {C : Set E} : CoeOut (SubgradientNormBoundOn f C) ℝ where\n  coe h",
+      "natural_language_context": "A subgradient norm bound is canonically used as its underlying bound constant `L_f`.",
+      "source_sha256": "43469287ff4cffcef950c4eb3dcc374af8b0587479c46c27c29dbf2437b9ee27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1"
+      ]
+    }
+  ]
+}

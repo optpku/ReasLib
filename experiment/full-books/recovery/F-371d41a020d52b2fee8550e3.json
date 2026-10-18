@@ -1,0 +1,237 @@
+{
+  "item_key": "F-371d41a020d52b2fee8550e3",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_50.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sum_of_k_largest_constraint_set",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.sum_of_k_largest_constraint_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_sum_of_k_largest_constraint_set_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_sum_of_k_largest_constraint_set_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_constraint_set_eq_preimage_coordinateHyperplane_inter_box",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.sum_of_k_largest_constraint_set_eq_preimage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_constraint_set_nonempty",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.sum_of_k_largest_constraint_set_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_constraint_set_closed",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.sum_of_k_largest_constraint_set_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_constraint_set_convex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.sum_of_k_largest_constraint_set_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordinateList",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.coordinateList\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "sum_of_k_largest_values",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.sum_of_k_largest_values",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_length",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_length\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_map_fst",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_map_fst\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_indices_nodup",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_indices_nodup\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_pos_lt",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_pos_lt\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_pos",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_pos\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_snd_pos_lt",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_snd_pos_lt\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_snd_pos",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_snd_pos\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ranked_coordinate_pairs_index_lt",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_pairs_index_lt\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_perm",
+      "certificate": "recovered_17",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_perm\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ranked_coordinate_perm_injective",
+      "certificate": "recovered_18",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_perm_injective\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordinate_at_ranked_coordinate_perm_eq_ranked_value",
+      "certificate": "recovered_19",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.coordinate_at_ranked_coordinate_perm_eq_ranked_value\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_values_eq_sum_ranked_prefix",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.sum_of_k_largest_values_eq_sum_ranked_prefix\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_eq_sum_ranked_coordinates",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.inner_eq_sum_ranked_coordinates\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_value",
+      "certificate": "recovered_22",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_value\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "ofFn_ranked_value",
+      "certificate": "recovered_23",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ofFn_ranked_value\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_value_antitone",
+      "certificate": "recovered_24",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_value_antitone\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_take_ranked_values_eq_prefix_indicator",
+      "certificate": "recovered_25",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.sum_take_ranked_values_eq_prefix_indicator\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ranked_coordinate_equiv",
+      "certificate": "recovered_26",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.ranked_coordinate_equiv\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "top_ranked_indicator",
+      "certificate": "recovered_27",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.top_ranked_indicator\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "top_ranked_indicator_sum",
+      "certificate": "recovered_28",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.top_ranked_indicator_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "top_ranked_indicator_mem_constraint_set",
+      "certificate": "recovered_29",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.top_ranked_indicator_mem_constraint_set\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "top_ranked_indicator_value_at_rank",
+      "certificate": "recovered_30",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.top_ranked_indicator_value_at_rank\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "top_ranked_indicator_attains_sum_of_k_largest_values",
+      "certificate": "recovered_31",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.top_ranked_indicator_attains_sum_of_k_largest_values\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_mul_le_ranked_prefix_of_boxed_weights",
+      "certificate": "recovered_32",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.sum_mul_le_ranked_prefix_of_boxed_weights\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_le_sum_of_k_largest_values_of_mem_constraint_set",
+      "certificate": "recovered_33",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_50.0.inner_le_sum_of_k_largest_values_of_mem_constraint_set\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_of_k_largest_values_eq_support_function_constraint_set",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.sum_of_k_largest_values_eq_support_function_constraint_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_sum_of_k_largest_values_eq_singleton_sub_smul_metricProjection",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.prox_sum_of_k_largest_values_eq_singleton_sub_smul_metricProjection",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9c41581738f52b7660fd74788830683732e185db42f1eef21d35cd061ecd0b52",
+  "source_target_sha256": "8d217e515f76d63d45675594f715e98e8058d4be8d570438b228bf12312f2f2d"
+}

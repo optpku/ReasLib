@@ -1,0 +1,105 @@
+{
+  "item_key": "F-ff42c294cf4bf546f2bae648",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_62.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "radial_ball_clip",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.radial_ball_clip",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "radial_ball_clip_eq_radial_retraction",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.radial_ball_clip_eq_radial_retraction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "radial_ball_clip_eq_sub_shrinkage",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.radial_ball_clip_eq_sub_shrinkage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_linearization_bound",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.norm_linearization_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_norm_of_ne_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.hasFDerivAt_norm_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_huber_quadratic_branch",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.hasFDerivAt_huber_quadratic_branch",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "huber_boundary_remainder_bound",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.huber_boundary_remainder_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_huber_function_radial_ball_clip",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.hasFDerivAt_huber_function_radial_ball_clip",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_closedBall_eq_singleton_radial_ball_clip",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.projection_mapping_closedBall_eq_singleton_radial_ball_clip",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "radial_ball_clip_firmly_nonexpansive",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.radial_ball_clip_firmly_nonexpansive",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "radial_ball_clip_nonexpansive",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.radial_ball_clip_nonexpansive",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "huber_function_is_inv_mu_smooth",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.huber_function_is_inv_mu_smooth",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_huber_function_inv_mu_smul_sub_shrinkage",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.hasFDerivAt_huber_function_inv_mu_smul_sub_shrinkage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_huber_function_piecewise",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.hasFDerivAt_huber_function_piecewise",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "179cf2e8775e82fc72a7465b89cd83b6b725411cfef94a3c6f475e31df19334f",
+  "source_target_sha256": "47ccd5acf2c094c6e68a18f7c2cb79ac5c2e5c7ac949a5d52cc16f6dcc1ade09"
+}

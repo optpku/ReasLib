@@ -1,0 +1,153 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+  "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+  "units": [
+    {
+      "item_key": "C-604acab4fd74fcdf50e59647",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "quadratic_prox_center",
+      "kind": "def",
+      "line": 34,
+      "original_header": "noncomputable def quadratic_prox_center (A : Matrix ι ι ℝ) (b x : E) : E",
+      "natural_language_context": "Helper for Proposition 6.2.3: the candidate proximal point obtained by solving the shifted\nnormal equation `(A + I) u = x - b`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0ab59f6efbfb976081483b43",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "quadratic_penalized_value",
+      "kind": "def",
+      "line": 39,
+      "original_header": "def quadratic_penalized_value (A : Matrix ι ι ℝ) (b x y : E) : ℝ",
+      "natural_language_context": "Helper for Proposition 6.2.3: the real-valued proximal objective of the quadratic\n`y ↦ (1 / 2) ⟪A y, y⟫ + ⟪b, y⟫` at the base point `x`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-94b1bd8f1ba2831000140b8a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "quadratic_prox_error",
+      "kind": "def",
+      "line": 44,
+      "original_header": "def quadratic_prox_error (A : Matrix ι ι ℝ) (z : E) : ℝ",
+      "natural_language_context": "Helper for Proposition 6.2.3: the nonnegative quadratic error term produced by recentering the\nproximal objective at the canonical point `quadratic_prox_center A b x`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-018220945114d003930f690f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "shifted_inverse_solves_quadratic_normal_equation",
+      "kind": "lemma",
+      "line": 51,
+      "original_header": "lemma shifted_inverse_solves_quadratic_normal_equation\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (b x : E) :\n    (A + 1).toEuclideanLin (quadratic_prox_center A b x) = x - b",
+      "natural_language_context": "Helper for Proposition 6.2.3: the shifted inverse point solves the normal equation\n`(A + I) u = x - b`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9fed28c05a4556f6c51b7635",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "quadratic_penalized_value_center_add_error",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma quadratic_penalized_value_center_add_error\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (b x z : E) :\n    quadratic_penalized_value A b x (quadratic_prox_center A b x + z) =\n      quadratic_penalized_value A b x (quadratic_prox_center A b x) + quadratic_prox_error A z",
+      "natural_language_context": "Helper for Proposition 6.2.3: recentering the quadratic proximal objective at\n`quadratic_prox_center A b x` produces the center value plus the quadratic error\n`quadratic_prox_error A z`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9186036eb078d5e72856f043",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "quadratic_prox_error_nonneg",
+      "kind": "lemma",
+      "line": 111,
+      "original_header": "lemma quadratic_prox_error_nonneg\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (z : E) :\n    0 ≤ quadratic_prox_error A z",
+      "natural_language_context": "Helper for Proposition 6.2.3: the quadratic error term from the completed-square identity is\nalways nonnegative.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-74eeb02d60c2b42759848b3f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_quadratic_affine_function_eq_singleton",
+      "kind": "theorem",
+      "line": 133,
+      "original_header": "theorem prox_quadratic_affine_function_eq_singleton\n    (A : Matrix ι ι ℝ) (hA : A.PosSemidef) (b x : E) :\n    prox[fun y : E ↦ (((1 / 2 : ℝ) * ⟪A.toEuclideanLin y, y⟫ + ⟪b, y⟫ : ℝ) : EReal)] x =\n      {((A + 1)⁻¹).toEuclideanLin (x - b)}",
+      "natural_language_context": "Proposition 6.2.3: for the Euclidean quadratic\n`y ↦ (1 / 2) ⟪A.toEuclideanLin y, y⟫ + ⟪b, y⟫` on `EuclideanSpace ℝ ι`, hence on `ℝ^n` when\n`ι = Fin n`, the proximal mapping at `x` is the singleton obtained by applying the inverse\nEuclidean linear map `((A + 1)⁻¹).toEuclideanLin` to `x - b`.",
+      "source_sha256": "fe85ae9d06318086e134e8f7a085979ecba5159da01cada5e81ee7c5a908a9e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_22
@@ -59,7 +68,7 @@ source calculation. -/
 
 /-- Helper for Lemma 13.26: at a constrained argmin point, the canonical Chapter 13 gap rewrites
 to the real inner product `⟪∇f(x), x - px⟫`. -/
-lemma generalized_conditional_gradient_norm_toReal_eq_inner_sub_of_mem_argmin
+lemma constrained_gap_eq_inner
     (x : C)
     {px : E}
     (hp : px ∈ generalized_conditional_gradient_argmin f₀ (extendedIndicator C) x) :
@@ -216,7 +225,7 @@ lemma midpoint_sub_eq_half_sub
 `σ > 0`, `fun y ↦ (f y).toReal` is differentiable at the feasible point `x ∈ C`,
 `δ ≤ ‖∇f(x)‖`, and `px` is a feasible linear minimizer at `x`, then the canonical constrained
 Frank-Wolfe gap `S(x)` dominates `(σ δ / 4) ‖x - px‖²`. -/
-theorem generalized_conditional_gradient_norm_ge_strong_convexity_quadratic_bound
+theorem constrained_gap_ge_quadratic
     (hσ : 0 < σ)
     (hC : Set.StrongConvex C σ)
     (x : C)
@@ -232,7 +241,7 @@ theorem generalized_conditional_gradient_norm_ge_strong_convexity_quadratic_boun
     ((1 / 2 : ℝ) • (x : E) + (1 - (1 / 2 : ℝ)) • px) -
       (((σ / 8) * (d2 / ‖g‖)) • g)
   -- First rewrite the Chapter 13 gap into the real inner product used in the source proof.
-  rw [generalized_conditional_gradient_norm_toReal_eq_inner_sub_of_mem_argmin
+  rw [constrained_gap_eq_inner
     x hp]
   rcases
       (mem_generalized_conditional_gradient_argmin_extendedIndicator_iff

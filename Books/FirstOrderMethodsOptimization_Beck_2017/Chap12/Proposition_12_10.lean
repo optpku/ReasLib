@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Real.Sign
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring.RingNF
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_17
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1
 

@@ -326,7 +326,7 @@ def example_8_19_subgradient_norm_bound :
 
 /-- The bound package for Example 8.19 coerces to the stored constant `7.2112`. -/
 theorem example_8_19_subgradient_norm_bound_coe :
-    (example_8_19_subgradient_norm_bound : ℝ) = 7.2112 := by
+    SubgradientNormBoundOn.bound example_8_19_subgradient_norm_bound = 7.2112 := by
   rfl
 
 /-- In Example 8.19, the chosen subgradient direction is the transpose-sign vector

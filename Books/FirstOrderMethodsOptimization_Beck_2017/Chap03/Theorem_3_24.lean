@@ -437,7 +437,7 @@ lemma valueFunction_le_selfPerturbationSlice
 
 /-- Helper for Theorem 3.24: a subgradient of `valueFunction` at the origin yields the supporting
 inequality based at the primal optimal value `fOpt`. -/
-lemma primalOptimalValue_add_pairing_le_valueFunction_of_mem_subdifferentialZero
+lemma primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero
     (y : Fin m → ℝ) (z : Fin p → ℝ)
     (hPrimal : IsPrimalOptimalValue X f g A b fOpt)
     (hSub :
@@ -464,7 +464,7 @@ lemma multiplierNonneg_of_mem_subdifferentialValueFunctionZero
         ∂ₛ(valueFunction X f g A b)((0 : PerturbationSpace))) :
     ∀ i : Fin m, 0 ≤ y i := by
   have hsupport :=
-    primalOptimalValue_add_pairing_le_valueFunction_of_mem_subdifferentialZero
+    primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero
       X f g A b fOpt y z hPrimal hSub
   have hzero :
       valueFunction X f g A b (0 : PerturbationSpace) = (fOpt : EReal) :=
@@ -548,7 +548,7 @@ lemma primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero
   let constraintSum : ℝ := ∑ i : Fin m, y i * (g i x).toReal
   let residualSum : ℝ := ∑ j : Fin p, z j * ((A *ᵥ x) j + b j)
   have hsupport :=
-    primalOptimalValue_add_pairing_le_valueFunction_of_mem_subdifferentialZero
+    primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero
       X f g A b fOpt y z hPrimal hSub perturb
   have hslice :
       valueFunction X f g A b perturb ≤ f x := by
@@ -643,7 +643,7 @@ lemma primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero
 
 /-- Theorem 3.24 auxiliary inequality: the origin subgradient inequality gives the lower bound
 `fOpt ≤ lagrangianDualObjective X f g A b y z`. -/
-lemma primalOptimalValue_le_lagrangianDualObjective_of_mem_subdifferentialValueFunctionZero
+lemma primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero
     (y : Fin m → ℝ) (z : Fin p → ℝ)
     (hg_ne_bot : ∀ i : Fin m, ∀ x : Fin n → ℝ, g i x ≠ ⊥)
     (hPrimal : IsPrimalOptimalValue X f g A b fOpt)
@@ -727,7 +727,7 @@ lemma dualOptimalSolution_of_mem_subdifferentialValueFunctionZero
       X f g A b fOpt y z hPrimal hSub
   have hLower :
       (fOpt : EReal) ≤ lagrangianDualObjective X f g A b y z :=
-    primalOptimalValue_le_lagrangianDualObjective_of_mem_subdifferentialValueFunctionZero
+    primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero
       X f g A b fOpt y z hg_ne_bot hPrimal hSub
   have hValueMem :
       lagrangianDualObjective X f g A b y z ∈ dualObjectiveValues X f g A b := by
@@ -749,7 +749,7 @@ lemma dualOptimalSolution_of_mem_subdifferentialValueFunctionZero
 -- domain.
 /-- Properness clause for Theorem 3.24: if the finite primal optimal value is also attained by a
 dual optimal solution, then the perturbation value function is proper. -/
-theorem valueFunction_isProper_of_primalOptimalValue_and_dualOptimalSolution_exists
+theorem valueFunction_isProper_of_dualOptimalSolution_exists
     (hX_nonempty : X.Nonempty)
     (hX : Convex ℝ X)
     (hf : is_convex_function f)
@@ -850,7 +850,7 @@ theorem valueFunction_is_convex_of_convex_primal_problem
 /-- Characterization clause for Theorem 3.24: a multiplier pair `(y,z)` is a dual optimal
 solution exactly when the negated pair represents a subgradient of the value function at the
 origin. -/
-theorem isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero
+theorem isDualOptimalSolution_iff_neg_pair_mem_subdifferential_zero
     (y : Fin m → ℝ) (z : Fin p → ℝ)
     (hX_nonempty : X.Nonempty)
     (hX : Convex ℝ X)

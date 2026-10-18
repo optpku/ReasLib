@@ -45,10 +45,12 @@ local notation "ψ[" i "]" => isotropic_diagonal_component m n i
 local notation "G[" lam "]" =>
   ((fun i x ↦ (((lam : ℝ) * ψ[i] x : ℝ) : EReal)) : Fin 3 → Mmn → EReal)
 
+namespace IsotropicTwoDimensionalTotalVariation
+
 /-- Definition 12.23: the isotropic total-variation denoising problem can be rewritten as the
 composite objective with quadratic data-fidelity term `x ↦ (1 / 2) ‖x - d‖_F^2` and finite-sum
 penalty term `∑ i : Fin 3, λ * ψ[i] x`. -/
-theorem isotropic_two_dimensional_total_variation_denoising_fits_dual_block_model
+theorem denoising_fits_dual_block_model
     (d : Mmn) (lam : PosReal) :
     two_dimensional_total_variation_denoising_objective TV_I d lam =
       composite_model_objective
@@ -62,12 +64,14 @@ theorem isotropic_two_dimensional_total_variation_denoising_fits_dual_block_mode
 
 /-- Evaluating the Definition 12.23 rewrite gives the quadratic Frobenius data-fidelity term plus
 the three scaled diagonal components from Definition 12.22. -/
-theorem isotropic_two_dimensional_total_variation_denoising_fits_dual_block_model_apply
+theorem denoising_fits_dual_block_model_apply
     (d x : Mmn) (lam : PosReal) :
     two_dimensional_total_variation_denoising_objective TV_I d lam x =
       ((‖x - d‖ ^ (2 : ℕ) / 2 : ℝ) : EReal) +
         ∑ i : Fin 3, ↑((lam : ℝ) * ψ[i] x) := by
-  rw [isotropic_two_dimensional_total_variation_denoising_fits_dual_block_model,
+  rw [denoising_fits_dual_block_model,
     composite_model_objective_apply, denoising_data_fidelity_apply, finite_sum_objective_apply]
+
+end IsotropicTwoDimensionalTotalVariation
 
 end

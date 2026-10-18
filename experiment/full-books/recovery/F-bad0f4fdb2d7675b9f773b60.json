@@ -1,0 +1,63 @@
+{
+  "item_key": "F-bad0f4fdb2d7675b9f773b60",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "zero_mem_subdifferential_of_eq_bot",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.zero_mem_subdifferential_of_eq_bot",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "translatedEffectiveDomainZero_mem_interior",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.translatedEffectiveDomainZero_mem_interior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neBot_on_effectiveDomain_of_neBot_at_relativeInterior",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.neBot_on_effectiveDomain_of_neBot_at_relativeInterior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "supportAtGraphPoint_of_convexEpigraph",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.supportAtGraphPoint_of_convexEpigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_nonempty_at_relativeInterior_point",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.subdifferential_nonempty_at_relativeInterior_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4a7c439a8a473391ee6ea01cc50f29c8450a4f7f1ce22685f9f12a09eb261fd6",
+  "source_target_sha256": "6ddf8dfdd9caa020ee102e87ec73001dbd4b76a04e4c5bc24e0128feedad05ce"
+}

@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Normed.Operator.NNNorm
+import Mathlib.Data.Real.Sign
+import Mathlib.Data.Real.Sqrt
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum.RealSqrt
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_65
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_22
@@ -306,7 +314,7 @@ lemma sqrt_sub_add_beta_div_two_sqrt_alpha_sq_le_alpha
 /-- Theorem 13.23: if `g` is nonnegative, globally `L_g`-smooth, and globally `σ_g`-strongly
 convex, and if the `α`-sublevel set is nonempty, then `C_α = g ⁻¹' Iic α` is
 `σ_g / sqrt(2 α L_g)`-strongly convex in the Chapter 13 source-facing sense. -/
-theorem sublevelSet_stronglyConvexWith_of_nonnegative_isLSmoothOn_of_strongConvexOn
+theorem sublevelSet_stronglyConvexWith
     (g : E → ℝ) (α : ℝ) (Lg : NNReal) (σg : ℝ) (hα : 0 < α) (hLg : 0 < (Lg : ℝ))
     (hσg : 0 < σg) (hsublevel_nonempty : (g ⁻¹' Iic α).Nonempty)
     (hg_nonneg : ∀ x, 0 ≤ g x)
@@ -473,7 +481,7 @@ theorem sublevelSet_strongConvex_of_nonnegative_isLSmoothOn_of_strongConvexOn
     by_cases hα : 0 < α
     · by_cases hLg : 0 < (Lg : ℝ)
       · exact
-          (sublevelSet_stronglyConvexWith_of_nonnegative_isLSmoothOn_of_strongConvexOn
+          (sublevelSet_stronglyConvexWith
             g α Lg σg hα hLg hσg hsublevel_nonempty hg_nonneg hg_smooth hg_strong).strongConvex
       · have hLg_zero : (Lg : ℝ) = 0 := by
           nlinarith [Lg.coe_nonneg]

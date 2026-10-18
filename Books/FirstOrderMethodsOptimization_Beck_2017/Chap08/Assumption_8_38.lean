@@ -30,10 +30,9 @@ structure IncrementalProjectedSubgradientAssumptions {m : ℕ}
   norm_le {i : Fin m} {x : E} {g : StrongDual ℝ E}
       (hx : x ∈ C) (hg : g ∈ strongDualSubdifferential (f i) x) : ‖g‖ ≤ L
 
-/-- An incremental projected subgradient assumption package is canonically used as its common
-bound constant `L`. -/
-instance {m : ℕ} {f : Fin m → E → EReal} {C : Set E} :
-    CoeOut (IncrementalProjectedSubgradientAssumptions f C) ℝ where
-  coe h := h.L
+/-- The common bound constant `L` of an incremental projected subgradient assumption package. -/
+def IncrementalProjectedSubgradientAssumptions.bound {m : ℕ} {f : Fin m → E → EReal} {C : Set E}
+    (h : IncrementalProjectedSubgradientAssumptions f C) : ℝ :=
+  h.L
 
 end

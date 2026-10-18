@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+  "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+  "units": [
+    {
+      "item_key": "C-05f27bf95f438fa6a2d3cadf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication",
+      "kind": "abbrev",
+      "line": 18,
+      "original_header": "abbrev dual_block_duplication\n    (E : Type u) [NormedAddCommGroup E] [NormedSpace ℝ E]\n    (p : ℕ) : E →L[ℝ] PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)",
+      "natural_language_context": "The diagonal duplication operator sending `z` to the constant `p`-block vector\n`(z, …, z)` in the `L²` block product `PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "item_key": "C-2f0b7b91f73e3389605b8fb9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_apply",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "@[simp] theorem dual_block_duplication_apply\n    (p : ℕ) (z : E) (i : Fin p) :\n    dual_block_duplication E p z i = z",
+      "natural_language_context": "Every block coordinate of the duplicated vector `𝒜(z)` is equal to `z`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "item_key": "C-2ba1f0936d62ef24251354cc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_norm_sq_apply",
+      "kind": "lemma",
+      "line": 31,
+      "original_header": "lemma dual_block_duplication_norm_sq_apply\n    (p : ℕ) (z : E) :\n    ‖dual_block_duplication E p z‖ ^ (2 : ℕ) = (p : ℝ) * ‖z‖ ^ (2 : ℕ)",
+      "natural_language_context": "The duplicated `L²` block vector has squared norm `p * ‖z‖²`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "item_key": "C-dacc4a4e04d2ea61d8289ff1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_norm_apply",
+      "kind": "lemma",
+      "line": 45,
+      "original_header": "lemma dual_block_duplication_norm_apply\n    (p : ℕ) (z : E) :\n    ‖dual_block_duplication E p z‖ = Real.sqrt (p : ℝ) * ‖z‖",
+      "natural_language_context": "The duplication map scales every norm by `√p`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "item_key": "C-ca64972586c7571a9cb66015",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_opNorm_sq",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem dual_block_duplication_opNorm_sq\n    (p : ℕ) :\n    ‖dual_block_duplication E p‖ ^ (2 : ℕ) = (p : ℝ)",
+      "natural_language_context": "The diagonal duplication operator on the `p`-fold `L²` block product has squared operator norm\n`p`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    },
+    {
+      "item_key": "C-6d8e8d315a45b5a0e8830995",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_duplication_fdpg_lipschitz_constant_eq",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "@[simp] theorem dual_block_duplication_fdpg_lipschitz_constant_eq\n    (σ : PosReal) (p : ℕ) :\n    dual_based_proximal_gradient_dual_lipschitz_constant\n        (dual_block_duplication E p) σ =\n      (p : ℝ) / (σ : ℝ)",
+      "natural_language_context": "For the diagonal duplication operator `𝒜(z) = (z, …, z)`, the FDPG parameter from Algorithm\n12.1 satisfies `L = ‖𝒜‖² / σ = p / σ`.",
+      "source_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Operator.NormedSpace"
+      ]
+    }
+  ]
+}

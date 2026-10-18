@@ -87,7 +87,7 @@ variable [AddCommGroup Y] [Module ℝ Y]
 /-- Definition 12.4: for proper extended-real-valued `f` and `g`, minimizing the Definition 12.3
 Lagrangian over `(x, z)` yields the dual objective `q(y)`. This is the Chapter 12 analogue of the
 Chapter 4 split Fenchel identity `q(y) = inf_{x,z} L(x, z; y)`. -/
-theorem dual_based_proximal_gradient_lagrange_dual_objective_eq_sInf_lagrangian_formula
+theorem lagrange_dual_objective_eq_sInf_lagrangian
     (f : E → EReal) (g : Y → EReal) (A : E →ₗ[ℝ] Y) (y : Module.Dual ℝ Y)
     (hf_proper : IsProperExtendedRealFunction f) (hg_proper : IsProperExtendedRealFunction g) :
     dual_based_proximal_gradient_lagrange_dual_objective f g A y =
@@ -187,6 +187,9 @@ theorem dual_based_proximal_gradient_lagrange_dual_objective_eq_sInf_lagrangian_
     _ = sInf (Set.range fun xz : E × Y ↦
           dual_based_proximal_gradient_lagrangian f g A xz.1 xz.2 y) := by
             rw [← hrange]
+
+@[deprecated lagrange_dual_objective_eq_sInf_lagrangian (since := "2026-10-18")]
+alias dual_based_proximal_gradient_lagrange_dual_objective_eq_sInf_lagrangian_formula := lagrange_dual_objective_eq_sInf_lagrangian
 
 end
 

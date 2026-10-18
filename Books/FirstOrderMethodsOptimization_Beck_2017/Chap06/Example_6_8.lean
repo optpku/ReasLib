@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_5

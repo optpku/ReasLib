@@ -1,0 +1,30 @@
+{
+  "item_key": "F-d11fbe6838bd350bc6f0516e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "SubgradientNormBoundOn",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "certificate": "recovered_1",
+      "method": "original_instance_reconstruction_with_projection_law"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9281288b3dc466af56a4a697e8b4a258ab3928821f68e04ab7cfcdb03434caba",
+  "source_target_sha256": "d8a4e20863fd83e9b8c1be892fa0ad0356b0021341e4308a12af170f0f82c8c7"
+}

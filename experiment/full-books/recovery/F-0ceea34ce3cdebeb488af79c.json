@@ -1,0 +1,27 @@
+{
+  "item_key": "F-0ceea34ce3cdebeb488af79c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_convex_function_of_subdifferentiable_on_convex_effective_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_convex_function_of_subdifferentiable_on_convex_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "93339c20f73d466f7072255014c09e26ba1d945f191ee0e5cabb1f64eea080a2",
+  "source_target_sha256": "7c936c50adbfa573af480d73be1cab03fee1c2ecd4d31da33d9055db5f3588c2"
+}

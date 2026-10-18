@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.LinearAlgebra.Matrix.DotProduct
+import Mathlib.Data.EReal.Operations
+import Mathlib.Topology.Instances.EReal.Lemmas
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -101,7 +105,7 @@ private lemma toDualMap_apply_eq_dotProduct
 /-- Proposition 8.11: if the infimum defining the dual function `q(λ)` is attained at
 `x_λ ∈ X`, then the multiplier-space vector `-g(x_λ)` represents a strong-dual subgradient of
 `-q` at `λ`. -/
-theorem neg_constraint_vector_mem_strongDualSubdifferential_neg_dualFunction_of_attained
+theorem mem_strongDualSubdifferential_neg_dualFunction
     (X : Set E) (f : E → ℝ) (g : E → Λ) (lam : Λ) (xLambda : E)
     (hxLambda : xLambda ∈ X)
     (hattained :

@@ -1,0 +1,663 @@
+{
+  "item_key": "F-c2c8f13716c2782e4e7b4be6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "singular_value_diagonal_matrix",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.singular_value_diagonal_matrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "singular_value_diagonal_matrix_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.singular_value_diagonal_matrix_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "has_simultaneous_nonincreasing_singular_value_decomposition",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.has_simultaneous_nonincreasing_singular_value_decomposition",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_symmetric_dilation",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.block_symmetric_dilation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetric_dilation",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.symmetric_dilation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "trace_reindex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.trace_reindex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_symmetric_dilation_isSymm",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.block_symmetric_dilation_isSymm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_isSymm",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.symmetric_dilation_isSymm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_mem_symmetricMatrices",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.symmetric_dilation_mem_symmetricMatrices",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_symmetricMatrix",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.symmetric_dilation_symmetricMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_symmetric_dilation_mul",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.block_symmetric_dilation_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_trace_mul_eq_two_trace_transpose_mul",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.symmetric_dilation_trace_mul_eq_two_trace_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_diagonal_matrix_transpose_mul",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.singular_value_diagonal_matrix_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trace_singular_value_diagonal_matrix_transpose_mul",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.trace_singular_value_diagonal_matrix_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trace_eq_dotProduct_of_simultaneous_nonincreasing_singular_value_decomposition",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.trace_eq_dotProduct_of_simultaneous_svd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signed_singular_value_profile_tailIndex_lt",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.signed_singular_value_profile_tailIndex_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signed_singular_value_profile_tailIndex",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.signed_singular_value_profile_tailIndex",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "signed_singular_value_profile",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.signed_singular_value_profile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "signed_singular_value_profile_head",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.signed_singular_value_profile_head",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signed_singular_value_profile_middle",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.signed_singular_value_profile_middle",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signed_singular_value_profile_tail",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.signed_singular_value_profile_tail",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signed_singular_value_profile_antitone",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.signed_singular_value_profile_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_sign_sumMatrix",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.block_sign_sumMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_sign_matrix",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.block_sign_matrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_sign_conjugate_block_symmetric_dilation_eq_neg",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.block_sign_conjugate_block_symmetric_dilation_eq_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_sign_conjugate_symmetric_dilation_eq_neg",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.block_sign_conjugate_symmetric_dilation_eq_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonal_conjugate_charpoly",
+      "certificate": "recovered_26",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.orthogonal_conjugate_charpoly\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_eigenvalue_function_eq_of_charpoly_eq",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.symmetric_eigenvalue_function_eq_of_charpoly_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_eigenvalue_function_eq_of_orthogonal_conjugate",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.symmetric_eigenvalue_function_eq_of_orthogonal_conjugate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "reverse_neg",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.reverse_neg",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "reverse_neg_antitone",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.reverse_neg_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_eigenvalue_function_neg_eq_reverse_neg",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.symmetric_eigenvalue_function_neg_eq_reverse_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_sign_matrix_transpose_mul_self",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.block_sign_matrix_transpose_mul_self",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_spectrum_eq_reverse_neg",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.symmetric_dilation_spectrum_eq_reverse_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_sq_singular_values_eq_trace_transpose_mul",
+      "certificate": "recovered_34",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.sum_sq_singular_values_eq_trace_transpose_mul\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "trace_transpose_mul_eq_dotProduct_singular_value_function",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.trace_transpose_mul_eq_dotProduct_singular_value_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_head_nonneg",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.symmetric_dilation_head_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gram_square_profile",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.gram_square_profile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "gram_square_profile_antitone",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.gram_square_profile_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_charpoly_eq_block_charpoly",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.symmetric_dilation_square_charpoly_eq_block_charpoly",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_charpoly_eq_small_gram_square",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.symmetric_dilation_square_charpoly_eq_small_gram_square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transpose_mul_self_mem_symmetricMatrices",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.transpose_mul_self_mem_symmetricMatrices",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transpose_mul_self_symmetricMatrix",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.transpose_mul_self_symmetricMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_profile",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.symmetric_dilation_square_profile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "symmetric_dilation_square_profile_antitone",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.symmetric_dilation_square_profile_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_mem_symmetricMatrices",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.symmetric_dilation_square_mem_symmetricMatrices",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_symmetricMatrix",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.symmetric_dilation_square_symmetricMatrix",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "duplicated_range_product_eq_square_product",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.duplicated_range_product_eq_square_product",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_profile_charpoly",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.symmetric_dilation_square_profile_charpoly",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gram_square_profile_charpoly",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.gram_square_profile_charpoly",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transpose_mul_self_charpoly_eq_gram_square_profile_charpoly",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.transpose_mul_self_charpoly_eq_gram_square_profile_charpoly",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_symmetric_eigenvalue_function_eq_duplicated_square_profile",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.symmetric_dilation_square_spectrum_eq_duplicated_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_middle_eq_neg_rev_of_reverse_neg",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.symmetric_dilation_middle_eq_neg_rev_of_reverse_neg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "squared_dilation_head_square_profile",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.squared_dilation_head_square_profile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "squared_dilation_head_square_profile_antitone",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.squared_dilation_head_square_profile_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dilation_head_square_profile",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.dilation_head_square_profile",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "squared_dilation_head_square_profile_charpoly",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.squared_dilation_head_square_profile_charpoly",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal",
+      "certificate": "recovered_60",
+      "public_reference": "_root_.symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_rank_eq_diagonal_spectrum_rank",
+      "certificate": "recovered_61",
+      "public_reference": "_root_.symmetric_rank_eq_diagonal_spectrum_rank",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_rank_le_twice_min",
+      "certificate": "recovered_62",
+      "public_reference": "_root_.symmetric_dilation_square_rank_le_twice_min",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positive_middle_symmetric_dilation_rank_lower_bound",
+      "certificate": "recovered_63",
+      "public_reference": "_root_.positive_middle_symmetric_dilation_rank_lower_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_middle_eq_zero_of_rank_bound",
+      "certificate": "recovered_64",
+      "public_reference": "_root_.symmetric_dilation_middle_eq_zero_of_rank_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ordered_squared_dilation_tail_product_reflects_head_square_profile",
+      "certificate": "recovered_65",
+      "public_reference": "_root_.ordered_squared_dilation_tail_product_reflects_head_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ordered_squared_dilation_diagonal_charpoly_eq_head_square_profile_noncircular",
+      "certificate": "recovered_66",
+      "public_reference": "_root_.squared_dilation_charpoly_eq_head_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile",
+      "certificate": "recovered_67",
+      "public_reference": "_root_.squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_head_sq_eq_singular_value_sq",
+      "certificate": "recovered_68",
+      "public_reference": "_root_.symmetric_dilation_head_sq_eq_singular_value_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_square_charpoly_eq_head_square_profile",
+      "certificate": "recovered_69",
+      "public_reference": "_root_.symmetric_dilation_square_charpoly_eq_head_square_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_head_eq_singular_value",
+      "certificate": "recovered_70",
+      "public_reference": "_root_.symmetric_dilation_head_eq_singular_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_middle_eq_zero",
+      "certificate": "recovered_71",
+      "public_reference": "_root_.symmetric_dilation_middle_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_tail_eq_neg_singular_value",
+      "certificate": "recovered_72",
+      "public_reference": "_root_.symmetric_dilation_tail_eq_neg_singular_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile",
+      "certificate": "recovered_73",
+      "public_reference": "_root_.symmetric_dilation_spectrum_eq_signed_singular_value_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_signed_singular_value_profile_eq_two_dotProduct_singular_values",
+      "certificate": "recovered_74",
+      "public_reference": "_root_.dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dilation_fan_equality_implies_common_ordered_diagonalization",
+      "certificate": "recovered_75",
+      "public_reference": "_root_.dilation_fan_equality_implies_common_ordered_diagonalization",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_symmetric_eigenvalue_function_symmetric_dilation",
+      "certificate": "recovered_76",
+      "public_reference": "_root_.dotProduct_symmetric_eigenvalue_function_symmetric_dilation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "common_ordered_dilation_diagonalization_commute",
+      "certificate": "recovered_77",
+      "public_reference": "_root_.common_ordered_dilation_diagonalization_commute",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetric_dilation_commute_implies_cross_gram_isSymm",
+      "certificate": "recovered_78",
+      "public_reference": "_root_.symmetric_dilation_commute_implies_cross_gram_isSymm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_symmetric_dilation_mulVec_split",
+      "certificate": "recovered_79",
+      "public_reference": "_root_.block_symmetric_dilation_mulVec_split",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "head_dilation_column_common_singular_vector_equations",
+      "certificate": "recovered_80",
+      "public_reference": "_root_.head_dilation_column_common_singular_vector_equations",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "head_dilation_column_block_sign_companion_equations",
+      "certificate": "recovered_81",
+      "public_reference": "_root_.head_dilation_column_block_sign_companion_equations",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalGroup_col_dotProduct_eq_ite",
+      "certificate": "recovered_82",
+      "public_reference": "_root_.orthogonalGroup_col_dotProduct_eq_ite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "head_dilation_column_block_eigenvector_equations",
+      "certificate": "recovered_83",
+      "public_reference": "_root_.head_dilation_column_block_eigenvector_equations",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "head_dilation_column_block_dotProduct_add_eq_ite",
+      "certificate": "recovered_84",
+      "public_reference": "_root_.head_dilation_column_block_dotProduct_add_eq_ite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne",
+      "certificate": "recovered_85",
+      "public_reference": "_root_.dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_head_dilation_column_block_dotProduct_sub_eq_zero",
+      "certificate": "recovered_86",
+      "public_reference": "_root_.active_head_dilation_column_block_dotProduct_sub_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_head_dilation_column_block_dotProduct_eq_half_ite",
+      "certificate": "recovered_87",
+      "public_reference": "_root_.active_head_dilation_column_block_dotProduct_eq_half_ite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "head_dilation_column_common_singular_vector_equations_euclidean",
+      "certificate": "recovered_88",
+      "public_reference": "_root_.head_dilation_column_common_singular_vector_equations_euclidean",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul",
+      "certificate": "recovered_89",
+      "public_reference": "_root_.sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_toLp_inner_eq_two_dotProduct",
+      "certificate": "recovered_90",
+      "public_reference": "_root_.scaled_toLp_inner_eq_two_dotProduct",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_active_head_block_inner_eq_ite",
+      "certificate": "recovered_91",
+      "public_reference": "_root_.scaled_active_head_block_inner_eq_ite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "common_active_singular_index_set",
+      "certificate": "recovered_92",
+      "public_reference": "_root_.common_active_singular_index_set",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "scaled_active_left_family_orthonormal",
+      "certificate": "recovered_93",
+      "public_reference": "_root_.scaled_active_left_family_orthonormal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_active_right_family_orthonormal",
+      "certificate": "recovered_94",
+      "public_reference": "_root_.scaled_active_right_family_orthonormal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inactive_head_columns_are_joint_zero_eigenvectors",
+      "certificate": "recovered_95",
+      "public_reference": "_root_.inactive_head_columns_are_joint_zero_eigenvectors",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_head_coordinate_basis_extensions",
+      "certificate": "recovered_96",
+      "public_reference": "_root_.active_head_coordinate_basis_extensions",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_basis_extension_column_equations",
+      "certificate": "recovered_97",
+      "public_reference": "_root_.active_basis_extension_column_equations",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "active_basis_extension_sq_norms",
+      "certificate": "recovered_98",
+      "public_reference": "_root_.active_basis_extension_sq_norms",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "basis_extension_right_complement_common_kernel_from_trace_exhaustion",
+      "certificate": "recovered_99",
+      "public_reference": "_root_.basis_extension_right_complement_common_kernel_from_trace_exhaustion",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_diagonal_entry_eq_zero_of_not_mem_active_range",
+      "certificate": "recovered_100",
+      "public_reference": "_root_.singular_value_diagonal_entry_eq_zero_of_not_mem_active_range",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "paired_column_basis_extension_columnwise_diagonalization",
+      "certificate": "recovered_101",
+      "public_reference": "_root_.paired_column_basis_extension_columnwise_diagonalization",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "paired_column_extraction_from_common_ordered_dilation_basis",
+      "certificate": "recovered_102",
+      "public_reference": "_root_.paired_column_extraction_from_common_ordered_dilation_basis",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "common_ordered_dilation_diagonalization_implies_simultaneous_svd",
+      "certificate": "recovered_103",
+      "public_reference": "_root_.common_ordered_dilation_diagonalization_implies_simultaneous_svd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "simultaneous_nonincreasing_singular_value_decomposition_of_dilation_fan_equality",
+      "certificate": "recovered_104",
+      "public_reference": "_root_.simultaneous_svd_of_dilation_fan_equality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "von_neumann_trace_inequality",
+      "certificate": "recovered_105",
+      "public_reference": "_root_.von_neumann_trace_inequality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "von_neumann_trace_inequality_eq_iff",
+      "certificate": "recovered_106",
+      "public_reference": "_root_.von_neumann_trace_inequality_eq_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1c5bded096f50ade4e5e1603212663fa46ed90c1333971abcc2d29fc14c0b179",
+  "source_target_sha256": "d3d2d5fd9a0e68da84f0e4fef1b70a3f524f0d917b927ad2aa41281684a54763"
+}

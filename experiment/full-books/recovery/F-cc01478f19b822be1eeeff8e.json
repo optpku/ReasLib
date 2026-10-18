@@ -1,0 +1,57 @@
+{
+  "item_key": "F-cc01478f19b822be1eeeff8e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate_succ",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate_zero",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate_last",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate_last",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_auxiliary_iterate_succ_eq_add_single",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.alternating_minimization_auxiliary_iterate_succ_eq_add_single",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ad64e6bbb716a49386495dff5fad76ce45de9409e3f14ef99e171ccc13b029c9",
+  "source_target_sha256": "89cf3a9a021772712e9e7f380adac443352e8a55511984c6f11585c69c257a49"
+}

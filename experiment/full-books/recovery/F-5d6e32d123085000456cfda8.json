@@ -1,0 +1,57 @@
+{
+  "item_key": "F-5d6e32d123085000456cfda8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_8/Duplication.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_block_duplication",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_block_duplication",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_block_duplication_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_block_duplication_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_duplication_norm_sq_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.dual_block_duplication_norm_sq_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_duplication_norm_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.dual_block_duplication_norm_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_duplication_opNorm_sq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.dual_block_duplication_opNorm_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_duplication_fdpg_lipschitz_constant_eq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.dual_block_duplication_fdpg_lipschitz_constant_eq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a32d0a1be77864609ce67d0504c394fd91b3a1ab6929834f64b8837e0003b1ff",
+  "source_target_sha256": "24ae372415b2d0b63126a61fb3f466eb947b0de17bba495998398cd1d150291b"
+}

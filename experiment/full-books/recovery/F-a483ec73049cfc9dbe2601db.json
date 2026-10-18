@@ -1,0 +1,429 @@
+{
+  "item_key": "F-a483ec73049cfc9dbe2601db",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Proposition_12_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "horizontal_difference_data",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_difference_data\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "horizontal_difference_data_map_add",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_difference_data_map_add\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "horizontal_difference_data_map_smul",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_difference_data_map_smul\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_horizontal_difference",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.two_dimensional_total_variation_horizontal_difference",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_horizontal_difference_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.two_dimensional_total_variation_horizontal_difference_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vertical_difference_data",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_difference_data\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vertical_difference_data_map_add",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_difference_data_map_add\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vertical_difference_data_map_smul",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_difference_data_map_smul\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_vertical_difference",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.two_dimensional_total_variation_vertical_difference",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_vertical_difference_apply",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.two_dimensional_total_variation_vertical_difference_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_difference",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.two_dimensional_total_variation_difference",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_difference_fst",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.two_dimensional_total_variation_difference_fst",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_difference_snd",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.two_dimensional_total_variation_difference_snd",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_denoising_problem_objective_apply",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.two_dimensional_total_variation_denoising_problem_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_regularizer",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_regularizer",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_regularizer_apply",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_regularizer_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_anisotropic_regularizer",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.two_dimensional_total_variation_anisotropic_regularizer",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_anisotropic_regularizer_apply",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.two_dimensional_total_variation_anisotropic_regularizer_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_shrink_factor",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_shrink_factor",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_pair_prox_eq_singleton",
+      "certificate": "recovered_19",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.two_dimensional_total_variation_pair_prox_eq_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pair_norm_proximal_objective_apply",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.pair_norm_proximal_objective_apply\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pair_norm_proximal_objective_eq_coe",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.pair_norm_proximal_objective_eq_coe\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_coe_sum",
+      "certificate": "recovered_22",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.ereal_coe_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_coe_double_sum",
+      "certificate": "recovered_23",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.ereal_coe_double_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "horizontal_matrix_frobenius_norm_sq_eq_sum_sq",
+      "certificate": "recovered_24",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_matrix_frobenius_norm_sq_eq_sum_sq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vertical_matrix_frobenius_norm_sq_eq_sum_sq",
+      "certificate": "recovered_25",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_matrix_frobenius_norm_sq_eq_sum_sq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tv_pair_quadratic_term_eq_sum",
+      "certificate": "recovered_26",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.tv_pair_quadratic_term_eq_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "anisotropic_proximal_objective_sum_formula",
+      "certificate": "recovered_27",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.anisotropic_proximal_objective_sum_formula\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLE_sub_one_eq_castSucc",
+      "certificate": "recovered_28",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLE_sub_one_eq_castSucc\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "interior_sum_eq_castLE_sum",
+      "certificate": "recovered_29",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.interior_sum_eq_castLE_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dependent_interior_sum_eq_castLE_sum",
+      "certificate": "recovered_30",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.dependent_interior_sum_eq_castLE_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "interior_row_double_sum_eq_castLE_sum",
+      "certificate": "recovered_31",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.interior_row_double_sum_eq_castLE_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dependent_interior_row_double_sum_eq_castLE_sum",
+      "certificate": "recovered_32",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.dependent_interior_row_double_sum_eq_castLE_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "interior_column_double_sum_eq_castLE_sum",
+      "certificate": "recovered_33",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.interior_column_double_sum_eq_castLE_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_horizontal_regularizer_split",
+      "certificate": "recovered_34",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_horizontal_regularizer_split\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_vertical_regularizer_split",
+      "certificate": "recovered_35",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_vertical_regularizer_split\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_quadratic_block_split",
+      "certificate": "recovered_36",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_quadratic_block_split\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_proximal_objective_sum_rhs",
+      "certificate": "recovered_37",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_proximal_objective_sum_rhs\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "isotropic_proximal_objective_sum_formula_real",
+      "certificate": "recovered_38",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_proximal_objective_sum_formula_real\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_proximal_objective_sum_formula",
+      "certificate": "recovered_39",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_proximal_objective_sum_formula\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "horizontal_update",
+      "certificate": "recovered_40",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_update\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vertical_update",
+      "certificate": "recovered_41",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_update\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "horizontal_double_sum_update",
+      "certificate": "recovered_42",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.horizontal_double_sum_update\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vertical_double_sum_update",
+      "certificate": "recovered_43",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.vertical_double_sum_update\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLE_castLT_sub_one_eq_self",
+      "certificate": "recovered_44",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLE_castLT_sub_one_eq_self\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLE_castLT_sub_one_eq_self_of_lt",
+      "certificate": "recovered_45",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLE_castLT_sub_one_eq_self_of_lt\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLE_ne_castLE_sub_one_of_ne",
+      "certificate": "recovered_46",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLE_ne_castLE_sub_one_of_ne\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLT_ne_of_ne_castLE_sub_one",
+      "certificate": "recovered_47",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLT_ne_of_ne_castLE_sub_one\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "castLE_ne_of_not_lt_last",
+      "certificate": "recovered_48",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.castLE_ne_of_not_lt_last\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "anisotropic_horizontal_update_objective_eq_scalar_objective_add_const",
+      "certificate": "recovered_49",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.anisotropic_horizontal_update_objective_eq_scalar_objective_add_const\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "anisotropic_vertical_update_objective_eq_scalar_objective_add_const",
+      "certificate": "recovered_50",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.anisotropic_vertical_update_objective_eq_scalar_objective_add_const\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_interior_regularizer_update_eq_sqrt_add_remainder",
+      "certificate": "recovered_51",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_interior_regularizer_update_eq_sqrt_add_remainder\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_prox_point",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_prox_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_prox_point_fst_apply",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_prox_point_fst_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_isotropic_prox_point_snd_apply",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.two_dimensional_total_variation_isotropic_prox_point_snd_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_anisotropic_prox_point",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.two_dimensional_total_variation_anisotropic_prox_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_anisotropic_prox_point_fst_apply",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.two_dimensional_total_variation_anisotropic_prox_point_fst_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_dimensional_total_variation_anisotropic_prox_point_snd_apply",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.two_dimensional_total_variation_anisotropic_prox_point_snd_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_interior_rhs_update_eq_pair_block_add_remainder",
+      "certificate": "recovered_58",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_interior_rhs_update_eq_pair_block_add_remainder\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_interior_update_objective_eq_pair_objective_add_const",
+      "certificate": "recovered_59",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_interior_update_objective_eq_pair_objective_add_const\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_boundary_horizontal_update_objective_eq_scalar_objective_add_const",
+      "certificate": "recovered_60",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_boundary_horizontal_update_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_boundary_vertical_update_objective_eq_scalar_objective_add_const",
+      "certificate": "recovered_61",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_boundary_vertical_update_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_prox_point_mem_proximal_mapping",
+      "certificate": "recovered_62",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_prox_point_mem_proximal_mapping\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_global_minimizer_gives_interior_pair_prox_membership",
+      "certificate": "recovered_63",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_global_minimizer_gives_interior_pair_prox_membership\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_global_minimizer_gives_boundary_horizontal_prox_membership",
+      "certificate": "recovered_64",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_global_minimizer_gives_boundary_horizontal_prox_membership\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isotropic_global_minimizer_gives_boundary_vertical_prox_membership",
+      "certificate": "recovered_65",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_4.0.isotropic_global_minimizer_gives_boundary_vertical_prox_membership\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_two_dimensional_total_variation_isotropic_regularizer_eq_singleton",
+      "certificate": "recovered_66",
+      "public_reference": "_root_.prox_two_dimensional_total_variation_isotropic_regularizer_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_two_dimensional_total_variation_anisotropic_regularizer_eq_singleton",
+      "certificate": "recovered_67",
+      "public_reference": "_root_.prox_two_dimensional_total_variation_anisotropic_eq_singleton",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1ffad3447bae8d15ee298f9399e24cf2cc4f9989d99c2b262e07c0fa250fd437",
+  "source_target_sha256": "1685a919abc1a5d1b5034f617a88a32e5b465b4ce95e62cb6cbe96568397efb9"
+}

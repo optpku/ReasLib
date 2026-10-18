@@ -1,0 +1,99 @@
+{
+  "item_key": "F-dad565293a9ebf7c8b8529ec",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_44.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "norm_smooth_approximation",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.norm_smooth_approximation",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "norm_smooth_approximation_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.norm_smooth_approximation_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.euclidean_two_norm_eq_sqrt_add_sq",
+      "certificate": "Example_10_44.recovered_2",
+      "public_reference": "_root_.Example_10_44.euclidean_two_norm_eq_sqrt_add_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.sqrt_sq_add_parameter_convex",
+      "certificate": "Example_10_44.recovered_3",
+      "public_reference": "_root_.Example_10_44.sqrt_sq_add_parameter_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.norm_smooth_approximation_eq_rescaled_sqrt_one_add_sq_norm",
+      "certificate": "Example_10_44.recovered_4",
+      "public_reference": "_root_.Example_10_44.norm_smooth_approximation_eq_rescaled_sqrt_one_add_sq_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.norm_smooth_approximation_bounds",
+      "certificate": "Example_10_44.recovered_5",
+      "public_reference": "_root_.Example_10_44.norm_smooth_approximation_bounds",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.is_l_smooth_on_precompose_continuousLinearMap",
+      "certificate": "Example_10_44.recovered_6",
+      "public_reference": "_root_.Example_10_44.is_l_smooth_on_precompose_continuousLinearMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.is_l_smooth_on_const_mul_sub_const",
+      "certificate": "Example_10_44.recovered_7",
+      "public_reference": "_root_.Example_10_44.is_l_smooth_on_const_mul_sub_const",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.norm_smooth_approximation_convexOn",
+      "certificate": "Example_10_44.recovered_8",
+      "public_reference": "_root_.Example_10_44.norm_smooth_approximation_convexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.is_l_smooth_on_mono",
+      "certificate": "Example_10_44.recovered_9",
+      "public_reference": "_root_.Example_10_44.is_l_smooth_on_mono",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "Example_10_44.norm_smooth_approximation_is_l_smooth_on",
+      "certificate": "Example_10_44.recovered_10",
+      "public_reference": "_root_.Example_10_44.norm_smooth_approximation_is_l_smooth_on",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_smooth_approximation_is_smooth_approximation",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.norm_smooth_approximation_is_smooth_approximation",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_is_one_one_smoothable",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.norm_is_one_one_smoothable",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6322995ab79c664323c94ea23a3f2c2131db9837dab7c05ec64bd98d6b1a655d",
+  "source_target_sha256": "f6ef5493b79582bd87efe42a9d29af628f593fbd7b60c8003d12d64d692ce1b8"
+}

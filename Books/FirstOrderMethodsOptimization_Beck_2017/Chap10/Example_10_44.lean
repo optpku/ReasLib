@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.Convex.Function
+import Mathlib.Analysis.Normed.Lp.ProdLp
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_21
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_43

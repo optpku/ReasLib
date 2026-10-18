@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Remark_10_20.lean",
+  "source_sha256": "58f1855a351b56ab57a7daea0b178ab0836bf3c788879249fac55fa86a747f27",
+  "units": [
+    {
+      "item_key": "C-6c20af58a3b562b8ae2880f8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Remark_10_20.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_curvature_model_next_le_current",
+      "kind": "lemma",
+      "line": 55,
+      "original_header": "lemma proximal_gradient_curvature_model_next_le_current\n    (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ)\n    (hfxk : is_differentiable_at f (x k)) :\n    proximal_gradient_curvature_model f g (x k) (L k) (x (k + 1)) ≤ F (x k)",
+      "natural_language_context": "Along a proximal-gradient trajectory, the one-step curvature model at `x^k` evaluated at the\nrealized successor iterate `x^(k+1)` is bounded above by the current composite objective\n`F(x^k)`.",
+      "source_sha256": "58f1855a351b56ab57a7daea0b178ab0836bf3c788879249fac55fa86a747f27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_66",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-874cc2dfcd83bb19a1fcf1f9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Remark_10_20.lean",
+      "chapter": "Chap10",
+      "source_name": "composite_model_objective_monotone_of_upper_model",
+      "kind": "theorem",
+      "line": 74,
+      "original_header": "theorem composite_model_objective_monotone_of_upper_model\n    (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ)\n    (hfxk : is_differentiable_at f (x k))\n    (hmodel :\n      f (x (k + 1)) ≤\n        (((f (x k)).toReal +\n            inner ℝ (∇ (fun y ↦ (f y).toReal) (x k)) (x (k + 1) - x k) +\n            ((L k : ℝ) / 2) * ‖x (k + 1) - x k‖ ^ (2 : ℕ) : ℝ) : EReal)) :\n    F (x (k + 1)) ≤ F (x k)",
+      "natural_language_context": "Remark 10.20: if `x` is a proximal-gradient trajectory for `f + g`, `f` is differentiable at\n`x^k` in the Chapter 3 sense, and the local quadratic upper model of `f` holds at the realized\nsuccessor iterate `x^(k+1)`, then the composite objective is monotone at that step:\n`F(x^(k+1)) ≤ F(x^k)`, where `F = f + g`.",
+      "source_sha256": "58f1855a351b56ab57a7daea0b178ab0836bf3c788879249fac55fa86a747f27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_66",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-03e68c663c17c42c4f645f1d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Remark_10_20.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_quadratic_term_nonneg",
+      "kind": "lemma",
+      "line": 115,
+      "original_header": "lemma proximal_gradient_quadratic_term_nonneg (k : ℕ) :\n    0 ≤ ((((L k : ℝ) / 2) * ‖x (k + 1) - x k‖ ^ (2 : ℕ) : ℝ) : EReal)",
+      "natural_language_context": "Helper for Remark 10.20: the quadratic correction term appearing in the descent estimate is\nalways nonnegative.",
+      "source_sha256": "58f1855a351b56ab57a7daea0b178ab0836bf3c788879249fac55fa86a747f27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_66",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-88cc8bc1df1f30aede7d59ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Remark_10_20.lean",
+      "chapter": "Chap10",
+      "source_name": "composite_model_objective_monotone_of_descent_ineq",
+      "kind": "theorem",
+      "line": 127,
+      "original_header": "theorem composite_model_objective_monotone_of_descent_ineq\n    {k : ℕ}\n    (hdescent :\n      F (x (k + 1)) +\n          ((((L k : ℝ) / 2) * ‖x (k + 1) - x k‖ ^ (2 : ℕ) : ℝ) : EReal) ≤\n        F (x k)) :\n    F (x (k + 1)) ≤ F (x k)",
+      "natural_language_context": "A quadratic descent bound for one proximal-gradient step implies monotonicity of the composite\nobjective at that step.",
+      "source_sha256": "58f1855a351b56ab57a7daea0b178ab0836bf3c788879249fac55fa86a747f27",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_66",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    }
+  ]
+}

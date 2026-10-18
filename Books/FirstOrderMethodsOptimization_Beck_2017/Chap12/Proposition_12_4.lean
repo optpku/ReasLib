@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19
@@ -1925,7 +1924,7 @@ private theorem isotropic_interior_update_objective_eq_pair_objective_add_const
 
 /-- Helper for Proposition 12.4: replacing one last-row horizontal entry turns the isotropic TV
 proximal objective into the scalar absolute-value proximal objective plus a constant remainder. -/
-private theorem isotropic_boundary_horizontal_update_objective_eq_scalar_objective_add_const
+private theorem isotropic_boundary_horizontal_update_eq
     (lam : ℝ) (p u : HorizontalSpace m n) (q v : VerticalSpace m n) (i : Fin m) (j : Fin (n - 1))
     (hboundary : ¬ ((i : ℕ) + 1 < m)) (a : ℝ) :
     let remainder : ℝ :=
@@ -2068,7 +2067,7 @@ private theorem isotropic_boundary_horizontal_update_objective_eq_scalar_objecti
 
 /-- Helper for Proposition 12.4: replacing one last-column vertical entry turns the isotropic TV
 proximal objective into the scalar absolute-value proximal objective plus a constant remainder. -/
-private theorem isotropic_boundary_vertical_update_objective_eq_scalar_objective_add_const
+private theorem isotropic_boundary_vertical_update_eq
     (lam : ℝ) (p u : HorizontalSpace m n) (q v : VerticalSpace m n) (i : Fin (m - 1)) (j : Fin n)
     (hboundary : ¬ ((j : ℕ) + 1 < n)) (a : ℝ) :
     let remainder : ℝ :=
@@ -2744,7 +2743,7 @@ private theorem isotropic_global_minimizer_gives_boundary_horizontal_prox_member
     -- both sides.
     rw [show y = toLp 2 (y.fst, y.snd) by cases y; rfl]
     simpa [remainder, horizontal_update] using
-      (isotropic_boundary_horizontal_update_objective_eq_scalar_objective_add_const
+      (isotropic_boundary_horizontal_update_eq
         lam p y.fst q y.snd i j hboundary (y.fst i j))
   have ha_update :
       proximal_objective
@@ -2754,7 +2753,7 @@ private theorem isotropic_global_minimizer_gives_boundary_horizontal_prox_member
           (remainder : EReal) := by
     -- Replacing only the boundary horizontal entry isolates the scalar absolute-value prox block.
     simpa [remainder] using
-      (isotropic_boundary_horizontal_update_objective_eq_scalar_objective_add_const
+      (isotropic_boundary_horizontal_update_eq
         lam p y.fst q y.snd i j hboundary a)
   have hcompare := hy_min (toLp 2 (horizontal_update y.fst i j a, y.snd))
   rw [hy_self, ha_update] at hcompare
@@ -2825,7 +2824,7 @@ private theorem isotropic_global_minimizer_gives_boundary_vertical_prox_membersh
     -- both sides.
     rw [show y = toLp 2 (y.fst, y.snd) by cases y; rfl]
     simpa [remainder, vertical_update] using
-      (isotropic_boundary_vertical_update_objective_eq_scalar_objective_add_const
+      (isotropic_boundary_vertical_update_eq
         lam p y.fst q y.snd i j hboundary (y.snd i j))
   have ha_update :
       proximal_objective
@@ -2835,7 +2834,7 @@ private theorem isotropic_global_minimizer_gives_boundary_vertical_prox_membersh
           (remainder : EReal) := by
     -- Replacing only the boundary vertical entry isolates the scalar absolute-value prox block.
     simpa [remainder] using
-      (isotropic_boundary_vertical_update_objective_eq_scalar_objective_add_const
+      (isotropic_boundary_vertical_update_eq
         lam p y.fst q y.snd i j hboundary a)
   have hcompare := hy_min (toLp 2 (y.fst, vertical_update y.snd i j a))
   rw [hy_self, ha_update] at hcompare
@@ -2984,7 +2983,7 @@ theorem prox_two_dimensional_total_variation_isotropic_regularizer_eq_singleton
 /-- Proposition 12.4 (3): for `0 ≤ λ`, the proximal mapping of the scaled anisotropic regularizer
 `λ g_{ℓ¹}`, evaluated at the canonical `L²` product point corresponding to `(p, q)`, is the
 singleton given by entrywise soft-thresholding. -/
-theorem prox_two_dimensional_total_variation_anisotropic_regularizer_eq_singleton
+theorem prox_two_dimensional_total_variation_anisotropic_eq_singleton
     (lam : ℝ) (hlam : 0 ≤ lam) (p : HorizontalSpace m n) (q : VerticalSpace m n) :
     prox[fun z : DualSpace m n ↦ ↑(lam * two_dimensional_total_variation_anisotropic_regularizer z)]
       (toLp 2 (p, q)) = {two_dimensional_total_variation_anisotropic_prox_point lam p q} := by

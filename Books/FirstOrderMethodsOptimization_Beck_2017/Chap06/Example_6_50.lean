@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_9
@@ -50,7 +49,7 @@ coordinate lies in the interval `[0, 1]`. -/
 -- `0 ≤ y i ≤ 1`.
 /-- The capped-simplex owner agrees with the Chapter 1 hyperplane/box realization transported
 through `ofLp`. -/
-theorem sum_of_k_largest_constraint_set_eq_preimage_coordinateHyperplane_inter_box (k : ℕ) :
+theorem sum_of_k_largest_constraint_set_eq_preimage (k : ℕ) :
     sum_of_k_largest_constraint_set ι k =
       (ofLp ⁻¹'
         (coordinateHyperplane (1 : ι → ℝ) k ∩

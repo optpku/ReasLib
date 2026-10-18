@@ -1,6 +1,14 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Analysis.Normed.Lp.Matrix
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Analysis.Matrix.Hermitian
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Linarith
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

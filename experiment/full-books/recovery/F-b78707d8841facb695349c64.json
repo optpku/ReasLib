@@ -1,0 +1,27 @@
+{
+  "item_key": "F-b78707d8841facb695349c64",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "prox_log_barrier_penalty_eq_singleton",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.prox_log_barrier_penalty_eq_singleton",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0a819c70e01a5e6386b4dd28431c3347e287381185086f82885484ddea4952e5",
+  "source_target_sha256": "aef02222d5705c90f59235b47494bf04cb946aafb87486eef389a855dd509d19"
+}

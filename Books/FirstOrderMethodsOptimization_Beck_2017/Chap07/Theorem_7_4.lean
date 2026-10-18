@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Trace
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_10
@@ -276,7 +276,7 @@ lemma trace_singular_value_diagonal_matrix_transpose_mul
 
 /-- Helper for Theorem 7.4: a simultaneous nonincreasing singular value decomposition forces the
 trace pairing to equal the dot product of the singular-value vectors. -/
-lemma trace_eq_dotProduct_of_simultaneous_nonincreasing_singular_value_decomposition
+lemma trace_eq_dotProduct_of_simultaneous_svd
     (X Y : Matrix (Fin m) (Fin n) ℝ)
     (hXY : has_simultaneous_nonincreasing_singular_value_decomposition X Y) :
     Matrix.trace (Xᵀ * Y) =
@@ -1363,7 +1363,7 @@ lemma transpose_mul_self_charpoly_eq_gram_square_profile_charpoly
 
 /-- Helper for Theorem 7.4: the ordered spectrum of the squared symmetric dilation is exactly the
 duplicated squared singular-value profile. -/
-lemma symmetric_dilation_square_symmetric_eigenvalue_function_eq_duplicated_square_profile
+lemma symmetric_dilation_square_spectrum_eq_duplicated_square_profile
     (X : Matrix (Fin m) (Fin n) ℝ) :
     symmetric_eigenvalue_function (symmetric_dilation_square_symmetricMatrix X) =
       symmetric_dilation_square_profile X := by
@@ -1872,7 +1872,7 @@ lemma symmetric_dilation_square_rank_le_twice_min
                 symmetric_rank_eq_diagonal_spectrum_rank
                   (symmetric_dilation_square_symmetricMatrix X)
       _ = (Matrix.diagonal y).rank := by
-            rw [symmetric_dilation_square_symmetric_eigenvalue_function_eq_duplicated_square_profile]
+            rw [symmetric_dilation_square_spectrum_eq_duplicated_square_profile]
   have hsupport :
       Fintype.card {i // y i ≠ 0} ≤ 2 * p := by
     let f : {i // y i ≠ 0} → Fin (2 * p) := fun i ↦
@@ -2152,7 +2152,7 @@ lemma ordered_squared_dilation_tail_product_reflects_head_square_profile
 
 /-- Helper for Theorem 7.4: the diagonal matrix of the squared ordered dilation spectrum should
 match the duplicated head-square diagonal model. -/
-lemma ordered_squared_dilation_diagonal_charpoly_eq_head_square_profile_noncircular
+lemma squared_dilation_charpoly_eq_head_square_profile
     (X : Matrix (Fin m) (Fin n) ℝ) :
     let A : symmetricMatrices (m + n) := symmetric_dilation_symmetricMatrix X
     let z : Fin (m + n) → ℝ := fun i ↦ (symmetric_eigenvalue_function A i) ^ (2 : ℕ)
@@ -2294,7 +2294,7 @@ by
         = Matrix.charpoly (Matrix.diagonal z) := hsquare_charpoly
       _ = Matrix.charpoly (Matrix.diagonal (squared_dilation_head_square_profile X)) := by
             simpa [A, z] using
-              ordered_squared_dilation_diagonal_charpoly_eq_head_square_profile_noncircular
+              squared_dilation_charpoly_eq_head_square_profile
                 (m := m) (n := n) X
       _ = Matrix.charpoly ((D : symmetricMatrices (m + n)) :
             Matrix (Fin (m + n)) (Fin (m + n)) ℝ) := by
@@ -2347,7 +2347,7 @@ lemma symmetric_dilation_head_sq_eq_singular_value_sq
     -- singular value.
     simpa [j, symmetric_dilation_square_profile, hj_head] using
       congrFun
-        (symmetric_dilation_square_symmetric_eigenvalue_function_eq_duplicated_square_profile
+        (symmetric_dilation_square_spectrum_eq_duplicated_square_profile
           (m := m) (n := n) X) j
   -- Compare the even coordinate of the ordered squared-dilation spectrum in the two available
   -- descriptions: first via the ordered dilation head, and second via the singular-value square
@@ -2411,7 +2411,7 @@ lemma symmetric_dilation_square_charpoly_eq_head_square_profile
                   (U := (Q : Matrix (Fin (m + n)) (Fin (m + n)) ℝ))
                   (A := Matrix.diagonal (symmetric_eigenvalue_function A)) hQQ
         _ = Matrix.charpoly (Matrix.diagonal (symmetric_dilation_square_profile X)) := by
-              rw [symmetric_dilation_square_symmetric_eigenvalue_function_eq_duplicated_square_profile]
+              rw [symmetric_dilation_square_spectrum_eq_duplicated_square_profile]
     -- Reuse the already closed diagonal-model characteristic-polynomial computation.
     calc
       Matrix.charpoly (symmetric_dilation X * symmetric_dilation X)
@@ -2531,7 +2531,7 @@ lemma symmetric_dilation_tail_eq_neg_singular_value
 
 /-- Helper for Theorem 7.4: the ordered dilation spectrum should agree with the signed
 singular-value profile. -/
-lemma symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile
+lemma symmetric_dilation_spectrum_eq_signed_singular_value_profile
     (X : Matrix (Fin m) (Fin n) ℝ) :
     symmetric_eigenvalue_function (symmetric_dilation_symmetricMatrix X) =
       signed_singular_value_profile X := by
@@ -2555,7 +2555,7 @@ lemma symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_
 
 /-- Helper for Theorem 7.4: the signed-profile pairing is exactly twice the pairing of the
 rectangular singular-value vectors. -/
-lemma dotProduct_signed_singular_value_profile_eq_two_dotProduct_singular_values
+lemma dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values
     (X Y : Matrix (Fin m) (Fin n) ℝ) :
     dotProduct (signed_singular_value_profile X) (signed_singular_value_profile Y) =
       2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
@@ -2786,7 +2786,7 @@ lemma dilation_fan_equality_implies_common_ordered_diagonalization
             Matrix.diagonal (signed_singular_value_profile X) *
             ((((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
                 Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ) := by
-              rw [symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile X]
+              rw [symmetric_dilation_spectrum_eq_signed_singular_value_profile X]
   · -- The same fixed permutation transport works for the second dilation.
     calc
       (symmetric_dilation Y : Matrix (Fin (m + n)) (Fin (m + n)) ℝ)
@@ -2812,7 +2812,7 @@ lemma dilation_fan_equality_implies_common_ordered_diagonalization
             Matrix.diagonal (signed_singular_value_profile Y) *
             ((((V * P : Matrix.orthogonalGroup (Fin (m + n)) ℝ) :
                 Matrix (Fin (m + n)) (Fin (m + n)) ℝ))ᵀ) := by
-              rw [symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile Y]
+              rw [symmetric_dilation_spectrum_eq_signed_singular_value_profile Y]
 
 /-- Helper for Theorem 7.4: the symmetric Fan right-hand side for the two dilations is exactly
 twice the rectangular singular-value dot product. -/
@@ -2824,9 +2824,9 @@ lemma dotProduct_symmetric_eigenvalue_function_symmetric_dilation
       2 * dotProduct (singular_value_function X) (singular_value_function Y) := by
   -- Route correction: the proof is now reduced to the explicit signed-profile bookkeeping and the
   -- single remaining spectral-identification lemma for the dilation.
-  rw [symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile X,
-    symmetric_dilation_symmetric_eigenvalue_function_eq_signed_singular_value_profile Y]
-  exact dotProduct_signed_singular_value_profile_eq_two_dotProduct_singular_values X Y
+  rw [symmetric_dilation_spectrum_eq_signed_singular_value_profile X,
+    symmetric_dilation_spectrum_eq_signed_singular_value_profile Y]
+  exact dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values X Y
 
 /-- Helper for Theorem 7.4: a common ordered diagonalization of the two symmetric dilations forces
 the dilations to commute. -/
@@ -5192,7 +5192,7 @@ lemma common_ordered_dilation_diagonalization_implies_simultaneous_svd
 /-- Helper for Theorem 7.4: equality in Fan's inequality for the two symmetric dilations should
 be converted into a simultaneous nonincreasing singular value decomposition of the original
 rectangular matrices. -/
-lemma simultaneous_nonincreasing_singular_value_decomposition_of_dilation_fan_equality
+lemma simultaneous_svd_of_dilation_fan_equality
     (X Y : Matrix (Fin m) (Fin n) ℝ)
     (hEq :
       Matrix.trace
@@ -5276,11 +5276,11 @@ theorem von_neumann_trace_inequality_eq_iff
               symm
               simpa [dX, dY] using
                 dotProduct_symmetric_eigenvalue_function_symmetric_dilation X Y
-    exact simultaneous_nonincreasing_singular_value_decomposition_of_dilation_fan_equality
+    exact simultaneous_svd_of_dilation_fan_equality
       X Y hDilEq
   · intro hXY
     -- Substituting the common orthogonal singular-value factors collapses the trace to the
     -- diagonal singular-value dot product.
-    exact trace_eq_dotProduct_of_simultaneous_nonincreasing_singular_value_decomposition X Y hXY
+    exact trace_eq_dotProduct_of_simultaneous_svd X Y hXY
 
 end

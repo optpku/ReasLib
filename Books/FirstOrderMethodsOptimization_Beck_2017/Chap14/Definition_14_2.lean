@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Order.Filter.Extr
+import Mathlib.Logic.Function.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1
 

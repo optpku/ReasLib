@@ -1,0 +1,106 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+  "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+  "units": [
+    {
+      "item_key": "C-1bc3c6c18ffae1e5b44d9441",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_proximal_gradient_primal_y_step",
+      "kind": "def",
+      "line": 35,
+      "original_header": "def dual_proximal_gradient_primal_y_step\n    (g : V → EReal) (A : E →ₗ[ℝ] V) (x : E) (y : V) (L : PosReal) : Set V",
+      "natural_language_context": "The admissible dual updates in step (b) of the dual proximal-gradient method--primal\nrepresentation. A next dual iterate `y⁺` is obtained from a proximal point\n`p ∈ prox_{L g}(A x - L y)` by the affine correction\n`y⁺ = y - (1 / L) A x + (1 / L) p`.",
+      "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b021c4ad75c5ab27af150d15",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "mem_dual_proximal_gradient_primal_y_step_iff",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "theorem mem_dual_proximal_gradient_primal_y_step_iff\n    {g : V → EReal} {A : E →ₗ[ℝ] V} {x : E} {y yNext : V} {L : PosReal} :\n    yNext ∈ dual_proximal_gradient_primal_y_step g A x y L ↔\n      ∃ p ∈ prox[((L : EReal) • g)] (A x - (L : ℝ) • y),\n        yNext = y - (1 / L : ℝ) • A x + (1 / L : ℝ) • p",
+      "natural_language_context": "Membership in `dual_proximal_gradient_primal_y_step g A x y L` is equivalent to the existence\nof a proximal point `p ∈ prox_{L g}(A x - L y)` producing the updated dual iterate\n`y - (1 / L) A x + (1 / L) p`.",
+      "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-25905345d6f4da95313b0491",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_proximal_gradient_primal_x_argmax",
+      "kind": "def",
+      "line": 68,
+      "original_header": "def dual_proximal_gradient_primal_x_argmax\n    (f : E → EReal) (A : E →ₗ[ℝ] V) (y : V) : Set E",
+      "natural_language_context": "The admissible primal points in step (a) of the dual proximal-gradient method: `x` belongs to\nthis set exactly when it maximizes the affine-minus-`f` objective\n`x' ↦ ⟪x', Aᵀ y⟫ - f(x')` over the whole primal space.",
+      "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-84c5748c3112dbe63953452c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "mem_dual_proximal_gradient_primal_x_argmax_iff",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "@[simp] theorem mem_dual_proximal_gradient_primal_x_argmax_iff\n    {f : E → EReal} {A : E →ₗ[ℝ] V} {y : V} {x : E} :\n    x ∈ dual_proximal_gradient_primal_x_argmax f A y ↔\n      IsMaxOn (fun x' : E ↦ (((inner ℝ x' (A.adjoint y) : ℝ) : EReal) - f x')) Set.univ x",
+      "natural_language_context": "Membership in `dual_proximal_gradient_primal_x_argmax f A y` means that `x` is an argmax of\n`x' ↦ ⟪x', Aᵀ y⟫ - f(x')`.",
+      "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-10d5997e32305d136770c57e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_2.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_proximal_gradient_primal_trajectory",
+      "kind": "class",
+      "line": 88,
+      "original_header": "class is_dual_proximal_gradient_primal_trajectory\n    (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)\n    {σ : PosReal}\n    (L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap σ)\n    (y0 : V) (x : ℕ → E) (y : ℕ → V) : Prop where\n  /-- The dual sequence starts from the prescribed initialization `y⁰ = y0`. -/\n  zero :\n    y 0 = y0\n  /-- At each iteration `k`, the primal point lies in the argmax set. -/\n  primal_step (k : ℕ) :\n    x k ∈ dual_proximal_gradient_primal_x_argmax f A (y k)\n  /-- At each iteration `k`, the next dual point lies in the corresponding Chapter 12 proximal\n  update set. -/\n  dual_step (k : ℕ) :\n    y (k + 1) ∈ dual_proximal_gradient_primal_y_step g A (x k) (y k) L\n\nend",
+      "natural_language_context": "Algorithm 12.2: given an initialization `y⁰ = y0` and an admissible constant stepsize\nparameter `L`, a pair of sequences `(x^k, y^k)` follows the dual proximal-gradient method in\nprimal representation when every iterate satisfies step (a)\n`x^k ∈ argmax_x {⟪x, Aᵀ y^k⟫ - f(x)}` and step (b)\n`y^(k+1) = y^k - (1 / L) A x^k + (1 / L) prox_{L g}(A x^k - L y^k)`, recorded here through the\ncanonical set-valued owners for the argmax and proximal update.",
+      "source_sha256": "cbd9238cebdf6090cd8f7f3bb82d9f9608d0df624ee6564266dcb6c35d412906",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

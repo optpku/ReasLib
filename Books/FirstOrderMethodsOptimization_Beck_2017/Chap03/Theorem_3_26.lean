@@ -64,12 +64,11 @@ variable
 /- Theorem 3.26 is `source-facing` in the affine-constrained perturbation/penalty API. Its
 `core/canonical` owner abstraction is `IsDualOptimalSolution`; the chapter perturbation owner
 `value_function` and the bridge theorem
-`isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero` from
+`dualLowerBoundAtValueFunctionFeasiblePoint` from
 `Theorem_3_24` explain why this owner is canonical. This file keeps only the source-facing penalty
 estimates and does not add a parallel local owner API on top of those declarations. -/
 #check IsDualOptimalSolution
 #check IsPrimalOptimalValue
-#check isDualOptimalSolution_iff_neg_pair_mem_subdifferential_valueFunction_zero
 #check is_convex_function
 -- Leansearch only surfaced generic norm-dual bounds, not a more canonical penalty-bound theorem,
 -- so this item stays on the local `IsDualOptimalSolution` / `value_function` chapter API.

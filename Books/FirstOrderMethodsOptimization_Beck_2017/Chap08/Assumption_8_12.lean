@@ -24,8 +24,11 @@ structure SubgradientNormBoundOn (f : E → EReal) (C : Set E) where
   norm_le {x : E} {g : StrongDual ℝ E}
       (hx : x ∈ C) (hg : g ∈ strongDualSubdifferential f x) : ‖g‖ ≤ L_f
 
-/-- A subgradient norm bound is canonically used as its underlying bound constant `L_f`. -/
-instance {f : E → EReal} {C : Set E} : CoeOut (SubgradientNormBoundOn f C) ℝ where
-  coe h := h.L_f
+namespace SubgradientNormBoundOn
+
+/-- The underlying bound constant `L_f` packaged in a subgradient norm bound. -/
+def bound {f : E → EReal} {C : Set E} (h : SubgradientNormBoundOn f C) : ℝ := h.L_f
+
+end SubgradientNormBoundOn
 
 end

@@ -1,0 +1,45 @@
+{
+  "item_key": "F-ad174bd65b88c4802ed18da7",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_47.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_smoothable_nonneg.nonneg_weighted_sum",
+      "certificate": "is_smoothable_nonneg.recovered_0",
+      "public_reference": "_root_.is_smoothable_nonneg.nonneg_weighted_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_smoothable_nonneg.precompose_continuousAffineMap",
+      "certificate": "is_smoothable_nonneg.recovered_1",
+      "public_reference": "_root_.is_smoothable_nonneg.precompose_continuousAffineMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_sum_is_smoothable_nonneg",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.weighted_sum_is_smoothable_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affine_precomposition_is_smoothable_nonneg",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.affine_precomposition_is_smoothable_nonneg",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "13d927835578c93d1d16fcfea69d49f09aa907fd830725a63999e92834cf0a62",
+  "source_target_sha256": "3572a500ea0518a0d77aafb8ba8d96296d9a6dea6c9b4b0ac8d3fc4aeabf071b"
+}

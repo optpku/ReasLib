@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+  "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+  "units": [
+    {
+      "item_key": "C-b2ad3b8470759cf52076499d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_coordinatewise_minimum",
+      "kind": "class",
+      "line": 34,
+      "original_header": "class is_coordinatewise_minimum\n    (F : ((i : Fin p) → Ei i) → EReal) (xStar : (i : Fin p) → Ei i) : Prop where\n  /-- A coordinate-wise minimum lies in the effective domain of the objective. -/\n  mem_effective_domain : xStar ∈ effective_domain F\n  /-- At a coordinate-wise minimum, each coordinate globally minimizes the fixed-base one-block\n  slice. -/\n  isMinOn (i : Fin p) :\n    IsMinOn (alternating_minimization_block_objective F xStar xStar i) Set.univ (xStar i)\n\nattribute [simp] is_coordinatewise_minimum.mem_effective_domain\nattribute [simp] is_coordinatewise_minimum_iff",
+      "natural_language_context": "Definition 14.2: a point `xStar` is a coordinate-wise minimum of `F` on the finite block\nproduct if `xStar ∈ dom(F)` and, for every block `i`, the current coordinate `xStar i`\nglobally minimizes the fixed-base Chapter 14 one-block objective obtained by varying only block\n`i`. The additive perturbation formula `xStar + 𝒰[i] d` is the equivalent bridge view in\n`PiLp 2 Ei`.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bf7881c13d80d28983445371",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_block_objective_base_self",
+      "kind": "theorem",
+      "line": 46,
+      "original_header": "@[simp] theorem alternating_minimization_block_objective_base_self\n    (F : ((i : Fin p) → Ei i) → EReal) (x : (i : Fin p) → Ei i) (i : Fin p) :\n    alternating_minimization_block_objective F x x i (x i) = F x",
+      "natural_language_context": "At a coordinate-wise minimum, each coordinate globally minimizes the fixed-base one-block\n  slice.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5d2cacc40f00f303299a7da0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "instEffectiveDomainOfIsCoordinatewiseMinimum",
+      "kind": "instance",
+      "line": 52,
+      "original_header": "instance instEffectiveDomainOfIsCoordinatewiseMinimum\n    {F : ((i : Fin p) → Ei i) → EReal} {xStar : (i : Fin p) → Ei i}\n    [h : is_coordinatewise_minimum F xStar] :\n    xStar ∈ effective_domain F",
+      "natural_language_context": "The coordinate-wise minimum owner exposes effective-domain membership to typeclass search.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f42730ed2d977cdbfac36a4d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_coordinatewise_minimum.le_update",
+      "kind": "theorem",
+      "line": 60,
+      "original_header": "theorem is_coordinatewise_minimum.le_update\n    {F : ((i : Fin p) → Ei i) → EReal} {xStar : (i : Fin p) → Ei i}\n    (h : is_coordinatewise_minimum F xStar) (i : Fin p) (y : Ei i) :\n    F xStar ≤ F (Function.update xStar i y)",
+      "natural_language_context": "At a coordinate-wise minimum, every one-coordinate replacement has objective value at least\n`F xStar`.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cc2b09fc3282600554aac18f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "add_single_zero",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "@[simp] theorem add_single_zero\n    (x : BlockSpace) (i : Fin p) :\n    x + 𝒰[i] (0 : Ei i) = x",
+      "natural_language_context": "",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6ace62a70a6d4b5c2916525c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "alternating_minimization_block_objective_toLp_eq_add_single",
+      "kind": "theorem",
+      "line": 87,
+      "original_header": "@[simp] theorem alternating_minimization_block_objective_toLp_eq_add_single\n    (F : BlockSpace → EReal) (x : (i : Fin p) → Ei i) (i : Fin p) (y : Ei i) :\n    alternating_minimization_block_objective (fun z ↦ F (WithLp.toLp 2 z)) x x i y =\n      F (WithLp.toLp 2 x + 𝒰[i] (y - x i))",
+      "natural_language_context": "In `PiLp 2 Ei`, the fixed-base Chapter 14 one-block objective on the coordinate view agrees\nwith the additive singleton-update formula.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-524bdd2fc0123b64f1e2e408",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_coordinatewise_minimum.isMinOn_add_single",
+      "kind": "theorem",
+      "line": 101,
+      "original_header": "theorem is_coordinatewise_minimum.isMinOn_add_single\n    {F : BlockSpace → EReal} {xStar : (i : Fin p) → Ei i}\n    (h : is_coordinatewise_minimum (fun z ↦ F (WithLp.toLp 2 z)) xStar) (i : Fin p) :\n    IsMinOn (fun y : Ei i ↦ F (WithLp.toLp 2 xStar + 𝒰[i] y)) Set.univ 0",
+      "natural_language_context": "Bridge view: a coordinate-wise minimum of the coordinate pullback induces a one-block\n`IsMinOn` statement for additive singleton perturbations in `PiLp 2 Ei`.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a8bbba1d3f967a0f26c5ce7d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Definition_14_2.lean",
+      "chapter": "Chap14",
+      "source_name": "is_coordinatewise_minimum.le_add_single",
+      "kind": "theorem",
+      "line": 125,
+      "original_header": "theorem is_coordinatewise_minimum.le_add_single\n    {F : BlockSpace → EReal} {xStar : (i : Fin p) → Ei i}\n    (h : is_coordinatewise_minimum (fun z ↦ F (WithLp.toLp 2 z)) xStar)\n    (i : Fin p) (y : Ei i) :\n    F (WithLp.toLp 2 xStar) ≤ F (WithLp.toLp 2 xStar + 𝒰[i] y)",
+      "natural_language_context": "Bridge view: if the pullback of a `PiLp` objective along `WithLp.toLp 2` is coordinate-wise\nminimal at `xStar`, then every one-block perturbation of `WithLp.toLp 2 xStar` has objective\nvalue at least `F (WithLp.toLp 2 xStar)`.",
+      "source_sha256": "e650f5819f8dd5c3080bf14f022d0e8a2ad344c2b383a70b07886830cbc23034",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "item_key": "F-96594372433546c24088974f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_9.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_strongDualSubdifferential_iff_forall_mem_effective_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_strongDualSubdifferential_iff_forall_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "add_smul_mem_strongDualSubdifferential_of_annihilates_direction",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.add_smul_mem_strongDualSubdifferential_of_annihilates_direction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "not_isBounded_range_add_smul_of_eval_ne_zero",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.not_isBounded_range_add_smul_of_eval_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferential_unbounded_of_affineSpan_effective_domain_direction_finrank_lt",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.subdifferential_unbounded_of_dim_lt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "863a70c1f6697163b5783b7fc7c2a135a1f8adf0fdda649a881aa6c8f2f59897",
+  "source_target_sha256": "49b076615606d056d23cfd9bfcff4888627ac2ab0faf7b332a5f16038d64b34a"
+}

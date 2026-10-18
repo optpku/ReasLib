@@ -154,7 +154,7 @@ strictly smaller than the ambient space, equivalently
 `Module.finrank ℝ (affineSpan ℝ (effective_domain f)).direction < Module.finrank ℝ E`, then every
 point of the owner subdifferential domain `dom(∂ f)` has an unbounded continuous-dual
 subdifferential `∂ₛ f(x)`. -/
-theorem subdifferential_unbounded_of_affineSpan_effective_domain_direction_finrank_lt
+theorem subdifferential_unbounded_of_dim_lt
     (f : E → EReal) (x : E)
     (hdim :
       Module.finrank ℝ (affineSpan ℝ (effective_domain f)).direction <

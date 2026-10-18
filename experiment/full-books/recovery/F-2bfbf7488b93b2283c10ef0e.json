@@ -1,0 +1,57 @@
+{
+  "item_key": "F-2bfbf7488b93b2283c10ef0e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "neg_normalized_gradient_mem_primalCounterparts",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.neg_normalized_gradient_mem_primalCounterparts",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neg_normalized_gradient_mem_unit_ball_generalized_conditional_gradient_argmin",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.neg_normalized_gradient_mem_unit_ball_argmin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_gradient_normalized_eq_norm",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.inner_gradient_normalized_eq_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_ball_generalized_conditional_gradient_norm_eq_inner_gradient_add_norm",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.unit_ball_gap_eq_inner_gradient_add_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "unit_ball_generalized_conditional_gradient_update_eq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.unit_ball_generalized_conditional_gradient_update_eq",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9eca74e969d207b0f6bd55b98e110fd7a6a328f4e81266fb4b13bec0eefcca98",
+  "source_target_sha256": "3a11b306c95a013522d597cdfb80aa867e5bfc862b2d5d9fa6fde642a98d7658"
+}

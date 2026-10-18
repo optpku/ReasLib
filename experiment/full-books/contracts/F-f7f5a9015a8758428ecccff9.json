@@ -1,0 +1,48 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_38.lean",
+  "source_sha256": "a5c6134004615a203938a9db894c6c2b1ca82a4a44292cf204e15882d1a451ff",
+  "units": [
+    {
+      "item_key": "C-bafd9dfc9fddf7dbadca88fa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_38.lean",
+      "chapter": "Chap08",
+      "source_name": "IncrementalProjectedSubgradientAssumptions",
+      "kind": "structure",
+      "line": 23,
+      "original_header": "structure IncrementalProjectedSubgradientAssumptions {m : ℕ}\n    (f : Fin m → E → EReal) (C : Set E) where\n  L : ℝ\n  L_pos : 0 < L\n  proper (i : Fin m) : IsProperExtendedRealFunction (f i)\n  closed (i : Fin m) : LowerSemicontinuous (f i)\n  convex (i : Fin m) : is_convex_function (f i)\n  norm_le {i : Fin m} {x : E} {g : StrongDual ℝ E}\n      (hx : x ∈ C) (hg : g ∈ strongDualSubdifferential (f i) x) : ‖g‖ ≤ L\n\n/-- An incremental projected subgradient assumption package is canonically used as its common\nbound constant `L`. -/",
+      "natural_language_context": "Assumption 8.38: a finite family of component functions `f i`, indexed by `i = 1, …, m`,\nadmits a common constant `L > 0` such that (a) each `f i` is proper, closed, and convex, and (b)\nevery continuous-dual subgradient of every `f i` at every point of `C` has norm at most `L`.",
+      "source_sha256": "a5c6134004615a203938a9db894c6c2b1ca82a4a44292cf204e15882d1a451ff",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1"
+      ]
+    },
+    {
+      "item_key": "C-9ddf8a64e336851c4625a6cd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_38.lean",
+      "chapter": "Chap08",
+      "source_name": null,
+      "kind": "instance",
+      "line": 35,
+      "original_header": "instance {m : ℕ} {f : Fin m → E → EReal} {C : Set E} :\n    CoeOut (IncrementalProjectedSubgradientAssumptions f C) ℝ where\n  coe h",
+      "natural_language_context": "An incremental projected subgradient assumption package is canonically used as its common\nbound constant `L`.",
+      "source_sha256": "a5c6134004615a203938a9db894c6c2b1ca82a4a44292cf204e15882d1a451ff",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1"
+      ]
+    }
+  ]
+}

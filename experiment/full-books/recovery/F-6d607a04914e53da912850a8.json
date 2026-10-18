@@ -1,0 +1,73 @@
+{
+  "item_key": "F-6d607a04914e53da912850a8",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_2.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "bregmanDistance",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.bregmanDistance",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "bregmanDistance_def",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.bregmanDistance_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_self_eq_zero",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.bregmanDistance_self_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_eq_zero_of_eq",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.bregmanDistance_eq_zero_of_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bregmanDistance_apply_real",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.bregmanDistance_apply_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBregmanPotentialOn",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "effectiveDomainAddIndicator_eq",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2.0.effectiveDomainAddIndicator_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toRealAddIndicator_eqOn",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2.0.toRealAddIndicator_eqOn\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBregmanPotentialOn.strongConvexOn_add_indicator",
+      "certificate": "IsBregmanPotentialOn.recovered_8",
+      "public_reference": "_root_.IsBregmanPotentialOn.strongConvexOn_add_indicator",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4f8e0516645fd4d1433d99a9a5bc8db6b2e4b99f00909b58ae15825bde3bca88",
+  "source_target_sha256": "662dd69e83f6716e0f04b7dd8d3f1558ca138cdb3a91e5fed6ae5450ed82ca14"
+}

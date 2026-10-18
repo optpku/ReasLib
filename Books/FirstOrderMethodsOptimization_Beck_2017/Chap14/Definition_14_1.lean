@@ -1,4 +1,9 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Data.ENNReal.Basic
+import Mathlib.Data.Fin.Basic
+import Mathlib.Logic.Function.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap14.Algorithm_14_1
 
@@ -99,7 +104,6 @@ section
 
 variable [∀ i, NormedAddCommGroup (E i)]
 
-#check PiLp.single
 
 /-- Passing from `x^{k,i-1}` to `x^{k,i}` updates exactly block `i` by the Chapter 11 block
 embedding `𝒰[i]`. This is the Chapter 14 block-update surface

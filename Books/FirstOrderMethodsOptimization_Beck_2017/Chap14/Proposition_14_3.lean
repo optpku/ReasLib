@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import Mathlib.Order.LiminfLimsup
+import Mathlib.Topology.Instances.EReal.Lemmas
+import Mathlib.Topology.Semicontinuity.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 
 -- Declarations for this item will be appended below by the statement pipeline.

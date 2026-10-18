@@ -391,7 +391,7 @@ lemma conditional_gradient_ratio_branch_ge_strong_convex_factor
       (σ * δ / 4) * ‖x k - p k‖ ^ (2 : ℕ) ≤ Sx := by
     let xC : C := ⟨x k, hxk⟩
     simpa [Sx, xC] using
-      (generalized_conditional_gradient_norm_ge_strong_convexity_quadratic_bound
+      (constrained_gap_ge_quadratic
         hproblem.sigma_pos hproblem.strongConvex xC hxk_diff hdelta (p k)
         (htraj.argmin_mem k))
   have hmul :

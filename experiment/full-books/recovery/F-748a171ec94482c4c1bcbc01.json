@@ -1,0 +1,69 @@
+{
+  "item_key": "F-748a171ec94482c4c1bcbc01",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "lowerSemicontinuousNonnegativeLinearPenalty",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_21.0.lowerSemicontinuousNonnegativeLinearPenalty\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isConvexNonnegativeLinearPenalty",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_21.0.isConvexNonnegativeLinearPenalty\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proxNonnegativeLinearPenaltyNegEqSingletonAddOfNonneg",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_21.0.proxNonnegativeLinearPenaltyNegEqSingletonAddOfNonneg\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_penalty_neg_eq_piecewise",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.prox_norm_penalty_neg_eq_piecewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_penalty_neg_at_zero",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.prox_norm_penalty_neg_at_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_norm_penalty_neg_at_zero_iff",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.mem_prox_norm_penalty_neg_at_zero_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_norm_penalty_neg_of_ne_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.prox_norm_penalty_neg_of_ne_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_norm_penalty_neg_of_ne_zero_iff",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.mem_prox_norm_penalty_neg_of_ne_zero_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4d526fa0633235f777a1932d73826cb2dbc31235fd3c1fb6b9385d86622b92c3",
+  "source_target_sha256": "530bd66abfaaf0fd775a0d799d1f2cd5e26758e2e4c9a7015b18df7e8f90e11b"
+}

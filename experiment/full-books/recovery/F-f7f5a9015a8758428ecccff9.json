@@ -1,0 +1,30 @@
+{
+  "item_key": "F-f7f5a9015a8758428ecccff9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_38.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "IncrementalProjectedSubgradientAssumptions",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "certificate": "recovered_1",
+      "method": "original_instance_reconstruction_with_projection_law"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "89a018e1b1729d9576276517c55fa4c2f2578a0df0f99fae59ddd5679971a464",
+  "source_target_sha256": "9f4f4892405de7927e450cebeb6479dd0352f79c440e7faafbd692fa2dfcde6d"
+}

@@ -1,0 +1,144 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+  "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+  "units": [
+    {
+      "item_key": "C-24801b23a9d6ff8b5ec3ace0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "neg_normalized_gradient_mem_primalCounterparts",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "theorem neg_normalized_gradient_mem_primalCounterparts\n    (f : E → ℝ) (x : E) :\n    -((‖∇ f x‖)⁻¹ • ∇ f x) ∈ Λ[toDualMap ℝ E (-∇ f x)]",
+      "natural_language_context": "The normalized negative gradient is a Chapter 10 primal counterpart of the functional\n`toDualMap ℝ E (-∇ f(x))`, i.e. it is the canonical unit-ball linear-minimization point for the\nnegative gradient functional.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3a8b56cdf684394fd05a1f23",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "theorem mem_unit_ball_generalized_conditional_gradient_argmin_iff_mem_primalCounterparts\n    {f : E → ℝ} {x p : E} :\n    p ∈ generalized_conditional_gradient_argmin f (extendedIndicator B) x ↔\n      p ∈ Λ[toDualMap ℝ E (-∇ f x)]",
+      "natural_language_context": "For the unit-ball constrained problem, the Chapter 13 conditional-gradient oracle set is\nexactly the Chapter 10 unit-ball primal-counterpart set for the negative gradient functional.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-108cdbdbd289dd1491711bf0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "neg_normalized_gradient_mem_unit_ball_generalized_conditional_gradient_argmin",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem neg_normalized_gradient_mem_unit_ball_generalized_conditional_gradient_argmin\n    (f : E → ℝ) (x : E) :\n    -((‖∇ f x‖)⁻¹ • ∇ f x) ∈ generalized_conditional_gradient_argmin\n      f (extendedIndicator B) x",
+      "natural_language_context": "The normalized negative gradient is a valid Chapter 13 conditional-gradient oracle choice for\nthe unit-ball constrained problem.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-10c27762b52cba57a5345ba5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "inner_gradient_normalized_eq_norm",
+      "kind": "lemma",
+      "line": 127,
+      "original_header": "lemma inner_gradient_normalized_eq_norm\n    {f : E → ℝ} {x : E} :\n    inner ℝ (∇ f x) ((‖∇ f x‖)⁻¹ • ∇ f x) = ‖∇ f x‖",
+      "natural_language_context": "Helper for Example 13.10: pairing the gradient with its normalized direction yields its norm.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f93fb45f0f245fd4debd5798",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "unit_ball_generalized_conditional_gradient_norm_eq_inner_gradient_add_norm",
+      "kind": "theorem",
+      "line": 151,
+      "original_header": "theorem unit_ball_generalized_conditional_gradient_norm_eq_inner_gradient_add_norm\n    (f : E → ℝ) {x : E} (hx : x ∈ B) :\n    S[f, extendedIndicator B](x) =\n      ((inner ℝ (∇ f x) x + ‖∇ f x‖ : ℝ) : EReal)",
+      "natural_language_context": "Example 13.10 (1): for the unit-ball constrained problem, the canonical conditional-gradient\ngap `S[f, δ_B](x)` is `⟪∇ f(x), x⟫ + ‖∇ f(x)‖`. Equivalently, the normalized negative gradient is\nthe corresponding oracle choice realizing this gap.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-73490a8e7a0e5e8f5eba2b08",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_10.lean",
+      "chapter": "Chap13",
+      "source_name": "unit_ball_generalized_conditional_gradient_update_eq",
+      "kind": "theorem",
+      "line": 193,
+      "original_header": "theorem unit_ball_generalized_conditional_gradient_update_eq\n    (f : E → ℝ) (xk : E) (t : ℝ) :\n    xk + t • (-((‖∇ f xk‖)⁻¹ • ∇ f xk) - xk) =\n      (1 - t) • xk - t • ((‖∇ f xk‖)⁻¹ • ∇ f xk)",
+      "natural_language_context": "Example 13.10 (2): the conditional-gradient update along the unit-ball oracle point\n`-((‖∇ f(xᵏ)‖)⁻¹ • ∇ f(xᵏ))` rewrites for any real stepsize `t` as\n`xᵏ + t • (pᵏ - xᵏ) = (1 - t) • xᵏ - t • ((‖∇ f(xᵏ)‖)⁻¹ • ∇ f(xᵏ))`. In particular, this applies\nto the algorithmic case `t ∈ [0,1]`.",
+      "source_sha256": "c9348d16e8cbc9f7954bb0e32cb2db08fc22084281a5c721249bcc0b6960bda3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Proposition_10_59",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Text_13_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}
