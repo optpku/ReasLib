@@ -1,0 +1,213 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+  "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+  "units": [
+    {
+      "item_key": "C-79fd9cf483d02a478d2aa19a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "extendedIndicator_nonnegative_interval_abs_eq_absolute_value_box_indicator",
+      "kind": "theorem",
+      "line": 13,
+      "original_header": "private theorem extendedIndicator_nonnegative_interval_abs_eq_absolute_value_box_indicator\n    (α : ENNReal) (t : ℝ) :\n    extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} |t| =\n      extendedIndicator {y : ℝ | ENNReal.ofReal |y| ≤ α} t",
+      "natural_language_context": "Rewriting the indicator of the nonnegative interval through `abs` gives the symmetric box\nindicator used by the scalar coordinate penalty in Example 6.23.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-d66adeb9f9db36a2a19cc776",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty",
+      "kind": "theorem",
+      "line": 45,
+      "original_header": "private theorem truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty\n    (μ : NNReal) (α : ENNReal) :\n    truncated_linear_penalty (μ : ℝ) α ∘ abs =\n      absoluteValueBoxPenalty μ α",
+      "natural_language_context": "The scalar coordinate penalty `truncated_linear_penalty μ α ∘ abs` is exactly the absolute\nvalue box penalty `t ↦ μ |t| + δ_{[-α, α]}(t)`. This is the one-dimensional bridge used by the\nvector separable formula in Example 6.23 and by its `Fin 1` specialization in Example 6.22.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-f688a4167cff789bea209bec",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "signTypeSignCoe_eq_realSign",
+      "kind": "theorem",
+      "line": 55,
+      "original_header": "private theorem signTypeSignCoe_eq_realSign (x : ℝ) :\n    (((SignType.sign x : SignType) : ℝ)) = Real.sign x",
+      "natural_language_context": "Helper for Example 6.23: the `SignType.sign` coercion agrees with `Real.sign` on `ℝ`.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-e04b720950cf52d897c703e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "absSoftThresholding_eq_posPart_sub",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "private theorem absSoftThresholding_eq_posPart_sub\n    (lam : NNReal) (x : ℝ) :\n    |𝒯[(lam : ℝ)] x| = max (|x| - (lam : ℝ)) 0",
+      "natural_language_context": "Helper for Example 6.23: the magnitude of scalar soft-thresholding is the positive-part\nradius `max (|x| - λ) 0`.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-3ba330bc648b72761c4d76a0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "softThresholding_eq_abs_mul_realSign",
+      "kind": "theorem",
+      "line": 90,
+      "original_header": "private theorem softThresholding_eq_abs_mul_realSign\n    (lam : NNReal) (x : ℝ) :\n    𝒯[(lam : ℝ)] x = |𝒯[(lam : ℝ)] x| * Real.sign x",
+      "natural_language_context": "Helper for Example 6.23: scalar soft-thresholding is its magnitude multiplied by\n`Real.sign`.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-a8865b829fdd1b0416ef317c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty",
+      "kind": "theorem",
+      "line": 128,
+      "original_header": "theorem weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty\n    (ω : ι → NNReal) (α : ι → ENNReal) :\n    weighted_l1_box_penalty ω α =\n      PiLp.separableSum\n        (fun i ↦ absoluteValueBoxPenalty (ω i) (α i))",
+      "natural_language_context": "Helper for Example 6.23: the weighted `ℓ¹` penalty on the symmetric box `[-α, α]` is the\nseparable sum of the scalar absolute-value box penalties.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-2345b5128b4fcdb0e89deb65",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "twoSidedSoftThreshold_apply_eq_scalar_box_display",
+      "kind": "theorem",
+      "line": 226,
+      "original_header": "private theorem twoSidedSoftThreshold_apply_eq_scalar_box_display\n    (ω : ι → NNReal) (α : ι → ENNReal) (x : E) (i : ι) :\n    𝓢[ω, α] x i =\n      if α i = ⊤ then\n        𝒯[(ω i : ℝ)] (x i)\n      else\n        min |𝒯[(ω i : ℝ)] (x i)| (α i).toReal * Real.sign (x i)",
+      "natural_language_context": "Helper for Example 6.23: the `i`-th coordinate of `𝓢[ω, α] x` matches the scalar closed form\nused in Example 6.22.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-1ea88ab9c94fdb753ff0fed5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_coordinate_truncated_linear_penalty_comp_abs_eq_singleton",
+      "kind": "theorem",
+      "line": 266,
+      "original_header": "private theorem prox_coordinate_truncated_linear_penalty_comp_abs_eq_singleton\n    (ω : ι → NNReal) (α : ι → ENNReal) (x : E) (i : ι) :\n    prox[truncated_linear_penalty (ω i) (α i) ∘ abs] (x i) =\n      {𝓢[ω, α] x i}",
+      "natural_language_context": "Helper for Example 6.23: each coordinate proximal problem is exactly the scalar absolute-value\nbox problem, so its proximal set is the singleton at the corresponding\ntwo-sided soft-threshold value.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    },
+    {
+      "item_key": "C-557f707bf3024868fef09852",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_weighted_l1_box_penalty_eq_singleton_twoSidedSoftThreshold",
+      "kind": "theorem",
+      "line": 294,
+      "original_header": "theorem prox_weighted_l1_box_penalty_eq_singleton_twoSidedSoftThreshold\n    (ω : ι → NNReal) (α : ι → ENNReal) (x : E) :\n    prox[weighted_l1_box_penalty ω α] x =\n      {𝓢[ω, α] x}",
+      "natural_language_context": "Example 6.23 (prox of weighted `ℓ¹` over a box): the proximal mapping of the weighted `ℓ¹`\npenalty on the symmetric box `[-α, α]` is the singleton containing the coordinatewise two-sided\nsoft-thresholding point, i.e.\nthe vector with `i`-th coordinate\n`min (max (|x i| - ω i) 0) α i * Real.sign (x i)`, with `α i = ∞` allowed.",
+      "source_sha256": "91d5b6daaddd9a412d4b3ee518c6830e2da0cdcdd604687e6175584880a11e86",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_22",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Remark_6_7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "item_key": "F-3a5de51153ab623b272020c3",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_43.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "38d3b067d69a33b187ecf5e5f74dde27e2f6da38b2f056b725124523637bc675",
+  "source_target_sha256": "51b090498ce7dc3d105f64c29d8609af60ad1566160435a1b6874c42ddea7fb3"
+}

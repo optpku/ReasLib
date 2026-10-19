@@ -35,7 +35,7 @@ the support-function expression is the Chapter 2 canonical reformulation. -/
 /-- Proposition 3.10: for a convex extended-real-valued function, at a point in the interior of
 its finite domain the directional derivative equals the support function of the subdifferential
 evaluated at the canonical functional `Module.Dual.eval ℝ E d`. -/
-theorem directional_derivative_eq_support_function_subdifferential_at_interior_point
+theorem directional_derivative_eq_support_subdifferential
     {f : E → EReal} {x d : E} (hconvex : is_convex_function f)
     (hx : x ∈ interior (finite_domain f)) :
     directional_derivative f x d = support_function (∂f(x)) (eval ℝ E d) := by

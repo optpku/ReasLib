@@ -1,0 +1,69 @@
+{
+  "item_key": "F-27177aa885bb1ea7b63a0e85",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_33.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "l1ClosedBall",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.l1ClosedBall",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_l1ClosedBall_iff",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_l1ClosedBall_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "l1ClosedBall_eq_sublevel_euclidean_l1_norm",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.l1ClosedBall_eq_sublevel_euclidean_l1_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_l1_owner_proper_closed_convex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.euclidean_l1_owner_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "l1ClosedBallProjectionResidual_eq",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.l1ClosedBallProjectionResidual_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "l1ClosedBallProjectionResidual_antitone",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.l1ClosedBallProjectionResidual_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_l1ClosedBall_eq_singleton_of_mem",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.projection_mapping_l1ClosedBall_eq_singleton_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_l1ClosedBall_eq_singleton_of_root",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.projection_mapping_l1ClosedBall_eq_singleton_of_root",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4fe36e9203e71bab1566be6ccb13da8163a4fd996b78f7c98f841da1b1d51305",
+  "source_target_sha256": "6b3161ad129843c01ce502cd1fe727dcb63ce2715180ce26fef1c600862ecf0c"
+}

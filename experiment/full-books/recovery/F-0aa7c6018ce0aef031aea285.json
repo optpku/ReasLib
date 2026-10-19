@@ -1,0 +1,21 @@
+{
+  "item_key": "F-0aa7c6018ce0aef031aea285",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/ExactTrajectory.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory",
+      "method": "identical_structural_declaration"
+    }
+  ],
+  "axioms": [],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "77b353f1be4defd76c56d86f9630aa08a454e53ce5ac9cc9d73f4f3e7617c8e2",
+  "source_target_sha256": "9dcc461b9f771221bddcac169e8544a31cd461e0c5789687abd7d92b9a2ab678"
+}

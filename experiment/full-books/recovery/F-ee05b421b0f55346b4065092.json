@@ -1,0 +1,75 @@
+{
+  "item_key": "F-ee05b421b0f55346b4065092",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mirror_descent_update_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mirror_descent_update_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mirror_descent_update_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mirror_descent_update_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_mirror_descent_trajectory",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory_step",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_mirror_descent_trajectory_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory.mem_feasible_set",
+      "certificate": "is_mirror_descent_trajectory.recovered_4",
+      "public_reference": "_root_.is_mirror_descent_trajectory.mem_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory.mem_subdifferential_domain",
+      "certificate": "is_mirror_descent_trajectory.recovered_5",
+      "public_reference": "_root_.is_mirror_descent_trajectory.mem_subdifferential_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory.subgradient_mem",
+      "certificate": "is_mirror_descent_trajectory.recovered_6",
+      "public_reference": "_root_.is_mirror_descent_trajectory.subgradient_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory.stepsize_pos",
+      "certificate": "is_mirror_descent_trajectory.recovered_7",
+      "public_reference": "_root_.is_mirror_descent_trajectory.stepsize_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_mirror_descent_trajectory.isMinOn",
+      "certificate": "is_mirror_descent_trajectory.recovered_8",
+      "public_reference": "_root_.is_mirror_descent_trajectory.isMinOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "29da034815d2ab7a380a1bc881c52e99879db582917659291d749f661510ccb9",
+  "source_target_sha256": "57048c67a439a119cc61bbbcec54f3bdc9c1a9fcc76e97d3d2efe9fef6854235"
+}

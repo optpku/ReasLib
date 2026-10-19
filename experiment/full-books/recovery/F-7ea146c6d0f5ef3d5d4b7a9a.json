@@ -1,0 +1,123 @@
+{
+  "item_key": "F-7ea146c6d0f5ef3d5d4b7a9a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_35.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "piLp_sum_negative_log_barrier_apply",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_35.0.piLp_sum_negative_log_barrier_apply\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveProductSuperlevelSet",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.positiveProductSuperlevelSet",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "mem_positiveProductSuperlevelSet_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.mem_positiveProductSuperlevelSet_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_effective_domain_separableSum_negative_log_barrier_iff",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_effective_domain_separableSum_negative_log_barrier_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "activePoint_coordinate_pos",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.activePoint_coordinate_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "separableSum_negative_log_barrier_proper_closed_convex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.separableSum_negative_log_barrier_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_negative_log_barrier_sum_real",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.scaled_negative_log_barrier_sum_real",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_separableSum_negative_log_barrier_apply_of_pos",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.scaled_separableSum_negative_log_barrier_apply_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_separableSum_negative_log_barrier_apply_of_not_pos",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.scaled_separableSum_negative_log_barrier_apply_of_not_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "smul_separableSum_negative_log_barrier_eq",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.smul_separableSum_negative_log_barrier_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_negative_log_barrier_proper",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_35.0.scaled_negative_log_barrier_proper\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_piLp_log_barrier_penalty_eq_singleton",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_35.0.prox_piLp_log_barrier_penalty_eq_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveProductSuperlevelSet_eq_sublevel_separableSum_negative_log_barrier",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.positiveProductSuperlevelSet_eq_sublevelSet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveProductProjectionResidual_eq",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.positiveProductProjectionResidual_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveProductProjectionResidual_antitoneOn_nonneg",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.positiveProductProjectionResidual_antitoneOn_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_mem",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_root",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_root",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c4499e26d8160f9b19bc6289b68cb1968c896b87c79c41438deac7f210b95fb7",
+  "source_target_sha256": "114f254a12e9147abd1bdc7e090d158edba826b2b09f97084ea254b3f2e3b892"
+}

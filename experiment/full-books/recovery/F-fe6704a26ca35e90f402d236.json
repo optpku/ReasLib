@@ -1,0 +1,33 @@
+{
+  "item_key": "F-fe6704a26ca35e90f402d236",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_30.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isMinOn_univ_iff_zero_mem_subdifferential",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.isMinOn_univ_iff_zero_mem_subdifferential",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_univ_iff_zero_mem_subdifferentialAt",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.isMinOn_univ_iff_zero_mem_subdifferentialAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b149211525e8f5a1a414b46622519ee0108987e4f0859c58ae714297d220c2b7",
+  "source_target_sha256": "3095819e7456fd19e447650dd9f35e8ccb85d2d909cc8249d4d85c1332d94e74"
+}

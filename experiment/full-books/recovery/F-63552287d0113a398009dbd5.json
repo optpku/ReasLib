@@ -1,0 +1,81 @@
+{
+  "item_key": "F-63552287d0113a398009dbd5",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_47.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "dual_projected_subgradient_multiplier_norm_bound",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.dual_projected_subgradient_multiplier_norm_bound",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "dual_projected_subgradient_multiplier_norm_bound_def",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.dual_projected_subgradient_multiplier_norm_bound_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "multiplierVector_eq_of_mem_dualProblemFeasibleSet",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.multiplierVector_eq_of_mem_dualProblemFeasibleSet",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualObjective_eq_lagrangianAtPrimalIterate",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.dualObjective_eq_lagrangianAtPrimalIterate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nextMultiplierNormLeCurrentNormAddStepsize",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.nextMultiplierNormLeCurrentNormAddStepsize",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualOptimalValueLeCurrentDualObjectiveOfConstraintEqZero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.dualOptimalValueLeCurrentDualObjectiveOfConstraintEqZero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dualOptimalGapLeConstraintPairingAtIterate",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.dualOptimalGapLeConstraintPairingAtIterate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nextDistanceSqToDualOptimalMultiplierLeOfLowDualValue",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.nextDistanceSqToDualOptimalMultiplierLeOfLowDualValue",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "distanceToDualOptimalMultiplierLeRadius",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.distanceToDualOptimalMultiplierLeRadius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_projected_subgradient_multiplier_norm_le_uniform_bound",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dual_projected_subgradient_multiplier_norm_le_uniform_bound",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "dc2d0970705940161208173cdc6d1f85f733d42ccba09103d4d1eb720d654528",
+  "source_target_sha256": "c0ad90d92243abcd17d60e0dc4f9c5357e96e4690a1e6cbc81600720f86d2b18"
+}

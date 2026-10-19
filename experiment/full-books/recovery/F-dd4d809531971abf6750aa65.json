@@ -1,0 +1,75 @@
+{
+  "item_key": "F-dd4d809531971abf6750aa65",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_8.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "erealSInfRangeSubPairingEqNegConjugate",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.erealSInfRangeSubPairingEqNegConjugate\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugateFunctionAddEval_eq_negSInfShifted",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.conjugateFunctionAddEval_eq_negSInfShifted\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shiftedRealLiftIsProper",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.shiftedRealLiftIsProper\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shiftedRealLiftIsConvex",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.shiftedRealLiftIsConvex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugateFunction_shiftedRealLift",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.conjugateFunction_shiftedRealLift\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shiftedRealLiftEffectiveDomain_eq_univ",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.shiftedRealLiftEffectiveDomain_eq_univ\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shiftedRealLiftQualification",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.shiftedRealLiftQualification\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchelDualObjective_shiftedRealLift",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_8.0.fenchelDualObjective_shiftedRealLift\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_add_eq_infimal_convolution",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.conjugate_function_add_eq_infimal_convolution",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d12140a4fda34f58ae118de9c29cee5f8b09ed61793b64405083d89b1c7a07c0",
+  "source_target_sha256": "bc4eca51ee5a3c289e1618560944048cb5298657e6d4c76d63514a8e36f73f8d"
+}

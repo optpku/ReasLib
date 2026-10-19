@@ -1,4 +1,11 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.Cases
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_6
@@ -526,7 +533,7 @@ search, then every one-step objective decrease is at least
 `(1 / 2) * min {S(xᵏ), S(xᵏ)^2 / (L_f Ω^2)}`, where `S(xᵏ) = (S[f, g](x k)).toReal` and `Ω`
 bounds the diameter of `dom(g)`. Here `F = composite_model_objective f.toEReal g`. The textbook
 codomain restriction is represented explicitly by `hg_ne_bot : ∀ y, g y ≠ ⊥`. -/
-theorem generalized_conditional_gradient_sufficient_decrease_of_adaptive_or_exact_line_search
+theorem conditional_gradient_sufficient_decrease
     {Lf : NNReal}
     (hg_ne_bot : ∀ y, g y ≠ ⊥)
     (hg_convex : is_convex_function g)

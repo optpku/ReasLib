@@ -139,7 +139,7 @@ lemma support_function_subdifferentialAt_eq_directional_derivative
     _ = directional_derivative fEReal x d := by
       symm
       simpa [fEReal] using
-        directional_derivative_eq_support_function_subdifferential_at_interior_point
+        directional_derivative_eq_support_subdifferential
           (f := fEReal) (x := x) (d := d) hconvex hx
 
 /-- Helper for Theorem 3.21: every continuous linear functional on the strong dual of `E` is

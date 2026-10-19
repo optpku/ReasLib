@@ -1,0 +1,39 @@
+{
+  "item_key": "F-245ac026c5e28b824043b8f6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_3.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "AlternatingMinimizationStrictCompetitorRecovery",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.AlternatingMinimizationStrictCompetitorRecovery",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "alternating_minimization_cluster_points_coordinatewise_minima",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.alternating_minimization_cluster_points_coordinatewise_minima",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "alternating_minimization_convergence_to_coordinatewise_minima",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.alternating_minimization_convergence_to_coordinatewise_minima",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c7490ce933988208ad7b3bfbfe8cef27e5735957deb640a64469e2b54cdb257a",
+  "source_target_sha256": "9ce0d092d4f5c48cbb5981ea79fe494ecc9aabae0cd5cf94e5a8b2a427cbe1e3"
+}

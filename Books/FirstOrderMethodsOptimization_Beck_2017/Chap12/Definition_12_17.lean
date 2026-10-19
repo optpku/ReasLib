@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
@@ -90,7 +89,7 @@ variable [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   Iff.rfl
 
 /-- Any optimal dual point attains the canonical block dual problem value `q_opt`. -/
-theorem dual_block_proximal_gradient_dual_objective_eq_dual_problem_value_of_mem_optimal_set
+theorem dual_objective_eq_of_mem_optimal_set
     {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal)
     {yStar : Fin p → E} (hyStar : yStar ∈ Λ*(f, g)) :
     q(f, g) yStar = q_opt(f, g) := by
@@ -117,11 +116,11 @@ theorem dual_gap_toReal_eq_of_mem_finite_domain
     (q_opt(f, g) - q(f, g) yBar).toReal =
       EReal.toReal (q_opt(f, g)) - (q(f, g) yBar).toReal := by
   have hqOpt_ne_top : q_opt(f, g) ≠ ⊤ := by
-    rw [← dual_block_proximal_gradient_dual_objective_eq_dual_problem_value_of_mem_optimal_set
+    rw [← dual_objective_eq_of_mem_optimal_set
       f g hyStar]
     exact (mem_finite_domain.mp hyStar_finite).1.ne
   have hqOpt_ne_bot : q_opt(f, g) ≠ ⊥ := by
-    rw [← dual_block_proximal_gradient_dual_objective_eq_dual_problem_value_of_mem_optimal_set
+    rw [← dual_objective_eq_of_mem_optimal_set
       f g hyStar]
     exact (mem_finite_domain.mp hyStar_finite).2
   have hyBar_ne_top : q(f, g) yBar ≠ ⊤ := by
@@ -224,7 +223,7 @@ theorem conjugate_function_primal_separableSum_neg_eq_sum
 /-- The Chapter 12.4 dual objective specialized to the block-separable model agrees with the
 source-facing block dual objective from Definition 12.17, under the canonical block-properness
 hypothesis needed for the separable-conjugate bridge. -/
-theorem dual_block_proximal_gradient_lagrange_dual_objective_primal_eq_dual_objective
+theorem lagrange_dual_objective_primal_eq_dual_objective
     {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal)
     (hg_proper : ∀ i : Fin p, IsProperExtendedRealFunction (g i))
     (y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E)) :
@@ -243,3 +242,8 @@ theorem dual_block_proximal_gradient_lagrange_dual_objective_primal_eq_dual_obje
 end
 
 end
+@[inherit_doc dual_objective_eq_of_mem_optimal_set]
+notation "dual_block_proximal_gradient_dual_objective_eq_dual_problem_value_of_mem_optimal_set" => dual_objective_eq_of_mem_optimal_set
+
+@[inherit_doc lagrange_dual_objective_primal_eq_dual_objective]
+notation "dual_block_proximal_gradient_lagrange_dual_objective_primal_eq_dual_objective" => lagrange_dual_objective_primal_eq_dual_objective

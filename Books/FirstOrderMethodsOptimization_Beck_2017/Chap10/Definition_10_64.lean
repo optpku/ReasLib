@@ -1,4 +1,4 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Module.DoubleDual
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_61
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
 

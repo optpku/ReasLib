@@ -44,7 +44,7 @@ def level_set_projection_residual (f : E → EReal) (α : ℝ) (x : E) (lam : �
 /-- Theorem 6.30 (1): if the projection of `x` onto `dom(f)` exists and every such projection
 point satisfies `f y ≤ α`, then the projection onto the level set
 `C = f ⁻¹' Set.Iic (α : EReal)` agrees with the projection onto `dom(f)`. -/
-theorem projection_mapping_sublevel_eq_projection_effective_domain_of_projection_mem_sublevel
+theorem projection_mapping_sublevel_eq_effective_domain
     (f : E → EReal) (α : ℝ) (x : E)
     (hproj_nonempty : (P[effective_domain f] x).Nonempty)
     (hproj_sublevel : P[effective_domain f] x ⊆ f ⁻¹' Set.Iic (α : EReal)) :
@@ -355,7 +355,7 @@ lemma sublevel_convex_of_is_convex_function
 `C = f ⁻¹' Set.Iic (α : EReal)`, then the projection onto `C` agrees with the proximal set of the
 scaled penalty `λ f`. The residual equation already encodes the active-constraint branch, so no
 separate strict-sublevel witness belongs in the public statement. -/
-theorem projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_residual_eq_zero
+theorem projection_mapping_sublevel_eq_scaled_prox
     (f : E → EReal) (α : ℝ) (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
     (x : E) (lam : PosReal)
@@ -405,6 +405,10 @@ theorem projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_resid
       exact Set.Subsingleton.eq_singleton_of_mem
         (projection_mapping_subsingleton (f ⁻¹' Set.Iic (α : EReal)) hsublevel_convex x) hu_proj
     _ = prox[((lam : EReal) • f)] x := hprox.symm
+
+@[deprecated projection_mapping_sublevel_eq_effective_domain (since := "2026-10-19")] alias projection_mapping_sublevel_eq_projection_effective_domain_of_projection_mem_sublevel := projection_mapping_sublevel_eq_effective_domain
+
+@[deprecated projection_mapping_sublevel_eq_scaled_prox (since := "2026-10-19")] alias projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_residual_eq_zero := projection_mapping_sublevel_eq_scaled_prox
 
 -- Proof sketch: let `v₁ ∈ prox[λ₁ f] x` and `v₂ ∈ prox[λ₂ f] x` with `0 ≤ λ₁ ≤ λ₂`. Compare the
 -- two optimality inequalities for the proximal objectives at `v₁` and `v₂`; subtracting them

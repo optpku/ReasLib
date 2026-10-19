@@ -1,0 +1,69 @@
+{
+  "item_key": "F-0487824b7ecca461acb731ad",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "block_partial_prox_grad_point_local",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.block_partial_prox_grad_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_partial_gradient_mapping_local",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.block_partial_gradient_mapping",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_partial_prox_grad_point_eq_singleton_on_interior",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.block_partial_prox_grad_point_eq_singleton_on_interior",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_gradient_mapping_apply",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.partial_gradient_mapping_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_zero_block_penalty_prox_eq_singleton",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.scaled_zero_block_penalty_prox_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_partial_prox_grad_point_eq_gradient_step_of_block_penalty_eq_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.block_partial_prox_grad_point_eq_gradient_step_of_block_penalty_eq_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_gradient_mapping_apply_eq_block_gradient_of_block_penalty_eq_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.partial_gradient_mapping_apply_eq_block_gradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "partial_gradient_mapping_eq_block_gradient_of_block_penalty_eq_zero",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.partial_gradient_mapping_eq_block_gradient_of_block_penalty_eq_zero",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "71c15fae88650bf110526070ef997fc176aba31a3a448e49092cde76549a969c",
+  "source_target_sha256": "ecc9a3637fb68af4539228c557e1a14ed8628bed89043e77a19bb9415564b4ce"
+}

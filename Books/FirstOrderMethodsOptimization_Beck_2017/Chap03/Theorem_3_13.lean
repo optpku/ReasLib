@@ -116,7 +116,7 @@ private lemma eq_toDualGradient_of_memStrongDualSubdifferential_of_isDifferentia
 
 /-- Helper for Theorem 3.13: under uniqueness, one strong-dual subgradient realizes every
 directional derivative by evaluation. -/
-private lemma existsStrongDualSubgradient_withDirectionalDerivativeEq_apply_ofSubsingleton
+private lemma exists_dualSubgradient_eq_directionalDerivative_apply_of_subsingleton
     (f : E → EReal) (x : E) (hconvex : is_convex_function f)
     (hx : x ∈ interior (finite_domain f)) (hunique : (∂ₛf(x)).Subsingleton) :
     ∃ g ∈ ∂ₛf(x), ∀ d : E, directional_derivative f x d = (g d : EReal) := by
@@ -324,13 +324,13 @@ subgradient at an interior point of its finite domain, then the real-valued map
 `y ↦ (f y).toReal` is differentiable there, equivalently `f` is differentiable there in the
 chapter sense `is_differentiable_at`, and the subdifferential is the singleton of the
 corresponding gradient. -/
-theorem differentiableAt_and_subdifferential_eq_singleton_gradient_of_unique_subgradient
+theorem differentiableAt_and_subdifferential_eq_singleton_of_unique_subgradient
     (f : E → EReal) (x : E) (hconvex : is_convex_function f)
     (hx : x ∈ interior (finite_domain f))
     (hunique : (∂ₛf(x)).Subsingleton) :
     is_differentiable_at f x ∧ ∂ₛf(x) = {toDual ℝ E (∇ (fun y ↦ (f y).toReal) x)} := by
   rcases
-      existsStrongDualSubgradient_withDirectionalDerivativeEq_apply_ofSubsingleton
+      exists_dualSubgradient_eq_directionalDerivative_apply_of_subsingleton
         f x hconvex hx hunique with
     ⟨g, hg, hdir⟩
   have hderiv :
@@ -343,6 +343,8 @@ theorem differentiableAt_and_subdifferential_eq_singleton_gradient_of_unique_sub
   -- The forward implication identifies the unique subgradient with the gradient dual.
   exact subdifferential_eq_singleton_gradient_of_differentiableAt f x hconvex hdiff
 
+notation "differentiableAt_and_subdifferential_eq_singleton_gradient_of_unique_subgradient" => differentiableAt_and_subdifferential_eq_singleton_of_unique_subgradient
+
 /-- Uniqueness criterion associated with Theorem 3.13: at an interior finite-domain point of a
 convex extended-real-valued function, differentiability in the chapter sense is equivalent to the
 continuous-dual subdifferential being a subsingleton. -/
@@ -353,7 +355,7 @@ theorem strongDualSubdifferential_subsingleton_iff_is_differentiable_at
   constructor
   · intro hsubsingleton
     exact
-      (differentiableAt_and_subdifferential_eq_singleton_gradient_of_unique_subgradient
+      (differentiableAt_and_subdifferential_eq_singleton_of_unique_subgradient
         f x hconvex hx hsubsingleton).1
   · intro hdiff
     rw [subdifferential_eq_singleton_gradient_of_differentiableAt f x hconvex hdiff]

@@ -1,0 +1,144 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+  "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+  "units": [
+    {
+      "item_key": "C-a0cb6ada33f9917dcfd6fe09",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_le_pairing_sub_of_mem_subdifferential",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma conjugate_function_le_pairing_sub_of_mem_subdifferential\n    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)\n    {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂f(x)) :\n    conjugate_function f g ≤ (g x : EReal) - f x",
+      "natural_language_context": "Helper for Theorem 4.15: a subgradient at `x` bounds `conjugate_function f g` above by the\naffine support value `(g x : EReal) - f x`.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    },
+    {
+      "item_key": "C-14fcb7470640f35da8a37f0b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "mem_effective_domain_conjugate_function_of_mem_subdifferential",
+      "kind": "lemma",
+      "line": 70,
+      "original_header": "lemma mem_effective_domain_conjugate_function_of_mem_subdifferential\n    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)\n    {x : E} {g : Module.Dual ℝ E} (hg : g ∈ ∂f(x)) :\n    g ∈ effective_domain (conjugate_function f)",
+      "natural_language_context": "Helper for Theorem 4.15: any subgradient witness gives a point of the effective domain of the\nconjugate.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    },
+    {
+      "item_key": "C-569cb97595dbd1bfe1a39bf2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "isProperExtendedRealFunction_conjugate_function",
+      "kind": "theorem",
+      "line": 96,
+      "original_header": "theorem isProperExtendedRealFunction_conjugate_function\n    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)\n    (hconvex : is_convex_function f) :\n    IsProperExtendedRealFunction (conjugate_function f)",
+      "natural_language_context": "Theorem 4.15: properness of conjugate functions. In the finite-dimensional real normed-space\nsetting of the chapter, the conjugate of a proper convex extended-real-valued function is proper.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    },
+    {
+      "item_key": "C-9b075ad3722780f33dc1579f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "instIsProperExtendedRealFunctionConjugateFunction",
+      "kind": "instance",
+      "line": 109,
+      "original_header": "instance instIsProperExtendedRealFunctionConjugateFunction\n    (f : E → EReal) [hproper : IsProperExtendedRealFunction f]\n    (hconvex : is_convex_function f) :\n    IsProperExtendedRealFunction (conjugate_function f)",
+      "natural_language_context": "Instance form of Theorem 4.15 for automation-driven reuse of conjugate properness.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    },
+    {
+      "item_key": "C-4aea6947f31098c3afbe6d68",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_ne_bot",
+      "kind": "theorem",
+      "line": 123,
+      "original_header": "theorem conjugate_function_ne_bot\n    (f : E → EReal) (hproper : IsProperExtendedRealFunction f) (y : Module.Dual ℝ E) :\n    conjugate_function f y ≠ ⊥",
+      "natural_language_context": "Companion theorem for Theorem 4.15: the conjugate of a proper extended-real-valued function\nnever takes the value `-∞`.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    },
+    {
+      "item_key": "C-71eca6c55553fe7118905e8e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_15.lean",
+      "chapter": "Chap04",
+      "source_name": "conjugate_function_effective_domain_nonempty",
+      "kind": "theorem",
+      "line": 145,
+      "original_header": "theorem conjugate_function_effective_domain_nonempty\n    (f : E → EReal) (hproper : IsProperExtendedRealFunction f)\n    (hconvex : is_convex_function f) :\n    (effective_domain (conjugate_function f)).Nonempty",
+      "natural_language_context": "Companion theorem for Theorem 4.15: the effective domain of the conjugate of a proper convex\nextended-real-valued function is nonempty.",
+      "source_sha256": "4c1e7ce928279224002ef6dea1a9c3c1ebadc41f8be434f44a6b8410dd2b8a12",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_8"
+      ]
+    }
+  ]
+}

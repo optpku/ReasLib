@@ -1,0 +1,27 @@
+{
+  "item_key": "F-db184e999b21bdc5edf6d87d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_10.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "directional_derivative_eq_support_function_subdifferential_at_interior_point",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.directional_derivative_eq_support_subdifferential",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5c61c80d1a5b421f33b8af1716d75d0eef583e590187b28a0a76b428f07c3cf2",
+  "source_target_sha256": "e8908f0a9d8da560fc075ef78ea8f04176f1987727fd17bcecaa00903afccc2b"
+}

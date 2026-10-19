@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_71
 
 -- Declarations for this item will be appended below by the statement pipeline.

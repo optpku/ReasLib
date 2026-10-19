@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Data.EReal.Basic
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Order.Filter.Extr
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30

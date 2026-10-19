@@ -1,4 +1,16 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Data.EReal.Operations
+import Mathlib.Order.Interval.Set.Defs
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
+
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_2
@@ -344,7 +356,7 @@ lemma generalized_conditional_gradient_objective_gap_eq_coe_sub_optimal_value
 
 /-- Helper for Theorem 13.14: the real objective gap is the ordinary difference of the finite
 iterate and optimal values. -/
-lemma generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value
+lemma objective_gap_toReal_eq_sub_optimal_value
     (hproblem : IsGeneralizedConditionalGradientProblem f.toEReal g Lf)
     (htraj : is_generalized_conditional_gradient_trajectory f g x p t)
     (k : ℕ) :
@@ -664,9 +676,9 @@ lemma generalized_conditional_gradient_standard_stepsize_recurrence
   have hvalue :=
     generalized_conditional_gradient_standard_stepsize_value_recurrence
       hproblem htraj hsteps hΩ k
-  rw [generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value
+  rw [objective_gap_toReal_eq_sub_optimal_value
       hproblem htraj (k + 1),
-    generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value
+    objective_gap_toReal_eq_sub_optimal_value
       hproblem htraj k]
   linarith
 omit hproblem htraj hsteps hΩ
@@ -744,7 +756,7 @@ lemma generalized_conditional_gradient_objective_gap_toReal_nonneg
   have hreal_le :
       (F_opt).toReal ≤ (F (x k)).toReal :=
     EReal.toReal_le_toReal hopt_le hopt_ne_bot hFxk_ne_top
-  rw [generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value hproblem htraj k]
+  rw [objective_gap_toReal_eq_sub_optimal_value hproblem htraj k]
   exact sub_nonneg.mpr hreal_le
 
 -- Proof sketch: specialize the one-step estimate from the generalized conditional-gradient
@@ -788,7 +800,7 @@ theorem generalized_conditional_gradient_objective_gap_le_sublinear_rate
   have hfinal_real :
       (F (x k)).toReal - (F_opt).toReal ≤
         (2 : ℝ) * (Lf : ℝ) * Ω ^ (2 : ℕ) / (k : ℝ) := by
-    rw [← generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value
+    rw [← objective_gap_toReal_eq_sub_optimal_value
       hproblem htraj k]
     simpa [a, A, mul_assoc, mul_left_comm, mul_comm] using hbound'
   rw [generalized_conditional_gradient_objective_gap_eq_coe_sub_optimal_value hproblem htraj k]
@@ -820,7 +832,7 @@ theorem exists_half_tail_generalized_conditional_gradient_gap_le_sublinear_rate
     dsimp [A]
     positivity
   obtain ⟨n, hn, hbn⟩ :=
-    exists_half_tail_index_le_sublinear_bound_of_conditional_gradient_stepsize
+    exists_half_tail_index_le_sublinear_bound
       a b A 1 (by norm_num)
       (fun m ↦ generalized_conditional_gradient_objective_gap_toReal_nonneg hproblem htraj m)
       (fun m ↦ by

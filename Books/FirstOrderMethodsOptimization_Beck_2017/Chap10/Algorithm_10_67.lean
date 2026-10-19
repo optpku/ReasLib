@@ -377,7 +377,7 @@ lemma mem_finite_domain_of_mem_effective_domain
 /-- Helper for Algorithm 10.67: under the Bregman-potential hypotheses, minimizing the scaled
 Chapter 9 Bregman-form objective on `finite_domain ω` is equivalent to minimizing it on all of
 `E`, together with membership in `effective_domain g`. -/
-lemma isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ
+lemma isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
     (f g ω : E → EReal) (xk xNext : E) (Lk : PosReal)
     (hω : IsBregmanPotentialOn ω (effective_domain g) (1 : ℝ))
     (hxk : xk ∈ effective_domain g ∩ subdifferential_domain ω) :
@@ -423,7 +423,7 @@ lemma isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_
 /-- If `f` is differentiable at `x^k` in the Chapter 3 sense, then the specialized Mirror-C owner
 for Algorithm 10.67 has exactly the same minimizers as the textbook Bregman-regularized local
 model `non_euclidean_textbook_model f g ω xk Lk` on `finite_domain ω`. -/
-theorem isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model
+theorem isMinOn_mirror_c_update_iff_isMinOn_textbook_model
     (f g ω : E → EReal) (xk xNext : E) (Lk : PosReal)
     (hfxk : is_differentiable_at f xk) (hxNext : xNext ∈ finite_domain ω) :
     IsMinOn
@@ -469,7 +469,7 @@ lemma isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model_univ
 /-- Under the Chapter 3 differentiability hypothesis, Algorithm 10.67 is equivalent to minimizing
 the textbook Bregman-regularized local model `non_euclidean_textbook_model f g ω xk Lk` on
 `finite_domain ω`, together with the explicit finite-domain guard on `x⁺`. -/
-theorem non_euclidean_proximal_gradient_step_iff_isMinOn_non_euclidean_proximal_gradient_model
+theorem non_euclidean_proximal_gradient_step_iff_isMinOn_textbook_model
     {f g ω : E → EReal} {xk xNext : E} {Lk : PosReal}
     (hfxk : is_differentiable_at f xk) :
     non_euclidean_proximal_gradient_step f g ω xk Lk xNext ↔
@@ -481,13 +481,13 @@ theorem non_euclidean_proximal_gradient_step_iff_isMinOn_non_euclidean_proximal_
     -- Replace the Mirror-C minimizer clause by the textbook-model one on `finite_domain ω`.
     exact
       ⟨hxNext,
-        (isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model
+        (isMinOn_mirror_c_update_iff_isMinOn_textbook_model
           f g ω xk xNext Lk hfxk hxNext).mp hmin⟩
   · rintro ⟨hxNext, hmin⟩
     -- Repackage the same minimizing point back into the source-facing owner surface.
     exact
       ⟨hfxk, hxNext,
-        (isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model
+        (isMinOn_mirror_c_update_iff_isMinOn_textbook_model
           f g ω xk xNext Lk hfxk hxNext).mpr hmin⟩
 
 /-- Algorithm 10.67: under the Chapter 9 Bregman-potential hypotheses on `ω` over
@@ -514,7 +514,7 @@ theorem
         (isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
           g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext_fin).mp hmin
     rcases
-        (isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ
+        (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
           f g ω xk xNext Lk hω hxk).mp hscaled_finite with
       ⟨hxNext_eff, hmin_scaled⟩
     exact
@@ -529,7 +529,7 @@ theorem
     have hmin_scaled_finite :
         IsMinOn (scaled_bregman_objective f g ω xk Lk) (finite_domain ω) xNext := by
       exact
-        (isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ
+        (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
           f g ω xk xNext Lk hω hxk).mpr ⟨hxNext_eff, hmin_scaled_univ⟩
     have hxNext_fin : xNext ∈ finite_domain ω := by
       -- Convert the `effective_domain g` witness back to the finite-domain guard used by the owner.
@@ -625,7 +625,7 @@ theorem
         (isMinOn_mirror_c_update_objective_iff_isMinOn_bregman_form
           g ω xk xNext (fderiv ℝ (fun y ↦ (f y).toReal) xk) ((Lk : ℝ)⁻¹) hxNext).mp hmin
     exact
-      (isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ
+      (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
         f g ω xk xNext Lk hω hxk).mp hscaled_finite
   · rintro ⟨hxNext_eff, hmin⟩
     have hxNext_fin : xNext ∈ finite_domain ω := by
@@ -634,7 +634,7 @@ theorem
     have hscaled_finite :
         IsMinOn (scaled_bregman_objective f g ω xk Lk) (finite_domain ω) xNext := by
       exact
-        (isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ
+        (isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain
           f g ω xk xNext Lk hω hxk).mpr ⟨hxNext_eff, hmin⟩
     -- Repackage the finite-domain scaled minimizer back into the Mirror-C owner.
     refine ⟨hfxk, hxNext_fin, ?_⟩

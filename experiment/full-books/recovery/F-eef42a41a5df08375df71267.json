@@ -1,0 +1,45 @@
+{
+  "item_key": "F-eef42a41a5df08375df71267",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "strongDualSubdifferential_subset_closedBall_iff_norm_le",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.strongDualSubdifferential_subset_closedBall_iff_norm_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lipschitzOnWith_toReal_of_subdifferential_norm_le_on",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.lipschitzOnWith_toReal_of_subdifferential_norm_le_on",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "c88cb1c53b5057615e011a5312f196d1e8bef819ced8ce0011cd052930750a10",
+  "source_target_sha256": "2093efaedda8a3cf946d3c84f95a83f80bc04ae427055e1747ab88a0d8099c4c"
+}

@@ -220,7 +220,7 @@ private theorem lipschitzWith_iff_conjugate_domain_subset_closedBall_core
 Lipschitz bound `L`: (i) `f` is globally `L`-Lipschitz, (ii) every subgradient of `f` has norm at
 most `L`, and (iii) the effective domain of the conjugate `f*` is contained in the closed dual
 ball of radius `L`. -/
-theorem convex_lipschitz_tfae_subdifferential_norm_le_conjugate_domain_subset_closedBall
+theorem convex_lipschitz_tfae
     (f : E → ℝ) (hf : ConvexOn ℝ Set.univ f) (L : NNReal) :
     List.TFAE
       [LipschitzWith L f,

@@ -156,7 +156,7 @@ lemma generalized_conditional_gradient_one_step_decrease_toReal
         ((1 / 2 : ℝ) *
             min ((S[f, g](x k)).toReal)
               ((S[f, g](x k)).toReal ^ (2 : ℕ) / ((Lf : ℝ) * Ω ^ (2 : ℕ))) : EReal) :=
-    generalized_conditional_gradient_sufficient_decrease_of_adaptive_or_exact_line_search
+    conditional_gradient_sufficient_decrease
       hproblem.ne_bot hproblem.g_convex hsmooth htraj hrule hΩ k
   have hxk :
       x k ∈ effective_domain g :=

@@ -10,7 +10,7 @@ open scoped TwoSidedSoftThreshold
 
 /-- Rewriting the indicator of the nonnegative interval through `abs` gives the symmetric box
 indicator used by the scalar coordinate penalty in Example 6.23. -/
-private theorem extendedIndicator_nonnegative_interval_abs_eq_absolute_value_box_indicator
+private theorem extendedIndicator_abs_eq_box_indicator
     (α : ENNReal) (t : ℝ) :
     extendedIndicator {y : ℝ | 0 ≤ y ∧ (y : EReal) ≤ (α : EReal)} |t| =
       extendedIndicator {y : ℝ | ENNReal.ofReal |y| ≤ α} t := by
@@ -49,7 +49,7 @@ private theorem truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty
   funext t
   -- Unfold both scalar owners and rewrite the interval indicator through `abs`.
   simp [absoluteValueBoxPenalty, truncated_linear_penalty, Function.comp_apply,
-    extendedIndicator_nonnegative_interval_abs_eq_absolute_value_box_indicator, add_comm]
+    extendedIndicator_abs_eq_box_indicator, add_comm]
 
 /-- Helper for Example 6.23: the `SignType.sign` coercion agrees with `Real.sign` on `ℝ`. -/
 private theorem signTypeSignCoe_eq_realSign (x : ℝ) :

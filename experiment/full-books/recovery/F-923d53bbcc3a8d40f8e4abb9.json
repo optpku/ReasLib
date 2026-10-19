@@ -1,0 +1,93 @@
+{
+  "item_key": "F-923d53bbcc3a8d40f8e4abb9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_13.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "shifted_conditional_gradient_stepsize_eq",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.shifted_conditional_gradient_stepsize_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_recurrence_control_nonneg",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.scalar_recurrence_control_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_scalar_recurrence_step",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.weighted_scalar_recurrence_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_scalar_recurrence_bound",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.weighted_scalar_recurrence_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scalar_recurrence_le_sublinear_bound_of_conditional_gradient_stepsize",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.scalar_recurrence_le_sublinear_bound_of_conditional_gradient_stepsize",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shifted_scalar_recurrence_interval_sum",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.shifted_scalar_recurrence_interval_sum",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shifted_reciprocal_square_sum_le",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.shifted_reciprocal_square_sum_le",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "tail_weighted_sum_le_four_control_div",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.tail_weighted_sum_le_four_control_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "shifted_stepsize_sum_lower",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.shifted_stepsize_sum_lower",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_interval_index_le_tail_bound",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.exists_interval_index_le_tail_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "half_tail_ratio_le_four_div",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.half_tail_ratio_le_four_div",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_half_tail_index_le_sublinear_bound_of_conditional_gradient_stepsize",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.exists_half_tail_index_le_sublinear_bound",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d4f3aba408d76a08520a2a948a8ab6ea57397e365c7caba60e7b4c9d2627d3b5",
+  "source_target_sha256": "28481a171de2d6ade7c126bf6207f8cf9f0f647dbf8e498a9647c234d0626891"
+}

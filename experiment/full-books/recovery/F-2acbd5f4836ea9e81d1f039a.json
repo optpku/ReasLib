@@ -1,0 +1,57 @@
+{
+  "item_key": "F-2acbd5f4836ea9e81d1f039a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_step",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_differentiable_at",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory_differentiable_at",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_mem_domains",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory_mem_domains",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_mem_step",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory_mem_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_isMinOn",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.is_non_euclidean_proximal_gradient_trajectory_isMinOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e08abbc90d096d7d5bc2a135b446db16086cc0c9dc54abcfffd76bee2f3eaee7",
+  "source_target_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22"
+}

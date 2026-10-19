@@ -1,0 +1,292 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+  "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+  "units": [
+    {
+      "item_key": "C-e77f206c7fc6aad5c9cc7f4a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "is_proximal_point_trajectory",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def is_proximal_point_trajectory\n    (g : E → EReal) (x0 : E) (c : PosReal) (x : ℕ → E) : Prop",
+      "natural_language_context": "Definition 10.12: a sequence `x^k` follows the proximal-point method for `g` with parameter\n`c > 0` and initial point `x^0 = x0` when it starts at `x0` and each successor iterate belongs to\nthe scaled proximal set `prox[((c : EReal) • g)] (x^k)`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2ae44ad9b8e370847509bdf7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "is_proximal_point_trajectory_zero",
+      "kind": "theorem",
+      "line": 31,
+      "original_header": "theorem is_proximal_point_trajectory_zero\n    {g : E → EReal} {x0 : E} {c : PosReal} {x : ℕ → E}\n    (h : is_proximal_point_trajectory g x0 c x) :\n    x 0 = x0",
+      "natural_language_context": "A proximal-point trajectory starts at the prescribed initial point `x^0 = x0`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fbb2badc1c3d9a3eb2a37a1e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "is_proximal_point_trajectory_step",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "theorem is_proximal_point_trajectory_step\n    {g : E → EReal} {x0 : E} {c : PosReal} {x : ℕ → E}\n    (h : is_proximal_point_trajectory g x0 c x) (k : ℕ) :\n    x (k + 1) ∈ prox[((c : EReal) • g)] (x k)",
+      "natural_language_context": "At each iteration `k`, a proximal-point trajectory satisfies the canonical scaled-proximal\nupdate rule `x^(k+1) ∈ prox[((c : EReal) • g)] (x^k)`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dbb425807d5e8631672a3f16",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "scaled_prox_eq_singleton",
+      "kind": "theorem",
+      "line": 54,
+      "original_header": "private theorem scaled_prox_eq_singleton\n    (g : E → EReal) [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (c : PosReal) (x : E) :\n    ∃ u : E, prox[((c : EReal) • g)] x = {u}",
+      "natural_language_context": "",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d00e8dcbb8edd89ae389744",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_operator",
+      "kind": "def",
+      "line": 76,
+      "original_header": "def proximal_point_operator : E → E",
+      "natural_language_context": "The one-step proximal-point operator with parameter `c > 0`, namely the unique point of\n`prox[(c : EReal) • g] x`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-df0dac15f3df0c8ffb41cb93",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_operator_eq_singleton",
+      "kind": "theorem",
+      "line": 94,
+      "original_header": "theorem proximal_point_operator_eq_singleton (x : E) :\n    prox[((c : EReal) • g)] x = {proxₚ[c, g] x}",
+      "natural_language_context": "The proximal-point operator is the unique proximal point of the scaled function `c g` at the\nbase point `x`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-97a42962acd08422fa220874",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_operator_mem",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "@[simp] theorem proximal_point_operator_mem (x : E) :\n    proxₚ[c, g] x ∈ prox[((c : EReal) • g)] x",
+      "natural_language_context": "The proximal-point operator is a point of the scaled proximal set `prox[c g] x`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0994359901529de5c0e04c7f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_operator_isMinOn",
+      "kind": "theorem",
+      "line": 110,
+      "original_header": "theorem proximal_point_operator_isMinOn (x : E) :\n    IsMinOn\n      (fun y : E ↦ g y + ((((1 / (2 * c) : ℝ) * ‖y - x‖ ^ (2 : ℕ)) : ℝ) : EReal))\n      Set.univ\n      (proxₚ[c, g] x)",
+      "natural_language_context": "The proximal-point operator minimizes the textbook penalized objective\n`y ↦ g y + (1 / (2 c)) ‖y - x‖²`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7986a0a9d50af901b44f1c74",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_method",
+      "kind": "def",
+      "line": 121,
+      "original_header": "def proximal_point_method : ℕ → E\n  | 0 => x0\n  | k + 1 => proxₚ[c, g] (proximal_point_method k)\n\n/-- The recursive proximal-point sequence agrees with the iterate view\n`x^k = (prox_{c g})^[k] (x^0)`. -/",
+      "natural_language_context": "Definition 10.12: for a proper closed convex objective `g`, an initial point `x^0 = x0`, and\na parameter `c > 0`, the proximal point method is the recursive sequence\n`x^(k+1) = prox_{c g}(x^k)`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1535aa4a9533c4220bfca17f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_method_def",
+      "kind": "theorem",
+      "line": 127,
+      "original_header": "theorem proximal_point_method_def :\n    proximal_point_method g x0 c =\n      fun k ↦ Nat.iterate (proxₚ[c, g]) k x0",
+      "natural_language_context": "The recursive proximal-point sequence agrees with the iterate view\n`x^k = (prox_{c g})^[k] (x^0)`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3598d307269c1c973bd5d83d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_method_zero",
+      "kind": "theorem",
+      "line": 138,
+      "original_header": "@[simp] theorem proximal_point_method_zero :\n    proximal_point_method g x0 c 0 = x0",
+      "natural_language_context": "The proximal-point method starts at the chosen initial point `x0`.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7ab820519c111b542dcbb13e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_method_succ",
+      "kind": "theorem",
+      "line": 144,
+      "original_header": "@[simp] theorem proximal_point_method_succ (k : ℕ) :\n    proximal_point_method g x0 c (k + 1) =\n      proxₚ[c, g] (proximal_point_method g x0 c k)",
+      "natural_language_context": "Each successor iterate of the proximal point method is obtained by applying the one-step\nproximal-point operator to the previous iterate.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2196f2103d10aecbca6ab012",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_point_method_is_proximal_point_trajectory",
+      "kind": "theorem",
+      "line": 151,
+      "original_header": "theorem proximal_point_method_is_proximal_point_trajectory :\n    is_proximal_point_trajectory g x0 c (proximal_point_method g x0 c)",
+      "natural_language_context": "The recursively chosen proximal-point sequence is a proximal-point trajectory for the canonical\nscaled proximal-set owner.",
+      "source_sha256": "524aa70e51d01e0a35d17a3b4cdc20a1eadeb328ab79332cfcd974652087d567",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30",
+        "Mathlib"
+      ]
+    }
+  ]
+}

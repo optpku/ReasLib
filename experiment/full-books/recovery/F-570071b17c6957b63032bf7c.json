@@ -1,0 +1,75 @@
+{
+  "item_key": "F-570071b17c6957b63032bf7c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_23.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "extendedIndicator_nonnegative_interval_abs_eq_absolute_value_box_indicator",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.extendedIndicator_abs_eq_box_indicator\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.truncated_linear_penalty_comp_abs_eq_absolute_value_box_penalty\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signTypeSignCoe_eq_realSign",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.signTypeSignCoe_eq_realSign\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absSoftThresholding_eq_posPart_sub",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.absSoftThresholding_eq_posPart_sub\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "softThresholding_eq_abs_mul_realSign",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.softThresholding_eq_abs_mul_realSign\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.weighted_l1_box_penalty_eq_separableSum_absoluteValueBoxPenalty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "twoSidedSoftThreshold_apply_eq_scalar_box_display",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.twoSidedSoftThreshold_apply_eq_scalar_box_display\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_coordinate_truncated_linear_penalty_comp_abs_eq_singleton",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23.0.prox_coordinate_truncated_linear_penalty_comp_abs_eq_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_weighted_l1_box_penalty_eq_singleton_twoSidedSoftThreshold",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.prox_weighted_l1_box_penalty_eq_singleton_twoSidedSoftThreshold",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7f87a8a778f78fb2865ae6ad0adf1f41c51547c60753fddf6ea63c85861ad8fa",
+  "source_target_sha256": "77cdc7be3efeb29eda1d58741a6417dddd46ca3e10351865dd62d5729edca9d0"
+}

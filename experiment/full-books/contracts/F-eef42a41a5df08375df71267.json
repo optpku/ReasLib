@@ -1,0 +1,82 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+  "source_sha256": "673e56c66c5f99ff1922f55afc82f03a8601ca2e72480300c89bbeec10c4cb54",
+  "units": [
+    {
+      "item_key": "C-f05e01e694bb168d17a89d94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential_subset_closedBall_iff_norm_le",
+      "kind": "lemma",
+      "line": 36,
+      "original_header": "lemma strongDualSubdifferential_subset_closedBall_iff_norm_le {x : E} :\n    ∂ₛf(x) ⊆ closedBall (0 : StrongDual ℝ E) L ↔\n      ∀ ⦃g : StrongDual ℝ E⦄, g ∈ ∂ₛf(x) → ‖g‖ ≤ L",
+      "natural_language_context": "Companion bridge for Theorem 3.27: at a fixed point, bounding every strong-dual subgradient\nby `L` is equivalent to placing `∂ₛf(x)` inside the dual closed ball of radius `L`.",
+      "source_sha256": "673e56c66c5f99ff1922f55afc82f03a8601ca2e72480300c89bbeec10c4cb54",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3"
+      ]
+    },
+    {
+      "item_key": "C-7809e35883560d6d619e6e8a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+      "chapter": "Chap03",
+      "source_name": "lipschitzOnWith_toReal_of_subdifferential_norm_le_on",
+      "kind": "theorem",
+      "line": 53,
+      "original_header": "theorem lipschitzOnWith_toReal_of_subdifferential_norm_le_on\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) (hf_convex : is_convex_function f)\n    (hX_subset : X ⊆ interior (effective_domain f))\n    (hbound : ∀ ⦃x : E⦄ ⦃g : StrongDual ℝ E⦄,\n      x ∈ X → g ∈ ∂ₛf(x) → ‖g‖ ≤ L) :\n    LipschitzOnWith L (fun x ↦ (f x).toReal) X",
+      "natural_language_context": "Helper for Theorem 3.27: if `f` never takes the value `-∞` on its effective domain and every\nsubgradient at a point of `X` has norm at most `L`, then the finite-valued restriction\n`x ↦ (f x).toReal` is `L`-Lipschitz on `X`.",
+      "source_sha256": "673e56c66c5f99ff1922f55afc82f03a8601ca2e72480300c89bbeec10c4cb54",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3"
+      ]
+    },
+    {
+      "item_key": "C-bf1ad385e289d27201dbe192",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+      "chapter": "Chap03",
+      "source_name": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open",
+      "kind": "lemma",
+      "line": 88,
+      "original_header": "lemma strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) (hX_open : IsOpen X)\n    (hX_subset : X ⊆ effective_domain f)\n    (hLip : LipschitzOnWith L (fun z ↦ (f z).toReal) X) :\n    ∀ ⦃x : E⦄, x ∈ X → ∂ₛf(x) ⊆ closedBall (0 : StrongDual ℝ E) L",
+      "natural_language_context": "Helper for Theorem 3.27: on an open set, an `L`-Lipschitz bound for `x ↦ (f x).toReal`\nrestricts to every sufficiently small closed ball around `x`, so every strong-dual subgradient at\n`x` lies in the closed dual ball of radius `L`.",
+      "source_sha256": "673e56c66c5f99ff1922f55afc82f03a8601ca2e72480300c89bbeec10c4cb54",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3"
+      ]
+    },
+    {
+      "item_key": "C-3dbfa49c4e66e83f4dde7a45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+      "chapter": "Chap03",
+      "source_name": "lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen\n    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) (hf_convex : is_convex_function f)\n    (hX_open : IsOpen X) (hX_subset : X ⊆ effective_domain f) :\n    LipschitzOnWith L (fun x ↦ (f x).toReal) X ↔\n      ∀ ⦃x : E⦄ ⦃g : StrongDual ℝ E⦄,\n        x ∈ X → g ∈ ∂ₛf(x) → ‖g‖ ≤ L",
+      "natural_language_context": "Theorem 3.27 (2): if `X` is open, then the finite-valued restriction\n`x ↦ (f x).toReal` is `L`-Lipschitz on `X` if and only if every subgradient at a point of `X` has\nnorm at most `L`, provided `f` never takes the value `-∞` on its effective domain and\n`X ⊆ effective_domain f`.",
+      "source_sha256": "673e56c66c5f99ff1922f55afc82f03a8601ca2e72480300c89bbeec10c4cb54",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3"
+      ]
+    }
+  ]
+}

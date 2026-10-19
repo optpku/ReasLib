@@ -1,0 +1,169 @@
+{
+  "item_key": "F-5150d7c0cc96f261727f83f6",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Algorithm_13_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "polytope_quadratic_vertex_linear_objective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.polytope_quadratic_vertex_linear_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_vertex_linear_objective_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.polytope_quadratic_vertex_linear_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_vertex_mem_feasible_set",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.polytope_quadratic_vertex_mem_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_linearized_isMinOn_feasible_set_of_mem_vertex_argmin",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.polytope_quadratic_linearized_isMinOn_feasible_set_of_mem_vertex_argmin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_direction",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_direction",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_direction_eq",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_direction_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_directional_derivative",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_directional_derivative",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_directional_derivative_eq",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_directional_derivative_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_exact_line_search_ratio",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.polytope_quadratic_exact_line_search_ratio",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_exact_line_search_ratio_eq",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.polytope_quadratic_exact_line_search_ratio_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_update",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_update",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_update_eq",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_update_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveDefinite_dotProduct_mulVec_swap",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_5.0.positiveDefinite_dotProduct_mulVec_swap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_objective_add_smul_direction_eq",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.polytope_quadratic_objective_add_smul_direction_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "clipped_quadratic_ratio_isMinOn_unit_interval",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_5.0.clipped_quadratic_ratio_isMinOn_unit_interval\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_ratio_clip_mem_conditional_gradient_exact_line_search_stepsizes",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_exact_line_search_ratio_nonneg_of_neg_directional_derivative",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Algorithm_13_5.0.polytope_quadratic_exact_line_search_ratio_nonneg\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_update_mem_feasible_set",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_update_mem_feasible_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_next_iterate",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_next_iterate",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_next_iterate_coe",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_next_iterate_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_one_step",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_one_step_iff",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_one_step_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "self_polytope_quadratic_conditional_gradient_one_step_of_nonneg_directional_derivative",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_stop_one_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_conditional_gradient_update_one_step",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.polytope_quadratic_conditional_gradient_update_one_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polytope_quadratic_isMinOn_of_nonneg_directional_derivative",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.polytope_quadratic_isMinOn_of_nonneg_directional_derivative",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "cc4db1a77156c3ce5cc78231b2fb96946bfa45e66453de80d5506b16af622af1",
+  "source_target_sha256": "8fdb4318638b291fd9da24f4f22a1b375306e440f70e87602fe748645a4ede9b"
+}

@@ -1,0 +1,51 @@
+{
+  "item_key": "F-a99e2fb95f212c57587a2a17",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_64.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_subdifferentialAt_norm_iff_eval_subgradient_inequality",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_subdifferentialAt_norm_iff_eval_subgradient_inequality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_primalCounterparts_implies_eval_subgradient_inequality",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.mem_primalCounterparts_implies_eval_subgradient_inequality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.apply_eq_norm_and_norm_le_one_of_eval_subgradient_inequality",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_primalCounterparts_iff_mem_subdifferentialAt_norm",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.mem_primalCounterparts_iff_mem_subdifferentialAt_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "primalCounterparts_eq_preimage_subdifferentialAt_norm",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.primalCounterparts_eq_preimage_subdifferentialAt_norm",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f00d73a750aa708c973f4cd1c37dbc42eb878f2fbdaf83cfeee65b1fd12e577a",
+  "source_target_sha256": "856ecf65f6931460d27b8b8759dad57df9ac6ee23f4798aa3e25cc5a41f78627"
+}

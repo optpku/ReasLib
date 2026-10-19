@@ -1,0 +1,105 @@
+{
+  "item_key": "F-4f1631f0dd1ca900ff518be3",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Example_13_11.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "qA_apply",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Example_13_11.0.qA_apply\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qA_composite_model_objective_eq_coe_real_of_mem_effective_domain",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Example_13_11.0.qA_composite_model_objective_eq_coe_real_of_mem_effective_domain\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qA_trial_mem_effective_domain_of_mem_Icc",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Example_13_11.0.qA_trial_mem_effective_domain_of_mem_Icc\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "qA_hasGradientAt",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.qA_hasGradientAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrix_image_ne_zero_of_not_stationary_on_ball",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.matrix_image_ne_zero_of_not_stationary_on_ball",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "argmin_eq_normalized_matrix_image",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.argmin_eq_normalized_matrix_image",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_segment_eq_initial_add_linear_curvature",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.quadratic_segment_eq_initial_add_linear_curvature",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "secant_gap_nonneg_of_posSemidef",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.secant_gap_nonneg_of_posSemidef",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_segment_ge_endpoint_combo",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.quadratic_segment_ge_endpoint_combo",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadratic_endpoint_lt_initial_of_inner_lt_zero",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.quadratic_endpoint_lt_initial_of_inner_lt_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_right_endpoint_of_min_le_right_of_secant",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.eq_right_endpoint_of_min_le_right_of_secant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exact_line_search_real_compare_endpoint_on_feasible_segment",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.exact_line_search_real_compare_endpoint_on_feasible_segment",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exact_line_search_stepsize_eq_one_of_endpoint_improvement",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.exact_line_search_stepsize_eq_one_of_endpoint_improvement",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_step_eq_power_method_of_not_stationary",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.generalized_conditional_gradient_step_eq_power_method_of_not_stationary",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "9a14c3baa2c1c604c2ec5978a2049a25a11837c0d624478f86ebf47cea3a1aa5",
+  "source_target_sha256": "c233a4af1e99d3372dbc7baac0e9c48b6fc789dd767a124b85bcf022ac9be220"
+}

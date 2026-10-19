@@ -1,4 +1,13 @@
-import Mathlib
+import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Range
+import Mathlib.Data.Finset.Sum
+import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.GCongr
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.NormNum
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_6
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -844,7 +853,7 @@ include ha_nonneg hstep ha_le_b
 `{k / 2 + 2, ..., k}` satisfies
 `b_n ≤ 8 * max {A, (p - 1) a_0} / (k - 2)`; equivalently, the minimum of `b_n` on that interval
 obeys the same bound. -/
-theorem exists_half_tail_index_le_sublinear_bound_of_conditional_gradient_stepsize
+theorem exists_half_tail_index_le_sublinear_bound
     {k : ℕ} (hk : 3 ≤ k) :
     ∃ n ∈ Set.Icc (k / 2 + 2) k,
       b n ≤

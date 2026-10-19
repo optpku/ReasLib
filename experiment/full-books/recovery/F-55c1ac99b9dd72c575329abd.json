@@ -1,0 +1,181 @@
+{
+  "item_key": "F-55c1ac99b9dd72c575329abd",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_67.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "non_euclidean_proximal_gradient_step",
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step.instSubsingleton",
+      "certificate": "non_euclidean_proximal_gradient_step.recovered_1",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step.instSubsingleton",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step.differentiable_at",
+      "certificate": "non_euclidean_proximal_gradient_step.recovered_3",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step.differentiable_at",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step.isMinOn",
+      "certificate": "non_euclidean_proximal_gradient_step.recovered_4",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step.isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "differentiable_at_value_eq_coe_toReal",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.differentiable_at_value_eq_coe_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fderiv_toReal_apply_eq_inner_gradient",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.fderiv_toReal_apply_eq_inner_gradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_bregman_objective",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.scaled_bregman_objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "scaled_bregman_objective_apply",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.scaled_bregman_objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_textbook_model",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.non_euclidean_textbook_model",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "non_euclidean_textbook_model_apply",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.non_euclidean_textbook_model_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_iff_of_pos_mul_add_constant",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.isMinOn_iff_of_pos_mul_add_constant",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_model_eq_constant_add_scaled_bregman_objective",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.non_euclidean_model_eq_constant_add_scaled_bregman_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_bregman_objective_eq_top_of_not_mem_effective_domain",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.scaled_bregman_objective_eq_top_of_not_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_bregman_objective_lt_top_at_current_iterate",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.scaled_bregman_objective_lt_top_at_current_iterate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_finite_domain_of_mem_effective_domain",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.mem_finite_domain_of_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_scaled_bregman_objective_finiteDomain_iff_mem_effectiveDomain_and_isMinOn_univ",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.isMinOn_scaled_bregman_finiteDomain_iff_mem_effectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_mirror_c_update_objective_iff_isMinOn_non_euclidean_proximal_gradient_model",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.isMinOn_mirror_c_update_iff_isMinOn_textbook_model",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model_univ",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.isMinOn_scaled_bregman_objective_iff_isMinOn_non_euclidean_model_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff_isMinOn_non_euclidean_proximal_gradient_model",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff_isMinOn_textbook_model",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_textbook_model_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff_textbook_model_argmin",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff_textbook_model_argmin",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step.mem_effective_domain",
+      "certificate": "non_euclidean_proximal_gradient_step.recovered_23",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step.mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step.isMinOn_textbook_model_univ",
+      "certificate": "non_euclidean_proximal_gradient_step.recovered_24",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step.isMinOn_textbook_model_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff_textbook_model_univ",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff_textbook_model_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.non_euclidean_proximal_gradient_step_iff_mem_effective_domain_and_isMinOn_scaled_objective_univ",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "40d3a9c709a981e9d6fe636cc5d5a2d20ccb6b9cdb32cf8ccca9f99e9221a722",
+  "source_target_sha256": "ebb5714069dbaa3384e1576841cd749926918fb6ba6334d31d5f2bb339d75e87"
+}

@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
@@ -440,7 +439,7 @@ private theorem prox_piLp_log_barrier_penalty_eq_singleton
 -- outside the positive orthant the barrier value is `⊤`, so the sublevel condition fails.
 /-- The positive-product superlevel set is the `(-log α)`-sublevel set of the canonical
 separable-sum negative-log barrier. -/
-theorem positiveProductSuperlevelSet_eq_sublevel_separableSum_negative_log_barrier
+theorem positiveProductSuperlevelSet_eq_sublevelSet
     (α : PosReal) :
     positiveProductSuperlevelSet (α : ℝ) =
       F ⁻¹' Set.Iic (((-Real.log (α : ℝ) : ℝ)) : EReal) := by
@@ -550,7 +549,7 @@ theorem positiveProductProjectionResidual_antitoneOn_nonneg
     F (-Real.log (α : ℝ)) hf_proper hf_closed hf_convex x
 
 -- Proof sketch: rewrite `positiveProductSuperlevelSet α` as the sublevel set of `F` using
--- `positiveProductSuperlevelSet_eq_sublevel_separableSum_negative_log_barrier`. If `x ∈ C`, the
+-- `positiveProductSuperlevelSet_eq_sublevelSet`. If `x ∈ C`, the
 -- point `x` is already feasible, and its distance to itself is zero, so it is the unique
 -- projected point.
 /-- A point already lying in `positiveProductSuperlevelSet α` projects to itself. -/
@@ -578,7 +577,7 @@ theorem projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_mem
     exact hx_proj
 
 -- Proof sketch: rewrite `positiveProductSuperlevelSet α` as the sublevel set of `F` using
--- `positiveProductSuperlevelSet_eq_sublevel_separableSum_negative_log_barrier`. The textbook root
+-- `positiveProductSuperlevelSet_eq_sublevelSet`. The textbook root
 -- condition `α = ∏ j ((x j + √(x j^2 + 4 λ)) / 2)` converts, by logarithm identities together
 -- with `positiveProductProjectionResidual_eq`, to the canonical residual equation from
 -- Theorem 6.30. It already forces `x ∉ C`, since the coordinatewise formula
@@ -641,7 +640,7 @@ theorem projection_mapping_positiveProductSuperlevelSet_eq_singleton_of_root
   calc
     P[positiveProductSuperlevelSet (α : ℝ)] x =
         P[F ⁻¹' Set.Iic (((-Real.log (α : ℝ) : ℝ)) : EReal)] x := by
-          rw [positiveProductSuperlevelSet_eq_sublevel_separableSum_negative_log_barrier α]
+          rw [positiveProductSuperlevelSet_eq_sublevelSet α]
     _ = prox[((lam : EReal) • F)] x := hsublevel
     _ = {y} := by
           rw [smul_separableSum_negative_log_barrier_eq (ι := ι) lam]

@@ -1,0 +1,186 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+  "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+  "units": [
+    {
+      "item_key": "C-4a279b35b4c91097ff7b2e30",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method",
+      "kind": "def",
+      "line": 23,
+      "original_header": "def projected_subgradient_method (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) : ℕ → C\n  | 0 => x0\n  | k + 1 =>\n      -- Route correction: the chapter-level metric projection API is parameterized by completeness,\n      -- so the closed feasible set supplies the needed input through `hC_closed`.\n      let xk",
+      "natural_language_context": "Algorithm 8.3: for a nonempty closed convex feasible set `C`, a feasible initial point `x0`,\nstepsizes `t_k`, and a rule `g` selecting a subgradient direction at each current feasible\niterate, the projected subgradient method generates the sequence\n`x^{k+1} = P_C (x^k - t_k g_k(x^k))`.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-0c738446627b956e4295805f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_iterate",
+      "kind": "abbrev",
+      "line": 37,
+      "original_header": "abbrev projected_subgradient_method_iterate (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) : ℕ → E",
+      "natural_language_context": "The ambient-space iterate sequence obtained by coercing the feasible projected-subgradient\niterates from `C` to `E`. This is the canonical bridge for objective values and norm estimates,\nwhich are naturally stated in the ambient space.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-117d258749192e404c05fa18",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_is_admissible",
+      "kind": "def",
+      "line": 45,
+      "original_header": "def projected_subgradient_method_is_admissible\n    (f : E → ℝ) (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)\n    (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) : Prop",
+      "natural_language_context": "A direction-selection rule is admissible for the projected subgradient method on `f` when, at\neach iterate, the selected direction belongs to the Euclidean subdifferential of `f` at the\ncurrent iterate and the current stepsize is strictly positive.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-ab1b5b90abd072ebded0d121",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_zero",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem projected_subgradient_method_zero (C : Set E) (hC_nonempty : C.Nonempty)\n    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) :\n    projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 0 = x0",
+      "natural_language_context": "The projected-subgradient sequence starts at the prescribed feasible initial point.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-0b5ee711257db65947a748bb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_succ",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem projected_subgradient_method_succ (C : Set E) (hC_nonempty : C.Nonempty)\n    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C)\n    (k : ℕ) :\n    projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 (k + 1) =\n      metricProjection C hC_nonempty hC_closed hC_convex\n        ((projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k : E) -\n          t k • g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k))",
+      "natural_language_context": "One step of the projected subgradient method applies the metric projection onto `C` to the\ncurrent iterate minus the current stepsize times the selected subgradient direction.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-aa092f37070768f5d3962248",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_iterate_zero",
+      "kind": "theorem",
+      "line": 79,
+      "original_header": "@[simp] theorem projected_subgradient_method_iterate_zero (C : Set E) (hC_nonempty : C.Nonempty)\n    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) :\n    projected_subgradient_method_iterate C hC_nonempty hC_closed hC_convex g t x0 0 = x0",
+      "natural_language_context": "The ambient projected-subgradient iterate sequence starts at the prescribed initial point.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-c9bcdcc6d6a54ef6582fe4b4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_iterate_succ",
+      "kind": "theorem",
+      "line": 88,
+      "original_header": "theorem projected_subgradient_method_iterate_succ (C : Set E) (hC_nonempty : C.Nonempty)\n    (hC_closed : IsClosed C) (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C)\n    (k : ℕ) :\n    projected_subgradient_method_iterate C hC_nonempty hC_closed hC_convex g t x0 (k + 1) =\n      metricProjection C hC_nonempty hC_closed hC_convex\n        (projected_subgradient_method_iterate C hC_nonempty hC_closed hC_convex g t x0 k -\n          t k • g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k))",
+      "natural_language_context": "One step of the ambient projected-subgradient iterate sequence is the projected update in `E`.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-f6464a36418788fb98e98906",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_subgradient_mem",
+      "kind": "theorem",
+      "line": 101,
+      "original_header": "theorem projected_subgradient_method_subgradient_mem\n    {f : E → ℝ} {C : Set E} {hC_nonempty : C.Nonempty} {hC_closed : IsClosed C}\n    {hC_convex : Convex ℝ C} {g : ℕ → C → E} {t : ℕ → ℝ} {x0 : C}\n    (h : projected_subgradient_method_is_admissible f C hC_nonempty hC_closed hC_convex g t x0)\n    (k : ℕ) :\n    g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k) ∈\n      euclideanSubdifferentialAt f\n        (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k)",
+      "natural_language_context": "Under the admissibility condition, the selected direction at iteration `k` is a Euclidean\nsubgradient of `f` at the current projected iterate.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-2d5cbcd58d2dd59eec3149d3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_stepsize_pos",
+      "kind": "theorem",
+      "line": 116,
+      "original_header": "theorem projected_subgradient_method_stepsize_pos\n    {f : E → ℝ} {C : Set E} {hC_nonempty : C.Nonempty} {hC_closed : IsClosed C}\n    {hC_convex : Convex ℝ C} {g : ℕ → C → E} {t : ℕ → ℝ} {x0 : C}\n    (h : projected_subgradient_method_is_admissible f C hC_nonempty hC_closed hC_convex g t x0)\n    (k : ℕ) :\n    0 < t k",
+      "natural_language_context": "Under the admissibility condition, every stepsize in the projected subgradient method is\nstrictly positive.",
+      "source_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    }
+  ]
+}

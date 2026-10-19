@@ -1,0 +1,177 @@
+{
+  "item_key": "F-619b245e75fb42a5fe4bde2f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Theorem_13_14.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "generalized_conditional_gradient_optimal_value_eq_of_mem_optimal_set",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_optimal_value_eq_of_mem_optimal_set\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_predefined_diminishing_stepsize_mem_Icc",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.conditional_gradient_predefined_diminishing_stepsize_mem_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_trajectory_mem_effective_domain",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_trajectory_mem_effective_domain\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "composite_model_objective_eq_coe_real_of_mem_effective_domain",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.composite_model_objective_eq_coe_real_of_mem_effective_domain\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "composite_model_objective_toReal_eq_of_mem_effective_domain",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.composite_model_objective_toReal_eq_of_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_eq_coe_gap_real_of_mem_argmin",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_norm_eq_coe_gap_real_of_mem_argmin\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_toReal_eq_gap_real_of_mem_argmin",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_norm_toReal_eq_gap_real_of_mem_argmin\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_eq_coe_toReal",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.generalized_conditional_gradient_norm_eq_coe_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_adaptive_stepsize_mem_Icc",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.conditional_gradient_adaptive_stepsize_mem_Icc\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "adaptive_stepsize_upper_model_value_le_of_mem_Icc",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.adaptive_stepsize_upper_model_value_le_of_mem_Icc",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_objective_gap_eq_coe_sub_optimal_value",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.generalized_conditional_gradient_objective_gap_eq_coe_sub_optimal_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_objective_gap_toReal_eq_sub_optimal_value",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.objective_gap_toReal_eq_sub_optimal_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_smooth_on_effective_domain_g",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.generalized_conditional_gradient_smooth_on_effective_domain_g",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conditional_gradient_trial_mem_effective_domain_of_mem_Icc",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.conditional_gradient_trial_mem_effective_domain_of_mem_Icc\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "composite_model_objective_eq_coe_toReal_of_mem_effective_domain",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.composite_model_objective_eq_coe_toReal_of_mem_effective_domain\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_eq_coe_toReal_of_mem_argmin",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_norm_eq_coe_toReal_of_mem_argmin\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_subproblem_toReal_le_of_mem_argmin",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_subproblem_toReal_le_of_mem_argmin\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_norm_toReal_nonneg_of_mem_argmin",
+      "certificate": "recovered_17",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_norm_toReal_nonneg_of_mem_argmin\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_fundamental_inequality_toReal",
+      "certificate": "recovered_18",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap13.Theorem_13_14.0.generalized_conditional_gradient_fundamental_inequality_toReal\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_standard_stepsize_model_recurrence",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.generalized_conditional_gradient_standard_stepsize_model_recurrence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_standard_stepsize_value_recurrence",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.generalized_conditional_gradient_standard_stepsize_value_recurrence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_standard_stepsize_recurrence",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.generalized_conditional_gradient_standard_stepsize_recurrence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_objective_gap_toReal_le_norm_toReal",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.generalized_conditional_gradient_objective_gap_toReal_le_norm_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_objective_gap_toReal_nonneg",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.generalized_conditional_gradient_objective_gap_toReal_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "generalized_conditional_gradient_objective_gap_le_sublinear_rate",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.generalized_conditional_gradient_objective_gap_le_sublinear_rate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_half_tail_generalized_conditional_gradient_gap_le_sublinear_rate",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.exists_half_tail_generalized_conditional_gradient_gap_le_sublinear_rate",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "82529a055b37c8fa4c871e46a1f6a7f1aaafc974358ab576ba20e0d7aa9bebee",
+  "source_target_sha256": "37c08a9c0457d4fb1d8e2c65e3df376e0c0f05575826eac65649d37077f78e64"
+}

@@ -1,0 +1,39 @@
+{
+  "item_key": "F-ab6353ccae62f74e1df9822f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_72.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "sum_k_largest_abs_two_example",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_72.0.sum_k_largest_abs_two_example\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "top_supports_two_example",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_72.0.top_supports_two_example\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_sSparseVectors_two_example_eq_two_point_set",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.projection_mapping_sSparseVectors_two_example_eq_two_point_set",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "05a01cf827e2d3003261b4366dcde253ec9c781c294392a661e57229acbade60",
+  "source_target_sha256": "a8f49e9c9a143f56f96b3105f8e31c1e2d00adb0022e4c985833b8dd898e5e2c"
+}

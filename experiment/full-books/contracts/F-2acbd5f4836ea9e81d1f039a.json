@@ -1,0 +1,120 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+  "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+  "units": [
+    {
+      "item_key": "C-33a2e76dda825db447208e88",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory",
+      "kind": "def",
+      "line": 40,
+      "original_header": "def is_non_euclidean_proximal_gradient_trajectory\n    (f g ω : E → EReal) (x : ℕ → E) (L : ℕ → PosReal) : Prop",
+      "natural_language_context": "Algorithm 10.68: a sequence `x^k` follows the non-Euclidean proximal-gradient method for the\ncomposite objective `f + g` with mirror map `ω` and positive curvature parameters `L_k` when, at\nevery iteration `k`, the current iterate lies in `dom(g) ∩ dom(∂ω)` and the next iterate\n`x^(k+1)` satisfies the canonical Algorithm 10.67 one-step predicate.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    },
+    {
+      "item_key": "C-9db7dc1f1bf0424ff66992e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_step",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "theorem is_non_euclidean_proximal_gradient_trajectory_step\n    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :\n    x k ∈ effective_domain g ∩ subdifferential_domain ω ∧\n      non_euclidean_proximal_gradient_step f g ω (x k) (L k) (x (k + 1))",
+      "natural_language_context": "Along a non-Euclidean proximal-gradient trajectory, the next iterate `x^(k+1)` satisfies the\ncanonical Algorithm 10.67 one-step predicate.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    },
+    {
+      "item_key": "C-5caa6d2f79326da84a8d97f3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_differentiable_at",
+      "kind": "theorem",
+      "line": 57,
+      "original_header": "theorem is_non_euclidean_proximal_gradient_trajectory_differentiable_at\n    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :\n    is_differentiable_at f (x k)",
+      "natural_language_context": "Along a non-Euclidean proximal-gradient trajectory, `f` is differentiable at every iterate\n`x^k` in the Chapter 3 sense.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    },
+    {
+      "item_key": "C-dc4bbb2def4b798733cf5eeb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_mem_domains",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem is_non_euclidean_proximal_gradient_trajectory_mem_domains\n    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :\n    x k ∈ effective_domain g ∩ subdifferential_domain ω",
+      "natural_language_context": "Along a non-Euclidean proximal-gradient trajectory, every iterate `x^k` lies in\n`dom(g) ∩ dom(∂ω)`.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    },
+    {
+      "item_key": "C-4dbe0d80a8e4e79ca9a8d67f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_mem_step",
+      "kind": "theorem",
+      "line": 73,
+      "original_header": "theorem is_non_euclidean_proximal_gradient_trajectory_mem_step\n    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :\n    non_euclidean_proximal_gradient_step f g ω (x k) (L k) (x (k + 1))",
+      "natural_language_context": "Along a non-Euclidean proximal-gradient trajectory, the next iterate `x^(k+1)` satisfies the\ncanonical Algorithm 10.67 one-step predicate.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    },
+    {
+      "item_key": "C-4ba5a3cc4067f1b900262982",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_68.lean",
+      "chapter": "Chap10",
+      "source_name": "is_non_euclidean_proximal_gradient_trajectory_isMinOn",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem is_non_euclidean_proximal_gradient_trajectory_isMinOn\n    {f g ω : E → EReal} {x : ℕ → E} {L : ℕ → PosReal}\n    (h : is_non_euclidean_proximal_gradient_trajectory f g ω x L) (k : ℕ) :\n    IsMinOn\n      (mirror_c_update_objective g ω (x k)\n        (fderiv ℝ (fun y ↦ (f y).toReal) (x k)) ((L k : ℝ)⁻¹))\n      (finite_domain ω) (x (k + 1))",
+      "natural_language_context": "Along a non-Euclidean proximal-gradient trajectory, the next iterate `x^(k+1)` globally\nminimizes the specialized Mirror-C update objective at step `k` on `finite_domain ω`.",
+      "source_sha256": "39a2e4e9d12cec299a0bdfe201cf3cbcb95f7c0160af52786d749dfcd79a3f22",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_67"
+      ]
+    }
+  ]
+}

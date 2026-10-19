@@ -1,5 +1,9 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Mathlib.MeasureTheory.Function.L1Space.Integrable
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -43,10 +47,13 @@ structure StochasticProjectedSubgradientOracle
       μ[(fun ω ↦ ‖g k ω‖ ^ (2 : ℕ)) | MeasurableSpace.comap (x k) inferInstance] ω ≤
         L_tilde_f ^ (2 : ℕ)
 
-/-- A stochastic projected subgradient oracle is canonically used as its bound constant
-`L_tilde_f`. -/
-instance {f : E → ℝ} {x : ℕ → Ω → E} {g : ℕ → Ω → E} :
-    CoeOut (StochasticProjectedSubgradientOracle μ f x g) ℝ where
-  coe h := h.L_tilde_f
+namespace StochasticProjectedSubgradientOracle
+
+/-- The chosen bound constant `L_tilde_f` of a stochastic projected subgradient oracle. -/
+def bound {μ : Measure Ω} {f : E → ℝ} {x : ℕ → Ω → E} {g : ℕ → Ω → E}
+    (h : StochasticProjectedSubgradientOracle μ f x g) : ℝ :=
+  h.L_tilde_f
+
+end StochasticProjectedSubgradientOracle
 
 end

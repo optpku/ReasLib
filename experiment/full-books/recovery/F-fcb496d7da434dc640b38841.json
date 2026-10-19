@@ -1,0 +1,75 @@
+{
+  "item_key": "F-fcb496d7da434dc640b38841",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_12/Linearized.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "linearizedSecondProxObjective",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.linearizedSecondProxObjective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affinePerturbedPenalty",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.affinePerturbedPenalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "SecondProxObjective.eq_linearized_add_const",
+      "certificate": "SecondProxObjective.recovered_2",
+      "public_reference": "_root_.SecondProxObjective.eq_linearized_add_const",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "SecondProxObjective.isMinOn_linearized",
+      "certificate": "SecondProxObjective.recovered_3",
+      "public_reference": "_root_.SecondProxObjective.isMinOn_linearized",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "AffinePerturbedPenalty.effectiveDomain",
+      "certificate": "AffinePerturbedPenalty.recovered_4",
+      "public_reference": "_root_.AffinePerturbedPenalty.effectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "AffinePerturbedPenalty.proper",
+      "certificate": "AffinePerturbedPenalty.recovered_5",
+      "public_reference": "_root_.AffinePerturbedPenalty.proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearizedSecondProxObjective.eq_affinePerturbed_add_toReal",
+      "certificate": "LinearizedSecondProxObjective.recovered_6",
+      "public_reference": "_root_.LinearizedSecondProxObjective.eq_affinePerturbed_add_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearizedSecondProxObjective.effectiveDomain",
+      "certificate": "LinearizedSecondProxObjective.recovered_7",
+      "public_reference": "_root_.LinearizedSecondProxObjective.effectiveDomain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "LinearizedSecondProxObjective.eq_affinePerturbed_add",
+      "certificate": "LinearizedSecondProxObjective.recovered_8",
+      "public_reference": "_root_.LinearizedSecondProxObjective.eq_affinePerturbed_add",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7c2a1931b3e5e57d2a23d2b4aa762039309ebac1f720d46ce5c2fcdf5af76485",
+  "source_target_sha256": "363f0eb7a2ebb78a7d8b059376c9e46e015356babd2aef0c65e38df5c0d5376f"
+}

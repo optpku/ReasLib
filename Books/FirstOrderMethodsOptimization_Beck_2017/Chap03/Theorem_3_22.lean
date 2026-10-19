@@ -20,7 +20,7 @@ max-rule API points to the following relevant declarations:
 * `subdifferential` in `Definition_3_2` as the owner object.
 * `directional_derivative_iSup_eq_iSup_active_indices` in `Theorem_3_9` for the canonical active
   index subtype of a finite pointwise supremum.
-* `directional_derivative_eq_support_function_subdifferential_at_interior_point` in
+* `directional_derivative_eq_support_subdifferential` in
   `Proposition_3_10` as the support-function bridge from directional derivatives to
   subdifferentials.
 * `convexHull_iUnion_active_subdifferential_subset_subdifferential_iSup` in `Theorem_3_23` as the
@@ -49,7 +49,7 @@ variable [Finite ι] [Nonempty ι]
 #check isClosed_subdifferential
 #check subdifferential_bounded_at_interior_point
 #check subdifferential_nonempty_at_interior_point
-#check directional_derivative_eq_support_function_subdifferential_at_interior_point
+#check directional_derivative_eq_support_subdifferential
 #check directional_derivative_iSup_eq_iSup_active_indices
 #check eq_of_supportFunction_eq_forall_evalPoint
 
@@ -380,7 +380,7 @@ theorem subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferentia
         _ = directional_derivative F x d := by
           symm
           simpa [F] using
-            directional_derivative_eq_support_function_subdifferential_at_interior_point
+            directional_derivative_eq_support_subdifferential
               (f := F) (x := x) (d := d) hconvexF hxF_finite
         _ = ⨆ i : active, directional_derivative (f i.1) x d := by
           simpa [F, active] using
@@ -396,7 +396,7 @@ theorem subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferentia
                       simpa [finite_domain_eq_effective_domain (h_ne_bot i.1)] using
                         ((Set.mem_iInter.mp hx) i.1)
                     simpa using
-                      directional_derivative_eq_support_function_subdifferential_at_interior_point
+                      directional_derivative_eq_support_subdifferential
                         (f := f i.1) (x := x) (d := d) (hconvex i.1) hxi_finite
             _ = support_function (∂ₛ (f i.1)(x)) (ContinuousLinearMap.apply ℝ ℝ d) := by
               rw [strongDualSubdifferential_eq_image_subdifferential]

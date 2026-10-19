@@ -1,0 +1,66 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_4.lean",
+  "source_sha256": "afe696232cba4eb9e58972b2cff3bb3b72e7ace708ad2dae6a422e0705910306",
+  "units": [
+    {
+      "item_key": "C-b0c5fb59d05e298e95dce975",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_4.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_lower_quadratic_bound",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem bregmanDistance_lower_quadratic_bound\n    (hω : IsBregmanPotentialOn ω C σ) (x y : E)\n    (hx : x ∈ C) (hyC : y ∈ C) (hy_subgrad : y ∈ subdifferential_domain ω)\n    (hy_diff : DifferentiableAt ℝ (fun z ↦ (ω z).toReal) y) :\n    B[ω] x y ≥ (σ / 2) * ‖x - y‖ ^ (2 : ℕ)",
+      "natural_language_context": "Lemma 9.4 (1): if `ω` is a Bregman potential on `C`, then for every `x ∈ C` and every\n`y ∈ C ∩ dom(∂ ω)` where `x ↦ (ω x).toReal` is ambiently differentiable at `y`, the associated\nBregman distance dominates the quadratic term\n`(σ / 2) ‖x - y‖²`.",
+      "source_sha256": "afe696232cba4eb9e58972b2cff3bb3b72e7ace708ad2dae6a422e0705910306",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_1"
+      ]
+    },
+    {
+      "item_key": "C-3905c8febdcbe72515f1ed01",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_4.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_nonneg_of_mem_subdifferential_domain",
+      "kind": "theorem",
+      "line": 131,
+      "original_header": "theorem bregmanDistance_nonneg_of_mem_subdifferential_domain\n    (hω : IsBregmanPotentialOn ω C σ) (x y : E)\n    (hx : x ∈ C) (hyC : y ∈ C) (hy_subgrad : y ∈ subdifferential_domain ω)\n    (hy_diff : DifferentiableAt ℝ (fun z ↦ (ω z).toReal) y) :\n    0 ≤ B[ω] x y",
+      "natural_language_context": "Lemma 9.4 (2): if `x ∈ C` and `y ∈ C ∩ dom(∂ ω)`, then the Bregman distance\n`B_ω(x, y)` is nonnegative whenever `x ↦ (ω x).toReal` is ambiently differentiable at `y`.",
+      "source_sha256": "afe696232cba4eb9e58972b2cff3bb3b72e7ace708ad2dae6a422e0705910306",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_1"
+      ]
+    },
+    {
+      "item_key": "C-f3e1a33b0c275bd7ba307a42",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_4.lean",
+      "chapter": "Chap09",
+      "source_name": "bregmanDistance_eq_zero_iff_eq_of_mem_subdifferential_domain",
+      "kind": "theorem",
+      "line": 149,
+      "original_header": "theorem bregmanDistance_eq_zero_iff_eq_of_mem_subdifferential_domain\n    (hω : IsBregmanPotentialOn ω C σ) (x y : E)\n    (hx : x ∈ C) (hyC : y ∈ C) (hy_subgrad : y ∈ subdifferential_domain ω)\n    (hy_diff : DifferentiableAt ℝ (fun z ↦ (ω z).toReal) y) :\n    B[ω] x y = 0 ↔ x = y",
+      "natural_language_context": "Lemma 9.4 (3): for `x ∈ C` and `y ∈ C ∩ dom(∂ ω)`, the Bregman distance vanishes exactly on\nthe diagonal, provided `x ↦ (ω x).toReal` is ambiently differentiable at `y`.",
+      "source_sha256": "afe696232cba4eb9e58972b2cff3bb3b72e7ace708ad2dae6a422e0705910306",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_1"
+      ]
+    }
+  ]
+}

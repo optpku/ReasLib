@@ -1,0 +1,27 @@
+{
+  "item_key": "F-e988186eba28ae0eb5a8a4b9",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_13/Comparison.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "mem_dual_primal_x_argmax_duplication_iff",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.mem_dual_primal_x_argmax_duplication_iff",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4f190edfb8c6d3a817c989fe76f0a36dc4c255971cafb15b1e23b6b7d9ecf358",
+  "source_target_sha256": "8505ca8e2b16b471b5bc86d9cb0cb1b532d06eb5056fedb4ddf0e596915d0f24"
+}

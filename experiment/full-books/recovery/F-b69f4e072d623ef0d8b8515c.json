@@ -1,0 +1,99 @@
+{
+  "item_key": "F-b69f4e072d623ef0d8b8515c",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_12.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_proximal_point_trajectory",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_proximal_point_trajectory",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "is_proximal_point_trajectory_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.is_proximal_point_trajectory_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_proximal_point_trajectory_step",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.is_proximal_point_trajectory_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_prox_eq_singleton",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_12.0.scaled_prox_eq_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_operator",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.proximal_point_operator",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proximal_point_operator_eq_singleton",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.proximal_point_operator_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_operator_mem",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.proximal_point_operator_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_operator_isMinOn",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.proximal_point_operator_isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_method",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.proximal_point_method",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proximal_point_method_def",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.proximal_point_method_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_method_zero",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.proximal_point_method_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_method_succ",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.proximal_point_method_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_point_method_is_proximal_point_trajectory",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.proximal_point_method_is_proximal_point_trajectory",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "513221c30f1651180eeccf200849f16496a4726a1d6682e2386e8f444f5cdf79",
+  "source_target_sha256": "d1a3dccdb043f5343b5f2c9ce2cf0cb556f191723c99e80363373b150837d82b"
+}

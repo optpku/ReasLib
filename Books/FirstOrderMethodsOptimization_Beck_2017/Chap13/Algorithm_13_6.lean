@@ -3,6 +3,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_18
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
+set_option maxHeartbeats 2000000
+
 open scoped BigOperators
 
 noncomputable section
@@ -112,7 +114,9 @@ set_option linter.unusedVariables false in
 /-- Algorithm 13.6: an initialization canonically yields Assumption 13.18 for the final output
 `(x⁰, v⁰)`. This is the chapter-level `bridge/view` from the procedural initialization data to the
 source-facing strict-vertex-sublevel owner. -/
-theorem toIsStrictVertexSublevelInitialPoint
+theorem toIsStrictVertexSublevelInitialPoint {n l : ℕ} {Q : positiveDefiniteMatrices n}
+    {b : Fin n → ℝ} {a : Fin l → (Fin n → ℝ)} {p : Fin l}
+    {xTilde0 x0 : Fin n → ℝ} {vTilde0 v0 : stdSimplex ℝ (Fin l)}
     (h : algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0) :
     IsStrictVertexSublevelInitialPoint (polytope_quadratic_objective Q b) a x0 v0 :=
   -- Extract the one comparison with the minimizing vertex that is reused in both step-4 branches.
@@ -148,11 +152,13 @@ theorem toIsStrictVertexSublevelInitialPoint
         h.step4.eq_weighted_sum_of_not_weights_pos hpos
     weights_mem_positiveOrthant :=
       -- Step 4 always outputs strictly positive simplex coordinates.
-      (mem_positiveOrthant_iff).2 h.step4.final_weights_pos }
+      (mem_positiveOrthant_iff l).2 h.step4.final_weights_pos }
 
 set_option linter.unusedVariables false in
 /-- In Algorithm 13.6, the final output has objective value strictly below every vertex value. -/
-theorem objective_lt_vertex
+theorem objective_lt_vertex {n l : ℕ} {Q : positiveDefiniteMatrices n}
+    {b : Fin n → ℝ} {a : Fin l → (Fin n → ℝ)} {p : Fin l}
+    {xTilde0 x0 : Fin n → ℝ} {vTilde0 v0 : stdSimplex ℝ (Fin l)}
     (h : algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0) (i : Fin l) :
     polytope_quadratic_objective Q b x0 < polytope_quadratic_objective Q b (a i) :=
   -- Project the strict vertex comparison from the canonical Assumption 13.18 bridge.
@@ -161,7 +167,9 @@ theorem objective_lt_vertex
 set_option linter.unusedVariables false in
 /-- In Algorithm 13.6, the final output keeps the barycentric representation `x⁰ = ∑ i, v⁰_i a_i`.
 -/
-theorem eq_weighted_sum
+theorem eq_weighted_sum {n l : ℕ} {Q : positiveDefiniteMatrices n}
+    {b : Fin n → ℝ} {a : Fin l → (Fin n → ℝ)} {p : Fin l}
+    {xTilde0 x0 : Fin n → ℝ} {vTilde0 v0 : stdSimplex ℝ (Fin l)}
     (h : algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0) :
     x0 = ∑ i, v0 i • a i :=
   -- Project the barycentric representation from the canonical Assumption 13.18 bridge.
@@ -169,7 +177,9 @@ theorem eq_weighted_sum
 
 set_option linter.unusedVariables false in
 /-- In Algorithm 13.6, the final simplex coordinates are strictly positive. -/
-theorem weight_pos
+theorem weight_pos {n l : ℕ} {Q : positiveDefiniteMatrices n}
+    {b : Fin n → ℝ} {a : Fin l → (Fin n → ℝ)} {p : Fin l}
+    {xTilde0 x0 : Fin n → ℝ} {vTilde0 v0 : stdSimplex ℝ (Fin l)}
     (h : algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0) (i : Fin l) :
     0 < v0 i :=
   -- Project coordinatewise positivity from the canonical Assumption 13.18 bridge.
@@ -178,7 +188,9 @@ theorem weight_pos
 set_option linter.unusedVariables false in
 /-- In Algorithm 13.6, the final output remains in the feasible polytope
 `Ω = conv{a₁, …, a_l}`. -/
-theorem mem_feasible_set
+theorem mem_feasible_set {n l : ℕ} {Q : positiveDefiniteMatrices n}
+    {b : Fin n → ℝ} {a : Fin l → (Fin n → ℝ)} {p : Fin l}
+    {xTilde0 x0 : Fin n → ℝ} {vTilde0 v0 : stdSimplex ℝ (Fin l)}
     (h : algorithm_13_6_initialization Q b a p xTilde0 x0 vTilde0 v0) :
     x0 ∈ polytope_quadratic_feasible_set a :=
   (toIsStrictVertexSublevelInitialPoint h).mem_feasible_set

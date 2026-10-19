@@ -1,0 +1,316 @@
+{
+  "updated_at": "2026-10-19T01:45:40.773395+00:00",
+  "batch": "full-books-batch-018",
+  "roles": {
+    "a": {
+      "sessions": 34,
+      "completed_sessions": 34,
+      "elapsed_seconds": 3135.1870000362396,
+      "tool_seconds": 504.9429974555969,
+      "model_transport_client_wait_seconds": 2630.2440025806427,
+      "tool_calls": {
+        "exec_command": 463,
+        "write_stdin": 1
+      },
+      "tool_symptoms": {
+        "tool_nonzero_exit": 21,
+        "lean_error": 3,
+        "missing_dependency": 3
+      },
+      "review_verdicts": {},
+      "blocking_finding_codes": {},
+      "planner_contract_error_codes": {},
+      "modes": {
+        "implement": {
+          "calls": 34,
+          "elapsed_seconds": 3135.1870000362396,
+          "tool_seconds": 504.9429974555969,
+          "verdicts": {}
+        }
+      }
+    },
+    "p": {
+      "sessions": 120,
+      "completed_sessions": 120,
+      "elapsed_seconds": 39308.43699717522,
+      "tool_seconds": 2495.883000612259,
+      "model_transport_client_wait_seconds": 36812.55399656296,
+      "tool_calls": {
+        "exec_command": 2911,
+        "lean_run_code": 1,
+        "write_stdin": 11,
+        "lean_file_outline": 6,
+        "lean_local_search": 3,
+        "lean_leansearch": 9,
+        "lean_loogle": 12,
+        "lean_hover_info": 2,
+        "lean_diagnostic_messages": 6,
+        "lean_verify": 2,
+        "lean_goal": 1
+      },
+      "tool_symptoms": {
+        "tool_nonzero_exit": 118,
+        "lean_error": 76,
+        "missing_dependency": 25
+      },
+      "review_verdicts": {
+        "APPROVED": 67,
+        "REVISE": 31,
+        "PLAN": 21,
+        "BLOCKED": 1
+      },
+      "blocking_finding_codes": {
+        "namespace": 31,
+        "import-layer": 12,
+        "integration_quality_gate_failed": 6,
+        "verification": 4,
+        "scope": 3,
+        "semantics": 1,
+        "representation": 1
+      },
+      "planner_contract_error_codes": {
+        "library_owner_path_violation": 2,
+        "json_object_prefix_required": 3,
+        "unclassified_contract_error": 1,
+        "unknown_schema_fields": 1
+      },
+      "modes": {
+        "initial_plan": {
+          "calls": 65,
+          "elapsed_seconds": 25510.7879986763,
+          "tool_seconds": 1995.1309976577759,
+          "verdicts": {
+            "PLAN": 21,
+            "APPROVED": 43
+          }
+        },
+        "post_change_audit": {
+          "calls": 55,
+          "elapsed_seconds": 13797.648998498917,
+          "tool_seconds": 500.75200295448303,
+          "verdicts": {
+            "APPROVED": 24,
+            "REVISE": 31,
+            "BLOCKED": 1
+          }
+        }
+      }
+    },
+    "unattributed": {
+      "sessions": 1,
+      "completed_sessions": 1,
+      "elapsed_seconds": 141.606999874115,
+      "tool_seconds": 18.01099944114685,
+      "model_transport_client_wait_seconds": 123.59600043296814,
+      "tool_calls": {
+        "exec_command": 16
+      },
+      "tool_symptoms": {
+        "tool_nonzero_exit": 1,
+        "lean_error": 2,
+        "missing_dependency": 1
+      },
+      "review_verdicts": {},
+      "blocking_finding_codes": {},
+      "planner_contract_error_codes": {},
+      "modes": {
+        "unknown": {
+          "calls": 1,
+          "elapsed_seconds": 141.606999874115,
+          "tool_seconds": 18.01099944114685,
+          "verdicts": {}
+        }
+      }
+    }
+  },
+  "agent_p_calls_per_item": {
+    "F-cf6282df9599cda68a7b3dc7": {
+      "post_change_audit": 4,
+      "initial_plan": 1
+    },
+    "F-fe6704a26ca35e90f402d236": {
+      "initial_plan": 2
+    },
+    "F-50a98caf12e4e90a54b45bc0": {
+      "initial_plan": 1
+    },
+    "F-db184e999b21bdc5edf6d87d": {
+      "initial_plan": 2,
+      "post_change_audit": 4
+    },
+    "F-131fbd7c14b422f0ef846ba0": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-1235f26c8f2285f03cdef0c9": {
+      "initial_plan": 3
+    },
+    "F-dd4d809531971abf6750aa65": {
+      "initial_plan": 1
+    },
+    "F-0487824b7ecca461acb731ad": {
+      "post_change_audit": 2,
+      "initial_plan": 2
+    },
+    "F-9627912cbf9cfddf50aa9a49": {
+      "initial_plan": 2
+    },
+    "F-e988186eba28ae0eb5a8a4b9": {
+      "initial_plan": 1
+    },
+    "F-eef42a41a5df08375df71267": {
+      "initial_plan": 1
+    },
+    "F-d5f46716253617cbb8d24999": {
+      "initial_plan": 1
+    },
+    "F-769966c947a87c8d91be535f": {
+      "initial_plan": 1
+    },
+    "F-55c1ac99b9dd72c575329abd": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-27177aa885bb1ea7b63a0e85": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-619b245e75fb42a5fe4bde2f": {
+      "initial_plan": 3,
+      "post_change_audit": 3
+    },
+    "F-5150d7c0cc96f261727f83f6": {
+      "initial_plan": 1
+    },
+    "F-ee05b421b0f55346b4065092": {
+      "initial_plan": 2
+    },
+    "F-923d53bbcc3a8d40f8e4abb9": {
+      "initial_plan": 1,
+      "post_change_audit": 7
+    },
+    "F-bf6f9e40251c5250a9cbecd8": {
+      "post_change_audit": 3,
+      "initial_plan": 1
+    },
+    "F-e87ffd1ce393302b9894c9a2": {
+      "initial_plan": 2,
+      "post_change_audit": 3
+    },
+    "F-66e285844855eaee84352663": {
+      "initial_plan": 1
+    },
+    "F-a99e2fb95f212c57587a2a17": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-5041a6a8a5c5279a11a0f2fe": {
+      "post_change_audit": 6,
+      "initial_plan": 2
+    },
+    "F-fcb496d7da434dc640b38841": {
+      "initial_plan": 1
+    },
+    "F-b95255de2eb55a861d046a8a": {
+      "initial_plan": 1
+    },
+    "F-0aa7c6018ce0aef031aea285": {
+      "initial_plan": 1
+    },
+    "F-b69f4e072d623ef0d8b8515c": {
+      "initial_plan": 1,
+      "post_change_audit": 1
+    },
+    "F-02da74a1c66d4a58283896e1": {
+      "initial_plan": 2,
+      "post_change_audit": 2
+    },
+    "F-7ea146c6d0f5ef3d5d4b7a9a": {
+      "post_change_audit": 3,
+      "initial_plan": 1
+    },
+    "F-7001933382bbf8317b3409c7": {
+      "initial_plan": 1
+    },
+    "F-245ac026c5e28b824043b8f6": {
+      "initial_plan": 1
+    },
+    "F-9e2b6b9d89d340c38ed85e35": {
+      "post_change_audit": 3,
+      "initial_plan": 1
+    },
+    "F-47dc794fa5e8a7289eaff22b": {
+      "post_change_audit": 1,
+      "initial_plan": 1
+    },
+    "F-fea20b926f98009bed0042c3": {
+      "initial_plan": 1
+    },
+    "F-a8471eb0023f07fbf7ebb88d": {
+      "initial_plan": 1
+    },
+    "F-570071b17c6957b63032bf7c": {
+      "post_change_audit": 2,
+      "initial_plan": 1
+    },
+    "F-2acbd5f4836ea9e81d1f039a": {
+      "initial_plan": 2
+    },
+    "F-aae76548604514e43988ff52": {
+      "initial_plan": 1
+    },
+    "F-e7f542bc3ac83d603a1d4c88": {
+      "initial_plan": 1
+    },
+    "F-3a5de51153ab623b272020c3": {
+      "initial_plan": 2
+    },
+    "F-63552287d0113a398009dbd5": {
+      "initial_plan": 2
+    },
+    "F-1fccf9b89195a0350f362782": {
+      "post_change_audit": 1,
+      "initial_plan": 2
+    },
+    "F-01b0a0d9d6aae251143b00fa": {
+      "initial_plan": 1
+    },
+    "F-ab6353ccae62f74e1df9822f": {
+      "post_change_audit": 3,
+      "initial_plan": 1
+    },
+    "F-8bf8842905908423716abe3b": {
+      "initial_plan": 1
+    },
+    "F-8b6ef92bad66348e9b97d617": {
+      "initial_plan": 2,
+      "post_change_audit": 2
+    },
+    "F-4f1631f0dd1ca900ff518be3": {
+      "initial_plan": 1
+    }
+  },
+  "repeated_initial_plan_calls": 17,
+  "repeated_post_change_audit_calls": 34,
+  "accepted_native_metrics": {
+    "accepted_items": 48,
+    "provider_retries": 0,
+    "infrastructure_retries": 0,
+    "compile_gate_seconds": 1426.2412368645892,
+    "lock_wait_seconds": 0.22399296890944242,
+    "role_seconds": {
+      "P": 33129.524055620655,
+      "A": 2947.369550433941,
+      "B": 144.21267436351627
+    },
+    "scope": "Accepted results only; does not count historical failed attempts as accepted."
+  },
+  "measurement": "Union of tool call-to-output intervals through the last recorded event; remainder includes model, network and client overhead, not pure reasoning. Unlogged live tails are excluded. Review codes are reviewer claims, not independently proven defects. Parallel worker seconds are not wall-clock seconds.",
+  "agent_p_native_time_attribution": {
+    "native_role_seconds": 33129.524055620655,
+    "recorded_model_transport_client_wait_seconds": 36812.55399656296,
+    "recorded_tool_seconds": 2495.883000612259,
+    "unattributed_startup_shutdown_or_unmatched_seconds": 0,
+    "scope": "Native accepted-role total versus recorded sessions; overlap from historical failed attempts may prevent a complete partition."
+  }
+}
