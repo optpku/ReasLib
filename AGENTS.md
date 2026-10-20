@@ -9,4 +9,10 @@ branch. Other branches may be read for
 reference. Do not create additional working branches or open/merge a PR into
 another branch without an explicit new instruction from the user.
 
+Track every Optlib source declaration in `docs/optlib-integration/merge-list.json`
+and regenerate the user-facing `MERGE_LIST.md` after progress changes. Preserve
+source identities, failed items and prior decisions. Mark an item merged only
+with target mapping and evidence for source-contract review, proof, source
+recovery, consumer regression and axiom audit. A scan or plan is not a merge.
+
 Use the pinned external M2F multibook branch. Preserve source provenance and existing proofs. Keep runtime logs, credentials, dependencies and caches outside Git. Do not run lake build. Check modules with lake env lean and prepare the required import closure serially. No axiom, sorry, sorryAx or admit may enter accepted proof units. Full textbook coverage and a small pilot are separate acceptance scopes. The ongoing Lebl task in ReasLibSources is independent and must not be altered.

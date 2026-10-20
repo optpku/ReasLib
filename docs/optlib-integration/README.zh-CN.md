@@ -9,6 +9,10 @@
 此前的准备提交已作为本分支起点保留。2026-10-20 用户更正拼写，将 `optliib-merge`
 改为 `optlib-merge`，并明确授权删除先前的 `codex/optlib-integration` 分支。
 
+逐项进度入口：[Optlib 合并清单](../../MERGE_LIST.md)。权威账本为
+[`merge-list.json`](merge-list.json)，记录每个来源声明的处理状态、目标接口与验收证据。
+清单中“已合并”只表示验收完成，扫描、设计和部分移植均不计入完成。
+
 ## 目标与固定输入
 
 将 Optlib 的数学内容和已有证明，按合理的数学抽象与依赖关系融入统一的 ReasLib。
