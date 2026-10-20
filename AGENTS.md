@@ -3,9 +3,9 @@
 ## Optlib merge branch boundary
 
 For this Optlib integration task, all edits, commits and pushes must stay on the
-exact branch `optliib-merge`. Before writing or committing, verify the current
+exact branch `optlib-merge`. Before writing or committing, verify the current
 branch. Do not modify, push, merge into, rename or delete `main` or any other
-branch, including `codex/optlib-integration`. Other branches may be read for
+branch. Other branches may be read for
 reference. Do not create additional working branches or open/merge a PR into
 another branch without an explicit new instruction from the user.
 
