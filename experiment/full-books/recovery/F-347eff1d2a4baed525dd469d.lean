@@ -1,6 +1,7 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_8
+import ReasLib.Analysis.Optimization.Huber
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -9,7 +10,7 @@ namespace Recovery_F_347eff1d2a4baed525dd469d
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 universe u
 
@@ -19,24 +20,24 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E]
 
-/- Definition 6.8 is `source-facing`: the new owner here is the Huber loss itself. The chapter's
-canonical smoothing-parameter owner is `PosReal` from Definition 6.7, so the Huber owner should
-use that positive parameter directly rather than a bare real together with a separate positivity
-proof. Although the text states the Euclidean formula, the defining expression only depends on
-the norm, so the ambient abstraction level stays at the chapter's canonical normed-additive-space
-layer rather than a coordinate model such as `ℝ^n`. -/
+                                                                                                
+                                                                                               
+                                                                                                
+                                                                                              
+                                                                                                 
+                                                      
 
-/-  Definition 6.8: for a positive smoothing parameter `μ`, the Huber function is the radial
-piecewise function that equals `(1 / (2 * μ)) ‖x‖²` on the closed ball `‖x‖ ≤ μ` and
-`‖x‖ - μ / 2` outside that ball. -/
+                                                                                            
+                                                                                    
+                                   
 
 def recovered_0 (μ : PosReal) : E → ℝ :=
   fun x ↦ if ‖x‖ ≤ μ then (1 / (2 * μ)) * ‖x‖ ^ (2 : ℕ) else ‖x‖ - μ / 2
 
 
--- Proof sketch: unfold `huber_function`; the displayed piecewise formula is exactly the defining
--- expression.
-/-  Evaluating the Huber function at `x` gives its defining piecewise radial formula. -/
+                                                                                                 
+              
+                                                                                        
 
 example : @recovered_0 = @_root_.huber_function := rfl
 #print axioms recovered_0
