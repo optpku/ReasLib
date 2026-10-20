@@ -24,13 +24,13 @@
     {
       "source_name": "conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedIndicator",
       "certificate": "recovered_3",
-      "public_reference": "_root_.conjugate_euclideanDistancePotential_eq",
+      "public_reference": "_root_.conjugate_function_quadratic_distance_eq_half_squared_norm_add_extendedIndicator",
       "method": "original_type_proof"
     },
     {
       "source_name": "conjugate_function_quadratic_distance_apply_eq_half_squared_norm_add_extendedIndicator",
       "certificate": "recovered_4",
-      "public_reference": "_root_.conjugate_euclideanDistancePotential_apply",
+      "public_reference": "_root_.conjugate_function_quadratic_distance_apply_eq_half_squared_norm_add_extendedIndicator",
       "method": "original_type_proof"
     }
   ],
@@ -45,7 +45,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "cf0fa768c6f53ca6429beb5fe895b972da71296c2be96dffc916f01679a6022f",
-  "source_target_sha256": "90a61ae2e968d34315bed5d0161c19545a1bd5d2c872708653e4e7b53d9f2b38"
+  "certificate_sha256": "665b157b56643495a56727365e7103fe467b985c12d79ca329a178bbb8bfe6a7",
+  "source_target_sha256": "853cda07cad2b2c7f6ae968e4323270f309c40928b8966d77bb8dcd5d844a29a"
 }

@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_18
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5
@@ -226,7 +225,7 @@ theorem singular_value_function_rectangularDiagonal_eq_of_nonneg_antitone
 /-- Helper for Definition 7.19: every vector in `ℝ^(min m n)` can be realized as the ordered
 singular-value vector of some matrix after passing to the decreasing rearrangement of its absolute
 coordinates. -/
-theorem exists_matrix_with_singular_value_function_eq_abs_descendingRearrangement
+theorem exists_matrix_singular_value_eq_abs_descendingRearrangement
     (x : Fin (min m n) → ℝ) :
     ∃ X : Matrix (Fin m) (Fin n) ℝ,
       singular_value_function X = Function.descendingRearrangement (fun i ↦ |x i|) := by
@@ -306,7 +305,7 @@ theorem HasAbsolutelyPermutationSymmetricSingularValueFactorization.isProper
         f x = f (Function.descendingRearrangement (fun i ↦ |x i|)) :=
       hf_abs.map_eq_abs_descendingRearrangement x
     rcases
-      exists_matrix_with_singular_value_function_eq_abs_descendingRearrangement (m := m) (n := n) x
+      exists_matrix_singular_value_eq_abs_descendingRearrangement (m := m) (n := n) x
         with ⟨X, hX⟩
     refine ⟨X, ?_⟩
     -- Realize the finite witness on singular-value coordinates by an actual matrix.

@@ -302,7 +302,7 @@ lemma entropyGradientForm_eq_klPlusMassDifference
 /-- On the simplex, the Chapter 9 mirror-descent objective for the coordinatewise negative-entropy
 mirror map on the nonnegative orthant is the entropy-linear objective with shifted log-weights
 `i ↦ log (x_i) + 1 - t g_i`. -/
-theorem mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective
+theorem mirror_descent_objective_eq_entropy_linear
     (x g y : E) (t : ℝ)
     (hx : x ∈ Δ₂) (hx_pos : ∀ i, 0 < x i) (hy : y ∈ Δ₂) :
     mirror_descent_update_objective
@@ -390,7 +390,7 @@ theorem negative_entropy_bregman_eq_kullbackLeibler_expanded
           ring
 
 -- Proof sketch: first rewrite the simplex subproblem with
--- `mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective`. Then apply the
+-- `mirror_descent_objective_eq_entropy_linear`. Then apply the
 -- Chapter 3 softmax characterization of simplex minimizers and remove the irrelevant global
 -- `+ 1` shift in the softmax weights, which does not change the normalized point. Because
 -- `IsMinOn` does not encode feasibility, the simplex membership of `xNext` is kept explicit.
@@ -430,10 +430,10 @@ theorem mirror_descent_step_eq_exponentiated_gradient
       -- Route correction: transport the minimizer statement through the normalized objective
       -- bridge instead of unfolding the mirror-descent owner again.
       have hxNext_obj :=
-        mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective
+        mirror_descent_objective_eq_entropy_linear
           (x := x) (g := g) (y := xNext) (t := t) hx hx_pos hxNext_mem
       have hz_obj :=
-        mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective
+        mirror_descent_objective_eq_entropy_linear
           (x := x) (g := g) (y := WithLp.toLp 2 z) (t := t) hx hx_pos hz_pre
       rw [hxNext_obj, hz_obj] at hle
       simpa [yShift] using hle
@@ -474,10 +474,10 @@ theorem mirror_descent_step_eq_exponentiated_gradient
         exact hz
       have hle := (isMinOn_iff.mp hmin_linear) z.ofLp hz_simplex
       have hxNext_obj :=
-        mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective
+        mirror_descent_objective_eq_entropy_linear
           (x := x) (g := g) (y := xNext) (t := t) hx hx_pos hxNext_mem
       have hz_obj :=
-        mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective
+        mirror_descent_objective_eq_entropy_linear
           (x := x) (g := g) (y := z) (t := t) hx hx_pos hz
       rw [hxNext_obj, hz_obj]
       simpa [yShift] using hle

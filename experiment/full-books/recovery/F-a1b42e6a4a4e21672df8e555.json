@@ -18,7 +18,7 @@
     {
       "source_name": "helperForLemma_6_4_eventually_ne_basepoint_on_puncturedFilter",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForLemma_6_4_eventually_ne_basepoint_on_puncturedFilter",
+      "public_reference": "_root_.self_mem_nhdsWithin",
       "method": "original_type_proof"
     },
     {
@@ -87,7 +87,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "39c22aa082a1ac8a4e1e1a02ba0c9a7bb9c21000722a1faa09d40f3fe9871edc",
-  "source_target_sha256": "d8b76ed481cbebcb0ff970becf218b9f465c9892e4258e28bc973f96fcec78f6"
+  "certificate_sha256": "cc2126775d5e424b3c83f88a1bb3853d487bf83e6e6c535a2d424d0f7c74dc3e",
+  "source_target_sha256": "6e295924f101c4aaa11c6d2e73069dd30b9ffe7631cd1a4df8811337978f0eaa"
 }

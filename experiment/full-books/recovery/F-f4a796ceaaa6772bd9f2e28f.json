@@ -36,7 +36,7 @@
     {
       "source_name": "subgradientPairing_leDirectionalDerivative",
       "certificate": "recovered_5",
-      "public_reference": "_root_.subgradientPairing_leDirectionalDerivative",
+      "public_reference": "_root_.subgradient_pairing_le_directional_derivative_at_interior_point",
       "method": "original_type_proof"
     },
     {
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "ec480939522fd2832706e05edbb63b28724559119ea1cf136e3aef17587de437",
-  "source_target_sha256": "887e8fed5dfb809feb2b7daacda751a720dd3b1a1254f65ed61843e89880554d"
+  "certificate_sha256": "54d41ec1ff00cf29fa9928a956846283d6b1cd90cdee16843ef253d53bee5a0d",
+  "source_target_sha256": "c8903116a9a33f9944c0861258c5fc8a38380531199984a5aefab73094cfd9c0"
 }

@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
+import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_34
 
 -- Declarations for this item will be appended below by the statement pipeline.

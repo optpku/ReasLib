@@ -367,8 +367,9 @@ private theorem support_function_linear_fiber_eq_eval_add_indicator_dual_range
     _ = (ξ x0 : EReal) +
           extendedIndicator (polar_cone (LinearMap.ker L : Set E)) ξ := by
             congr 1
-            rw [support_function_eq_indicatorFunction_polarCone
-              (LinearMap.ker L : Set E) hcone hzero]
+            simpa only [support_function] using
+              congrFun (support_function_eq_indicatorFunction_polarCone
+                (LinearMap.ker L : Set E) hcone hzero) ξ
     _ = (ξ x0 : EReal) +
           extendedIndicator (Set.range L.dualMap) ξ := by
             have hrange :
@@ -685,6 +686,9 @@ private theorem fenchel_dual_objective_on_admm_constraint_dual_range
     simp [LinearMap.dualMap_apply, LinearMap.coprod_apply]
   -- On the transpose range, the support-function term is exactly `⟨y, c⟩`.
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function]
+  change -conjugate_function (H[h₁, h₂]) ((A.coprod B).dualMap (-y)) -
+      support_function (admm_feasible_set A B c) (-((A.coprod B).dualMap (-y))) =
+    admm_dual_objective h₁ h₂ A B c y
   rw [hneg_dual, support_function_admm_feasible_set_on_range (A := A) (B := B) (c := c) hqual y]
   rw [neg_conjugate_admm_objective_coprodDual_neg_eq_dual_objective_add_eval
     (A := A) (B := B) (c := c) (h₁ := h₁) (h₂ := h₂) h₁_proper h₂_proper y]
@@ -736,6 +740,8 @@ private theorem fenchel_dual_objective_eq_bot_of_not_mem_admm_constraint_dual_ra
     fenchel_dual_objective (H[h₁, h₂]) (extendedIndicator (admm_feasible_set A B c)) ξ = ⊥ := by
   -- Off the transpose range, the support-function term is `⊤`, so the dual objective collapses.
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function]
+  change -conjugate_function (H[h₁, h₂]) ξ -
+      support_function (admm_feasible_set A B c) (-ξ) = ⊥
   rw [support_function_admm_feasible_set_eq_top_of_not_mem_dual_range
     (A := A) (B := B) (c := c) hqual ξ hξ]
   simp

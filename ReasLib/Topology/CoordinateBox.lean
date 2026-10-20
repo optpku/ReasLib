@@ -1,0 +1,136 @@
+module
+
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Bases
+
+namespace CoordinateBox
+
+/-- Every point of an open set in a finite real product lies in a coordinate open box contained in
+that set. -/
+public lemma exists_subset_of_mem_open (n : ℕ)
+    (E : Set (Fin n → ℝ)) (hE : IsOpen E) {x : Fin n → ℝ} (hx : x ∈ E) :
+    ∃ a b : Fin n → ℝ,
+      x ∈ {y : Fin n → ℝ | ∀ i : Fin n, a i < y i ∧ y i < b i} ∧
+      {y : Fin n → ℝ | ∀ i : Fin n, a i < y i ∧ y i < b i} ⊆ E := by
+  rcases (Metric.isOpen_iff.mp hE) x hx with ⟨ε, hεpos, hBall⟩
+  refine ⟨fun i => x i - ε / 2, fun i => x i + ε / 2, ?_, ?_⟩
+  · intro i
+    constructor <;> linarith
+  · intro y hy
+    have hεhalfPos : 0 < ε / 2 := by
+      linarith
+    have hyCoord : ∀ i : Fin n, dist (y i) (x i) < ε / 2 := by
+      intro i
+      rcases hy i with ⟨hleft, hright⟩
+      have hAbs : |y i - x i| < ε / 2 := by
+        rw [abs_lt]
+        constructor <;> linarith
+      simpa [Real.dist_eq] using hAbs
+    have hyDistHalf : dist y x < ε / 2 := by
+      exact (dist_pi_lt_iff hεhalfPos).2 hyCoord
+    have hHalfLt : ε / 2 < ε := by
+      linarith
+    have hyDist : dist y x < ε := lt_trans hyDistHalf hHalfLt
+    have hyBall : y ∈ Metric.ball x ε := Metric.mem_ball.mpr hyDist
+    exact hBall hyBall
+
+/-- An open set in a finite real product is the union of the coordinate open boxes contained in it. -/
+private lemma eq_iUnion_boxes_subset (n : ℕ)
+    (E : Set (Fin n → ℝ)) (hE : IsOpen E) :
+    let I0 := {ab : (Fin n → ℝ) × (Fin n → ℝ) |
+      {x : Fin n → ℝ | ∀ i : Fin n, ab.1 i < x i ∧ x i < ab.2 i} ⊆ E}
+    E = ⋃ k : I0, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i} := by
+  ext x
+  constructor
+  · intro hx
+    rcases exists_subset_of_mem_open n E hE hx with
+      ⟨a, b, hxBox, hBoxSubset⟩
+    refine Set.mem_iUnion.mpr ?_
+    refine ⟨⟨(a, b), hBoxSubset⟩, ?_⟩
+    exact hxBox
+  · intro hx
+    rcases Set.mem_iUnion.mp hx with ⟨k, hxk⟩
+    exact k.2 hxk
+
+/-- An open set in a finite real product admits a countable subcover by coordinate open boxes
+contained in it. -/
+private lemma exists_countable_subcover (n : ℕ)
+    (E : Set (Fin n → ℝ)) (hE : IsOpen E) :
+    ∃ T : Set {ab : (Fin n → ℝ) × (Fin n → ℝ) |
+          {x : Fin n → ℝ | ∀ i : Fin n, ab.1 i < x i ∧ x i < ab.2 i} ⊆ E},
+      T.Countable ∧
+      E = ⋃ k ∈ T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i} := by
+  let I0 := {ab : (Fin n → ℝ) × (Fin n → ℝ) |
+      {x : Fin n → ℝ | ∀ i : Fin n, ab.1 i < x i ∧ x i < ab.2 i} ⊆ E}
+  let s : I0 → Set (Fin n → ℝ) :=
+    fun k => {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i}
+  have hsOpen : ∀ k : I0, IsOpen (s k) := by
+    intro k
+    exact by
+      simpa only [Set.pi, Set.mem_univ, forall_const, Set.mem_Ioo] using
+        (isOpen_set_pi (Set.toFinite (Set.univ : Set (Fin n)))
+          (fun i _ => isOpen_Ioo (a := k.1.1 i) (b := k.1.2 i)))
+  rcases TopologicalSpace.isOpen_iUnion_countable s hsOpen with ⟨T, hTCount, hTUnion⟩
+  have hAll : E = ⋃ k : I0, s k := by
+    simpa [I0, s] using eq_iUnion_boxes_subset n E hE
+  refine ⟨T, hTCount, ?_⟩
+  calc
+    E = ⋃ k : I0, s k := hAll
+    _ = ⋃ k ∈ T, s k := hTUnion.symm
+    _ = ⋃ k ∈ T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i} := by
+          rfl
+
+/-- Every open set in a finite real product is a union of countably many coordinate open boxes. -/
+public lemma isOpen_eq_iUnion_countable (n : ℕ)
+    (E : Set (Fin n → ℝ)) (hE : IsOpen E) :
+    ∃ (I : Type) (_hI : Countable I) (a b : I → Fin n → ℝ),
+      E = ⋃ k : I, {x : Fin n → ℝ | ∀ i : Fin n, a k i < x i ∧ x i < b k i} := by
+  rcases exists_countable_subcover n E hE with ⟨T, hTCount, hCover⟩
+  refine ⟨T, hTCount.to_subtype, fun k => k.1.1.1, fun k => k.1.1.2, ?_⟩
+  calc
+    E = ⋃ k ∈ T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1 i < x i ∧ x i < k.1.2 i} := hCover
+    _ = ⋃ k : T, {x : Fin n → ℝ | ∀ i : Fin n, k.1.1.1 i < x i ∧ x i < k.1.1.2 i} := by
+          ext x
+          simp only [Set.mem_iUnion, Set.mem_setOf_eq]
+          constructor
+          · rintro ⟨k, hk, hx⟩
+            exact ⟨⟨k, hk⟩, hx⟩
+          · rintro ⟨⟨k, hk⟩, hx⟩
+            exact ⟨k, hk, hx⟩
+
+end CoordinateBox
+
+namespace EuclideanSpace
+
+/-- Every open set in a finite-dimensional real Euclidean space is a union of countably many
+coordinate open boxes. -/
+public theorem isOpen_eq_iUnion_countable_coordinateBoxes (n : ℕ)
+    (E : Set (EuclideanSpace ℝ (Fin n))) (hE : IsOpen E) :
+    ∃ (I : Type) (_hI : Countable I) (a b : I → Fin n → ℝ),
+      E = ⋃ k : I, {x : EuclideanSpace ℝ (Fin n) | ∀ i : Fin n, a k i < x i ∧ x i < b k i} := by
+  let e : EuclideanSpace ℝ (Fin n) ≃ₜ (Fin n → ℝ) :=
+    PiLp.homeomorph (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ)
+  let Efun : Set (Fin n → ℝ) := e '' E
+  have hEfun : IsOpen Efun := e.isOpenMap E hE
+  rcases CoordinateBox.isOpen_eq_iUnion_countable n Efun hEfun with
+    ⟨I, hICount, a, b, hCoverFun⟩
+  refine ⟨I, hICount, a, b, ?_⟩
+  ext x
+  constructor
+  · intro hx
+    have hxFun : e x ∈ Efun := by
+      exact ⟨x, hx, rfl⟩
+    rw [hCoverFun] at hxFun
+    rcases Set.mem_iUnion.mp hxFun with ⟨k, hk⟩
+    exact Set.mem_iUnion.mpr ⟨k, hk⟩
+  · intro hx
+    have hxFun : e x ∈ Efun := by
+      rw [hCoverFun]
+      rcases Set.mem_iUnion.mp hx with ⟨k, hk⟩
+      exact Set.mem_iUnion.mpr ⟨k, hk⟩
+    rcases hxFun with ⟨y, hyE, hyx⟩
+    have hxy : x = y := by
+      exact e.injective hyx.symm
+    exact hxy ▸ hyE
+
+end EuclideanSpace

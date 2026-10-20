@@ -1,3 +1,4 @@
+import Mathlib.Probability.Notation
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_34
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_10
@@ -1727,7 +1728,7 @@ zero/successor hypotheses. -/
 subgradient method uses positive stepsizes and
 `(∑_{n=0}^k t_n^2) / (∑_{n=0}^k t_n) → 0`, then the expected best objective gap attained by
 the first `k + 1` stochastic iterates converges to `0`. -/
-theorem stochastic_projected_subgradient_expected_best_value_gap_tendsto_zero_of_stepsize_ratio
+theorem StochasticProjectedSubgradient.expectedBestGap_tendsto_zero
     (h_stepsize_pos : stochastic_projected_subgradient_stepsizes_positive t)
     (h_oracle :
       StochasticProjectedSubgradientOracle μ f
@@ -1823,7 +1824,7 @@ theorem stochastic_projected_subgradient_expected_best_value_gap_tendsto_zero_of
 method uses positive stepsizes and
 `(∑_{n=0}^k t_n^2) / (∑_{n=0}^k t_n) → 0`, then the expected best objective value attained by
 the first `k + 1` stochastic iterates converges to the optimal value `fOpt`. -/
-theorem stochastic_projected_subgradient_expected_best_value_tendsto_of_stepsize_ratio
+theorem StochasticProjectedSubgradient.expectedBestValue_tendsto
     (h_stepsize_pos : stochastic_projected_subgradient_stepsizes_positive t)
     (h_oracle :
       StochasticProjectedSubgradientOracle μ f
@@ -1842,7 +1843,7 @@ theorem stochastic_projected_subgradient_expected_best_value_tendsto_of_stepsize
       Filter.atTop (nhds fOpt) := by
   -- Reuse the gap-form convergence theorem and shift by the constant `fOpt`.
   simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm] using
-    (stochastic_projected_subgradient_expected_best_value_gap_tendsto_zero_of_stepsize_ratio
+    (StochasticProjectedSubgradient.expectedBestGap_tendsto_zero
       (h_problem := h_problem) (g := g) (t := t) (x0 := x0)
       h_stepsize_pos h_oracle h_ratio).const_add fOpt
 
@@ -1857,7 +1858,7 @@ theorem stochastic_projected_subgradient_expected_best_value_tendsto_of_stepsize
 satisfies
 `E[f_best^k] - fOpt ≤
   2 (1 + log 3) L_tilde_f √(2 Θ) / √(k + 2)`. -/
-theorem stochastic_projected_subgradient_best_value_gap_le_of_half_squared_diameter_stepsize
+theorem StochasticProjectedSubgradient.expectedBestGap_le
     (h_oracle :
       StochasticProjectedSubgradientOracle μ f
         (fun k ω ↦ (x[k] ω : E))
@@ -2071,5 +2072,9 @@ theorem stochastic_projected_subgradient_best_value_gap_le_of_half_squared_diame
             Real.sqrt ((k : ℝ) + 2) :=
       hbound_to_ratio.trans hfinal_ratio
     simpa using hbranch
+
+notation (name := StochasticProjectedSubgradient.legacyExpectedBestGap)
+  "stochastic_projected_subgradient_best_value_gap_le_of_half_squared_diameter_stepsize" =>
+  StochasticProjectedSubgradient.expectedBestGap_le
 
 end

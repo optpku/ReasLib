@@ -24,19 +24,19 @@
     {
       "source_name": "helperForExample_3_8_2_eval_witness",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForExample_3_8_2_eval_witness",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForExample_3_8_2_eval_witness\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_8_2_natDegree_witness",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForExample_3_8_2_natDegree_witness",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForExample_3_8_2_natDegree_witness\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_8_2_coeff4_witness_ne_zero",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForExample_3_8_2_coeff4_witness_ne_zero",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForExample_3_8_2_coeff4_witness_ne_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -54,19 +54,19 @@
     {
       "source_name": "helperForText_3_8_1_polynomial_bcf_mem",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForText_3_8_1_polynomial_bcf_mem",
+      "public_reference": "_root_.polynomial_mkOfCompact_mem_polynomialFunctionsOnIcc",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_8_1_dist_mkOfCompact_lt",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForText_3_8_1_dist_mkOfCompact_lt",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForText_3_8_1_dist_mkOfCompact_lt\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_8_1_exists_polynomial_in_ball",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForText_3_8_1_exists_polynomial_in_ball",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForText_3_8_1_exists_polynomial_in_ball\")",
       "method": "original_type_proof"
     },
     {
@@ -78,49 +78,49 @@
     {
       "source_name": "helperForText_3_8_2_eventually_halfExp_le_absDiff",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForText_3_8_2_eventually_halfExp_le_absDiff",
+      "public_reference": "_root_.Polynomial.eventually_half_exp_le_abs_exp_sub_eval",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_8_2_eventually_gt_anyBound_absDiff",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForText_3_8_2_eventually_gt_anyBound_absDiff",
+      "public_reference": "_root_.Polynomial.eventually_lt_abs_exp_sub_eval",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_8_2_iSup_eq_top_absDiff",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForText_3_8_2_iSup_eq_top_absDiff",
+      "public_reference": "_root_.Polynomial.iSup_abs_exp_sub_eval_eq_top",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForText_3_8_2_uniformly_convergent_sequence_has_global_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "failure_uniform_polynomial_approximation_real_exp",
       "certificate": "recovered_16",
-      "public_reference": "_root_.failure_uniform_polynomial_approximation_real_exp",
+      "public_reference": "_root_.Polynomial.failure_uniform_approximation_exp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_11_polynomial_near_bundled_map",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForTheorem_3_11_polynomial_near_bundled_map",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_11_polynomial_near_bundled_map\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_11_pointwise_lt_of_supnorm_lt",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForTheorem_3_11_pointwise_lt_of_supnorm_lt",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_11_pointwise_lt_of_supnorm_lt\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_11_eval_form_and_weakening",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForTheorem_3_11_eval_form_and_weakening",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_11_eval_form_and_weakening\")",
       "method": "original_type_proof"
     },
     {
@@ -138,19 +138,19 @@
     {
       "source_name": "helperForTheorem_3_12_restrict_continuousOnIcc01",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForTheorem_3_12_restrict_continuousOnIcc01",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_12_restrict_continuousOnIcc01\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_12_exists_polynomial_onIcc01",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForTheorem_3_12_exists_polynomial_onIcc01",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_12_exists_polynomial_onIcc01\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_12_rewrite_restricted_value",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForTheorem_3_12_rewrite_restricted_value",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForTheorem_3_12_rewrite_restricted_value\")",
       "method": "original_type_proof"
     },
     {
@@ -162,31 +162,31 @@
     {
       "source_name": "IsCompactlySupported",
       "certificate": "recovered_26",
-      "public_reference": "_root_.IsCompactlySupported",
+      "public_reference": "_root_.HasCompactSupport",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "compactSupportIntegral",
       "certificate": "recovered_27",
-      "public_reference": "_root_.compactSupportIntegral",
+      "public_reference": "_root_.intervalIntegral",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForLemma_3_1_leftEndpoint_zero_of_supported",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForLemma_3_1_leftEndpoint_zero_of_supported",
+      "public_reference": "_root_.IsSupportedOnIcc.eq_zero_left",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_1_rightEndpoint_zero_of_supported",
       "certificate": "recovered_29",
-      "public_reference": "_root_.helperForLemma_3_1_rightEndpoint_zero_of_supported",
+      "public_reference": "_root_.IsSupportedOnIcc.eq_zero_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_1_support_subset_Ioc_of_supported",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForLemma_3_1_support_subset_Ioc_of_supported",
+      "public_reference": "_root_.IsSupportedOnIcc.support_subset_Ioc",
       "method": "original_type_proof"
     },
     {
@@ -210,13 +210,13 @@
     {
       "source_name": "realConvolution",
       "certificate": "recovered_34",
-      "public_reference": "_root_.realConvolution",
+      "public_reference": "_root_.MeasureTheory.convolution",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "realConvolutionFun",
       "certificate": "recovered_35",
-      "public_reference": "_root_.realConvolutionFun",
+      "public_reference": "_root_.MeasureTheory.convolution",
       "method": "original_definition_rfl"
     },
     {
@@ -234,31 +234,31 @@
     {
       "source_name": "helperForProposition_3_23_realConvolutionFun_eq_star",
       "certificate": "recovered_38",
-      "public_reference": "_root_.helperForProposition_3_23_realConvolutionFun_eq_star",
+      "public_reference": "_root_.MeasureTheory.convolution_mul_swap",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_23_supportSubsetIcc_of_IsCompactlySupported",
       "certificate": "recovered_39",
-      "public_reference": "_root_.helperForProposition_3_23_supportSubsetIcc_of_IsCompactlySupported",
+      "public_reference": "_root_.HasCompactSupport.exists_support_subset_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_23_hasCompactSupport_of_IsCompactlySupported",
       "certificate": "recovered_40",
-      "public_reference": "_root_.helperForProposition_3_23_hasCompactSupport_of_IsCompactlySupported",
+      "public_reference": "_root_.hasCompactSupport_iff_exists_isSupportedOnIcc",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_23_isCompactlySupported_convolutionFun",
       "certificate": "recovered_41",
-      "public_reference": "_root_.helperForProposition_3_23_isCompactlySupported_convolutionFun",
+      "public_reference": "_root_.HasCompactSupport.convolution",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_23_convolution_add_right",
       "certificate": "recovered_42",
-      "public_reference": "_root_.helperForProposition_3_23_convolution_add_right",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForProposition_3_23_convolution_add_right\")",
       "method": "original_type_proof"
     },
     {
@@ -270,7 +270,7 @@
     {
       "source_name": "ConvolutionDefined",
       "certificate": "recovered_44",
-      "public_reference": "_root_.ConvolutionDefined",
+      "public_reference": "_root_.MeasureTheory.ConvolutionExists",
       "method": "original_definition_rfl"
     },
     {
@@ -282,37 +282,37 @@
     {
       "source_name": "diagnostic_diracDelta_ae_zero",
       "certificate": "recovered_46",
-      "public_reference": "_root_.diagnostic_diracDelta_ae_zero",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_diracDelta_ae_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_diracDelta_shift_ae_zero",
       "certificate": "recovered_47",
-      "public_reference": "_root_.diagnostic_diracDelta_shift_ae_zero",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_diracDelta_shift_ae_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_integrable_diracDelta",
       "certificate": "recovered_48",
-      "public_reference": "_root_.diagnostic_integrable_diracDelta",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_integrable_diracDelta\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_integrable_diracDelta_shift",
       "certificate": "recovered_49",
-      "public_reference": "_root_.diagnostic_integrable_diracDelta_shift",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_integrable_diracDelta_shift\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero",
       "certificate": "recovered_50",
-      "public_reference": "_root_.diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_realConvolutionFun_constOne_diracDelta_eq_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero",
       "certificate": "recovered_51",
-      "public_reference": "_root_.diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_realConvolutionFun_diracDelta_constOne_eq_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -324,13 +324,13 @@
     {
       "source_name": "diagnostic_convolutionDefined_constOne_diracDelta",
       "certificate": "recovered_53",
-      "public_reference": "_root_.diagnostic_convolutionDefined_constOne_diracDelta",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_convolutionDefined_constOne_diracDelta\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagnostic_convolutionDefined_diracDelta_constOne",
       "certificate": "recovered_54",
-      "public_reference": "_root_.diagnostic_convolutionDefined_diracDelta_constOne",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.diagnostic_convolutionDefined_diracDelta_constOne\")",
       "method": "original_type_proof"
     },
     {
@@ -348,43 +348,43 @@
     {
       "source_name": "zero_mem_Icc01",
       "certificate": "recovered_57",
-      "public_reference": "_root_.zero_mem_Icc01",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.zero_mem_Icc01\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "one_mem_Icc01",
       "certificate": "recovered_58",
-      "public_reference": "_root_.one_mem_Icc01",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.one_mem_Icc01\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_5_notMem_Icc01_split",
       "certificate": "recovered_59",
-      "public_reference": "_root_.helperForLemma_3_5_notMem_Icc01_split",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section08.0.helperForLemma_3_5_notMem_Icc01_split\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_5_IccExtend_zero_outside",
       "certificate": "recovered_60",
-      "public_reference": "_root_.helperForLemma_3_5_IccExtend_zero_outside",
+      "public_reference": "_root_.Set.IccExtend_eq_zero_of_not_mem",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_5_IccExtend_eq_ifExtension",
       "certificate": "recovered_61",
-      "public_reference": "_root_.helperForLemma_3_5_IccExtend_eq_ifExtension",
+      "public_reference": "_root_.Set.IccExtend_eq_zeroExtension",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_3_5_continuous_IccExtend",
       "certificate": "recovered_62",
-      "public_reference": "_root_.helperForLemma_3_5_continuous_IccExtend",
+      "public_reference": "_root_.Continuous.Icc_extend'",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_extension_by_zero_Icc01",
       "certificate": "recovered_63",
-      "public_reference": "_root_.continuous_extension_by_zero_Icc01",
+      "public_reference": "_root_.continuous_extension_by_zero_Icc",
       "method": "original_type_proof"
     },
     {
@@ -396,22 +396,29 @@
     {
       "source_name": "weierstrassApproximationOnIcc01",
       "certificate": "recovered_65",
-      "public_reference": "_root_.weierstrassApproximationOnIcc01",
+      "public_reference": "_root_.weierstrassApproximationOnIcc",
       "method": "original_type_proof"
     },
     {
       "source_name": "weierstrassApproximationOnIcc_sup",
       "certificate": "recovered_66",
-      "public_reference": "_root_.weierstrassApproximationOnIcc_sup",
+      "public_reference": "_root_.weierstrassApproximationOnIcc",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "6bebb189498f71ace647e564d7f7dace31b83e756783a14a9d5286d46a114811",
-  "source_target_sha256": "eec66d276e6d95347b6bfc5b0d1a8de38d1e4e48acfb8725c29ff97fe1613a35",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b22f013267b5e90d8338c6a3f5e2551b0eab88330417759f27daea32c750ca53",
+  "source_target_sha256": "6f5ebddad5352aa4e7ea599cc9d143ea6ab889963fc2018859c37f07322db561"
 }

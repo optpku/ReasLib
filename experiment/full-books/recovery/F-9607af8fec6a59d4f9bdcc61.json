@@ -6,55 +6,55 @@
     {
       "source_name": "l1SquareVariationalOptimizer",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.l1SquareVariationalOptimizer\")",
+      "public_reference": "_root_.l1SquareVariationalOptimizer",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "l1_norm_pos_of_ne_zero",
       "certificate": "recovered_1",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.l1_norm_pos_of_ne_zero\")",
+      "public_reference": "_root_.norm_pos_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "ereal_coe_finset_sum",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.ereal_coe_finset_sum\")",
+      "public_reference": "_root_.ereal_coe_finset_sum",
       "method": "original_type_proof"
     },
     {
       "source_name": "sq_div_abs_div_eq_abs_mul",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.sq_div_abs_div_eq_abs_mul\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.QuadraticOverLinearSimplex.0.sq_div_abs_div_eq_abs_mul\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadratic_over_linear_ne_bot",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.quadratic_over_linear_ne_bot\")",
+      "public_reference": "_root_.quadratic_over_linear_ne_bot",
       "method": "original_type_proof"
     },
     {
       "source_name": "l1SquareVariationalOptimizer_mem_stdSimplex",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.l1SquareVariationalOptimizer_mem_stdSimplex\")",
+      "public_reference": "_root_.l1SquareVariationalOptimizer_mem_stdSimplex",
       "method": "original_type_proof"
     },
     {
       "source_name": "sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex\")",
+      "public_reference": "_root_.sq_l1_norm_le_sum_quadratic_over_linear_of_mem_stdSimplex",
       "method": "original_type_proof"
     },
     {
       "source_name": "sum_quadratic_over_linear_at_l1SquareVariationalOptimizer",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.sum_quadratic_over_linear_at_l1SquareVariationalOptimizer\")",
+      "public_reference": "_root_.sum_quadratic_over_linear_at_l1SquareVariationalOptimizer",
       "method": "original_type_proof"
     },
     {
       "source_name": "l1SquareVariationalOptimizer_isMinOn",
       "certificate": "recovered_8",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_69.0.l1SquareVariationalOptimizer_isMinOn\")",
+      "public_reference": "_root_.l1SquareVariationalOptimizer_isMinOn",
       "method": "original_type_proof"
     },
     {
@@ -75,7 +75,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "eccfd451c320085b1f925762b59e93349fde1d2b298f81874cb3024c25643a7a",
-  "source_target_sha256": "a0105b2fa2c89843cdcbbae65b5986526fe2bc3fc1bb1ee69ac82aaeadc3aeb9"
+  "certificate_sha256": "f508a756477f66195515d3560ebc081d81b98fa2ddc9d96f7cc5da1a077f1b4a",
+  "source_target_sha256": "4912143fcbdf348c83fbb8d2b72333f889a78b3b41caa723b0b9972bd391d52e"
 }

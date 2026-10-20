@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_27
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3
+import ReasLib.Analysis.Convex.SubdifferentialBounded
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -49,6 +51,7 @@ lemma recovered_0 {x : E} :
   | exact _root_.strongDualSubdifferential_subset_closedBall_iff_norm_le
   | exact _root_.strongDualSubdifferential_subset_closedBall_iff_norm_le (x := x)
   | solve | apply _root_.strongDualSubdifferential_subset_closedBall_iff_norm_le <;> assumption
+  | solve | symm; apply _root_.strongDualSubdifferential_subset_closedBall_iff_norm_le <;> assumption
 
 #print axioms recovered_0
 
@@ -62,6 +65,7 @@ theorem recovered_1
   | exact _root_.lipschitzOnWith_toReal_of_subdifferential_norm_le_on
   | exact _root_.lipschitzOnWith_toReal_of_subdifferential_norm_le_on (h_ne_bot := h_ne_bot) (hf_convex := hf_convex) (hX_subset := hX_subset) (hbound := hbound)
   | solve | apply _root_.lipschitzOnWith_toReal_of_subdifferential_norm_le_on <;> assumption
+  | solve | symm; apply _root_.lipschitzOnWith_toReal_of_subdifferential_norm_le_on <;> assumption
 
 #print axioms recovered_1
 
@@ -74,6 +78,7 @@ lemma recovered_2
   | exact _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open
   | exact _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open (h_ne_bot := h_ne_bot) (hX_open := hX_open) (hX_subset := hX_subset) (hLip := hLip)
   | solve | apply _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open <;> assumption
+  | solve | symm; apply _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_open <;> assumption
 
 #print axioms recovered_2
 
@@ -87,6 +92,7 @@ theorem recovered_3
   | exact _root_.lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen
   | exact _root_.lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen (h_ne_bot := h_ne_bot) (hf_convex := hf_convex) (hX_open := hX_open) (hX_subset := hX_subset)
   | solve | apply _root_.lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen <;> assumption
+  | solve | symm; apply _root_.lipschitzOnWith_toReal_iff_subdifferential_norm_le_on_of_isOpen <;> assumption
 
 #print axioms recovered_3
 end

@@ -70,25 +70,25 @@
     {
       "source_name": "helperForProposition_7_1_openBoxVolume_eqMeasureVolume",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForProposition_7_1_openBoxVolume_eqMeasureVolume",
+      "public_reference": "_root_.OpenBox.measure_toSet",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost",
+      "public_reference": "_root_.volume_le_boxOuterMeasureCoverCost",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_volume_le_boxOuterMeasure",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_7_1_volume_le_boxOuterMeasure",
+      "public_reference": "_root_.volume_le_boxOuterMeasure",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_openBoxCoverVolumeLowerBound",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForProposition_7_1_openBoxCoverVolumeLowerBound",
+      "public_reference": "_root_.OpenBox.volume_le_coverSum",
       "method": "original_type_proof"
     },
     {
@@ -112,25 +112,25 @@
     {
       "source_name": "helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty",
       "certificate": "recovered_18",
-      "public_reference": "_root_.boxOuterMeasureCoverCost_zeroDim_eq_top",
+      "public_reference": "_root_.helperForProposition_7_1_boxOuterMeasureCoverCost_zeroDim_eq_top_of_nonempty",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top",
+      "public_reference": "_root_.boxOuterMeasure_zero_univ",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.MeasureTheory.BoxOuterMeasure.0.tsum_boxOuterMeasure_toSet_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_7_1_tsumOuterEqTsumVolume",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForProposition_7_1_tsumOuterEqTsumVolume",
+      "public_reference": "_root_.tsum_boxOuterMeasure_toSet",
       "method": "original_type_proof"
     },
     {
@@ -190,7 +190,7 @@
     {
       "source_name": "helperForProposition_7_2_zeroDim_Icc_measure_eq_top",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForProposition_7_2_zeroDim_Icc_measure_eq_top",
+      "public_reference": "_root_.boxOuterMeasure_zero_Icc",
       "method": "original_type_proof"
     },
     {
@@ -238,7 +238,7 @@
     {
       "source_name": "helperForProposition_7_2_zeroDim_formula_false",
       "certificate": "recovered_39",
-      "public_reference": "_root_.helperForProposition_7_2_zeroDim_formula_false",
+      "public_reference": "_root_.boxOuterMeasure_zero_Icc_ne_volume",
       "method": "original_type_proof"
     },
     {
@@ -406,7 +406,7 @@
     {
       "source_name": "helperForProposition_7_2_singleInstance_forces_nonzero",
       "certificate": "recovered_67",
-      "public_reference": "_root_.helperForProposition_7_2_singleInstance_forces_nonzero",
+      "public_reference": "_root_.boxOuterMeasure_Icc_eq_volume_imp_ne_zero",
       "method": "original_type_proof"
     },
     {
@@ -532,7 +532,7 @@
     {
       "source_name": "helperForProposition_7_2_closedBox_volume_le_coverSum",
       "certificate": "recovered_88",
-      "public_reference": "_root_.helperForProposition_7_2_closedBox_volume_le_coverSum",
+      "public_reference": "_root_.closedBox_volume_le_coverSum",
       "method": "original_type_proof"
     },
     {
@@ -547,7 +547,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "d26e9e603dde78279e1ed104926aff36bad5f8e8b8eba8edfd13098fb67b9ce9",
-  "source_target_sha256": "37c098e301f559cb48b6feb4adce7fdf16da71a1874951bdcbc0b2518ce42bac"
+  "certificate_sha256": "a862c4f3ef120be4e076255f500b4bfa5ff6d1cb6c051a8a853bc85c73a1aea4",
+  "source_target_sha256": "f7a27f81ad29958d87ec6b6e056f6afebcd83d64f8a2849eaed827c8ba288cee"
 }

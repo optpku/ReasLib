@@ -12,7 +12,7 @@
     {
       "source_name": "helperForProposition_2_15_abs_bound",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForProposition_2_15_abs_bound",
+      "public_reference": "_root_.IsCompact.exists_bound_of_continuousOn",
       "method": "original_type_proof"
     },
     {
@@ -24,13 +24,13 @@
     {
       "source_name": "maximum_principle",
       "certificate": "recovered_3",
-      "public_reference": "_root_.maximum_principle",
+      "public_reference": "_root_.Continuous.bounded_and_exists_extrema",
       "method": "original_type_proof"
     },
     {
       "source_name": "IsUniformlyContinuous",
       "certificate": "recovered_4",
-      "public_reference": "_root_.IsUniformlyContinuous",
+      "public_reference": "_root_.UniformContinuous",
       "method": "original_definition_rfl"
     },
     {
@@ -42,19 +42,19 @@
     {
       "source_name": "continuous_iff_uniformlyContinuous_of_compact",
       "certificate": "recovered_6",
-      "public_reference": "_root_.continuous_iff_uniformlyContinuous_of_compact",
+      "public_reference": "_root_.CompactSpace.continuous_iff_uniformContinuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformlyContinuous_comp",
       "certificate": "recovered_7",
-      "public_reference": "_root_.uniformlyContinuous_comp",
+      "public_reference": "_root_.UniformContinuous.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_17_dist_finTwo_pair_le_add",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForProposition_2_17_dist_finTwo_pair_le_add",
+      "public_reference": "_root_.EuclideanSpace.dist_fin_two_le_add",
       "method": "original_type_proof"
     },
     {
@@ -66,25 +66,25 @@
     {
       "source_name": "uniformlyContinuous_pair",
       "certificate": "recovered_10",
-      "public_reference": "_root_.uniformlyContinuous_pair",
+      "public_reference": "_root_.UniformContinuous.euclidean_pair",
       "method": "original_type_proof"
     },
     {
       "source_name": "coordAdd",
       "certificate": "recovered_11",
-      "public_reference": "_root_.coordAdd",
+      "public_reference": "_root_.EuclideanSpace.coordAdd",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "coordSub",
       "certificate": "recovered_12",
-      "public_reference": "_root_.coordSub",
+      "public_reference": "_root_.EuclideanSpace.coordSub",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "coordMul",
       "certificate": "recovered_13",
-      "public_reference": "_root_.coordMul",
+      "public_reference": "_root_.EuclideanSpace.coordMul",
       "method": "original_definition_rfl"
     },
     {
@@ -96,19 +96,19 @@
     {
       "source_name": "helperForProposition_2_18_uniformlyContinuous_coordAdd",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForProposition_2_18_uniformlyContinuous_coordAdd",
+      "public_reference": "_root_.EuclideanSpace.uniformContinuous_coordAdd",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_18_uniformlyContinuous_coordSub",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForProposition_2_18_uniformlyContinuous_coordSub",
+      "public_reference": "_root_.EuclideanSpace.uniformContinuous_coordSub",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_18_not_uniformlyContinuous_coordMul",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForProposition_2_18_not_uniformlyContinuous_coordMul",
+      "public_reference": "_root_.EuclideanSpace.not_uniformContinuous_coordMul",
       "method": "original_type_proof"
     },
     {
@@ -124,12 +124,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "d0adb4aa0cb364b9fa89721612f0cdddbbb3ff5e783fb45f01d679f09adc5197",
-  "source_target_sha256": "8726b255df2f66b430c07f19ebc5c03703bf83598a19f662e9f8bd3286a0de62",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "cfb8cc5b8bf30e653ae65214bf11d21af27aa2895f7693e15a40f5d5d3ec2d87",
+  "source_target_sha256": "4d2cec8d180f310303beed38a8dd454d1e1ca83cdad1646ed7e14f7a80dbfdc1"
 }

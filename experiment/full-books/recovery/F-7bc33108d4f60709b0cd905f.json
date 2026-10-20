@@ -36,7 +36,7 @@
     {
       "source_name": "sum_pos_of_pos",
       "certificate": "recovered_5",
-      "public_reference": "_root_.sum_pos_of_pos",
+      "public_reference": "_root_.Finset.sum_pos",
       "method": "original_type_proof"
     },
     {
@@ -48,13 +48,13 @@
     {
       "source_name": "fixedIterationReducedObjectiveGeOptimalValue",
       "certificate": "recovered_7",
-      "public_reference": "_root_.fixedIterationReducedObjectiveGeOptimalValue",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.FixedIteration.0.fixedIterationReducedObjectiveGeOptimalValue\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "fixedIterationUniformObjectiveEqOptimalValue",
       "certificate": "recovered_8",
-      "public_reference": "_root_.fixedIterationUniformObjectiveEqOptimalValue",
+      "public_reference": "_root_.fixed_iteration_objective_uniform_step_value",
       "method": "original_type_proof"
     },
     {
@@ -75,7 +75,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8ac89b4cdb064e3f24c1f8a527b9908a4a16317b79454660c1aed1efd22a1b5f",
-  "source_target_sha256": "7fa0f302e150547aa4fed287cdcda41ab5808742d06cc831520b1c7ff7af810f"
+  "certificate_sha256": "809dfee99f5dffe6e6425edeaf87834ea0249fc337ff2e955e538d16fcfd31bd",
+  "source_target_sha256": "c43679dcd6ecc6ae326bce0547b30786f16994552d5df3860780801adfc0cfdc"
 }

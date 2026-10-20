@@ -18,7 +18,7 @@
     {
       "source_name": "exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty",
       "certificate": "recovered_2",
-      "public_reference": "_root_.exists_subdifferentiable_point_in_effective_domain_of_convex",
+      "public_reference": "_root_.exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty",
       "method": "original_type_proof"
     },
     {
@@ -39,7 +39,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "519fb93a6796d97c72eee82f332286a96e8a11d14974220b3d66219e154784bd",
-  "source_target_sha256": "bcb1b9dd996e15190f67e8fe1f3db8b21fd19dfab02ce7d3830ed57e0b692727"
+  "certificate_sha256": "b8924534e3aaecf4c4982f3a2193ca706984a73a013b5204346ca6b35fa51a65",
+  "source_target_sha256": "a3f50feea5f266bbd45604c8909ef70e3ee206a6ddcf29e9d8da685be6353136"
 }

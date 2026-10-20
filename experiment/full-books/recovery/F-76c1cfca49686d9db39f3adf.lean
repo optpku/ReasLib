@@ -32,7 +32,7 @@ noncomputable def recovered_0 (S : ι → Set α) : α → ℝ :=
                                                                                                  
                                         
 
-example : @recovered_0 = @_root_.max_distance_to_sets := rfl
+example : @recovered_0 = (by first | exact @_root_.max_distance_to_sets | (apply _root_.max_distance_to_sets <;> assumption) | (intros; apply _root_.max_distance_to_sets <;> assumption)) := rfl
 #print axioms recovered_0
 omit [Finite ι] [Nonempty ι] in
                                                                                          
@@ -44,6 +44,7 @@ theorem recovered_1 (S : ι → Set α) (x : α) :
   | exact _root_.max_distance_to_sets_eq_iSup
   | exact _root_.max_distance_to_sets_eq_iSup (S := S) (x := x)
   | solve | apply _root_.max_distance_to_sets_eq_iSup <;> assumption
+  | solve | symm; apply _root_.max_distance_to_sets_eq_iSup <;> assumption
 
 #print axioms recovered_1
 omit [Finite ι] in
@@ -57,6 +58,7 @@ lemma recovered_2 (S : ι → Set α) [Fintype ι] (x : α) :
   | exact _root_.max_distance_to_sets_eq_sup'_univ
   | exact _root_.max_distance_to_sets_eq_sup'_univ (S := S) (x := x)
   | solve | apply _root_.max_distance_to_sets_eq_sup'_univ <;> assumption
+  | solve | symm; apply _root_.max_distance_to_sets_eq_sup'_univ <;> assumption
 
 #print axioms recovered_2
 
@@ -66,6 +68,7 @@ lemma recovered_3 (S : ι → Set α) (x y : α) :
   | exact _root_.max_distance_to_sets_le_add_dist
   | exact _root_.max_distance_to_sets_le_add_dist (S := S) (x := x) (y := y)
   | solve | apply _root_.max_distance_to_sets_le_add_dist <;> assumption
+  | solve | symm; apply _root_.max_distance_to_sets_le_add_dist <;> assumption
 
 #print axioms recovered_3
 
@@ -75,6 +78,7 @@ theorem recovered_4 (S : ι → Set α) :
   | exact _root_.lipschitzWith_max_distance_to_sets
   | exact _root_.lipschitzWith_max_distance_to_sets (S := S)
   | solve | apply _root_.lipschitzWith_max_distance_to_sets <;> assumption
+  | solve | symm; apply _root_.lipschitzWith_max_distance_to_sets <;> assumption
 
 #print axioms recovered_4
 end

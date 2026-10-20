@@ -1,0 +1,66 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+  "source_sha256": "fb64f8a818ce1c801524eedc30d4249cd0660ddba815fbed5918db6e3c1c1f35",
+  "units": [
+    {
+      "item_key": "C-94dbaf79a4b889b8fa3218e7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+      "chapter": "Chap03",
+      "source_name": "euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt",
+      "kind": "theorem",
+      "line": 30,
+      "original_header": "theorem euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt\n    {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x : E}\n    (hdiff : DifferentiableAt ℝ f x) :\n    euclideanSubdifferentialAt f x = {∇ f x}",
+      "natural_language_context": "Proposition 3.14 (1): if a convex real-valued function on a finite-dimensional inner-product\nspace is differentiable at `x`, then its Euclidean/vector-side subdifferential at `x` is the\nsingleton containing the gradient `∇ f x`.",
+      "source_sha256": "fb64f8a818ce1c801524eedc30d4249cd0660ddba815fbed5918db6e3c1c1f35",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-1783f8a5502c9c3ed737365f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+      "chapter": "Chap03",
+      "source_name": "differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton\n    {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x g : E}\n    (hsub : euclideanSubdifferentialAt f x = {g}) :\n    DifferentiableAt ℝ f x ∧ g = ∇ f x",
+      "natural_language_context": "Proposition 3.14 (2): if a convex real-valued function on a finite-dimensional inner-product\nspace has Euclidean/vector-side subdifferential `{g}` at `x`, then the function is differentiable\nat `x` and `g` is the gradient `∇ f x`.",
+      "source_sha256": "fb64f8a818ce1c801524eedc30d4249cd0660ddba815fbed5918db6e3c1c1f35",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    },
+    {
+      "item_key": "C-a2f72556cbdb228fd3dd7fab",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+      "chapter": "Chap03",
+      "source_name": "euclideanSubdifferentialAt_eq_singleton_gradient_iff_differentiableAt",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "theorem euclideanSubdifferentialAt_eq_singleton_gradient_iff_differentiableAt\n    {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x : E} :\n    euclideanSubdifferentialAt f x = {∇ f x} ↔ DifferentiableAt ℝ f x",
+      "natural_language_context": "Proposition 3.14 packaged as the Euclidean singleton criterion: for a convex real-valued\nfunction, differentiability at `x` is equivalent to the Euclidean/vector-side subdifferential\nbeing the singleton containing `∇ f x`.",
+      "source_sha256": "fb64f8a818ce1c801524eedc30d4249cd0660ddba815fbed5918db6e3c1c1f35",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    }
+  ]
+}

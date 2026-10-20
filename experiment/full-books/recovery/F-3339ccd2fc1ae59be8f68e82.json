@@ -6,31 +6,31 @@
     {
       "source_name": "endpointOrder_of_mem_convex_not_mem_interior",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10.0.endpointOrder_of_mem_convex_not_mem_interior\")",
+      "public_reference": "_root_.endpointOrder_of_mem_convex_not_mem_interior",
       "method": "original_type_proof"
     },
     {
       "source_name": "lowerSemicontinuousWithinAt_toReal_effectiveDomain",
       "certificate": "recovered_1",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10.0.lowerSemicontinuousWithinAt_toReal_effectiveDomain\")",
+      "public_reference": "_root_.lowerSemicontinuousWithinAt_toReal_effectiveDomain",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousWithinAt_toReal_of_leftEndpoint",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10.0.continuousWithinAt_toReal_of_leftEndpoint\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Continuous.0.continuousWithinAt_toReal_of_leftEndpoint\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousWithinAt_toReal_of_rightEndpoint",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10.0.continuousWithinAt_toReal_of_rightEndpoint\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Continuous.0.continuousWithinAt_toReal_of_rightEndpoint\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousOnToRealEffectiveDomainCore",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_10.0.continuousOnToRealEffectiveDomainCore\")",
+      "public_reference": "_root_.continuousOnToRealEffectiveDomainCore",
       "method": "original_type_proof"
     },
     {
@@ -42,13 +42,13 @@
     {
       "source_name": "continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate",
       "certificate": "recovered_6",
-      "public_reference": "_root_.continuousOn_toReal_effective_domain",
+      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper",
       "certificate": "recovered_7",
-      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_proper",
+      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper",
       "method": "original_type_proof"
     }
   ],
@@ -63,7 +63,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "bcbaf24b54d706335db9240cb1a9597e47faddc09c09e684a87cf50ae95df643",
-  "source_target_sha256": "471edbba6ca8e18988c460903ce1ce88ffd01d41248f67cd699e933afbb3d7de"
+  "certificate_sha256": "e4ed6d77af19d851209d881603c81b0210b4616615dac7a0d02627c6f4a21163",
+  "source_target_sha256": "ba167937c0dad4f05053d71dca898bd7be450eed82f74ea417e87c40439da44e"
 }

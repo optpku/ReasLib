@@ -18,7 +18,7 @@
     {
       "source_name": "trace_sum_smul_transpose_mul",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_13.0.trace_sum_smul_transpose_mul\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.TraceRepresentation.0.trace_sum_smul_transpose_mul\")",
       "method": "original_type_proof"
     },
     {
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f1b71927f69194675c2ee319fe0422abf6f6bc6790544d1d1f5391bec5dc1644",
-  "source_target_sha256": "fd42531311f3abd09e41786e2d45dc3aca48a03948329363b058905e9cdabf99"
+  "certificate_sha256": "0e10f39d6e963062f2b65ca59f7a8d427bdd1d817a9b8b526c0e4c64883de40d",
+  "source_target_sha256": "3dad11284b917805197fb3dc616509ea1f4f959c5f7513523acc36962737d7d8"
 }

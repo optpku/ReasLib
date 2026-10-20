@@ -1,0 +1,76 @@
+{
+  "item_key": "F-4090fb6c090e0a970bccee00",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_14.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "vfista_momentum",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.vfista_momentum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vfista_momentum_eq",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.vfista_momentum_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vfista_state",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_14.0.vfista_state\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vfista_x",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.vfista_x",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vfista_y",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.vfista_y",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vfista_x_zero",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.vfista_x_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vfista_y_zero",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.vfista_y_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vfista_x_succ",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.vfista_x_succ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "vfista_y_succ",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.vfista_y_succ",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "55b190dde56fc83570bd0f96dfc5bf14309813d19202ad7b319b9de5ccc432ad",
+  "source_target_sha256": "1e48109a7850a1e7f3f4ef7bb1d32d1f5f5f76d6c84d770da1ba7ea48f9d464d"
+}

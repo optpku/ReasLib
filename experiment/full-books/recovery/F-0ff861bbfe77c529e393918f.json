@@ -1,0 +1,130 @@
+{
+  "item_key": "F-0ff861bbfe77c529e393918f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_6.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "entropy_linear_objective_log_add_one_sub_smul_apply",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.entropy_linear_objective_log_add_one_sub_smul_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "softmax_point_log_sub_smul_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.softmax_point_log_sub_smul_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "inner_toLp_eq_sum_mul",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.inner_toLp_eq_sum_mul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toDual_toLp_eq_sum_proj",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.toDual_toLp_eq_sum_proj",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_coe_finset_sum",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap09.Text_9_6.0.ereal_coe_finset_sum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeEntropyFunction_eq_coe_sum_mul_log_of_nonneg",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.negativeEntropyFunction_eq_coe_sum_mul_log_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeEntropyToReal_eq_sum_mul_log_of_nonneg",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.negativeEntropyToReal_eq_sum_mul_log_of_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeEntropyToReal_eq_sum_mul_log_of_memDelta\u2082",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.negativeEntropyToReal_eq_sum_mul_log_of_memDelta\u2082",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasDerivAt_negativeEntropyScalar_toReal_of_pos",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.hasDerivAt_negativeEntropyScalar_toReal_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eventually_pos_coords_of_pos",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.eventually_pos_coords_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_entropySum_of_pos",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.hasFDerivAt_entropySum_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradient_negativeEntropyToReal_apply",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.gradient_negativeEntropyToReal_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negativeEntropyBregman_eq_entropyGradientForm",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.negativeEntropyBregman_eq_entropyGradientForm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "entropyGradientForm_eq_klPlusMassDifference",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.entropyGradientForm_eq_klPlusMassDifference",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mirror_descent_update_objective_negative_entropy_eq_entropy_linear_objective",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.mirror_descent_objective_eq_entropy_linear",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_bregman_eq_kullbackLeibler",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.negative_entropy_bregman_eq_kullbackLeibler",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "negative_entropy_bregman_eq_kullbackLeibler_expanded",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.negative_entropy_bregman_eq_kullbackLeibler_expanded",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mirror_descent_step_eq_exponentiated_gradient",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.mirror_descent_step_eq_exponentiated_gradient",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "d6bead27c142f871906841da078dc839a68c6f900003e597302bdd34cd331787",
+  "source_target_sha256": "1a49f998de816b4401c2eca445ef09ea2634440bcbd831b72a0341b798362685"
+}

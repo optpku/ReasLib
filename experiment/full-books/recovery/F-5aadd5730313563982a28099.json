@@ -24,7 +24,7 @@
     {
       "source_name": "qNorm_sq_eq_qInner_self",
       "certificate": "recovered_3",
-      "public_reference": "_root_.qNorm_sq_eq_dotProduct_mulVec_self",
+      "public_reference": "_root_.qNorm_sq_eq_qInner_self",
       "method": "original_type_proof"
     }
   ],
@@ -39,7 +39,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "d3828429b5a97f73be01f7775760f23fa3950bf42a7879adc75c9a83d9b187d8",
-  "source_target_sha256": "79356c98d16f896a5cc92df5204182667505a5fc9570a1fe06d65ea3b8e2c065"
+  "certificate_sha256": "bb974efecb52f4b068286431053424d80c608f9ccd8bb2bf9b566d3f9090f04e",
+  "source_target_sha256": "1d9ec3ce860cc989bac15db7e3222184ea0c667853da6b538b7c232a8c8a8e03"
 }

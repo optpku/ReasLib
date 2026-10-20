@@ -1,0 +1,121 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+  "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+  "units": [
+    {
+      "item_key": "C-0948a644a1792d3c2e71ab76",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+      "chapter": "Chap06",
+      "source_name": "metricProjection_eq_along_projection_ray",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "private lemma metricProjection_eq_along_projection_ray\n    (x : E) (t : ℝ) (ht : 0 ≤ t) :\n    P ((P x : E) + t • (x - P x)) = P x",
+      "natural_language_context": "Helper for Example 6.65: points on the ray leaving `P x` in the direction of `x - P x`\nkeep the same metric projection onto `C`.",
+      "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b95e41466f2af64fca1911b5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+      "chapter": "Chap06",
+      "source_name": "metricProjection_mem_projection_mapping",
+      "kind": "lemma",
+      "line": 92,
+      "original_header": "lemma metricProjection_mem_projection_mapping (x : E) :\n    (P x : E) ∈ P[C] x",
+      "natural_language_context": "Helper for Example 6.65: the canonical metric projection belongs to the set-valued projection\nmapping onto `C`.",
+      "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26dea4ef95fbcf771bf12b02",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+      "chapter": "Chap06",
+      "source_name": "metricProjection_eq_of_norm_eq_norm_sub_metricProjection",
+      "kind": "lemma",
+      "line": 111,
+      "original_header": "lemma metricProjection_eq_of_norm_eq_norm_sub_metricProjection\n    (x c : E) (hc : c ∈ C) (hcmin : ‖x - c‖ = ‖x - P x‖) :\n    c = (P x : E)",
+      "natural_language_context": "Helper for Example 6.65: a point of `C` at the same distance from `x` as the metric\nprojection must coincide with the metric projection.",
+      "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-32a47e9cd36f46869612630f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+      "chapter": "Chap06",
+      "source_name": "two_point_quadratic_eq_completed_square",
+      "kind": "lemma",
+      "line": 136,
+      "original_header": "lemma two_point_quadratic_eq_completed_square\n    (x c y : E) (lam : ℝ) (hlam : 0 ≤ lam) :\n    (lam / 2) * ‖y - c‖ ^ (2 : ℕ) + (1 / 2 : ℝ) * ‖y - x‖ ^ (2 : ℕ) =\n      ((lam + 1) / 2) * ‖y - lineMap x c (lam / (lam + 1))‖ ^ (2 : ℕ) +\n        (lam / (2 * (lam + 1))) * ‖x - c‖ ^ (2 : ℕ)",
+      "natural_language_context": "Helper for Example 6.65: the quadratic objective with centers `x` and `c` completes the square\nat the affine point `lineMap x c (λ / (λ + 1))`.",
+      "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ad2cb73288a0e14f17760335",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_65.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_half_sq_infDist_eq_singleton_metricProjection",
+      "kind": "theorem",
+      "line": 230,
+      "original_header": "theorem prox_half_sq_infDist_eq_singleton_metricProjection\n    (lam : ℝ) (hlam : 0 ≤ lam) (x : E) :\n    prox[fun y ↦ (((lam / 2) * infDist y C ^ 2 : ℝ) : EReal)] x =\n      {lineMap x (P x) (lam / (lam + 1))}",
+      "natural_language_context": "Example 6.65: if `C` is a nonempty complete convex subset of a real inner product space and\n`λ ≥ 0`, then the proximal set of `y ↦ (λ / 2) d_C(y)^2` at `x` is the singleton containing\n`lineMap x (P_C(x)) (λ / (λ + 1))`, equivalently `(λ / (λ + 1)) • P_C(x) + (1 / (λ + 1)) • x`,\nwhere `P_C` denotes the canonical metric projection onto `C`. The textbook closed-subset-of-a-\ncomplete-space formulation is the downstream specialization obtained from `IsClosed.isComplete`.\nThis is the chapter's set-valued rendering of\n`prox_{(λ / 2) d_C^2}(x) = (λ / (λ + 1)) P_C(x) + (1 / (λ + 1)) x`.",
+      "source_sha256": "05bc87652ca235c1801e09de584461ca13bc972727bcf6e9ba3f71fcef4bbb8f",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "Mathlib"
+      ]
+    }
+  ]
+}

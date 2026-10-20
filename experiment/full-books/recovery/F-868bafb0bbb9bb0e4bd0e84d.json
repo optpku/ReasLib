@@ -6,7 +6,7 @@
     {
       "source_name": "pairing",
       "certificate": "recovered_0",
-      "public_reference": "_root_.pairing",
+      "public_reference": "_root_.Function.prod",
       "method": "original_definition_rfl"
     },
     {
@@ -24,19 +24,19 @@
     {
       "source_name": "helperForTheorem_2_4_continuousAt_const_mul",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForTheorem_2_4_continuousAt_const_mul",
+      "public_reference": "_root_.ContinuousAt.const_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_2_4_continuous_const_mul",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForTheorem_2_4_continuous_const_mul",
+      "public_reference": "_root_.Continuous.const_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForTheorem_2_4_continuousAt_div_of_forall_ne_zero",
+      "public_reference": "_root_.ContinuousAt.div",
       "method": "original_type_proof"
     },
     {
@@ -48,7 +48,7 @@
     {
       "source_name": "continuous_abs_comp",
       "certificate": "recovered_7",
-      "public_reference": "_root_.continuous_abs_comp",
+      "public_reference": "_root_.Continuous.abs",
       "method": "original_type_proof"
     },
     {
@@ -72,7 +72,7 @@
     {
       "source_name": "helperForProposition_2_8_continuous_comp",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForProposition_2_8_continuous_comp",
+      "public_reference": "_root_.Continuous.comp\u2082",
       "method": "original_type_proof"
     },
     {
@@ -84,13 +84,13 @@
     {
       "source_name": "helperForProposition_2_9_continuous_pairing",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_2_9_continuous_pairing",
+      "public_reference": "_root_.Continuous.prodMk",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_pairing_euclidean",
       "certificate": "recovered_14",
-      "public_reference": "_root_.continuous_pairing_euclidean",
+      "public_reference": "_root_.Continuous.prodMk",
       "method": "original_type_proof"
     },
     {
@@ -120,25 +120,25 @@
     {
       "source_name": "helperForProposition_2_11_prodSumDist_self",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_self",
+      "public_reference": "_root_.prodSumDist_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_11_prodSumDist_comm",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_comm",
+      "public_reference": "_root_.prodSumDist_comm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_11_prodSumDist_triangle",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForProposition_2_11_prodSumDist_triangle",
+      "public_reference": "_root_.prodSumDist_triangle",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_11_eq_of_prodSumDist_eq_zero",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_2_11_eq_of_prodSumDist_eq_zero",
+      "public_reference": "_root_.eq_of_prodSumDist_eq_zero",
       "method": "original_type_proof"
     },
     {
@@ -156,19 +156,19 @@
     {
       "source_name": "helperForProposition_2_12_tendsto_outer_limsup_inner_nhds",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForProposition_2_12_tendsto_outer_limsup_inner_nhds",
+      "public_reference": "_root_.ContinuousAt.tendsto_limsup_nhds_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_12_tendsto_outer_liminf_inner_nhds",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForProposition_2_12_tendsto_outer_liminf_inner_nhds",
+      "public_reference": "_root_.ContinuousAt.tendsto_liminf_nhds_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_12_tendsto_nhds_forces_value_at_point",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForProposition_2_12_tendsto_nhds_forces_value_at_point",
+      "public_reference": "_root_.eq_of_tendsto_nhds",
       "method": "original_type_proof"
     },
     {
@@ -234,13 +234,13 @@
     {
       "source_name": "helperForProposition_2_14_section_left_zero",
       "certificate": "recovered_38",
-      "public_reference": "_root_.helperForProposition_2_14_section_left_zero",
+      "public_reference": "_root_.separateContinuityExample_section_left_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_14_section_right_zero",
       "certificate": "recovered_39",
-      "public_reference": "_root_.helperForProposition_2_14_section_right_zero",
+      "public_reference": "_root_.separateContinuityExample_section_right_zero",
       "method": "original_type_proof"
     },
     {
@@ -250,12 +250,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "d4f0c90812737c4a1efb10ade76859de59174ac06c3eb00dd7135320f4b1703f",
-  "source_target_sha256": "ff1623e0922db95d78492401f79191f60100ca8488ad99cf4c586f96aca72a12",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "6007929b2c6bda262274ae47576a1d38be3436a11a8251707dfafd8424bcc3ee",
+  "source_target_sha256": "8714f5c92f8c1b7ddd2fdb6b2f0e79e6988b068ea34999a204c5418774bcb221"
 }

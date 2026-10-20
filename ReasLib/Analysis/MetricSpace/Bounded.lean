@@ -1,0 +1,25 @@
+module
+
+public import Mathlib.Topology.MetricSpace.Bounded
+
+@[expose] public section
+
+/-- A set in a pseudometric space is bounded exactly when it is empty or contained in
+an open ball of nonnegative radius. -/
+theorem Metric.empty_or_subset_ball_iff_isBounded {X : Type*} [PseudoMetricSpace X]
+    (s : Set X) :
+    (s = ∅ ∨ ∃ x : X, ∃ r : ℝ, 0 ≤ r ∧ s ⊆ Metric.ball x r) ↔
+      Bornology.IsBounded s := by
+  constructor
+  · rintro (hs | ⟨x, r, _, hsub⟩)
+    · subst hs
+      exact Bornology.isBounded_empty
+    · exact Metric.isBounded_ball.subset hsub
+  · intro h
+    by_cases hs : s = ∅
+    · exact Or.inl hs
+    · obtain ⟨x, _⟩ := Set.nonempty_iff_ne_empty.2 hs
+      obtain ⟨r, hrpos, hsub⟩ := h.subset_ball_lt 0 x
+      exact Or.inr ⟨x, r, hrpos.le, hsub⟩
+
+end

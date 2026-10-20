@@ -1,5 +1,4 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_1
@@ -1248,8 +1247,14 @@ private theorem splitGraphFenchelDualObjective_onGraphDual
         (graphDual A y) =
       dual_based_proximal_gradient_lagrange_dual_objective f g A y := by
   -- Combine the split-objective conjugate bridge with the graph-support rewrite.
+  have hsupport :
+      SupportFunction.support_function (Set.univ.graphOn A) =
+        extendedIndicator (Set.range (graphDual A)) := by
+    change support_function (Set.univ.graphOn A) =
+      extendedIndicator (Set.range (graphDual A))
+    exact supportFunction_graphOn_eqIndicator_graphDualRange A
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function,
-    supportFunction_graphOn_eqIndicator_graphDualRange A,
+    hsupport,
     negConjugate_splitObjective_graphDual_eqDualObjective f g A h_problem]
   have hneg_mem : -graphDual A y ∈ Set.range (graphDual A) := by
     refine ⟨-y, ?_⟩
@@ -1269,8 +1274,14 @@ private theorem splitGraphFenchelDualObjective_eqBot_of_notMemGraphDualRange
   have hneg : -ψ ∉ Set.range (graphDual A) := by
     intro hmem
     exact hψ ((neg_mem_graphDualRange_iff A ψ).mp hmem)
+  have hsupport :
+      SupportFunction.support_function (Set.univ.graphOn A) =
+        extendedIndicator (Set.range (graphDual A)) := by
+    change support_function (Set.univ.graphOn A) =
+      extendedIndicator (Set.range (graphDual A))
+    exact supportFunction_graphOn_eqIndicator_graphDualRange A
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function,
-    supportFunction_graphOn_eqIndicator_graphDualRange A]
+    hsupport]
   simp [extendedIndicator, hneg]
 
 /-- Helper for Theorem 12.2: the unrestricted Fenchel dual value of the split graph formulation
@@ -1617,7 +1628,7 @@ theorem dual_based_proximal_gradient_problem_strong_duality
 
 /-- Theorem 12.2 (2): under Assumption 12.1, the textbook dual objective
 `y ↦ -f*(Aᵀ y) - g*(-y)` on `V` attains its maximum. -/
-theorem exists_isGreatest_dual_based_proximal_gradient_lagrange_dual_objective_primal
+theorem DualBasedProximalGradient.exists_isGreatest_dual
     (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V) (σ : PosReal)
     (h_problem : IsDualBasedProximalGradientProblem f g A σ) :
     ∃ y : V,

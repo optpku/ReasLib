@@ -1,6 +1,16 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_7
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_2
+import ReasLib.Analysis.Convex.EffectiveDomainInterior
+import ReasLib.Analysis.Convex.Separation
+import ReasLib.Analysis.Convex.SubdifferentialExistence
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -14,7 +24,7 @@ namespace Recovery_F_bad0f4fdb2d7675b9f773b60
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 universe u
 
@@ -22,14 +32,14 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/- Theorem 3.6 is a `source-facing` existence statement in the chapter convex-analysis API.
-Its owner notions are already provided earlier in the project by `effective_domain`,
-`is_convex_function`, `subdifferential`, `subdifferential_domain`, and `intrinsicInterior ℝ`, so
-this file reuses those declarations directly rather than restating local copies. The relative-
-interior hypothesis already forces `effective_domain f` to be nonempty, and for a convex
-extended-real-valued function any occurrence of `⊥` is either absent on the effective domain or
-makes every dual vector a subgradient there. Thus the theorem needs only the owner convexity and
-relative-interior hypotheses. -/
+                                                                                           
+                                                                                    
+                                                                                                
+                                                                                              
+                                                                                        
+                                                                                               
+                                                                                                
+                                
 recall effective_domain
 recall is_convex_function
 recall subdifferential
@@ -37,14 +47,14 @@ recall subdifferential_domain
 recall mem_subdifferential_domain
 recall intrinsicInterior
 
--- Proof sketch: translate the textbook relative-interior hypothesis on `effective_domain f` into
--- the finite-dimensional supporting-hyperplane setup for the epigraph of `f`. A supporting
--- functional at `(x, f x)` has positive vertical coefficient, and normalizing it yields a linear
--- functional satisfying the subgradient inequality at `x`. If `f` takes the value `⊥` somewhere
--- on the effective domain, convexity forces the same at every relative-interior point, and then
--- the subgradient inequality is automatic for every dual vector.
-/-  Helper for Theorem 3.6: if `f x = ⊥`, then the zero functional is already a subgradient at
-`x`. -/
+                                                                                                 
+                                                                                           
+                                                                                                 
+                                                                                                
+                                                                                                
+                                                                 
+                                                                                              
+       
 
 lemma recovered_0
     (f : E → EReal) (x : E) (hx : x ∈ effective_domain f) (hfx : f x = ⊥) :
@@ -53,6 +63,7 @@ lemma recovered_0
   | exact _root_.zero_mem_subdifferential_of_eq_bot
   | exact _root_.zero_mem_subdifferential_of_eq_bot (f := f) (x := x) (hx := hx) (hfx := hfx)
   | solve | apply _root_.zero_mem_subdifferential_of_eq_bot <;> assumption
+  | solve | symm; apply _root_.zero_mem_subdifferential_of_eq_bot <;> assumption
 
 #print axioms recovered_0
 
@@ -65,6 +76,7 @@ lemma recovered_1
   | exact _root_.translatedEffectiveDomainZero_mem_interior
   | exact _root_.translatedEffectiveDomainZero_mem_interior (f := f) (x := x) (hx := hx)
   | solve | apply _root_.translatedEffectiveDomainZero_mem_interior <;> assumption
+  | solve | symm; apply _root_.translatedEffectiveDomainZero_mem_interior <;> assumption
 
 #print axioms recovered_1
 
@@ -76,6 +88,7 @@ lemma recovered_2
   | exact _root_.neBot_on_effectiveDomain_of_neBot_at_relativeInterior
   | exact _root_.neBot_on_effectiveDomain_of_neBot_at_relativeInterior (f := f) (x := x) (hconv := hconv) (hx := hx) (hfx := hfx)
   | solve | apply _root_.neBot_on_effectiveDomain_of_neBot_at_relativeInterior <;> assumption
+  | solve | symm; apply _root_.neBot_on_effectiveDomain_of_neBot_at_relativeInterior <;> assumption
 
 #print axioms recovered_2
 
@@ -88,6 +101,7 @@ lemma recovered_3
   | exact _root_.supportAtGraphPoint_of_convexEpigraph
   | exact _root_.supportAtGraphPoint_of_convexEpigraph (P := P) (domP := domP) (φ := φ) (hφ := hφ) (hzero_dom := hzero_dom)
   | solve | apply _root_.supportAtGraphPoint_of_convexEpigraph <;> assumption
+  | solve | symm; apply _root_.supportAtGraphPoint_of_convexEpigraph <;> assumption
 
 #print axioms recovered_3
 
@@ -101,6 +115,7 @@ lemma recovered_4
   | exact _root_.verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph
   | exact _root_.verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph (P := P) (domP := domP) (φ := φ) (L := L) (hzero_int := hzero_int) (hLne := hLne) (hLsup := hLsup)
   | solve | apply _root_.verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph <;> assumption
+  | solve | symm; apply _root_.verticalCoefficient_strictlyNegative_of_supportOnConvexEpigraph <;> assumption
 
 #print axioms recovered_4
 
@@ -112,6 +127,7 @@ theorem recovered_5
   | exact _root_.subdifferential_nonempty_at_relativeInterior_point
   | exact _root_.subdifferential_nonempty_at_relativeInterior_point (f := f) (x := x) (hconv := hconv) (hx := hx)
   | solve | apply _root_.subdifferential_nonempty_at_relativeInterior_point <;> assumption
+  | solve | symm; apply _root_.subdifferential_nonempty_at_relativeInterior_point <;> assumption
 
 #print axioms recovered_5
 
@@ -123,6 +139,7 @@ theorem recovered_6
   | exact _root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain
   | exact _root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain (f := f) (x := x) (hconv := hconv) (hx := hx)
   | solve | apply _root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain <;> assumption
+  | solve | symm; apply _root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain <;> assumption
 
 #print axioms recovered_6
 end

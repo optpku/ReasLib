@@ -6,13 +6,13 @@
     {
       "source_name": "network_utility_objective",
       "certificate": "recovered_0",
-      "public_reference": "_root_.network_utility_objective",
+      "public_reference": "_root_.finite_sum_objective",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "network_utility_objective_apply",
       "certificate": "recovered_1",
-      "public_reference": "_root_.network_utility_objective_apply",
+      "public_reference": "_root_.finite_sum_objective_apply",
       "method": "original_type_proof"
     },
     {
@@ -51,7 +51,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "34a77007a736db9750e95b687607c5b7c9736ecccdc47d3f58ae11b620404db0",
-  "source_target_sha256": "11312143b51532afd72dd9a69fc7be720aa79a889af611626fd9e2c078d049c8"
+  "certificate_sha256": "610184bb35640203092c779c80fd9d037c8cb6747ae47211bd4dfece3d605e20",
+  "source_target_sha256": "6eafb810829220bca751d82660545d7d2793c92d7729664a3e151128825240d2"
 }

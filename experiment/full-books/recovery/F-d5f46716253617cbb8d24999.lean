@@ -1,6 +1,16 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9
+import ReasLib.Analysis.Calculus.DirectionalDerivative
+import ReasLib.Analysis.Convex.EffectiveDomain
+import ReasLib.Analysis.Convex.FiniteDomain
+import ReasLib.Analysis.Convex.SubdifferentialAffine
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -51,6 +61,7 @@ theorem recovered_0
   | exact _root_.subdifferential_precompose_affineMap_subset
   | exact _root_.subdifferential_precompose_affineMap_subset (f := f) (φ := φ) (x := x)
   | solve | apply _root_.subdifferential_precompose_affineMap_subset <;> assumption
+  | solve | symm; apply _root_.subdifferential_precompose_affineMap_subset <;> assumption
 
 #print axioms recovered_0
 end
@@ -73,6 +84,7 @@ omit [FiniteDimensional ℝ V] in
   | exact _root_.finite_domain_precompose_affineMap_eq_preimage
   | exact _root_.finite_domain_precompose_affineMap_eq_preimage (f := f) (φ := φ)
   | solve | apply _root_.finite_domain_precompose_affineMap_eq_preimage <;> assumption
+  | solve | symm; apply _root_.finite_domain_precompose_affineMap_eq_preimage <;> assumption
 
 #print axioms recovered_1
 
@@ -84,6 +96,7 @@ lemma recovered_2
   | exact _root_.mem_interior_finiteDomain_precompose_affineMap
   | exact _root_.mem_interior_finiteDomain_precompose_affineMap (f := f) (φ := φ) (x := x) (hφx := hφx)
   | solve | apply _root_.mem_interior_finiteDomain_precompose_affineMap <;> assumption
+  | solve | symm; apply _root_.mem_interior_finiteDomain_precompose_affineMap <;> assumption
 
 #print axioms recovered_2
 end
@@ -107,6 +120,7 @@ lemma recovered_3
   | exact _root_.directional_derivative_precompose_affineMap
   | exact _root_.directional_derivative_precompose_affineMap (f := f) (φ := φ) (x := x) (d := d)
   | solve | apply _root_.directional_derivative_precompose_affineMap <;> assumption
+  | solve | symm; apply _root_.directional_derivative_precompose_affineMap <;> assumption
 
 #print axioms recovered_3
 end
@@ -133,6 +147,7 @@ lemma recovered_4
   | exact _root_.subgradient_precompose_affineMap_mem_dualAnnihilator
   | exact _root_.subgradient_precompose_affineMap_mem_dualAnnihilator (f := f) (φ := φ) (x := x) (hconvex := hconvex) (hφx := hφx) (g := g) (hg := hg)
   | solve | apply _root_.subgradient_precompose_affineMap_mem_dualAnnihilator <;> assumption
+  | solve | symm; apply _root_.subgradient_precompose_affineMap_mem_dualAnnihilator <;> assumption
 
 #print axioms recovered_4
 end
@@ -160,6 +175,7 @@ lemma recovered_5
   | exact _root_.subgradient_precompose_affineMap_le_targetDirectionalDerivative
   | exact _root_.subgradient_precompose_affineMap_le_targetDirectionalDerivative (f := f) (φ := φ) (x := x) (hconvex := hconvex) (hφx := hφx) (g := g) (hg := hg) (v := v)
   | solve | apply _root_.subgradient_precompose_affineMap_le_targetDirectionalDerivative <;> assumption
+  | solve | symm; apply _root_.subgradient_precompose_affineMap_le_targetDirectionalDerivative <;> assumption
 
 #print axioms recovered_5
 omit [FiniteDimensional ℝ E] in
@@ -180,6 +196,7 @@ theorem recovered_6
   | exact _root_.subdifferential_precompose_affineMap_eq
   | exact _root_.subdifferential_precompose_affineMap_eq (f := f) (φ := φ) (x := x) (hconvex := hconvex) (hφx := hφx)
   | solve | apply _root_.subdifferential_precompose_affineMap_eq <;> assumption
+  | solve | symm; apply _root_.subdifferential_precompose_affineMap_eq <;> assumption
 
 #print axioms recovered_6
 end

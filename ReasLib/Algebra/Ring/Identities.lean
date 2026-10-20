@@ -1,0 +1,15 @@
+module
+
+public import Mathlib.Algebra.Ring.Identities
+
+@[expose] public section
+
+/-- For two weights with sum one, the weighted square defect equals the product of the weights times the squared difference. -/
+lemma weighted_square_defect_eq
+    {R : Type*} [CommRing R] {a b u v : R} (hab : a + b = 1) :
+    a * u ^ (2 : ℕ) + b * v ^ (2 : ℕ) - (a * u + b * v) ^ (2 : ℕ) =
+      a * b * (u - v) ^ (2 : ℕ) := by
+  have hb' : b = 1 - a := by
+    exact (eq_sub_iff_add_eq).2 (by simpa [add_comm] using hab)
+  rw [hb']
+  ring

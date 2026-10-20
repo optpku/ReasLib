@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7
+import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
+import ReasLib.Analysis.InnerProductSpace.UnitBall
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -16,7 +18,7 @@ elab "recoveryPrivate% " key:str : term => do
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 noncomputable section
 
@@ -26,18 +28,23 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-  Helper for Proposition 5.7: the radial map underlying the derivative of
-`x ↦ √(1 + ‖x‖²)`. -/
+                                                                           
+                     
 
 private def recovered_0 (x : E) : E :=
   (Real.sqrt (1 + ‖x‖ ^ (2 : ℕ)))⁻¹ • x
 
-/-  Helper for Proposition 5.7: the Fréchet derivative of `x ↦ √(1 + ‖x‖²)` is the inner-product
-functional associated to `radialUnitBallMap x`. -/
+                                                                                                
+                                                  
 
-example : @recovered_0 = @(recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap") := rfl
+theorem recovered_owner_equation_0 (x : E) : recovered_0 (x := x) = ((_root_.OpenPartialHomeomorph.univUnitBall : E → E) x) := by rfl
+#print axioms recovered_owner_equation_0
 #print axioms recovered_0
-abbrev radialUnitBallMap := @recovered_0
+private abbrev radialUnitBallMap (x : E) : E :=
+  (Real.sqrt (1 + ‖x‖ ^ (2 : ℕ)))⁻¹ • x
+
+                                                                                                
+                                                  
 
 private lemma recovered_1 (x : E) :
     HasFDerivAt
@@ -45,39 +52,47 @@ private lemma recovered_1 (x : E) :
       ((innerSL ℝ) (radialUnitBallMap x))
       x := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasFDerivAt_sqrtOneAddSqNorm")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasFDerivAt_sqrtOneAddSqNorm") (x := x)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasFDerivAt_sqrtOneAddSqNorm") <;> assumption
+  | exact _root_.hasFDerivAt_sqrtOneAddSqNorm
+  | exact _root_.hasFDerivAt_sqrtOneAddSqNorm (x := x)
+  | solve | apply _root_.hasFDerivAt_sqrtOneAddSqNorm <;> assumption
+  | solve | symm; apply _root_.hasFDerivAt_sqrtOneAddSqNorm <;> assumption
 
 #print axioms recovered_1
+alias «hasFDerivAt_sqrtOneAddSqNorm» := recovered_1
 
 private lemma recovered_2 (x : E) :
     fderiv ℝ (fun y : E ↦ Real.sqrt (1 + ‖y‖ ^ (2 : ℕ))) x = (innerSL ℝ) (radialUnitBallMap x) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.fderiv_sqrtOneAddSqNorm_eq")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.fderiv_sqrtOneAddSqNorm_eq") (x := x)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.fderiv_sqrtOneAddSqNorm_eq") <;> assumption
+  | exact _root_.fderiv_sqrtOneAddSqNorm_eq
+  | exact _root_.fderiv_sqrtOneAddSqNorm_eq (x := x)
+  | solve | apply _root_.fderiv_sqrtOneAddSqNorm_eq <;> assumption
+  | solve | symm; apply _root_.fderiv_sqrtOneAddSqNorm_eq <;> assumption
 
 #print axioms recovered_2
+alias «fderiv_sqrtOneAddSqNorm_eq» := recovered_2
 
 private lemma recovered_3 (x d : E) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ x + s • d) d t := by
-  first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_affineLine")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_affineLine") (x := x) (d := d) (t := t)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_affineLine") <;> assumption
+  -- Differentiate the identity and then scale by the fixed direction `d`.
+  simpa [one_smul] using ((hasDerivAt_id' t).smul_const d).const_add x
+
+/-  Helper for Proposition 5.7: normalize the inverse-square-root line coefficient into the cubic
+inverse form used by the radial derivative estimate. -/
 
 #print axioms recovered_3
+alias «hasDerivAt_affineLine» := recovered_3
 
 private lemma recovered_4 (z d : E) :
     -(inner ℝ (radialUnitBallMap z) d) / Real.sqrt (1 + ‖z‖ ^ (2 : ℕ)) ^ (2 : ℕ) =
       -(((Real.sqrt (1 + ‖z‖ ^ (2 : ℕ)) ^ (3 : ℕ))⁻¹ : ℝ) * inner ℝ z d) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialLineInvCoeff_eq")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialLineInvCoeff_eq") (z := z) (d := d)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialLineInvCoeff_eq") <;> assumption
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.InnerProductSpace.UnitBall.0.radialLineInvCoeff_eq")
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.InnerProductSpace.UnitBall.0.radialLineInvCoeff_eq") (z := z) (d := d)
+  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.InnerProductSpace.UnitBall.0.radialLineInvCoeff_eq") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.InnerProductSpace.UnitBall.0.radialLineInvCoeff_eq") <;> assumption
 
 #print axioms recovered_4
+alias «radialLineInvCoeff_eq» := recovered_4
 
 private lemma recovered_5 (x d : E) (t : ℝ) :
     HasDerivAt
@@ -86,11 +101,13 @@ private lemma recovered_5 (x d : E) (t : ℝ) :
         inner ℝ (x + t • d) d))
       t := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_invSqrtOneAddSqNormAlongLine")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_invSqrtOneAddSqNormAlongLine") (x := x) (d := d) (t := t)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_invSqrtOneAddSqNormAlongLine") <;> assumption
+  | exact _root_.hasDerivAt_invSqrtOneAddSqNormAlongLine
+  | exact _root_.hasDerivAt_invSqrtOneAddSqNormAlongLine (x := x) (d := d) (t := t)
+  | solve | apply _root_.hasDerivAt_invSqrtOneAddSqNormAlongLine <;> assumption
+  | solve | symm; apply _root_.hasDerivAt_invSqrtOneAddSqNormAlongLine <;> assumption
 
 #print axioms recovered_5
+alias «hasDerivAt_invSqrtOneAddSqNormAlongLine» := recovered_5
 
 private lemma recovered_6 (x d : E) (t : ℝ) :
     HasDerivAt
@@ -100,30 +117,36 @@ private lemma recovered_6 (x d : E) (t : ℝ) :
           inner ℝ (x + t • d) d) • (x + t • d))
       t := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_radialUnitBallMapAlongLine")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_radialUnitBallMapAlongLine") (x := x) (d := d) (t := t)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_radialUnitBallMapAlongLine") <;> assumption
+  | exact _root_.OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine
+  | exact _root_.OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine (x := x) (d := d) (t := t)
+  | solve | apply _root_.OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine <;> assumption
+  | solve | symm; apply _root_.OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine <;> assumption
 
 #print axioms recovered_6
+alias «hasDerivAt_radialUnitBallMapAlongLine» := recovered_6
 
 private lemma recovered_7 (x d : E) (t : ℝ) :
     ‖(((Real.sqrt (1 + ‖x + t • d‖ ^ (2 : ℕ)))⁻¹ : ℝ) • d -
         ((((Real.sqrt (1 + ‖x + t • d‖ ^ (2 : ℕ)))⁻¹) ^ (3 : ℕ) : ℝ) *
           inner ℝ (x + t • d) d) • (x + t • d))‖ ≤ ‖d‖ := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.norm_deriv_radialUnitBallMapAlongLine_le")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.norm_deriv_radialUnitBallMapAlongLine_le") (x := x) (d := d) (t := t)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.norm_deriv_radialUnitBallMapAlongLine_le") <;> assumption
+  | exact _root_.OpenPartialHomeomorph.norm_deriv_univUnitBallAlongLine_le
+  | exact _root_.OpenPartialHomeomorph.norm_deriv_univUnitBallAlongLine_le (x := x) (d := d) (t := t)
+  | solve | apply _root_.OpenPartialHomeomorph.norm_deriv_univUnitBallAlongLine_le <;> assumption
+  | solve | symm; apply _root_.OpenPartialHomeomorph.norm_deriv_univUnitBallAlongLine_le <;> assumption
 
 #print axioms recovered_7
+alias «norm_deriv_radialUnitBallMapAlongLine_le» := recovered_7
 
 private lemma recovered_8 :
     LipschitzOnWith (1 : NNReal) (fun x : E ↦ radialUnitBallMap x) Set.univ := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap_lipschitzOnWith")
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap_lipschitzOnWith") <;> assumption
+  | exact _root_.OpenPartialHomeomorph.lipschitzOnWith_univUnitBall
+  | solve | apply _root_.OpenPartialHomeomorph.lipschitzOnWith_univUnitBall <;> assumption
+  | solve | symm; apply _root_.OpenPartialHomeomorph.lipschitzOnWith_univUnitBall <;> assumption
 
 #print axioms recovered_8
+alias «radialUnitBallMap_lipschitzOnWith» := recovered_8
 
 theorem recovered_9 :
     is_l_smooth_on
@@ -133,8 +156,10 @@ theorem recovered_9 :
   first
   | exact _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace
   | solve | apply _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace <;> assumption
+  | solve | symm; apply _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace <;> assumption
 
 #print axioms recovered_9
+alias «sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace» := recovered_9
 end
 
 section
@@ -143,20 +168,20 @@ variable {n : ℕ}
 
 local notation "E" => EuclideanSpace ℝ (Fin n)
 
-/-
-Proposition 5.7 is `source-facing`: it records the textbook smoothness estimate for the radial
-function `x ↦ √(1 + ‖x‖²)` on Euclidean `ℝ^n`. Domain sampling in the Chapter 5 neighborhood
-points to `is_l_smooth_on` as the owner abstraction for the conclusion, so this file keeps the
-chapter's concrete Euclidean model on the public labeled surface.
--/
+  
+                                                                                              
+                                                                                            
+                                                                                              
+                                                                 
+  
 
--- Proof sketch: `φ` is `C²` because `contDiff_norm_sq` and `ContDiffAt.sqrt` give smoothness for
--- the everywhere-positive scalar profile `x ↦ 1 + ‖x‖²`. Apply the owner-level Hessian criterion
--- from Theorem 5.12 after specializing to the Euclidean case. The remaining pointwise estimate is
--- the explicit Hessian computation
--- `D²φ(x) = (1 + ‖x‖²)^(-1/2) I - (1 + ‖x‖²)^(-3/2) (x ⊗ x)`, whose operator norm is at most `1`.
-/-  Euclidean specialization of Proposition 5.7: the function `x ↦ √(1 + ‖x‖²)` on Euclidean
-`ℝ^n` is globally `1`-smooth with respect to the `l₂` norm. -/
+                                                                                                 
+                                                                                                 
+                                                                                                  
+                                   
+                                                                                                  
+                                                                                            
+                                                              
 
 theorem recovered_10 :
     is_l_smooth_on
@@ -164,10 +189,12 @@ theorem recovered_10 :
       Set.univ
       1 := by
   first
-  | exact _root_.sqrt_one_add_sq_norm_is_l_smooth
-  | solve | apply _root_.sqrt_one_add_sq_norm_is_l_smooth <;> assumption
+  | exact _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace
+  | solve | apply _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace <;> assumption
+  | solve | symm; apply _root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace <;> assumption
 
 #print axioms recovered_10
+alias «sqrt_one_add_sq_norm_is_l_smooth» := recovered_10
 end
 
 

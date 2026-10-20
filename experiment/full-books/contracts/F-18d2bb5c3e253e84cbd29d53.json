@@ -1,0 +1,202 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+  "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+  "units": [
+    {
+      "item_key": "C-9971f26ff00560a4c13604c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "positiveStepsizePrefixSum_pos",
+      "kind": "lemma",
+      "line": 29,
+      "original_header": "private lemma positiveStepsizePrefixSum_pos\n    (h_stepsize_pos : \u2200 n, 0 < t n) (N : \u2115) :\n    0 < Finset.sum (Finset.range (N + 1)) (fun n \u21a6 t n)",
+      "natural_language_context": "Helper for Lemma 9.14: every positive-stepsize prefix sum `\u2211_{n=0}^N t n` is strictly\npositive.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "positiveStepsizePrefixSum_pos"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-1dc9aae7526819e2eff35400",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "toDualMap_mem_subdifferential_of_mem_euclideanSubdifferentialAt_toReal",
+      "kind": "lemma",
+      "line": 44,
+      "original_header": "private lemma toDualMap_mem_subdifferential_of_mem_euclideanSubdifferentialAt_toReal\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    {y v : E} (hy : y \u2208 effective_domain f)\n    (hv : v \u2208 euclideanSubdifferentialAt (fun z \u21a6 (f z).toReal) y) :\n    (toDualMap \u211d E v : Module.Dual \u211d E) \u2208 subdifferential f y",
+      "natural_language_context": "Helper for Lemma 9.14: a Euclidean subgradient of the real-valued lift `y \u21a6 (f y).toReal`\ninduces a strong-dual subgradient of the original extended-real-valued objective `f`.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-ded2be051c50e58547dc3d9a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirrorDescentSelectedSubgradient_norm_le",
+      "kind": "lemma",
+      "line": 70,
+      "original_header": "private lemma mirrorDescentSelectedSubgradient_norm_le\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    (n : \u2115) :\n    \u2016g n\u2016 \u2264 h_bound.L_f",
+      "natural_language_context": "Helper for Lemma 9.14: every selected mirror-descent subgradient has norm at most\n`h_bound.L_f`.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-cf50dc4c7f855d9db32dc0ba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirrorDescentBregmanDifference_sum_range",
+      "kind": "lemma",
+      "line": 89,
+      "original_header": "private lemma mirrorDescentBregmanDifference_sum_range\n    (xStar : E) (N : \u2115) :\n    Finset.sum (Finset.range (N + 1))\n      (fun n \u21a6 B[\u03c9] xStar (x n) - B[\u03c9] xStar (x (n + 1))) =\n        B[\u03c9] xStar (x 0) - B[\u03c9] xStar (x (N + 1))",
+      "natural_language_context": "Helper for Lemma 9.14: the Bregman-difference prefix\n`\u2211_{n=0}^N (B_\u03c9(xStar, x^n) - B_\u03c9(xStar, x^(n+1)))` telescopes to its endpoint difference.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-636f634cc5bd96f2840a5674",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirrorDescentWeightedObjectiveGapSumLeWithNormCorrection",
+      "kind": "lemma",
+      "line": 112,
+      "original_header": "private lemma mirrorDescentWeightedObjectiveGapSumLeWithNormCorrection\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 C \u03c3)\n    (h\u03c9_diff : \u2200 z \u2208 subdifferential_domain \u03c9,\n      DifferentiableAt \u211d (fun w \u21a6 (\u03c9 w).toReal) z)\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    {xStar : E} (hxStar : xStar \u2208 XStar)\n    (N : \u2115) :\n    Finset.sum (Finset.range (N + 1)) (fun n \u21a6 t n * ((f (x n)).toReal - fOpt)) \u2264\n      B[\u03c9] xStar (x 0) +\n        (1 / (2 * \u03c3)) *\n          Finset.sum (Finset.range (N + 1))\n            (fun n \u21a6 (t n) ^ (2 : \u2115) * \u2016g n\u2016 ^ (2 : \u2115))",
+      "natural_language_context": "Helper for Lemma 9.14: summing Lemma 9.13 over `0, \u2026, N` yields the weighted mirror-descent\ngap bound with the exact correction term involving the selected subgradients.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-f42d4c5ed126413e09e57a3d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirrorDescentNormCorrection_le_uniformBound",
+      "kind": "lemma",
+      "line": 184,
+      "original_header": "private lemma mirrorDescentNormCorrection_le_uniformBound\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 C \u03c3)\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    (N : \u2115) :\n    (1 / (2 * \u03c3)) *\n        Finset.sum (Finset.range (N + 1))\n          (fun n \u21a6 (t n) ^ (2 : \u2115) * \u2016g n\u2016 ^ (2 : \u2115)) \u2264\n      (h_bound.L_f ^ (2 : \u2115) / (2 * \u03c3)) *\n        Finset.sum (Finset.range (N + 1)) (fun n \u21a6 (t n) ^ (2 : \u2115))",
+      "natural_language_context": "Helper for Lemma 9.14: the exact norm-correction term from the summed mirror-descent\ninequality is dominated by the uniform `L_f` bound from `SubgradientNormBoundOn`.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-2cd7df12f936d12f3ee982dd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "bestAchievedGap_mul_prefixSum_le",
+      "kind": "lemma",
+      "line": 243,
+      "original_header": "private lemma bestAchievedGap_mul_prefixSum_le\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    (N : \u2115) :\n    (Finset.sum (Finset.range (N + 1)) (fun n \u21a6 t n)) *\n        (best_achieved_function_value (fun y \u21a6 (f y).toReal) x N - fOpt) \u2264\n      Finset.sum (Finset.range (N + 1)) (fun n \u21a6 t n * ((f (x n)).toReal - fOpt))",
+      "natural_language_context": "Helper for Lemma 9.14: the running-best gap is bounded by the weighted sum of the prefix\nobjective gaps because `best_achieved_function_value` is the minimum over the prefix.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-908bff5d8dbd5048f614c689",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirror_descent_weighted_objective_gap_sum_le",
+      "kind": "theorem",
+      "line": 275,
+      "original_header": "theorem mirror_descent_weighted_objective_gap_sum_le\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 C \u03c3)\n    (h\u03c9_diff : \u2200 z \u2208 subdifferential_domain \u03c9,\n      DifferentiableAt \u211d (fun w \u21a6 (\u03c9 w).toReal) z)\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    {xStar : E} (hxStar : xStar \u2208 XStar)\n    (N : \u2115) :\n    Finset.sum (Finset.range (N + 1)) (fun k \u21a6 t k * ((f (x k)).toReal - fOpt)) \u2264\n      B[\u03c9] xStar (x 0) +\n        (h_bound.L_f ^ (2 : \u2115) / (2 * \u03c3)) *\n          Finset.sum (Finset.range (N + 1)) (fun k \u21a6 (t k) ^ (2 : \u2115))",
+      "natural_language_context": "Companion to Lemma 9.14: summing the one-step mirror-descent inequality from Lemma 9.13 and\nusing the Chapter 8 uniform subgradient bound yields the weighted prefix estimate\n`\u2211_{k=0}^N t_k (f(x^k).toReal - f_opt) \u2264 B_\u03c9(xStar, x\u2070) + (L_f^2 / (2\u03c3)) \u2211_{k=0}^N t_k^2`\nfor every optimal point `xStar \u2208 XStar`.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    },
+    {
+      "item_key": "C-56154eb3a516a9f343d8eab8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "chapter": "Chap09",
+      "source_name": "mirror_descent_best_value_gap_le",
+      "kind": "theorem",
+      "line": 315,
+      "original_header": "theorem mirror_descent_best_value_gap_le\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt)\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 C \u03c3)\n    (h\u03c9_diff : \u2200 z \u2208 subdifferential_domain \u03c9,\n      DifferentiableAt \u211d (fun w \u21a6 (\u03c9 w).toReal) z)\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_traj :\n      is_mirror_descent_trajectory (fun y \u21a6 (f y).toReal) (fun y \u21a6 (\u03c9 y).toReal) C x g t)\n    {xStar : E} (hxStar : xStar \u2208 XStar)\n    (N : \u2115) :\n    best_achieved_function_value (fun y \u21a6 (f y).toReal) x N - fOpt \u2264\n      (B[\u03c9] xStar (x 0) +\n          (h_bound.L_f ^ (2 : \u2115) / (2 * \u03c3)) *\n            Finset.sum (Finset.range (N + 1)) (fun k \u21a6 (t k) ^ (2 : \u2115))) /\n        Finset.sum (Finset.range (N + 1)) (fun k \u21a6 t k)",
+      "natural_language_context": "Lemma 9.14: under Definition 9.1 for the constrained problem `min {f(x) : x \u2208 C}` and\nDefinition 9.2 for the mirror potential `\u03c9`, if every subgradient of `f` on `C` has norm at most\n`L_f = h_bound.L_f`, then for every optimal point `xStar \u2208 XStar`, every mirror-descent\ntrajectory `x` with positive stepsizes `t`, and every `N`, the running-best objective gap\nsatisfies\n`f_best^N - f_opt \u2264 (B_\u03c9(xStar, x\u2070) + (h_bound.L_f^2 / (2\u03c3)) * \u2211_{k=0}^N t_k^2) / \u2211_{k=0}^N t_k`.",
+      "source_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Lemma_9_13"
+      ]
+    }
+  ]
+}

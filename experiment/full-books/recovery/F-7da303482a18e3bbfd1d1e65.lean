@@ -1,6 +1,15 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3
+import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_42
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_9
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6
+import ReasLib.Analysis.Convex.Subdifferential
+import ReasLib.Analysis.Convex.SubdifferentialBounded
+import ReasLib.Analysis.Convex.SubdifferentialExistence
+import ReasLib.Analysis.MetricSpace.Lipschitz
+import ReasLib.Analysis.Normed.Dual
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -48,6 +57,7 @@ lemma recovered_0 (g : StrongDual ℝ E) :
   | exact _root_.dualNorm_coeStrongDual_eq_norm
   | exact _root_.dualNorm_coeStrongDual_eq_norm (g := g)
   | solve | apply _root_.dualNorm_coeStrongDual_eq_norm <;> assumption
+  | solve | symm; apply _root_.dualNorm_coeStrongDual_eq_norm <;> assumption
 
 #print axioms recovered_0
 omit [FiniteDimensional ℝ E] in
@@ -63,6 +73,7 @@ lemma recovered_1
   | exact _root_.subgradient_eval_le_toReal_sub
   | exact _root_.subgradient_eval_le_toReal_sub (f := f) (x := x) (y := y) (h_ne_bot := h_ne_bot) (hx := hx) (hy := hy) (g := g) (hg := hg)
   | solve | apply _root_.subgradient_eval_le_toReal_sub <;> assumption
+  | solve | symm; apply _root_.subgradient_eval_le_toReal_sub <;> assumption
 
 #print axioms recovered_1
 omit [NormedSpace ℝ E] [FiniteDimensional ℝ E] in
@@ -78,6 +89,7 @@ lemma recovered_2
   | exact _root_.abs_toReal_sub_le_mul_dist_of_lipschitzOnWith
   | exact _root_.abs_toReal_sub_le_mul_dist_of_lipschitzOnWith (f := f) (s := s) (L := L) (hLip := hLip) (x := x) (y := y) (hx := hx) (hy := hy)
   | solve | apply _root_.abs_toReal_sub_le_mul_dist_of_lipschitzOnWith <;> assumption
+  | solve | symm; apply _root_.abs_toReal_sub_le_mul_dist_of_lipschitzOnWith <;> assumption
 
 #print axioms recovered_2
 
@@ -92,6 +104,7 @@ lemma recovered_3
   | exact _root_.mem_closedBall_of_mem_strongDualSubdifferential_of_lipschitzOnWith
   | exact _root_.mem_closedBall_of_mem_strongDualSubdifferential_of_lipschitzOnWith (f := f) (x := x) (h_ne_bot := h_ne_bot) (r := r) (hr_pos := hr_pos) (L := L) (hdom := hdom) (hLip := hLip) (g := g) (hg := hg)
   | solve | apply _root_.mem_closedBall_of_mem_strongDualSubdifferential_of_lipschitzOnWith <;> assumption
+  | solve | symm; apply _root_.mem_closedBall_of_mem_strongDualSubdifferential_of_lipschitzOnWith <;> assumption
 
 #print axioms recovered_3
 
@@ -103,6 +116,7 @@ theorem recovered_4
   | exact _root_.subdifferential_nonempty_at_interior_point
   | exact _root_.subdifferential_nonempty_at_interior_point (f := f) (x := x) (hconvex := hconvex) (hx := hx)
   | solve | apply _root_.subdifferential_nonempty_at_interior_point <;> assumption
+  | solve | symm; apply _root_.subdifferential_nonempty_at_interior_point <;> assumption
 
 #print axioms recovered_4
 
@@ -114,6 +128,7 @@ theorem recovered_5
   | exact _root_.subdifferential_bounded_at_interior_point
   | exact _root_.subdifferential_bounded_at_interior_point (f := f) (x := x) (h_ne_bot := h_ne_bot) (hconvex := hconvex) (hx := hx)
   | solve | apply _root_.subdifferential_bounded_at_interior_point <;> assumption
+  | solve | symm; apply _root_.subdifferential_bounded_at_interior_point <;> assumption
 
 #print axioms recovered_5
 
@@ -125,6 +140,7 @@ theorem recovered_6
   | exact _root_.strongDualSubdifferential_subset_closedBall_at_interior_point
   | exact _root_.strongDualSubdifferential_subset_closedBall_at_interior_point (f := f) (x := x) (h_ne_bot := h_ne_bot) (hconvex := hconvex) (hx := hx)
   | solve | apply _root_.strongDualSubdifferential_subset_closedBall_at_interior_point <;> assumption
+  | solve | symm; apply _root_.strongDualSubdifferential_subset_closedBall_at_interior_point <;> assumption
 
 #print axioms recovered_6
 end

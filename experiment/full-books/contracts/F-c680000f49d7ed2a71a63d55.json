@@ -1,0 +1,138 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+  "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+  "units": [
+    {
+      "item_key": "C-0c52abb2901dff5e973e2e78",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "smul_extendedIndicator_eq_of_pos",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "theorem smul_extendedIndicator_eq_of_pos (C : Set \u03b1) {t : \u211d} (ht : 0 < t) :\n    (((t : EReal) \u2022 \u03b4_ C) : \u03b1 \u2192 EReal) = \u03b4_ C",
+      "natural_language_context": "For a positive stepsize `t`, scaling the indicator `\u03b4_ C` by `t` leaves it unchanged.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    },
+    {
+      "item_key": "C-3be8ad4145f2df627b5e6c48",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "mirror_c_problem_functional_half_squared_norm_apply",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem mirror_c_problem_functional_half_squared_norm_apply\n    (xk gradf x : E) (t : \u211d) :\n    mirror_c_problem_functional \u03c9\u2082 xk (toDualMap \u211d E gradf) t x =\n      inner \u211d (t \u2022 gradf - xk) x",
+      "natural_language_context": "Helper for Text 9.11: in the Euclidean specialization `\u03c9\u2082(x) = \u2016x\u2016\u00b2 / 2`, the Mirror-C\nproblem functional with chosen strong-dual subgradient `toDualMap \u211d E gradf` evaluates to the\ninner-product linear form against `t \u2022 gradf - xk`.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    },
+    {
+      "item_key": "C-fcb30e72b403639dddf0a111",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "mirror_c_update_objective_half_squared_norm_apply",
+      "kind": "theorem",
+      "line": 70,
+      "original_header": "theorem mirror_c_update_objective_half_squared_norm_apply\n    (g : E \u2192 EReal) (xk gradf x : E) (t : \u211d) :\n    mirror_c_update_objective g \u03c9\u2082 xk (toDualMap \u211d E gradf) t x =\n      proximal_objective ((t : EReal) \u2022 g) (xk - t \u2022 gradf) x -\n        (((\u2016xk - t \u2022 gradf\u2016 ^ (2 : \u2115) / 2 : \u211d) : EReal))",
+      "natural_language_context": "Evaluating the canonical Mirror-C owner at the Euclidean specialization `\u03c9\u2082(x) = \u2016x\u2016\u00b2 / 2`\ngives the Chapter 6 proximal objective for `((t : EReal) \u2022 g)` at the forward-subgradient point\n`xk - t \u2022 gradf`, up to the additive constant `-\u2016xk - t \u2022 gradf\u2016\u00b2 / 2`.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    },
+    {
+      "item_key": "C-fd7c3b50d13265f9dff61bc6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "isMinOn_mirror_c_half_squared_norm_update_iff_mem_scaled_prox",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem isMinOn_mirror_c_half_squared_norm_update_iff_mem_scaled_prox\n    (g : E \u2192 EReal) (xk gradf xNext : E) (t : \u211d) :\n    IsMinOn (mirror_c_update_objective g \u03c9\u2082 xk (toDualMap \u211d E gradf) t) Set.univ xNext \u2194\n      xNext \u2208 prox[((t : EReal) \u2022 g)] (xk - t \u2022 gradf)",
+      "natural_language_context": "Text 9.11 (1): in a Euclidean space with distance-generating function\n`\u03c9(x) = \u2016x\u2016\u00b2 / 2`, the one-step Mirror-C update is exactly the proximal subgradient update.\nEquivalently, the next iterate minimizes the Mirror-C objective if and only if it belongs to the\nproximal set of the scaled nonsmooth term `(t : EReal) \u2022 g` at the forward-subgradient point\n`xk - t \u2022 f'(xk)`.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    },
+    {
+      "item_key": "C-166b3f6ac3eca9cc8ee346b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "prox_scaledExtendedIndicator_eq_singleton_metricProjection_of_pos",
+      "kind": "theorem",
+      "line": 170,
+      "original_header": "theorem prox_scaledExtendedIndicator_eq_singleton_metricProjection_of_pos\n    (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex \u211d C)\n    {t : \u211d} (ht : 0 < t) (x : E) :\n    prox[((t : EReal) \u2022 \u03b4_ C)] x = {Pp[C, hC_nonempty, hC_closed, hC_convex] x}",
+      "natural_language_context": "For a positive stepsize `t`, the proximal map of `(t : EReal) \u2022 \u03b4_ C` is the singleton\ncontaining the metric projection `P_C(x)`.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    },
+    {
+      "item_key": "C-6f783b0b1424753c3408b486",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_11.lean",
+      "chapter": "Chap09",
+      "source_name": "isMinOn_mirror_c_half_squared_norm_indicator_update_iff_eq_projection",
+      "kind": "theorem",
+      "line": 186,
+      "original_header": "theorem isMinOn_mirror_c_half_squared_norm_indicator_update_iff_eq_projection\n    (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)\n    (hC_convex : Convex \u211d C) (xk gradf xNext : E) {t : \u211d} (ht : 0 < t) :\n    IsMinOn\n        (mirror_c_update_objective (\u03b4_ C) \u03c9\u2082 xk (toDualMap \u211d E gradf) t)\n        Set.univ xNext \u2194\n      xNext = Pp[C, hC_nonempty, hC_closed, hC_convex] (xk - t \u2022 gradf)",
+      "natural_language_context": "Text 9.11 (2): if the composite term is the indicator `\u03b4_ C` of a nonempty closed convex set\n`C`, then in the same Euclidean specialization the Mirror-C update is exactly the standard mirror\ndescent, i.e. the projected subgradient step onto `C`.",
+      "source_sha256": "91b6109997c3eb571858e45e74a3bb9199c8a7c352acadeefa1248da1b881628",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_6"
+      ]
+    }
+  ]
+}

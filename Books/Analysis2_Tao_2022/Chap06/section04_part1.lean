@@ -4,6 +4,7 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Comp
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import ReasLib.Analysis.Calculus.ChainRule
 
 @[expose] public section
 
@@ -222,9 +223,9 @@ theorem fderivWithin_comp_of_uniqueDiff_from_selectedDerivs
     fderivWithin_comp_of_twoWitnesses_and_canonicity
       hDerivSelected hDerivComp hCanonicity
 
-/-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the within-derivative
+/- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the within-derivative
 matrix of a composition is the product of within-derivative matrices. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff
+#check (ReasLib.toMatrix_fderivWithin_comp : ∀
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -234,22 +235,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff
     (hMaps : Set.MapsTo f E F)
     (hf : DifferentiableWithinAt ℝ f E x0)
     (hg : DifferentiableWithinAt ℝ g F (f x0))
-    (hUnique : UniqueDiffWithinAt ℝ E x0) :
+    (hUnique : UniqueDiffWithinAt ℝ E x0),
     LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))
         (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =
       LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))
           (fderivWithin ℝ g F (f x0)).toLinearMap *
         LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
-          (fderivWithin ℝ f E x0).toLinearMap := by
-  have hcomp :
-      fderivWithin ℝ (g ∘ f) E x0 =
-        (fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0) := by
-    exact
-      fderivWithin_comp_of_uniqueDiff_from_selectedDerivs
-        hMaps hf hg hUnique
-  exact
-    matrixIdentity_of_fderivWithin_comp
-      hcomp
+          (fderivWithin ℝ f E x0).toLinearMap)
 
 /-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, both the within-set
 chain-rule differentiability and the matrix identity hold. -/
@@ -271,11 +263,7 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff
             (fderivWithin ℝ g F (f x0)).toLinearMap *
           LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
             (fderivWithin ℝ f E x0).toLinearMap := by
-  refine ⟨?_, ?_⟩
-  · exact hg.comp x0 hf hMaps
-  · exact
-      helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff
-        hMaps hf hg hUnique
+  exact ReasLib.differentiableWithinAt_and_toMatrix_fderivWithin_comp hMaps hf hg hUnique
 
 /-- Helper for Theorem 6.4: the within-set differentiability conclusion for
 the composition `g ∘ f` does not require `UniqueDiffWithinAt`. -/
@@ -292,9 +280,9 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_differentiableWithin
     DifferentiableWithinAt ℝ (g ∘ f) E x0 := by
   exact hg.comp x0 hf hMaps
 
-/-- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the matrix identity in
+/- Helper for Theorem 6.4: under `UniqueDiffWithinAt`, the matrix identity in
 Theorem 6.4 is obtained from the corresponding conjunction helper. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff
+#check (ReasLib.toMatrix_fderivWithin_comp : ∀
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -304,17 +292,13 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff
     (hMaps : Set.MapsTo f E F)
     (hf : DifferentiableWithinAt ℝ f E x0)
     (hg : DifferentiableWithinAt ℝ g F (f x0))
-    (hUnique : UniqueDiffWithinAt ℝ E x0) :
+    (hUnique : UniqueDiffWithinAt ℝ E x0),
     LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin p))
         (fderivWithin ℝ (g ∘ f) E x0).toLinearMap =
       LinearMap.toMatrix (Pi.basisFun ℝ (Fin m)) (Pi.basisFun ℝ (Fin p))
           (fderivWithin ℝ g F (f x0)).toLinearMap *
         LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
-          (fderivWithin ℝ f E x0).toLinearMap := by
-  exact
-    (helperForTheorem_6_4_matrixForm_chainRule_conclusion_of_uniqueDiff
-      hMaps hf hg hUnique
-    ).2
+          (fderivWithin ℝ f E x0).toLinearMap)
 
 /-- Helper for Theorem 6.4: with the exact hypotheses of `matrixForm_chainRule`,
 the matrix identity follows in the `UniqueDiffWithinAt` branch. -/
@@ -338,7 +322,7 @@ theorem matrixIdentity_of_uniqueDiff_mainHypotheses
         LinearMap.toMatrix (Pi.basisFun ℝ (Fin n)) (Pi.basisFun ℝ (Fin m))
           (fderivWithin ℝ f E x0).toLinearMap := by
   exact
-    helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff
+    ReasLib.toMatrix_fderivWithin_comp
       hMaps hf hg hUnique
 
 /-- Helper for Theorem 6.4: if `f` has zero within-derivative at `x0`, then the
@@ -478,9 +462,9 @@ theorem matrixIdentity_of_hasFDerivWithinAt_zero_right
     matrixIdentity_of_fderivWithin_comp
       hcomp
 
-/-- Helper for Theorem 6.4: for `g ∘ f`, both the selected within-derivative
+/- Helper for Theorem 6.4: for `g ∘ f`, both the selected within-derivative
 and the composition of selected within-derivatives are valid within-derivatives. -/
-theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses
+#check (ReasLib.hasFDerivWithinAt_comp_witnesses : ∀
     {n m p : ℕ}
     {E : Set (Fin n → ℝ)}
     {F : Set (Fin m → ℝ)}
@@ -489,15 +473,10 @@ theorem helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses
     {x0 : Fin n → ℝ}
     (hMaps : Set.MapsTo f E F)
     (hf : DifferentiableWithinAt ℝ f E x0)
-    (hg : DifferentiableWithinAt ℝ g F (f x0)) :
+    (hg : DifferentiableWithinAt ℝ g F (f x0)),
     HasFDerivWithinAt (g ∘ f) (fderivWithin ℝ (g ∘ f) E x0) E x0 ∧
       HasFDerivWithinAt (g ∘ f)
-        ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0 := by
-  refine ⟨?_, ?_⟩
-  · exact (hg.comp x0 hf hMaps).hasFDerivWithinAt
-  · exact
-      hasFDerivWithinAt_comp_of_selectedWithinDerivatives
-        hMaps hf hg
+        ((fderivWithin ℝ g F (f x0)).comp (fderivWithin ℝ f E x0)) E x0)
 
 /-- Helper for Theorem 6.4: if zero is not a within-derivative and `h` is
 within-differentiable at `x0`, then `fderivWithin` is the derivative selected

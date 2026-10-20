@@ -18,31 +18,31 @@
     {
       "source_name": "helperForLemma_4_6_2_canonicalDecompositionExists",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForLemma_4_6_2_canonicalDecompositionExists",
+      "public_reference": "_root_.Complex.re_add_im",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_2_coordinatesFromRepresentation",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForLemma_4_6_2_coordinatesFromRepresentation",
+      "public_reference": "_root_.Equiv.eq_symm_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_2_uniqueDecompositionPair",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForLemma_4_6_2_uniqueDecompositionPair",
+      "public_reference": "_root_.Equiv.eq_symm_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_2_iSquared",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForLemma_4_6_2_iSquared",
+      "public_reference": "_root_.Complex.I_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_2_negEqualsNegOneMul",
       "certificate": "recovered_6",
-      "public_reference": "_root_.helperForLemma_4_6_2_negEqualsNegOneMul",
+      "public_reference": "_root_.neg_one_mul",
       "method": "original_type_proof"
     },
     {
@@ -96,7 +96,7 @@
     {
       "source_name": "realToComplexEmbedding",
       "certificate": "recovered_15",
-      "public_reference": "_root_.realToComplexEmbedding",
+      "public_reference": "_root_.Complex.ofReal",
       "method": "original_definition_rfl"
     },
     {
@@ -108,7 +108,7 @@
     {
       "source_name": "imaginaryUnit",
       "certificate": "recovered_17",
-      "public_reference": "_root_.imaginaryUnit",
+      "public_reference": "_root_.Complex.I",
       "method": "original_definition_rfl"
     },
     {
@@ -132,13 +132,13 @@
     {
       "source_name": "helperForProposition_4_6_2_re_eq_add_star",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForProposition_4_6_2_re_eq_add_star",
+      "public_reference": "_root_.Complex.re_eq_add_conj",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_2_im_eq_sub_star",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_4_6_2_im_eq_sub_star",
+      "public_reference": "_root_.Complex.im_eq_sub_conj",
       "method": "original_type_proof"
     },
     {
@@ -156,19 +156,19 @@
     {
       "source_name": "helperForLemma_4_6_3_conj_involutive",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForLemma_4_6_3_conj_involutive",
+      "public_reference": "_root_.star_star",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_3_conj_eq_iff_eq",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForLemma_4_6_3_conj_eq_iff_eq",
+      "public_reference": "_root_.star_inj",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_3_conj_fixed_iff_isReal",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForLemma_4_6_3_conj_fixed_iff_isReal",
+      "public_reference": "_root_.Complex.conj_eq_iff_im",
       "method": "original_type_proof"
     },
     {
@@ -186,19 +186,19 @@
     {
       "source_name": "complexAbsoluteValue_nonnegative",
       "certificate": "recovered_30",
-      "public_reference": "_root_.complexAbsoluteValue_nonnegative",
+      "public_reference": "_root_.norm_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "complexAbsoluteValue_eq_zero_iff",
       "certificate": "recovered_31",
-      "public_reference": "_root_.complexAbsoluteValue_eq_zero_iff",
+      "public_reference": "_root_.norm_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_6_mulConj_eq_normSqCast",
       "certificate": "recovered_32",
-      "public_reference": "_root_.helperForLemma_4_6_6_mulConj_eq_normSqCast",
+      "public_reference": "_root_.Complex.mul_conj",
       "method": "original_type_proof"
     },
     {
@@ -216,7 +216,7 @@
     {
       "source_name": "helperForLemma_4_6_6_sqrt_absSq_eq_absValue",
       "certificate": "recovered_35",
-      "public_reference": "_root_.helperForLemma_4_6_6_sqrt_absSq_eq_absValue",
+      "public_reference": "_root_.Real.sqrt_sq",
       "method": "original_type_proof"
     },
     {
@@ -228,13 +228,13 @@
     {
       "source_name": "complexAbsoluteValue_mul",
       "certificate": "recovered_37",
-      "public_reference": "_root_.complexAbsoluteValue_mul",
+      "public_reference": "_root_.norm_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "complexAbsoluteValue_conj",
       "certificate": "recovered_38",
-      "public_reference": "_root_.complexAbsoluteValue_conj",
+      "public_reference": "_root_.norm_star",
       "method": "original_type_proof"
     },
     {
@@ -252,13 +252,13 @@
     {
       "source_name": "complexReciprocalPartial",
       "certificate": "recovered_41",
-      "public_reference": "_root_.complexReciprocalPartial",
+      "public_reference": "_root_.Complex.reciprocalPartial",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "complexQuotientPartial",
       "certificate": "recovered_42",
-      "public_reference": "_root_.complexQuotientPartial",
+      "public_reference": "_root_.Complex.quotientPartial",
       "method": "original_definition_rfl"
     },
     {
@@ -270,31 +270,31 @@
     {
       "source_name": "complex_exp_add",
       "certificate": "recovered_44",
-      "public_reference": "_root_.complex_exp_add",
+      "public_reference": "_root_.Complex.exp_add",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_exp_conj",
       "certificate": "recovered_45",
-      "public_reference": "_root_.complex_exp_conj",
+      "public_reference": "_root_.Complex.exp_conj",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_9_absRe_le_complexAbs",
       "certificate": "recovered_46",
-      "public_reference": "_root_.helperForLemma_4_6_9_absRe_le_complexAbs",
+      "public_reference": "_root_.Complex.abs_re_le_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_9_negComplexAbs_le_re",
       "certificate": "recovered_47",
-      "public_reference": "_root_.helperForLemma_4_6_9_negComplexAbs_le_re",
+      "public_reference": "_root_.Complex.re_le_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_9_re_le_complexAbs",
       "certificate": "recovered_48",
-      "public_reference": "_root_.helperForLemma_4_6_9_re_le_complexAbs",
+      "public_reference": "_root_.Complex.re_le_norm",
       "method": "original_type_proof"
     },
     {
@@ -306,19 +306,19 @@
     {
       "source_name": "helperForLemma_4_6_10_absIm_le_complexAbs",
       "certificate": "recovered_50",
-      "public_reference": "_root_.helperForLemma_4_6_10_absIm_le_complexAbs",
+      "public_reference": "_root_.Complex.abs_im_le_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_10_negComplexAbs_le_im",
       "certificate": "recovered_51",
-      "public_reference": "_root_.helperForLemma_4_6_10_negComplexAbs_le_im",
+      "public_reference": "_root_.Complex.im_le_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_6_10_im_le_complexAbs",
       "certificate": "recovered_52",
-      "public_reference": "_root_.helperForLemma_4_6_10_im_le_complexAbs",
+      "public_reference": "_root_.Complex.im_le_norm",
       "method": "original_type_proof"
     },
     {
@@ -330,25 +330,25 @@
     {
       "source_name": "complexAbsoluteValue_le_abs_re_add_abs_im",
       "certificate": "recovered_54",
-      "public_reference": "_root_.complexAbsoluteValue_le_abs_re_add_abs_im",
+      "public_reference": "_root_.Complex.norm_le_abs_re_add_abs_im",
       "method": "original_type_proof"
     },
     {
       "source_name": "complexAbsoluteValue_add_le",
       "certificate": "recovered_55",
-      "public_reference": "_root_.complexAbsoluteValue_add_le",
+      "public_reference": "_root_.norm_add_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_4_normEq_iff_sameRay",
       "certificate": "recovered_56",
-      "public_reference": "_root_.helperForProposition_4_6_4_normEq_iff_sameRay",
+      "public_reference": "_root_.sameRay_iff_norm_add",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_4_sameRay_to_existsPosMul",
       "certificate": "recovered_57",
-      "public_reference": "_root_.helperForProposition_4_6_4_sameRay_to_existsPosMul",
+      "public_reference": "_root_.SameRay.exists_pos_right",
       "method": "original_type_proof"
     },
     {
@@ -360,37 +360,37 @@
     {
       "source_name": "complexAbsoluteValue_add_eq_add_iff_exists_pos_real_mul",
       "certificate": "recovered_59",
-      "public_reference": "_root_.complexAbsoluteValue_add_eq_add_iff_exists_pos_real_mul",
+      "public_reference": "_root_.Complex.norm_add_eq_iff_exists_pos_real_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_5_posNegOne_from_posI",
       "certificate": "recovered_60",
-      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne_from_posI",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Algebra.Complex.Order.0.Complex.pos_neg_one_of_pos_I\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_5_posNegOne_from_negI",
       "certificate": "recovered_61",
-      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne_from_negI",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Algebra.Complex.Order.0.Complex.pos_neg_one_of_neg_I\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_5_posNegOne",
       "certificate": "recovered_62",
-      "public_reference": "_root_.helperForProposition_4_6_5_posNegOne",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Algebra.Complex.Order.0.Complex.pos_neg_one_of_trichotomy\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_6_5_contradiction_from_posNegOne",
       "certificate": "recovered_63",
-      "public_reference": "_root_.helperForProposition_4_6_5_contradiction_from_posNegOne",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Algebra.Complex.Order.0.Complex.false_of_pos_neg_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "no_complex_positive_negative_zero_partition",
       "certificate": "recovered_64",
-      "public_reference": "_root_.no_complex_positive_negative_zero_partition",
+      "public_reference": "_root_.Complex.not_exists_positive_negative_zero_partition",
       "method": "original_type_proof"
     },
     {
@@ -408,7 +408,7 @@
     {
       "source_name": "helperForLemma_4_6_14_star_tendsto",
       "certificate": "recovered_67",
-      "public_reference": "_root_.helperForLemma_4_6_14_star_tendsto",
+      "public_reference": "_root_.Filter.Tendsto.star",
       "method": "original_type_proof"
     },
     {
@@ -429,7 +429,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "fb47487d787edc5e5b4ea0d3dfb54b5b590366a69a66ac8322c0a15e4008ec54",
-  "source_target_sha256": "425a23db9ba86d2b0430a11c4a1f2e8c141c850177f17a5e81e62c4bbd26ba53"
+  "certificate_sha256": "34422268b9334b33f57b7c4fbafd9e620117343d565c45aaea6ea24ebddde8ba",
+  "source_target_sha256": "8e17d2021e5b23f36422b8a9efa478c6574bf5323b658fca9667002c1ba5400a"
 }

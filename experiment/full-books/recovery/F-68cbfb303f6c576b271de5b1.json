@@ -60,19 +60,19 @@
     {
       "source_name": "segmentEntropySum_eq_fullEntropySum",
       "certificate": "recovered_9",
-      "public_reference": "_root_.segmentEntropySum_eq_fullEntropySum",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.segmentEntropySum_eq_fullEntropySum\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "segmentCoordMulLog_hasDerivWithinAt2",
       "certificate": "recovered_10",
-      "public_reference": "_root_.segmentCoordMulLog_hasDerivWithinAt2",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.segmentCoordMulLog_hasDerivWithinAt2\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "entropySliceConvexOn_activeSupport",
       "certificate": "recovered_11",
-      "public_reference": "_root_.entropySliceConvexOn_activeSupport",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.entropySliceConvexOn_activeSupport\")",
       "method": "original_type_proof"
     },
     {
@@ -105,7 +105,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "88b8020a4934afc89442900bdee9dc0bc5bdf391da6be85f80c01c8ad95c1b3e",
-  "source_target_sha256": "5211687b978bae2005a11936ad550d44d8847cc09c8c7350f6226acaca433ed6"
+  "certificate_sha256": "f29015ce10d30099d7dc93bc9ef58290985c11165963c99716276eb268cbdf40",
+  "source_target_sha256": "91803bad1de34d94cf09874b47c97545a32bc12373c88cf1ea0bee4b9b384654"
 }

@@ -6,19 +6,19 @@
     {
       "source_name": "sup'_le_sum_univ",
       "certificate": "recovered_0",
-      "public_reference": "_root_.sup'_le_sum_univ",
+      "public_reference": "_root_.NNReal.sup'_le_sum_univ",
       "method": "original_type_proof"
     },
     {
       "source_name": "sum_le_card_nsmul_sup'_univ",
       "certificate": "recovered_1",
-      "public_reference": "_root_.sum_le_card_nsmul_sup'_univ",
+      "public_reference": "_root_.NNReal.sum_le_card_nsmul_sup'_univ",
       "method": "original_type_proof"
     },
     {
       "source_name": "sum_div_max_mem_Icc",
       "certificate": "recovered_2",
-      "public_reference": "_root_.sum_div_max_mem_Icc",
+      "public_reference": "_root_.NNReal.sum_div_max_mem_Icc",
       "method": "original_type_proof"
     }
   ],
@@ -27,7 +27,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "47effa1ded19559db0a9649abf07e27823de45476a76b712f4aa0de9d0063ec1",
-  "source_target_sha256": "db73ea47059e3926f1b4d2494316c55216ceef67a7ea223220050e7736b8e466"
+  "certificate_sha256": "9b3a783999221951668247c2147174dfc7739cf02765dac114a12d55fd9fc493",
+  "source_target_sha256": "3c2954f9ef4542ae419bef02bbc5276ddb6a60bdbd3fe139951df017432ad6d2"
 }

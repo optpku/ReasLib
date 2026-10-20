@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_17
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Assumption_13_18
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_6
@@ -41,7 +40,7 @@ namespace Lemma_13_19_TrajectoryCore
 
 /-- Helper for Lemma 13.19: the clipped quadratic ratio lies in the canonical exact-line-search
 set on the segment from `xᵏ` to the chosen vertex. -/
-theorem is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory_exact_line_search
+theorem QuadraticTrajectory.mem_exact_line_search
     (htraj : is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory Q b a x i)
     (k : ℕ) :
     min (λ[k]) 1 ∈
@@ -50,6 +49,9 @@ theorem is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory_
         (x k) (a (i k)) :=
   polytope_quadratic_ratio_clip_mem_exact_line_search_stepsizes
     (htraj.directional_derivative_neg k)
+
+alias is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory_exact_line_search :=
+  QuadraticTrajectory.mem_exact_line_search
 
 /-- Helper for Lemma 13.19: exact line search makes the quadratic objective nonincreasing along
 the trajectory. -/
@@ -60,7 +62,7 @@ theorem polytope_quadratic_exact_line_search_objective_nonincreasing
       polytope_quadratic_objective Q b (x k) := by
   -- Compare the exact-line-search minimizer against the admissible trial value `t = 0`.
   have hstep :=
-    is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory_exact_line_search
+    QuadraticTrajectory.mem_exact_line_search
       (Q := Q) (b := b) (a := a) (x := x) (i := i) htraj k
   rw [mem_conditional_gradient_exact_line_search_stepsizes_iff, isMinOn_iff] at hstep
   rcases hstep with ⟨_, hmin⟩
@@ -311,7 +313,7 @@ theorem polytope_quadratic_objective_midpoint_lt_avg
   nlinarith
 
 /-- Helper for Lemma 13.19: the boundary optimizer is the unique constrained optimizer on `Ω`. -/
-theorem polytope_quadratic_eq_boundary_optimizer_of_mem_constrained_problem_solutions
+theorem QuadraticObjective.eq_boundary_optimizer
     (hboundary :
       IsBoundaryNonExtremeOptimalSolution
         (polytope_quadratic_problem Q b a)
@@ -350,6 +352,9 @@ theorem polytope_quadratic_eq_boundary_optimizer_of_mem_constrained_problem_solu
       polytope_quadratic_problem_of_mem Q b a hmid_mem] at hmidE
     exact_mod_cast hmidE
   exact (not_lt_of_ge hmid_ge) hmid_lt
+
+alias polytope_quadratic_eq_boundary_optimizer_of_mem_constrained_problem_solutions :=
+  QuadraticObjective.eq_boundary_optimizer
 
 end Lemma_13_19_TrajectoryCore
 

@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Corollary_8_43
+import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
+import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_20
+import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_20
+import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_42
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -52,6 +56,7 @@ theorem recovered_0
   | exact _root_.norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier
   | exact _root_.norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier (h_problem := h_problem) (xBar := xBar) (hxBar := hxBar) (hgBar := hgBar) (lam := lam) (hLam := hLam)
   | solve | apply _root_.norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier <;> assumption
+  | solve | symm; apply _root_.norm_le_div_strict_feasibility_margin_of_dual_optimal_multiplier <;> assumption
 
 #print axioms recovered_0
 end

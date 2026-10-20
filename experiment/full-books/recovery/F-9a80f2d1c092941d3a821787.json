@@ -1,0 +1,190 @@
+{
+  "item_key": "F-9a80f2d1c092941d3a821787",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_63.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "outer_moreau_penalty",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.outer_moreau_penalty",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "outer_moreau_penalty_apply",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.outer_moreau_penalty_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "iInf_add_real_eq",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.iInf_add_real_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lineMap_sub_right_for_moreau",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.lineMap_sub_right_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lineMap_sub_left_for_moreau",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.lineMap_sub_left_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_square_factor_for_moreau",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.scaled_square_factor_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cross_factor_for_moreau",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.cross_factor_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "residual_factor_for_moreau",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.residual_factor_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transport_lineMap_eq_of_moreau",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.transport_lineMap_eq_of_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transport_sub_eq_smul_of_moreau",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.transport_sub_eq_smul_of_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "transported_square_factor_for_moreau",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.transported_square_factor_for_moreau",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_two_stage_quadratic_eq_completed_square",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.moreau_two_stage_quadratic_eq_completed_square",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_scaled_prox_iff_isMinOn_moreau_penalty",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.mem_scaled_prox_iff_isMinOn_moreau_penalty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_outer_moreau_penalty_eq_scaled_proximal_objective",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.scaled_outer_moreau_penalty_eq_scaled_proximal_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_toReal_eq_on_effective_domain",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.proximal_objective_toReal_eq_on_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "translated_quadratic_penalty_is_convex_function",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.translated_quadratic_penalty_is_convex_function",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_proper_closed_convex_of_proper_closed_convex",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.proximal_objective_proper_closed_convex_of_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "two_stage_moreau_integrand_eq_outer_kernel",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.two_stage_moreau_integrand_eq_outer_kernel",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_moreau_envelope_eq_outer_moreau_envelope",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.proximal_objective_moreau_envelope_eq_outer_moreau_envelope",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "outer_moreau_penalty_eq_inv_scaled_proximal_objective",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.outer_moreau_penalty_eq_inv_scaled_proximal_objective",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "outer_moreau_penalty_proper_closed_convex",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.outer_moreau_penalty_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_envelope_isMinOn_of_isMinOn",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.moreau_envelope_isMinOn_of_isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "moreau_minimizer_eq_unique_outer_minimizer_of_value_match",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.moreau_minimizer_eq_unique_outer_minimizer_of_value_match",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_of_isMinOn_moreau_envelope_of_unique_outer_penalty_minimizer",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.eq_of_isMinOn_moreau_envelope_of_unique_outer_penalty_minimizer",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lineMap_transport_self",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.lineMap_transport_self",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton_strong",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_moreau_envelope_eq_singleton_of_proper_closed_convex",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.prox_moreau_envelope_eq_singleton_of_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.prox_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "413ccb29386dc1f673077021c0c53ad6e31fe9981273894bbcafe6d3aa0cb36a",
+  "source_target_sha256": "f5b1ab6fb09d01525336a52a475d9b3af9753bf8356f113c82a6f06936ce21d7"
+}

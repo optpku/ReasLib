@@ -4,6 +4,7 @@ public import Mathlib.Order.ConditionallyCompleteLattice.Finset
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Data.Fintype.Basic
+public import ReasLib.Analysis.Real.Sqrt
 
 universe u v
 
@@ -57,6 +58,42 @@ theorem lipschitzWith_max_distance_to_sets (S : ι → Set α) :
   exact
     LipschitzWith.of_le_add (f := max_distance_to_sets S)
       (fun x y ↦ max_distance_to_sets_le_add_dist (S := S) (x := x) (y := y))
+
+end
+
+section
+
+variable {E : Type u} [PseudoMetricSpace E]
+
+/-- For a nonnegative coefficient and positive tolerance, a square-root rate bound involving
+the distance to a set is equivalent to the corresponding squared iteration threshold. -/
+theorem rate_bound_le_epsilon_iff_iteration_count_lb
+    (x0 : E) (XStar : Set E) (Lf ε : ℝ) (k : ℕ)
+    (hLf : 0 ≤ Lf) (hε : 0 < ε) :
+    Lf * Metric.infDist x0 XStar / Real.sqrt (k + 1) ≤ ε ↔
+      Lf ^ (2 : ℕ) * Metric.infDist x0 XStar ^ (2 : ℕ) / ε ^ (2 : ℕ) - 1 ≤ (k : ℝ) := by
+  let M : ℝ := Lf * Metric.infDist x0 XStar
+  have hM : 0 ≤ M := by
+    -- Package the numerator into a single nonnegative scalar.
+    simpa [M] using mul_nonneg hLf (Metric.infDist_nonneg (x := x0) (s := XStar))
+  have h_expand : M ^ (2 : ℕ) = Lf ^ (2 : ℕ) * Metric.infDist x0 XStar ^ (2 : ℕ) := by
+    -- Expanding the product gives the squared distance numerator.
+    dsimp [M]
+    ring
+  constructor
+  · intro h_bound
+    -- Convert the displayed rate bound into the scalar form and square it.
+    have h_iter_M :
+        M ^ (2 : ℕ) / ε ^ (2 : ℕ) - 1 ≤ (k : ℝ) := by
+      exact iteration_count_lb_of_rate_bound M ε k hM hε (by simpa [M] using h_bound)
+    rw [h_expand] at h_iter_M
+    exact h_iter_M
+  · intro h_iter
+    -- Rewrite the iteration threshold in terms of the scalar numerator `M`.
+    have h_iter_M : M ^ (2 : ℕ) / ε ^ (2 : ℕ) - 1 ≤ (k : ℝ) := by
+      simpa [h_expand] using h_iter
+    -- Recover the displayed rate bound from the scalar iteration threshold.
+    simpa [M] using rate_bound_of_iteration_count_lb M ε k hM hε h_iter_M
 
 end
 

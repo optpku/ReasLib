@@ -1,0 +1,277 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+  "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+  "units": [
+    {
+      "item_key": "C-14f6f8a7664341bbec3ce70b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory",
+      "kind": "class",
+      "line": 56,
+      "original_header": "class is_mfista_trajectory\n    (f : E \u2192 \u211d) (g : E \u2192 EReal)\n    [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    (x y z : \u2115 \u2192 E) (L : \u2115 \u2192 PosReal) : Prop where\n  /-- The MFISTA initialization clause is `y 0 = x 0`. -/\n  init : y 0 = x 0\n  /-- At each iteration `k`, MFISTA records the prox-gradient point, the source monotonicity\n  inequality, and the extrapolated next search point. -/\n  step : \u2200 k : \u2115,\n    z k = T[L k; f, g] (y k) \u2227\n      composite_model_objective f.toEReal g (x (k + 1)) \u2264\n        min (composite_model_objective f.toEReal g (z k))\n          (composite_model_objective f.toEReal g (x k)) \u2227\n      y (k + 1) =\n        x (k + 1) +\n          (fista_momentum_sequence k / fista_momentum_sequence (k + 1)) \u2022\n            (z k - x (k + 1)) +\n          ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) \u2022\n            (x (k + 1) - x k)\n\nsection\n\nvariable {f : E \u2192 \u211d} {g : E \u2192 EReal}\nvariable [IsProperExtendedRealFunction g]\nvariable [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\nvariable {x y z : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n\nnamespace is_mfista_trajectory\n\n/-- Coercion from an MFISTA trajectory to its per-iteration step data. -/",
+      "natural_language_context": "Algorithm 10.11: sequences `(x^k, y^k, z^k, L_k)` form an MFISTA trajectory for `f` and `g`\nwhen `y 0 = x 0`, each `z k` is the prox-gradient point `T[L k; f, g] (y k)`, the monotonicity\nclause is stated exactly by the displayed inequality\n`composite_model_objective f.toEReal g (x (k + 1)) \u2264\n  min (composite_model_objective f.toEReal g (z k))\n    (composite_model_objective f.toEReal g (x k))`,\nand `y (k + 1)` is given by the MFISTA extrapolation formula using the canonical Chapter 10\nmomentum sequence `fista_momentum_sequence`. Under Assumption 10.31, the bridge\n`IsFastProximalGradientProblem.IsMfistaTrajectory` recovers the standing regularity assumptions on\n`f` and `g`.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-25d24615b526327136b69597",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory.instCoeFun",
+      "kind": "instance",
+      "line": 87,
+      "original_header": "instance instCoeFun :\n    CoeFun\n      (is_mfista_trajectory f g x y z L)\n      (fun _ \u21a6\n        \u2200 k : \u2115,\n          z k = T[L k; f, g] (y k) \u2227\n            composite_model_objective f.toEReal g (x (k + 1)) \u2264\n              min (composite_model_objective f.toEReal g (z k))\n                (composite_model_objective f.toEReal g (x k)) \u2227\n            y (k + 1) =\n              x (k + 1) +\n                (fista_momentum_sequence k / fista_momentum_sequence (k + 1)) \u2022\n                  (z k - x (k + 1)) +\n                ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) \u2022\n                  (x (k + 1) - x k)) where\n  coe htraj",
+      "natural_language_context": "Coercion from an MFISTA trajectory to its per-iteration step data.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-0e47ae229d89d3ba9fceaf80",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory.y_zero",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem y_zero\n    (htraj : is_mfista_trajectory f g x y z L) :\n    y 0 = x 0",
+      "natural_language_context": "Along an MFISTA trajectory, the initialization clause is `y 0 = x 0`.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory.instCoeFun",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory.instCoeFun"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory.y_zero",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory.y_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory.z_eq",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory.z_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory.x_next_objective_le_min",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory.x_next_objective_le_min"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory.y_succ",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory.y_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory_iff",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory_iff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory_x_next_objective_le_prox",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory_x_next_objective_le_prox"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "is_mfista_trajectory_x_next_objective_le_current",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "is_mfista_trajectory_x_next_objective_le_current"
+        },
+        {
+          "action": "keep_source",
+          "final_name": "IsFastProximalGradientProblem.IsMfistaTrajectory",
+          "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+          "source_name": "IsFastProximalGradientProblem.IsMfistaTrajectory"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-d51038dbb49e03c7682c2a31",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory.z_eq",
+      "kind": "theorem",
+      "line": 113,
+      "original_header": "theorem z_eq\n    (htraj : is_mfista_trajectory f g x y z L) (k : \u2115) :\n    z k = T[L k; f, g] (y k)",
+      "natural_language_context": "Along an MFISTA trajectory, `z k` is the canonical prox-gradient point `T[L k; f, g] (y k)`.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-c7f45421a944e91197e24142",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory.x_next_objective_le_min",
+      "kind": "theorem",
+      "line": 121,
+      "original_header": "theorem x_next_objective_le_min\n    (htraj : is_mfista_trajectory f g x y z L) (k : \u2115) :\n    composite_model_objective f.toEReal g (x (k + 1)) \u2264\n      min (composite_model_objective f.toEReal g (z k))\n        (composite_model_objective f.toEReal g (x k))",
+      "natural_language_context": "Along an MFISTA trajectory, the source monotonicity clause holds exactly in the displayed\nobjective form.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-0410aa5cb3f6dce776cfae86",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory.y_succ",
+      "kind": "theorem",
+      "line": 130,
+      "original_header": "theorem y_succ\n    (htraj : is_mfista_trajectory f g x y z L) (k : \u2115) :\n    y (k + 1) =\n      x (k + 1) +\n        (fista_momentum_sequence k / fista_momentum_sequence (k + 1)) \u2022\n          (z k - x (k + 1)) +\n        ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) \u2022\n          (x (k + 1) - x k)",
+      "natural_language_context": "Along an MFISTA trajectory, `y (k + 1)` is given by the MFISTA extrapolation formula.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-3ea932ec4e273ebc6cbe35aa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory_iff",
+      "kind": "theorem",
+      "line": 144,
+      "original_header": "theorem is_mfista_trajectory_iff :\n    is_mfista_trajectory f g x y z L \u2194\n      y 0 = x 0 \u2227\n        (\u2200 k : \u2115, z k = T[L k; f, g] (y k)) \u2227\n        (\u2200 k : \u2115,\n          composite_model_objective f.toEReal g (x (k + 1)) \u2264\n            min (composite_model_objective f.toEReal g (z k))\n              (composite_model_objective f.toEReal g (x k))) \u2227\n        (\u2200 k : \u2115,\n          y (k + 1) =\n            x (k + 1) +\n              (fista_momentum_sequence k / fista_momentum_sequence (k + 1)) \u2022\n                (z k - x (k + 1)) +\n              ((fista_momentum_sequence k - 1) / fista_momentum_sequence (k + 1)) \u2022\n                (x (k + 1) - x k))",
+      "natural_language_context": "An MFISTA trajectory is equivalent to the four defining clauses of Algorithm 10.11.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-06f4c376ab0423a285fcb49d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory_x_next_objective_le_prox",
+      "kind": "theorem",
+      "line": 180,
+      "original_header": "theorem is_mfista_trajectory_x_next_objective_le_prox\n    (htraj : is_mfista_trajectory f g x y z L) (k : \u2115) :\n    composite_model_objective f.toEReal g (x (k + 1)) \u2264\n      composite_model_objective f.toEReal g (z k)",
+      "natural_language_context": "In Algorithm 10.11, the chosen MFISTA iterate has objective no larger than the\nprox-gradient point `z k`.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-6ab6c94a7e077562313aab0b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "is_mfista_trajectory_x_next_objective_le_current",
+      "kind": "theorem",
+      "line": 189,
+      "original_header": "theorem is_mfista_trajectory_x_next_objective_le_current\n    (htraj : is_mfista_trajectory f g x y z L) (k : \u2115) :\n    composite_model_objective f.toEReal g (x (k + 1)) \u2264\n      composite_model_objective f.toEReal g (x k)",
+      "natural_language_context": "In Algorithm 10.11, the chosen MFISTA iterate has objective no larger than the previous\niterate `x k`.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    },
+    {
+      "item_key": "C-951efa7150809370b8fb2123",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "IsFastProximalGradientProblem.IsMfistaTrajectory",
+      "kind": "abbrev",
+      "line": 204,
+      "original_header": "abbrev IsMfistaTrajectory\n    (hproblem : IsFastProximalGradientProblem f g XStar FOpt Lf)\n    (x y z : \u2115 \u2192 E) (L : \u2115 \u2192 PosReal) : Prop",
+      "natural_language_context": "Bridge/view layer: Assumption 10.31 canonically supplies the standing hypotheses required by\nthe owner-level MFISTA trajectory predicate from Algorithm 10.11.",
+      "source_sha256": "94e8fd85e46b3b1e78d14e13a955a0c90b3f56afcd98f288fed220d5cf1891d4",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2"
+      ]
+    }
+  ]
+}

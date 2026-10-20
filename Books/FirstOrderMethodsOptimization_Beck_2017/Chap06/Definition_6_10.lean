@@ -1,4 +1,14 @@
-import Mathlib
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Asymptotics.Lemmas
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Data.EReal.Operations
+import Mathlib.Data.EReal.Inv
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.NormNum
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7

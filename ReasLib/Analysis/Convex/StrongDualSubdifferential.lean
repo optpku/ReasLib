@@ -1,0 +1,321 @@
+module
+
+public import ReasLib.Analysis.Convex.Subdifferential
+public import ReasLib.Analysis.Normed.StrongDual
+public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
+public import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Semicontinuity.Basic
+
+@[expose] public section
+
+universe u
+
+section
+
+open Bornology Metric
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The continuous-dual subdifferential is the inverse image of the algebraic subdifferential
+along the coercion from continuous real-linear functionals to algebraic real-linear functionals. -/
+abbrev strongDualSubdifferential (f : E → EReal) (x : E) : Set (StrongDual ℝ E) :=
+  ((↑) : StrongDual ℝ E → Module.Dual ℝ E) ⁻¹' ∂ f(x)
+
+/-- The subdifferential of a real-valued function at a point is the continuous-dual
+subdifferential of its pointwise coercion to the extended reals. -/
+abbrev subdifferentialAt (f : E → ℝ) (x : E) : Set (StrongDual ℝ E) :=
+  strongDualSubdifferential (fun y ↦ (f y : EReal)) x
+
+notation "∂ₛ" f "(" x ")" => strongDualSubdifferential f x
+
+/-- A continuous real-linear functional belongs to the continuous-dual subdifferential exactly
+when its underlying algebraic functional belongs to the algebraic subdifferential. -/
+@[simp] theorem mem_strongDualSubdifferential
+    {f : E → EReal} {x : E} {g : StrongDual ℝ E} :
+    g ∈ ∂ₛ f(x) ↔ (g : Module.Dual ℝ E) ∈ ∂ f(x) :=
+  Iff.rfl
+
+/-- Each pointwise affine support inequality defines a closed subset of the strong dual. -/
+private lemma isClosed_subgradientSupportHalfspace
+    (f : E → EReal) (x y : E) :
+    IsClosed {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y} := by
+  let φ : StrongDual ℝ E → EReal := fun g ↦ f x + (((g (y - x) : ℝ) : EReal))
+  have hconst : LowerSemicontinuous (fun _ : StrongDual ℝ E ↦ f x) :=
+    continuous_const.lowerSemicontinuous
+  have heval : Continuous fun g : StrongDual ℝ E ↦ (((g (y - x) : ℝ) : EReal)) :=
+    continuous_coe_real_ereal.comp (continuous_eval_const (y - x))
+  have hφ : LowerSemicontinuous φ := by
+    -- Addition by the constant `f x` is lower semicontinuous because the second term is always a
+    -- finite real value, so `EReal` addition is continuous at every evaluation point.
+    refine hconst.add' heval.lowerSemicontinuous ?_
+    intro g
+    simpa [φ] using
+      (EReal.continuousAt_add (p := (f x, (((g (y - x) : ℝ) : EReal))))
+        (Or.inr (EReal.coe_ne_bot _)) (Or.inr (EReal.coe_ne_top _)))
+  -- Closedness is the standard `Iic` preimage criterion for lower semicontinuous functions.
+  simpa [φ] using hφ.isClosed_preimage (f y)
+
+/-- At a point in the effective domain, the continuous-dual subdifferential is the intersection
+of the sets defined by all pointwise affine support inequalities. -/
+private lemma strongDualSubdifferential_eq_iInter_supportHalfspaces
+    (f : E → EReal) (x : E) (hx : x ∈ effective_domain f) :
+    ∂ₛ f(x) = ⋂ y : E, {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y} := by
+  ext g
+  -- Rewrite bridge membership back to the owner predicate, then drop the fixed domain conjunct.
+  rw [Set.mem_iInter, mem_strongDualSubdifferential, mem_subdifferential]
+  simp [is_subgradient_at, hx, ge_iff_le]
+
+/-- The continuous-dual subdifferential is the linear preimage of the algebraic subdifferential
+along the canonical coercion linear map. -/
+private lemma strongDualSubdifferential_linearPreimage
+    (f : E → EReal) (x : E) :
+    ∂ₛ f(x) =
+      (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] Module.Dual ℝ E) ⁻¹' ∂ f(x) := by
+  -- This is only a repackaging of the defining preimage through the coercion linear map.
+  rfl
+
+-- Proof sketch: write `∂ₛ f(x)` as the intersection, over `y : E`, of the closed
+-- half-spaces cut out by the affine functionals `g ↦ (g (y - x) : EReal)`, together
+-- with the constant condition `x ∈ effective_domain f`; arbitrary intersections of closed sets are
+-- closed.
+/-- The continuous-dual subdifferential of an extended-real-valued function at any point is closed. -/
+theorem isClosed_subdifferential (f : E → EReal) (x : E) :
+    IsClosed (∂ₛ f(x)) := by
+  by_cases hx : x ∈ effective_domain f
+  · -- On the effective domain, the bridge set is an intersection of closed support half-spaces.
+    rw [strongDualSubdifferential_eq_iInter_supportHalfspaces f x hx]
+    exact isClosed_iInter fun y ↦ isClosed_subgradientSupportHalfspace f x y
+  · -- Outside the effective domain, the owner subdifferential is empty, so its strong-dual view
+    -- is empty as well.
+    rw [strongDualSubdifferential_linearPreimage f x]
+    simp [subdifferential_eq_empty_of_not_mem_effective_domain hx]
+
+/-- The continuous-dual subdifferential of an extended-real-valued function at any point is convex. -/
+theorem convex_strongDualSubdifferential (f : E → EReal) (x : E) :
+    Convex ℝ (∂ₛ f(x)) := by
+  -- Transport owner-level convexity through the canonical coercion linear map.
+  rw [strongDualSubdifferential_linearPreimage f x]
+  exact
+    (convex_subdifferential f x).linear_preimage
+      (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] Module.Dual ℝ E)
+
+/-- Membership in the continuous-dual subdifferential of the norm at the origin is equivalent
+to the pointwise support inequality `g y ≤ ‖y‖`. -/
+lemma mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm
+    {g : StrongDual ℝ E} :
+    g ∈ ∂ₛ(fun x : E ↦ (‖x‖ : EReal))((0 : E)) ↔ ∀ y : E, g y ≤ ‖y‖ := by
+  -- Rewrite the bridge membership back to the owner predicate, then simplify the norm at `0`.
+  rw [mem_strongDualSubdifferential, mem_subdifferential]
+  simpa [ge_iff_le, norm_zero] using
+    (is_subgradient_at_coe_iff
+      (f := fun x : E ↦ ‖x‖) (x := (0 : E)) (g := (g : Module.Dual ℝ E)))
+
+/-- A continuous-dual subgradient of the norm at the origin satisfies the pointwise estimate
+`|g y| ≤ ‖y‖`. -/
+lemma abs_apply_le_norm_of_mem_strongDualSubdifferential_norm_zero
+    {g : StrongDual ℝ E}
+    (hg : g ∈ ∂ₛ(fun x : E ↦ (‖x‖ : EReal))((0 : E))) :
+    ∀ y : E, |g y| ≤ ‖y‖ := by
+  intro y
+  have hpos : g y ≤ ‖y‖ :=
+    (mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm.mp hg) y
+  have hneg : -g y ≤ ‖y‖ := by
+    -- Evaluate the same support inequality at `-y` to recover the lower bound on `g y`.
+    simpa using
+      (mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm.mp hg) (-y)
+  -- Combine the upper and lower bounds into the absolute-value estimate.
+  refine abs_le.mpr ?_
+  constructor
+  · linarith
+  · exact hpos
+
+/-- Every continuous real-linear functional with norm at most one is a subgradient of the norm
+at the origin. -/
+lemma mem_strongDualSubdifferential_norm_zero_of_norm_le_one
+    {g : StrongDual ℝ E} (hg : ‖g‖ ≤ 1) :
+    g ∈ ∂ₛ(fun x : E ↦ (‖x‖ : EReal))((0 : E)) := by
+  rw [mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm]
+  intro y
+  have hopNorm : |g y| ≤ ‖g‖ * ‖y‖ := by
+    -- The operator norm controls each evaluation of the continuous linear functional `g`.
+    simpa [Real.norm_eq_abs] using (g.le_opNorm y)
+  have habs : |g y| ≤ ‖y‖ := by
+    calc
+      |g y| ≤ ‖g‖ * ‖y‖ := hopNorm
+      _ ≤ 1 * ‖y‖ := by
+        exact mul_le_mul_of_nonneg_right hg (norm_nonneg y)
+      _ = ‖y‖ := by simp
+  -- Drop from the absolute-value bound to the one-sided support inequality.
+  exact (le_abs_self (g y)).trans habs
+
+/-- The continuous-dual subdifferential of the norm at the origin is the closed unit ball of the
+dual norm. -/
+theorem strongDualSubdifferential_norm_zero_eq_closedBall :
+    ∂ₛ(fun x : E ↦ (‖x‖ : EReal))((0 : E)) =
+      closedBall (0 : StrongDual ℝ E) 1 := by
+  ext g
+  constructor
+  · intro hg
+    -- Convert subgradient membership into the pointwise absolute-value estimate and bound `‖g‖`.
+    have habs : ∀ y : E, |g y| ≤ ‖y‖ :=
+      abs_apply_le_norm_of_mem_strongDualSubdifferential_norm_zero hg
+    rw [Metric.mem_closedBall, dist_eq_norm]
+    simpa using
+      (g.opNorm_le_bound zero_le_one fun y ↦ by
+        simpa [Real.norm_eq_abs] using habs y)
+  · intro hg
+    -- Rewrite closed-ball membership as the dual norm bound and rebuild the subgradient.
+    have hnorm : ‖g‖ ≤ 1 := by
+      simpa [Metric.mem_closedBall, dist_eq_norm] using hg
+    exact mem_strongDualSubdifferential_norm_zero_of_norm_le_one hnorm
+
+/-- Membership in the norm subdifferential at the origin is equivalent to the dual norm bound
+`‖g‖ ≤ 1`. -/
+@[simp] theorem mem_strongDualSubdifferential_norm_zero_iff
+    {g : StrongDual ℝ E} :
+    g ∈ ∂ₛ(fun x : E ↦ (‖x‖ : EReal))((0 : E)) ↔ ‖g‖ ≤ 1 := by
+  rw [strongDualSubdifferential_norm_zero_eq_closedBall]
+  simp [Metric.mem_closedBall, dist_eq_norm]
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- In finite dimensions, the continuous-dual subdifferential is the image of the algebraic
+subdifferential under the canonical equivalence from algebraic to continuous linear functionals. -/
+theorem strongDualSubdifferential_eq_image_subdifferential
+    (f : E → EReal) (x : E) :
+    ∂ₛ f(x) =
+      (LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) ''
+        ∂ f(x) := by
+  ext g
+  constructor
+  · intro hg
+    refine ⟨(g : Module.Dual ℝ E), ?_, ?_⟩
+    · simpa using hg
+    · ext y
+      rfl
+  · rintro ⟨g, hg, rfl⟩
+    simpa [mem_strongDualSubdifferential] using hg
+
+end
+
+section
+
+open Bornology
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Continuous-dual subgradient membership is equivalent to the support inequality restricted
+to the effective domain, together with membership of the base point in that domain. -/
+lemma mem_strongDualSubdifferential_iff_forall_mem_effective_domain
+    (f : E → EReal) (x : E) (g : StrongDual ℝ E) :
+    g ∈ ∂ₛf(x) ↔
+      x ∈ effective_domain f ∧
+        ∀ y ∈ effective_domain f,
+          f y ≥ f x + (((g : Module.Dual ℝ E) (y - x) : ℝ) : EReal) := by
+  -- This is the public rewrite path from the strong-dual bridge back to the owner predicate.
+  rw [mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_iff_forall_mem_effective_domain]
+
+/-- Adding a scalar multiple of a continuous linear functional annihilating the direction
+of the effective domain preserves continuous-dual subgradient membership. -/
+lemma add_smul_mem_strongDualSubdifferential_of_annihilates_direction
+    (f : E → EReal) (x : E) {g v : StrongDual ℝ E}
+    (hg : g ∈ ∂ₛf(x))
+    (hv : ∀ w ∈ (affineSpan ℝ (effective_domain f)).direction,
+      ((v : Module.Dual ℝ E) w : ℝ) = 0)
+    (β : ℝ) :
+    g + β • v ∈ ∂ₛf(x) := by
+  rw [mem_strongDualSubdifferential_iff_forall_mem_effective_domain] at hg ⊢
+  rcases hg with ⟨hx, hg⟩
+  refine ⟨hx, ?_⟩
+  intro y hy
+  -- Both points lie in the affine span of the effective domain, so their difference lies in the
+  -- corresponding direction subspace where `v` vanishes.
+  have hx_aff : x ∈ affineSpan ℝ (effective_domain f) :=
+    subset_affineSpan ℝ (effective_domain f) hx
+  have hy_aff : y ∈ affineSpan ℝ (effective_domain f) :=
+    subset_affineSpan ℝ (effective_domain f) hy
+  have hdir : y - x ∈ (affineSpan ℝ (effective_domain f)).direction := by
+    simpa [vsub_eq_sub] using AffineSubspace.vsub_mem_direction hy_aff hx_aff
+  have hvzero : ((v : Module.Dual ℝ E) (y - x) : ℝ) = 0 := hv (y - x) hdir
+  -- Rewrite the new functional at `y - x`; the extra term disappears because the difference lies
+  -- in the annihilated direction space.
+  simpa [hvzero, smul_eq_mul, add_comm, add_left_comm, add_assoc] using hg y hy
+
+variable [FiniteDimensional ℝ E]
+
+/-- A strict dimension drop of the affine span of an effective domain gives a continuous
+linear functional that vanishes on its direction and has a nonzero evaluation. -/
+lemma exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt
+    (f : E → EReal)
+    (hdim :
+      Module.finrank ℝ (affineSpan ℝ (effective_domain f)).direction <
+        Module.finrank ℝ E) :
+    ∃ z : E, ∃ v : StrongDual ℝ E,
+      v z ≠ 0 ∧
+        ∀ w ∈ (affineSpan ℝ (effective_domain f)).direction,
+          ((v : Module.Dual ℝ E) w : ℝ) = 0 := by
+  let p : Submodule ℝ E := (affineSpan ℝ (effective_domain f)).direction
+  have hp_lt : p < ⊤ := Submodule.lt_top_of_finrank_lt_finrank hdim
+  have hp_ne_top : p ≠ ⊤ := ne_of_lt hp_lt
+  -- Pick a vector outside the direction space so that Hahn-Banach-style extension supplies a
+  -- dual vector annihilating `p` but not that witness.
+  obtain ⟨z, hz⟩ : ∃ z : E, z ∉ p := by
+    by_contra h
+    apply hp_ne_top
+    ext w
+    constructor
+    · intro hw
+      trivial
+    · intro _
+      by_contra hw
+      exact h ⟨w, hw⟩
+  obtain ⟨η, hηz, hηker⟩ := Submodule.exists_le_ker_of_notMem hz
+  let v : StrongDual ℝ E := LinearMap.toContinuousLinearMap η
+  refine ⟨z, v, ?_, ?_⟩
+  · -- The chosen witness remains nonzero after passing from the algebraic to the continuous dual.
+    simpa [v] using hηz
+  · -- Every vector in the direction lies in the kernel of the annihilator.
+    intro w hw
+    have hwker : w ∈ LinearMap.ker η := hηker hw
+    simpa [LinearMap.mem_ker, v] using hwker
+
+/-- In finite dimensions, a strict dimension drop of the affine span of the effective domain
+makes the continuous-dual subdifferential unbounded at every point of the algebraic
+subdifferential domain. -/
+theorem subdifferential_unbounded_of_dim_lt
+    (f : E → EReal) (x : E)
+    (hdim :
+      Module.finrank ℝ (affineSpan ℝ (effective_domain f)).direction <
+        Module.finrank ℝ E)
+    (hx : x ∈ subdifferential_domain f) :
+    ¬ IsBounded (∂ₛ f(x)) := by
+  -- Start from one owner-level subgradient and move it into the strong dual using finite
+  -- dimensionality.
+  rcases mem_subdifferential_domain.mp hx with ⟨η, hη⟩
+  let g₀ : StrongDual ℝ E := LinearMap.toContinuousLinearMap η
+  have hg₀ : g₀ ∈ ∂ₛf(x) := by
+    simpa [g₀] using hη
+  -- Codimension at least one yields a nontrivial annihilator of the affine-span direction.
+  rcases exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt f hdim with
+    ⟨z, v, hvz, hvdir⟩
+  -- The resulting affine line stays inside `∂ₛ f(x)`, so boundedness of `∂ₛ f(x)` would force
+  -- boundedness of that line.
+  intro hbounded
+  have hline_subset : Set.range (fun β : ℝ => g₀ + β • v) ⊆ ∂ₛf(x) := by
+    intro h hh
+    rcases hh with ⟨β, rfl⟩
+    exact add_smul_mem_strongDualSubdifferential_of_annihilates_direction f x hg₀ hvdir β
+  have hline_bounded : IsBounded (Set.range fun β : ℝ => g₀ + β • v) :=
+    IsBounded.subset hbounded hline_subset
+  exact not_isBounded_range_add_smul_of_eval_ne_zero hvz hline_bounded
+
+end

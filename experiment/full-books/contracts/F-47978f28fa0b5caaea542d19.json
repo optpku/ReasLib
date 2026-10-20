@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+  "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+  "units": [
+    {
+      "item_key": "C-fa194279dc2dc8d8f51957d1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "coordinateLinftySeminorm",
+      "kind": "def",
+      "line": 36,
+      "original_header": "def coordinateLinftySeminorm : Seminorm ℝ E",
+      "natural_language_context": "Helper for Proposition 6.48: the auxiliary seminorm whose value at `x` is the coordinate\n`ℓ∞` norm `‖x.ofLp‖`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-36b6f8aa180bc91869e21d17",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "coordinateLinftySeminorm_apply",
+      "kind": "lemma",
+      "line": 45,
+      "original_header": "@[simp] lemma coordinateLinftySeminorm_apply (x : E) :\n    coordinateLinftySeminorm x = ‖x.ofLp‖",
+      "natural_language_context": "Helper for Proposition 6.48: evaluating `coordinateLinftySeminorm` recovers the coordinate\n`ℓ∞` norm.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-eca6ca1f114c1d2bbca8588c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "real_sign_norm_le_one",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma real_sign_norm_le_one (r : ℝ) : ‖Real.sign r‖ ≤ 1",
+      "natural_language_context": "Helper for Proposition 6.48: the real sign always has norm at most `1`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-34028753890bdccfa0baf114",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "real_mul_sign_eq_abs",
+      "kind": "lemma",
+      "line": 57,
+      "original_header": "lemma real_mul_sign_eq_abs (r : ℝ) : r * Real.sign r = |r|",
+      "natural_language_context": "Helper for Proposition 6.48: multiplying a real number by its sign gives its absolute value.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d0ad53593465614cb97e8290",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "coordinate_sign_vector_norm_le_one",
+      "kind": "lemma",
+      "line": 66,
+      "original_header": "lemma coordinate_sign_vector_norm_le_one (y : E) :\n    ‖(WithLp.toLp (p",
+      "natural_language_context": "Helper for Proposition 6.48: the coordinate sign vector has `ℓ∞` norm at most `1`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b4cb0bf6457e763691049f56",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "coordinateLinftyDualUnitBall_eq_l1ClosedUnitBall",
+      "kind": "theorem",
+      "line": 82,
+      "original_header": "theorem coordinateLinftyDualUnitBall_eq_l1ClosedUnitBall :\n    alphaDualUnitBall coordinateLinftySeminorm = (B₁[(1 : ℝ)] : Set E)",
+      "natural_language_context": "Helper for Proposition 6.48: the dual unit ball of the coordinate `ℓ∞` seminorm is exactly the\nclosed `ℓ¹` unit ball `B₁[(1 : ℝ)]`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-66a7b9dc38073af5db04b572",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "coordinateLinftyPenalty_eq_alphaNormPenalty",
+      "kind": "lemma",
+      "line": 147,
+      "original_header": "lemma coordinateLinftyPenalty_eq_alphaNormPenalty (lam : ℝ) :\n    (fun y : E ↦ ((lam * ‖y.ofLp‖ : ℝ) : EReal)) = alphaNormPenalty coordinateLinftySeminorm lam",
+      "natural_language_context": "Helper for Proposition 6.48: the scaled coordinate `ℓ∞` penalty is `alphaNormPenalty` for\n`coordinateLinftySeminorm`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-221808ee9de31b19716a92b5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_48.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_linftyNorm_eq_sub_smul_projection_mapping_l1ClosedUnitBall",
+      "kind": "theorem",
+      "line": 159,
+      "original_header": "theorem prox_linftyNorm_eq_sub_smul_projection_mapping_l1ClosedUnitBall\n    (lam : ℝ) (hlam : 0 < lam) (x : E) :\n    prox[fun y : E ↦ ((lam * ‖y.ofLp‖ : ℝ) : EReal)] x =\n      Set.image (fun u : E ↦ x - lam • u)\n        (P[B₁[(1 : ℝ)]] (lam⁻¹ • x))",
+      "natural_language_context": "Proposition 6.48: on a finite Euclidean product `E = EuclideanSpace ℝ ι`, specializing to\n`ℝ^n` when `ι = Fin n`, the proximal mapping of the scaled `ℓ∞` norm\n`y ↦ λ ‖y.ofLp‖` is the affine image of the projection set onto the closed `ℓ¹` unit ball\n`B₁[(1 : ℝ)]`. This is the chapter's set-valued rendering of the textbook identity\n`prox_{λ ‖·‖∞}(x) = x - λ P_{B_{‖·‖₁}[0,1]}(x / λ)`.",
+      "source_sha256": "c55bfa5b33d52955ce5e0d743f87e0a024e005a9a43f6c762c626fbab0f2f12e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_33",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_47",
+        "Mathlib"
+      ]
+    }
+  ]
+}

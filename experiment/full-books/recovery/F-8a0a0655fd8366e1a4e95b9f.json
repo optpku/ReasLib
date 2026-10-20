@@ -54,13 +54,13 @@
     {
       "source_name": "real_operator_norm_eq_first_singular_value",
       "certificate": "recovered_8",
-      "public_reference": "_root_.real_operator_norm_eq_first_singular_value",
+      "public_reference": "_root_.LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "matrix_l2_op_norm_eq_first_singular_value",
       "certificate": "recovered_9",
-      "public_reference": "_root_.matrix_l2_op_norm_eq_first_singular_value",
+      "public_reference": "_root_.Matrix.l2_induced_matrix_norm_eq_max_singular_value",
       "method": "original_type_proof"
     },
     {
@@ -87,7 +87,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "b9a2a886491bb67d99f47ba749ff4bf4b451fdf262ae047cf5fb0db39ab965d9",
-  "source_target_sha256": "ac6ce3801836c13d6cebe879decbb236002b5a7f267f0ba3dbce3b39d9a3ec36"
+  "certificate_sha256": "0e08707142ae96f5155ff33da1687f508a2321ff19b95100707684b09f7e8921",
+  "source_target_sha256": "d11b6b4a4b17f04338ec28c97b91beecc898a99ab98ab49276916bde60995ffa"
 }

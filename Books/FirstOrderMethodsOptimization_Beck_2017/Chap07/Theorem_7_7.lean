@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_19
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_33
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
@@ -152,7 +151,7 @@ private lemma theorem7_7_orthogonal_transport_orthogonalRectangularDiagonalMap_e
 
 /-- Helper for Theorem 7.7: conjugating the rectangular diagonal model back by the same orthogonal
 factors recovers the bare rectangular diagonal matrix. -/
-private lemma theorem7_7_orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal
+private lemma theorem7_7_orthogonal_conjugate_rectangularDiagonal_eq
     (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : Fin (min m n) → ℝ) :
     ((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V x * (V : Mₙ) =
@@ -170,7 +169,7 @@ private lemma theorem7_7_singular_value_function_orthogonal_rectangular_eq
     (Z : 𝕄) :
     singular_value_function (((U : Mₘ)ᵀ) * Z * (V : Mₙ)) = singular_value_function Z := by
   obtain ⟨U1, V1, hZ⟩ :=
-    exists_orthogonal_rectangular_diagonalization_with_singular_value_function Z
+    exists_orthogonal_rectangular_diagonalization Z
   have htransport :
       ((U : Mₘ)ᵀ) * Z * (V : Mₙ) =
         orthogonalRectangularDiagonalMap (U⁻¹ * U1) (V⁻¹ * V1) (singular_value_function Z) := by
@@ -199,7 +198,7 @@ private lemma theorem7_7_singular_value_function_orthogonal_rectangular_eq
   -- The transported matrix is still an orthogonal image of the same ordered singular-value
   -- vector, so the Chapter 7 rectangular diagonal characterization reads off the same profile.
   rw [htransport, theorem7_7_orthogonalRectangularDiagonalMap_eq_profileMap]
-  exact singular_value_function_orthogonalRectangularDiagonalMap_eq_of_nonneg_antitone
+  exact singular_value_function_orthogonalRectangularDiagonalProfileMap_eq
     (U⁻¹ * U1) (V⁻¹ * V1) (singular_value_function Z)
     (singular_value_function_nonneg Z) (singular_value_function_antitone Z)
 
@@ -284,7 +283,7 @@ lemma proximal_objective_matrixSpectralLift_orthogonal_rectangular_eq
       (((U : Mₘ)ᵀ) * Z * (V : Mₙ)) - rectangularDiagonal d
           = (((U : Mₘ)ᵀ) * Z * (V : Mₙ)) -
               (((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V d * (V : Mₙ)) := by
-                rw [theorem7_7_orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal]
+                rw [theorem7_7_orthogonal_conjugate_rectangularDiagonal_eq]
       _ = (((U : Mₘ)ᵀ) * Z - ((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V d) * (V : Mₙ) := by
             exact
               (Matrix.sub_mul (((U : Mₘ)ᵀ) * Z) (((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V d)

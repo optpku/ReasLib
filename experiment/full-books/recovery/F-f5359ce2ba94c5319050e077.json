@@ -48,13 +48,13 @@
     {
       "source_name": "helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty",
+      "public_reference": "_root_.isPreconnected_iff_ordConnected",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_2_8_intervalProperty_lt_iff_ordConnected",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForTheorem_2_8_intervalProperty_lt_iff_ordConnected",
+      "public_reference": "_root_.Set.forall_Icc_subset_of_lt_iff_ordConnected",
       "method": "original_type_proof"
     },
     {
@@ -78,7 +78,7 @@
     {
       "source_name": "helperForTheorem_2_9_isConnected_image_of_continuous",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForTheorem_2_9_isConnected_image_of_continuous",
+      "public_reference": "_root_.IsConnected.image",
       "method": "original_type_proof"
     },
     {
@@ -102,7 +102,7 @@
     {
       "source_name": "helperForTheorem_2_11_isOpen_singleton_subtype",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForTheorem_2_11_isOpen_singleton_subtype",
+      "public_reference": "_root_.DiscreteTopology.of_forall_le_dist",
       "method": "original_type_proof"
     },
     {
@@ -177,7 +177,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8e4506707a7fcf4f604d7615adb9320ea863b151fe5a07f6fcc082731cedb91d",
-  "source_target_sha256": "c85ab6c165d950e4ca26c76e913e7d2428f0f268b703c696544b3b1e49809202"
+  "certificate_sha256": "e940583a4de21c44e8d758885c9a0ce8e7bb360c4e03c2bac464f7059a6377ec",
+  "source_target_sha256": "566db17b529f026ad3e261a9379e2e8da9c772741f411ea7248769d0b4e33db0"
 }

@@ -6,31 +6,31 @@
     {
       "source_name": "supportFunctionPrimal_le_of_inner_sub_nonpos",
       "certificate": "recovered_0",
-      "public_reference": "_root_.supportFunctionPrimal_le_of_inner_sub_nonpos",
+      "public_reference": "_root_.SupportFunction.supportFunctionPrimal_le_of_inner_sub_nonpos",
       "method": "original_type_proof"
     },
     {
       "source_name": "existsSupportFunctionGapOfMemNotMemClosedConvex",
       "certificate": "recovered_1",
-      "public_reference": "_root_.existsSupportFunctionGapOfMemNotMemClosedConvex",
+      "public_reference": "_root_.SupportFunction.existsSupportFunctionGapOfMemNotMemClosedConvex",
       "method": "original_type_proof"
     },
     {
       "source_name": "subset_of_support_function_eq_of_closed_convex_right",
       "certificate": "recovered_2",
-      "public_reference": "_root_.subset_of_support_function_eq_of_closed_convex_right",
+      "public_reference": "_root_.SupportFunction.subset_of_support_function_eq_of_closed_convex_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "eq_iff_support_function_eq_of_closed_convex",
       "certificate": "recovered_3",
-      "public_reference": "_root_.eq_iff_support_function_eq_of_closed_convex",
+      "public_reference": "_root_.SupportFunction.eq_iff_support_function_eq_of_closed_convex",
       "method": "original_type_proof"
     },
     {
       "source_name": "eq_of_support_function_eq_of_closed_convex",
       "certificate": "recovered_4",
-      "public_reference": "_root_.eq_of_support_function_eq_of_closed_convex",
+      "public_reference": "_root_.SupportFunction.eq_of_support_function_eq_of_closed_convex",
       "method": "original_type_proof"
     }
   ],
@@ -45,7 +45,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "d6351369c686b1c89ae84629ed620439bcad7338f20545e26cf03f902483e208",
-  "source_target_sha256": "dbd4e5f2dc1c5d768f32e10a5b581c422ae40f2f8cb3d3d2f375b52800d93bf9"
+  "certificate_sha256": "7f1c81faca94a6d1fa0dae7ef8944dfede8356b2b90a13dafb00ee84aa7aec73",
+  "source_target_sha256": "a8dc90ee99f75dc31fc99f6d9d9a84f647c41ab9063c0742b13f5b0ff05cee55"
 }

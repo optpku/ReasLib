@@ -1,8 +1,6 @@
-import Mathlib.Data.EReal.Basic
-import Mathlib.LinearAlgebra.Dual.Defs
-import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+import ReasLib.Analysis.Convex.Subdifferential
 
 universe u
 
@@ -10,22 +8,19 @@ section
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
-/- Definition 8.7 is `source-facing`: the textbook introduces a deterministic rule that chooses,
-for each feasible point `x ∈ C`, one member of the owner set `subdifferential f x = ∂ f(x)`.
-This is genuine data, not merely an existence claim, so the public API is a function on `C`
-equipped with the pointwise membership property, without any existential wrapper or separate choice
-operator. -/
-
-/-- Definition 8.7: a subgradient selection for `f` on `C` is a deterministic rule assigning to
+/- Definition 8.7: a subgradient selection for `f` on `C` is a deterministic rule assigning to
 each `x ∈ C` a chosen subgradient `f'(x) ∈ ∂ f(x)`, that is, a function `C → E*` whose value at
 every feasible point belongs to the subdifferential of `f` at that point. -/
-structure SubgradientSelection (f : E → EReal) (C : Set E) where
-  toFun : C → Module.Dual ℝ E
-  mem_subdifferential : ∀ x : C, toFun x ∈ subdifferential f x.1
+#check (_root_.SubgradientSelection : (E → EReal) → Set E → Type u)
 
-/-- A subgradient selection is evaluated at a feasible point by returning the chosen subgradient. -/
-def SubgradientSelection.eval {f : E → EReal} {C : Set E} (s : SubgradientSelection f C)
-    (x : C) : Module.Dual ℝ E :=
-  s.toFun x
+#check (_root_.SubgradientSelection.toFun :
+  {f : E → EReal} → {C : Set E} → SubgradientSelection f C → C → Module.Dual ℝ E)
+
+#check (_root_.SubgradientSelection.mem_subdifferential :
+  {f : E → EReal} → {C : Set E} → (s : SubgradientSelection f C) →
+    ∀ x : C, s.toFun x ∈ subdifferential f x.1)
+
+#check (_root_.SubgradientSelection.eval :
+  {f : E → EReal} → {C : Set E} → SubgradientSelection f C → C → Module.Dual ℝ E)
 
 end

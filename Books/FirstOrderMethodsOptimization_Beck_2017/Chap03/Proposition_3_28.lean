@@ -228,7 +228,7 @@ private lemma affineSpectralSubgradientVector_mem_subdifferential_via_pullback
 `(yᵀ A₁ y, yᵀ A₂ y, ..., yᵀ A_m y)` is a Euclidean subgradient of
 `x ↦ λ_max (A₀ + ∑ i, xᵢ Aᵢ)` at `x` whenever `y` is a normalized eigenvector for the largest
 eigenvalue of `A₀ + ∑ i, xᵢ Aᵢ`. -/
-theorem affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt_affineSymmetricMaxEigenvalue
+theorem affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt
     (A0 : 𝕊) (A : Fin m → 𝕊) (x : Em) (y : En) (hy_norm : ‖y‖ = 1)
     (hy_eigen :
       (A0 + ∑ i, x i • A i) *ᵥ y =

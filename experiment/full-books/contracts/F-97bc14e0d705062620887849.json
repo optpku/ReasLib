@@ -1,0 +1,213 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+  "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+  "units": [
+    {
+      "item_key": "C-926e6edae8a359fa4cec5d5b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_inner_iterate",
+      "kind": "def",
+      "line": 30,
+      "original_header": "def cyclic_block_proximal_gradient_inner_iterate\n    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (xk : (i : Fin p) \u2192 Ei i) (i : \u2115) : (j : Fin p) \u2192 Ei j",
+      "natural_language_context": "Starting from an outer iterate `x^k`, the inner stage `x^{k,i}` of the cyclic block\nproximal-gradient method is obtained by successively applying the first `min i p` one-block\nupdates in cyclic order.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-94b6d9ef17175b5d1d645006",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_method",
+      "kind": "def",
+      "line": 44,
+      "original_header": "def cyclic_block_proximal_gradient_method\n    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (x0 : interior (effective_domain f)) : \u2115 \u2192 ((i : Fin p) \u2192 Ei i)\n  | 0 => x0\n  | k + 1 =>\n      cyclic_block_proximal_gradient_inner_iterate hproblem\n        (cyclic_block_proximal_gradient_method hproblem x0 k) p\n\nsection\n\nvariable (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\nvariable (x0 : interior (effective_domain f))\n\nlocal notation \"x[\" k \"]\" =>\n  cyclic_block_proximal_gradient_method hproblem x0 k\n\nlocal notation \"x[\" k \",\" i \"]\" =>\n  cyclic_block_proximal_gradient_inner_iterate hproblem x[k] i\n\n-- Proof sketch: unfold `cyclic_block_proximal_gradient_inner_iterate`; the truncated fold length\n-- is `min 0 p = 0`, so the fold returns the starting outer iterate unchanged.\n/-- The initial inner stage of a CBPG cycle is the current outer iterate. -/",
+      "natural_language_context": "Algorithm 11.4: for an initial point `x^0 \u2208 int(dom f)`, the cyclic block proximal gradient\nmethod generates outer iterates `x^k` by setting `x^{k,0} = x^k`, then cycling through the block\nupdates `x^{k,i} = x^{k,i-1} + U_i(T_{L_i}(x^{k,i-1}) - x_i^{k,i-1})`, and finally defining\n`x^{k+1} = x^{k,p}`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d091283fe812a01a0e280bb8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_inner_iterate_zero",
+      "kind": "theorem",
+      "line": 66,
+      "original_header": "@[simp] theorem cyclic_block_proximal_gradient_inner_iterate_zero\n    (xk : (i : Fin p) \u2192 Ei i) :\n    cyclic_block_proximal_gradient_inner_iterate hproblem xk 0 = xk",
+      "natural_language_context": "The initial inner stage of a CBPG cycle is the current outer iterate.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dba6973ac3f62baa9108b502",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_prefix_fold_eq_inner_iterate",
+      "kind": "lemma",
+      "line": 78,
+      "original_header": "lemma cyclic_block_proximal_gradient_prefix_fold_eq_inner_iterate\n    (xk : (i : Fin p) \u2192 Ei i) {i : \u2115} (hi : i < p) :\n    Fin.foldl i\n      (fun x j \u21a6\n        let i' : Fin p",
+      "natural_language_context": "Helper for Algorithm 11.4: the prefix fold occurring in the `(i + 1)`-stage decomposition is\nexactly the stage-`i` CBPG inner iterate.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "cyclic_block_proximal_gradient_prefix_fold_eq_inner_iterate"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0bc4814fa0ad82fc9291ba7e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_last_cast_eq",
+      "kind": "lemma",
+      "line": 117,
+      "original_header": "lemma cyclic_block_proximal_gradient_last_cast_eq\n    {i : \u2115} (hi : i < p) :\n    Fin.castLE (Nat.succ_le_of_lt hi) (Fin.last i) = (\u27e8i, hi\u27e9 : Fin p)",
+      "natural_language_context": "Helper for Algorithm 11.4: the final index selected by the `(i + 1)`-stage fold is the block\n`\u27e8i, hi\u27e9`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b614b355122383510cbc3628",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_inner_iterate_succ",
+      "kind": "theorem",
+      "line": 125,
+      "original_header": "theorem cyclic_block_proximal_gradient_inner_iterate_succ\n    (xk : (i : Fin p) \u2192 Ei i) {i : \u2115} (hi : i < p) :\n    let i' : Fin p",
+      "natural_language_context": "Advancing one inner stage applies the one-block CBPG update in the next cyclic block, written\nin the source-facing form `x + \ud835\udcb0[i](...)`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-abe7200f9493fd8f7461d27a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_method_zero",
+      "kind": "theorem",
+      "line": 160,
+      "original_header": "@[simp] theorem cyclic_block_proximal_gradient_method_zero :\n    x[0] = x0",
+      "natural_language_context": "The CBPG outer sequence starts at the prescribed initial point `x^0`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0542557a1b5bf0aa6b643569",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_method_inner_zero",
+      "kind": "theorem",
+      "line": 168,
+      "original_header": "@[simp] theorem cyclic_block_proximal_gradient_method_inner_zero (k : \u2115) :\n    x[k, 0] = x[k]",
+      "natural_language_context": "At each outer iteration `k`, the initial inner stage `x^{k,0}` agrees with the current outer\niterate `x^k`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cce36ca3abfe2ac98258062f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_method_inner_succ",
+      "kind": "theorem",
+      "line": 178,
+      "original_header": "theorem cyclic_block_proximal_gradient_method_inner_succ\n    (k : \u2115) {i : \u2115} (hi : i < p) :\n    let i' : Fin p",
+      "natural_language_context": "For `i < p`, the next inner stage of CBPG is obtained by the one-block prox-gradient update of\nthe current stage in block `\u27e8i, hi\u27e9`, in the textbook form `x + \ud835\udcb0[i](...)` corresponding to\nblock `i + 1`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5f243bbb8c11609aaf43c8a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_4.lean",
+      "chapter": "Chap11",
+      "source_name": "cyclic_block_proximal_gradient_method_succ",
+      "kind": "theorem",
+      "line": 190,
+      "original_header": "theorem cyclic_block_proximal_gradient_method_succ (k : \u2115) :\n    x[k + 1] = x[k, p]",
+      "natural_language_context": "Each outer CBPG iterate is the terminal inner stage of the preceding full block cycle:\n`x^{k+1} = x^{k,p}`.",
+      "source_sha256": "8b9613ca029907ed363d06cc259ae5774870205d5b2e2a06bef0bb1cb3d7a6d8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_3",
+        "Mathlib"
+      ]
+    }
+  ]
+}

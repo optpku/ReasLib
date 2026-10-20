@@ -1,6 +1,7 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_8
+import ReasLib.Analysis.Optimization.NonnegativeAffineFeasibility
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -8,7 +9,7 @@ namespace Recovery_F_92fd7c78b7d1c0be26d92c7d
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 noncomputable section
 
@@ -19,24 +20,29 @@ section
 
 variable {m n : ℕ}
 
-/- Algorithm 8.8 is `source-facing`: the textbook specializes the alternating projection idea to
-the feasibility problem `A x = b`, `x ≥ 0`, and writes the affine projection step in the explicit
-matrix form `x - Aᵀ (A Aᵀ)⁻¹ (A x - b)`. The canonical owners already present in the project for
-the two pieces of the update are the nonnegative orthant `Set.Ici (0 : Fin n → ℝ)` and the
-coordinatewise positive part `x⁺`. Because the displayed recursion itself is the mathematical
-content of the item, the public API records that specialized iterate sequence directly. -/
+                                                                                                
+                                                                                                 
+                                                                                                
+                                                                                          
+                                                                                             
+                                                                                          
 
--- Proof sketch: the positive part is the pointwise supremum `x ⊔ 0`, so every coordinate of `x⁺`
--- is nonnegative and hence `x⁺` belongs to the orthant `Set.Ici 0`.
-/-  The coordinatewise positive part of a real vector lies in the nonnegative orthant. -/
+                                                                                                 
+                                                                    
+                                                                                         
 
 theorem recovered_0 (x : Fin n → ℝ) :
     x⁺ ∈ Set.Ici (0 : Fin n → ℝ) := by
-  first
-  | exact _root_.posPart_mem_nonnegative_orthant
-  | solve | apply _root_.posPart_mem_nonnegative_orthant <;> assumption
+  -- Membership in the orthant is exactly pointwise nonnegativity.
+  simpa [Set.mem_Ici] using posPart_nonneg x
+
+/-  Algorithm 8.8: given a real matrix `A` with `A Aᵀ` invertible, a right-hand side `b`, and an
+initial point `x0 ∈ ℝ^n_+`, Algorithm 1 generates the sequence
+`x^{k+1} = [x^k - Aᵀ (A Aᵀ)⁻¹ (A x^k - b)]_+`, where `[·]_+` is the coordinatewise positive part.
+-/
 
 #print axioms recovered_0
+alias «posPart_mem_nonnegative_orthant» := recovered_0
 
 def recovered_1
     (A : Matrix (Fin m) (Fin n) ℝ) [Invertible (A * A.transpose)] (b : Fin m → ℝ)
@@ -49,10 +55,11 @@ def recovered_1
           ((xk : Fin n → ℝ) - Aᵀ *ᵥ ((A * Aᵀ)⁻¹ *ᵥ (A *ᵥ (xk : Fin n → ℝ) - b)))⟩
 
 
-example : @recovered_1 = @_root_.nonnegative_affine_feasibility_method := by
+example : @recovered_1 = (by first | exact @_root_.nonnegative_affine_feasibility_method | (apply _root_.nonnegative_affine_feasibility_method <;> assumption) | (intros; apply _root_.nonnegative_affine_feasibility_method <;> assumption)) := by
   funext m n A instInv b x0 k
   cases k <;> rfl
 #print axioms recovered_1
+noncomputable abbrev nonnegative_affine_feasibility_method := @_root_.nonnegative_affine_feasibility_method
 section
 
 variable (A : Matrix (Fin m) (Fin n) ℝ) [Invertible (A * A.transpose)] (b : Fin m → ℝ)
@@ -60,26 +67,31 @@ variable (x0 : Set.Ici (0 : Fin n → ℝ))
 
 local notation "x[" k "]" => nonnegative_affine_feasibility_method A b x0 k
 
--- Proof sketch: unfold the recursive definition of `nonnegative_affine_feasibility_method` at
--- `0`.
-/-  The nonnegative affine-feasibility sequence starts at the prescribed initial point. -/
+                                                                                              
+       
+                                                                                          
 
 theorem recovered_2 :
     x[0] = x0 := by
   first
   | exact _root_.nonnegative_affine_feasibility_method_zero
   | solve | apply _root_.nonnegative_affine_feasibility_method_zero <;> assumption
+  | solve | symm; apply _root_.nonnegative_affine_feasibility_method_zero <;> assumption
 
 #print axioms recovered_2
+alias «nonnegative_affine_feasibility_method_zero» := recovered_2
 
 theorem recovered_3 (k : ℕ) :
     (x[k + 1] : Fin n → ℝ) =
       ((x[k] : Fin n → ℝ) - Aᵀ *ᵥ ((A * Aᵀ)⁻¹ *ᵥ (A *ᵥ (x[k] : Fin n → ℝ) - b)))⁺ := by
   first
   | exact _root_.nonnegative_affine_feasibility_method_succ
+  | exact _root_.nonnegative_affine_feasibility_method_succ (k := k)
   | solve | apply _root_.nonnegative_affine_feasibility_method_succ <;> assumption
+  | solve | symm; apply _root_.nonnegative_affine_feasibility_method_succ <;> assumption
 
 #print axioms recovered_3
+alias «nonnegative_affine_feasibility_method_succ» := recovered_3
 end
 
 end

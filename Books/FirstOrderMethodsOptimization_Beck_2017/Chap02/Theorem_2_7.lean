@@ -1,6 +1,10 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+public import ReasLib.Analysis.Convex.PartialInfimum
+import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 universe u v
 
@@ -37,84 +41,27 @@ lemma ereal_le_coe_of_forall_pos_add {z : EReal} {r : ℝ}
     simpa [hsEq] using h (s - r) (sub_pos.mpr hrs')
   exact (not_le.mpr hsz) hzle
 
-/-- Helper for Theorem 2.7: an `ε`-approximate pair of fiber minimizers yields an
+/- Helper for Theorem 2.7: an `ε`-approximate pair of fiber minimizers yields an
 `ε`-approximate convexity bound for the partial infimum. -/
-lemma partialInf_combo_le_addEps_of_epigraph [Nonempty V]
-    {f : E × V → EReal} (hf : is_convex_function f)
-    {x₁ x₂ : E} {r₁ r₂ a b ε : ℝ}
-    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) (hε : 0 < ε)
-    (hx₁ : sInf (Set.range (fun y : V ↦ f (x₁, y))) ≤ (r₁ : EReal))
-    (hx₂ : sInf (Set.range (fun y : V ↦ f (x₂, y))) ≤ (r₂ : EReal)) :
-    sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
-      ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
-  -- Upgrade the endpoint epigraph bounds to strict `rᵢ + ε` bounds so that `csInf` gives witnesses.
-  have hx₁lt : sInf (Set.range (fun y : V ↦ f (x₁, y))) < ((r₁ + ε : ℝ) : EReal) := by
-    exact lt_of_le_of_lt hx₁ (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right r₁ hε))
-  have hx₂lt : sInf (Set.range (fun y : V ↦ f (x₂, y))) < ((r₂ + ε : ℝ) : EReal) := by
-    exact lt_of_le_of_lt hx₂ (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right r₂ hε))
-  obtain ⟨y₁, hy₁⟩ := exists_fiber_lt_of_sInf_range_lt hx₁lt
-  obtain ⟨y₂, hy₂⟩ := exists_fiber_lt_of_sInf_range_lt hx₂lt
-  have hfepi : Convex ℝ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} :=
-    (is_convex_function_iff_convex_real_epigraph f).mp hf
-  have hmem₁ :
-      ((((x₁, y₁) : E × V), r₁ + ε) : (E × V) × ℝ) ∈ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} := by
-    exact le_of_lt hy₁
-  have hmem₂ :
-      ((((x₂, y₂) : E × V), r₂ + ε) : (E × V) × ℝ) ∈ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} := by
-    exact le_of_lt hy₂
-  -- Convexity of the epigraph of `f` controls the convex combination of the approximate minimizers.
-  have hvalue :
-      f (a • x₁ + b • x₂, a • y₁ + b • y₂)
-        ≤ ((a * (r₁ + ε) + b * (r₂ + ε) : ℝ) : EReal) := by
-    simpa using (convex_iff_add_mem.mp hfepi) hmem₁ hmem₂ ha hb hab
-  have hsInf :
+#check (_root_.partialInf_combo_le_addEps_of_epigraph :
+  ∀ [Nonempty V] {f : E × V → EReal}, is_convex_function f →
+    ∀ {x₁ x₂ : E} {r₁ r₂ a b ε : ℝ},
+      0 ≤ a → 0 ≤ b → a + b = 1 → 0 < ε →
+      sInf (Set.range (fun y : V ↦ f (x₁, y))) ≤ (r₁ : EReal) →
+      sInf (Set.range (fun y : V ↦ f (x₂, y))) ≤ (r₂ : EReal) →
       sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
-        ≤ f (a • x₁ + b • x₂, a • y₁ + b • y₂) := by
-    exact sInf_le (Set.mem_range_self (a • y₁ + b • y₂))
-  have hring : a * (r₁ + ε) + b * (r₂ + ε) = a * r₁ + b * r₂ + ε := by
-    nlinarith [hab]
-  have hvalue' :
-      f (a • x₁ + b • x₂, a • y₁ + b • y₂) ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
-    rwa [hring] at hvalue
-  exact hsInf.trans hvalue'
+        ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal))
 
-/-- Theorem 2.7: convexity is preserved under partial minimization. In Lean, the source value
+/- Theorem 2.7: convexity is preserved under partial minimization. In Lean, the source value
 function `x ↦ inf_y f (x, y)` is realized as
 `x ↦ sInf (Set.range (fun y : V ↦ f (x, y)))`. -/
-theorem partial_infimum_is_convex_function
-    {f : E × V → EReal} (hf : is_convex_function f) :
-    is_convex_function (fun x ↦ sInf (Set.range (fun y : V ↦ f (x, y)))) := by
-  rw [is_convex_function_iff_convex_real_epigraph]
-  by_cases hV : Nonempty V
-  · letI : Nonempty V := hV
-    rw [convex_iff_add_mem]
-    intro p₁ hp₁ p₂ hp₂ a b ha hb hab
-    rcases p₁ with ⟨x₁, r₁⟩
-    rcases p₂ with ⟨x₂, r₂⟩
-    -- Route correction: the partial infimum need not be attained, so we work with
-    -- `ε`-approximate fiber minimizers and then close by letting `ε → 0`.
-    have happrox : ∀ ε > 0,
-        sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
-          ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
-      intro ε hε
-      exact partialInf_combo_le_addEps_of_epigraph hf ha hb hab hε hp₁ hp₂
-    exact ereal_le_coe_of_forall_pos_add happrox
-  · have hIsEmpty : IsEmpty V := not_nonempty_iff.mp hV
-    rw [convex_iff_add_mem]
-    intro p₁ hp₁ p₂ hp₂ a b ha hb hab
-    rcases p₁ with ⟨x₁, r₁⟩
-    have hp₁' : sInf (Set.range (fun y : V ↦ f (x₁, y))) ≤ (r₁ : EReal) := hp₁
-    -- If the fiber is empty, the partial infimum is `⊤`, so no real epigraph point can exist.
-    have hsInfTop : sInf (Set.range (fun y : V ↦ f (x₁, y))) = (⊤ : EReal) := by
-      rw [Set.range_eq_empty_iff.2 hIsEmpty, sInf_empty]
-    have htop : (⊤ : EReal) ≤ (r₁ : EReal) := by
-      simp [hsInfTop] at hp₁'
-    exact (not_lt_of_ge htop (EReal.coe_lt_top r₁)).elim
+#check (_root_.partial_infimum_is_convex_function :
+  ∀ {f : E × V → EReal}, is_convex_function f →
+    is_convex_function (fun x ↦ sInf (Set.range (fun y : V ↦ f (x, y)))))
 
-/-- Companion rewriting of `partial_infimum_is_convex_function` in `iInf` notation. -/
-theorem partial_iInf_is_convex_function
-    {f : E × V → EReal} (hf : is_convex_function f) :
-    is_convex_function (fun x ↦ ⨅ y : V, f (x, y)) := by
-  simpa using partial_infimum_is_convex_function hf
+/- Companion rewriting of `partial_infimum_is_convex_function` in `iInf` notation. -/
+#check (_root_.partial_iInf_is_convex_function :
+  ∀ {f : E × V → EReal}, is_convex_function f →
+    is_convex_function (fun x ↦ ⨅ y : V, f (x, y)))
 
 end

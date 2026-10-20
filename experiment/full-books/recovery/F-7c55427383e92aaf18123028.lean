@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_8
+import ReasLib.Analysis.Calculus.DirectionalDerivative
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -18,7 +22,7 @@ elab "recoveryPrivate% " key:str : term => do
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 universe u v
 
@@ -31,26 +35,14 @@ variable {E : Type u} {ι : Type v}
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable [Finite ι] [Nonempty ι]
 
-/- This item is `source-facing` in the chapter directional-derivative API. The owner
-notions are `has_directional_derivative_at` and `directional_derivative` from Definition 3.8. The
-active-index collection is auxiliary derived data, so this file keeps it inline in the theorem
-statement instead of introducing a parallel public wrapper around the canonical active-index
-subtype `{i : ι // f i x = ⨆ j : ι, f j x}`. The source-facing theorem below uses the textbook
-proper/`effective_domain` assumptions, while the more general `finite_domain` formulation is kept
-as a reusable companion helper. -/
-recall has_directional_derivative_at
-recall directional_derivative
-recall effective_domain
-recall finite_domain
+                                                                                                 
+                                                                              
+                                                                                              
+                                                                                               
+                                         
 
--- Semantic recall note: no upstream mathlib theorem for this extended-real active-index max rule
--- surfaced in semantic search. The source proof uses the convergence identity
--- `t * ((fᵢ (x + t d) - fᵢ x) / t) + fᵢ x → fᵢ x`, so the formal statement records the needed
--- finite real-valued directional-derivative witnesses explicitly and keeps the `finite_domain`
--- variant as a companion generalization.
-
-/-  Helper for Theorem 3.9: a branch with a finite directional derivative at an interior finite
-domain point is right-continuous along the ray `x + t • d` as `t → 0⁺`. -/
+                                                                                               
+                                                                          
 
 private lemma recovered_0
     {g : E → EReal} {x d : E}
@@ -58,11 +50,13 @@ private lemma recovered_0
     (hdir : ∃ ℓ : ℝ, has_directional_derivative_at g x d (ℓ : EReal)) :
     Tendsto (fun t : ℝ ↦ g (x + t • d)) (𝓝[>] (0 : ℝ)) (𝓝 (g x)) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.branch_tendsto_right_of_has_directional_derivative_at")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.branch_tendsto_right_of_has_directional_derivative_at") (g := g) (x := x) (d := d) (hx := hx) (hdir := hdir)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.branch_tendsto_right_of_has_directional_derivative_at") <;> assumption
+  | exact _root_.branch_tendsto_right_of_has_directional_derivative_at
+  | exact _root_.branch_tendsto_right_of_has_directional_derivative_at (g := g) (x := x) (d := d) (hx := hx) (hdir := hdir)
+  | solve | apply _root_.branch_tendsto_right_of_has_directional_derivative_at <;> assumption
+  | solve | symm; apply _root_.branch_tendsto_right_of_has_directional_derivative_at <;> assumption
 
 #print axioms recovered_0
+alias «branch_tendsto_right_of_has_directional_derivative_at» := recovered_0
 omit [Nonempty ι] in
 
 private lemma recovered_1
@@ -72,11 +66,13 @@ private lemma recovered_1
     (i j : ι) (hi : f i x = ⨆ k : ι, f k x) (hj : f j x ≠ ⨆ k : ι, f k x) :
     ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), f j (x + t • d) < f i (x + t • d) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_inactive_lt_active_branch")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_inactive_lt_active_branch") (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir) (i := i) (j := j) (hi := hi) (hj := hj)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_inactive_lt_active_branch") <;> assumption
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.eventually_inactive_lt_active_branch")
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.eventually_inactive_lt_active_branch") (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir) (i := i) (j := j) (hi := hi) (hj := hj)
+  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.eventually_inactive_lt_active_branch") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.eventually_inactive_lt_active_branch") <;> assumption
 
 #print axioms recovered_1
+alias «eventually_inactive_lt_active_branch» := recovered_1
 
 private lemma recovered_2
     (f : ι → E → EReal) (x d : E) {t : ℝ} (ht : 0 < t) :
@@ -87,11 +83,13 @@ private lemma recovered_2
         (fun i : {i : ι // f i x = ⨆ j : ι, f j x} ↦
           (f i.1 (x + t • d) - f i.1 x) / (t : EReal)) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.active_iSup_quotient_eq_iSup_quotients")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.active_iSup_quotient_eq_iSup_quotients") (f := f) (x := x) (d := d) (t := t) (ht := ht)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.active_iSup_quotient_eq_iSup_quotients") <;> assumption
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.active_iSup_quotient_eq_iSup_quotients")
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.active_iSup_quotient_eq_iSup_quotients") (f := f) (x := x) (d := d) (t := t) (ht := ht)
+  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.active_iSup_quotient_eq_iSup_quotients") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.DirectionalDerivative.0.active_iSup_quotient_eq_iSup_quotients") <;> assumption
 
 #print axioms recovered_2
+alias «active_iSup_quotient_eq_iSup_quotients» := recovered_2
 
 private lemma recovered_3
     (f : ι → E → EReal) (x d : E)
@@ -101,11 +99,13 @@ private lemma recovered_3
       (⨆ i : ι, f i (x + t • d)) =
         iSup (fun i : {i : ι // f i x = ⨆ j : ι, f j x} ↦ f i.1 (x + t • d)) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_iSup_eq_iSup_active_branches")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_iSup_eq_iSup_active_branches") (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.eventually_iSup_eq_iSup_active_branches") <;> assumption
+  | exact _root_.eventually_iSup_eq_iSup_active_branches
+  | exact _root_.eventually_iSup_eq_iSup_active_branches (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir)
+  | solve | apply _root_.eventually_iSup_eq_iSup_active_branches <;> assumption
+  | solve | symm; apply _root_.eventually_iSup_eq_iSup_active_branches <;> assumption
 
 #print axioms recovered_3
+alias «eventually_iSup_eq_iSup_active_branches» := recovered_3
 
 private theorem recovered_4
     (f : ι → E → EReal) (x d : E)
@@ -115,12 +115,68 @@ private theorem recovered_4
       iSup
         (fun i : {i : ι // f i x = ⨆ j : ι, f j x} ↦
           directional_derivative (f i) x d) := by
-  first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.directional_derivative_iSup_eq_iSup_active_indices_core")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.directional_derivative_iSup_eq_iSup_active_indices_core") (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9.0.directional_derivative_iSup_eq_iSup_active_indices_core") <;> assumption
-
+  classical
+  let supx : EReal := ⨆ j : ι, f j x
+  let A : Type v := {i : ι // f i x = supx}
+  obtain ⟨i0, hi0⟩ : ∃ i : ι, f i x = supx := by
+    simpa [supx] using (exists_eq_ciSup_of_finite : ∃ i : ι, f i x = ⨆ j : ι, f j x)
+  letI : Nonempty A := ⟨⟨i0, hi0⟩⟩
+  letI : Fintype A := Fintype.ofFinite A
+  have hactiveTendsto :
+      Tendsto
+        (fun t : ℝ ↦
+          Finset.univ.sup
+            (fun i : A ↦ (f i.1 (x + t • d) - f i.1 x) / (t : EReal)))
+        (𝓝[>] (0 : ℝ))
+        (𝓝 (Finset.univ.sup fun i : A ↦ directional_derivative (f i.1) x d)) := by
+                                                                                        
+    refine Tendsto.finset_sup_nhds_apply ?_
+    intro i hi
+    rcases hdir i.1 with ⟨ℓ, hℓ⟩
+    simpa [directional_derivative_eq_of_has_directional_derivative_at hℓ] using hℓ
+  have hactiveTendsto' :
+      Tendsto
+        (fun t : ℝ ↦
+          iSup
+            (fun i : A ↦
+              (f i.1 (x + t • d) - f i.1 x) / (t : EReal)))
+        (𝓝[>] (0 : ℝ))
+        (𝓝 (iSup fun i : A ↦ directional_derivative (f i.1) x d)) := by
+    simpa [Finset.sup_univ_eq_iSup] using hactiveTendsto
+  have hpos : ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ), 0 < t := by
+    simpa using (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] (0 : ℝ))
+  have hiSupEq :
+      ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ),
+        (⨆ i : ι, f i (x + t • d)) = iSup (fun i : A ↦ f i.1 (x + t • d)) := by
+    simpa [A, supx] using eventually_iSup_eq_iSup_active_branches f x d hx hdir
+  have hquotEq :
+      ∀ᶠ t : ℝ in 𝓝[>] (0 : ℝ),
+        (((⨆ i : ι, f i (x + t • d)) - (⨆ j : ι, f j x)) / (t : EReal))
+          =
+        iSup
+          (fun i : A ↦
+            (f i.1 (x + t • d) - f i.1 x) / (t : EReal)) := by
+                                                                                      
+    filter_upwards [hiSupEq, hpos] with t ht_sup ht_pos
+    rw [ht_sup]
+    simpa [A, supx] using active_iSup_quotient_eq_iSup_quotients f x d ht_pos
+  have hhas :
+      has_directional_derivative_at (fun y ↦ ⨆ i : ι, f i y) x d
+        (iSup fun i : A ↦ directional_derivative (f i.1) x d) := by
+                                                                                                 
+    rw [has_directional_derivative_at]
+    have hquotEq' :
+        (fun t : ℝ ↦
+          iSup
+            (fun i : A ↦
+              (f i.1 (x + t • d) - f i.1 x) / (t : EReal))) =ᶠ[𝓝[>] (0 : ℝ)]
+          (fun t : ℝ ↦ (((⨆ i : ι, f i (x + t • d)) - (⨆ j : ι, f j x)) / (t : EReal))) := by
+      exact hquotEq.mono fun t ht ↦ ht.symm
+    simpa [supx] using Tendsto.congr' hquotEq' hactiveTendsto'
+                                                                             
+  simpa [A, supx] using directional_derivative_eq_of_has_directional_derivative_at hhas
 #print axioms recovered_4
+alias «directional_derivative_iSup_eq_iSup_active_indices_core» := recovered_4
 
 theorem recovered_5
     (f : ι → E → EReal) (x d : E)
@@ -135,8 +191,10 @@ theorem recovered_5
   | exact _root_.directional_derivative_iSup_eq_iSup_active_indices_of_proper
   | exact _root_.directional_derivative_iSup_eq_iSup_active_indices_of_proper (f := f) (x := x) (d := d) (hproper := hproper) (hx := hx) (hdir := hdir)
   | solve | apply _root_.directional_derivative_iSup_eq_iSup_active_indices_of_proper <;> assumption
+  | solve | symm; apply _root_.directional_derivative_iSup_eq_iSup_active_indices_of_proper <;> assumption
 
 #print axioms recovered_5
+alias «directional_derivative_iSup_eq_iSup_active_indices_of_proper» := recovered_5
 
 theorem recovered_6
     (f : ι → E → EReal) (x d : E)
@@ -151,8 +209,10 @@ theorem recovered_6
   | exact _root_.directional_derivative_iSup_eq_iSup_active_indices
   | exact _root_.directional_derivative_iSup_eq_iSup_active_indices (f := f) (x := x) (d := d) (hx := hx) (hdir := hdir)
   | solve | apply _root_.directional_derivative_iSup_eq_iSup_active_indices <;> assumption
+  | solve | symm; apply _root_.directional_derivative_iSup_eq_iSup_active_indices <;> assumption
 
 #print axioms recovered_6
+alias «directional_derivative_iSup_eq_iSup_active_indices» := recovered_6
 end
 
 

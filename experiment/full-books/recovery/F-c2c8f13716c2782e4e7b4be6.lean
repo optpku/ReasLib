@@ -1,6 +1,13 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4
+import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_10
+import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_15
+import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_8
+import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2
+import ReasLib.Analysis.Matrix.SingularValues
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -22,7 +29,7 @@ elab "recoveryPrivate% " key:str : term => do
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 open Matrix
 open scoped Matrix
@@ -33,8 +40,8 @@ section
 
 variable {m n : ℕ}
 
-/-  The rectangular diagonal matrix whose diagonal entries are the ordered singular values of a
-real `m × n` matrix. -/
+                                                                                               
+                       
 
 def recovered_0 (X : Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin m) (Fin n) ℝ :=
@@ -43,12 +50,12 @@ def recovered_0 (X : Matrix (Fin m) (Fin n) ℝ) :
       singular_value_function X ⟨i.1, Nat.lt_min.mpr ⟨i.2, h ▸ j.2⟩⟩
     else 0
 
--- Proof sketch: unfold `singular_value_diagonal_matrix`; its `(i,j)` entry is the corresponding
--- singular value when the row and column indices agree, and `0` otherwise.
-/-  The entries of `singular_value_diagonal_matrix X` are the ordered singular values of `X` on the
-common diagonal and `0` away from that diagonal. -/
+                                                                                                
+                                                                           
+                                                                                                   
+                                                   
 
-example : @recovered_0 = @_root_.singular_value_diagonal_matrix := rfl
+example : @recovered_0 = (by first | exact @_root_.singular_value_diagonal_matrix | (apply _root_.singular_value_diagonal_matrix <;> assumption) | (intros; apply _root_.singular_value_diagonal_matrix <;> assumption)) := rfl
 #print axioms recovered_0
 
 theorem recovered_1 (X : Matrix (Fin m) (Fin n) ℝ) (i : Fin m)
@@ -61,6 +68,7 @@ theorem recovered_1 (X : Matrix (Fin m) (Fin n) ℝ) (i : Fin m)
   | exact _root_.singular_value_diagonal_matrix_apply
   | exact _root_.singular_value_diagonal_matrix_apply (X := X) (i := i) (j := j)
   | solve | apply _root_.singular_value_diagonal_matrix_apply <;> assumption
+  | solve | symm; apply _root_.singular_value_diagonal_matrix_apply <;> assumption
 
 #print axioms recovered_1
 
@@ -73,29 +81,29 @@ def recovered_2
         Y = (U : Matrix (Fin m) (Fin m) ℝ) * singular_value_diagonal_matrix Y *
             ((V : Matrix (Fin n) (Fin n) ℝ)ᵀ)
 
-/-  Helper for Theorem 7.4: the block symmetric dilation of a rectangular matrix, indexed on
-`Fin m ⊕ Fin n`, is the usual off-diagonal block matrix `[[0, X], [Xᵀ, 0]]`. -/
+                                                                                            
+                                                                               
 
-example : @recovered_2 = @_root_.has_simultaneous_nonincreasing_singular_value_decomposition := rfl
+example : @recovered_2 = (by first | exact @_root_.has_simultaneous_nonincreasing_singular_value_decomposition | (apply _root_.has_simultaneous_nonincreasing_singular_value_decomposition <;> assumption) | (intros; apply _root_.has_simultaneous_nonincreasing_singular_value_decomposition <;> assumption)) := rfl
 #print axioms recovered_2
 
 def recovered_3 (X : Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin m ⊕ Fin n) (Fin m ⊕ Fin n) ℝ :=
   Matrix.fromBlocks 0 X Xᵀ 0
 
-/-  Helper for Theorem 7.4: the symmetric dilation reindexed onto `Fin (m + n)` so that the
-earlier Fan inequalities on `Fin n` can be applied directly. -/
+                                                                                           
+                                                               
 
-example : @recovered_3 = @_root_.block_symmetric_dilation := rfl
+example : @recovered_3 = (by first | exact @_root_.block_symmetric_dilation | (apply _root_.block_symmetric_dilation <;> assumption) | (intros; apply _root_.block_symmetric_dilation <;> assumption)) := rfl
 #print axioms recovered_3
 
 def recovered_4 (X : Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin (m + n)) (Fin (m + n)) ℝ :=
   Matrix.reindex finSumFinEquiv finSumFinEquiv (block_symmetric_dilation X)
 
-/-  Helper for Theorem 7.4: reindexing a square matrix along an equivalence preserves its trace. -/
+                                                                                                   
 
-example : @recovered_4 = @_root_.symmetric_dilation := rfl
+example : @recovered_4 = (by first | exact @_root_.symmetric_dilation | (apply _root_.symmetric_dilation <;> assumption) | (intros; apply _root_.symmetric_dilation <;> assumption)) := rfl
 #print axioms recovered_4
 
 lemma recovered_5
@@ -106,6 +114,7 @@ lemma recovered_5
   | exact _root_.trace_reindex
   | exact _root_.trace_reindex (α := α) (β := β) (R := R) (e := e) (M := M)
   | solve | apply _root_.trace_reindex <;> assumption
+  | solve | symm; apply _root_.trace_reindex <;> assumption
 
 #print axioms recovered_5
 
@@ -115,6 +124,7 @@ lemma recovered_6 (X : Matrix (Fin m) (Fin n) ℝ) :
   | exact _root_.block_symmetric_dilation_isSymm
   | exact _root_.block_symmetric_dilation_isSymm (X := X)
   | solve | apply _root_.block_symmetric_dilation_isSymm <;> assumption
+  | solve | symm; apply _root_.block_symmetric_dilation_isSymm <;> assumption
 
 #print axioms recovered_6
 
@@ -124,6 +134,7 @@ lemma recovered_7 (X : Matrix (Fin m) (Fin n) ℝ) :
   | exact _root_.symmetric_dilation_isSymm
   | exact _root_.symmetric_dilation_isSymm (X := X)
   | solve | apply _root_.symmetric_dilation_isSymm <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_isSymm <;> assumption
 
 #print axioms recovered_7
 
@@ -133,6 +144,7 @@ lemma recovered_8 (X : Matrix (Fin m) (Fin n) ℝ) :
   | exact _root_.symmetric_dilation_mem_symmetricMatrices
   | exact _root_.symmetric_dilation_mem_symmetricMatrices (X := X)
   | solve | apply _root_.symmetric_dilation_mem_symmetricMatrices <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_mem_symmetricMatrices <;> assumption
 
 #print axioms recovered_8
 
@@ -140,10 +152,10 @@ def recovered_9 (X : Matrix (Fin m) (Fin n) ℝ) :
     symmetricMatrices (m + n) :=
   ⟨symmetric_dilation X, symmetric_dilation_mem_symmetricMatrices X⟩
 
-/-  Helper for Theorem 7.4: on the block index set, multiplying two symmetric dilations isolates
-`X * Yᵀ` and `Xᵀ * Y` on the diagonal blocks. -/
+                                                                                                
+                                                
 
-example : @recovered_9 = @_root_.symmetric_dilation_symmetricMatrix := rfl
+example : @recovered_9 = (by first | exact @_root_.symmetric_dilation_symmetricMatrix | (apply _root_.symmetric_dilation_symmetricMatrix <;> assumption) | (intros; apply _root_.symmetric_dilation_symmetricMatrix <;> assumption)) := rfl
 #print axioms recovered_9
 
 lemma recovered_10 (X Y : Matrix (Fin m) (Fin n) ℝ) :
@@ -153,6 +165,7 @@ lemma recovered_10 (X Y : Matrix (Fin m) (Fin n) ℝ) :
   | exact _root_.block_symmetric_dilation_mul
   | exact _root_.block_symmetric_dilation_mul (X := X) (Y := Y)
   | solve | apply _root_.block_symmetric_dilation_mul <;> assumption
+  | solve | symm; apply _root_.block_symmetric_dilation_mul <;> assumption
 
 #print axioms recovered_10
 
@@ -164,6 +177,7 @@ lemma recovered_11
   | exact _root_.symmetric_dilation_trace_mul_eq_two_trace_transpose_mul
   | exact _root_.symmetric_dilation_trace_mul_eq_two_trace_transpose_mul (X := X) (Y := Y)
   | solve | apply _root_.symmetric_dilation_trace_mul_eq_two_trace_transpose_mul <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_trace_mul_eq_two_trace_transpose_mul <;> assumption
 
 #print axioms recovered_11
 
@@ -179,6 +193,7 @@ lemma recovered_12
   | exact _root_.singular_value_diagonal_matrix_transpose_mul
   | exact _root_.singular_value_diagonal_matrix_transpose_mul (X := X) (Y := Y)
   | solve | apply _root_.singular_value_diagonal_matrix_transpose_mul <;> assumption
+  | solve | symm; apply _root_.singular_value_diagonal_matrix_transpose_mul <;> assumption
 
 #print axioms recovered_12
 
@@ -190,6 +205,7 @@ lemma recovered_13
   | exact _root_.trace_singular_value_diagonal_matrix_transpose_mul
   | exact _root_.trace_singular_value_diagonal_matrix_transpose_mul (X := X) (Y := Y)
   | solve | apply _root_.trace_singular_value_diagonal_matrix_transpose_mul <;> assumption
+  | solve | symm; apply _root_.trace_singular_value_diagonal_matrix_transpose_mul <;> assumption
 
 #print axioms recovered_13
 
@@ -202,6 +218,7 @@ lemma recovered_14
   | exact _root_.trace_eq_dotProduct_of_simultaneous_svd
   | exact _root_.trace_eq_dotProduct_of_simultaneous_svd (X := X) (Y := Y) (hXY := hXY)
   | solve | apply _root_.trace_eq_dotProduct_of_simultaneous_svd <;> assumption
+  | solve | symm; apply _root_.trace_eq_dotProduct_of_simultaneous_svd <;> assumption
 
 #print axioms recovered_14
 
@@ -212,6 +229,7 @@ lemma recovered_15 (i : Fin (m + n))
   | exact _root_.signed_singular_value_profile_tailIndex_lt
   | exact _root_.signed_singular_value_profile_tailIndex_lt (i := i) (hi := hi)
   | solve | apply _root_.signed_singular_value_profile_tailIndex_lt <;> assumption
+  | solve | symm; apply _root_.signed_singular_value_profile_tailIndex_lt <;> assumption
 
 #print axioms recovered_15
 
@@ -219,11 +237,11 @@ def recovered_16 (i : Fin (m + n))
     (hi : m + n - min m n ≤ i.1) : Fin (min m n) :=
   ⟨m + n - 1 - i.1, signed_singular_value_profile_tailIndex_lt i hi⟩
 
-/-  Helper for Theorem 7.4: the ordered signed singular-value profile attached to the symmetric
-dilation of a rectangular matrix, consisting of the positive singular values, a zero middle block,
-and the reversed negative singular values. -/
+                                                                                               
+                                                                                                  
+                                             
 
-example : @recovered_16 = @_root_.signed_singular_value_profile_tailIndex := rfl
+example : @recovered_16 = (by first | exact @_root_.signed_singular_value_profile_tailIndex | (apply _root_.signed_singular_value_profile_tailIndex <;> assumption) | (intros; apply _root_.signed_singular_value_profile_tailIndex <;> assumption)) := rfl
 #print axioms recovered_16
 
 def recovered_17 (X : Matrix (Fin m) (Fin n) ℝ) :
@@ -236,10 +254,10 @@ def recovered_17 (X : Matrix (Fin m) (Fin n) ℝ) :
     else
       0
 
-/-  Helper for Theorem 7.4: on the positive head block, the signed singular-value profile agrees
-with the singular-value function. -/
+                                                                                                
+                                    
 
-example : @recovered_17 = @_root_.signed_singular_value_profile := rfl
+example : @recovered_17 = (by first | exact @_root_.signed_singular_value_profile | (apply _root_.signed_singular_value_profile <;> assumption) | (intros; apply _root_.signed_singular_value_profile <;> assumption)) := rfl
 #print axioms recovered_17
 
 lemma recovered_18
@@ -250,6 +268,7 @@ lemma recovered_18
   | exact _root_.signed_singular_value_profile_head
   | exact _root_.signed_singular_value_profile_head (X := X) (i := i) (hi := hi)
   | solve | apply _root_.signed_singular_value_profile_head <;> assumption
+  | solve | symm; apply _root_.signed_singular_value_profile_head <;> assumption
 
 #print axioms recovered_18
 
@@ -261,6 +280,7 @@ lemma recovered_19
   | exact _root_.signed_singular_value_profile_middle
   | exact _root_.signed_singular_value_profile_middle (X := X) (i := i) (hleft := hleft) (hright := hright)
   | solve | apply _root_.signed_singular_value_profile_middle <;> assumption
+  | solve | symm; apply _root_.signed_singular_value_profile_middle <;> assumption
 
 #print axioms recovered_19
 
@@ -273,6 +293,7 @@ lemma recovered_20
   | exact _root_.signed_singular_value_profile_tail
   | exact _root_.signed_singular_value_profile_tail (X := X) (i := i) (hi := hi)
   | solve | apply _root_.signed_singular_value_profile_tail <;> assumption
+  | solve | symm; apply _root_.signed_singular_value_profile_tail <;> assumption
 
 #print axioms recovered_20
 
@@ -283,6 +304,7 @@ lemma recovered_21
   | exact _root_.signed_singular_value_profile_antitone
   | exact _root_.signed_singular_value_profile_antitone (X := X)
   | solve | apply _root_.signed_singular_value_profile_antitone <;> assumption
+  | solve | symm; apply _root_.signed_singular_value_profile_antitone <;> assumption
 
 #print axioms recovered_21
 
@@ -292,20 +314,20 @@ def recovered_22 :
     (1 : Matrix (Fin m) (Fin m) ℝ) 0 0
     (- (1 : Matrix (Fin n) (Fin n) ℝ))
 
-/-  Helper for Theorem 7.4: the block-sign involution reindexed to the `Fin (m + n)` dilation
-coordinates. -/
+                                                                                             
+               
 
-example : @recovered_22 = @_root_.block_sign_sumMatrix := rfl
+example : @recovered_22 = (by first | exact @_root_.block_sign_sumMatrix | (apply _root_.block_sign_sumMatrix <;> assumption) | (intros; apply _root_.block_sign_sumMatrix <;> assumption)) := rfl
 #print axioms recovered_22
 
 def recovered_23 :
     Matrix (Fin (m + n)) (Fin (m + n)) ℝ :=
   Matrix.reindex finSumFinEquiv finSumFinEquiv block_sign_sumMatrix
 
-/-  Helper for Theorem 7.4: conjugating the block symmetric dilation by `diag(I,-I)` flips its
-sign. -/
+                                                                                              
+        
 
-example : @recovered_23 = @_root_.block_sign_matrix := rfl
+example : @recovered_23 = (by first | exact @_root_.block_sign_matrix | (apply _root_.block_sign_matrix <;> assumption) | (intros; apply _root_.block_sign_matrix <;> assumption)) := rfl
 #print axioms recovered_23
 
 lemma recovered_24
@@ -316,6 +338,7 @@ lemma recovered_24
   | exact _root_.block_sign_conjugate_block_symmetric_dilation_eq_neg
   | exact _root_.block_sign_conjugate_block_symmetric_dilation_eq_neg (X := X)
   | solve | apply _root_.block_sign_conjugate_block_symmetric_dilation_eq_neg <;> assumption
+  | solve | symm; apply _root_.block_sign_conjugate_block_symmetric_dilation_eq_neg <;> assumption
 
 #print axioms recovered_24
 
@@ -327,6 +350,7 @@ lemma recovered_25
   | exact _root_.block_sign_conjugate_symmetric_dilation_eq_neg
   | exact _root_.block_sign_conjugate_symmetric_dilation_eq_neg (X := X)
   | solve | apply _root_.block_sign_conjugate_symmetric_dilation_eq_neg <;> assumption
+  | solve | symm; apply _root_.block_sign_conjugate_symmetric_dilation_eq_neg <;> assumption
 
 #print axioms recovered_25
 
@@ -337,6 +361,7 @@ private lemma recovered_26 {k : ℕ}
   | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.orthogonal_conjugate_charpoly")
   | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.orthogonal_conjugate_charpoly") (k := k) (U := U) (A := A) (hU := hU)
   | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.orthogonal_conjugate_charpoly") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.orthogonal_conjugate_charpoly") <;> assumption
 
 #print axioms recovered_26
 
@@ -350,6 +375,7 @@ lemma recovered_27 {k : ℕ}
   | exact _root_.symmetric_eigenvalue_function_eq_of_charpoly_eq
   | exact _root_.symmetric_eigenvalue_function_eq_of_charpoly_eq (k := k) (A := A) (B := B) (hchar := hchar)
   | solve | apply _root_.symmetric_eigenvalue_function_eq_of_charpoly_eq <;> assumption
+  | solve | symm; apply _root_.symmetric_eigenvalue_function_eq_of_charpoly_eq <;> assumption
 
 #print axioms recovered_27
 
@@ -364,16 +390,17 @@ lemma recovered_28 {k : ℕ}
   | exact _root_.symmetric_eigenvalue_function_eq_of_orthogonal_conjugate
   | exact _root_.symmetric_eigenvalue_function_eq_of_orthogonal_conjugate (k := k) (A := A) (B := B) (U := U) (hU := hU) (hB := hB)
   | solve | apply _root_.symmetric_eigenvalue_function_eq_of_orthogonal_conjugate <;> assumption
+  | solve | symm; apply _root_.symmetric_eigenvalue_function_eq_of_orthogonal_conjugate <;> assumption
 
 #print axioms recovered_28
 
 def recovered_29 {k : ℕ} (x : Fin k → ℝ) : Fin k → ℝ :=
   fun i ↦ -x i.rev
 
-/-  Helper for Theorem 7.4: reversing an antitone finite vector and negating it preserves
-antitonicity. -/
+                                                                                         
+                
 
-example : @recovered_29 = @_root_.reverse_neg := rfl
+example : @recovered_29 = (by first | exact @_root_.reverse_neg | (apply _root_.reverse_neg <;> assumption) | (intros; apply _root_.reverse_neg <;> assumption)) := rfl
 #print axioms recovered_29
 
 lemma recovered_30 {k : ℕ} (x : Fin k → ℝ) (hx : Antitone x) :
@@ -382,6 +409,7 @@ lemma recovered_30 {k : ℕ} (x : Fin k → ℝ) (hx : Antitone x) :
   | exact _root_.reverse_neg_antitone
   | exact _root_.reverse_neg_antitone (k := k) (x := x) (hx := hx)
   | solve | apply _root_.reverse_neg_antitone <;> assumption
+  | solve | symm; apply _root_.reverse_neg_antitone <;> assumption
 
 #print axioms recovered_30
 
@@ -399,6 +427,7 @@ lemma recovered_31 {k : ℕ}
   | exact _root_.symmetric_eigenvalue_function_neg_eq_reverse_neg
   | exact _root_.symmetric_eigenvalue_function_neg_eq_reverse_neg (k := k) (A := A)
   | solve | apply _root_.symmetric_eigenvalue_function_neg_eq_reverse_neg <;> assumption
+  | solve | symm; apply _root_.symmetric_eigenvalue_function_neg_eq_reverse_neg <;> assumption
 
 #print axioms recovered_31
 
@@ -408,6 +437,7 @@ lemma recovered_32 :
   first
   | exact _root_.block_sign_matrix_transpose_mul_self
   | solve | apply _root_.block_sign_matrix_transpose_mul_self <;> assumption
+  | solve | symm; apply _root_.block_sign_matrix_transpose_mul_self <;> assumption
 
 #print axioms recovered_32
 
@@ -419,6 +449,7 @@ lemma recovered_33
   | exact _root_.symmetric_dilation_spectrum_eq_reverse_neg
   | exact _root_.symmetric_dilation_spectrum_eq_reverse_neg (X := X)
   | solve | apply _root_.symmetric_dilation_spectrum_eq_reverse_neg <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_spectrum_eq_reverse_neg <;> assumption
 
 #print axioms recovered_33
 
@@ -427,9 +458,10 @@ private lemma recovered_34
     (∑ i : Fin (min m n), X.toEuclideanLin.singularValues i ^ (2 : ℕ)) =
       Matrix.trace (Xᵀ * X) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.sum_sq_singular_values_eq_trace_transpose_mul")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.sum_sq_singular_values_eq_trace_transpose_mul") (X := X)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.sum_sq_singular_values_eq_trace_transpose_mul") <;> assumption
+  | exact _root_.sum_sq_singular_values_eq_trace_transpose_mul
+  | exact _root_.sum_sq_singular_values_eq_trace_transpose_mul (X := X)
+  | solve | apply _root_.sum_sq_singular_values_eq_trace_transpose_mul <;> assumption
+  | solve | symm; apply _root_.sum_sq_singular_values_eq_trace_transpose_mul <;> assumption
 
 #print axioms recovered_34
 
@@ -441,6 +473,7 @@ lemma recovered_35
   | exact _root_.trace_transpose_mul_eq_dotProduct_singular_value_function
   | exact _root_.trace_transpose_mul_eq_dotProduct_singular_value_function (X := X)
   | solve | apply _root_.trace_transpose_mul_eq_dotProduct_singular_value_function <;> assumption
+  | solve | symm; apply _root_.trace_transpose_mul_eq_dotProduct_singular_value_function <;> assumption
 
 #print axioms recovered_35
 
@@ -454,6 +487,7 @@ lemma recovered_36
   | exact _root_.symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum
   | exact _root_.symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum (X := X)
   | solve | apply _root_.symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_trace_mul_self_eq_dotProduct_spectrum <;> assumption
 
 #print axioms recovered_36
 
@@ -467,6 +501,7 @@ lemma recovered_37
   | exact _root_.symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values
   | exact _root_.symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values (X := X)
   | solve | apply _root_.symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_dotProduct_spectrum_eq_two_dotProduct_singular_values <;> assumption
 
 #print axioms recovered_37
 
@@ -477,6 +512,7 @@ lemma recovered_38
   | exact _root_.symmetric_dilation_head_nonneg
   | exact _root_.symmetric_dilation_head_nonneg (X := X) (i := i) (hi := hi)
   | solve | apply _root_.symmetric_dilation_head_nonneg <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_head_nonneg <;> assumption
 
 #print axioms recovered_38
 
@@ -487,9 +523,9 @@ def recovered_39 (X : Matrix (Fin m) (Fin n) ℝ) : Fin n → ℝ :=
     else
       0
 
-/-  Helper for Theorem 7.4: the squared Gram-spectrum profile is weakly decreasing. -/
+                                                                                      
 
-example : @recovered_39 = @_root_.gram_square_profile := rfl
+example : @recovered_39 = (by first | exact @_root_.gram_square_profile | (apply _root_.gram_square_profile <;> assumption) | (intros; apply _root_.gram_square_profile <;> assumption)) := rfl
 #print axioms recovered_39
 
 lemma recovered_40
@@ -499,6 +535,7 @@ lemma recovered_40
   | exact _root_.gram_square_profile_antitone
   | exact _root_.gram_square_profile_antitone (X := X)
   | solve | apply _root_.gram_square_profile_antitone <;> assumption
+  | solve | symm; apply _root_.gram_square_profile_antitone <;> assumption
 
 #print axioms recovered_40
 
@@ -510,6 +547,7 @@ lemma recovered_41
   | exact _root_.symmetric_dilation_square_charpoly_eq_block_charpoly
   | exact _root_.symmetric_dilation_square_charpoly_eq_block_charpoly (X := X)
   | solve | apply _root_.symmetric_dilation_square_charpoly_eq_block_charpoly <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_charpoly_eq_block_charpoly <;> assumption
 
 #print axioms recovered_41
 
@@ -524,6 +562,7 @@ lemma recovered_42
   | exact _root_.symmetric_dilation_square_charpoly_eq_small_gram_square
   | exact _root_.symmetric_dilation_square_charpoly_eq_small_gram_square (X := X)
   | solve | apply _root_.symmetric_dilation_square_charpoly_eq_small_gram_square <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_charpoly_eq_small_gram_square <;> assumption
 
 #print axioms recovered_42
 
@@ -534,6 +573,7 @@ lemma recovered_43
   | exact _root_.transpose_mul_self_mem_symmetricMatrices
   | exact _root_.transpose_mul_self_mem_symmetricMatrices (X := X)
   | solve | apply _root_.transpose_mul_self_mem_symmetricMatrices <;> assumption
+  | solve | symm; apply _root_.transpose_mul_self_mem_symmetricMatrices <;> assumption
 
 #print axioms recovered_43
 
@@ -541,10 +581,10 @@ def recovered_44
     (X : Matrix (Fin m) (Fin n) ℝ) : symmetricMatrices n :=
   ⟨Xᵀ * X, transpose_mul_self_mem_symmetricMatrices X⟩
 
-/-  Helper for Theorem 7.4: the ordered spectrum of the Gram matrix `Xᵀ X` is the squared
-singular-value profile followed by the forced zero tail. -/
+                                                                                         
+                                                           
 
-example : @recovered_44 = @_root_.transpose_mul_self_symmetricMatrix := rfl
+example : @recovered_44 = (by first | exact @_root_.transpose_mul_self_symmetricMatrix | (apply _root_.transpose_mul_self_symmetricMatrix <;> assumption) | (intros; apply _root_.transpose_mul_self_symmetricMatrix <;> assumption)) := rfl
 #print axioms recovered_44
 
 lemma recovered_45
@@ -555,6 +595,7 @@ lemma recovered_45
   | exact _root_.transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile
   | exact _root_.transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile (X := X)
   | solve | apply _root_.transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile <;> assumption
+  | solve | symm; apply _root_.transpose_mul_self_symmetric_eigenvalue_function_eq_gram_square_profile <;> assumption
 
 #print axioms recovered_45
 
@@ -567,10 +608,10 @@ def recovered_46
     else
       0
 
-/-  Helper for Theorem 7.4: the duplicated square-spectrum profile of the symmetric dilation is
-weakly decreasing. -/
+                                                                                               
+                     
 
-example : @recovered_46 = @_root_.symmetric_dilation_square_profile := rfl
+example : @recovered_46 = (by first | exact @_root_.symmetric_dilation_square_profile | (apply _root_.symmetric_dilation_square_profile <;> assumption) | (intros; apply _root_.symmetric_dilation_square_profile <;> assumption)) := rfl
 #print axioms recovered_46
 
 lemma recovered_47
@@ -580,6 +621,7 @@ lemma recovered_47
   | exact _root_.symmetric_dilation_square_profile_antitone
   | exact _root_.symmetric_dilation_square_profile_antitone (X := X)
   | solve | apply _root_.symmetric_dilation_square_profile_antitone <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_profile_antitone <;> assumption
 
 #print axioms recovered_47
 
@@ -590,6 +632,7 @@ lemma recovered_48
   | exact _root_.symmetric_dilation_square_mem_symmetricMatrices
   | exact _root_.symmetric_dilation_square_mem_symmetricMatrices (X := X)
   | solve | apply _root_.symmetric_dilation_square_mem_symmetricMatrices <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_mem_symmetricMatrices <;> assumption
 
 #print axioms recovered_48
 
@@ -597,10 +640,10 @@ def recovered_49
     (X : Matrix (Fin m) (Fin n) ℝ) : symmetricMatrices (m + n) :=
   ⟨symmetric_dilation X * symmetric_dilation X, symmetric_dilation_square_mem_symmetricMatrices X⟩
 
-/-  Helper for Theorem 7.4: pairing the indices `2 * i` and `2 * i + 1` in `range (2 * p)`
-duplicates each factor exactly twice. -/
+                                                                                          
+                                        
 
-example : @recovered_49 = @_root_.symmetric_dilation_square_symmetricMatrix := rfl
+example : @recovered_49 = (by first | exact @_root_.symmetric_dilation_square_symmetricMatrix | (apply _root_.symmetric_dilation_square_symmetricMatrix <;> assumption) | (intros; apply _root_.symmetric_dilation_square_symmetricMatrix <;> assumption)) := rfl
 #print axioms recovered_49
 
 lemma recovered_50
@@ -611,6 +654,7 @@ lemma recovered_50
   | exact _root_.duplicated_range_product_eq_square_product
   | exact _root_.duplicated_range_product_eq_square_product (α := α) (p := p) (f := f)
   | solve | apply _root_.duplicated_range_product_eq_square_product <;> assumption
+  | solve | symm; apply _root_.duplicated_range_product_eq_square_product <;> assumption
 
 #print axioms recovered_50
 
@@ -624,6 +668,7 @@ lemma recovered_51
   | exact _root_.symmetric_dilation_square_profile_charpoly
   | exact _root_.symmetric_dilation_square_profile_charpoly (X := X)
   | solve | apply _root_.symmetric_dilation_square_profile_charpoly <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_profile_charpoly <;> assumption
 
 #print axioms recovered_51
 
@@ -637,6 +682,7 @@ lemma recovered_52
   | exact _root_.gram_square_profile_charpoly
   | exact _root_.gram_square_profile_charpoly (X := X)
   | solve | apply _root_.gram_square_profile_charpoly <;> assumption
+  | solve | symm; apply _root_.gram_square_profile_charpoly <;> assumption
 
 #print axioms recovered_52
 
@@ -647,6 +693,7 @@ lemma recovered_53
   | exact _root_.transpose_mul_self_charpoly_eq_gram_square_profile_charpoly
   | exact _root_.transpose_mul_self_charpoly_eq_gram_square_profile_charpoly (X := X)
   | solve | apply _root_.transpose_mul_self_charpoly_eq_gram_square_profile_charpoly <;> assumption
+  | solve | symm; apply _root_.transpose_mul_self_charpoly_eq_gram_square_profile_charpoly <;> assumption
 
 #print axioms recovered_53
 
@@ -658,6 +705,7 @@ lemma recovered_54
   | exact _root_.symmetric_dilation_square_spectrum_eq_duplicated_square_profile
   | exact _root_.symmetric_dilation_square_spectrum_eq_duplicated_square_profile (X := X)
   | solve | apply _root_.symmetric_dilation_square_spectrum_eq_duplicated_square_profile <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_spectrum_eq_duplicated_square_profile <;> assumption
 
 #print axioms recovered_54
 
@@ -670,6 +718,7 @@ lemma recovered_55
   | exact _root_.symmetric_dilation_middle_eq_neg_rev_of_reverse_neg
   | exact _root_.symmetric_dilation_middle_eq_neg_rev_of_reverse_neg (X := X) (i := i) (hleft := hleft) (hright := hright)
   | solve | apply _root_.symmetric_dilation_middle_eq_neg_rev_of_reverse_neg <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_middle_eq_neg_rev_of_reverse_neg <;> assumption
 
 #print axioms recovered_55
 
@@ -683,10 +732,10 @@ def recovered_56
     else
       0
 
-/-  Helper for Theorem 7.4: the duplicated positive-head square profile built from the ordered
-dilation spectrum is antitone. -/
+                                                                                              
+                                 
 
-example : @recovered_56 = @_root_.squared_dilation_head_square_profile := rfl
+example : @recovered_56 = (by first | exact @_root_.squared_dilation_head_square_profile | (apply _root_.squared_dilation_head_square_profile <;> assumption) | (intros; apply _root_.squared_dilation_head_square_profile <;> assumption)) := rfl
 #print axioms recovered_56
 
 lemma recovered_57
@@ -696,6 +745,7 @@ lemma recovered_57
   | exact _root_.squared_dilation_head_square_profile_antitone
   | exact _root_.squared_dilation_head_square_profile_antitone (X := X)
   | solve | apply _root_.squared_dilation_head_square_profile_antitone <;> assumption
+  | solve | symm; apply _root_.squared_dilation_head_square_profile_antitone <;> assumption
 
 #print axioms recovered_57
 
@@ -707,10 +757,10 @@ def recovered_58
         lt_of_lt_of_le i.2
           (Nat.le_trans (Nat.min_le_left m n) (Nat.le_add_right m n))⟩) ^ (2 : ℕ)
 
-/-  Helper for Theorem 7.4: the diagonal matrix built from the duplicated head-square profile has
-the expected zero-tail times squared-head characteristic polynomial. -/
+                                                                                                 
+                                                                       
 
-example : @recovered_58 = @_root_.dilation_head_square_profile := rfl
+example : @recovered_58 = (by first | exact @_root_.dilation_head_square_profile | (apply _root_.dilation_head_square_profile <;> assumption) | (intros; apply _root_.dilation_head_square_profile <;> assumption)) := rfl
 #print axioms recovered_58
 
 lemma recovered_59
@@ -722,6 +772,7 @@ lemma recovered_59
   | exact _root_.squared_dilation_head_square_profile_charpoly
   | exact _root_.squared_dilation_head_square_profile_charpoly (X := X)
   | solve | apply _root_.squared_dilation_head_square_profile_charpoly <;> assumption
+  | solve | symm; apply _root_.squared_dilation_head_square_profile_charpoly <;> assumption
 
 #print axioms recovered_59
 
@@ -735,6 +786,7 @@ lemma recovered_60
   | exact _root_.symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal
   | exact _root_.symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal (X := X)
   | solve | apply _root_.symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_charpoly_eq_squared_ordered_diagonal <;> assumption
 
 #print axioms recovered_60
 
@@ -746,6 +798,7 @@ lemma recovered_61 {k : ℕ}
   | exact _root_.symmetric_rank_eq_diagonal_spectrum_rank
   | exact _root_.symmetric_rank_eq_diagonal_spectrum_rank (k := k) (A := A)
   | solve | apply _root_.symmetric_rank_eq_diagonal_spectrum_rank <;> assumption
+  | solve | symm; apply _root_.symmetric_rank_eq_diagonal_spectrum_rank <;> assumption
 
 #print axioms recovered_61
 
@@ -756,6 +809,7 @@ lemma recovered_62
   | exact _root_.symmetric_dilation_square_rank_le_twice_min
   | exact _root_.symmetric_dilation_square_rank_le_twice_min (X := X)
   | solve | apply _root_.symmetric_dilation_square_rank_le_twice_min <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_rank_le_twice_min <;> assumption
 
 #print axioms recovered_62
 
@@ -770,6 +824,7 @@ lemma recovered_63
   | exact _root_.positive_middle_symmetric_dilation_rank_lower_bound
   | exact _root_.positive_middle_symmetric_dilation_rank_lower_bound (X := X) (i := i) (hleft := hleft) (hpos := hpos)
   | solve | apply _root_.positive_middle_symmetric_dilation_rank_lower_bound <;> assumption
+  | solve | symm; apply _root_.positive_middle_symmetric_dilation_rank_lower_bound <;> assumption
 
 #print axioms recovered_63
 
@@ -781,6 +836,7 @@ lemma recovered_64
   | exact _root_.symmetric_dilation_middle_eq_zero_of_rank_bound
   | exact _root_.symmetric_dilation_middle_eq_zero_of_rank_bound (X := X) (i := i) (hleft := hleft) (hright := hright)
   | solve | apply _root_.symmetric_dilation_middle_eq_zero_of_rank_bound <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_middle_eq_zero_of_rank_bound <;> assumption
 
 #print axioms recovered_64
 
@@ -800,6 +856,7 @@ lemma recovered_65
   | exact _root_.ordered_squared_dilation_tail_product_reflects_head_square_profile
   | exact _root_.ordered_squared_dilation_tail_product_reflects_head_square_profile (X := X)
   | solve | apply _root_.ordered_squared_dilation_tail_product_reflects_head_square_profile <;> assumption
+  | solve | symm; apply _root_.ordered_squared_dilation_tail_product_reflects_head_square_profile <;> assumption
 
 #print axioms recovered_65
 
@@ -813,6 +870,7 @@ lemma recovered_66
   | exact _root_.squared_dilation_charpoly_eq_head_square_profile
   | exact _root_.squared_dilation_charpoly_eq_head_square_profile (X := X)
   | solve | apply _root_.squared_dilation_charpoly_eq_head_square_profile <;> assumption
+  | solve | symm; apply _root_.squared_dilation_charpoly_eq_head_square_profile <;> assumption
 
 #print axioms recovered_66
 
@@ -824,6 +882,7 @@ lemma recovered_67
   | exact _root_.squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile
   | exact _root_.squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile (X := X)
   | solve | apply _root_.squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile <;> assumption
+  | solve | symm; apply _root_.squared_dilation_ordered_spectrum_eq_duplicated_head_square_profile <;> assumption
 
 #print axioms recovered_67
 
@@ -837,6 +896,7 @@ lemma recovered_68
   | exact _root_.symmetric_dilation_head_sq_eq_singular_value_sq
   | exact _root_.symmetric_dilation_head_sq_eq_singular_value_sq (X := X) (i := i)
   | solve | apply _root_.symmetric_dilation_head_sq_eq_singular_value_sq <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_head_sq_eq_singular_value_sq <;> assumption
 
 #print axioms recovered_68
 
@@ -852,6 +912,7 @@ lemma recovered_69
   | exact _root_.symmetric_dilation_square_charpoly_eq_head_square_profile
   | exact _root_.symmetric_dilation_square_charpoly_eq_head_square_profile (X := X)
   | solve | apply _root_.symmetric_dilation_square_charpoly_eq_head_square_profile <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_square_charpoly_eq_head_square_profile <;> assumption
 
 #print axioms recovered_69
 
@@ -863,6 +924,7 @@ lemma recovered_70
   | exact _root_.symmetric_dilation_head_eq_singular_value
   | exact _root_.symmetric_dilation_head_eq_singular_value (X := X) (i := i) (hi := hi)
   | solve | apply _root_.symmetric_dilation_head_eq_singular_value <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_head_eq_singular_value <;> assumption
 
 #print axioms recovered_70
 
@@ -874,6 +936,7 @@ lemma recovered_71
   | exact _root_.symmetric_dilation_middle_eq_zero
   | exact _root_.symmetric_dilation_middle_eq_zero (X := X) (i := i) (hleft := hleft) (hright := hright)
   | solve | apply _root_.symmetric_dilation_middle_eq_zero <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_middle_eq_zero <;> assumption
 
 #print axioms recovered_71
 
@@ -886,6 +949,7 @@ lemma recovered_72
   | exact _root_.symmetric_dilation_tail_eq_neg_singular_value
   | exact _root_.symmetric_dilation_tail_eq_neg_singular_value (X := X) (i := i) (hi := hi)
   | solve | apply _root_.symmetric_dilation_tail_eq_neg_singular_value <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_tail_eq_neg_singular_value <;> assumption
 
 #print axioms recovered_72
 
@@ -897,6 +961,7 @@ lemma recovered_73
   | exact _root_.symmetric_dilation_spectrum_eq_signed_singular_value_profile
   | exact _root_.symmetric_dilation_spectrum_eq_signed_singular_value_profile (X := X)
   | solve | apply _root_.symmetric_dilation_spectrum_eq_signed_singular_value_profile <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_spectrum_eq_signed_singular_value_profile <;> assumption
 
 #print axioms recovered_73
 
@@ -908,6 +973,7 @@ lemma recovered_74
   | exact _root_.dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values
   | exact _root_.dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values (X := X) (Y := Y)
   | solve | apply _root_.dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values <;> assumption
+  | solve | symm; apply _root_.dotProduct_signed_singular_profile_eq_two_dotProduct_singular_values <;> assumption
 
 #print axioms recovered_74
 
@@ -935,6 +1001,7 @@ lemma recovered_75
   | exact _root_.dilation_fan_equality_implies_common_ordered_diagonalization
   | exact _root_.dilation_fan_equality_implies_common_ordered_diagonalization (X := X) (Y := Y) (hEq := hEq)
   | solve | apply _root_.dilation_fan_equality_implies_common_ordered_diagonalization <;> assumption
+  | solve | symm; apply _root_.dilation_fan_equality_implies_common_ordered_diagonalization <;> assumption
 
 #print axioms recovered_75
 
@@ -948,6 +1015,7 @@ lemma recovered_76
   | exact _root_.dotProduct_symmetric_eigenvalue_function_symmetric_dilation
   | exact _root_.dotProduct_symmetric_eigenvalue_function_symmetric_dilation (X := X) (Y := Y)
   | solve | apply _root_.dotProduct_symmetric_eigenvalue_function_symmetric_dilation <;> assumption
+  | solve | symm; apply _root_.dotProduct_symmetric_eigenvalue_function_symmetric_dilation <;> assumption
 
 #print axioms recovered_76
 
@@ -970,6 +1038,7 @@ lemma recovered_77
   | exact _root_.common_ordered_dilation_diagonalization_commute
   | exact _root_.common_ordered_dilation_diagonalization_commute (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.common_ordered_dilation_diagonalization_commute <;> assumption
+  | solve | symm; apply _root_.common_ordered_dilation_diagonalization_commute <;> assumption
 
 #print axioms recovered_77
 
@@ -983,6 +1052,7 @@ lemma recovered_78
   | exact _root_.symmetric_dilation_commute_implies_cross_gram_isSymm
   | exact _root_.symmetric_dilation_commute_implies_cross_gram_isSymm (X := X) (Y := Y) (hcomm := hcomm)
   | solve | apply _root_.symmetric_dilation_commute_implies_cross_gram_isSymm <;> assumption
+  | solve | symm; apply _root_.symmetric_dilation_commute_implies_cross_gram_isSymm <;> assumption
 
 #print axioms recovered_78
 
@@ -994,6 +1064,7 @@ lemma recovered_79
   | exact _root_.block_symmetric_dilation_mulVec_split
   | exact _root_.block_symmetric_dilation_mulVec_split (X := X) (u := u) (v := v)
   | solve | apply _root_.block_symmetric_dilation_mulVec_split <;> assumption
+  | solve | symm; apply _root_.block_symmetric_dilation_mulVec_split <;> assumption
 
 #print axioms recovered_79
 
@@ -1024,6 +1095,7 @@ lemma recovered_80
   | exact _root_.head_dilation_column_common_singular_vector_equations
   | exact _root_.head_dilation_column_common_singular_vector_equations (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i)
   | solve | apply _root_.head_dilation_column_common_singular_vector_equations <;> assumption
+  | solve | symm; apply _root_.head_dilation_column_common_singular_vector_equations <;> assumption
 
 #print axioms recovered_80
 
@@ -1054,6 +1126,7 @@ lemma recovered_81
   | exact _root_.head_dilation_column_block_sign_companion_equations
   | exact _root_.head_dilation_column_block_sign_companion_equations (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i)
   | solve | apply _root_.head_dilation_column_block_sign_companion_equations <;> assumption
+  | solve | symm; apply _root_.head_dilation_column_block_sign_companion_equations <;> assumption
 
 #print axioms recovered_81
 
@@ -1065,6 +1138,7 @@ lemma recovered_82 {k : ℕ}
   | exact _root_.orthogonalGroup_col_dotProduct_eq_ite
   | exact _root_.orthogonalGroup_col_dotProduct_eq_ite (k := k) (Q := Q) (i := i) (j := j)
   | solve | apply _root_.orthogonalGroup_col_dotProduct_eq_ite <;> assumption
+  | solve | symm; apply _root_.orthogonalGroup_col_dotProduct_eq_ite <;> assumption
 
 #print axioms recovered_82
 
@@ -1095,6 +1169,7 @@ lemma recovered_83
   | exact _root_.head_dilation_column_block_eigenvector_equations
   | exact _root_.head_dilation_column_block_eigenvector_equations (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i)
   | solve | apply _root_.head_dilation_column_block_eigenvector_equations <;> assumption
+  | solve | symm; apply _root_.head_dilation_column_block_eigenvector_equations <;> assumption
 
 #print axioms recovered_83
 
@@ -1116,6 +1191,7 @@ lemma recovered_84
   | exact _root_.head_dilation_column_block_dotProduct_add_eq_ite
   | exact _root_.head_dilation_column_block_dotProduct_add_eq_ite (Q := Q) (i := i) (j := j)
   | solve | apply _root_.head_dilation_column_block_dotProduct_add_eq_ite <;> assumption
+  | solve | symm; apply _root_.head_dilation_column_block_dotProduct_add_eq_ite <;> assumption
 
 #print axioms recovered_84
 
@@ -1129,6 +1205,7 @@ lemma recovered_85
   | exact _root_.dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne
   | exact _root_.dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne (ι := ι) (A := A) (hA := hA) (x := x) (y := y) (a := a) (b := b) (hx := hx) (hy := hy) (hab := hab)
   | solve | apply _root_.dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne <;> assumption
+  | solve | symm; apply _root_.dotProduct_eq_zero_of_isSymm_mulVec_eq_smul_of_ne <;> assumption
 
 #print axioms recovered_85
 
@@ -1163,6 +1240,7 @@ lemma recovered_86
   | exact _root_.active_head_dilation_column_block_dotProduct_sub_eq_zero
   | exact _root_.active_head_dilation_column_block_dotProduct_sub_eq_zero (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i) (j := j) (hi := hi) (hj := hj)
   | solve | apply _root_.active_head_dilation_column_block_dotProduct_sub_eq_zero <;> assumption
+  | solve | symm; apply _root_.active_head_dilation_column_block_dotProduct_sub_eq_zero <;> assumption
 
 #print axioms recovered_86
 
@@ -1198,6 +1276,7 @@ lemma recovered_87
   | exact _root_.active_head_dilation_column_block_dotProduct_eq_half_ite
   | exact _root_.active_head_dilation_column_block_dotProduct_eq_half_ite (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i) (j := j) (hi := hi) (hj := hj)
   | solve | apply _root_.active_head_dilation_column_block_dotProduct_eq_half_ite <;> assumption
+  | solve | symm; apply _root_.active_head_dilation_column_block_dotProduct_eq_half_ite <;> assumption
 
 #print axioms recovered_87
 
@@ -1232,6 +1311,7 @@ lemma recovered_88
   | exact _root_.head_dilation_column_common_singular_vector_equations_euclidean
   | exact _root_.head_dilation_column_common_singular_vector_equations_euclidean (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i)
   | solve | apply _root_.head_dilation_column_common_singular_vector_equations_euclidean <;> assumption
+  | solve | symm; apply _root_.head_dilation_column_common_singular_vector_equations_euclidean <;> assumption
 
 #print axioms recovered_88
 
@@ -1244,6 +1324,7 @@ lemma recovered_89
   | exact _root_.sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul
   | exact _root_.sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul (X := X) (b := b)
   | solve | apply _root_.sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul <;> assumption
+  | solve | symm; apply _root_.sum_sq_norm_toEuclideanLin_on_orthonormalBasis_eq_trace_transpose_mul <;> assumption
 
 #print axioms recovered_89
 
@@ -1254,6 +1335,7 @@ lemma recovered_90 {k : ℕ} (u v : Fin k → ℝ) :
   | exact _root_.scaled_toLp_inner_eq_two_dotProduct
   | exact _root_.scaled_toLp_inner_eq_two_dotProduct (k := k) (u := u) (v := v)
   | solve | apply _root_.scaled_toLp_inner_eq_two_dotProduct <;> assumption
+  | solve | symm; apply _root_.scaled_toLp_inner_eq_two_dotProduct <;> assumption
 
 #print axioms recovered_90
 
@@ -1291,6 +1373,7 @@ lemma recovered_91
   | exact _root_.scaled_active_head_block_inner_eq_ite
   | exact _root_.scaled_active_head_block_inner_eq_ite (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i) (j := j) (hi := hi) (hj := hj)
   | solve | apply _root_.scaled_active_head_block_inner_eq_ite <;> assumption
+  | solve | symm; apply _root_.scaled_active_head_block_inner_eq_ite <;> assumption
 
 #print axioms recovered_91
 
@@ -1298,10 +1381,10 @@ def recovered_92
     (X Y : Matrix (Fin m) (Fin n) ℝ) : Set (Fin (min m n)) :=
   {i | singular_value_function X i ≠ 0 ∨ singular_value_function Y i ≠ 0}
 
-/-  Helper for Theorem 7.4: after scaling by `√2`, the active left singular directions extracted
-from the common dilation basis form an orthonormal family. -/
+                                                                                                
+                                                             
 
-example : @recovered_92 = @_root_.common_active_singular_index_set := rfl
+example : @recovered_92 = (by first | exact @_root_.common_active_singular_index_set | (apply _root_.common_active_singular_index_set <;> assumption) | (intros; apply _root_.common_active_singular_index_set <;> assumption)) := rfl
 #print axioms recovered_92
 
 lemma recovered_93
@@ -1329,6 +1412,7 @@ lemma recovered_93
   | exact _root_.scaled_active_left_family_orthonormal
   | exact _root_.scaled_active_left_family_orthonormal (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.scaled_active_left_family_orthonormal <;> assumption
+  | solve | symm; apply _root_.scaled_active_left_family_orthonormal <;> assumption
 
 #print axioms recovered_93
 
@@ -1357,6 +1441,7 @@ lemma recovered_94
   | exact _root_.scaled_active_right_family_orthonormal
   | exact _root_.scaled_active_right_family_orthonormal (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.scaled_active_right_family_orthonormal <;> assumption
+  | solve | symm; apply _root_.scaled_active_right_family_orthonormal <;> assumption
 
 #print axioms recovered_94
 
@@ -1389,6 +1474,7 @@ lemma recovered_95
   | exact _root_.inactive_head_columns_are_joint_zero_eigenvectors
   | exact _root_.inactive_head_columns_are_joint_zero_eigenvectors (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (i := i) (hXi := hXi) (hYi := hYi)
   | solve | apply _root_.inactive_head_columns_are_joint_zero_eigenvectors <;> assumption
+  | solve | symm; apply _root_.inactive_head_columns_are_joint_zero_eigenvectors <;> assumption
 
 #print axioms recovered_95
 
@@ -1427,6 +1513,7 @@ lemma recovered_96
   | exact _root_.active_head_coordinate_basis_extensions
   | exact _root_.active_head_coordinate_basis_extensions (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.active_head_coordinate_basis_extensions <;> assumption
+  | solve | symm; apply _root_.active_head_coordinate_basis_extensions <;> assumption
 
 #print axioms recovered_96
 
@@ -1484,6 +1571,7 @@ lemma recovered_97
   | exact _root_.active_basis_extension_column_equations
   | exact _root_.active_basis_extension_column_equations (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY) (bU := bU) (bV := bV) (hbU := hbU) (hbV := hbV)
   | solve | apply _root_.active_basis_extension_column_equations <;> assumption
+  | solve | symm; apply _root_.active_basis_extension_column_equations <;> assumption
 
 #print axioms recovered_97
 
@@ -1512,6 +1600,7 @@ lemma recovered_98
   | exact _root_.active_basis_extension_sq_norms
   | exact _root_.active_basis_extension_sq_norms (X := X) (Y := Y) (bU := bU) (bV := bV) (eU := eU) (eV := eV) (hactive_columns := hactive_columns)
   | solve | apply _root_.active_basis_extension_sq_norms <;> assumption
+  | solve | symm; apply _root_.active_basis_extension_sq_norms <;> assumption
 
 #print axioms recovered_98
 
@@ -1534,6 +1623,7 @@ lemma recovered_99
   | exact _root_.basis_extension_right_complement_common_kernel_from_trace_exhaustion
   | exact _root_.basis_extension_right_complement_common_kernel_from_trace_exhaustion (X := X) (Y := Y) (bV := bV) (eV := eV) (hactive_sq_norms := hactive_sq_norms) (hinactive_eq_zero := hinactive_eq_zero)
   | solve | apply _root_.basis_extension_right_complement_common_kernel_from_trace_exhaustion <;> assumption
+  | solve | symm; apply _root_.basis_extension_right_complement_common_kernel_from_trace_exhaustion <;> assumption
 
 #print axioms recovered_99
 
@@ -1549,6 +1639,7 @@ lemma recovered_100
   | exact _root_.singular_value_diagonal_entry_eq_zero_of_not_mem_active_range
   | exact _root_.singular_value_diagonal_entry_eq_zero_of_not_mem_active_range (X := X) (Y := Y) (eV := eV) (heV := heV)
   | solve | apply _root_.singular_value_diagonal_entry_eq_zero_of_not_mem_active_range <;> assumption
+  | solve | symm; apply _root_.singular_value_diagonal_entry_eq_zero_of_not_mem_active_range <;> assumption
 
 #print axioms recovered_100
 
@@ -1588,6 +1679,7 @@ lemma recovered_101
   | exact _root_.paired_column_basis_extension_columnwise_diagonalization
   | exact _root_.paired_column_basis_extension_columnwise_diagonalization (X := X) (Y := Y) (bU := bU) (bV := bV) (eU := eU) (eV := eV) (heU := heU) (heV := heV) (hactive_columns := hactive_columns) (hkernel := hkernel) (hzero_diagonal := hzero_diagonal)
   | solve | apply _root_.paired_column_basis_extension_columnwise_diagonalization <;> assumption
+  | solve | symm; apply _root_.paired_column_basis_extension_columnwise_diagonalization <;> assumption
 
 #print axioms recovered_101
 
@@ -1609,6 +1701,7 @@ lemma recovered_102
   | exact _root_.paired_column_extraction_from_common_ordered_dilation_basis
   | exact _root_.paired_column_extraction_from_common_ordered_dilation_basis (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.paired_column_extraction_from_common_ordered_dilation_basis <;> assumption
+  | solve | symm; apply _root_.paired_column_extraction_from_common_ordered_dilation_basis <;> assumption
 
 #print axioms recovered_102
 
@@ -1630,6 +1723,7 @@ lemma recovered_103
   | exact _root_.common_ordered_dilation_diagonalization_implies_simultaneous_svd
   | exact _root_.common_ordered_dilation_diagonalization_implies_simultaneous_svd (X := X) (Y := Y) (Q := Q) (hQX := hQX) (hQY := hQY)
   | solve | apply _root_.common_ordered_dilation_diagonalization_implies_simultaneous_svd <;> assumption
+  | solve | symm; apply _root_.common_ordered_dilation_diagonalization_implies_simultaneous_svd <;> assumption
 
 #print axioms recovered_103
 
@@ -1649,6 +1743,7 @@ lemma recovered_104
   | exact _root_.simultaneous_svd_of_dilation_fan_equality
   | exact _root_.simultaneous_svd_of_dilation_fan_equality (X := X) (Y := Y) (hEq := hEq)
   | solve | apply _root_.simultaneous_svd_of_dilation_fan_equality <;> assumption
+  | solve | symm; apply _root_.simultaneous_svd_of_dilation_fan_equality <;> assumption
 
 #print axioms recovered_104
 
@@ -1659,6 +1754,7 @@ theorem recovered_105 (X Y : Matrix (Fin m) (Fin n) ℝ) :
   | exact _root_.von_neumann_trace_inequality
   | exact _root_.von_neumann_trace_inequality (X := X) (Y := Y)
   | solve | apply _root_.von_neumann_trace_inequality <;> assumption
+  | solve | symm; apply _root_.von_neumann_trace_inequality <;> assumption
 
 #print axioms recovered_105
 
@@ -1671,6 +1767,7 @@ theorem recovered_106
   | exact _root_.von_neumann_trace_inequality_eq_iff
   | exact _root_.von_neumann_trace_inequality_eq_iff (X := X) (Y := Y)
   | solve | apply _root_.von_neumann_trace_inequality_eq_iff <;> assumption
+  | solve | symm; apply _root_.von_neumann_trace_inequality_eq_iff <;> assumption
 
 #print axioms recovered_106
 end

@@ -1,6 +1,9 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.LinearMapFiniteDimensionalNorm
+import Mathlib.Analysis.Normed.Module.FiniteDimension
+import Mathlib.Analysis.Normed.Operator.Basic
+import ReasLib.Analysis.Normed.LinearMap
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -21,22 +24,24 @@ variable {E : Type u} {V : Type v}
 variable [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-  The canonical operator norm on `E →ₗ[ℝ] V`, induced from the associated continuous linear map
-when the domain `E` is finite-dimensional. -/
+                                                                                                 
+                                             
 
 instance recovered_0 : Norm (E →ₗ[ℝ] V) where
   norm A := ‖A.toContinuousLinearMap‖
 
-/-  On a finite-dimensional real normed space, the norm of a linear map is the operator norm of
-its associated continuous linear map. -/
+                                                                                               
+                                        
 
-example : @LinearMap.recovered_0 = @_root_.LinearMap.instNormFiniteDimensional := rfl
+example : @LinearMap.recovered_0 = (by first | exact @_root_.LinearMap.instNormFiniteDimensional | (apply _root_.LinearMap.instNormFiniteDimensional <;> assumption) | (intros; apply _root_.LinearMap.instNormFiniteDimensional <;> assumption)) := rfl
 #print axioms LinearMap.recovered_0
 
 theorem recovered_1 (A : E →ₗ[ℝ] V) : ‖A‖ = ‖A.toContinuousLinearMap‖ := by
   first
   | exact _root_.LinearMap.norm_def
+  | exact _root_.LinearMap.norm_def (A := A)
   | solve | apply _root_.LinearMap.norm_def <;> assumption
+  | solve | symm; apply _root_.LinearMap.norm_def <;> assumption
 
 #print axioms LinearMap.recovered_1
 
@@ -44,7 +49,9 @@ theorem recovered_1 (A : E →ₗ[ℝ] V) : ‖A‖ = ‖A.toContinuousLinearMap
     ‖A.toContinuousLinearMap‖ = ‖A‖ := by
   first
   | exact _root_.LinearMap.toContinuousLinearMap_norm
+  | exact _root_.LinearMap.toContinuousLinearMap_norm (A := A)
   | solve | apply _root_.LinearMap.toContinuousLinearMap_norm <;> assumption
+  | solve | symm; apply _root_.LinearMap.toContinuousLinearMap_norm <;> assumption
 
 #print axioms LinearMap.recovered_2
 end

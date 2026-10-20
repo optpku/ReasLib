@@ -725,67 +725,12 @@ lemma symmetric_dilation_spectrum_eq_reverse_neg
     _ = reverse_neg (symmetric_eigenvalue_function A) :=
       symmetric_eigenvalue_function_neg_eq_reverse_neg A
 
-/-- Helper for Theorem 7.4: the trace of the Gram matrix `Xᵀ X` is the sum of the squares of the
-ordered singular values of `X`. -/
-private lemma sum_sq_singular_values_eq_trace_transpose_mul
-    (X : Matrix (Fin m) (Fin n) ℝ) :
+/- sum_sq_singular_values_eq_trace_transpose_mul: the trace of the Gram matrix `Xᵀ X`
+is the sum of the squares of the singular values of `X`, truncated at `min m n`. -/
+#check (_root_.sum_sq_singular_values_eq_trace_transpose_mul :
+  ∀ {m n : ℕ} (X : Matrix (Fin m) (Fin n) ℝ),
     (∑ i : Fin (min m n), X.toEuclideanLin.singularValues i ^ (2 : ℕ)) =
-      Matrix.trace (Xᵀ * X) := by
-  have htrace_n :
-      Matrix.trace (Xᵀ * X) = ∑ i : Fin n, X.toEuclideanLin.singularValues i ^ (2 : ℕ) := by
-    let G : Matrix (Fin n) (Fin n) ℝ := Xᵀ * X
-    have hcomp :
-        LinearMap.adjoint (Matrix.toEuclideanLin X) ∘ₗ Matrix.toEuclideanLin X =
-          Matrix.toEuclideanLin G := by
-      -- Identify the matrix Gram operator with `T†T` for `T = X.toEuclideanLin`.
-      rw [show LinearMap.adjoint (Matrix.toEuclideanLin X) = Matrix.toEuclideanLin Xᵀ by
-        simpa using (Matrix.toEuclideanLin_conjTranspose_eq_adjoint (A := X)).symm]
-      ext v j
-      simp [G, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
-    have hn : Module.finrank ℝ (EuclideanSpace ℝ (Fin n)) = n := by
-      simp
-    calc
-      Matrix.trace (Xᵀ * X) = G.trace := by
-        simp [G]
-      _ = LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n)) (Matrix.toEuclideanLin G) := by
-        rw [LinearMap.trace_eq_matrix_trace ℝ ((EuclideanSpace.basisFun (Fin n) ℝ).toBasis)]
-        simp [Matrix.toEuclideanLin_eq_toLin_orthonormal]
-      _ = LinearMap.trace ℝ (EuclideanSpace ℝ (Fin n))
-            (LinearMap.adjoint (Matrix.toEuclideanLin X) ∘ₗ Matrix.toEuclideanLin X) := by
-        rw [hcomp]
-      _ = ∑ i : Fin n,
-            ((Matrix.toEuclideanLin X).isSymmetric_adjoint_comp_self.eigenvalues hn i : ℝ) := by
-        simpa using
-          ((Matrix.toEuclideanLin X).isSymmetric_adjoint_comp_self).trace_eq_sum_eigenvalues hn
-      _ = ∑ i : Fin n, X.toEuclideanLin.singularValues i ^ (2 : ℕ) := by
-        refine Finset.sum_congr rfl ?_
-        intro i hi
-        -- Each Gram eigenvalue is the square of the corresponding singular value.
-        simpa using (LinearMap.sq_singularValues_fin (T := X.toEuclideanLin) hn i).symm
-  by_cases hmn : m ≤ n
-  · let f : ℕ → ℝ := fun i ↦ X.toEuclideanLin.singularValues i ^ (2 : ℕ)
-    have htrace_range : Matrix.trace (Xᵀ * X) = Finset.sum (Finset.range n) f := by
-      exact htrace_n.trans (by simpa [f] using (Fin.sum_univ_eq_sum_range f n))
-    have htail : Finset.sum (Finset.Ico m n) f = 0 := by
-      apply Finset.sum_eq_zero
-      intro i hi
-      have hi' : m ≤ i := (Finset.mem_Ico.mp hi).1
-      have hfinrank : Module.finrank ℝ X.toEuclideanLin.range ≤ m := by
-        simpa using (Submodule.finrank_le X.toEuclideanLin.range)
-      have hzero : X.toEuclideanLin.singularValues i = 0 := by
-        -- Past the codomain dimension, the singular values of a rectangular `m × n` matrix vanish.
-        rw [LinearMap.singularValues_eq_zero_iff_le_finrank_range]
-        exact le_trans hfinrank hi'
-      simp [hzero]
-    -- When `m ≤ n`, split the full `n`-sum into the first `m` terms and the zero tail.
-    rw [htrace_range, ← Finset.sum_range_add_sum_Ico f hmn, htail, add_zero]
-    rw [Nat.min_eq_left hmn]
-    simpa [f] using (Fin.sum_univ_eq_sum_range f m)
-  · have hnm : n ≤ m := le_of_not_ge hmn
-    -- When `n ≤ m`, the `min m n` truncation already includes every singular value coming from the
-    -- domain dimension.
-    rw [Nat.min_eq_right hnm]
-    exact htrace_n.symm
+      Matrix.trace (Xᵀ * X))
 
 /-- Helper for Theorem 7.4: the Frobenius self-pairing `Tr(Xᵀ X)` is the self-dot-product of the
 ordered singular-value vector. -/

@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+  "source_sha256": "f325dc8d6cf5d12510fef74761da6bf35d9ec08348a9da7281cf71e22fb6d0b2",
+  "units": [
+    {
+      "item_key": "C-382fa29f7e83e20de16fcaf4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+      "chapter": "Chap11",
+      "source_name": "RandomizedBlockProximalGradientAssumptions",
+      "kind": "class",
+      "line": 31,
+      "original_header": "class RandomizedBlockProximalGradientAssumptions\n    (f : ((i : \u03b9) \u2192 Ei i) \u2192 EReal) (g : (i : \u03b9) \u2192 Ei i \u2192 EReal)\n    (block_gradient : (i : \u03b9) \u2192 ((j : \u03b9) \u2192 Ei j) \u2192 Ei i)\n    (XStar : Set ((i : \u03b9) \u2192 Ei i)) (FOpt : \u211d)\n    (Li : (i : \u03b9) \u2192 PosReal) : Prop\n    extends IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li where\n  f_convex : is_convex_function f\n  f_toReal_differentiableOn_interior_effective_domain :\n    DifferentiableOn \u211d (fun x \u21a6 (f x).toReal) (interior (effective_domain f))\n\n/-- The randomized block proximal-gradient assumptions inherit the shared Chapter 11\nblock proximal-gradient problem owner. -/",
+      "natural_language_context": "Definition 11.13: Assumption 11.21 for the randomized block proximal gradient method fixes\nblock penalties `g_i : E_i \u2192 (-\u221e, \u221e]`, a smooth term `f : (\u03a0 i, E_i) \u2192 (-\u221e, \u221e]`,\nchosen block partial gradients `block_gradient i x = \u2207_i f(x)`, explicit positive block\nLipschitz constants `L_i`, and optimality data `XStar = X^*`, `FOpt = F_opt`, such that\n(A) each `g_i` is proper, closed, and convex; (B) `f` is proper, closed, and convex, the\neffective domain of `x \u21a6 \u2211 i, g_i(x_i)` is contained in `interior (effective_domain f)`, and\n`(fun x \u21a6 (f x).toReal)` is differentiable on that interior; (C) each chosen block partial\ngradient is the gradient of the one-block slice\n`d \u21a6 f(block_coordinate_update x i d)` at `d = 0` and is `L_i`-Lipschitz along the `i`-th block\ndirection; and (D) `XStar` is the nonempty optimal set of the composite objective with optimal\nvalue `FOpt`.",
+      "source_sha256": "f325dc8d6cf5d12510fef74761da6bf35d9ec08348a9da7281cf71e22fb6d0b2",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ab19dc44b8e2c9fe42b6c42c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+      "chapter": "Chap11",
+      "source_name": "instIsBlockProximalGradientProblemOfRandomizedBlockProximalGradientAssumptions",
+      "kind": "instance",
+      "line": 43,
+      "original_header": "instance instIsBlockProximalGradientProblemOfRandomizedBlockProximalGradientAssumptions\n    {f : ((i : \u03b9) \u2192 Ei i) \u2192 EReal} {g : (i : \u03b9) \u2192 Ei i \u2192 EReal}\n    {block_gradient : (i : \u03b9) \u2192 ((j : \u03b9) \u2192 Ei j) \u2192 Ei i}\n    {XStar : Set ((i : \u03b9) \u2192 Ei i)} {FOpt : \u211d}\n    {Li : (i : \u03b9) \u2192 PosReal}\n    (h : RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li) :\n    IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li",
+      "natural_language_context": "The randomized block proximal-gradient assumptions inherit the shared Chapter 11\nblock proximal-gradient problem owner.",
+      "source_sha256": "f325dc8d6cf5d12510fef74761da6bf35d9ec08348a9da7281cf71e22fb6d0b2",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cabdbb1f71a1bfd640ddb416",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+      "chapter": "Chap11",
+      "source_name": "RandomizedBlockProximalGradientAssumptions.ofIsBlockProximalGradientProblem",
+      "kind": "theorem",
+      "line": 57,
+      "original_header": "theorem ofIsBlockProximalGradientProblem\n    {f : ((i : \u03b9) \u2192 Ei i) \u2192 EReal} {g : (i : \u03b9) \u2192 Ei i \u2192 EReal}\n    {block_gradient : (i : \u03b9) \u2192 ((j : \u03b9) \u2192 Ei j) \u2192 Ei i}\n    {XStar : Set ((i : \u03b9) \u2192 Ei i)} {FOpt : \u211d}\n    (h :\n      IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (hf_convex : is_convex_function f)\n    (hfdiff :\n      DifferentiableOn \u211d (fun x \u21a6 (f x).toReal) (interior (effective_domain f))) :\n    RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li where\n  toIsBlockProximalGradientProblem",
+      "natural_language_context": "The randomized block proximal-gradient assumptions are obtained from the Chapter 11 core owner\nplus the two extra source-facing clauses specific to Definition 11.13: convexity of `f` and\ndifferentiability of `x \u21a6 (f x).toReal` on `interior (effective_domain f)`.",
+      "source_sha256": "f325dc8d6cf5d12510fef74761da6bf35d9ec08348a9da7281cf71e22fb6d0b2",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RandomizedBlockProximalGradientAssumptions"
+        },
+        {
+          "action": "remove",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "instIsBlockProximalGradientProblemOfRandomizedBlockProximalGradientAssumptions"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "RandomizedBlockProximalGradientAssumptions.ofIsBlockProximalGradientProblem"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "BlockProximalGradientAssumptions.toRandomizedBlockProximalGradientAssumptions"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-80dcdb112bb7c610ad1250a8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_13.lean",
+      "chapter": "Chap11",
+      "source_name": "BlockProximalGradientAssumptions.toRandomizedBlockProximalGradientAssumptions",
+      "kind": "theorem",
+      "line": 78,
+      "original_header": "theorem toRandomizedBlockProximalGradientAssumptions\n    {f : ((i : \u03b9) \u2192 Ei i) \u2192 EReal} {g : (i : \u03b9) \u2192 Ei i \u2192 EReal}\n    {block_gradient : (i : \u03b9) \u2192 ((j : \u03b9) \u2192 Ei j) \u2192 Ei i}\n    {XStar : Set ((i : \u03b9) \u2192 Ei i)} {FOpt : \u211d}\n    {Lf : NNReal}\n    (h : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (hf_convex : is_convex_function f) :\n    RandomizedBlockProximalGradientAssumptions f g block_gradient XStar FOpt Li",
+      "natural_language_context": "A block proximal-gradient assumption package together with convexity of the smooth term `f`\ninduces the randomized block proximal-gradient assumptions by forgetting the separate global\n`L_f`-smoothness field and retaining the shared blockwise data.",
+      "source_sha256": "f325dc8d6cf5d12510fef74761da6bf35d9ec08348a9da7281cf71e22fb6d0b2",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

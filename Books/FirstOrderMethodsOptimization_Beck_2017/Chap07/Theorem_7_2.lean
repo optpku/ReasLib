@@ -12,6 +12,9 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.LinearAlgebra.UnitaryGroup
 import Mathlib.Order.Monotone.Monovary
+import ReasLib.Analysis.Matrix.Spectrum
+import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
+import ReasLib.Analysis.Matrix.DoublyStochastic
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_33
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
@@ -22,7 +25,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_10
 
 open Matrix
 open InnerProductSpace
-open scoped BigOperators
+open scoped BigOperators Matrix.Norms.Frobenius
 
 noncomputable section
 
@@ -32,13 +35,6 @@ variable {n : ℕ}
 
 local notation "Mₙ" => Matrix (Fin n) (Fin n) ℝ
 local notation "𝕊" => symmetricMatrices n
-
-local instance instTheorem72NormedAddCommGroupMatrix : NormedAddCommGroup Mₙ :=
-  Matrix.frobeniusNormedAddCommGroup
-local instance instTheorem72NormedSpaceMatrix : NormedSpace ℝ Mₙ :=
-  Matrix.frobeniusNormedSpace
-local instance instTheorem72InnerProductSpaceMatrix : InnerProductSpace ℝ Mₙ :=
-  Matrix.frobeniusInnerProductSpace
 
 /-- Helper for Theorem 7.2: the Frobenius inner product on real matrices is the entrywise double
 sum. -/
@@ -228,110 +224,37 @@ lemma orthogonal_diagonal_symmetric_eigenvalue_function_eq_of_antitone
   have hdiag := diagonal_eigenvalues_zero_indexed_of_antitone (n := n) x hx
   simpa [D] using congrFun (heig0.trans hdiag) (Fin.cast (Fintype.card_fin n).symm i)
 
-/-- Helper for Theorem 7.2: the imported `eigenvalues` lists inherit monovariance because they are
+/- Helper for Theorem 7.2: the imported `eigenvalues` lists inherit monovariance because they are
 both reindexed from the decreasing zero-indexed eigenvalue lists by the same equivalence. -/
-private lemma hermitian_eigenvalues_monovary {A B : Mₙ}
-    (hA : A.IsHermitian) (hB : B.IsHermitian) :
-    Monovary hA.eigenvalues hB.eigenvalues := by
-  let e : Fin n ≃ Fin (Fintype.card (Fin n)) := (Fintype.equivOfCardEq (Fintype.card_fin _)).symm
-  -- The zero-indexed eigenvalue lists are decreasing, hence they monovary.
-  have hAB : Monovary hA.eigenvalues₀ hB.eigenvalues₀ :=
-    hA.eigenvalues₀_antitone.monovary hB.eigenvalues₀_antitone
-  -- Reindexing both lists by the same equivalence preserves monovariance.
-  simpa [Matrix.IsHermitian.eigenvalues, e] using hAB.comp_right e
+#check (_root_.hermitian_eigenvalues_monovary :
+    ∀ {A B : Mₙ} (hA : A.IsHermitian) (hB : B.IsHermitian),
+      Monovary hA.eigenvalues hB.eigenvalues)
 
-/-- Helper for Theorem 7.2: squaring the entries of an orthogonal matrix gives a doubly
+/- Helper for Theorem 7.2: squaring the entries of an orthogonal matrix gives a doubly
 stochastic matrix. -/
-private lemma orthogonal_entrywise_sq_mem_doubly_stochastic
-    (Q : Matrix.orthogonalGroup (Fin n) ℝ) :
-    (fun i j : Fin n ↦ (Q i j)^2 : Mₙ) ∈ doublyStochastic ℝ (Fin n) := by
-  -- The row and column sums are the diagonal entries of `Q Qᵀ` and `Qᵀ Q`.
-  exact (mem_doublyStochastic_iff_sum).2 <| by
-    constructor
-    · intro i j
-      positivity
-    constructor
-    · intro i
-      have hQQT : ((Q : Mₙ) * (Q : Mₙ)ᵀ) i i = (1 : Mₙ) i i := by
-        simpa using congrFun
-          (congrFun ((Matrix.mem_orthogonalGroup_iff (A := (Q : Mₙ)) (R := ℝ)).1 Q.2) i) i
-      simpa [Matrix.mul_apply, pow_two] using hQQT
-    · intro j
-      have hQTQ : (((Q : Mₙ)ᵀ) * (Q : Mₙ)) j j = (1 : Mₙ) j j := by
-        simpa using congrFun
-          (congrFun ((Matrix.mem_orthogonalGroup_iff' (A := (Q : Mₙ)) (R := ℝ)).1 Q.2) j) j
-      simpa [Matrix.mul_apply, pow_two, mul_comm] using hQTQ
+#check (_root_.orthogonal_entrywise_sq_mem_doubly_stochastic :
+    ∀ (Q : Matrix.orthogonalGroup (Fin n) ℝ),
+      (fun i j : Fin n ↦ (Q i j)^2 : Mₙ) ∈ doublyStochastic ℝ (Fin n))
 
-/-- Helper for Theorem 7.2: the diagonal entries of an orthogonal conjugate of a diagonal matrix
+/- Helper for Theorem 7.2: the diagonal entries of an orthogonal conjugate of a diagonal matrix
 are weighted by the squared orthogonal entries. -/
-private lemma diagonal_conj_entry (y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) (i : Fin n) :
-    (((Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) = ∑ j, (Q i j)^2 * y j := by
-  -- Expand the diagonal conjugation and normalize the finite sum.
-  rw [mul_assoc]
-  simp [Matrix.diagonal, Matrix.mul_apply]
-  ring_nf
+#check (_root_.diagonal_conj_entry :
+    ∀ (y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) (i : Fin n),
+      (((Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) = ∑ j, (Q i j)^2 * y j)
 
-/-- Helper for Theorem 7.2: after diagonalizing both matrices, the trace pairing becomes the dot
+/- Helper for Theorem 7.2: after diagonalizing both matrices, the trace pairing becomes the dot
 product against the doubly stochastic matrix of squared orthogonal entries. -/
-private lemma orthogonal_trace_reduction (x y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) :
-    Matrix.trace (Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) =
-      dotProduct x ((fun i j : Fin n ↦ (Q i j)^2 : Mₙ) *ᵥ y) := by
-  calc
-    Matrix.trace (Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ))
-      = ∑ i, x i * ∑ j, (Q i j)^2 * y j := by
-          rw [Matrix.trace]
-          apply Finset.sum_congr rfl
-          intro i hi
-          change ((Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) = _
-          -- The left diagonal factor contributes exactly the scalar `x i`.
-          have hmul :
-              ((Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)).diag i) =
-                x i * (((Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) := by
-            rw [show (Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)).diag i
-                = ((Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) by rfl]
-            rw [mul_assoc]
-            simp [Matrix.diagonal, Matrix.mul_apply]
-            ring_nf
-            simpa [mul_assoc] using
-              (Finset.mul_sum Finset.univ (fun j : Fin n ↦ (Q i j)^2 * y j) (x i)).symm
-          have hmul' :
-              ((Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) =
-                x i * (((Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) i i) := by
-            simpa [Matrix.diag] using hmul
-          rw [hmul', diagonal_conj_entry y Q i]
-    _ = dotProduct x ((fun i j : Fin n ↦ (Q i j)^2 : Mₙ) *ᵥ y) := by
-          simp [Matrix.mulVec, dotProduct]
+#check (_root_.orthogonal_trace_reduction :
+    ∀ (x y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ),
+      Matrix.trace (Matrix.diagonal x * (Q : Mₙ) * Matrix.diagonal y * ((Q : Mₙ)ᵀ)) =
+        dotProduct x ((fun i j : Fin n ↦ (Q i j)^2 : Mₙ) *ᵥ y))
 
-/-- Helper for Theorem 7.2: a doubly stochastic matrix cannot increase the dot product of two
+/- Helper for Theorem 7.2: a doubly stochastic matrix cannot increase the dot product of two
 monovarying real vectors. -/
-private lemma doubly_stochastic_dotProduct_le_of_monovary (x y : Fin n → ℝ) (P : Mₙ)
-    (hxy : Monovary x y) (hP : P ∈ doublyStochastic ℝ (Fin n)) :
-    dotProduct x (P *ᵥ y) ≤ dotProduct x y := by
-  obtain ⟨w, hw_nonneg, hw_sum, hwP⟩ := exists_eq_sum_perm_of_mem_doublyStochastic hP
-  calc
-    dotProduct x (P *ᵥ y)
-      = dotProduct x (((∑ σ, w σ • σ.permMatrix ℝ : Mₙ) : Mₙ) *ᵥ y) := by
-          rw [hwP]
-    _ = dotProduct x (∑ σ, w σ • ((σ.permMatrix ℝ : Mₙ) *ᵥ y)) := by
-          rw [sum_mulVec]
-          congr
-          ext σ
-          rw [smul_mulVec]
-    _ = ∑ σ, dotProduct x (w σ • ((σ.permMatrix ℝ : Mₙ) *ᵥ y)) := by
-          rw [dotProduct_sum]
-    _ = ∑ σ, w σ * ∑ i, x i * y (σ i) := by
-          apply Finset.sum_congr rfl
-          intro σ hσ
-          rw [dotProduct_smul]
-          simp [Matrix.permMatrix_mulVec, dotProduct]
-    _ ≤ ∑ σ, w σ * dotProduct x y := by
-          apply Finset.sum_le_sum
-          intro σ hσ
-          exact mul_le_mul_of_nonneg_left (hxy.sum_mul_comp_perm_le_sum_mul) (hw_nonneg σ)
-    _ = (∑ σ, w σ) * dotProduct x y := by
-          simp [Finset.sum_mul]
-    _ = dotProduct x y := by
-          rw [hw_sum, one_mul]
+#check (_root_.doubly_stochastic_dotProduct_le_of_monovary :
+    ∀ (x y : Fin n → ℝ) (P : Mₙ)
+      (hxy : Monovary x y) (hP : P ∈ doublyStochastic ℝ (Fin n)),
+      dotProduct x (P *ᵥ y) ≤ dotProduct x y)
 
 /-- Helper for Theorem 7.2: every symmetric matrix has an orthogonal diagonalization with the
 mathlib `eigenvalues` enumeration on the diagonal. -/

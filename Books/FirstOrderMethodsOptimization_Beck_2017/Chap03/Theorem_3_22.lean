@@ -4,6 +4,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_21
+import ReasLib.Analysis.Convex.SupportFunction
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -94,15 +95,9 @@ lemma supportFunction_image_toContinuousLinearMap_eval
         ((LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) '' S)
         (ContinuousLinearMap.apply ℝ ℝ d) =
       support_function S (Module.Dual.eval ℝ E d) := by
-  -- Rewrite both support functions to the corresponding pairing-image suprema.
-  rw [support_function_apply, support_function_apply]
-  congr 1
-  ext z
-  constructor
-  · rintro ⟨ψ, ⟨φ, hφ, rfl⟩, rfl⟩
-    exact ⟨φ, hφ, by simp [Module.Dual.eval_apply]⟩
-  · rintro ⟨φ, hφ, rfl⟩
-    exact ⟨LinearMap.toContinuousLinearMap φ, ⟨φ, hφ, rfl⟩, by simp [Module.Dual.eval_apply]⟩
+  exact SupportFunction.support_function_image
+    (LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E).toLinearMap
+    S (ContinuousLinearMap.apply ℝ ℝ d)
 
 /-- Helper for Theorem 3.22: the support function of an indexed union is the indexed supremum of
 the support functions. -/
@@ -110,9 +105,7 @@ lemma supportFunction_iUnion_apply
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     {κ : Type*} (A : κ → Set V) (l : Module.Dual ℝ V) :
     support_function (⋃ i : κ, A i) l = ⨆ i : κ, support_function (A i) l := by
-  -- Normalize the support function to `sSup` and use the complete-lattice union formula.
-  rw [support_function_apply, Set.image_iUnion, sSup_iUnion]
-  simp_rw [support_function_apply]
+  exact SupportFunction.support_function_iUnion_apply A l
 
 /-- Helper for Theorem 3.22: a linear functional has the same support function on a set and on its
 convex hull. -/
@@ -120,21 +113,7 @@ lemma supportFunction_convexHull_apply
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     (A : Set V) (l : Module.Dual ℝ V) :
     support_function (convexHull ℝ A) l = support_function A l := by
-  -- The easy direction comes from `A ⊆ convexHull ℝ A`; the reverse direction uses that a linear
-  -- functional is convex and therefore attains no larger value on the convex hull.
-  rw [support_function_apply, support_function_apply]
-  refine le_antisymm ?_ ?_
-  · refine sSup_le ?_
-    rintro _ ⟨y, hy, rfl⟩
-    obtain ⟨z, hzA, hzy⟩ :=
-      (LinearMap.convexOn l (convex_univ : Convex ℝ (Set.univ : Set V))).exists_ge_of_mem_convexHull
-        (Set.subset_univ A) hy
-    exact
-      (show (l y : EReal) ≤ (l z : EReal) from by exact_mod_cast hzy).trans <|
-        le_sSup ⟨z, hzA, rfl⟩
-  · refine sSup_le ?_
-    rintro _ ⟨y, hy, rfl⟩
-    exact le_sSup ⟨y, subset_convexHull ℝ A hy, rfl⟩
+  exact SupportFunction.support_function_convexHull_dual_apply A l
 
 /-- Helper for Theorem 3.22: the strong-dual subdifferential at an interior point is compact. -/
 lemma isCompact_strongDualSubdifferential_at_interior_point
@@ -165,6 +144,7 @@ lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
         (⋃ i : {i : ι // f i x = ⨆ j : ι, f j x}, ∂ₛ (f i.1)(x))) := by
   classical
   let active : Type v := {i : ι // f i x = ⨆ j : ι, f j x}
+  -- Local instance justification (proof-local temporary data): the finite active subtype needs a Fintype enumeration for the standard simplex and finite weighted sums below; this instance is confined to the proof and leaves the public Finite ι assumption unchanged.
   letI : Fintype active := Fintype.ofFinite active
   let A : active → Set (StrongDual ℝ E) := fun i ↦ ∂ₛ (f i.1)(x)
   let C : Set (StrongDual ℝ E) :=
@@ -290,6 +270,8 @@ lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
   rw [← hC_eq]
   exact hC_compact
 
+namespace subdifferential
+
 -- Proof sketch: combine the max-directional-derivative formula for the indexed supremum
 -- `fun y ↦ ⨆ i, f i y` with the support-function description of subdifferentials at interior
 -- points. The right-hand side is the convex hull of the union of the active subdifferentials over
@@ -298,7 +280,7 @@ lemma isCompact_convexHull_iUnion_active_strongDualSubdifferential
 /-- Theorem 3.22: max rule of subdifferential calculus. For a nonempty finite family of convex
 functions that never attain `-∞`, the owner subdifferential `∂ (fun y ↦ ⨆ i, f i y)(x)` at an
 interior point is the convex hull of the union of the active subdifferentials `∂ (f i)(x)`. -/
-theorem subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential
+theorem iSup_eq_convexHull_active
     (f : ι → E → EReal) (x : E)
     (h_ne_bot : ∀ i : ι, ∀ y : E, f i y ≠ ⊥)
     (hconvex : ∀ i : ι, is_convex_function (f i))
@@ -441,5 +423,11 @@ theorem subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferentia
               (f := e.toLinearMap) (s := ⋃ i : active, ∂ (f i.1)(x))).symm
     have hpre := congrArg (Set.preimage e) himage
     simpa [F, e, Set.preimage_image_eq _ e.injective] using hpre
+
+end subdifferential
+
+@[deprecated subdifferential.iSup_eq_convexHull_active (since := "2026-10-19")]
+alias subdifferential_pointwise_max_eq_convexHull_iUnion_active_subdifferential :=
+  subdifferential.iSup_eq_convexHull_active
 
 end

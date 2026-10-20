@@ -1,0 +1,207 @@
+module
+
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import ReasLib.Analysis.Convex.ProperFunction
+public import Mathlib.Topology.MetricSpace.Bounded
+public import ReasLib.Data.EReal.Function
+public import Mathlib.Data.List.TFAE
+
+universe u
+
+variable {E : Type u} [TopologicalSpace E]
+
+/-- A continuous real-valued function is lower semicontinuous when viewed as an
+`EReal`-valued function. -/
+public theorem continuous_real_isClosed {f : E → ℝ} (hf : Continuous f) :
+    LowerSemicontinuous (fun x ↦ (f x : EReal)) :=
+  (continuous_coe_real_ereal.comp hf).lowerSemicontinuous
+
+/-- A lower semicontinuous extended-real-valued function attains its minimum on a compact set
+meeting its effective domain, with a minimizer in the effective domain. -/
+public theorem exists_isMinOn_on_compact (f : E → EReal) (C : Set E)
+    (h_lsc : LowerSemicontinuousOn f C)
+    (hC : IsCompact C)
+    (hCdom : (C ∩ effective_domain f).Nonempty) :
+    ∃ x ∈ C ∩ effective_domain f, IsMinOn f C x := by
+  obtain ⟨y, hyC, hy_dom⟩ := hCdom
+  obtain ⟨x, hxC, hxmin⟩ := h_lsc.exists_isMinOn ⟨y, hyC⟩ hC
+  refine ⟨x, ⟨hxC, ?_⟩, hxmin⟩
+  exact lt_of_le_of_lt (isMinOn_iff.mp hxmin y hyC) hy_dom
+
+/-- A lower semicontinuous extended-real-valued function that avoids bottom on a compact set
+has a real lower bound on that set. -/
+public theorem exists_real_lower_bound_on_compact (f : E → EReal) (C : Set E)
+    (h_lsc : LowerSemicontinuousOn f C)
+    (h_ne_bot : ∀ x ∈ C, f x ≠ ⊥)
+    (hC : IsCompact C) :
+    ∃ m : ℝ, ∀ x ∈ C, (m : EReal) ≤ f x := by
+  by_cases hCne : C.Nonempty
+  · obtain ⟨x, hxC, hxmin⟩ := h_lsc.exists_isMinOn hCne hC
+    by_cases hx_top : f x = ⊤
+    · refine ⟨0, ?_⟩
+      intro y hyC
+      have hxy : f x ≤ f y := isMinOn_iff.mp hxmin y hyC
+      have hy_top : f y = ⊤ := by simpa [hx_top] using hxy
+      simp [hy_top]
+    · refine ⟨(f x).toReal, ?_⟩
+      intro y hyC
+      have hxcoe : ((f x).toReal : EReal) = f x := EReal.coe_toReal hx_top (h_ne_bot x hxC)
+      simpa [hxcoe] using isMinOn_iff.mp hxmin y hyC
+  · refine ⟨0, ?_⟩
+    intro x hxC
+    exact (hCne ⟨x, hxC⟩).elim
+
+section
+
+variable {E : Type u} [PseudoMetricSpace E] [ProperSpace E]
+
+/-- A proper lower-semicontinuous extended-real-valued function on a proper pseudometric space,
+whose real sublevel sets are all bounded, attains its minimum on `univ`. The minimizer can be
+chosen in the effective domain. -/
+public theorem exists_isMinOn_univ_of_bounded_real_sublevelSets (f : E → EReal)
+    (hproper : IsProperExtendedRealFunction f) (h_lsc : LowerSemicontinuous f)
+    (hlevel : ∀ a : ℝ, Bornology.IsBounded {x | f x ≤ (a : EReal)}) :
+    ∃ x ∈ effective_domain f, IsMinOn f Set.univ x := by
+  obtain ⟨x₀, hx₀⟩ := hproper.effective_domain_nonempty
+  have hx₀_eq : (((f x₀).toReal : ℝ) : EReal) = f x₀ :=
+    EReal.coe_toReal hx₀.ne (hproper.ne_bot x₀)
+  let C : Set E := {x | f x ≤ (((f x₀).toReal : ℝ) : EReal)}
+  have hC_closed : IsClosed C := by
+    simpa [C] using
+      h_lsc.isClosed_preimage (((f x₀).toReal : ℝ) : EReal)
+  have hC_bounded : Bornology.IsBounded C := by
+    simpa [C] using hlevel (f x₀).toReal
+  have hC_compact : IsCompact C := Metric.isCompact_of_isClosed_isBounded hC_closed hC_bounded
+  have hx₀C : x₀ ∈ C := by
+    simp [C, hx₀_eq]
+  obtain ⟨x, hxC, hxmin⟩ :=
+    exists_isMinOn_on_compact f C (h_lsc.lowerSemicontinuousOn C) hC_compact ⟨x₀, hx₀C, hx₀⟩
+  refine ⟨x, hxC.2, ?_⟩
+  intro y _
+  by_cases hyC : y ∈ C
+  · exact isMinOn_iff.mp hxmin y hyC
+  · have hlt : (((f x₀).toReal : ℝ) : EReal) < f y := by
+      exact lt_of_not_ge (by simpa [C] using hyC)
+    exact hxC.1.trans hlt.le
+
+end
+
+@[expose] public section
+
+open Set
+
+section
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- If every real-threshold sublevel set of an extended-real-valued function is closed,
+then every extended-real-threshold sublevel set is closed. -/
+lemma isClosed_erealSublevelSet_of_isClosed_realSublevelSets {f : X → EReal}
+    (h : ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal))) :
+    ∀ b : EReal, IsClosed (f ⁻¹' Iic b) := by
+  -- Split the threshold into `⊥`, a real value, or `⊤`.
+  refine EReal.rec ?_ (fun a ↦ h a) ?_
+  · -- The bottom sublevel is an intersection of the real sublevels.
+    rw [preimage_Iic_bot_eq_iInter_realSublevelSets]
+    exact isClosed_iInter h
+  · -- The top sublevel is all of `X`.
+    simp
+
+/-- If the real-height epigraph of an extended-real-valued function is closed, then each
+real-threshold sublevel set is closed. -/
+lemma isClosed_realSublevelSet_of_isClosed_realEpigraph {f : X → EReal}
+    (hEpi : IsClosed (realEpigraph f)) (a : ℝ) :
+    IsClosed (f ⁻¹' Iic (a : EReal)) := by
+  -- Pull back the real epigraph along the constant-height section map `x ↦ (x, a)`.
+  have hcont : Continuous (fun x : X ↦ (x, a)) :=
+    continuous_id.prodMk continuous_const
+  simpa [realEpigraph] using hEpi.preimage hcont
+
+/-- A function `f : X → EReal` is lower semicontinuous exactly when its real epigraph is closed. -/
+theorem lowerSemicontinuous_iff_isClosed_real_epigraph (f : X → EReal) :
+    LowerSemicontinuous f ↔ IsClosed (realEpigraph f) := by
+  constructor
+  · intro hf
+    -- Pull back the canonical closed epigraph along the height inclusion `ℝ → EReal`.
+    have hClosed :
+        IsClosed {p : X × EReal | f p.1 ≤ p.2} :=
+      (lowerSemicontinuous_iff_isClosed_epigraph (f := f)).1 hf
+    have hcont : Continuous (fun p : X × ℝ ↦ (p.1, (p.2 : EReal))) :=
+      continuous_fst.prodMk (continuous_coe_real_ereal.comp continuous_snd)
+    simpa [realEpigraph_eq_preimage_epigraph] using hClosed.preimage hcont
+  · intro hReal
+    -- Recover the real sublevel sets as closed sections of the real epigraph.
+    refine (lowerSemicontinuous_iff_isClosed_preimage).2 ?_
+    exact isClosed_erealSublevelSet_of_isClosed_realSublevelSets
+      (fun a ↦ isClosed_realSublevelSet_of_isClosed_realEpigraph hReal a)
+
+/-- A lower semicontinuous extended-real-valued function has a closed real-height epigraph. -/
+alias ⟨LowerSemicontinuous.isClosed_real_epigraph, _⟩
+  := lowerSemicontinuous_iff_isClosed_real_epigraph
+
+/-- An extended-real-valued function with a closed real-height epigraph is lower semicontinuous. -/
+alias ⟨_, isClosed_real_epigraph_iff_lowerSemicontinuous⟩
+  := lowerSemicontinuous_iff_isClosed_real_epigraph
+
+/-- A function `f : X → EReal` is lower semicontinuous exactly when all of its real sublevel sets
+are closed. -/
+theorem lowerSemicontinuous_iff_isClosed_real_sublevelSets (f : X → EReal) :
+    LowerSemicontinuous f ↔ ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal)) := by
+  rw [lowerSemicontinuous_iff_isClosed_preimage]
+  constructor
+  · intro hf a
+    -- Restrict the closed-preimage characterization to real thresholds.
+    exact hf (a : EReal)
+  · intro h
+    -- Upgrade the real-threshold hypothesis to all `EReal` thresholds.
+    exact isClosed_erealSublevelSet_of_isClosed_realSublevelSets h
+
+/-- For an extended-real-valued function, lower semicontinuity, closedness of the real-height
+epigraph, and closedness of every real-threshold sublevel set are equivalent. -/
+theorem ereal_lowerSemicontinuous_tfae (f : X → EReal) :
+    List.TFAE
+      [LowerSemicontinuous f,
+        IsClosed (realEpigraph f),
+        ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal))] := by
+  -- Use lower semicontinuity as the pivot proposition for the three-way equivalence.
+  refine List.tfae_of_forall (LowerSemicontinuous f)
+    [LowerSemicontinuous f,
+      IsClosed (realEpigraph f),
+      ∀ a : ℝ, IsClosed (f ⁻¹' Iic (a : EReal))] ?_
+  intro a ha
+  simp only [List.mem_cons] at ha
+  rcases ha with rfl | ha
+  · rfl
+  · rcases ha with rfl | ha
+    · exact (lowerSemicontinuous_iff_isClosed_real_epigraph f).symm
+    · rcases ha with rfl | ha
+      · exact (lowerSemicontinuous_iff_isClosed_real_sublevelSets f).symm
+      · cases ha
+
+
+end
+
+open scoped Topology
+
+/-- For a lower semicontinuous extended-real-valued function avoiding bottom on its
+effective domain, its real-valued restriction is lower semicontinuous within that domain. -/
+lemma lowerSemicontinuousWithinAt_toReal_effectiveDomain
+    {X : Type u} [TopologicalSpace X] {f : X → EReal} (h_closed : LowerSemicontinuous f)
+    (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) {a : X}
+    (ha : a ∈ effective_domain f) :
+    LowerSemicontinuousWithinAt (fun x ↦ (f x).toReal) (effective_domain f) a := by
+  intro y hy
+  have ha_top : f a ≠ ⊤ := (mem_effective_domain.mp ha).ne
+  have hya_ereal : (y : EReal) < f a := by
+    -- Rewrite `f a` as the real coercion of its finite value at a domain point.
+    simpa [EReal.coe_toReal ha_top (h_ne_bot a ha)] using (EReal.coe_lt_coe_iff.mpr hy)
+  have hbase :
+      ∀ᶠ x in 𝓝[effective_domain f] a, (y : EReal) < f x :=
+    h_closed.lowerSemicontinuousWithinAt (effective_domain f) a y hya_ereal
+  filter_upwards [self_mem_nhdsWithin, hbase] with x hx hxE
+  have hx_top : f x ≠ ⊤ := (mem_effective_domain.mp hx).ne
+  -- On the effective domain, `toReal` sits above the original extended-real value.
+  have hy_toReal : (y : EReal) < ((f x).toReal : EReal) :=
+    lt_of_lt_of_le hxE (EReal.le_coe_toReal hx_top)
+  exact EReal.coe_lt_coe_iff.mp hy_toReal
+

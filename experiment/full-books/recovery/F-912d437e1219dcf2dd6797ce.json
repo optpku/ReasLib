@@ -6,31 +6,31 @@
     {
       "source_name": "permutationMatrices",
       "certificate": "recovered_0",
-      "public_reference": "_root_.permutationMatrices",
+      "public_reference": "_root_.Matrix.permutationMatrices",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "permutationMatrices_def",
       "certificate": "recovered_1",
-      "public_reference": "_root_.permutationMatrices_def",
+      "public_reference": "_root_.Matrix.permutationMatrices_def",
       "method": "original_type_proof"
     },
     {
       "source_name": "permMatrix_mem_permutationMatrices",
       "certificate": "recovered_2",
-      "public_reference": "_root_.permMatrix_mem_permutationMatrices",
+      "public_reference": "_root_.Matrix.permMatrix_mem_permutationMatrices",
       "method": "original_type_proof"
     },
     {
       "source_name": "permutationMatrices_nonempty",
       "certificate": "recovered_3",
-      "public_reference": "_root_.permutationMatrices_nonempty",
+      "public_reference": "_root_.Matrix.permutationMatrices_nonempty",
       "method": "original_type_proof"
     },
     {
       "source_name": "mem_permutationMatrices_iff",
       "certificate": "recovered_4",
-      "public_reference": "_root_.mem_permutationMatrices_iff",
+      "public_reference": "_root_.Matrix.mem_permutationMatrices_iff",
       "method": "original_type_proof"
     }
   ],
@@ -39,7 +39,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "986551f901aa142ce807b3bc2d5e989885db83b879145d948f9bf01b2299dbd1",
-  "source_target_sha256": "6c9add527d68e60e192208b8d75c9b5342b5d9ded183cd840f719baa230d8ac4"
+  "certificate_sha256": "91f765a4d4fa83a8b6933c7581257e2d68d9ab9bccc828cf3899cd4ecab4c597",
+  "source_target_sha256": "c3c009fd094c7e6b14a6af880cc14a14be520b9a268ce93a59ea781dc7baa00b"
 }

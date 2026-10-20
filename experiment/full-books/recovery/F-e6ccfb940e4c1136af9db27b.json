@@ -84,7 +84,7 @@
     {
       "source_name": "eq_softmax_of_memStdSimplex_of_entropyLinearObjective_eq_softmax",
       "certificate": "recovered_13",
-      "public_reference": "_root_.softmax_eq_of_objective_eq",
+      "public_reference": "_root_.eq_softmax_of_memStdSimplex_of_entropyLinearObjective_eq_softmax",
       "method": "original_type_proof"
     },
     {
@@ -102,7 +102,7 @@
     {
       "source_name": "eq_softmax_of_mem_stdSimplex_and_isMinOn_stdSimplex_entropyLinearObjective",
       "certificate": "recovered_16",
-      "public_reference": "_root_.softmax_eq_of_min",
+      "public_reference": "_root_.eq_softmax_of_mem_stdSimplex_and_isMinOn_stdSimplex_entropyLinearObjective",
       "method": "original_type_proof"
     }
   ],
@@ -117,7 +117,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "37aeaacf52abcb3f903d00c91e3c1543f12e9841efa87d2409bcc380ce5212cd",
-  "source_target_sha256": "414b5de13570d20463220e6bc0f51cd91be7ec46c27391610345e499ade5671d"
+  "certificate_sha256": "c55e2c642916d7a9f2a5a0641f97e2b500d6054c74c5020c42e9ce4a2aa6e16a",
+  "source_target_sha256": "24f7ba1ab3a7cdf7e4b229022e0e5891846452afdf5c15a77943b44330a6bdb7"
 }

@@ -1,0 +1,106 @@
+{
+  "item_key": "F-502d069425f958cf6a85823d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_28.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "affineSymmetricMatrixLinear",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.affineSymmetricMatrixLinear\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affineSymmetricMatrixMap",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.affineSymmetricMatrixMap",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affineSymmetricMatrixMap_apply",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.affineSymmetricMatrixMap_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSpectralSubgradientVector",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.affineSpectralSubgradientVector",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affineSpectralSubgradientVector_apply",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.affineSpectralSubgradientVector_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSymmetricMaxEigenvalue",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.affineSymmetricMaxEigenvalue",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affineSymmetricMaxEigenvalue_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.affineSymmetricMaxEigenvalue_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "symmetricRankOneDualPairing_eq_quadraticForm",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.symmetricRankOneDualPairing_eq_quadraticForm\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rankOnePairing_affineSymmetricMatrixLinear",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.rankOnePairing_affineSymmetricMatrixLinear\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSymmetricMatrixLinear_dualMap_rankOne_eq",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.affineSymmetricMatrixLinear_dualMap_rankOne_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSymmetricMatrixMap_linear_eq",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.affineSymmetricMatrixMap_linear_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rankOne_mem_ownerSubdifferential_symmetricMaxEigenvalue",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.rankOne_mem_ownerSubdifferential_symmetricMaxEigenvalue\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSpectralSubgradientVector_mem_subdifferential_via_pullback",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_28.0.affineSpectralSubgradientVector_mem_subdifferential_via_pullback\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt_affineSymmetricMaxEigenvalue",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e47432c21e5d83d18f190b98867ea5483c76d318a44ec7a5f4b00c69b73eae1f",
+  "source_target_sha256": "b073186b2b6d021100e201472ff7d25d4d30d502311f9e0f9b27a8b96a87ac90"
+}

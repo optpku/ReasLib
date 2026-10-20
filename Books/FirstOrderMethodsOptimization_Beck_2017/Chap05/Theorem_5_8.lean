@@ -522,7 +522,7 @@ differences, (iv) the gradient is `1 / L`-cocoercive, and (v) the convex-combina
 relaxed by the quadratic error term `L / 2 * λ * (1 - λ) * ‖x - y‖²`. The ambient
 differentiability hypothesis ensures that `∇ f` agrees everywhere with the actual derivative,
 rather than with mathlib's default zero value at nondifferentiable points. -/
-theorem convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+theorem convex_l_smooth_tfae
     [FiniteDimensional ℝ E]
     (f : E → ℝ) (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
     (L : NNReal) (hL : 0 < L) :
@@ -570,7 +570,7 @@ theorem convex_l_smooth_iff_quadratic_upper_model
   by_cases hL : 0 < L
   · exact
       List.TFAE.out
-        (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+        (convex_l_smooth_tfae
           f hf_convex hf_diff L hL)
         0 1
         (by rfl)
@@ -632,7 +632,7 @@ theorem convex_l_smooth_iff_gradient_quadratic_lower_bound
     is_l_smooth_on f Set.univ L ↔ gradient_quadratic_lower_bound f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 2
       (by rfl)
@@ -647,7 +647,7 @@ theorem convex_l_smooth_iff_gradient_cocoercive
     is_l_smooth_on f Set.univ L ↔ gradient_cocoercive f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 3
       (by rfl)
@@ -662,7 +662,7 @@ theorem convex_l_smooth_iff_convex_combination_quadratic_lower_bound
     is_l_smooth_on f Set.univ L ↔ convex_combination_quadratic_lower_bound f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 4
       (by rfl)

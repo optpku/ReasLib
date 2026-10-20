@@ -63,6 +63,20 @@ public theorem trace_transpose_mul_eq_sum_entrywise_mul (A B : Matrix (Fin m) (F
     simp [Matrix.trace, Matrix.mul_apply]]
   rw [Finset.sum_comm]
 
+/-- The Frobenius norm of a real matrix is the square root of the trace of its transpose
+multiplied by itself. -/
+public theorem frobenius_norm_eq_sqrt_trace_transpose_mul (A : Matrix (Fin m) (Fin n) ℝ) :
+    ‖A‖ = √(Matrix.trace (Aᵀ * A)) := by
+  rw [Matrix.frobenius_norm_def, trace_transpose_mul_eq_sum_entrywise_mul, Real.sqrt_eq_rpow]
+  congr 1
+  simp [pow_two]
+
+/-- The trace `Matrix.trace (Aᵀ * A)` is the sum of the squares of the entries of `A`. -/
+public theorem trace_transpose_mul_eq_sum_sq_entries (A : Matrix (Fin m) (Fin n) ℝ) :
+    Matrix.trace (Aᵀ * A) = ∑ i, ∑ j, A i j ^ 2 := by
+  simpa [pow_two] using
+    (trace_transpose_mul_eq_sum_entrywise_mul (A := A) (B := A))
+
 namespace Matrix
 
 /-- The Frobenius inner product on real matrices is the trace pairing `Tr(Bᵀ A)`. -/

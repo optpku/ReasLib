@@ -6,55 +6,55 @@
     {
       "source_name": "transpose_mul_self_isHermitian",
       "certificate": "recovered_0",
-      "public_reference": "_root_.transpose_mul_self_isHermitian",
+      "public_reference": "_root_.Matrix.isHermitian_conjTranspose_mul_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "transpose_mul_self_eigenvalue_function",
       "certificate": "recovered_1",
-      "public_reference": "_root_.transpose_mul_self_eigenvalue_function",
+      "public_reference": "_root_.Matrix.transpose_mul_self_eigenvalue_function",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "transpose_mul_self_eigenvalue_function_apply",
       "certificate": "recovered_2",
-      "public_reference": "_root_.transpose_mul_self_eigenvalue_function_apply",
+      "public_reference": "_root_.Matrix.transpose_mul_self_eigenvalue_function_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "positiveOperatorNormEqTopEigenvalueReal",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_2.0.positiveOperatorNormEqTopEigenvalueReal\")",
+      "public_reference": "_root_.LinearMap.IsPositive.norm_eq_eigenvalues_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "realOperatorNormEqFirstSingularValue",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_2.0.realOperatorNormEqFirstSingularValue\")",
+      "public_reference": "_root_.LinearMap.norm_toContinuousLinearMap_eq_singularValues_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "l2_induced_matrix_norm_eq_max_singular_value",
       "certificate": "recovered_5",
-      "public_reference": "_root_.l2_induced_matrix_norm_eq_max_singular_value",
+      "public_reference": "_root_.Matrix.l2_induced_matrix_norm_eq_max_singular_value",
       "method": "original_type_proof"
     },
     {
       "source_name": "sq_singular_value_eq_transpose_mul_self_eigenvalue_function",
       "certificate": "recovered_6",
-      "public_reference": "_root_.sq_singular_value_eq_transpose_mul_self_eigenvalue_function",
+      "public_reference": "_root_.Matrix.sq_singular_value_eq_transpose_mul_self_eigenvalue_function",
       "method": "original_type_proof"
     },
     {
       "source_name": "max_singular_value_eq_sqrt_max_gram_eigenvalue",
       "certificate": "recovered_7",
-      "public_reference": "_root_.max_singular_value_eq_sqrt_max_gram_eigenvalue",
+      "public_reference": "_root_.Matrix.max_singular_value_eq_sqrt_max_gram_eigenvalue",
       "method": "original_type_proof"
     },
     {
       "source_name": "l2_induced_matrix_norm_eq_sqrt_max_gram_eigenvalue",
       "certificate": "recovered_8",
-      "public_reference": "_root_.l2_induced_matrix_norm_eq_sqrt_max_gram_eigenvalue",
+      "public_reference": "_root_.Matrix.l2_induced_matrix_norm_eq_sqrt_max_gram_eigenvalue",
       "method": "original_type_proof"
     }
   ],
@@ -63,7 +63,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "4e023a08abb6d67d7d7b2e21bedab221167d4a4b03af5c18965505cd29654193",
-  "source_target_sha256": "e8fe610b1c7d011287830297f4cc9dc0b5c12db06416a3e04415b8132b60e4e7"
+  "certificate_sha256": "772759abe8c891a1fcfc955131d99f361db8bf2cd49087549b4e20e8b78a8661",
+  "source_target_sha256": "b5297412270376f560daf8d4e09e57f12b0693ff9da9d9a3a047a0d4002075d8"
 }

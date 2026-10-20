@@ -38,20 +38,10 @@ variable {ι : Type u} [Fintype ι]
 
 local notation "E" => ι → ℝ
 
-/-- Helper for Definition 4.4: a Hermitian real matrix can be moved across the Euclidean
-dot product. -/
-lemma dotProduct_mulVec_swap_of_isHermitian
-    (A : Matrix ι ι ℝ) (hHerm : A.IsHermitian) (u v : E) :
-    dotProduct u (A *ᵥ v) = dotProduct (A *ᵥ u) v := by
-  -- Replace the left action by the transpose action, then use Hermitian symmetry.
-  have htranspose : Aᵀ *ᵥ u = A *ᵥ u := by
-    simpa using congrArg (fun M : Matrix ι ι ℝ ↦ M *ᵥ u) hHerm
-  calc
-    dotProduct u (A *ᵥ v) = dotProduct (Aᵀ *ᵥ u) v := by
-      rw [Matrix.dotProduct_mulVec, ← Matrix.vecMul_transpose (A := Aᵀ) (x := u),
-        Matrix.transpose_transpose]
-    _ = dotProduct (A *ᵥ u) v := by
-      rw [htranspose]
+/- Definition 4.4: a Hermitian real matrix moves across the dot product. -/
+#check (dotProduct_mulVec_swap_of_isHermitian : ∀ (A : Matrix ι ι ℝ) (hHerm : A.IsHermitian) (u v : E),
+    dotProduct u (A *ᵥ v) = dotProduct (A *ᵥ u) v)
+
 
 /-- Helper for Definition 4.4: the `EReal` supremum of a real-valued range equals a point value
 exactly when that point is a global maximizer. -/
@@ -81,41 +71,13 @@ variable {ι : Type u} [Fintype ι] [DecidableEq ι]
 
 local notation "E" => ι → ℝ
 
-/-- Helper for Definition 4.4: once `A *ᵥ xStar = y - b`, the rewritten objective differs from
-its value at `xStar` by the negative quadratic remainder. -/
-lemma rewrittenQuadraticObjective_completeSquare
-    (A : Matrix ι ι ℝ) (b y : E) (c : ℝ) (xStar x : E)
-    (hHerm : A.IsHermitian) (hxStar : A *ᵥ xStar = y - b) :
+/- Definition 4.4: the quadratic objective has the completed-square expansion. -/
+#check (rewrittenQuadraticObjective_completeSquare : ∀ (A : Matrix ι ι ℝ) (b y : E) (c : ℝ) (xStar x : E)
+    (hHerm : A.IsHermitian) (hxStar : A *ᵥ xStar = y - b),
     (-(1 / 2 : ℝ)) * dotProduct x (A *ᵥ x) - dotProduct (b - y) x - c =
       ((-(1 / 2 : ℝ)) * dotProduct xStar (A *ᵥ xStar) - dotProduct (b - y) xStar - c) -
-        (1 / 2 : ℝ) * dotProduct (x - xStar) (A *ᵥ (x - xStar)) := by
-  -- Rewrite the mixed terms using the stationarity equation at `xStar`.
-  have hcross₁ : dotProduct x (A *ᵥ xStar) = dotProduct (y - b) x := by
-    calc
-      dotProduct x (A *ᵥ xStar) = dotProduct x (y - b) := by
-        simpa [hxStar]
-      _ = dotProduct (y - b) x := by
-        rw [dotProduct_comm]
-  have hcross₂ : dotProduct xStar (A *ᵥ x) = dotProduct (y - b) x := by
-    rw [dotProduct_mulVec_swap_of_isHermitian A hHerm xStar x, hxStar]
-  have hself : dotProduct xStar (A *ᵥ xStar) = dotProduct (y - b) xStar := by
-    calc
-      dotProduct xStar (A *ᵥ xStar) = dotProduct xStar (y - b) := by
-        simpa [hxStar]
-      _ = dotProduct (y - b) xStar := by
-        rw [dotProduct_comm]
-  have hexpand :
-      dotProduct (x - xStar) (A *ᵥ (x - xStar)) =
-        dotProduct x (A *ᵥ x) - dotProduct x (A *ᵥ xStar) -
-          dotProduct xStar (A *ᵥ x) + dotProduct xStar (A *ᵥ xStar) := by
-    -- Expand the quadratic remainder into the four standard bilinear terms.
-    rw [Matrix.mulVec_sub, sub_dotProduct, dotProduct_sub, dotProduct_sub]
-    ring_nf
-  -- Expand the remainder term and collect the quadratic, linear, and constant pieces.
-  rw [sub_dotProduct, sub_dotProduct, hexpand]
-  rw [hcross₁, hcross₂, hself]
-  rw [sub_dotProduct, sub_dotProduct]
-  ring_nf
+        (1 / 2 : ℝ) * dotProduct (x - xStar) (A *ᵥ (x - xStar)))
+
 
 /-- Helper for Definition 4.4: a positive-definite matrix makes the rewritten quadratic objective
 attain its global maximum at the inverse solve point `A⁻¹ *ᵥ (y - b)`. -/

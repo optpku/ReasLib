@@ -1,0 +1,232 @@
+{
+  "item_key": "F-4d8827c026d4a0866b0fd053",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_35.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "stochasticIterateSigmaAlgebra",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.stochasticIterateSigmaAlgebra\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "feasibleObjectiveGap_nonneg",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.feasibleObjectiveGap_nonneg\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "objectiveMeasurable",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.objectiveMeasurable\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expectationSub_eq_integral_sub_const",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.expectationSub_eq_integral_sub_const\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bestAchievedObjectiveGap_nonneg",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.bestAchievedObjectiveGap_nonneg\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stochasticIterateAestronglyMeasurable",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.stochasticIterateAestronglyMeasurable\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectedSqdistStepGrowthBound",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.projectedSqdistStepGrowthBound\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stochasticIterateSqdistIntegrable",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.stochasticIterateSqdistIntegrable\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projectedSqdistStepPointwise",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.projectedSqdistStepPointwise\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "condexpIterateScalarCompEqSelf",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.condexpIterateScalarCompEqSelf\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "condexpInnerOfAestronglyMeasurableRight",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.condexpInnerOfAestronglyMeasurableRight\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "iterateOffsetAestronglyMeasurableComap",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.iterateOffsetAestronglyMeasurableComap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "condexpInnerIterateOffsetComapPullout",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.condexpInnerIterateOffsetComapPullout\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "integrableInnerIterateOffset",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.integrableInnerIterateOffset\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "aeCondexpInnerGeObjectiveGap",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.aeCondexpInnerGeObjectiveGap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "objectiveGapAeEqZero_of_notMeasurableSigma",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.objectiveGapAeEqZero_of_notMeasurableSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bestAchievedGapAeEqZero_of_badTailSigma",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.bestAchievedGapAeEqZero_of_badTailSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "condexpProjectedSqdistStepRhsEq",
+      "certificate": "recovered_17",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.condexpProjectedSqdistStepRhsEq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expectedObjectiveGapStepWithRemainder_le_of_measurableSigma",
+      "certificate": "recovered_18",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.expectedObjectiveGapStepWithRemainder_le_of_measurableSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveStepsizePrefixSum_pos",
+      "certificate": "recovered_19",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.positiveStepsizePrefixSum_pos\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stepsizePrefixSumTendstoAtTopOfRatioTendstoZero",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.stepsizePrefixSumTendstoAtTopOfRatioTendstoZero\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bestAchievedFunctionValue_succ",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.bestAchievedFunctionValue_succ\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bestAchievedAestronglyMeasurable",
+      "certificate": "recovered_22",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.bestAchievedAestronglyMeasurable\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "positiveStepsizeIntervalSum_pos",
+      "certificate": "recovered_23",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.positiveStepsizeIntervalSum_pos\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "objectiveGapIntegrable_of_measurableSigma",
+      "certificate": "recovered_24",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.objectiveGapIntegrable_of_measurableSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "bestAchievedGapIntegrable_of_goodTailSigma",
+      "certificate": "recovered_25",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.bestAchievedGapIntegrable_of_goodTailSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expectedObjectiveGapIntervalWithRemainder_le_of_goodTailSigma",
+      "certificate": "recovered_26",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.expectedObjectiveGapIntervalWithRemainder_le_of_goodTailSigma\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weightedExpectedBestGap_le_tailExpectedObjectiveGap",
+      "certificate": "recovered_27",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.weightedExpectedBestGap_le_tailExpectedObjectiveGap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expectedBestValueGapLeIntervalRatioBound",
+      "certificate": "recovered_28",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.expectedBestValueGapLeIntervalRatioBound\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "expectedBestAchievedObjectiveGap_nonneg",
+      "certificate": "recovered_29",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.expectedBestAchievedObjectiveGap_nonneg\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "halfTailHalfSquaredDiameterStepsizeSqSum",
+      "certificate": "recovered_30",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.halfTailHalfSquaredDiameterStepsizeSqSum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "halfTailHalfSquaredDiameterStepsizeSum",
+      "certificate": "recovered_31",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_35.0.halfTailHalfSquaredDiameterStepsizeSum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stochastic_projected_subgradient_expected_best_value_gap_tendsto_zero_of_stepsize_ratio",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.StochasticProjectedSubgradient.expectedBestGap_tendsto_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stochastic_projected_subgradient_expected_best_value_tendsto_of_stepsize_ratio",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.StochasticProjectedSubgradient.expectedBestValue_tendsto",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "stochastic_projected_subgradient_best_value_gap_le_of_half_squared_diameter_stepsize",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.StochasticProjectedSubgradient.expectedBestGap_le",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fb5979868ae69d95b3de160b1cabce652265a492466b65f4ad0963ef3295bc24",
+  "source_target_sha256": "b5480a49515f30dd72623b7de6079d0e228caa288b0503576edbc5e3d3cf080c"
+}

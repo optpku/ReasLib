@@ -5,6 +5,7 @@ public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Data.Int.Star
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Order.CompletePartialOrder
+public import ReasLib.MeasureTheory.Lebesgue
 
 @[expose] public section
 
@@ -531,27 +532,7 @@ lemma helperForProposition_7_10_volume_icc_eq_rhs
       ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ))) := by
   have hqRpos : 0 < (q : ℝ) := by
     exact_mod_cast (lt_trans Int.zero_lt_one hq)
-  calc
-    (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
-        (Set.Icc (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
-      ∏ i : Fin n,
-        ENNReal.ofReal
-          (((fun _ : Fin n => (q : ℝ)⁻¹) i - (fun _ : Fin n => (0 : ℝ)) i) : ℝ) := by
-        simpa using
-          (Real.volume_Icc_pi (a := (fun _ : Fin n => (0 : ℝ)))
-            (b := (fun _ : Fin n => (q : ℝ)⁻¹)))
-    _ = ENNReal.ofReal ((q : ℝ)⁻¹) ^ n := by
-        simp
-    _ = ENNReal.ofReal (((q : ℝ)⁻¹) ^ n) := by
-        symm
-        exact ENNReal.ofReal_pow (inv_nonneg.mpr hqRpos.le) n
-    _ = ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ))) := by
-        congr 1
-        calc
-          ((q : ℝ)⁻¹) ^ n = ((q : ℝ) ^ n)⁻¹ := by
-            rw [inv_pow]
-          _ = (q : ℝ) ^ (-(n : ℤ)) := by
-            rw [zpow_neg, zpow_natCast]
+  exact Real.volume_Icc_pi_inv n (q : ℝ) hqRpos.le
 
 /-- Helper for Proposition 7.10: when `n ≠ 0`, the open-interval expression
 `Set.Ioo (0-vector) ((q : ℝ)⁻¹-vector)` has the same volume as the closed box. -/
@@ -561,11 +542,9 @@ lemma helperForProposition_7_10_volume_ioo_eq_volume_icc_of_ne_zero
         (Set.Ioo (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
       (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
           (Set.Icc (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) := by
-  have hpos : 0 < n := Nat.pos_of_ne_zero hn
-  haveI : Nonempty (Fin n) := ⟨⟨0, hpos⟩⟩
-  exact MeasureTheory.measure_congr
-    (MeasureTheory.Ioo_ae_eq_Icc
-      (μ := (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))))
+  cases n with
+  | zero => exact False.elim (hn rfl)
+  | succ n => rw [Real.volume_Ioo_pi, Real.volume_Icc_pi]
 
 /-- Helper for Proposition 7.10: when `n ≠ 0`, the open-interval expression
 `Set.Ioo (0-vector) ((q : ℝ)⁻¹-vector)` has the same volume as the closed box,
@@ -575,14 +554,9 @@ lemma helperForProposition_7_10_volume_ioo_eq_rhs_of_ne_zero
     (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
         (Set.Ioo (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
       ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ))) := by
-  calc
-    (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
-        (Set.Ioo (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) =
-      (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))
-          (Set.Icc (fun _ : Fin n => (0 : ℝ)) (fun _ : Fin n => (q : ℝ)⁻¹)) :=
-      helperForProposition_7_10_volume_ioo_eq_volume_icc_of_ne_zero n q hn
-    _ = ENNReal.ofReal ((q : ℝ) ^ (-(n : ℤ))) :=
-      helperForProposition_7_10_volume_icc_eq_rhs n q hq
+  have hqRpos : 0 < (q : ℝ) := by
+    exact_mod_cast (lt_trans Int.zero_lt_one hq)
+  exact Real.volume_Ioo_pi_inv n (q : ℝ) hqRpos.le (Nat.pos_of_ne_zero hn)
 
 /-- Helper for Proposition 7.10: when `n ≠ 0`, both the open-box and closed-box
 volume identities hold in the current encoding. -/
@@ -866,9 +840,10 @@ lemma helperForProposition_7_10_conj_of_pos
   exact helperForProposition_7_10_conj_of_ne_zero n q hq (Nat.ne_of_gt hn)
 
 /-- Proposition 7.10: for positive dimension `n` and `q ∈ ℤ` with `q > 1`, the
-open box `(0, 1 / q)^n = {x : ℝ^n | 0 < x_j < 1 / q for all j}` and the closed
-box `[0, 1 / q]^n = {x : ℝ^n | 0 ≤ x_j ≤ 1 / q for all j}` have Lebesgue
-measure `q^{-n}`. -/
+function-order interval `Set.Ioo (0-vector) ((q : ℝ)⁻¹-vector)` and the closed
+box `[0, 1 / q]^n` have Lebesgue measure `q^{-n}`. The function-order interval
+is distinct from the coordinatewise open box in multiple dimensions, but both have
+the same volume as the closed box in positive dimension. -/
 theorem proposition_7_10
     (n : ℕ) (q : ℤ) (hq : 1 < q) (hn : 0 < n) :
     (MeasureTheory.volume : MeasureTheory.Measure (Fin n → ℝ))

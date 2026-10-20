@@ -15,7 +15,9 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_2",
+      "owner": "Function.IsNormDependent.zero_instance",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     },
     {
       "source_name": "Function.IsNormDependent.isProper",
@@ -25,18 +27,20 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_4",
+      "owner": "Function.IsNormDependent.instIsProperExtendedRealFunction",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     },
     {
       "source_name": "Function.norm_toLp_orthogonalGroup_smul",
       "certificate": "Function.recovered_5",
-      "public_reference": "_root_.Function.norm_toLp_orthogonalGroup_smul",
+      "public_reference": "_root_.Matrix.orthogonalGroup.norm_toLp_smul",
       "method": "original_type_proof"
     },
     {
       "source_name": "Function.exists_orthogonalGroup_smul_single_of_norm_eq",
       "certificate": "Function.recovered_6",
-      "public_reference": "_root_.Function.exists_orthogonalGroup_smul_single_of_norm_eq",
+      "public_reference": "_root_.Matrix.orthogonalGroup.exists_smul_single_norm",
       "method": "original_type_proof"
     },
     {
@@ -63,7 +67,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "53cfc18813f09c952ba2d49d4f160e99a3a2929a4bd8bc797ad86a808f53beb5",
-  "source_target_sha256": "b10a482d052b42738388829c1b94c393dfdd020b0e66c37a4382fe229c5ca7cd"
+  "certificate_sha256": "4ac02c51435355de11cd4db69b5d4387d16af4653fc9600564cbad742de95340",
+  "source_target_sha256": "3d71ad61b4389baadc94b24f65001c84cc9da73a53b9b66849afa2e6d0976dd0"
 }

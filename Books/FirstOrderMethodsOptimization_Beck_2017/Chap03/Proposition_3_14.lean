@@ -55,7 +55,7 @@ theorem euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
 /-- Proposition 3.14 (2): if a convex real-valued function on a finite-dimensional inner-product
 space has Euclidean/vector-side subdifferential `{g}` at `x`, then the function is differentiable
 at `x` and `g` is the gradient `∇ f x`. -/
-theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton
+theorem differentiableAt_and_eq_gradient_of_singleton_subdifferential
     {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x g : E}
     (hsub : euclideanSubdifferentialAt f x = {g}) :
     DifferentiableAt ℝ f x ∧ g = ∇ f x := by
@@ -94,6 +94,8 @@ theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_single
     simpa [hgrad] using hg
   exact ⟨hdiff, hg_eq⟩
 
+alias differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton := differentiableAt_and_eq_gradient_of_singleton_subdifferential
+
 /-- Proposition 3.14 packaged as the Euclidean singleton criterion: for a convex real-valued
 function, differentiability at `x` is equivalent to the Euclidean/vector-side subdifferential
 being the singleton containing `∇ f x`. -/
@@ -103,7 +105,7 @@ theorem euclideanSubdifferentialAt_eq_singleton_gradient_iff_differentiableAt
   constructor
   · intro hsub
     exact
-      (differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton hf hsub).1
+      (differentiableAt_and_eq_gradient_of_singleton_subdifferential hf hsub).1
   · intro hdiff
     exact euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt hf hdiff
 

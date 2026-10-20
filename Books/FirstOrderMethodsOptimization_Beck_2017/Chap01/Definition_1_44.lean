@@ -8,28 +8,28 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 universe u v
 
-/- Definition 1.44: the textbook adjoint transformation of a linear map between finite-dimensional
-real inner product spaces is the canonical mathlib construction `LinearMap.adjoint`. -/
-#check LinearMap.adjoint
-
 section
 
 variable {V : Type u} {E : Type v}
 variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 variable [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
--- Proof sketch: this is exactly `LinearMap.adjoint_inner_left` with the two sides swapped into the
--- textbook order.
-/-- The adjoint transformation satisfies the defining inner-product relation. -/
-theorem adjoint_transformation_inner_eq (A : V →ₗ[ℝ] E) (x : V) (y : E) :
-    inner ℝ y (A x) = inner ℝ (A.adjoint y) x := by
-  simpa using (A.adjoint_inner_left x y).symm
+/- Definition 1.44: the textbook adjoint transformation of a linear map between finite-dimensional
+real inner product spaces is the canonical mathlib construction `LinearMap.adjoint`. -/
+#check (LinearMap.adjoint : (V →ₗ[ℝ] E) ≃ₗ⋆[ℝ] (E →ₗ[ℝ] V))
+
+-- Equality symmetry gives the source relation `inner ℝ y (A x) = inner ℝ (A.adjoint y) x`.
+#check (LinearMap.adjoint_inner_left : ∀ (A : V →ₗ[ℝ] E) (x : V) (y : E),
+  inner ℝ (A.adjoint y) x = inner ℝ y (A x))
 
 end
 
 section
 
 variable {m n : ℕ}
+
+#check (Matrix.toEuclideanLin_conjTranspose_eq_adjoint : ∀ (A : Matrix (Fin m) (Fin n) ℝ),
+  A.transpose.toEuclideanLin = A.toEuclideanLin.adjoint)
 
 -- Proof sketch: specialize `Matrix.toEuclideanLin_conjTranspose_eq_adjoint` to real matrices and
 -- simplify `conjTranspose` to `transpose`.

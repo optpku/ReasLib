@@ -12,7 +12,7 @@
     {
       "source_name": "tendsto_const_div_nat_atTop",
       "certificate": "recovered_1",
-      "public_reference": "_root_.tendsto_const_div_nat_atTop",
+      "public_reference": "_root_.tendsto_const_div_atTop_nhds_zero_nat",
       "method": "original_type_proof"
     },
     {
@@ -24,85 +24,85 @@
     {
       "source_name": "helperForExample_3_2_4_eq_one_of_le_one_of_not_lt_one",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForExample_3_2_4_eq_one_of_le_one_of_not_lt_one",
+      "public_reference": "_root_.eq_of_le_of_not_lt",
       "method": "original_type_proof"
     },
     {
       "source_name": "pointwiseConvergent_pow_on_unitInterval",
       "certificate": "recovered_4",
-      "public_reference": "_root_.pointwiseConvergent_pow_on_unitInterval",
+      "public_reference": "_root_.Real.tendsto_pow_on_Icc_zero_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_5_nhdsWithin_Ico_neBot",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForExample_3_2_5_nhdsWithin_Ico_neBot",
+      "public_reference": "_root_.right_nhdsWithin_Ico_neBot",
       "method": "original_type_proof"
     },
     {
       "source_name": "pointwiseConvergence_not_preserve_limit_on_Ico",
       "certificate": "recovered_6",
-      "public_reference": "_root_.pointwiseConvergence_not_preserve_limit_on_Ico",
+      "public_reference": "_root_.Real.pow_iterated_limits_on_Ico_zero_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "spikeFunction",
       "certificate": "recovered_7",
-      "public_reference": "_root_.spikeFunction",
+      "public_reference": "_root_.MeasureTheory.spikeFunction",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForExample_3_2_6_spikeFunction_as_indicator",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForExample_3_2_6_spikeFunction_as_indicator",
+      "public_reference": "_root_.MeasureTheory.spikeFunction_eq_indicator",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_6_endpoints_properties",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForExample_3_2_6_endpoints_properties",
+      "public_reference": "_root_.MeasureTheory.spikeFunction_endpoints",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_6_eventually_spikeFunction_eq_zero",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForExample_3_2_6_eventually_spikeFunction_eq_zero",
+      "public_reference": "_root_.MeasureTheory.eventually_spikeFunction_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_6_intervalIntegrable_spikeFunction",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForExample_3_2_6_intervalIntegrable_spikeFunction",
+      "public_reference": "_root_.MeasureTheory.intervalIntegrable_spikeFunction",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_6_intervalIntegral_spikeFunction",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForExample_3_2_6_intervalIntegral_spikeFunction",
+      "public_reference": "_root_.MeasureTheory.intervalIntegral_spikeFunction",
       "method": "original_type_proof"
     },
     {
       "source_name": "counterexample_pointwiseIntegral_limit",
       "certificate": "recovered_13",
-      "public_reference": "_root_.counterexample_pointwiseIntegral_limit",
+      "public_reference": "_root_.MeasureTheory.spikeFunction_pointwise_integral_counterexample",
       "method": "original_type_proof"
     },
     {
       "source_name": "movingBump",
       "certificate": "recovered_14",
-      "public_reference": "_root_.movingBump",
+      "public_reference": "_root_.MeasureTheory.movingBump",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForExample_3_2_7_movingBump_eq_indicator",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForExample_3_2_7_movingBump_eq_indicator",
+      "public_reference": "_root_.MeasureTheory.movingBump_eq_indicator",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_2_7_eventually_movingBump_eq_zero",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForExample_3_2_7_eventually_movingBump_eq_zero",
+      "public_reference": "_root_.MeasureTheory.eventually_movingBump_eq_zero",
       "method": "original_type_proof"
     },
     {
@@ -114,19 +114,19 @@
     {
       "source_name": "helperForExample_3_2_7_integral_movingBump",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForExample_3_2_7_integral_movingBump",
+      "public_reference": "_root_.MeasureTheory.integral_movingBump",
       "method": "original_type_proof"
     },
     {
       "source_name": "movingBump_pointwiseIntegral_counterexample",
       "certificate": "recovered_19",
-      "public_reference": "_root_.movingBump_pointwiseIntegral_counterexample",
+      "public_reference": "_root_.MeasureTheory.movingBump_pointwise_integral_counterexample",
       "method": "original_type_proof"
     },
     {
       "source_name": "pointwiseConvergent_pow_on_Icc_zero_one",
       "certificate": "recovered_20",
-      "public_reference": "_root_.pointwiseConvergent_pow_on_Icc_zero_one",
+      "public_reference": "_root_.Real.tendsto_pow_on_Icc_zero_one",
       "method": "original_type_proof"
     },
     {
@@ -168,13 +168,13 @@
     {
       "source_name": "helperForExample_3_2_11_dist_zero_div_nat_le_one_div_nat",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForExample_3_2_11_dist_zero_div_nat_le_one_div_nat",
+      "public_reference": "_root_.Real.dist_zero_div_nat_le_one_div_nat",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformlyConvergent_x_div_nat_on_Icc_zero_one",
       "certificate": "recovered_28",
-      "public_reference": "_root_.uniformlyConvergent_x_div_nat_on_Icc_zero_one",
+      "public_reference": "_root_.Real.tendstoUniformly_div_nat_on_Icc_zero_one",
       "method": "original_type_proof"
     },
     {
@@ -184,12 +184,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "e517b90d67a13963b8a22381e6e8207be9dae6b19110d19591559de04e8c33b2",
-  "source_target_sha256": "338690f9e39331a11e095125adbb021f221d75707000cb80015b13b14f3cec9c",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "664ca0d728d41b9c5a5c2918df91b1f86f57e1e45d44ef91296b2a9b5bcf8d9c",
+  "source_target_sha256": "692ddc54107e13f6533a79dae40b6e740ff859e6857d860727e8f0a699b968a6"
 }

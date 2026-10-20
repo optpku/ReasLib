@@ -1,31 +1,11 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Comp
-public import Mathlib.Analysis.Calculus.TangentCone.Real
-public import Mathlib.Tactic.Recall
-
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.Calculus.ChainRule
 
 @[expose] public section
 
-section
-
-open Set
-
-/-
-Theorem 3.20 lives at the one-variable calculus owner layer. Its main statement is already the
-canonical mathlib chain rule `HasDerivAt.comp_hasDerivWithinAt`; the textbook right-endpoint
-formula for `derivWithin` is only a thin `bridge/view` consequence of that owner theorem together
-with `HasDerivWithinAt.derivWithin` and `uniqueDiffWithinAt_Ici`.
--/
-#check HasDerivAt.comp_hasDerivWithinAt
-#check HasDerivWithinAt.derivWithin
-#check uniqueDiffWithinAt_Ici
-
-/-- Right-derivative formula companion to the canonical chain rule at a left endpoint. -/
-theorem derivWithin_comp_right_endpoint {f g : ℝ → ℝ} {a f' g' : ℝ}
-    (hf : HasDerivWithinAt f f' (Ici a) a) (hg : HasDerivAt g g' (f a)) :
-    derivWithin (g ∘ f) (Ici a) a = g' * f' :=
-  (hg.comp_hasDerivWithinAt a hf).derivWithin (uniqueDiffWithinAt_Ici a)
-
-end
+/- Theorem 3.20: Right-derivative formula for a composition at a left endpoint. -/
+#check (ReasLib.derivWithin_comp_right_endpoint :
+  ∀ {f g : ℝ → ℝ} {a f' g' : ℝ},
+    HasDerivWithinAt f f' (Set.Ici a) a → HasDerivAt g g' (f a) →
+      derivWithin (g ∘ f) (Set.Ici a) a = g' * f')

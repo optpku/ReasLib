@@ -16,7 +16,7 @@
     {
       "source_name": "FormalPowerSeriesCenteredAt.radiusOfConvergence_eq_ofScalarsRadius",
       "certificate": "FormalPowerSeriesCenteredAt.recovered_2",
-      "public_reference": "_root_.FormalPowerSeriesCenteredAt.radiusOfConvergence_eq_ofScalarsRadius",
+      "public_reference": "_root_.FormalPowerSeriesCenteredAt.helperForTheorem_4_1_1_radius_eq_ofScalarsRadius",
       "method": "original_type_proof"
     },
     {
@@ -224,12 +224,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "f77312a3abd51ab59db91f9e3121c1db04addf7bd975855eecf54afb962d7ce6",
-  "source_target_sha256": "9c629fcc4a21bc4d65cf50c526af2ba548798402c3dd272ea3d964f8286a32f3",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "555909d1ab56c2c089914e66b0944c607e2408142f542ff8c93f57ae08014cf3",
+  "source_target_sha256": "510a422bb2c449b13dfe913f2c960b4f92786893f388190afe7ecdb4db43cf94"
 }

@@ -1,0 +1,100 @@
+{
+  "item_key": "F-bb85d6b4a8ae76f877c44549",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Proposition_7_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "proposition7_4_frobeniusNormedAddCommGroup",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.proposition7_4_frobeniusNormedAddCommGroup",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proposition7_4_frobeniusNormedSpace",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.proposition7_4_frobeniusNormedSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "proposition7_4_frobeniusInnerProductSpace",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.proposition7_4_frobeniusInnerProductSpace",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orthogonalDiagonalMapToSymmetric",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.orthogonalDiagonalMapToSymmetric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orthogonalDiagonalMapToSymmetric_coe",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.orthogonalDiagonalMapToSymmetric_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalDiagonalMapEuclideanToSymmetric",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.orthogonalDiagonalMapEuclideanToSymmetric",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orthogonalDiagonalMapEuclideanToSymmetric_coe",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.orthogonalDiagonalMapEuclideanToSymmetric_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_symmetricEigenvalues_eq_extendedIndicator_symmetric_eigenvalue_function",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.extendedIndicator_symmetricEigenvalues_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_associatedSymmetricSpectralSet_iff",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.mem_associatedSymmetricSpectralSet_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "nonempty_associatedSymmetricSpectralSet_of_nonempty",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.nonempty_associatedSymmetricSpectralSet_of_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "extendedIndicator_ofLp_eq_extendedIndicator_toLpImage",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.extendedIndicator_ofLp_eq_extendedIndicator_toLpImage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_subtypeSpectral_eq_image_orthogonalDiagonalMapEuclideanToSymmetric",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.prox_subtypeSpectral_eq_image_orthogonalDiagonalMapEuclideanToSymmetric",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_eq_image_projection_mapping_eigenvalues_of_associatedSet",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.projection_mapping_eq_image_projection_mapping",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2fd708558d269ffe4224494b4587e019d33771876844a78f0b4ea4dee3ddd177",
+  "source_target_sha256": "de3d17d3c80189c7e7bf8632ba1204e50922861529c7580bdb3d874bd777906d"
+}

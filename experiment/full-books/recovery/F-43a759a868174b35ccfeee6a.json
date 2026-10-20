@@ -6,19 +6,19 @@
     {
       "source_name": "inequality_constrained_primal_feasible_set",
       "certificate": "recovered_0",
-      "public_reference": "_root_.inequality_constrained_primal_feasible_set",
+      "public_reference": "_root_.dual_projected_subgradient_feasible_set",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "mem_inequality_constrained_primal_feasible_set",
       "certificate": "recovered_1",
-      "public_reference": "_root_.mem_inequality_constrained_primal_feasible_set",
+      "public_reference": "_root_.mem_dual_projected_subgradient_feasible_set",
       "method": "original_type_proof"
     },
     {
       "source_name": "isMinOn_inequality_constrained_primal_feasible_set_iff",
       "certificate": "recovered_2",
-      "public_reference": "_root_.isMinOn_inequality_constrained_primal_feasible_set_iff",
+      "public_reference": "_root_.isMinOn_dual_projected_subgradient_feasible_set_iff",
       "method": "original_type_proof"
     }
   ],
@@ -27,7 +27,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "14c77c6de7e6f460f471d30ac54e2f96b3019148a9f69219b39df1b2a6cb203c",
-  "source_target_sha256": "6d17b70afaf5f3326c84d51c777beb84e4ee108e732da87cf16e17375d7b32c1"
+  "certificate_sha256": "cc0d2a07f65d4ddf347d5625a9cabf70f705c123b74008a610b81992bd5e425c",
+  "source_target_sha256": "83851e17d7ae8d4d31dd7838c9397a08e0d1fef25e1bc13f18ceb9a2eb3cb268"
 }

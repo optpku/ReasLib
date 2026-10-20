@@ -1,25 +1,21 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_13
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
-
-open Matrix
-
-noncomputable section
+public import ReasLib.Analysis.Convex.SupportFunction
 
 section
 
-/- Example 2.10 is bridge-only: the intrinsic statement is the chapter owner theorem
-`support_function_unit_simplex_eq_coordinate_max`, which already identifies the support function
-of the unit simplex with the coordinate supremum `⨆ i, (y i : EReal)`. -/
-#check support_function_unit_simplex_eq_coordinate_max
-
 variable {n : ℕ} [Nonempty (Fin n)] (y : Fin n → ℝ)
 
-/- For a nonempty finite index type, the coordinate supremum from the owner theorem is the finite
-maximum over `Finset.univ`. -/
-theorem support_function_unit_simplex_eq_coordinate_sup' :
-    support_function (stdSimplex ℝ (Fin n)) (dotProductEquiv ℝ (Fin n) y) =
-      Finset.univ.sup' Finset.univ_nonempty (fun i ↦ (y i : EReal)) := by
-  simpa [Finset.sup'_univ_eq_ciSup] using support_function_unit_simplex_eq_coordinate_max y
+/- Example 2.10: the support function of the unit simplex is the supremum of its coordinates. -/
+#check (_root_.support_function_unit_simplex_eq_coordinate_max y :
+  SupportFunction.support_function (stdSimplex ℝ (Fin n)) (dotProductEquiv ℝ (Fin n) y) =
+    ⨆ i : Fin n, (y i : EReal))
+
+/- Under the original nonempty assumption, this coordinate supremum is the finite maximum
+over `Finset.univ`. -/
+#check (((_root_.support_function_unit_simplex_eq_coordinate_max y).trans
+  (Finset.sup'_univ_eq_ciSup (fun i : Fin n ↦ (y i : EReal))).symm) :
+  SupportFunction.support_function (stdSimplex ℝ (Fin n)) (dotProductEquiv ℝ (Fin n) y) =
+    Finset.univ.sup' Finset.univ_nonempty (fun i ↦ (y i : EReal)))
 
 end

@@ -36,7 +36,7 @@ def recovered_0 (x : ℕ → α) (S : Set α) : Prop :=
                                                                                                  
                                           
 
-example : @recovered_0 = @_root_.IsFejerMonotoneWithRespectTo := rfl
+example : @recovered_0 = (by first | exact @_root_.IsFejerMonotoneWithRespectTo | (apply _root_.IsFejerMonotoneWithRespectTo <;> assumption) | (intros; apply _root_.IsFejerMonotoneWithRespectTo <;> assumption)) := rfl
 #print axioms recovered_0
 
 theorem recovered_1
@@ -47,6 +47,7 @@ theorem recovered_1
   | exact _root_.isFejerMonotoneWithRespectTo_iff_antitone_dist
   | exact _root_.isFejerMonotoneWithRespectTo_iff_antitone_dist (x := x) (S := S)
   | solve | apply _root_.isFejerMonotoneWithRespectTo_iff_antitone_dist <;> assumption
+  | solve | symm; apply _root_.isFejerMonotoneWithRespectTo_iff_antitone_dist <;> assumption
 
 #print axioms recovered_1
 end

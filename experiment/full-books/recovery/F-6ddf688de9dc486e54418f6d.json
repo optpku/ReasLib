@@ -12,217 +12,217 @@
     {
       "source_name": "weierstrassFunction",
       "certificate": "recovered_1",
-      "public_reference": "_root_.weierstrassFunction",
+      "public_reference": "_root_.Weierstrass.function",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_3_21_termContinuous",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProposition_3_21_termContinuous",
+      "public_reference": "_root_.Weierstrass.continuous_term",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_21_coeffRewrite",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForProposition_3_21_coeffRewrite",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.coeff_eq\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_21_majorantSummable",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_3_21_majorantSummable",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.summable_majorant\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_21_termNormBound",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForProposition_3_21_termNormBound",
+      "public_reference": "_root_.Weierstrass.norm_term_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "proposition_3_21",
       "certificate": "recovered_6",
-      "public_reference": "_root_.proposition_3_21",
+      "public_reference": "_root_.Weierstrass.continuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_cosQuarterTurns",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForProposition_3_22_cosQuarterTurns",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.cos_quarter_turn_increments\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseChoiceCore",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForProposition_3_22_phaseChoiceCore",
+      "public_reference": "_root_.Real.exists_quarter_turn_cos_sub_ge_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseChoice",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForProposition_3_22_phaseChoice",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.phase_choice\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex",
+      "public_reference": "_root_.Weierstrass.phaseIndex",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex_mem",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_mem",
+      "public_reference": "_root_.Weierstrass.phaseIndex_mem",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex_largeCosIncrement",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_largeCosIncrement",
+      "public_reference": "_root_.Weierstrass.one_le_abs_cos_increment",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex_pos",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_pos",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.phaseIndex_pos\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_scale",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForProposition_3_22_scale",
+      "public_reference": "_root_.Weierstrass.scale",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_3_22_scale_pos",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForProposition_3_22_scale_pos",
+      "public_reference": "_root_.Weierstrass.scale_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex_eq_one_or_three",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_eq_one_or_three",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.phaseIndex_eq_one_or_three\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_phaseIndex_le_three",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForProposition_3_22_phaseIndex_le_three",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.phaseIndex_le_three\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_scale_le_three_div",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForProposition_3_22_scale_le_three_div",
+      "public_reference": "_root_.Weierstrass.scale_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_threeDivPow_tendsto_zero",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForProposition_3_22_threeDivPow_tendsto_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.tendsto_scale_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_scale_tendsto_zero",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_3_22_scale_tendsto_zero",
+      "public_reference": "_root_.Weierstrass.tendsto_scale",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_scale_tendsto_nhdsWithin_zero",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForProposition_3_22_scale_tendsto_nhdsWithin_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.tendsto_scale_right\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_notTendsto_of_absLowerBound",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_3_22_notTendsto_of_absLowerBound",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.not_tendsto_of_pow_le_abs\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_term",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForProposition_3_22_term",
+      "public_reference": "_root_.Weierstrass.term",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_3_22_termSummable",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForProposition_3_22_termSummable",
+      "public_reference": "_root_.Weierstrass.summable_term",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_tailCosCancellationAtChosenScale",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForProposition_3_22_tailCosCancellationAtChosenScale",
+      "public_reference": "_root_.Weierstrass.cos_shift_eq_of_lt",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_powRatio",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForProposition_3_22_powRatio",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.pow_ratio\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_termDifferenceQuotientBound",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForProposition_3_22_termDifferenceQuotientBound",
+      "public_reference": "_root_.Weierstrass.abs_term_differenceQuotient_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_geometricBound",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForProposition_3_22_geometricBound",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.sum_pow_le\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_coeffOverScale",
       "certificate": "recovered_29",
-      "public_reference": "_root_.helperForProposition_3_22_coeffOverScale",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.coeff_div_scale\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_differenceQuotientSplitAtScale",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForProposition_3_22_differenceQuotientSplitAtScale",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.differenceQuotient_split\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_dominantTermLowerBoundAtScale",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForProposition_3_22_dominantTermLowerBoundAtScale",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.dominant_term_lower_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_remainderBoundAtScale",
       "certificate": "recovered_32",
-      "public_reference": "_root_.helperForProposition_3_22_remainderBoundAtScale",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.remainder_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale",
       "certificate": "recovered_33",
-      "public_reference": "_root_.helperForProposition_3_22_differenceQuotientLowerBoundAtChosenScale",
+      "public_reference": "_root_.Weierstrass.pow_le_abs_differenceQuotient",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_notTendstoAlongChosenScales",
       "certificate": "recovered_34",
-      "public_reference": "_root_.helperForProposition_3_22_notTendstoAlongChosenScales",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.not_tendsto_differenceQuotient\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales",
       "certificate": "recovered_35",
-      "public_reference": "_root_.helperForProposition_3_22_differentiableAt_imp_tendstoAlongChosenScales",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Weierstrass.0.Weierstrass.tendsto_differenceQuotient_of_differentiableAt\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "proposition_3_22",
       "certificate": "recovered_36",
-      "public_reference": "_root_.proposition_3_22",
+      "public_reference": "_root_.Weierstrass.not_differentiableAt",
       "method": "original_type_proof"
     }
   ],
@@ -231,7 +231,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1f488f44f5e0695f5dc5ad1f1e57e1c5bb5b0ece9cdb891b71eecab2b9bf7f88",
-  "source_target_sha256": "3f7058955b19232324687417915b2fac8d19538fcc840496ff645110dbebb283"
+  "certificate_sha256": "bd5c1e59c418f58a239ae035de48afc72e265a4a83f8d4c9ed993357c1b446a9",
+  "source_target_sha256": "81dec17ff8118f9837d74af2eaf91598761d61daef1d10fba14ff1d6800e33ab"
 }

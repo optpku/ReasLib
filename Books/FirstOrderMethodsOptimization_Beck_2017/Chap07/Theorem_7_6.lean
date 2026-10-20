@@ -1,4 +1,3 @@
-import Mathlib
 import Mathlib.Data.List.OfFn
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
@@ -386,7 +385,7 @@ private lemma rectangularDiagonalProfile_left_sign_eq
 
 /-- Helper for Theorem 7.6: the raw rectangular diagonal profile is an orthogonal image of the
 canonical sorted absolute-value profile `|x|↓`. -/
-private lemma rectangularDiagonalProfile_eq_orthogonalRectangularDiagonalProfileMap_abs_descending
+private lemma rectangularDiagonal_eq_orthogonalMap_abs_descending
     (x : Fin (min m n) → ℝ) :
     ∃ U : Matrix.orthogonalGroup (Fin m) ℝ,
       ∃ V : Matrix.orthogonalGroup (Fin n) ℝ,
@@ -518,12 +517,12 @@ private lemma descendingRearrangement_abs_nonneg
 
 /-- Helper for Theorem 7.6: evaluating the spectral lift on the rectangular diagonal model
 recovers the ordered absolute-value profile because the singular values of `dg(x)` are `|x|↓`. -/
-private lemma singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearrangement
+private lemma singularValue_rectangularDiagonal_eq_abs_descending
     (x : Fin (min m n) → ℝ) :
     singular_value_function (rectangularDiagonalProfile x) =
       Function.descendingRearrangement (fun i ↦ |x i|) := by
   rcases
-    rectangularDiagonalProfile_eq_orthogonalRectangularDiagonalProfileMap_abs_descending
+    rectangularDiagonal_eq_orthogonalMap_abs_descending
       (m := m) (n := n) x with
     ⟨U, V, hUV⟩
   -- The orthogonal packaging reduces the singular values to the canonical sorted absolute profile.
@@ -542,14 +541,14 @@ lemma absolutely_symmetric_rectangular_diagonal_pullback_eq
     (f ∘ singular_value_function) (rectangularDiagonalProfile x) = f x := by
   -- Replace the diagonal model by its ordered absolute-value singular-value vector.
   rw [Function.comp_apply,
-    singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearrangement]
+    singularValue_rectangularDiagonal_eq_abs_descending]
   -- Absolute permutation symmetry identifies the canonical profile with the original vector.
   exact (hf.map_eq_abs_descendingRearrangement x).symm
 
 /-- Helper for Theorem 7.6: if an orthogonal precomposition preserves the canonical
 absolute-sorted representative `|x|↓`, then an absolutely permutation symmetric function is
 invariant under that precomposition. -/
-lemma absolutely_symmetric_precompose_eq_of_preserves_abs_descendingRearrangement
+lemma precompose_eq_of_preserves_descending
     (f : (Fin (min m n) → ℝ) → EReal) (hf : IsAbsolutelyPermutationSymmetric f)
     (A : Matrix.orthogonalGroup (Fin (min m n)) ℝ)
     (hA :
@@ -721,7 +720,7 @@ private lemma dotProduct_conjugate_profile_is_absolutely_permutation_symmetric
     have hpre :
         (fun z : Fin (min m n) → ℝ ↦
           f (((A : Matrix (Fin (min m n)) (Fin (min m n)) ℝ)).mulVec z)) = f :=
-      absolutely_symmetric_precompose_eq_of_preserves_abs_descendingRearrangement
+      precompose_eq_of_preserves_descending
         f hf A hA_preserves
     have hconj_transport :
         conjugate_function

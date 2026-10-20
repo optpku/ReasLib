@@ -1,0 +1,481 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+  "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+  "units": [
+    {
+      "item_key": "C-78ac16691723e4e85982973c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_momentum_update",
+      "kind": "def",
+      "line": 31,
+      "original_header": "def fista_momentum_update (t : ℝ) : ℝ",
+      "natural_language_context": "The standard FISTA momentum update `t ↦ (1 + √(1 + 4 t^2)) / 2`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-db3fe17e0f4d3390231c01e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_momentum_update_eq",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp] theorem fista_momentum_update_eq (t : ℝ) :\n    fista_momentum_update t =\n      (1 + Real.sqrt (1 + 4 * t ^ (2 : ℕ))) / 2",
+      "natural_language_context": "Expanding `fista_momentum_update` yields the textbook formula\n`(1 + √(1 + 4 t^2)) / 2`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-5b1b00749fe53df8f7a2871b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "add_one_half_le_fista_momentum_update",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem add_one_half_le_fista_momentum_update (t : ℝ) :\n    t + 1 / 2 ≤ fista_momentum_update t",
+      "natural_language_context": "The FISTA momentum update increases every input by at least `1 / 2`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "fista_momentum_update"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "fista_momentum_update_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "add_one_half_le_fista_momentum_update"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-4d2ffd9241f48e46807edeb8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_momentum_sequence",
+      "kind": "def",
+      "line": 65,
+      "original_header": "def fista_momentum_sequence : ℕ → ℝ\n  | 0 => 1\n  | n + 1 => fista_momentum_update (fista_momentum_sequence n)\n\n/-- The canonical FISTA momentum sequence starts at `t₀ = 1`. -/",
+      "natural_language_context": "The canonical FISTA momentum sequence `t₀ = 1`,\n`t_(n+1) = (1 + √(1 + 4 t_n^2)) / 2`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-72cdf83b538ac938865b63a0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_momentum_sequence_zero",
+      "kind": "theorem",
+      "line": 70,
+      "original_header": "@[simp] theorem fista_momentum_sequence_zero :\n    fista_momentum_sequence 0 = 1",
+      "natural_language_context": "The canonical FISTA momentum sequence starts at `t₀ = 1`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-e64aa5c8c84070e4fdd5728e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_momentum_sequence_succ",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "theorem fista_momentum_sequence_succ (n : ℕ) :\n    fista_momentum_sequence (n + 1) =\n      fista_momentum_update (fista_momentum_sequence n)",
+      "natural_language_context": "The canonical FISTA momentum sequence satisfies the FISTA update rule.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-51bd051e7d6dc56574afb93e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "FISTAState",
+      "kind": "structure",
+      "line": 82,
+      "original_header": "structure FISTAState (E : Type u) where\n  xPrev : E\n  xCur : E\n  tCur : ℝ\n\nsection\n\nvariable {E : Type u} [AddCommGroup E] [Module ℝ E]\n\n/-- The extrapolated point associated to a FISTA state `(x^(n-1), x^n, t_n)`, namely\n`x^n + ((t_n - 1) / t_(n+1)) (x^n - x^(n-1))`. -/",
+      "natural_language_context": "The FISTA state consisting of the previous iterate, the current iterate, and the current\nmomentum parameter.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-041ff3b00afa78dcbb29ee10",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_extrapolated_point",
+      "kind": "def",
+      "line": 93,
+      "original_header": "def fista_extrapolated_point (state : FISTAState E) : E",
+      "natural_language_context": "The extrapolated point associated to a FISTA state `(x^(n-1), x^n, t_n)`, namely\n`x^n + ((t_n - 1) / t_(n+1)) (x^n - x^(n-1))`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-8a5f191ad9addb20332c4784",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_extrapolated_point_eq",
+      "kind": "theorem",
+      "line": 101,
+      "original_header": "@[simp] theorem fista_extrapolated_point_eq (state : FISTAState E) :\n    fista_extrapolated_point state =\n      let tNext",
+      "natural_language_context": "Expanding `fista_extrapolated_point` gives the textbook extrapolation formula\n`x^n + ((t_n - 1) / t_(n+1)) (x^n - x^(n-1))`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-14919ff3be602dc88d8167e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_state_update",
+      "kind": "def",
+      "line": 118,
+      "original_header": "def fista_constant_stepsize_state_update\n    (Lf : PosReal) (state : FISTAState E) :\n    FISTAState E",
+      "natural_language_context": "One constant-stepsize FISTA update: extrapolate from the current state using the standard\nmomentum coefficient and apply the prox-gradient map `T_(L_f)` at that extrapolated point.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-19f883423483452e177921aa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize",
+      "kind": "def",
+      "line": 129,
+      "original_header": "def fista_constant_stepsize\n    (Lf : PosReal) (z : E) :\n    ℕ → FISTAState E\n  | 0 =>\n      { xPrev",
+      "natural_language_context": "The constant-stepsize FISTA state sequence started from `x^{-1} = z`,\n`x^0 = T_(L_f)(z)`, and `t_0 = 1`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-c0f2151442a8b7310d9e66d9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_zero",
+      "kind": "theorem",
+      "line": 140,
+      "original_header": "@[simp] theorem fista_constant_stepsize_zero\n    (Lf : PosReal) (z : E) :\n    fista_constant_stepsize f g Lf z 0 =\n      { xPrev",
+      "natural_language_context": "The constant-stepsize FISTA state sequence starts from\n`(x^{-1}, x^0, t_0) = (z, T_(L_f)(z), 1)`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-6fda07b6d55c02b0484ae120",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_succ",
+      "kind": "theorem",
+      "line": 150,
+      "original_header": "theorem fista_constant_stepsize_succ\n    (Lf : PosReal) (z : E) (n : ℕ) :\n    fista_constant_stepsize f g Lf z (n + 1) =\n      fista_constant_stepsize_state_update f g Lf (fista_constant_stepsize f g Lf z n)",
+      "natural_language_context": "The constant-stepsize FISTA state sequence evolves by the one-step update from the previous\nstate.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-27c6b21af8a6c80ac2b8a8b2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_x",
+      "kind": "def",
+      "line": 157,
+      "original_header": "def fista_constant_stepsize_x\n    (Lf : PosReal) (z : E) (n : ℕ) : E",
+      "natural_language_context": "The constant-stepsize FISTA iterate family `x^n`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-e5a87f3688b3ee9d792baea5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_y",
+      "kind": "def",
+      "line": 162,
+      "original_header": "def fista_constant_stepsize_y\n    (Lf : PosReal) (z : E) (n : ℕ) : E",
+      "natural_language_context": "The constant-stepsize FISTA extrapolated family `y^n`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-99fa26e1a71de8fa55dff5a5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_x_zero",
+      "kind": "theorem",
+      "line": 169,
+      "original_header": "@[simp] theorem fista_constant_stepsize_x_zero\n    (Lf : PosReal) (z : E) :\n    fista_constant_stepsize_x f g Lf z 0 =\n      T[Lf; f, g] z",
+      "natural_language_context": "The constant-stepsize FISTA iterate family starts at `x^0 = T_(L_f)(z)`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-2fd32d7c8540e0c1890e3fcd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_y_zero",
+      "kind": "theorem",
+      "line": 178,
+      "original_header": "@[simp] theorem fista_constant_stepsize_y_zero\n    (Lf : PosReal) (z : E) :\n    fista_constant_stepsize_y f g Lf z 0 =\n      T[Lf; f, g] z",
+      "natural_language_context": "The constant-stepsize FISTA extrapolated family starts from `y^0 = x^0 = T_(L_f)(z)`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-96318c74a2d95645e21958ea",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_x_succ",
+      "kind": "theorem",
+      "line": 188,
+      "original_header": "theorem fista_constant_stepsize_x_succ\n    (Lf : PosReal) (z : E) (n : ℕ) :\n    fista_constant_stepsize_x f g Lf z (n + 1) =\n      T[Lf; f, g] (fista_constant_stepsize_y f g Lf z n)",
+      "natural_language_context": "Each constant-stepsize FISTA successor iterate satisfies\n`x^(n+1) = T_(L_f)(y^n)`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-16706a60abb6137d0b7e17b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_tCur_eq",
+      "kind": "theorem",
+      "line": 196,
+      "original_header": "theorem fista_constant_stepsize_tCur_eq\n    (Lf : PosReal) (z : E) (n : ℕ) :\n    (fista_constant_stepsize f g Lf z n).tCur =\n      fista_momentum_sequence n",
+      "natural_language_context": "Helper for Algorithm 10.13: the momentum field stored in the constant-stepsize FISTA state\nagrees with the canonical FISTA momentum sequence.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-69c31b021fde446f06acc75a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "fista_constant_stepsize_y_succ",
+      "kind": "theorem",
+      "line": 214,
+      "original_header": "theorem fista_constant_stepsize_y_succ\n    (Lf : PosReal) (z : E) (n : ℕ) :\n    fista_constant_stepsize_y f g Lf z (n + 1) =\n      fista_constant_stepsize_x f g Lf z (n + 1) +\n        ((fista_momentum_sequence (n + 1) - 1) /\n            fista_momentum_sequence (n + 2)) •\n          (fista_constant_stepsize_x f g Lf z (n + 1) - fista_constant_stepsize_x f g Lf z n)",
+      "natural_language_context": "The constant-stepsize FISTA extrapolated family satisfies\n`y^(n+1) = x^(n+1) + ((t_(n+1) - 1) / t_(n+2)) (x^(n+1) - x^n)`, where `t_n` is the canonical\nFISTA momentum sequence `fista_momentum_sequence`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-b399f015fe3b066258a8b5fc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "restarted_fista",
+      "kind": "def",
+      "line": 235,
+      "original_header": "def restarted_fista\n    (Lf : PosReal) (zMinusOne : E) (N : ℕ+) : ℕ → E\n  | 0 => T[Lf; f, g] zMinusOne\n  | k + 1 =>\n      fista_constant_stepsize_x f g Lf (restarted_fista Lf zMinusOne N k) N\n\n/-- Expanding `restarted_fista` yields the defining restarted-FISTA recursion from\nAlgorithm 10.13. -/",
+      "natural_language_context": "Algorithm 10.13: given an input point `z^{-1}` and a positive integer restart length `N`,\nthe restarted FISTA sequence is defined by `z^0 = T_(L_f)(z^{-1})` and\n`z^(k+1) = x^N`, where `x^N` is the `N`th constant-stepsize FISTA iterate started from `z^k`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-8d8260c4adf26e16200a6555",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "restarted_fista_def",
+      "kind": "theorem",
+      "line": 243,
+      "original_header": "theorem restarted_fista_def\n    (Lf : PosReal) (zMinusOne : E) (N : ℕ+) :\n    restarted_fista f g Lf zMinusOne N 0 = T[Lf; f, g] zMinusOne ∧\n      ∀ k, restarted_fista f g Lf zMinusOne N (k + 1) =\n        fista_constant_stepsize_x f g Lf (restarted_fista f g Lf zMinusOne N k) N",
+      "natural_language_context": "Expanding `restarted_fista` yields the defining restarted-FISTA recursion from\nAlgorithm 10.13.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-6cb68f53a73cc7ddec4712f9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "restarted_fista_zero",
+      "kind": "theorem",
+      "line": 256,
+      "original_header": "@[simp] theorem restarted_fista_zero\n    (Lf : PosReal) (zMinusOne : E) (N : ℕ+) :\n    restarted_fista f g Lf zMinusOne N 0 =\n      T[Lf; f, g] zMinusOne",
+      "natural_language_context": "The restarted FISTA sequence starts at `z^0 = T_(L_f)(z^{-1})`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    },
+    {
+      "item_key": "C-cca9f7b39e54d9a7fe32324a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_13.lean",
+      "chapter": "Chap10",
+      "source_name": "restarted_fista_succ",
+      "kind": "theorem",
+      "line": 267,
+      "original_header": "@[simp] theorem restarted_fista_succ\n    (Lf : PosReal) (zMinusOne : E) (N : ℕ+) (k : ℕ) :\n    restarted_fista f g Lf zMinusOne N (k + 1) =\n      fista_constant_stepsize_x f g Lf (restarted_fista f g Lf zMinusOne N k) N",
+      "natural_language_context": "Each restarted FISTA outer iterate `z^(k+1)` is the `N`th inner constant-stepsize FISTA\niterate started from the previous restart point `z^k`.",
+      "source_sha256": "007601f4c0a83c397875256b6c15d556b4045106852f7c07b43dd553fa9fb823",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9"
+      ]
+    }
+  ]
+}

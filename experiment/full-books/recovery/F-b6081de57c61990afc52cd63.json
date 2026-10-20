@@ -42,7 +42,7 @@
     {
       "source_name": "sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "certificate": "recovered_6",
-      "public_reference": "_root_.sum_le_div_strict_feasibility_margin",
+      "public_reference": "_root_.sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "method": "original_type_proof"
     },
     {
@@ -54,7 +54,7 @@
     {
       "source_name": "norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "certificate": "recovered_8",
-      "public_reference": "_root_.norm_le_div_strict_feasibility_margin",
+      "public_reference": "_root_.norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "method": "original_type_proof"
     }
   ],
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "4a541d08ba2c320b84b3c2a6e823db976ffc13afd8b6e56db59e1f6da1ff8dad",
-  "source_target_sha256": "fa2dabb8f92b10a0b9265c9b8631c4f99a1ae02d92f8e6087f7d81f46cd1298b"
+  "certificate_sha256": "7770614830a3da0749697a54b6ee3bbd627a891a18fc198ab57e154cf4e323ce",
+  "source_target_sha256": "67b7b21a447daf1b0338dbb7446bf3909e2e2f44dfad5e00d650584aa346518c"
 }

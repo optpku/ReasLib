@@ -17,17 +17,19 @@
     },
     {
       "source_name": "Function.IsAbsolutelyPermutationSymmetric",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "Function.isAbsolutelyPermutationSymmetric_iff_forall_eq_abs_descendingRearrangement",
       "certificate": "Function.recovered_3",
-      "public_reference": "_root_.Function.isAbsolutelyPermutationSymmetric_iff",
+      "public_reference": "_root_.Function.isAbsolutelyPermutationSymmetric_iff_forall_eq_abs_descendingRearrangement",
       "method": "original_type_proof"
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_4",
+      "owner": "Function.IsAbsolutelyPermutationSymmetric.zero_instance",
+      "method": "original_instance_payload_and_canonical_proposition_equivalence"
     }
   ],
   "axioms": [
@@ -35,7 +37,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "702a9dcc01c2280d03e26b4626c0b2a641aa46f97e49e48a8192f9fbfa6806bc",
-  "source_target_sha256": "c68501daa4b32914b19d1c53af77a5ff0231bd42438fdeb544dbad5784315b23"
+  "certificate_sha256": "531c65633c33172ac9a06655ecded3c3ac73295efaa74e1ea4987f5693710d7b",
+  "source_target_sha256": "95a220abacc9d772e0da9ac064364c0d77a00c033d7671c40d2a089fbb8d0d6c"
 }

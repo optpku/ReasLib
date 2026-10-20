@@ -12,25 +12,25 @@
     {
       "source_name": "helperForProposition_4_7_1_abs_even_series_summable",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForProposition_4_7_1_abs_even_series_summable",
+      "public_reference": "_root_.Real.hasSum_cosh",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_1_abs_odd_series_summable",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProposition_4_7_1_abs_odd_series_summable",
+      "public_reference": "_root_.Real.hasSum_sinh",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_1_signed_series_summable",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForProposition_4_7_1_signed_series_summable",
+      "public_reference": "_root_.Real.hasSum_cos",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_1_assemble_let_bound_goal",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_4_7_1_assemble_let_bound_goal",
+      "public_reference": "_root_.real_trigonometric_series_absolutely_convergent",
       "method": "original_type_proof"
     },
     {
@@ -42,7 +42,7 @@
     {
       "source_name": "helperForProposition_4_7_2_eventually_ne_value_at_x0",
       "certificate": "recovered_6",
-      "public_reference": "_root_.helperForProposition_4_7_2_eventually_ne_value_at_x0",
+      "public_reference": "_root_.HasDerivAt.eventually_ne",
       "method": "original_type_proof"
     },
     {
@@ -60,7 +60,7 @@
     {
       "source_name": "isolated_zero_of_differentiableAt_deriv_ne_zero",
       "certificate": "recovered_9",
-      "public_reference": "_root_.isolated_zero_of_differentiableAt_deriv_ne_zero",
+      "public_reference": "_root_.Real.isolated_zero_of_differentiableAt_deriv_ne_zero",
       "method": "original_type_proof"
     },
     {
@@ -72,13 +72,13 @@
     {
       "source_name": "helperForTheorem_4_7_1_sine_mem_Icc",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForTheorem_4_7_1_sine_mem_Icc",
+      "public_reference": "_root_.Real.sin_mem_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_1_cosine_mem_Icc",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForTheorem_4_7_1_cosine_mem_Icc",
+      "public_reference": "_root_.Real.cos_mem_Icc",
       "method": "original_type_proof"
     },
     {
@@ -90,13 +90,13 @@
     {
       "source_name": "helperForTheorem_4_7_2_sin_deriv_pointwise",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForTheorem_4_7_2_sin_deriv_pointwise",
+      "public_reference": "_root_.Real.deriv_sin",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_2_cos_deriv_pointwise",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForTheorem_4_7_2_cos_deriv_pointwise",
+      "public_reference": "_root_.Real.deriv_cos",
       "method": "original_type_proof"
     },
     {
@@ -150,19 +150,19 @@
     {
       "source_name": "helperForProposition_4_7_8_pi_le_of_positive_sine_zero",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForProposition_4_7_8_pi_le_of_positive_sine_zero",
+      "public_reference": "_root_.Real.pi_le_of_pos_of_sin_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_8_firstPositiveSineZero_eq_pi",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForProposition_4_7_8_firstPositiveSineZero_eq_pi",
+      "public_reference": "_root_.Real.sInf_pos_sin_zero_eq_pi",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_8_differentiableOn_tan_Ioo",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForProposition_4_7_8_differentiableOn_tan_Ioo",
+      "public_reference": "_root_.Real.differentiableAt_tan_of_mem_Ioo",
       "method": "original_type_proof"
     },
     {
@@ -174,7 +174,7 @@
     {
       "source_name": "helperForProposition_4_7_8_bijective_tan_subtype",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForProposition_4_7_8_bijective_tan_subtype",
+      "public_reference": "_root_.Real.tanOrderIso",
       "method": "original_type_proof"
     },
     {
@@ -186,19 +186,19 @@
     {
       "source_name": "helperForProposition_4_7_9_differentiable_arctan_global",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForProposition_4_7_9_differentiable_arctan_global",
+      "public_reference": "_root_.Real.differentiable_arctan",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_9_deriv_arctan_pointwise",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForProposition_4_7_9_deriv_arctan_pointwise",
+      "public_reference": "_root_.Real.hasDerivAt_arctan",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_9_deriv_arctan_pointwise_alt",
       "certificate": "recovered_32",
-      "public_reference": "_root_.helperForProposition_4_7_9_deriv_arctan_pointwise_alt",
+      "public_reference": "_root_.Real.deriv_arctan",
       "method": "original_type_proof"
     },
     {
@@ -222,13 +222,13 @@
     {
       "source_name": "helperForProposition_4_7_4_pi_le_of_positive_sine_zero",
       "certificate": "recovered_36",
-      "public_reference": "_root_.helperForProposition_4_7_4_pi_le_of_positive_sine_zero",
+      "public_reference": "_root_.Real.pi_le_of_pos_of_sin_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_4_firstPositiveSineZero_eq_pi",
       "certificate": "recovered_37",
-      "public_reference": "_root_.helperForProposition_4_7_4_firstPositiveSineZero_eq_pi",
+      "public_reference": "_root_.Real.sInf_pos_sin_zero_eq_pi",
       "method": "original_type_proof"
     },
     {
@@ -252,13 +252,13 @@
     {
       "source_name": "helperForProposition_4_7_5_norm_exp_I_mul_real",
       "certificate": "recovered_41",
-      "public_reference": "_root_.helperForProposition_4_7_5_norm_exp_I_mul_real",
+      "public_reference": "_root_.Complex.norm_exp_I_mul_ofReal",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_7_5_radius_eq_of_scaled_exp_eq",
       "certificate": "recovered_42",
-      "public_reference": "_root_.helperForProposition_4_7_5_radius_eq_of_scaled_exp_eq",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Complex.Polar.0.Complex.radius_eq_of_polar_exp_eq\")",
       "method": "original_type_proof"
     },
     {
@@ -270,13 +270,13 @@
     {
       "source_name": "helperForProposition_4_7_5_angle_shift_of_exp_I_eq",
       "certificate": "recovered_44",
-      "public_reference": "_root_.helperForProposition_4_7_5_angle_shift_of_exp_I_eq",
+      "public_reference": "_root_.Complex.exp_eq_exp_iff_exists_int",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_polar_exp_eq_iff",
       "certificate": "recovered_45",
-      "public_reference": "_root_.complex_polar_exp_eq_iff",
+      "public_reference": "_root_.Complex.polar_exp_eq",
       "method": "original_type_proof"
     },
     {
@@ -294,7 +294,7 @@
     {
       "source_name": "helperForProposition_4_7_6_radius_angle_unique",
       "certificate": "recovered_48",
-      "public_reference": "_root_.helperForProposition_4_7_6_radius_angle_unique",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Complex.Polar.0.Complex.polar_coordinates_unique\")",
       "method": "original_type_proof"
     },
     {
@@ -306,19 +306,19 @@
     {
       "source_name": "helperForTheorem_4_7_6_exp_I_mul_ofReal",
       "certificate": "recovered_50",
-      "public_reference": "_root_.helperForTheorem_4_7_6_exp_I_mul_ofReal",
+      "public_reference": "_root_.Complex.exp_ofReal_mul_I",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_6_exp_neg_I_mul_ofReal",
       "certificate": "recovered_51",
-      "public_reference": "_root_.helperForTheorem_4_7_6_exp_neg_I_mul_ofReal",
+      "public_reference": "_root_.Complex.exp_ofReal_mul_I",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_6_re_im_of_exp_I_mul",
       "certificate": "recovered_52",
-      "public_reference": "_root_.helperForTheorem_4_7_6_re_im_of_exp_I_mul",
+      "public_reference": "_root_.Complex.exp_ofReal_mul_I_re",
       "method": "original_type_proof"
     },
     {
@@ -330,7 +330,7 @@
     {
       "source_name": "helperForProposition_4_7_7_base_as_exp",
       "certificate": "recovered_54",
-      "public_reference": "_root_.helperForProposition_4_7_7_base_as_exp",
+      "public_reference": "_root_.Complex.exp_ofReal_mul_I",
       "method": "original_type_proof"
     },
     {
@@ -366,7 +366,7 @@
     {
       "source_name": "helperForTheorem_4_7_7_pi_is_lower_bound_of_positive_sine_zeros",
       "certificate": "recovered_60",
-      "public_reference": "_root_.helperForTheorem_4_7_7_pi_is_lower_bound_of_positive_sine_zeros",
+      "public_reference": "_root_.Real.pi_le_of_pos_of_sin_eq_zero",
       "method": "original_type_proof"
     },
     {
@@ -417,7 +417,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "08576b46897c016a7d8c69b8aa192ec1964f4b13eb22c2507417ae327ecd18b0",
-  "source_target_sha256": "4be3d3e04659ae9a6335b8800e5c2c61912216917f432421538ffb568e5c6c32"
+  "certificate_sha256": "48d0e09575d066e2b30984288edbaa8e6fd26bae4c4410a5d8f4d08bae823dd3",
+  "source_target_sha256": "23336ce55f5fe4c417ca5261c1d08d64a40d7a54888073d14d224d050e39c327"
 }

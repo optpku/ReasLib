@@ -6,55 +6,55 @@
     {
       "source_name": "radialUnitBallMap",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap\")",
+      "public_reference": "_root_.OpenPartialHomeomorph.univUnitBall",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "hasFDerivAt_sqrtOneAddSqNorm",
       "certificate": "recovered_1",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasFDerivAt_sqrtOneAddSqNorm\")",
+      "public_reference": "_root_.hasFDerivAt_sqrtOneAddSqNorm",
       "method": "original_type_proof"
     },
     {
       "source_name": "fderiv_sqrtOneAddSqNorm_eq",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.fderiv_sqrtOneAddSqNorm_eq\")",
+      "public_reference": "_root_.fderiv_sqrtOneAddSqNorm_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_affineLine",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_affineLine\")",
+      "public_reference": "_root_.HasDerivAt.const_add",
       "method": "original_type_proof"
     },
     {
       "source_name": "radialLineInvCoeff_eq",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialLineInvCoeff_eq\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.InnerProductSpace.UnitBall.0.radialLineInvCoeff_eq\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_invSqrtOneAddSqNormAlongLine",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_invSqrtOneAddSqNormAlongLine\")",
+      "public_reference": "_root_.hasDerivAt_invSqrtOneAddSqNormAlongLine",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_radialUnitBallMapAlongLine",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.hasDerivAt_radialUnitBallMapAlongLine\")",
+      "public_reference": "_root_.OpenPartialHomeomorph.hasDerivAt_univUnitBallAlongLine",
       "method": "original_type_proof"
     },
     {
       "source_name": "norm_deriv_radialUnitBallMapAlongLine_le",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.norm_deriv_radialUnitBallMapAlongLine_le\")",
+      "public_reference": "_root_.OpenPartialHomeomorph.norm_deriv_univUnitBallAlongLine_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "radialUnitBallMap_lipschitzOnWith",
       "certificate": "recovered_8",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_7.0.radialUnitBallMap_lipschitzOnWith\")",
+      "public_reference": "_root_.OpenPartialHomeomorph.lipschitzOnWith_univUnitBall",
       "method": "original_type_proof"
     },
     {
@@ -66,7 +66,7 @@
     {
       "source_name": "sqrt_one_add_sq_norm_is_l_smooth",
       "certificate": "recovered_10",
-      "public_reference": "_root_.sqrt_one_add_sq_norm_is_l_smooth",
+      "public_reference": "_root_.sqrt_one_add_sq_norm_is_l_smooth_innerProductSpace",
       "method": "original_type_proof"
     }
   ],
@@ -81,7 +81,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "b93ca3e65b042a2c2bdee164dee78cffaef3b460ec99b2d54cb64bd4491f36d2",
-  "source_target_sha256": "9f7a052caaf726ec5502ce10bffc2607fcd71f91af8fcb789a80e186bbbdfc0a"
+  "certificate_sha256": "868e3e9bfd9a42e9cd6f26955ae5662effe74570bedc76c30c8ca9cedcd64b61",
+  "source_target_sha256": "ed9bf9f330f620d4409d2420ab00588789afd3d8203ceddb95358b92b38e9740"
 }

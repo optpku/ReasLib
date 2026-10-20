@@ -6,7 +6,7 @@
     {
       "source_name": "IsAbsolutelyIntegrableOn",
       "certificate": "recovered_0",
-      "public_reference": "_root_.IsAbsolutelyIntegrableOn",
+      "public_reference": "_root_.MeasureTheory.EReal.IsAbsolutelyIntegrableOn",
       "method": "original_definition_rfl"
     },
     {
@@ -48,25 +48,25 @@
     {
       "source_name": "erealPositivePart",
       "certificate": "recovered_7",
-      "public_reference": "_root_.erealPositivePart",
+      "public_reference": "_root_.EReal.positivePart",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "erealNegativePart",
       "certificate": "recovered_8",
-      "public_reference": "_root_.erealNegativePart",
+      "public_reference": "_root_.EReal.negativePart",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "HasFiniteAbsIntegral",
       "certificate": "recovered_9",
-      "public_reference": "_root_.HasFiniteAbsIntegral",
+      "public_reference": "_root_.MeasureTheory.EReal.HasFiniteAbsIntegral",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "lebesgueIntegral",
       "certificate": "recovered_10",
-      "public_reference": "_root_.lebesgueIntegral",
+      "public_reference": "_root_.MeasureTheory.EReal.integral",
       "method": "original_definition_rfl"
     },
     {
@@ -96,25 +96,25 @@
     {
       "source_name": "helperForTheorem_8_5_measurableLimitFromPointwiseTendsto",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForTheorem_8_5_measurableLimitFromPointwiseTendsto",
+      "public_reference": "_root_.measurable_of_tendsto_metrizable",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_8_5_posPartToENNReal_le_abs",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForTheorem_8_5_posPartToENNReal_le_abs",
+      "public_reference": "_root_.EReal.positivePart_toENNReal_le_abs",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_8_5_negPartToENNReal_le_abs",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForTheorem_8_5_negPartToENNReal_le_abs",
+      "public_reference": "_root_.EReal.negativePart_toENNReal_le_abs",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_8_5_abs_eq_posPartAddNegPart",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForTheorem_8_5_abs_eq_posPartAddNegPart",
+      "public_reference": "_root_.EReal.abs_eq_positivePart_add_negativePart",
       "method": "original_type_proof"
     },
     {
@@ -126,7 +126,7 @@
     {
       "source_name": "helperForTheorem_8_5_hasFiniteAbsIntegral_of_domination",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForTheorem_8_5_hasFiniteAbsIntegral_of_domination",
+      "public_reference": "_root_.MeasureTheory.EReal.HasFiniteAbsIntegral.of_domination",
       "method": "original_type_proof"
     },
     {
@@ -144,19 +144,19 @@
     {
       "source_name": "helperForLemma_8_9_negUpperCandidate_iff_lowerCandidate",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForLemma_8_9_negUpperCandidate_iff_lowerCandidate",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.MeasureTheory.Integral.UpperLower.0.MeasureTheory.upperCandidate_neg_iff_lowerCandidate\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_8_9_negLowerCandidate_iff_upperCandidate",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForLemma_8_9_negLowerCandidate_iff_upperCandidate",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.MeasureTheory.Integral.UpperLower.0.MeasureTheory.lowerCandidate_neg_iff_upperCandidate\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_8_9_upperLower_neg_components",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForLemma_8_9_upperLower_neg_components",
+      "public_reference": "_root_.MeasureTheory.upperLowerIntegrals_neg",
       "method": "original_type_proof"
     },
     {
@@ -180,7 +180,7 @@
     {
       "source_name": "proposition_8_12",
       "certificate": "recovered_29",
-      "public_reference": "_root_.proposition_8_12",
+      "public_reference": "_root_.MeasureTheory.telescoping_indicator_series_counterexample",
       "method": "original_type_proof"
     }
   ],
@@ -189,7 +189,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "b3cfddaee3ecdfcc4dace403c36dc080503c9a124f9b0c244207f6bd2d1c6e70",
-  "source_target_sha256": "7906525cf05d710deec3ec55ff81bcc6b76cee49370e33cbc0df56a569ca71ac"
+  "certificate_sha256": "0ee8b67927d2c2bb6ed6087e1c11275850da12b869911e5d5a5123db37a21ef2",
+  "source_target_sha256": "573fc1e63076fbe848fc653f1737bead698b5da42c8f29cd5792e14ecb2b3f3e"
 }

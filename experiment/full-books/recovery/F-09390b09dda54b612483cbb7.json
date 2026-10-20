@@ -6,7 +6,7 @@
     {
       "source_name": "rate_bound_numerator_nonneg",
       "certificate": "recovered_0",
-      "public_reference": "_root_.rate_bound_numerator_nonneg",
+      "public_reference": "_root_.mul_nonneg",
       "method": "original_type_proof"
     },
     {
@@ -30,7 +30,7 @@
     {
       "source_name": "best_function_value_gap_le_epsilon_of_rate_bound",
       "certificate": "recovered_4",
-      "public_reference": "_root_.best_function_value_gap_le_epsilon_of_rate_bound",
+      "public_reference": "_root_.le_trans",
       "method": "original_type_proof"
     }
   ],
@@ -39,7 +39,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "7938ce6706392fdf5b6711fdf4365aff1c7d445fb57a5a4866f2d799dfdd62a4",
-  "source_target_sha256": "e10341aeb82da76ae097eede422a6152a1ca0ba88732198411df17416b8214f6"
+  "certificate_sha256": "bc5c7eed0fe76c63e34ce4a1bcbab44da60adf82de3ecef81aba1f5d52bcf20f",
+  "source_target_sha256": "2b6b3259e2e53db9ca60d0e97a07308cb8b41d19e908b8feb51b8cf2f04a4c3a"
 }

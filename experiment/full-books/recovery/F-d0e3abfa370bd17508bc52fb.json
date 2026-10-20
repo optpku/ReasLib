@@ -24,7 +24,7 @@
     {
       "source_name": "exists_strict_decrease_of_is_descent_direction_at",
       "certificate": "recovered_3",
-      "public_reference": "_root_.exists_strict_decrease_of_is_descent_direction_at",
+      "public_reference": "_root_.exists_strict_decrease_along_descent_direction",
       "method": "original_type_proof"
     }
   ],
@@ -39,7 +39,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "2bf7ee69822f4726aa887aa98ac6caad06cce5f7c3ee24bf071a1aa55d34bb2a",
-  "source_target_sha256": "1b3e59dc05766bbe43726eb02fcc311a520fd09a99f68ca1262d28f39a5e616c"
+  "certificate_sha256": "dc651b3689c2c41d8d82c733b97ddae1f2db20c1c3379ec3c53cd0cea0c8b938",
+  "source_target_sha256": "b6223b988bc2a5df0a96bf0aaf28307e7fc85e953ac8f796d46777b8f738fd1d"
 }

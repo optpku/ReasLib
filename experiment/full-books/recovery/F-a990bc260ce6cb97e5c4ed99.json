@@ -6,7 +6,7 @@
     {
       "source_name": "LinearMap.norm_image_le",
       "certificate": "LinearMap.recovered_0",
-      "public_reference": "_root_.LinearMap.norm_image_le",
+      "public_reference": "_root_.ContinuousLinearMap.unit_le_opNorm",
       "method": "original_type_proof"
     },
     {
@@ -33,7 +33,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "e42da9e2232631e24d35c6cbc544dc94c745cef8d82331c626631967ebd070f9",
-  "source_target_sha256": "30a2d93a4a495582ae71de0a639a6e4ad467f3dc26ce122b76fd9f207bae1fd9"
+  "certificate_sha256": "ec813a0177ce7e2e36a1fd9b6f93dcea1e18dc303488afb13a9153cde6d53153",
+  "source_target_sha256": "e7697fc0f3869cc93330a4e3df494aabfdfc91ad203022084db6bee54bbce2dd"
 }

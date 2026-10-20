@@ -6,7 +6,7 @@
     {
       "source_name": "helperForProposition_6_13_2_uniformDerivWithinNormUpperBound",
       "certificate": "recovered_0",
-      "public_reference": "_root_.helperForProposition_6_13_2_uniformDerivWithinNormUpperBound",
+      "public_reference": "_root_.IsCompact.exists_forall_le'",
       "method": "original_type_proof"
     },
     {
@@ -18,7 +18,7 @@
     {
       "source_name": "helperForProposition_6_13_2_absDifferenceBoundFromDerivWithinBound",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProposition_6_13_2_absDifferenceBoundFromDerivWithinBound",
+      "public_reference": "_root_.Convex.norm_image_sub_le_of_norm_derivWithin_le",
       "method": "original_type_proof"
     },
     {
@@ -33,7 +33,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "19e5988a5dc47fa479a4e31170b5445914f6d80097fdb6237a9e4cb52befcf95",
-  "source_target_sha256": "46026509c17d394cca7d01e9e8affd718be5ba6308c40ed15ca2b35f45d3ac31"
+  "certificate_sha256": "e7d7ad36f0f5a4d21348a582b4dcba2f3bf72de17657b9518a5c4a2e8e85f2a1",
+  "source_target_sha256": "c22f47771ba57272cc6cfaf900302ccb5f5469df9cccf760c285dce1e0ba44f0"
 }

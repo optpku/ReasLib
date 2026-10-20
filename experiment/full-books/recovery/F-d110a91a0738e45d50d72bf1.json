@@ -18,7 +18,7 @@
     {
       "source_name": "normConjugateIntegrand_natSmul",
       "certificate": "recovered_2",
-      "public_reference": "_root_.normConjugateIntegrand_natSmul",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Norm.0.normConjugateIntegrand_natSmul\")",
       "method": "original_type_proof"
     },
     {
@@ -57,7 +57,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "91e1efeae59bb81a328823ebe92a2c846bff4d63e830bf9f97a1742507129826",
-  "source_target_sha256": "f5eb7e48c68963546d6536d0f70e99ef96a54727f423e9f96f7b4512a2678106"
+  "certificate_sha256": "7edd7104b3a8facaeeaebcc8e3df1d06118763632cda93b39f6e48d9822716cb",
+  "source_target_sha256": "b3b12d78c6848648912309d7a6bc1dcb9154ec38da995ca1fdf356dc2eee123c"
 }

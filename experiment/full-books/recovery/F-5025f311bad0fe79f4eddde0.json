@@ -6,8 +6,7 @@
     {
       "source_name": "stdSimplex_mem_decidable",
       "certificate": "recovered_0",
-      "public_reference": "_root_.stdSimplex_mem_decidable",
-      "method": "original_definition_rfl"
+      "method": "complete_original_removed_local_instance_and_kernel_axiom_audit"
     },
     {
       "source_name": "negative_entropy_on_stdSimplex",
@@ -42,13 +41,13 @@
     {
       "source_name": "negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16.0.negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.negativeEntropyConjugateIntegrand_eq_fenchelObjective_of_mem\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "negativeEntropyConjugateIntegrand_eq_bot_of_not_mem",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16.0.negativeEntropyConjugateIntegrand_eq_bot_of_not_mem\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.negativeEntropyConjugateIntegrand_eq_bot_of_not_mem\")",
       "method": "original_type_proof"
     },
     {
@@ -72,7 +71,7 @@
     {
       "source_name": "negativeEntropyFenchelObjectiveImageIsGreatestAtSoftmax",
       "certificate": "recovered_11",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_16.0.negativeEntropyFenchelObjectiveImageIsGreatestAtSoftmax\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.NegativeEntropy.0.negativeEntropyFenchelObjectiveImageIsGreatestAtSoftmax\")",
       "method": "original_type_proof"
     },
     {
@@ -93,7 +92,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "78f24c45c18d1f3611daf30ce04ad6f1a3b4be3f162de5953481d96fb1d2f637",
-  "source_target_sha256": "61b3903fc4c378e40f931e3809ee6faa4d473ee11d2efc7448226a506e35b906"
+  "certificate_sha256": "3faa3febf255844bc2500e070a0dca6d089a661a53f46d44cea4e37937ab53d1",
+  "source_target_sha256": "b6fa0303d91915afd9d92324140edcb126ea05cd3beea03c12b65e64d2f7f9dd"
 }

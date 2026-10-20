@@ -588,7 +588,7 @@ lemma euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
 
 /-- Helper for Theorem 5.24: the Euclidean quadratic lower support inequality implies Euclidean
 strong monotonicity after adding the two directional estimates. -/
-lemma euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound
+lemma euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
     {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
     (hquad : euclidean_subgradient_quadratic_lower_bound f σ) :
     euclidean_subdifferential_strong_monotonicity f σ := by
@@ -661,6 +661,9 @@ lemma euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadrati
     rw [inner_sub_left]
     linarith
   exact hpairing'
+
+
+@[deprecated euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound (since := "2026-10-19")] alias euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound := euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
 
 /-- Helper for Theorem 5.24: the quadratic correction rewrites the shifted affine support term
 into the norm-square difference needed for the half-squared-norm shift. -/
@@ -911,7 +914,7 @@ lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
 -- remaining blocker is the endpoint assembly and the `α → 0+` limit back to the boundary point.
 /-- Helper for Theorem 5.24: Euclidean strong monotonicity should imply the Euclidean quadratic
 lower support inequality. -/
-lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity
+lemma euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
@@ -1004,6 +1007,9 @@ lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongM
   -- Convert the closed real inequality back to the source quadratic support statement.
   rw [ge_iff_le, hfx, hfy]
   simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hboundaryE
+
+
+@[deprecated euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity (since := "2026-10-19")] alias euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity := euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
 
 /-- Helper for Theorem 5.24: after subtracting `(σ / 2) ‖·‖²`, the Euclidean quadratic support
 inequality yields Jensen's inequality at perturbed interior chord points. -/
@@ -1239,7 +1245,7 @@ extended-real-valued function and a fixed modulus `σ > 0`, the following are eq
 (ii) every Euclidean subgradient gives the quadratic lower support model, and
 (iii) the Euclidean subdifferential is `σ`-strongly monotone. This is the source-facing rendering
 of the textbook first-order characterization of strong convexity. -/
-theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+theorem strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
     [FiniteDimensional ℝ E] (f : E → EReal) (σ : ℝ) (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1260,7 +1266,7 @@ theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicit
     intro hquad
     -- Add the two Euclidean support inequalities directly.
     exact
-      euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound
+      euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
         hf_proper.ne_bot hquad
   tfae_have 2 → 1 := by
     intro hquad
@@ -1272,14 +1278,17 @@ theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicit
     intro hmono
     -- Use the direct Euclidean converse `(iii) → (ii)`.
     exact
-      euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity
+      euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
         hf_proper hf_closed hf_convex hmono
   tfae_finish
+
+
+@[deprecated strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity (since := "2026-10-19")] alias strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity := strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
 
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, strong convexity is equivalent to the Euclidean
 subgradient quadratic lower-support inequality. -/
-theorem is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bound
+theorem is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1287,16 +1296,19 @@ theorem is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bo
   -- Read off the first and second clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       0 1
       (by rfl)
       (by rfl)
 
+
+@[deprecated is_strongly_convex_function_iff_euclidean_quadratic_lower_bound (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bound := is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
+
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, strong convexity is equivalent to strong monotonicity
 of the Euclidean subdifferential. -/
-theorem is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity
+theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1304,11 +1316,14 @@ theorem is_strongly_convex_function_iff_euclidean_subdifferential_strong_monoton
   -- Read off the first and third clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       0 2
       (by rfl)
       (by rfl)
+
+
+@[deprecated is_strongly_convex_function_iff_euclidean_strong_monotonicity (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity := is_strongly_convex_function_iff_euclidean_strong_monotonicity
 
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, the Euclidean subgradient quadratic lower-support
@@ -1323,7 +1338,7 @@ theorem
   -- Read off the second and third clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       1 2
       (by rfl)

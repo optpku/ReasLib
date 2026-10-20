@@ -6,7 +6,7 @@
     {
       "source_name": "relativeInterior_effective_domain_subset_subdifferential_domain",
       "certificate": "recovered_0",
-      "public_reference": "_root_.relativeInterior_effective_domain_subset_subdifferential_domain",
+      "public_reference": "_root_.mem_subdifferential_domain_of_mem_intrinsicInterior_effective_domain",
       "method": "original_type_proof"
     }
   ],
@@ -21,7 +21,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "4a60541bc763b08431bde9d1fc943ec22c1b08cf0b547258fd199ec92b0939a5",
-  "source_target_sha256": "ab020b39ba67ae585ae87d9da084a59ee55f7d95ebf7046b8752910cae51caa6"
+  "certificate_sha256": "e8ffbf151165bc58a935f58b773af1f0922bfff2bb57ee2c858ac1dce37e51fb",
+  "source_target_sha256": "6af2a083b0f6b7bc831d8e5a137c19c1eb1bd259c5701491b7cede3148f5ab52"
 }

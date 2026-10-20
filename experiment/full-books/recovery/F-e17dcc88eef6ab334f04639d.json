@@ -1,0 +1,354 @@
+{
+  "item_key": "F-e17dcc88eef6ab334f04639d",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Proposition_7_5.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "vectorSeminormedAddCommGroup",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.vectorSeminormedAddCommGroup\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "vectorNormedAddCommGroup",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.vectorNormedAddCommGroup\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "signPattern",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.signPattern",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "abs_signPattern",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.abs_signPattern",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signPattern_mul_abs",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.signPattern_mul_abs",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "signDiagonalOrthogonal",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.signDiagonalOrthogonal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "signDiagonalOrthogonal_mulVec",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.signDiagonalOrthogonal_mulVec",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_transpose_mulVec_eq_dotProduct_smul",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.dotProduct_transpose_mulVec_eq_dotProduct_smul\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonal_mulVec_transpose_mulVec",
+      "certificate": "recovered_22",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.orthogonal_mulVec_transpose_mulVec\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proposition7_5_orthogonal_transpose_mulVec_mulVec",
+      "certificate": "recovered_23",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.proposition7_5_orthogonal_transpose_mulVec_mulVec\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_integrand_range_precompose_orthogonal_eq",
+      "certificate": "recovered_24",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.conjugate_integrand_range_precompose_orthogonal_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_precompose_orthogonal_eq",
+      "certificate": "recovered_25",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.conjugate_function_precompose_orthogonal_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularSignPattern",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.rectangularSignPattern",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularSignOrthogonal",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.rectangularSignOrthogonal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_perm_extension_apply",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.rectangularDiagonalProfile_perm_extension_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_perm_extension_eq",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.rectangularDiagonalProfile_perm_extension_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_left_sign_eq",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.rectangularDiagonalProfile_left_sign_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonalProfile_eq_orthogonalRectangularDiagonalProfileMap_abs_descending",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.rectangularDiagonalProfile_eq_orthogonal_abs_descending",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "descendingRearrangement_abs_nonneg",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.descendingRearrangement_abs_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearrangement",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.singular_value_function_rectangularDiagonalProfile_eq_abs_descending",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolutelySymmetric_precompose_eq_of_preserves_abs_descendingRearrangement",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.absolutelySymmetric_precompose_eq_of_abs_descending",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_conjugate_profile_is_absolutely_permutation_symmetric",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.dotProduct_conjugate_profile_is_absolutely_permutation_symmetric",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dotProduct_conjugate_profile_biconjugate_eq",
+      "certificate": "recovered_36",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Proposition_7_5.0.dotProduct_conjugate_profile_biconjugate_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonal",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.rectangularDiagonal",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularDiagonal_apply",
+      "certificate": "recovered_38",
+      "public_reference": "_root_.rectangularDiagonal_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalMap",
+      "certificate": "recovered_39",
+      "public_reference": "_root_.orthogonalRectangularDiagonalMap",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalMap_apply",
+      "certificate": "recovered_40",
+      "public_reference": "_root_.orthogonalRectangularDiagonalMap_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularSpectralSet",
+      "certificate": "recovered_41",
+      "public_reference": "_root_.rectangularSpectralSet",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rectangularSpectralSet_eq_preimage",
+      "certificate": "recovered_42",
+      "public_reference": "_root_.rectangularSpectralSet_eq_preimage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_rectangularSpectralSet_iff",
+      "certificate": "recovered_43",
+      "public_reference": "_root_.mem_rectangularSpectralSet_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonal_eq_profile",
+      "certificate": "recovered_44",
+      "public_reference": "_root_.rectangularDiagonal_eq_profile",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalMap_eq_profileMap",
+      "certificate": "recovered_45",
+      "public_reference": "_root_.orthogonalRectangularDiagonalMap_eq_profileMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "descendingAbs_mem_of_mem",
+      "certificate": "recovered_46",
+      "public_reference": "_root_.descendingAbs_mem_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "absolutelySymmetricSpectralClosedConvexForward",
+      "certificate": "recovered_47",
+      "public_reference": "_root_.absolutelySymmetricSpectralClosedConvexForward",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convex_rectangularSpectralSet_of_absSymm_closed_convex",
+      "certificate": "recovered_48",
+      "public_reference": "_root_.convex_rectangularSpectralSet_of_absSymm_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonal_transport_orthogonalRectangularDiagonalMap_eq",
+      "certificate": "recovered_49",
+      "public_reference": "_root_.orthogonal_transport_orthogonalRectangularDiagonalMap_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal",
+      "certificate": "recovered_50",
+      "public_reference": "_root_.orthogonalRectangularDiagonalMap_conjugate_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singular_value_function_orthogonal_rectangular_eq",
+      "certificate": "recovered_51",
+      "public_reference": "_root_.singular_value_function_orthogonal_rectangular_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singularValueFunction_orthogonalRectangularDiagonalMap_eq_absDescending",
+      "certificate": "recovered_52",
+      "public_reference": "_root_.singularValueFunction_orthogonalRectangularDiagonalMap_eq_absDescending",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "frobenius_norm_orthogonal_rectangular_eq",
+      "certificate": "recovered_53",
+      "public_reference": "_root_.frobenius_norm_orthogonal_rectangular_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonal_trace_sum_sq",
+      "certificate": "recovered_54",
+      "public_reference": "_root_.rectangularDiagonal_trace_sum_sq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "frobenius_norm_rectangularDiagonal_eq",
+      "certificate": "recovered_55",
+      "public_reference": "_root_.frobenius_norm_rectangularDiagonal_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "frobenius_norm_rectangularDiagonal_sub_eq",
+      "certificate": "recovered_56",
+      "public_reference": "_root_.frobenius_norm_rectangularDiagonal_sub_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonal_distance_eq",
+      "certificate": "recovered_57",
+      "public_reference": "_root_.orthogonalRectangularDiagonal_distance_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "singularValueDistance_le_frobeniusDistance",
+      "certificate": "recovered_58",
+      "public_reference": "_root_.singularValueDistance_le_frobeniusDistance",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "projection_mapping_rectangularSpectralSet_eq_image_projection_mapping_singular_values",
+      "certificate": "recovered_59",
+      "public_reference": "_root_.projection_rectangularSpectralSet_eq_image_projection_singular_values",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7a219d365ba4f0379ed738d9ba5c8f2b8c5cd467e88cd97c7c9690c8ab9ee463",
+  "source_target_sha256": "735fd229de741f0fc832eab4dc6430c656c6a47a56072105fb3ab6144699dcac"
+}

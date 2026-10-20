@@ -1,3 +1,4 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39

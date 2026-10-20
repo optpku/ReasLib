@@ -6,7 +6,7 @@
     {
       "source_name": "support_function_finset_eq_sup'",
       "certificate": "recovered_0",
-      "public_reference": "_root_.support_function_finset_eq_sup'",
+      "public_reference": "_root_.SupportFunction.support_function_finset_eq_sup'",
       "method": "original_type_proof"
     }
   ],
@@ -21,7 +21,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "c2ac76cffad752d43be2fede3d499c0f2ac9b70937adf120729df1493e025ea6",
-  "source_target_sha256": "0780604641d7a6f6d136ea7611b4ec0b05e906930a628f7093e369927b8636b3"
+  "certificate_sha256": "e9f5467f505f58b3dfa7e226ed14037af137039aaa8585c84eb18bb53556a812",
+  "source_target_sha256": "e0a9675f25419e0dfcf17051c52a8a5157118c41fe5e352754cace22364eced1"
 }

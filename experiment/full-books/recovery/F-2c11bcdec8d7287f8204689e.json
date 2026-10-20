@@ -162,7 +162,7 @@
     {
       "source_name": "cauchySeq_limit_unique'",
       "certificate": "recovered_26",
-      "public_reference": "_root_.cauchySeq_limit_unique'",
+      "public_reference": "_root_.cauchySeq_limit_unique",
       "method": "original_type_proof"
     },
     {
@@ -180,19 +180,19 @@
     {
       "source_name": "helperForProposition_1_23_refl",
       "certificate": "recovered_29",
-      "public_reference": "_root_.helperForProposition_1_23_refl",
+      "public_reference": "_root_.FormalLimitRel.refl",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_23_symm",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForProposition_1_23_symm",
+      "public_reference": "_root_.FormalLimitRel.symm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_23_trans",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForProposition_1_23_trans",
+      "public_reference": "_root_.FormalLimitRel.trans",
       "method": "original_type_proof"
     },
     {
@@ -216,7 +216,7 @@
     {
       "source_name": "helperForProposition_1_24_distSeq_cauchy",
       "certificate": "recovered_35",
-      "public_reference": "_root_.helperForProposition_1_24_distSeq_cauchy",
+      "public_reference": "_root_.FormalLimit.cauchySeq_dist",
       "method": "original_type_proof"
     },
     {
@@ -234,7 +234,7 @@
     {
       "source_name": "helperForProposition_1_24_formalLimitDist_congr",
       "certificate": "recovered_38",
-      "public_reference": "_root_.helperForProposition_1_24_formalLimitDist_congr",
+      "public_reference": "_root_.FormalLimit.dist_congr",
       "method": "original_type_proof"
     },
     {
@@ -252,25 +252,25 @@
     {
       "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion",
       "certificate": "recovered_41",
-      "public_reference": "_root_.helperForProposition_1_24_formalLimit_to_uniformCompletion",
+      "public_reference": "_root_.FormalLimit.toCompletion",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_tendsto",
       "certificate": "recovered_42",
-      "public_reference": "_root_.helperForProposition_1_24_formalLimit_to_uniformCompletion_tendsto",
+      "public_reference": "_root_.FormalLimit.tendsto_coe_toCompletion",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_congr",
       "certificate": "recovered_43",
-      "public_reference": "_root_.helperForProposition_1_24_formalLimit_to_uniformCompletion_congr",
+      "public_reference": "_root_.FormalLimit.toCompletion_congr",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_completion_to_uniformCompletion",
       "certificate": "recovered_44",
-      "public_reference": "_root_.helperForProposition_1_24_completion_to_uniformCompletion",
+      "public_reference": "_root_.CompletionViaFormalLimits.toCompletion",
       "method": "original_definition_rfl"
     },
     {
@@ -288,13 +288,13 @@
     {
       "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_surjective",
       "certificate": "recovered_47",
-      "public_reference": "_root_.helperForProposition_1_24_completion_to_uniformCompletion_surjective",
+      "public_reference": "_root_.CompletionViaFormalLimits.toCompletion_surjective",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_injective",
       "certificate": "recovered_48",
-      "public_reference": "_root_.helperForProposition_1_24_completion_to_uniformCompletion_injective",
+      "public_reference": "_root_.CompletionViaFormalLimits.toCompletion_injective",
       "method": "original_type_proof"
     },
     {
@@ -306,25 +306,25 @@
     {
       "source_name": "helperForProposition_1_24_completionDist_self",
       "certificate": "recovered_50",
-      "public_reference": "_root_.helperForProposition_1_24_completionDist_self",
+      "public_reference": "_root_.CompletionViaFormalLimits.dist_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_completionDist_comm",
       "certificate": "recovered_51",
-      "public_reference": "_root_.helperForProposition_1_24_completionDist_comm",
+      "public_reference": "_root_.CompletionViaFormalLimits.dist_comm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_completionDist_triangle",
       "certificate": "recovered_52",
-      "public_reference": "_root_.helperForProposition_1_24_completionDist_triangle",
+      "public_reference": "_root_.CompletionViaFormalLimits.dist_triangle",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_24_completionDist_eq_zero",
       "certificate": "recovered_53",
-      "public_reference": "_root_.helperForProposition_1_24_completionDist_eq_zero",
+      "public_reference": "_root_.CompletionViaFormalLimits.eq_of_dist_eq_zero",
       "method": "original_type_proof"
     },
     {
@@ -336,13 +336,13 @@
     {
       "source_name": "helperForProposition_1_24_completionPseudoMetricSpace",
       "certificate": "recovered_55",
-      "public_reference": "_root_.helperForProposition_1_24_completionPseudoMetricSpace",
+      "public_reference": "_root_.CompletionViaFormalLimits.pseudoMetricSpace",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_1_24_completionMetricSpace",
       "certificate": "recovered_56",
-      "public_reference": "_root_.helperForProposition_1_24_completionMetricSpace",
+      "public_reference": "_root_.CompletionViaFormalLimits.metricSpace",
       "method": "original_definition_rfl"
     },
     {
@@ -378,13 +378,13 @@
     {
       "source_name": "helperForTheorem_1_4_equiv_reindex",
       "certificate": "recovered_62",
-      "public_reference": "_root_.helperForTheorem_1_4_equiv_reindex",
+      "public_reference": "_root_.FormalLimitRel.reindex",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_1_4_eventually_dist_lt",
       "certificate": "recovered_63",
-      "public_reference": "_root_.helperForTheorem_1_4_eventually_dist_lt",
+      "public_reference": "_root_.FormalLimit.eventually_dist_lt",
       "method": "original_type_proof"
     },
     {
@@ -418,12 +418,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "1ccfb797cc17117282ec3c7f20a5b67475da38f24194e95a812e0365520bcfc0",
-  "source_target_sha256": "c2cd935b71973183fb6ec7bd919a54ee2fec5d085e37527c7e572186a0e46697",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b26ac92822d58a15af2ce0b860551fda6b40cbcf2d98d8adc35af244ecfbb521",
+  "source_target_sha256": "e185513bada57fb23095f4f65ef9a65e710d3754aab37c7485493d0c46474dd3"
 }

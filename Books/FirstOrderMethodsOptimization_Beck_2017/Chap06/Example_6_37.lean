@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36
@@ -8,6 +7,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36
 noncomputable section
 
 universe u
+
+namespace LorentzCone
 
 section
 
@@ -35,7 +36,7 @@ reusing the canonical owners above and avoiding any separate Lorentz-cone `def`.
 -- definitionally to `((‖x‖ : ℝ) : EReal) ≤ t`, which is equivalent to `‖x‖ ≤ t`.
 /-- A pair `(x, t)` belongs to the Lorentz cone exactly when it lies in the real epigraph of the
 norm, equivalently when `‖x‖ ≤ t`. -/
-@[simp] theorem mem_realEpigraph_norm_penalty_one_iff (x : E) (t : ℝ) :
+@[simp] theorem mem_iff (x : E) (t : ℝ) :
     (x, t) ∈ realEpigraph (norm_penalty 1) ↔ ‖x‖ ≤ t := by
   simp [realEpigraph, norm_penalty]
 
@@ -44,7 +45,7 @@ norm, equivalently when `‖x‖ ≤ t`. -/
 /-- If `(x, s)` already lies in the Lorentz cone `realEpigraph (norm_penalty 1)`, then its
 projection onto that cone is the singleton `{(x, s)}`. This is the norm specialization of the
 canonical feasible-branch epigraph projection theorem. -/
-theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_mem
+theorem projection_eq_singleton_of_mem
     (x : E) (s : ℝ) (hxs : ‖x‖ ≤ s) :
     P[realEpigraph (norm_penalty 1)] (x, s) = {(x, s)} := by
   have hepigraph :
@@ -62,7 +63,7 @@ variable [InnerProductSpace ℝ E]
 
 /-- Helper for Example 6.37: the Lorentz cone `realEpigraph (norm_penalty 1)` is convex because it
 is the epigraph of the convex norm function. -/
-lemma convex_realEpigraph_norm_penalty_one :
+lemma convex :
     Convex ℝ (realEpigraph (norm_penalty 1 : E → EReal)) := by
   -- Rewrite to the ordinary real-valued epigraph of the norm, where convexity is standard.
   have hnorm : ConvexOn ℝ Set.univ (fun y : E ↦ ‖y‖) :=
@@ -73,7 +74,7 @@ lemma convex_realEpigraph_norm_penalty_one :
 
 /-- Helper for Example 6.37: in the branch `s < -‖x‖`, the origin is the unique projection of
 `(x, s)` onto the Lorentz cone. -/
-theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_branch
+theorem projection_eq_singleton_of_neg_branch
     (x : E) (s : ℝ) (hzero : s < -‖x‖) :
     P[realEpigraph (norm_penalty 1)] (x, s) = {((0 : E), (0 : ℝ))} := by
   have hs_neg : s < 0 := by
@@ -90,7 +91,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_bra
     refine ⟨hzero_mem, ?_⟩
     intro z hz
     rcases z with ⟨y, t⟩
-    rw [mem_realEpigraph_norm_penalty_one_iff] at hz
+    rw [mem_iff] at hz
     have ht_nonneg : 0 ≤ t := le_trans (norm_nonneg y) hz
     have hts_nonneg : 0 ≤ t - s := by
       linarith
@@ -115,7 +116,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_bra
     rw [Set.mem_singleton_iff]
     have hy_mem : (y, t) ∈ realEpigraph (norm_penalty 1) :=
       (mem_projection_mapping_iff.mp hz_proj).1
-    rw [mem_realEpigraph_norm_penalty_one_iff] at hy_mem
+    rw [mem_iff] at hy_mem
     have ht_nonneg : 0 ≤ t := le_trans (norm_nonneg y) hy_mem
     have hy_min : IsMinOn (fun z ↦ ‖z - (x, s)‖) (realEpigraph (norm_penalty 1)) (y, t) :=
       (mem_projection_mapping_iff.mp hz_proj).2
@@ -161,7 +162,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_bra
 
 /-- Helper for Example 6.37: the balanced active-branch point lies in the Lorentz cone whenever
 `(x, s)` is infeasible but not in the negative branch. -/
-theorem active_branch_candidate_mem_realEpigraph_norm_penalty_one
+theorem active_branch_candidate_mem
     (x : E) (s : ℝ) (hfeas : ¬ ‖x‖ ≤ s) (hzero : ¬ s < -‖x‖) :
     ((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2) ∈ realEpigraph (norm_penalty 1) := by
   -- The branch assumptions give `-‖x‖ ≤ s < ‖x‖`, so the balancing coefficient is well-defined
@@ -185,16 +186,16 @@ theorem active_branch_candidate_mem_realEpigraph_norm_penalty_one
     rw [norm_smul, Real.norm_of_nonneg hcoeff_nonneg]
     field_simp [hx_pos.ne']
   -- The constructed point sits exactly on the cone boundary `‖u‖ = t`.
-  rw [mem_realEpigraph_norm_penalty_one_iff]
+  rw [mem_iff]
   rw [hnorm_eq]
 
 /-- Helper for Example 6.37: every point of the Lorentz cone is at distance at least
 `(‖x‖ - s) / 2` from `(x, s)` in the ambient max norm. -/
-theorem lorentz_cone_distance_lower_bound
+theorem distance_lower_bound
     (x y : E) (s t : ℝ)
     (hy : (y, t) ∈ realEpigraph (norm_penalty 1)) :
     (‖x‖ - s) / 2 ≤ ‖(y, t) - (x, s)‖ := by
-  rw [mem_realEpigraph_norm_penalty_one_iff] at hy
+  rw [mem_iff] at hy
   -- Feasibility gives `‖y‖ ≤ t`, so the triangle inequality yields the horizontal lower bound.
   have hfirst : ‖x‖ - t ≤ ‖x - y‖ := by
     have htri : ‖x‖ ≤ ‖x - y‖ + ‖y‖ := by
@@ -259,7 +260,7 @@ theorem active_branch_candidate_distance_eq_half_gap
 
 /-- Helper for Example 6.37: on the active branch `-‖x‖ ≤ s < ‖x‖`, the balanced boundary point
 is the unique projection of `(x, s)` onto the Lorentz cone. -/
-theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_branch
+theorem projection_eq_singleton_of_active_branch
     (x : E) (s : ℝ) (hfeas : ¬ ‖x‖ ≤ s) (hzero : ¬ s < -‖x‖) :
     P[realEpigraph (norm_penalty 1)] (x, s) =
       {((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2)} := by
@@ -284,7 +285,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_
   have hp_mem : p ∈ C := by
     -- The candidate lies on the cone boundary.
     simpa [C, p] using
-      active_branch_candidate_mem_realEpigraph_norm_penalty_one x s hfeas hzero
+      active_branch_candidate_mem x s hfeas hzero
   have hp_dist : ‖p - (x, s)‖ = (‖x‖ - s) / 2 := by
     simpa [p, norm_sub_rev] using
       active_branch_candidate_distance_eq_half_gap x s hfeas hzero
@@ -294,7 +295,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_
     refine ⟨hp_mem, ?_⟩
     intro z hz
     rw [hp_dist]
-    exact lorentz_cone_distance_lower_bound x z.1 s z.2 hz
+    exact distance_lower_bound x z.1 s z.2 hz
   ext z
   constructor
   · intro hz
@@ -303,14 +304,14 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_
     have hy_memC : (y, t) ∈ C := (mem_projection_mapping_iff.mp hz).1
     have hy_mem : (y, t) ∈ realEpigraph (norm_penalty 1) := by
       simpa [C] using hy_memC
-    rw [mem_realEpigraph_norm_penalty_one_iff] at hy_memC
+    rw [mem_iff] at hy_memC
     have hy_min : IsMinOn (fun z ↦ ‖z - (x, s)‖) C (y, t) :=
       (mem_projection_mapping_iff.mp hz).2
     have hdist_le : ‖(y, t) - (x, s)‖ ≤ ‖p - (x, s)‖ := by
       exact (isMinOn_iff.mp hy_min) _ hp_mem
     have hdist_eq : ‖(y, t) - (x, s)‖ = (‖x‖ - s) / 2 := by
       rw [hp_dist] at hdist_le
-      exact le_antisymm hdist_le (lorentz_cone_distance_lower_bound x y s t hy_mem)
+      exact le_antisymm hdist_le (distance_lower_bound x y s t hy_mem)
     have hnorm_prod : ‖(y, t) - (x, s)‖ = max ‖y - x‖ |t - s| := by
       simp [Prod.norm_def]
     have hy_dist_le : ‖x - y‖ ≤ (‖x‖ - s) / 2 := by
@@ -400,7 +401,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_
     exact hp_proj
 
 -- Proof sketch: the feasible branch is the specialized singleton theorem
--- `projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_mem`. On the infeasible
+-- `projection_eq_singleton_of_mem`. On the infeasible
 -- branch, the projection point is determined by the radial proximal singleton from Example 6.19
 -- for the norm penalty. Simplifying that singleton yields the remaining two textbook regimes:
 -- `(0, 0)` when `s < -‖x‖`, and the active-constraint formula otherwise.
@@ -410,7 +411,7 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_
 `(((‖x‖ + s) / (2 ‖x‖)) • x, (‖x‖ + s) / 2)` when `|s| ≤ ‖x‖`, `(0, 0)` when
 `s < -‖x‖`, and `(x, s)` when `‖x‖ ≤ s`. This explicit formula is stated at the real
 inner-product-space level, with no finite-dimensional hypothesis in the public API. -/
-theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_piecewise
+theorem projection_eq_singleton_piecewise
     (x : E) (s : ℝ) :
     P[realEpigraph (norm_penalty 1)] (x, s) =
       {if hfeas : ‖x‖ ≤ s then
@@ -424,18 +425,20 @@ theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_piecewise
   by_cases hfeas : ‖x‖ ≤ s
   · -- Feasible points project to themselves.
     rw [dif_pos hfeas]
-    exact projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_mem x s hfeas
+    exact projection_eq_singleton_of_mem x s hfeas
   · rw [dif_neg hfeas]
     by_cases hzero : s < -‖x‖
     · -- Deep negative points project to the origin.
       rw [dif_pos hzero]
-      exact projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_branch x s hzero
+      exact projection_eq_singleton_of_neg_branch x s hzero
     · -- Otherwise the balanced boundary point realizes the sharp lower bound.
       rw [dif_neg hzero]
       exact
-        projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_branch
+        projection_eq_singleton_of_active_branch
           x s hfeas hzero
 
 end
 
 end
+
+end LorentzCone

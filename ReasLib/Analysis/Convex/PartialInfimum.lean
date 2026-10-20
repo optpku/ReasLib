@@ -1,0 +1,103 @@
+module
+
+public import ReasLib.Analysis.Convex.Function
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Order.ConditionallyCompleteLattice.Basic
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Linarith
+
+@[expose] public section
+
+universe u v
+
+section
+
+variable {E : Type u} {V : Type v}
+variable [AddCommMonoid E] [Module ℝ E]
+variable [AddCommMonoid V] [Module ℝ V]
+
+/-- For a function with convex real epigraph, real bounds on two fiber infima give
+an arbitrarily accurate convex-combination bound on the intermediate fiber infimum. -/
+lemma partialInf_combo_le_addEps_of_epigraph [Nonempty V]
+    {f : E × V → EReal} (hf : is_convex_function f)
+    {x₁ x₂ : E} {r₁ r₂ a b ε : ℝ}
+    (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) (hε : 0 < ε)
+    (hx₁ : sInf (Set.range (fun y : V ↦ f (x₁, y))) ≤ (r₁ : EReal))
+    (hx₂ : sInf (Set.range (fun y : V ↦ f (x₂, y))) ≤ (r₂ : EReal)) :
+    sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
+      ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
+  -- Upgrade the endpoint epigraph bounds to strict `rᵢ + ε` bounds so that `csInf` gives witnesses.
+  have hx₁lt : sInf (Set.range (fun y : V ↦ f (x₁, y))) < ((r₁ + ε : ℝ) : EReal) := by
+    exact lt_of_le_of_lt hx₁ (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right r₁ hε))
+  have hx₂lt : sInf (Set.range (fun y : V ↦ f (x₂, y))) < ((r₂ + ε : ℝ) : EReal) := by
+    exact lt_of_le_of_lt hx₂ (EReal.coe_lt_coe_iff.mpr (lt_add_of_pos_right r₂ hε))
+  obtain ⟨z₁, ⟨y₁, rfl⟩, hy₁⟩ := exists_lt_of_csInf_lt
+    (s := Set.range (fun y : V ↦ f (x₁, y))) (Set.range_nonempty _) hx₁lt
+  obtain ⟨z₂, ⟨y₂, rfl⟩, hy₂⟩ := exists_lt_of_csInf_lt
+    (s := Set.range (fun y : V ↦ f (x₂, y))) (Set.range_nonempty _) hx₂lt
+  have hfepi : Convex ℝ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} :=
+    (is_convex_function_iff_convex_real_epigraph f).mp hf
+  have hmem₁ :
+      ((((x₁, y₁) : E × V), r₁ + ε) : (E × V) × ℝ) ∈ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} := by
+    exact le_of_lt hy₁
+  have hmem₂ :
+      ((((x₂, y₂) : E × V), r₂ + ε) : (E × V) × ℝ) ∈ {p : (E × V) × ℝ | f p.1 ≤ (p.2 : EReal)} := by
+    exact le_of_lt hy₂
+  -- Convexity of the epigraph of `f` controls the convex combination of the approximate minimizers.
+  have hvalue :
+      f (a • x₁ + b • x₂, a • y₁ + b • y₂)
+        ≤ ((a * (r₁ + ε) + b * (r₂ + ε) : ℝ) : EReal) := by
+    simpa using (convex_iff_add_mem.mp hfepi) hmem₁ hmem₂ ha hb hab
+  have hsInf :
+      sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
+        ≤ f (a • x₁ + b • x₂, a • y₁ + b • y₂) := by
+    exact sInf_le (Set.mem_range_self (a • y₁ + b • y₂))
+  have hring : a * (r₁ + ε) + b * (r₂ + ε) = a * r₁ + b * r₂ + ε := by
+    nlinarith [hab]
+  have hvalue' :
+      f (a • x₁ + b • x₂, a • y₁ + b • y₂) ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
+    rwa [hring] at hvalue
+  exact hsInf.trans hvalue'
+
+/-- The fiber infimum of an extended-real-valued function with convex real epigraph
+has a convex real epigraph. -/
+theorem partial_infimum_is_convex_function
+    {f : E × V → EReal} (hf : is_convex_function f) :
+    is_convex_function (fun x ↦ sInf (Set.range (fun y : V ↦ f (x, y)))) := by
+  rw [is_convex_function_iff_convex_real_epigraph]
+  by_cases hV : Nonempty V
+  · rw [convex_iff_add_mem]
+    intro p₁ hp₁ p₂ hp₂ a b ha hb hab
+    rcases p₁ with ⟨x₁, r₁⟩
+    rcases p₂ with ⟨x₂, r₂⟩
+    -- The partial infimum need not be attained, so use approximate fiber minimizers.
+    have happrox : ∀ ε > 0,
+        sInf (Set.range (fun y : V ↦ f (a • x₁ + b • x₂, y)))
+          ≤ ((a * r₁ + b * r₂ + ε : ℝ) : EReal) := by
+      intro ε hε
+      exact partialInf_combo_le_addEps_of_epigraph hf ha hb hab hε hp₁ hp₂
+    apply EReal.le_of_forall_lt_iff_le.mp
+    intro s hs
+    have hgap : 0 < s - (a * r₁ + b * r₂) :=
+      sub_pos.mpr (EReal.coe_lt_coe_iff.mp hs)
+    have hsEq : a * r₁ + b * r₂ + (s - (a * r₁ + b * r₂)) = s := by ring
+    simpa [hsEq] using happrox (s - (a * r₁ + b * r₂)) hgap
+  · have hIsEmpty : IsEmpty V := not_nonempty_iff.mp hV
+    rw [convex_iff_add_mem]
+    intro p₁ hp₁ p₂ hp₂ a b ha hb hab
+    rcases p₁ with ⟨x₁, r₁⟩
+    have hp₁' : sInf (Set.range (fun y : V ↦ f (x₁, y))) ≤ (r₁ : EReal) := hp₁
+    -- If the fiber is empty, the partial infimum is `⊤`, so no real epigraph point can exist.
+    have hsInfTop : sInf (Set.range (fun y : V ↦ f (x₁, y))) = (⊤ : EReal) := by
+      rw [Set.range_eq_empty_iff.2 hIsEmpty, sInf_empty]
+    have htop : (⊤ : EReal) ≤ (r₁ : EReal) := by
+      simp [hsInfTop] at hp₁'
+    exact (not_lt_of_ge htop (EReal.coe_lt_top r₁)).elim
+
+/-- Taking the indexed infimum over one variable preserves convexity of the real epigraph. -/
+theorem partial_iInf_is_convex_function
+    {f : E × V → EReal} (hf : is_convex_function f) :
+    is_convex_function (fun x ↦ ⨅ y : V, f (x, y)) := by
+  simpa using partial_infimum_is_convex_function hf
+
+end

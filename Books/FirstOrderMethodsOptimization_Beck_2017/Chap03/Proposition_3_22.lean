@@ -329,7 +329,7 @@ omit hC_nonempty
 /-- Proposition 3.22 (2): if `x ∈ C`, then the Euclidean/vector-side subdifferential of the
 distance function `y ↦ infDist y C` is the set of feasible-displacement normals of norm at most
 `1`. -/
-theorem euclidean_subdifferentialAt_infDist_eq_feasibleDisplacement_inter_closedBall_of_mem
+theorem euclidean_subdifferentialAt_infDist_eq_feasible_of_mem
     {x : E} (hx : x ∈ C) :
     euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
       {v : E | ∀ z ∈ C, inner ℝ v (z - x) ≤ 0} ∩
@@ -345,7 +345,7 @@ theorem euclidean_subdifferentialAt_infDist_eq_feasibleDisplacement_inter_closed
 -- `N[C](x)` using `mem_normal_cone`, then transport along `toDualMap`.
 /-- At a feasible point, Proposition 3.22 (2) can also be expressed through the chapter owner
 `N[C](x)`, with the Euclidean bridge given by `toDualMap`. -/
-theorem euclidean_subdifferentialAt_infDist_eq_normalCone_inter_closedBall_of_mem
+theorem euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem
     {x : E} (hx : x ∈ C) :
     euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
       (toDualMap ℝ E) ⁻¹'

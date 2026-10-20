@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.TransferInstance
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17
@@ -176,7 +177,7 @@ private lemma negToDual_eq_toDualMap_neg {E : Type*}
 
 /-- Helper for Theorem 11.1: the raw Chapter 11 block residual vanishes exactly when the negative
 block gradient lies in the Euclidean subdifferential of the corresponding block penalty. -/
-private lemma rawBlockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential
+private lemma BlockStationarity.raw_residual_eq_zero_iff
     (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
     (hg_closed : ∀ i, LowerSemicontinuous (g i))
     (hg_convex : ∀ i, is_convex_function (g i))
@@ -305,14 +306,14 @@ private lemma rawBlockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSub
 
 /-- Helper for Theorem 11.1: the owner-level Chapter 11 block residual vanishes exactly when the
 negative block gradient lies in the Euclidean subdifferential of the corresponding penalty. -/
-lemma blockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential
+lemma BlockStationarity.residual_eq_zero_iff
     {XStar : Set ((i : ι) → Ei i)} {FOpt : ℝ} {Li : (i : ι) → PosReal}
     (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)
     (M : PosReal) (x : (i : ι) → Ei i) (i : ι) [ProperSpace (Ei i)] :
     G[M; hproblem] x i = 0 ↔
       -(block_gradient i x) ∈ euclideanSubdifferential (g i) (x i) := by
   exact
-    rawBlockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential
+    BlockStationarity.raw_residual_eq_zero_iff
       (g := g)
       (block_gradient := block_gradient)
       hproblem.block_g_proper
@@ -321,6 +322,12 @@ lemma blockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferentia
       M
       x
       i
+
+/-- A block residual vanishes exactly when the negative block gradient belongs to the
+Euclidean subdifferential of the block penalty. -/
+@[deprecated BlockStationarity.residual_eq_zero_iff (since := "2026-10-20")]
+alias blockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential :=
+  BlockStationarity.residual_eq_zero_iff
 
 /-- Helper for Theorem 11.1: coordinatewise Euclidean subdifferential membership already implies
 that the raw tuple lies in the effective domain of the block-separable penalty. This is the
@@ -878,7 +885,7 @@ private lemma blockSupport_toERealInequality
 
 /-- Helper for Theorem 11.1: aggregate stationary subdifferential membership forces the
 coordinatewise Euclidean support inequality on each block. -/
-private lemma blockSubgradient_eval_le_toReal_sub_of_negGradientDual_memSubdifferentialSeparableSum
+private lemma BlockStationarity.block_support_of_subgradient
     (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
     (hf_toReal_differentiableOn_interior_effective_domain :
       DifferentiableOn ℝ (fun y ↦ (f y).toReal) (interior (effective_domain f)))
@@ -945,7 +952,7 @@ private lemma blockSubgradient_eval_le_toReal_sub_of_negGradientDual_memSubdiffe
 
 /-- Helper for Theorem 11.1: aggregate stationary subdifferential membership yields the
 coordinatewise Euclidean block-subgradient conditions. -/
-private lemma coordinatewiseEuclideanSubdifferential_of_negGradientDual_memSubdifferentialSeparableSum
+private lemma BlockStationarity.coordinatewise_of_subgradient
     (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
     (hf_toReal_differentiableOn_interior_effective_domain :
       DifferentiableOn ℝ (fun y ↦ (f y).toReal) (interior (effective_domain f)))
@@ -974,7 +981,7 @@ private lemma coordinatewiseEuclideanSubdifferential_of_negGradientDual_memSubdi
   have hblockReal :
       inner ℝ (-(block_gradient i x)) (yi - x i) ≤
         (g i yi).toReal - (g i (x i)).toReal :=
-    blockSubgradient_eval_le_toReal_sub_of_negGradientDual_memSubdifferentialSeparableSum
+    BlockStationarity.block_support_of_subgradient
       (f := f)
       (g := g)
       (block_gradient := block_gradient)
@@ -996,7 +1003,7 @@ private lemma coordinatewiseEuclideanSubdifferential_of_negGradientDual_memSubdi
 
 /-- Helper for Theorem 11.1: the stationary negative-gradient functional evaluates on a tuple
 displacement as the sum of the blockwise negative-gradient pairings. -/
-private lemma negGradientDual_apply_displacement_eq_sumBlockPairings_of_forall_coordinatewise
+private lemma BlockStationarity.neg_gradient_apply_sub
     (hf_toReal_differentiableOn_interior_effective_domain :
       DifferentiableOn ℝ (fun y ↦ (f y).toReal) (interior (effective_domain f)))
     (hblock_partial_gradient_spec :
@@ -1094,7 +1101,7 @@ private lemma negGradientDual_eval_le_separableSum_toRealDiff_of_forall_coordina
   calc
     negDeriv (y - x) = ∑ j, inner ℝ (-(block_gradient j x)) ((y - x) j) := by
           exact
-            negGradientDual_apply_displacement_eq_sumBlockPairings_of_forall_coordinatewise
+            BlockStationarity.neg_gradient_apply_sub
               (f := f)
               (block_gradient := block_gradient)
               hf_toReal_differentiableOn_interior_effective_domain
@@ -1199,7 +1206,7 @@ private lemma coordinatewiseEuclideanSubdifferential_of_isStationaryPoint
   have hx : x ∈ interior (effective_domain f) :=
     hg_effective_domain_subset_interior_f_effective_domain hxSep
   exact
-    coordinatewiseEuclideanSubdifferential_of_negGradientDual_memSubdifferentialSeparableSum
+    BlockStationarity.coordinatewise_of_subgradient
       (f := f)
       (g := g)
       (block_gradient := block_gradient)
@@ -1267,7 +1274,7 @@ block map `block_gradient i x` is the gradient of the `i`-th block slice `d ↦ 
 that interior, a point `x` is stationary for `f + separableSum g` if and only if every block
 satisfies the coordinatewise subdifferential condition `-(block_gradient i x) ∈
 euclideanSubdifferential (g i) (x i)`. -/
-theorem is_stationary_point_iff_coordinatewise_negative_block_gradient_mem_euclideanSubdifferential
+theorem BlockStationarity.iff_coordinatewise
     (hf_proper : IsProperExtendedRealFunction f)
     (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
     (hg_closed : ∀ i, LowerSemicontinuous (g i))
@@ -1315,6 +1322,12 @@ theorem is_stationary_point_iff_coordinatewise_negative_block_gradient_mem_eucli
         hblock_partial_gradient_spec
         x
 
+/-- Stationarity of a smooth term plus a separable penalty is equivalent to membership of
+each negative block gradient in the corresponding Euclidean subdifferential. -/
+@[deprecated BlockStationarity.iff_coordinatewise (since := "2026-10-20")]
+alias is_stationary_point_iff_coordinatewise_negative_block_gradient_mem_euclideanSubdifferential :=
+  BlockStationarity.iff_coordinatewise
+
 /-- Helper for Theorem 11.1: under the same source hypotheses as part (1), stationarity forces
 every positive-stepsize block residual to vanish. For any positive block
 stepsizes `M_i > 0` and any point `x`, stationarity of `f + separableSum g` is equivalent to the
@@ -1342,7 +1355,7 @@ private lemma blockPartialGradientMapping_eq_zero_of_isStationaryPoint
   intro hstationary i
   have hcoord :
       ∀ j, -(block_gradient j x) ∈ euclideanSubdifferential (g j) (x j) :=
-    (is_stationary_point_iff_coordinatewise_negative_block_gradient_mem_euclideanSubdifferential
+    (BlockStationarity.iff_coordinatewise
       (f := f)
       (g := g)
       (block_gradient := block_gradient)
@@ -1357,7 +1370,7 @@ private lemma blockPartialGradientMapping_eq_zero_of_isStationaryPoint
       hblock_partial_gradient_spec
       x).1 hstationary
   exact
-    (rawBlockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential
+    (BlockStationarity.raw_residual_eq_zero_iff
       (g := g)
       (block_gradient := block_gradient)
       hg_proper
@@ -1390,7 +1403,7 @@ private lemma isStationaryPoint_of_blockPartialGradientMapping_eq_zero
       is_stationary_point f (separableSum g) x := by
   intro hzero
   refine
-    (is_stationary_point_iff_coordinatewise_negative_block_gradient_mem_euclideanSubdifferential
+    (BlockStationarity.iff_coordinatewise
       (f := f)
       (g := g)
       (block_gradient := block_gradient)
@@ -1406,7 +1419,7 @@ private lemma isStationaryPoint_of_blockPartialGradientMapping_eq_zero
       x).2 ?_
   intro i
   exact
-    (rawBlockResidual_eq_zero_iff_negativeBlockGradient_memEuclideanSubdifferential
+    (BlockStationarity.raw_residual_eq_zero_iff
       (g := g)
       (block_gradient := block_gradient)
       hg_proper

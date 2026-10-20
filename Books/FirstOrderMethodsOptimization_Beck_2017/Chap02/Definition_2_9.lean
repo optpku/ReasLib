@@ -1,6 +1,5 @@
 module
-public import Mathlib.Data.EReal.Basic
-public import Mathlib.LinearAlgebra.Dual.Defs
+public import ReasLib.Analysis.Convex.SupportFunction
 
 @[expose] public section
 
@@ -15,8 +14,8 @@ variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 /-- Definition 2.9: the support function of a set `C ⊆ E` is the extended-real-valued function on
 the dual space `E* = Module.Dual ℝ E` sending `y` to the supremum of the pairings `y x` for
 `x ∈ C`. For nonempty `C`, this realizes the textbook codomain `(-∞, ∞]`. -/
-noncomputable def support_function (C : Set E) : Module.Dual ℝ E → EReal :=
-  fun y ↦ sSup ((fun x : E ↦ (y x : EReal)) '' C)
+noncomputable abbrev support_function (C : Set E) : Module.Dual ℝ E → EReal :=
+  SupportFunction.support_function C
 
 /-- Textbook notation for the dual-space support function `σ_C`. -/
 notation "σ_ " C:arg => support_function C

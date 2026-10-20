@@ -1,36 +1,21 @@
 module
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 
 @[expose] public section
 
-noncomputable section
-
-open WithLp (toLp)
 open scoped BigOperators
 
-section
+/- EuclideanSpace.l1Norm
+The Euclidean `ℓ¹` norm on a finite product, specializing to `ℝ^n` when `ι = Fin n`. -/
+#check (EuclideanSpace.l1Norm :
+  ∀ {ι : Type*} [Fintype ι], EuclideanSpace ℝ ι → ℝ)
 
-variable {ι : Type*} [Fintype ι]
-
-local notation "E" => EuclideanSpace ℝ ι
-
-namespace EuclideanSpace
-
-/-- The Euclidean `ℓ¹` norm on a finite product, specializing to `ℝ^n` when `ι = Fin n`. -/
-abbrev l1Norm (x : E) : ℝ :=
-  ‖toLp 1 fun i ↦ x i‖
-
-/-- The Euclidean `ℓ¹` norm is the finite sum of the coordinate absolute values. -/
-@[simp] theorem l1Norm_eq_sum_abs (x : E) :
-    l1Norm x = ∑ i, |x i| := by
-  rw [l1Norm, PiLp.norm_eq_sum]
-  · simp
-  · norm_num
-
-end EuclideanSpace
+/- EuclideanSpace.l1Norm_eq_sum_abs
+The Euclidean `ℓ¹` norm is the finite sum of the coordinate absolute values. -/
+#check (EuclideanSpace.l1Norm_eq_sum_abs :
+  ∀ {ι : Type*} [Fintype ι] (x : EuclideanSpace ℝ ι),
+    EuclideanSpace.l1Norm x = ∑ i, |x i|)
 
 /-- Textbook notation for the Euclidean `ℓ¹` norm on a finite product. -/
 notation "‖" x "‖₁" => EuclideanSpace.l1Norm x
-
-end

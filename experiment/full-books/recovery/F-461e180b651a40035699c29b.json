@@ -77,7 +77,7 @@
     },
     {
       "source_name": "TaoMetricAxioms",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "eq_zero_iff_of_self_of_eq_zero_imp",
@@ -362,12 +362,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "4d7104a66f63d1dc65732ad1c8221e53a8170ea55a29c2c75103aa7f4ad543e2",
-  "source_target_sha256": "2907cd24444a749a62a536a05d62a60ece484fafe6097684ef6979000dfac92b",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1c2556b156ebc8978ca4a8c49f6d59beb46487988ff716072c8095678f41b811",
+  "source_target_sha256": "f9b8608ec1b82b5252a809e14afbffc658ffa05844346d0f1971a3eb00b1085c"
 }

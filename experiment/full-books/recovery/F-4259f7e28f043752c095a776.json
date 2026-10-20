@@ -6,7 +6,7 @@
     {
       "source_name": "fourierCharacter_formula_continuous_periodic",
       "certificate": "recovered_0",
-      "public_reference": "_root_.fourierCharacter_formula_continuous_periodic",
+      "public_reference": "_root_.AddCircle.continuous_periodic_fourier_exp",
       "method": "original_type_proof"
     },
     {
@@ -24,7 +24,7 @@
     {
       "source_name": "fourierCharacter_orthonormal_system",
       "certificate": "recovered_3",
-      "public_reference": "_root_.fourierCharacter_orthonormal_system",
+      "public_reference": "_root_.orthonormal_fourier",
       "method": "original_type_proof"
     },
     {
@@ -36,19 +36,19 @@
     {
       "source_name": "helperForCorollary_5_3_6_inner_on_support",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForCorollary_5_3_6_inner_on_support",
+      "public_reference": "_root_.Orthonormal.inner_right_sum",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForCorollary_5_3_6_inner_off_support",
       "certificate": "recovered_6",
-      "public_reference": "_root_.helperForCorollary_5_3_6_inner_off_support",
+      "public_reference": "_root_.Orthonormal.inner_right_sum_of_notMem",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForCorollary_5_3_6_normSq_finite_sum",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForCorollary_5_3_6_normSq_finite_sum",
+      "public_reference": "_root_.Orthonormal.norm_sq_sum",
       "method": "original_type_proof"
     },
     {
@@ -66,7 +66,7 @@
     {
       "source_name": "fourierSeriesOnAddCircle",
       "certificate": "recovered_10",
-      "public_reference": "_root_.fourierSeriesOnAddCircle",
+      "public_reference": "_root_.ContinuousMap.fourierSeriesTerm",
       "method": "original_definition_rfl"
     },
     {
@@ -78,19 +78,19 @@
     {
       "source_name": "fourierTransform_eq_inner_fourierLp_toLp",
       "certificate": "recovered_12",
-      "public_reference": "_root_.fourierTransform_eq_inner_fourierLp_toLp",
+      "public_reference": "_root_.ContinuousMap.fourierCoeff_eq_inner_fourierLp_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "trigonometricPolynomial_fourierInversion",
       "certificate": "recovered_13",
-      "public_reference": "_root_.trigonometricPolynomial_fourierInversion",
+      "public_reference": "_root_.IsTrigonometricPolynomial.fourier_inversion",
       "method": "original_type_proof"
     },
     {
       "source_name": "trigonometricPolynomial_plancherel_formula",
       "certificate": "recovered_14",
-      "public_reference": "_root_.trigonometricPolynomial_plancherel_formula",
+      "public_reference": "_root_.IsTrigonometricPolynomial.plancherel",
       "method": "original_type_proof"
     }
   ],
@@ -99,7 +99,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "275ebce693aa802abda752ea4004fc37eabbf16a19f6e19f2ac4fb01612b354a",
-  "source_target_sha256": "08031f26284c07844b9a18f3e8ecf097f2a3f9c09e84c72cb2008c66cd219944"
+  "certificate_sha256": "626544899694a65adc310e0befc98b0a7e88fa6e0012355d41dea102b63f95d8",
+  "source_target_sha256": "eda391434550f7792ced7d32c0144bae07772aa65eb178831a54a9a8bded4d44"
 }

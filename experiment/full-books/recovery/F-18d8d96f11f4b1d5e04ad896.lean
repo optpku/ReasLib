@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6
+import ReasLib.Analysis.Convex.SubdifferentialBounded
+import ReasLib.Analysis.Convex.SubdifferentialExistence
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -46,6 +50,7 @@ lemma recovered_0
   | exact _root_.strongDualSubdifferential_nonempty_at_interior_point
   | exact _root_.strongDualSubdifferential_nonempty_at_interior_point (hconvex := hconvex) (x := x) (hx := hx)
   | solve | apply _root_.strongDualSubdifferential_nonempty_at_interior_point <;> assumption
+  | solve | symm; apply _root_.strongDualSubdifferential_nonempty_at_interior_point <;> assumption
 
 #print axioms recovered_0
 omit [FiniteDimensional ℝ E] in
@@ -61,6 +66,7 @@ lemma recovered_1
   | exact _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure
   | exact _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure (h_ne_bot := h_ne_bot) (U := U) (hU_open := hU_open) (hU_closure_subset := hU_closure_subset) (L := L) (hLip := hLip)
   | solve | apply _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure <;> assumption
+  | solve | symm; apply _root_.strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure <;> assumption
 
 #print axioms recovered_1
 
@@ -72,6 +78,7 @@ theorem recovered_2
   | exact _root_.subdifferential_biUnion_nonempty_of_nonempty_subset_interior
   | exact _root_.subdifferential_biUnion_nonempty_of_nonempty_subset_interior (hconvex := hconvex) (hX_nonempty := hX_nonempty) (hX_subset := hX_subset)
   | solve | apply _root_.subdifferential_biUnion_nonempty_of_nonempty_subset_interior <;> assumption
+  | solve | symm; apply _root_.subdifferential_biUnion_nonempty_of_nonempty_subset_interior <;> assumption
 
 #print axioms recovered_2
 
@@ -83,6 +90,7 @@ theorem recovered_3
   | exact _root_.subdifferential_biUnion_isBounded_of_isCompact_subset_interior
   | exact _root_.subdifferential_biUnion_isBounded_of_isCompact_subset_interior (h_ne_bot := h_ne_bot) (hconvex := hconvex) (hX_compact := hX_compact) (hX_subset := hX_subset)
   | solve | apply _root_.subdifferential_biUnion_isBounded_of_isCompact_subset_interior <;> assumption
+  | solve | symm; apply _root_.subdifferential_biUnion_isBounded_of_isCompact_subset_interior <;> assumption
 
 #print axioms recovered_3
 end

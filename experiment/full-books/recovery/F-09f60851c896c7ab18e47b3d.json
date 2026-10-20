@@ -6,7 +6,7 @@
     {
       "source_name": "lowerSemicontinuous_proximal_objective",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3.0.lowerSemicontinuous_proximal_objective\")",
+      "public_reference": "_root_.lowerSemicontinuous_proximal_objective",
       "method": "original_type_proof"
     },
     {
@@ -39,7 +39,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "327e948cb33ade0806b3a1227e89af18adf0e3d4f5d5a337ca7fce5f4279fa8a",
-  "source_target_sha256": "6a87ce84641c887911ff2db6cd1b8febadee057ef7ae11a35fea8e232058d6e4"
+  "certificate_sha256": "30a774dd0bd60d4a94d3c99081d433722cfba0bf2226ce82c19841077ee8496c",
+  "source_target_sha256": "0f8daa9b1c8f1e380d1486b9ba5be13bf4f29d96c37cfd7e888803d75eaf9b35"
 }
