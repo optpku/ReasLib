@@ -228,3 +228,11 @@ inventory、来源文件 SHA 与 imports frontier、上述执行与验收计划�
 ```sh
 python3 tools/optlib_integration/scan_source.py /path/to/optlib
 ```
+
+
+## 声明粒度调整
+
+原声明覆盖清单保持不变。复合算法类、内部可复用估计和表示桥接可以拆分；多个来源
+也可以共享同一 core。具体规则与首批 GD/ADMM/BCD 案例见
+[拆分设计](DECOMPOSITION.zh-CN.md)，下层进度见 [入库单元清单](../../MERGE_UNITS.md)。
+首轮仅为 19 项来源记录拟定 20 个单元；全部尚未冻结/实现，原项已合并数仍为零。

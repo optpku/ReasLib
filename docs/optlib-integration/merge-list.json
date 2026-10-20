@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "working_branch": "optlib-merge",
   "source_repository": "https://github.com/optsuite/optlib",
   "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
@@ -4274,7 +4274,7 @@
         "sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/ADMM/Scheme.lean#L19"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -4303,7 +4303,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "ADMM-DATA",
+          "ADMM-REGULARITY"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0101",
@@ -4317,7 +4325,7 @@
         "sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/ADMM/Scheme.lean#L32"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -4346,7 +4354,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "ADMM-SUBPROBLEM-CONTRACT"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0102",
@@ -4360,7 +4375,7 @@
         "sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/ADMM/Scheme.lean#L36"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -4389,7 +4404,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "ADMM-DATA",
+          "ADMM-LAGRANGIAN"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0103",
@@ -4403,7 +4426,7 @@
         "sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/ADMM/Scheme.lean#L41"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -4432,7 +4455,18 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "ADMM-DATA",
+          "ADMM-REGULARITY",
+          "ADMM-LAGRANGIAN",
+          "ADMM-ORBIT",
+          "ADMM-SUBPROBLEM-CONTRACT"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0104",
@@ -4446,7 +4480,7 @@
         "sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/ADMM/Scheme.lean#L57"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -4475,7 +4509,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "ADMM-DATA",
+          "ADMM-KKT"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0105",
@@ -11928,7 +11970,7 @@
         "sha256": "f37ffa8b5f96f28efc1547ca46f3a607f60dbd43bedbd25fb590bfbac1bdcee8",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Scheme.lean#L194"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -11957,7 +11999,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "BCD-REGULARITY"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0279",
@@ -11971,7 +12020,7 @@
         "sha256": "f37ffa8b5f96f28efc1547ca46f3a607f60dbd43bedbd25fb590bfbac1bdcee8",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Scheme.lean#L206"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12000,7 +12049,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "BCD-REGULARITY",
+          "BCD-ORBIT"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0280",
@@ -12573,7 +12630,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L32"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12602,7 +12659,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "SEQ-AVERAGE"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0294",
@@ -12616,7 +12680,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L49"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12645,7 +12709,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "SEQ-AVERAGE"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0295",
@@ -12659,7 +12730,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L65"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12688,7 +12759,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "SEQ-AVERAGE"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0296",
@@ -12702,7 +12780,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L91"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12731,7 +12809,17 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-ORBIT",
+          "GD-REGULARITY",
+          "GD-STEPS",
+          "GD-SOURCE-ADAPTER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0297",
@@ -12745,7 +12833,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L97"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12774,7 +12862,17 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-ORBIT",
+          "GD-REGULARITY",
+          "GD-STEPS",
+          "GD-SOURCE-ADAPTER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0298",
@@ -12788,7 +12886,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L103"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12817,7 +12915,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-ORBIT",
+          "GD-SOURCE-ADAPTER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0299",
@@ -12831,7 +12937,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L124"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12860,7 +12966,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "CONVEX-FIRST-ORDER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0300",
@@ -12874,7 +12987,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L133"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12903,7 +13016,17 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-REGULARITY",
+          "GD-STEPS",
+          "SMOOTH-GRAD-UPPER",
+          "GD-DESCENT"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0301",
@@ -12917,7 +13040,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L157"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12946,7 +13069,17 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-STEPS",
+          "GD-SOURCE-ADAPTER",
+          "CONVEX-FIRST-ORDER",
+          "GD-POTENTIAL"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0302",
@@ -12960,7 +13093,7 @@
         "sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/GD/GradientDescent.lean#L198"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -12989,7 +13122,22 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "GD-ORBIT",
+          "GD-REGULARITY",
+          "GD-STEPS",
+          "GD-SOURCE-ADAPTER",
+          "SEQ-AVERAGE",
+          "GD-DESCENT",
+          "GD-POTENTIAL",
+          "SEQ-TELESCOPE",
+          "GD-RATE"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0303",
@@ -29859,7 +30007,7 @@
         "sha256": "d8aac87ade5a1c15d6c8aa982258ba3005223cbdd314cf9d12702f76204faee0",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Function/Lsmooth.lean#L49"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -29888,7 +30036,14 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "SMOOTH-DERIV-UPPER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0696",
@@ -29945,7 +30100,7 @@
         "sha256": "d8aac87ade5a1c15d6c8aa982258ba3005223cbdd314cf9d12702f76204faee0",
         "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Function/Lsmooth.lean#L146"
       },
-      "status": "pending",
+      "status": "designing",
       "decision": null,
       "target": {
         "files": [],
@@ -29974,7 +30129,15 @@
           "evidence": []
         }
       },
-      "notes": ""
+      "notes": "",
+      "decomposition": {
+        "status": "proposed",
+        "unit_ids": [
+          "SMOOTH-DERIV-UPPER",
+          "SMOOTH-GRAD-UPPER"
+        ],
+        "rationale": "基于源代码的首轮拆分/复用提案；尚未完成 canonical 审查、完整类型冻结或 Lean 验证。所有相关单元完成后仍须单独恢复此原始声明。"
+      }
     },
     {
       "id": "OPTLIB-0698",

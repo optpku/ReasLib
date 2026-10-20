@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[2]
 INVENTORY = ROOT / 'docs/optlib-integration/source-inventory.json'
 LEDGER = ROOT / 'docs/optlib-integration/merge-list.json'
 REPORT = ROOT / 'MERGE_LIST.md'
+UNITS = ROOT / 'docs/optlib-integration/integration-units.json'
+UNIT_REPORT = ROOT / 'MERGE_UNITS.md'
 STATES = {
     'pending': '待处理', 'designing': '接口设计中', 'porting': '迁移与证明中',
     'verifying': '验收中', 'merged': '已合并', 'blocked': '阻塞',
@@ -25,6 +27,73 @@ STATES = {
 GATES = ('source_contract', 'proof', 'source_recovery', 'regression', 'axiom_audit')
 DECISIONS = ('reuse_existing', 'extend_existing', 'promote_or_abstract',
              'keep_source', 'keep_local', 'remove')
+
+
+def validate_units(plan, ledger):
+    if plan.get('working_branch', 'optlib-merge') != 'optlib-merge':
+        raise ValueError('Unexpected unit-plan working branch')
+    if plan['source_commit'] != ledger['source_commit']:
+        raise ValueError('Unit plan source mismatch')
+    units = {u['id']: u for u in plan['units']}
+    if len(units) != len(plan['units']):
+        raise ValueError('Duplicate integration-unit ID')
+    sources = {r['id']: r for r in ledger['entries']}
+    visited, active = set(), set()
+
+    def visit(uid):
+        if uid not in units:
+            raise ValueError(f'Unknown unit dependency: {uid}')
+        if uid in active:
+            raise ValueError(f'Integration-unit dependency cycle: {uid}')
+        if uid in visited:
+            return
+        active.add(uid)
+        u = units[uid]
+        deps = u['statement_dependencies'] + u['proof_dependencies']
+        for dep in deps:
+            visit(dep)
+        if u['status'] == 'accepted' and any(units[d]['status'] != 'accepted' for d in deps):
+            raise ValueError(f'{uid}: unaccepted prerequisite')
+        active.remove(uid)
+        visited.add(uid)
+
+    for uid, u in units.items():
+        if u['status'] not in ('proposed', 'frozen', 'implementing', 'verifying', 'accepted', 'blocked'):
+            raise ValueError(f'{uid}: invalid unit status')
+        if not u['source_ids'] or len(u['source_ids']) != len(set(u['source_ids'])):
+            raise ValueError(f'{uid}: missing/duplicate sources')
+        for sid in u['source_ids']:
+            if sid not in sources or uid not in sources[sid].get('decomposition', {}).get('unit_ids', []):
+                raise ValueError(f'{uid}: missing reciprocal source mapping: {sid}')
+        if u['status'] == 'accepted':
+            if u['interface_status'] != 'frozen' or not re.fullmatch(r'[0-9a-f]{40}', u['target']['commit'] or ''):
+                raise ValueError(f'{uid}: accepted unit needs frozen interface and target commit')
+            if not u['target']['files'] or not u['target']['declarations']:
+                raise ValueError(f'{uid}: accepted unit needs actual target mapping')
+            if not all(u['verification'][g]['status'] == 'passed' and u['verification'][g]['evidence']
+                       for g in ('interface_review', 'compile', 'proof', 'regression', 'axiom_audit')):
+                raise ValueError(f'{uid}: missing unit acceptance evidence')
+        visit(uid)
+    for sid, row in sources.items():
+        decomposition = row.get('decomposition', {'status': 'unreviewed', 'unit_ids': []})
+        if decomposition['status'] not in ('unreviewed', 'proposed', 'frozen', 'not_needed'):
+            raise ValueError(f'{sid}: invalid decomposition status')
+        links = decomposition['unit_ids']
+        if len(links) != len(set(links)):
+            raise ValueError(f'{sid}: duplicate unit link')
+        for uid in links:
+            if uid not in units or sid not in units[uid]['source_ids']:
+                raise ValueError(f'{sid}: missing reciprocal unit mapping: {uid}')
+        if decomposition['status'] == 'not_needed' and (links or not decomposition.get('rationale', '').strip()):
+            raise ValueError(f'{sid}: direct integration needs a reason and no artificial units')
+        if decomposition['status'] == 'frozen' and (not links or any(units[u]['interface_status'] != 'frozen' for u in links)):
+            raise ValueError(f'{sid}: frozen mapping needs frozen nonempty interfaces')
+        if row['status'] == 'merged':
+            if decomposition['status'] not in ('frozen', 'not_needed'):
+                raise ValueError(f'{sid}: unresolved decomposition cannot be merged')
+            if any(units[u]['status'] != 'accepted' for u in links):
+                raise ValueError(f'{sid}: unfinished child units cannot complete the source')
+    return units
 
 
 def initialize(inventory):
@@ -51,7 +120,7 @@ def initialize(inventory):
                 'notes': '',
             })
     ledger = {
-        'schema_version': 1, 'working_branch': 'optlib-merge',
+        'schema_version': 2, 'working_branch': 'optlib-merge',
         'source_repository': inventory['source_repository'],
         'source_commit': inventory['source_commit'],
         'coverage': 'lexical source declarations; elaborated names/types and generated declarations remain to be reconciled',
@@ -106,7 +175,8 @@ def cell(value):
     return str(value).replace('|', '&#124;').replace('\n', '<br>').replace('`', '&#96;')
 
 
-def render(ledger, inventory):
+def render(ledger, inventory, plan):
+    units = {u['id']: u for u in plan['units']}
     rows = ledger['entries']
     counts = Counter(r['status'] for r in rows)
     conclusions = [r for r in rows if r['source']['kind'] in ('theorem', 'lemma')]
@@ -121,6 +191,8 @@ def render(ledger, inventory):
         '- 定义、class、structure、instance 也在清单中，避免只迁移定理却遗漏它们的接口依赖。',
         '- 目前是对固定源代码的词法清点；自动生成声明和完整 Lean 类型仍待 elaborator 校准。',
         '- 原名为源码中的名称 token，未必是 elaborated 完整限定名；点击“原始代码”看完整上下文。', '',
+        f"- 已拟定 **{len(units)}** 个入库单元，已验收 **{sum(u['status'] == 'accepted' for u in units.values())}** 个；拆分设计见 [MERGE_UNITS.md](MERGE_UNITS.md)。",
+        '- 原声明覆盖与入库单元分开计数；支持一对多、多对一，子单元完成不自动代表原声明完成。', '',
         '| 状态 | 数量 |', '| --- | ---: |',
     ]
     lines += [f'| {label} | {counts[key]} |' for key, label in STATES.items()]
@@ -141,15 +213,22 @@ def render(ledger, inventory):
         if not file_rows:
             lines += ['仅包含 imports，没有识别到独立声明候选。', '']
             continue
-        lines += ['| 完成 | ID | 原始声明 | 类型 | 状态 | 目标接口 | 核验通过 | 备注 |',
-                  '| --- | --- | --- | --- | --- | --- | --- | --- |']
+        lines += ['| 完成 | ID | 原始声明 | 类型 | 状态 | 入库单元验收 | 目标接口 | 核验通过 | 备注 |',
+                  '| --- | --- | --- | --- | --- | --- | --- | --- | --- |']
         for row in file_rows:
             s = row['source']
             name = s['name_token'] or f"匿名 {s['kind']}（行 {s['line']}）"
             checked = '[x]' if row['status'] == 'merged' else '[ ]'
             target = ', '.join(row['target']['declarations']) or '待确定'
             gates = sum(row['verification'][g]['status'] == 'passed' for g in GATES)
-            lines.append(f"| {checked} | {row['id']} | [{cell(name)}]({s['url']}) | {s['kind']} | {STATES[row['status']]} | {cell(target)} | {gates}/5 | {cell(row['notes'])} |")
+            decomp = row.get('decomposition', {'status': 'unreviewed', 'unit_ids': []})
+            links = decomp['unit_ids']
+            if links:
+                accepted = sum(units[u]['status'] == 'accepted' for u in links)
+                progress = f"[{accepted}/{len(links)}](MERGE_UNITS.md#source-{row['id'].lower()})（{decomp['status']}）"
+            else:
+                progress = '不需拆分（已审查）' if decomp['status'] == 'not_needed' else '待审查'
+            lines.append(f"| {checked} | {row['id']} | [{cell(name)}]({s['url']}) | {s['kind']} | {STATES[row['status']]} | {progress} | {cell(target)} | {gates}/5 | {cell(row['notes'])} |")
     lines += ['', '## 维护方式', '',
               '权威账本：[merge-list.json](docs/optlib-integration/merge-list.json)。',
               '原始扫描：[source-inventory.json](docs/optlib-integration/source-inventory.json)。',
@@ -158,6 +237,36 @@ def render(ledger, inventory):
               '```sh', 'python3 tools/optlib_integration/merge_list.py', '```', '',
               '不要直接勾选此生成文件来表示完成。后续精确清点发现新增项时，应显式扩展账本并保留所有既有 ID、状态和失败记录；不能重置账本以提高完成率。', '']
     REPORT.write_text('\n'.join(lines))
+    unit_lines = ['# Optlib 入库单元与拆分清单', '',
+                  '> 当前全部是待审查的接口提案，没有新增或验收 Lean 数学声明。', '',
+                  '原声明清单保留 [815 项来源记录](MERGE_LIST.md)。下表是多对多设计图，不是新增定理数量，',
+                  '也不是 M2F 的最终 proof-unit manifest。数学主题内的职责可分离，不意味着每条引理新建文件。', '',
+                  '本图尚未覆盖完整外部前置项（例如 canonical owner、prox、实例与表示桥接），不能直接作为可执行调度队列。', '',
+                  '规则与案例：[拆分设计](docs/optlib-integration/DECOMPOSITION.zh-CN.md)。', '',
+                  '| 单元 | 数学职责 | 来源记录 | 陈述依赖 | 证明依赖 | 状态 |',
+                  '| --- | --- | --- | --- | --- | --- |']
+    labels = {'proposed': '拟定', 'frozen': '已冻结', 'implementing': '实现中', 'verifying': '验收中', 'accepted': '已验收', 'blocked': '阻塞'}
+    for u in plan['units']:
+        unit_lines.append(f"| [{u['id']}](#unit-{u['id'].lower()}) | {cell(u['title'])} | {', '.join(u['source_ids'])} | {', '.join(u['statement_dependencies']) or '—'} | {', '.join(u['proof_dependencies']) or '—'} | {labels[u['status']]} |")
+    for u in plan['units']:
+        unit_lines += ['', f'<a id="unit-{u["id"].lower()}"></a>', '', f"## {u['id']} · {u['title']}", '',
+                       f"- 性质：{u['kind']}；接口：{u['interface_status']}；状态：{labels[u['status']]}。",
+                       f"- 预期边界：{u['interface_goal']}",
+                       f"- Owner 方向（未冻结）：{u['owner_direction']}",
+                       f"- 拆分依据：{u['rationale']}",
+                       f"- 语义审查重点：{u['review_questions']}", '']
+    unit_lines += ['', '## 原声明到入库单元', '']
+    for row in rows:
+        decomp = row.get('decomposition', {})
+        if not decomp.get('unit_ids'):
+            continue
+        name = row['source']['name_token'] or '匿名 instance'
+        unit_lines += [f'<a id="source-{row["id"].lower()}"></a>', '',
+                       f"### {row['id']} · {name}", '',
+                       f"[原始代码]({row['source']['url']}) · 映射状态：{decomp['status']}", '',
+                       *[f"- [{uid}](#unit-{uid.lower()})：{units[uid]['title']}（{labels[units[uid]['status']]}）" for uid in decomp['unit_ids']], '',
+                       decomp.get('rationale', ''), '']
+    UNIT_REPORT.write_text('\n'.join(unit_lines))
 
 
 def main():
@@ -172,7 +281,9 @@ def main():
         initialize(inventory)
     ledger = json.loads(LEDGER.read_text())
     validate(ledger, inventory)
-    render(ledger, inventory)
+    plan = json.loads(UNITS.read_text()) if UNITS.exists() else {'source_commit': ledger['source_commit'], 'units': []}
+    validate_units(plan, ledger)
+    render(ledger, inventory, plan)
     counts = Counter(r['status'] for r in ledger['entries'])
     print(json.dumps({'entries': len(ledger['entries']), 'states': dict(counts),
                       'report': str(REPORT)}, ensure_ascii=False))
