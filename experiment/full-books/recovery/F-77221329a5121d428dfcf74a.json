@@ -36,7 +36,7 @@
     {
       "source_name": "generalized_conditional_gradient_gap_objective_le_of_subproblem_le",
       "certificate": "recovered_5",
-      "public_reference": "_root_.generalized_conditional_gradient_gap_objective_le_of_subproblem_le",
+      "public_reference": "_root_.EReal.sub_le_sub",
       "method": "original_type_proof"
     },
     {
@@ -63,7 +63,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f049e23773692f3b96af12aefdbb3c61aad0035dfc8459db21085e37a4ed0abf",
-  "source_target_sha256": "db198d481878b048f53bfab1c7a824532bef5e53d641fc7fe857b54f5c7c2be2"
+  "certificate_sha256": "efe563a2ad8eafdca1946755009b2274f14a6ae3c2f239a64b408d27b7dd1569",
+  "source_target_sha256": "86cf4f4382d3c0cc8055ce0bcd63b25b057d6ade3295fbccbf77416055ddb93f"
 }

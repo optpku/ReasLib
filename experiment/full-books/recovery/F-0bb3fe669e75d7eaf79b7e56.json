@@ -90,7 +90,7 @@
     {
       "source_name": "one_dimensional_total_variation_eq_even_edge_abs_sum_add_odd_edge_abs_sum",
       "certificate": "recovered_14",
-      "public_reference": "_root_.total_variation_eq_even_odd_edge_abs_sum",
+      "public_reference": "_root_.TotalVariation.eq_even_odd_edge_abs_sum",
       "method": "original_type_proof"
     },
     {
@@ -108,7 +108,7 @@
     {
       "source_name": "one_dimensional_total_variation_denoising_objective_apply_eq_split_penalties",
       "certificate": "recovered_17",
-      "public_reference": "_root_.denoising_objective_apply_eq_split_penalties",
+      "public_reference": "_root_.TotalVariation.denoising_objective_apply_eq_split_penalties",
       "method": "original_type_proof"
     }
   ],
@@ -123,7 +123,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "c06ecd7ab704970baacce335e78170aed6080f648dda2aa8a7bb72e7966f18f2",
-  "source_target_sha256": "aa7276d5c7fb5fc12460562b84946e9b34107443da63aff9ec0fd605dd867893"
+  "certificate_sha256": "1e9f00200306baf372235f54f3f94dbf37e37391535ca1f65b6973b85af189f9",
+  "source_target_sha256": "cc3bc4720a3a37f864a27fe047698a1d578bc5233fada08263a224bc2b65a037"
 }

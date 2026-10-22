@@ -3,6 +3,7 @@ module
 public import ReasLib.Analysis.Convex.ExtendedIndicator
 public import ReasLib.Analysis.Convex.Function
 public import Mathlib.Data.Set.Piecewise
+public import Mathlib.Order.Filter.Extr
 
 @[expose] public section
 
@@ -42,6 +43,40 @@ theorem constrained_problem_objective_eq_add_extendedIndicator
     (f : E → EReal) {C : Set E} {x : E} (hx : x ∉ C) :
     constrained_problem_objective f C x = ⊤ := by
   simp [constrained_problem_objective, hx]
+
+/-- If the feasible set meets the effective domain, global minimizers of the constrained
+objective are exactly the feasible minimizers of the original objective. -/
+theorem isMinOn_constrained_problem_objective_iff
+    {f : E → EReal} {C : Set E} {x : E} (hC_dom : (C ∩ effective_domain f).Nonempty) :
+    IsMinOn (constrained_problem_objective f C) Set.univ x ↔ x ∈ C ∧ IsMinOn f C x := by
+  rcases hC_dom with ⟨z, hzC, hz_dom⟩
+  rw [isMinOn_univ_iff, isMinOn_iff]
+  constructor
+  · intro hx
+    have hx_le_z : constrained_problem_objective f C x ≤ constrained_problem_objective f C z := hx z
+    have hxC : x ∈ C := by
+      by_contra hxC
+      have hx_top : constrained_problem_objective f C x = ⊤ := by
+        simp [constrained_problem_objective, hxC]
+      have hz_lt_top : constrained_problem_objective f C z < ⊤ := by
+        simpa [constrained_problem_objective, hzC] using hz_dom
+      exact (not_le_of_gt hz_lt_top) (hx_top ▸ hx_le_z)
+    refine ⟨hxC, ?_⟩
+    intro y hyC
+    simpa [constrained_problem_objective, hxC, hyC] using hx y
+  · rintro ⟨hxC, hx⟩ y
+    by_cases hyC : y ∈ C
+    · simpa [constrained_problem_objective, hxC, hyC] using hx y hyC
+    · simp [constrained_problem_objective, hxC, hyC]
+
+/-- If the feasible set meets the effective domain and the objective avoids `⊥` outside it,
+global minimizers of the objective plus its extended indicator are exactly feasible minimizers. -/
+theorem isMinOn_add_extendedIndicator_iff
+    {f : E → EReal} {C : Set E} {x : E} (hC_dom : (C ∩ effective_domain f).Nonempty)
+    (h_ne_bot : ∀ y ∉ C, f y ≠ ⊥) :
+    IsMinOn (f + extendedIndicator C) Set.univ x ↔ x ∈ C ∧ IsMinOn f C x := by
+  rw [← constrained_problem_objective_eq_add_extendedIndicator f C h_ne_bot]
+  exact isMinOn_constrained_problem_objective_iff hC_dom
 
 /-- A point lies in the effective domain of the constrained objective exactly when it is feasible
 and the original objective is strictly below `⊤` there. -/

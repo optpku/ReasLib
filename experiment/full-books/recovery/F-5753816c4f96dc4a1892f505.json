@@ -1,0 +1,250 @@
+{
+  "item_key": "F-5753816c4f96dc4a1892f505",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "theorem11_7_decidableEqFin",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.theorem11_7_decidableEqFin",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cbpg_inner_stage_mem_effective_domain",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.cbpg_inner_stage_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_iterate_mem_effective_domain",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.cbpg_outer_iterate_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_objective_value_finite",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.cbpg_outer_objective_value_finite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_quadratic_gap_constant_pos",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.cbpg_quadratic_gap_constant_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_value_ne_top",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.cbpg_objective_value_ne_top",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_value_ne_bot",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.cbpg_objective_value_ne_bot",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_nonneg",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.cbpg_objective_gap_nonneg",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_step_decrease_real_form",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.cbpg_objective_step_decrease_real_form",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_difference_eq_toReal_difference",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.cbpg_objective_gap_difference_eq_toReal_difference",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_eq_optimal_value_of_mem_optimal_set",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.cbpg_objective_eq_optimal_value_of_mem_optimal_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_mem_effective_domain_of_mem_optimal_set",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.cbpg_mem_effective_domain_of_mem_optimal_set",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_step_decrease_bound",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.cbpg_step_decrease_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_final_residual",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.cbpg_final_residual",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cbpg_objective_eq_real_sum_of_mem_effective_domain",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.cbpg_objective_eq_real_sum_of_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_stage_updated_coordinate_eq_later_stage",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.cbpg_stage_updated_coordinate_eq_later_stage",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_stage_updated_coordinate_eq_outer_successor",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.cbpg_stage_updated_coordinate_eq_outer_successor",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_final_residual_coordinate_eq_stage_residual_plus_drift",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.cbpg_final_residual_coordinate_eq_stage_residual_plus_drift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_suffix_displacement_norm_le_outer_step_norm",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.cbpg_suffix_displacement_norm_le_outer_step_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toPiLp_norm_le_sqrt_card_mul_raw_norm",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.toPiLp_norm_le_sqrt_card_mul_raw_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_suffix_displacement_toPiLp_norm_le_outer_step",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.cbpg_suffix_displacement_toPiLp_norm_le_outer_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_final_residual_coordinate_norm_le_lf_plus_lmax_mul_outer_step",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.cbpg_final_residual_coordinate_norm_le_lf_plus_lmax_mul_outer_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_final_residual_coordinate_mem_euclideanSubdifferential",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.cbpg_final_residual_coordinate_mem_euclideanSubdifferential",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_values_antitone",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.cbpg_objective_values_antitone",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_fderiv_apply_eq_sum_block_pairings",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.cbpg_fderiv_apply_eq_sum_block_pairings",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_convex_support_sum_at_point",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.cbpg_convex_support_sum_at_point",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_final_residual_mul_dist",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.cbpg_objective_gap_le_final_residual_mul_dist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_final_residual_mul_infDist",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.cbpg_objective_gap_le_final_residual_mul_infDist",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_final_residual_norm_sq_le_outer_step",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.cbpg_final_residual_norm_sq_le_outer_step",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_sq_bound_of_radius_bound",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.cbpg_objective_gap_sq_bound_of_radius_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_step_recurrence",
+      "certificate": "recovered_30",
+      "public_reference": "_root_.cbpg_objective_gap_step_recurrence",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_exists_initial_sublevel_radius",
+      "certificate": "recovered_31",
+      "public_reference": "_root_.cbpg_exists_initial_sublevel_radius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_sublinear_term_eq",
+      "certificate": "recovered_32",
+      "public_reference": "_root_.cbpg_sublinear_term_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_step_recurrence_with_gamma",
+      "certificate": "recovered_33",
+      "public_reference": "_root_.cbpg_objective_gap_step_recurrence_with_gamma",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_max_geometric_or_sublinear_of_initial_sublevel_radius",
+      "certificate": "recovered_34",
+      "public_reference": "_root_.CBPG.gap_le_max_of_radius",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_max_geometric_or_sublinear",
+      "certificate": "recovered_35",
+      "public_reference": "_root_.cbpg_objective_gap_le_max_geometric_or_sublinear",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_of_iteration_count_bound_of_initial_sublevel_radius",
+      "certificate": "recovered_36",
+      "public_reference": "_root_.CBPG.gap_le_of_iteration_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_gap_le_of_iteration_count_bound",
+      "certificate": "recovered_37",
+      "public_reference": "_root_.cbpg_objective_gap_le_of_iteration_count_bound",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4482f11403078af3833de3e39ac8b2349ad96202f95a500ff9c40373e341a2bc",
+  "source_target_sha256": "988f96d9b5316a96c529184aa93fd96ef14b39db02efbb74e43263895d26064e"
+}

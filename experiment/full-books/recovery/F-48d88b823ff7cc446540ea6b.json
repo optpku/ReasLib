@@ -5,7 +5,7 @@
   "declarations": [
     {
       "source_name": "IsStrictVertexSublevelInitialPoint",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "IsStrictVertexSublevelInitialPoint.weight_pos",
@@ -43,7 +43,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "19179c173c804031873817a6dfc75e191052ae3c4ee7f69b4795f400eedff9bd",
-  "source_target_sha256": "bc51884a8a26746f572eb6a9a2ab504b33237645373d854b744c4b2ebbb82d83"
+  "certificate_sha256": "17f6ea490c364c26455649e4acaa38bb48d9e574b1ea304c4a638a47a4fbf682",
+  "source_target_sha256": "c840104a4186bf2697516157fc7b13ce3d2ce1d4aa96e1d0b0f1967e330abead"
 }

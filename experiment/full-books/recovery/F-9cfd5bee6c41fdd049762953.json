@@ -18,91 +18,91 @@
     {
       "source_name": "abs_sq_sub_sq_le_two_abs_sub",
       "certificate": "recovered_2",
-      "public_reference": "_root_.abs_sq_sub_sq_le_two_abs_sub",
+      "public_reference": "_root_.Real.abs_sq_sub_sq_le_two_abs_sub",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuous_sq_on_Icc",
       "certificate": "recovered_3",
-      "public_reference": "_root_.uniformContinuous_sq_on_Icc",
+      "public_reference": "_root_.Real.uniformContinuous_sq_on_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "not_uniformContinuous_sq",
       "certificate": "recovered_4",
-      "public_reference": "_root_.not_uniformContinuous_sq",
+      "public_reference": "_root_.Real.not_uniformContinuous_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "min_half_delta_mem_Ioo",
       "certificate": "recovered_5",
-      "public_reference": "_root_.min_half_delta_mem_Ioo",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "inv_gap_for_double",
       "certificate": "recovered_6",
-      "public_reference": "_root_.inv_gap_for_double",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "not_uniformContinuous_inv_on_Ioo",
       "certificate": "recovered_7",
-      "public_reference": "_root_.not_uniformContinuous_inv_on_Ioo",
+      "public_reference": "_root_.Real.not_uniformContinuous_inv_on_Ioo",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuousOn_Icc_of_continuous",
       "certificate": "recovered_8",
-      "public_reference": "_root_.uniformContinuousOn_Icc_of_continuous",
+      "public_reference": "_root_.IsCompact.uniformContinuousOn_of_continuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuous.cauchySeq_image",
       "certificate": "uniformContinuous.recovered_9",
-      "public_reference": "_root_.uniformContinuous.cauchySeq_image",
+      "public_reference": "_root_.UniformContinuous.comp_cauchySeq",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuousOn.cauchySeq_image",
       "certificate": "uniformContinuousOn.recovered_10",
-      "public_reference": "_root_.uniformContinuousOn.cauchySeq_image",
+      "public_reference": "_root_.UniformContinuousOn.comp_cauchySeq",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySeq_of_tendsto",
       "certificate": "recovered_11",
-      "public_reference": "_root_.cauchySeq_of_tendsto",
+      "public_reference": "_root_.Filter.Tendsto.cauchySeq",
       "method": "original_type_proof"
     },
     {
       "source_name": "inclusion_Ioo_Icc_subset",
       "certificate": "recovered_12",
-      "public_reference": "_root_.inclusion_Ioo_Icc_subset",
+      "public_reference": "_root_.Set.Ioo_subset_Icc_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "denseInducing_subtype_Ioo_Icc",
       "certificate": "recovered_13",
-      "public_reference": "_root_.denseInducing_subtype_Ioo_Icc",
+      "public_reference": "_root_.isDenseInducing_inclusion_Ioo_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformInducing_subtype_Ioo_Icc",
       "certificate": "recovered_14",
-      "public_reference": "_root_.uniformInducing_subtype_Ioo_Icc",
+      "public_reference": "_root_.isUniformEmbedding_set_inclusion",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuousOn_extend_to_Icc",
       "certificate": "recovered_15",
-      "public_reference": "_root_.uniformContinuousOn_extend_to_Icc",
+      "public_reference": "_root_.Real.uniformContinuousOn_extend_to_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "uniformContinuousOn_Ioo_iff_limits_extend",
       "certificate": "recovered_16",
-      "public_reference": "_root_.uniformContinuousOn_Ioo_iff_limits_extend",
+      "public_reference": "_root_.Real.uniformContinuousOn_Ioo_iff_limits_extend",
       "method": "original_type_proof"
     },
     {
@@ -126,25 +126,25 @@
     {
       "source_name": "lipschitzWith_one_real_sin",
       "certificate": "recovered_20",
-      "public_reference": "_root_.lipschitzWith_one_real_sin",
+      "public_reference": "_root_.Real.lipschitzWith_sin",
       "method": "original_type_proof"
     },
     {
       "source_name": "lipschitzWith_one_real_cos",
       "certificate": "recovered_21",
-      "public_reference": "_root_.lipschitzWith_one_real_cos",
+      "public_reference": "_root_.Real.lipschitzWith_cos",
       "method": "original_type_proof"
     },
     {
       "source_name": "sqrt_sub_le_sqrt_sub",
       "certificate": "recovered_22",
-      "public_reference": "_root_.sqrt_sub_le_sqrt_sub",
+      "public_reference": "_root_.Real.sqrt_sub_le_sqrt_sub",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_sqrt_sub_le_sqrt_abs",
       "certificate": "recovered_23",
-      "public_reference": "_root_.abs_sqrt_sub_le_sqrt_abs",
+      "public_reference": "_root_.Real.abs_sqrt_sub_le_sqrt_abs",
       "method": "original_type_proof"
     },
     {
@@ -162,16 +162,23 @@
     {
       "source_name": "uniformContinuous_sqrt_Ici_zero",
       "certificate": "recovered_26",
-      "public_reference": "_root_.uniformContinuous_sqrt_Ici_zero",
+      "public_reference": "_root_.Real.uniformContinuous_sqrt_Ici_zero",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "979d7356a1d5e79baaa6c5bd991d944b74bd8667eff12d4da98cb5709faf4dcc",
-  "source_target_sha256": "b1d7f29919831bb830ccf0302722f2c84d2b8779b8c0a22c3e565aea917245b8",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "b74d1e921592329d00413f4610312893976b24c2500d2fcc4d07150e6ef96ddb",
+  "source_target_sha256": "389dbb12e9d4b8959bacf0af33497810048068dcb74ad7cf5c55cc6a678efad6"
 }

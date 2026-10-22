@@ -1,6 +1,9 @@
 module
 
 public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.FieldSimp
@@ -160,3 +163,282 @@ lemma rate_bound_of_iteration_count_lb
     nlinarith [h_sq, hM, h_right_nonneg]
   rw [div_le_iff₀ hsqrt_pos]
   simpa [mul_comm] using h_mul
+
+namespace Real
+
+/-- For nonnegative `x ≤ y`, the increment of the square root is at most the square root of the increment. -/
+lemma sqrt_sub_le_sqrt_sub {x y : ℝ} (hx : 0 ≤ x) (hxy : x ≤ y) :
+    Real.sqrt y - Real.sqrt x ≤ Real.sqrt (y - x) := by
+  have hy : 0 ≤ y := le_trans hx hxy
+  have hyx_nonneg : 0 ≤ y - x := sub_nonneg.mpr hxy
+  have hx_le : Real.sqrt x ≤ Real.sqrt y := Real.sqrt_le_sqrt hxy
+  have hmul : x ≤ Real.sqrt y * Real.sqrt x := by
+    have hx_nonneg : 0 ≤ Real.sqrt x := Real.sqrt_nonneg _
+    have hmul' := mul_le_mul_of_nonneg_right hx_le hx_nonneg
+    have hx_sq : Real.sqrt x * Real.sqrt x = x := by
+      simpa using Real.mul_self_sqrt hx
+    simpa [hx_sq] using hmul'
+  have hx_sub_nonpos : x - Real.sqrt y * Real.sqrt x ≤ 0 :=
+    sub_nonpos.mpr hmul
+  have hsq :
+      (Real.sqrt y - Real.sqrt x) ^ 2 =
+        (y - x) + 2 * (x - Real.sqrt y * Real.sqrt x) := by
+    have hpow :
+        (Real.sqrt y - Real.sqrt x) ^ 2 =
+          Real.sqrt y ^ 2 - 2 * Real.sqrt y * Real.sqrt x + Real.sqrt x ^ 2 := by
+      ring
+    have hsqy : Real.sqrt y ^ 2 = y := by
+      simpa [pow_two] using Real.mul_self_sqrt hy
+    have hsqx : Real.sqrt x ^ 2 = x := by
+      simpa [pow_two] using Real.mul_self_sqrt hx
+    have hpow' :
+        (Real.sqrt y - Real.sqrt x) ^ 2 =
+          y - 2 * Real.sqrt y * Real.sqrt x + x := by
+      simpa [hsqy, hsqx] using hpow
+    have hcalc :
+        y - 2 * Real.sqrt y * Real.sqrt x + x =
+          (y - x) + 2 * (x - Real.sqrt y * Real.sqrt x) := by ring
+    simpa [hcalc] using hpow'
+  have hsq_le :
+      (Real.sqrt y - Real.sqrt x) ^ 2 ≤ (Real.sqrt (y - x)) ^ 2 := by
+    have htwo_nonneg : 0 ≤ (2 : ℝ) := by norm_num
+    have htwo_mul :
+        2 * (x - Real.sqrt y * Real.sqrt x) ≤ 0 :=
+      mul_nonpos_of_nonneg_of_nonpos htwo_nonneg hx_sub_nonpos
+    have hsum_le :
+        (y - x) + 2 * (x - Real.sqrt y * Real.sqrt x) ≤ y - x := by
+      have := add_le_add_left htwo_mul (y - x)
+      simpa using this
+    have hsq' :
+        (Real.sqrt y - Real.sqrt x) ^ 2 ≤ y - x := by
+      simpa [hsq] using hsum_le
+    have hsqrt_sq :
+        (Real.sqrt (y - x)) ^ 2 = y - x := by
+      simpa [pow_two] using Real.mul_self_sqrt hyx_nonneg
+    simpa [hsqrt_sq] using hsq'
+  have hnonneg_sq :
+      0 ≤ Real.sqrt y - Real.sqrt x :=
+    sub_nonneg.mpr hx_le
+  have hnonneg :
+      0 ≤ Real.sqrt (y - x) :=
+    Real.sqrt_nonneg _
+  have habs :
+      |Real.sqrt y - Real.sqrt x| ≤ |Real.sqrt (y - x)| :=
+    (sq_le_sq).1 hsq_le
+  have hleft :
+      |Real.sqrt y - Real.sqrt x| = Real.sqrt y - Real.sqrt x :=
+    abs_of_nonneg hnonneg_sq
+  have hright :
+      |Real.sqrt (y - x)| = Real.sqrt (y - x) :=
+    abs_of_nonneg hnonneg
+  simpa [hleft, hright] using habs
+
+/-- For nonnegative real numbers, the absolute difference of their square roots is bounded by the square root of their absolute difference. -/
+lemma abs_sqrt_sub_le_sqrt_abs {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    |Real.sqrt x - Real.sqrt y| ≤ Real.sqrt |x - y| := by
+  classical
+  cases le_total x y with
+  | inl hxy =>
+      have hle : Real.sqrt x ≤ Real.sqrt y := Real.sqrt_le_sqrt hxy
+      have hxabs :
+          |Real.sqrt x - Real.sqrt y| = Real.sqrt y - Real.sqrt x := by
+        have hnonpos : Real.sqrt x - Real.sqrt y ≤ 0 := sub_nonpos.mpr hle
+        simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+          using (abs_of_nonpos hnonpos)
+      have habs_xy :
+          |x - y| = y - x := by
+        have hnonpos : x - y ≤ 0 := sub_nonpos.mpr hxy
+        simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+          using (abs_of_nonpos hnonpos)
+      have hle := sqrt_sub_le_sqrt_sub hx hxy
+      simpa [hxabs, habs_xy] using hle
+  | inr hyx =>
+      have hle : Real.sqrt y ≤ Real.sqrt x := Real.sqrt_le_sqrt hyx
+      have hxabs :
+          |Real.sqrt x - Real.sqrt y| = Real.sqrt x - Real.sqrt y := by
+        have hnonneg : 0 ≤ Real.sqrt x - Real.sqrt y := sub_nonneg.mpr hle
+        simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+          using (abs_of_nonneg hnonneg)
+      have habs_xy :
+          |x - y| = x - y := by
+        have hnonneg : 0 ≤ x - y := sub_nonneg.mpr hyx
+        simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+          using (abs_of_nonneg hnonneg)
+      have hle := sqrt_sub_le_sqrt_sub hy hyx
+      simpa [hxabs, habs_xy] using hle
+
+/-- The square root on the subtype `[1, ∞)` is Lipschitz with constant `1 / 2`. -/
+lemma lipschitzWith_sqrt_Ici_one :
+    LipschitzWith (1 / 2 : NNReal) (fun x : Set.Ici (1 : ℝ) => Real.sqrt x) := by
+  classical
+  apply LipschitzWith.of_dist_le_mul
+  intro x y
+  set sx : ℝ := Real.sqrt (x : ℝ)
+  set sy : ℝ := Real.sqrt (y : ℝ)
+  have hx1 : (1 : ℝ) ≤ (x : ℝ) := x.property
+  have hy1 : (1 : ℝ) ≤ (y : ℝ) := y.property
+  have hx_nonneg : 0 ≤ (x : ℝ) := le_trans (by norm_num) hx1
+  have hy_nonneg : 0 ≤ (y : ℝ) := le_trans (by norm_num) hy1
+  have hx_pos : 0 < (x : ℝ) := lt_of_lt_of_le (by norm_num) hx1
+  have hy_pos : 0 < (y : ℝ) := lt_of_lt_of_le (by norm_num) hy1
+  have hxcalc :
+      (sx - sy) * (sx + sy) = (x : ℝ) - (y : ℝ) := by
+    have hsq :
+        (Real.sqrt (x : ℝ)) ^ 2 = (x : ℝ) := by
+      simpa [pow_two, sx] using Real.mul_self_sqrt hx_nonneg
+    have hsq' :
+        (Real.sqrt (y : ℝ)) ^ 2 = (y : ℝ) := by
+      simpa [pow_two, sy] using Real.mul_self_sqrt hy_nonneg
+    have h :=
+        (sq_sub_sq (Real.sqrt (x : ℝ)) (Real.sqrt (y : ℝ))).symm
+    simpa [sx, sy, hsq, hsq', mul_comm, mul_left_comm, mul_assoc] using h
+  have hsum_nonneg :
+      0 ≤ sx + sy :=
+    add_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
+  have hprod :
+      |sx - sy| * (sx + sy) = |(x : ℝ) - (y : ℝ)| := by
+    have hleft :
+        |sx - sy| * (sx + sy) = |(sx - sy) * (sx + sy)| := by
+      calc
+        |sx - sy| * (sx + sy)
+            = |sx - sy| * |sx + sy| := by simp [abs_of_nonneg hsum_nonneg]
+        _ = |(sx - sy) * (sx + sy)| := by
+          exact (abs_mul (sx - sy) (sx + sy)).symm
+    have hright :
+        |(sx - sy) * (sx + sy)| = |(x : ℝ) - (y : ℝ)| := by
+      exact congrArg abs hxcalc
+    exact hleft.trans hright
+  have hsum_pos : 0 < sx + sy :=
+    add_pos (Real.sqrt_pos.mpr hx_pos) (Real.sqrt_pos.mpr hy_pos)
+  have hratio :
+      |sx - sy| = |(x : ℝ) - (y : ℝ)| / (sx + sy) := by
+    have hsum_ne : sx + sy ≠ 0 := ne_of_gt hsum_pos
+    exact (eq_div_iff_mul_eq hsum_ne).2 hprod
+  have hxge_one :
+      (1 : ℝ) ≤ sx := by
+    have := Real.sqrt_le_sqrt hx1
+    simpa [sx] using this
+  have hyge_one :
+      (1 : ℝ) ≤ sy := by
+    have := Real.sqrt_le_sqrt hy1
+    simpa [sy] using this
+  have hsum_ge_two :
+      (2 : ℝ) ≤ sx + sy := by
+    have h := add_le_add hxge_one hyge_one
+    simpa [sx, sy, one_add_one_eq_two, add_comm, add_left_comm, add_assoc] using h
+  have hrec_le :
+      1 / (sx + sy) ≤ 1 / 2 :=
+    one_div_le_one_div_of_le (by norm_num) hsum_ge_two
+  have hratio' :
+      |sx - sy| ≤ (1 / 2) * |(x : ℝ) - (y : ℝ)| := by
+    have hxratio' :
+        |sx - sy|
+          = |(x : ℝ) - (y : ℝ)| * (1 / (sx + sy)) := by
+      simpa [div_eq_mul_inv] using hratio
+    have h :=
+        mul_le_mul_of_nonneg_left hrec_le
+          (abs_nonneg ((x : ℝ) - (y : ℝ)))
+    simpa [hxratio', mul_comm, mul_left_comm, mul_assoc] using h
+  simpa [sx, sy, Real.dist_eq] using hratio'
+
+/-- There is no Lipschitz constant for the square root on the subtype `[0, ∞)`. -/
+lemma not_exists_lipschitzWith_sqrt_Ici_zero :
+    ¬ ∃ K : NNReal, LipschitzWith K (fun x : Set.Ici (0 : ℝ) => Real.sqrt x) := by
+  classical
+  intro h
+  rcases h with ⟨C, hC⟩
+  let K : ℝ := C
+  have hK0 : 0 ≤ K := C.property
+  have hK : ∀ x y : Set.Ici (0 : ℝ),
+      |Real.sqrt x - Real.sqrt y| ≤ K * |(x : ℝ) - (y : ℝ)| := by
+    intro x y
+    simpa [Real.dist_eq, K] using hC.dist_le_mul x y
+  by_cases hKzero : K = 0
+  · have hx := hK ⟨1, by simp⟩ ⟨0, by simp⟩
+    have hleft :
+        |Real.sqrt (1 : ℝ) - Real.sqrt (0 : ℝ)| = 1 := by simp
+    have hright : |(1 : ℝ) - (0 : ℝ)| = 1 := by simp
+    have : (1 : ℝ) ≤ 0 := by
+      simpa [hleft, hright, hKzero] using hx
+    exact (show ¬ ((1 : ℝ) ≤ 0) by norm_num) this
+  · have hKpos : 0 < K := lt_of_le_of_ne hK0 (by simpa [eq_comm] using hKzero)
+    set t : ℝ := 1 / (2 * K)
+    have ht_pos : 0 < t :=
+      one_div_pos.mpr (mul_pos (by norm_num) hKpos)
+    have ht_ne : t ≠ 0 := ne_of_gt ht_pos
+    let x0 : Set.Ici (0 : ℝ) := ⟨t ^ 2, by simpa using sq_nonneg t⟩
+    let y0 : Set.Ici (0 : ℝ) := ⟨0, by simp⟩
+    have hsqrt_x :
+        Real.sqrt (x0 : ℝ) = t := by
+      have ht_nonneg : 0 ≤ t := le_of_lt ht_pos
+      simpa [x0, t, pow_two, abs_of_pos ht_pos] using Real.sqrt_sq ht_nonneg
+    have hsqrt_y :
+        Real.sqrt (y0 : ℝ) = 0 := by
+      simp [y0]
+    have hineq :
+        t ≤ K * t ^ 2 := by
+      simpa [x0, y0, hsqrt_x, hsqrt_y, abs_of_pos ht_pos,
+        abs_of_nonneg (sq_nonneg t)] using hK x0 y0
+    have hcontr :
+        1 ≤ K * t := by
+      have hinv_nonneg : 0 ≤ 1 / t := le_of_lt (one_div_pos.mpr ht_pos)
+      have hmult :=
+        mul_le_mul_of_nonneg_left hineq hinv_nonneg
+      simpa [pow_two, mul_comm, mul_left_comm, mul_assoc, ht_ne] using hmult
+    have hcalc : K * t * 2 = 1 := by
+      have hKne : K ≠ 0 := hKzero
+      have hden : 2 * K ≠ 0 := mul_ne_zero (by norm_num) hKne
+      simpa [t, mul_comm, mul_left_comm, mul_assoc, hden] using
+        (mul_inv_cancel₀ hden)
+    have hKt : K * t = 1 / 2 := by
+      have htwo : (2 : ℝ) ≠ 0 := by norm_num
+      have hcalc' : (K * t) * 2 = (1 / 2) * 2 := by
+        simpa [mul_comm, mul_left_comm, mul_assoc] using hcalc
+      exact (mul_right_cancel₀ htwo hcalc')
+    have : (1 : ℝ) ≤ 1 / 2 := by simpa [hKt] using hcontr
+    exact (show ¬ ((1 : ℝ) ≤ (1 / 2 : ℝ)) by norm_num) this
+
+/-- The square root is uniformly continuous on the subtype of nonnegative real numbers. -/
+lemma uniformContinuous_sqrt_Ici_zero :
+    UniformContinuous (fun x : Set.Ici (0 : ℝ) => Real.sqrt x) := by
+  classical
+  refine (Metric.uniformContinuous_iff).2 ?_
+  intro ε hε
+  have hε2 : 0 < ε / 2 := half_pos hε
+  have hδpos : 0 < (ε / 2) ^ 2 := by
+    simpa [pow_two] using mul_pos hε2 hε2
+  refine ⟨(ε / 2) ^ 2, hδpos, ?_⟩
+  intro x y hxy
+  have hxy' :
+      |(x : ℝ) - (y : ℝ)| < (ε / 2) ^ 2 := by
+    have : dist (x : ℝ) (y : ℝ) < (ε / 2) ^ 2 := by
+      simpa [Real.dist_eq] using hxy
+    simpa [Real.dist_eq] using this
+  have hx0 : 0 ≤ (x : ℝ) := x.property
+  have hy0 : 0 ≤ (y : ℝ) := y.property
+  have hineq :=
+    abs_sqrt_sub_le_sqrt_abs (x := (x : ℝ)) (y := (y : ℝ)) hx0 hy0
+  have hsqrt_le :
+      Real.sqrt |(x : ℝ) - (y : ℝ)| ≤ Real.sqrt ((ε / 2) ^ 2) :=
+    Real.sqrt_le_sqrt (le_of_lt hxy')
+  have hroot_eq :
+      Real.sqrt ((ε / 2) ^ 2) = ε / 2 := by
+    have hnonneg : 0 ≤ ε / 2 := le_of_lt hε2
+    simpa [pow_two, abs_of_nonneg hnonneg] using (Real.sqrt_sq hnonneg)
+  have hfinal :
+      |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| ≤ ε / 2 :=
+    by
+      have := le_trans hineq hsqrt_le
+      simpa [hroot_eq] using this
+  have hstrict :
+      |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| < ε :=
+    lt_of_le_of_lt hfinal (half_lt_self hε)
+  have hdist :
+      dist
+          (Real.sqrt (x : ℝ))
+          (Real.sqrt (y : ℝ)) =
+        |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| := by
+    simp [Real.dist_eq]
+  simpa [hdist] using hstrict
+
+end Real

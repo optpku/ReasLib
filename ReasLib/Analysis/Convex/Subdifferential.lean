@@ -175,6 +175,106 @@ lemma subgradient_eval_le_toReal_sub
       exact_mod_cast hsub_ereal'
   linarith
 
+/-- The quadratic lower support inequality for an extended-real-valued function pairs every
+algebraic subgradient with the displacement and adds a quadratic norm correction. -/
+def subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
+  ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
+    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal)
+
+/-- A quadratic lower support bound gives the support inequality at any subgradient and any
+effective-domain target point. -/
+theorem subgradient_quadratic_lower_bound.apply {f : E → EReal} {σ : ℝ}
+    (h : subgradient_quadratic_lower_bound f σ) (x : E) {g : Module.Dual ℝ E}
+    (hg : g ∈ ∂f(x)) (y : E) (hy : y ∈ effective_domain f) :
+    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
+  h x g hg y hy
+
+/-- The quadratic lower support predicate is equivalent to its quantified subgradient inequality. -/
+@[simp] theorem subgradient_quadratic_lower_bound_iff
+    {f : E → EReal} {σ : ℝ} :
+    subgradient_quadratic_lower_bound f σ ↔
+      ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
+        f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
+  rfl
+
+/-- The algebraic subdifferential is strongly monotone with modulus `σ` when the difference
+of any two subgradients dominates `σ` times the squared distance in dual pairing. -/
+def subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
+  ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
+    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y)
+
+/-- Strong monotonicity bounds the squared distance between two points by the dual pairing
+of the difference of their subgradients with their displacement. -/
+theorem subdifferential_strong_monotonicity.apply {f : E → EReal} {σ : ℝ}
+    (h : subdifferential_strong_monotonicity f σ) (x y : E)
+    {gₓ gᵧ : Module.Dual ℝ E} (hgₓ : gₓ ∈ ∂f(x)) (hgᵧ : gᵧ ∈ ∂f(y)) :
+    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) :=
+  h x y gₓ hgₓ gᵧ hgᵧ
+
+/-- The strong monotonicity predicate is equivalent to its quantified dual-pairing inequality. -/
+@[simp] theorem subdifferential_strong_monotonicity_iff
+    {f : E → EReal} {σ : ℝ} :
+    subdifferential_strong_monotonicity f σ ↔
+      ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
+        σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) := by
+  rfl
+
+/-- The quadratic lower support inequality for a function avoiding bottom implies strong
+monotonicity of its algebraic subdifferential. -/
+lemma subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound
+    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
+    (hquad : subgradient_quadratic_lower_bound f σ) :
+    subdifferential_strong_monotonicity f σ := by
+  intro x y gₓ hgₓ gᵧ hgᵧ
+  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hgₓ).1
+  have hy : y ∈ effective_domain f := (mem_subdifferential.mp hgᵧ).1
+  have hxy :
+      f y ≥
+        f x + ((gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
+    hquad.apply x hgₓ y hy
+  have hyx :
+      f x ≥
+        f y + ((gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) : ℝ) : EReal) :=
+    hquad.apply y hgᵧ x hx
+  have hfx :
+      f x = ((((f x).toReal : ℝ)) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
+  have hfy :
+      f y = ((((f y).toReal : ℝ)) : EReal) := by
+    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
+  have hxy_real :
+      gₓ (y - x) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
+    rw [ge_iff_le, hfx, hfy] at hxy
+    have hxy_real' :
+        (f x).toReal + (gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
+      exact_mod_cast hxy
+    have hxy_real'' :
+        gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
+      linarith
+    simpa [norm_sub_rev] using hxy_real''
+  have hyx_real :
+      gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal := by
+    rw [ge_iff_le, hfx, hfy] at hyx
+    have hyx_real' :
+        (f y).toReal + (gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
+      exact_mod_cast hyx
+    linarith
+  -- Rewrite the two support estimates so the common quadratic term can be added.
+  have hxy_shift :
+      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal + gₓ (x - y) := by
+    have hgₓ_neg : gₓ (y - x) = -gₓ (x - y) := by
+      rw [show y - x = -(x - y) by abel, map_neg]
+    rw [hgₓ_neg] at hxy_real
+    linarith
+  have hyx_shift :
+      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal - gᵧ (x - y) := by
+    linarith
+  -- The function-value differences cancel after adding the two directional estimates.
+  have hpairing :
+      σ * ‖x - y‖ ^ (2 : ℕ) ≤ gₓ (x - y) - gᵧ (x - y) := by
+    linarith
+  simpa [sub_eq_add_neg] using hpairing
+
 end
 
 section

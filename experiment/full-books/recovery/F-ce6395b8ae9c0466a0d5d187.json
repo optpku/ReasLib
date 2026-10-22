@@ -36,7 +36,7 @@
     {
       "source_name": "one_dimensional_total_variation_difference_row_sum",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19.0.one_dimensional_total_variation_difference_row_sum\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.TotalVariation.0.one_dimensional_total_variation_difference_row_sum\")",
       "method": "original_type_proof"
     },
     {
@@ -48,7 +48,7 @@
     {
       "source_name": "one_dimensional_total_variation_edge_bound_eq",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19.0.one_dimensional_total_variation_edge_bound_eq\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.TotalVariation.0.one_dimensional_total_variation_edge_bound_eq\")",
       "method": "original_type_proof"
     },
     {
@@ -117,7 +117,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "bca660de3a6e17f9927455813588805d04da34ff76a6e2963f88f0d102a54bde",
-  "source_target_sha256": "aec005b3287b7ccd06bb952603296482828b2954dcec7eed12deffa4a917d7b5"
+  "certificate_sha256": "cc5461657b8344e107a4effd66abfcb6431e39dda8610bb63ad28c4606d350ff",
+  "source_target_sha256": "5f6adc0804bfca13593592d6a8416d525f2663f730b4d8df8cce3fedbb7335f0"
 }

@@ -1,0 +1,224 @@
+module
+
+public import Mathlib.Topology.Instances.Irrational
+public import Mathlib.Topology.Sequences
+public import ReasLib.NumberTheory.Rational.Denominator
+public import Mathlib.Tactic.NormNum
+
+public section
+
+open Filter
+open scoped Topology Rat
+
+namespace Real
+
+/-- The Thomae function at a rational real number is the reciprocal of its reduced denominator, and its value at an irrational real number is zero. -/
+noncomputable def thomae (x : ℝ) : ℝ :=
+  by
+    classical
+    refine if hx : ∃ q : ℚ, (q : ℝ) = x then ?pos else 0
+    exact ((Classical.choose hx).den : ℝ)⁻¹
+
+/-- The Thomae function at a rational cast is the reciprocal of its reduced denominator. -/
+lemma thomae_value_rational (q : ℚ) :
+    thomae (q : ℝ) = (q.den : ℝ)⁻¹ := by
+  classical
+  have hx : ∃ r : ℚ, (r : ℝ) = (q : ℝ) := ⟨q, rfl⟩
+  have hchoose : Classical.choose hx = q := by
+    apply Rat.cast_injective (α := ℝ)
+    exact Classical.choose_spec hx
+  calc
+    thomae (q : ℝ)
+        = ((Classical.choose hx).den : ℝ)⁻¹ := by
+          simp [thomae]
+    _ = (q.den : ℝ)⁻¹ := by
+          simp
+
+/-- The Thomae function vanishes at every irrational real number. -/
+lemma thomae_value_irrational {x : ℝ} (hx : Irrational x) :
+    thomae x = 0 := by
+  classical
+  have hx' : ¬ ∃ q : ℚ, (q : ℝ) = x := by
+    simpa [Irrational] using hx
+  simp [thomae, hx']
+
+/-- The Thomae function is discontinuous at every rational point strictly between zero and one. -/
+lemma not_continuousAt_thomae_of_rational {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
+    (hc : ∃ q : ℚ, (q : ℝ) = c) : ¬ ContinuousAt thomae c := by
+  classical
+  intro hcont
+  have hc_between : c ∈ Set.Ioo (0 : ℝ) 1 := ⟨hc0, hc1⟩
+  obtain ⟨q, hq⟩ := hc
+  obtain ⟨u, hu_irr, hu_tend⟩ :=
+    mem_closure_iff_seq_limit.1 (dense_irrational c)
+  have hconst : ∀ n, thomae (u n) = 0 := by
+    intro n
+    have hirr : Irrational (u n) := hu_irr n
+    simpa using thomae_value_irrational hirr
+  have hcomp := hcont.tendsto.comp hu_tend
+  have hlim_zero :
+      Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (𝓝 (thomae c)) := by
+    convert hcomp using 1
+    · funext n
+      simp [Function.comp, hconst]
+  have hval : thomae c = (q.den : ℝ)⁻¹ := by
+    have h := thomae_value_rational q
+    simp [hq] at h
+    exact h
+  have hpos : 0 < thomae c := by
+    have hden_pos : 0 < (q.den : ℝ) := by
+      exact_mod_cast (Rat.den_pos q)
+    simpa [hval] using inv_pos.mpr hden_pos
+  have hzero :
+      (0 : ℝ) = thomae c :=
+    tendsto_nhds_unique (f := fun _ : ℕ => (0 : ℝ))
+      tendsto_const_nhds hlim_zero
+  have : thomae c = 0 := hzero.symm
+  exact hpos.ne' this
+
+/-- The Thomae function is continuous at every irrational point strictly between zero and one. -/
+lemma continuousAt_thomae_of_irrational {c : ℝ} (hc0 : 0 < c) (hc1 : c < 1)
+    (hc : Irrational c) : ContinuousAt thomae c := by
+  classical
+  have hpc : thomae c = 0 := thomae_value_irrational hc
+  refine Metric.continuousAt_iff.2 ?_
+  intro ε hε
+  obtain ⟨N, hN⟩ := exists_nat_one_div_lt hε
+  let K := N + 1
+  have hKpos_nat : 0 < K := Nat.succ_pos _
+  have hK_inv_lt : (1 / (K : ℝ)) < ε := by
+    simpa [K] using hN
+  have hF_fin :
+      {x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+        ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K}.Finite :=
+    finite_Icc_zero_one_rat_den_le K
+  have hc_not_mem : c ∉ {x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+      ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K} := by
+    intro hmem
+    rcases hmem with ⟨-, ⟨q, hq, -⟩⟩
+    have : ¬ ∃ q : ℚ, (q : ℝ) = c := by
+      simpa [Irrational] using hc
+    exact this ⟨q, by simpa using hq⟩
+  have hFclosed :
+      IsClosed {x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+        ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K} :=
+    hF_fin.isClosed
+  have hcompl_open :
+      IsOpen ({x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+        ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K}ᶜ) :=
+    hFclosed.isOpen_compl
+  have hc_mem :
+      c ∈ ({x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+        ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K}ᶜ) := by
+    simpa using hc_not_mem
+  obtain ⟨δ1, hδ1_pos, hδ1_subset⟩ :=
+    Metric.mem_nhds_iff.1 (hcompl_open.mem_nhds hc_mem)
+  let δ0 := min c (1 - c)
+  have hδ0_pos :
+      0 < δ0 :=
+    (lt_min_iff).2 ⟨hc0, sub_pos.2 hc1⟩
+  let δ := min δ0 δ1
+  have hδ_pos :
+      0 < δ :=
+    (lt_min_iff).2 ⟨hδ0_pos, hδ1_pos⟩
+  refine ⟨δ, hδ_pos, ?_⟩
+  intro x hx
+  have hxabs : |x - c| < δ := by
+    simpa [Real.dist_eq, abs_sub_comm] using hx
+  have hxδ0 :
+      |x - c| < δ0 :=
+    lt_of_lt_of_le hxabs (min_le_left _ _)
+  have hxδ1 :
+      |x - c| < δ1 :=
+    lt_of_lt_of_le hxabs (min_le_right _ _)
+  have hx_bounds := abs_lt.1 hxδ0
+  have hx_lower :
+      c - δ0 < x := by
+    have h := hx_bounds.1
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+      using add_lt_add_right h c
+  have hx_upper :
+      x < c + δ0 := by
+    have h := hx_bounds.2
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc]
+      using add_lt_add_right h c
+  have hδ0_le_c : δ0 ≤ c := min_le_left _ _
+  have hδ0_le_one : δ0 ≤ 1 - c := min_le_right _ _
+  have hx_pos : 0 < x := by
+    have hnonneg : 0 ≤ c - δ0 := sub_nonneg.mpr hδ0_le_c
+    exact lt_of_le_of_lt hnonneg hx_lower
+  have hx_lt_one : x < 1 := by
+    have hsum_le :
+        c + δ0 ≤ 1 := by
+      have := add_le_add_left hδ0_le_one c
+      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
+    exact lt_of_lt_of_le hx_upper hsum_le
+  have hxIcc :
+      x ∈ Set.Icc (0 : ℝ) 1 := ⟨hx_pos.le, hx_lt_one.le⟩
+  have hx_not_mem :
+      x ∉ {x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+        ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K} := by
+    have hx_ball :
+        x ∈ Metric.ball c δ1 := by
+      simpa [Real.dist_eq, abs_sub_comm] using hxδ1
+    have : x ∈
+        ({x : ℝ | x ∈ Set.Icc (0 : ℝ) 1 ∧
+            ∃ q : ℚ, (q : ℝ) = x ∧ q.den ≤ K}ᶜ) :=
+      hδ1_subset hx_ball
+    exact this
+  by_cases hx_rat : ∃ q : ℚ, (q : ℝ) = x
+  · rcases hx_rat with ⟨q, hqx⟩
+    have hden_gt : K < q.den := by
+      have hden_not_le :
+          ¬ q.den ≤ K := by
+        intro hle
+        have : x ∈
+            {x : ℝ |
+              x ∈ Set.Icc (0 : ℝ) 1 ∧
+                ∃ q' : ℚ, (q' : ℝ) = x ∧ q'.den ≤ K} := by
+          refine ⟨hxIcc, ?_⟩
+          exact ⟨q, hqx, hle⟩
+        exact hx_not_mem this
+      exact Nat.lt_of_not_ge hden_not_le
+    have hpop_val :
+        thomae x = (q.den : ℝ)⁻¹ := by
+      have h := thomae_value_rational q
+      simp [hqx] at h
+      exact h
+    have hden_pos : 0 < (q.den : ℝ) := by
+      exact_mod_cast (Rat.den_pos q)
+    have hKpos : 0 < (K : ℝ) :=
+      by exact_mod_cast hKpos_nat
+    have hden_gt' : (K : ℝ) < (q.den : ℝ) := by
+      exact_mod_cast hden_gt
+    have hrecip_lt :
+        (q.den : ℝ)⁻¹ < (K : ℝ)⁻¹ := by
+      have := (one_div_lt_one_div_of_lt hKpos) hden_gt'
+      simpa [one_div] using this
+    have hpop_lt :
+        thomae x < (1 / (K : ℝ)) := by
+      simpa [hpop_val] using hrecip_lt
+    have hnonneg :
+        0 ≤ thomae x := by
+      have hpos :
+          0 < thomae x := by
+        simpa [hpop_val] using inv_pos.mpr hden_pos
+      exact hpos.le
+    have hpop_abs :
+        |thomae x| = thomae x := by
+      simp [abs_of_nonneg hnonneg]
+    have hx_bound :
+        |thomae x| < ε := by
+      simpa [hpop_abs] using lt_trans hpop_lt hK_inv_lt
+    simpa [Real.dist_eq, hpc] using hx_bound
+  · have hx_irr : Irrational x := by
+      simpa [Irrational] using hx_rat
+    have hzero :
+        thomae x = 0 :=
+      thomae_value_irrational hx_irr
+    have hx_bound :
+        |thomae x| < ε := by
+      simpa [hzero] using hε
+    simpa [Real.dist_eq, hpc, hzero] using hx_bound
+
+end Real

@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
 
@@ -35,12 +34,15 @@ section
 
 variable (i : ι) [ProperSpace (Ei i)]
 
+-- `hg_proper i` supplies the properness instance required by the proximal API.
 local instance : IsProperExtendedRealFunction (g i) :=
   hg_proper i
 
+-- `hg_closed i` supplies the lower-semicontinuity fact required by the class-based API.
 local instance : Fact (LowerSemicontinuous (g i)) :=
   ⟨hg_closed i⟩
 
+-- `hg_convex i` supplies the convexity fact required by the class-based API.
 local instance : Fact (is_convex_function (g i)) :=
   ⟨hg_convex i⟩
 
@@ -79,7 +81,10 @@ lemma block_partial_prox_grad_point_eq_prox_singleton
         {T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i} := by
   let hscaled :=
     scaled_function_proper_closed_convex_of_pos
-      (g i) (hg_proper i) (hg_closed i) (hg_convex i) (1 / L)
+      (g i) (hg_proper i) (hg_closed i) (hg_convex i)
+      (⟨(1 : ℝ) / (L : ℝ), by
+        change 0 < (1 : ℝ) / (L : ℝ)
+        exact div_pos one_pos (PosReal.coe_pos L)⟩ : PosReal)
   -- The Chapter 11 prox point is defined by choosing the unique element of this singleton set.
   simpa [block_partial_prox_grad_point, hscaled] using
     (Classical.choose_spec <|
@@ -90,9 +95,11 @@ lemma block_partial_prox_grad_point_eq_prox_singleton
         hscaled.2.2
         (x i - (1 / L : ℝ) • block_gradient i x))
 
+namespace BlockProximalGradientAssumptions
+
 /-- Helper for Theorem 11.2: the translated Chapter 10 prox-gradient point agrees with the
 Chapter 11 one-block proximal-gradient point. -/
-lemma translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_point
+lemma translated_prox_point_eq_block_prox_point
     [IsProperExtendedRealFunction (g i)]
     [Fact (LowerSemicontinuous (g i))]
     [Fact (is_convex_function (g i))]
@@ -154,7 +161,7 @@ lemma translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_po
 
 /-- Helper for Theorem 11.2: the translated Chapter 10 gradient mapping is exactly the Chapter 11
 partial gradient mapping for the fixed block. -/
-lemma translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradient_mapping
+lemma translated_gradient_mapping_eq_block_mapping
     [IsProperExtendedRealFunction (g i)]
     [Fact (LowerSemicontinuous (g i))]
     [Fact (is_convex_function (g i))]
@@ -168,7 +175,7 @@ lemma translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradie
   simpa [block_partial_gradient_mapping_def] using
     congrArg
       (fun z : Ei i ↦ (L : ℝ) • (x i - z))
-      (translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_point
+      (translated_prox_point_eq_block_prox_point
         (hg_proper := hg_proper)
         (hg_closed := hg_closed)
         (hg_convex := hg_convex)
@@ -176,6 +183,8 @@ lemma translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradie
         L
         x
         hblock)
+
+end BlockProximalGradientAssumptions
 
 /-- Helper for Theorem 11.2: the Chapter 11 one-block prox point is the current block minus the
 scaled block partial gradient mapping residual. -/

@@ -330,4 +330,37 @@ theorem exists_subgradient_pairing_eq_directional_derivative_at_interior_point
         hconvex hx).1 with ⟨g, hg, hg_eq⟩
   exact ⟨g, hg, hg_eq⟩
 
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- At an interior finite-domain point of a convex function on a finite-dimensional real
+normed space, a subsingleton continuous-dual subdifferential contains a functional representing
+all directional derivatives. -/
+lemma exists_dualSubgradient_eq_directionalDerivative_apply_of_subsingleton
+    (f : E → EReal) (x : E) (hconvex : is_convex_function f)
+    (hx : x ∈ interior (finite_domain f)) (hunique : (∂ₛf(x)).Subsingleton) :
+    ∃ g ∈ ∂ₛf(x), ∀ d : E, directional_derivative f x d = (g d : EReal) := by
+  have hproper : IsProperExtendedRealFunction f :=
+    properExtendedRealFunctionOfConvexInteriorFiniteDomain (f := f) (x := x) hconvex hx
+  have hx_effective : x ∈ interior (effective_domain f) :=
+    interior_mono (fun _ hy ↦ hy.1) hx
+  rcases strongDualSubdifferential_nonempty_at_interior_point f hconvex hx_effective with
+    ⟨g, hg⟩
+  refine ⟨g, hg, ?_⟩
+  intro d
+  have hpair :
+      ∃ h ∈ ∂f(x), (h d : EReal) = directional_derivative f x d :=
+    @exists_subgradient_pairing_eq_directional_derivative_at_interior_point
+      E _ _ _ f hproper x d hconvex hx_effective
+  rcases hpair with ⟨h, hh, hhd⟩
+  have hh_strong : LinearMap.toContinuousLinearMap h ∈ ∂ₛf(x) := by
+    simpa using hh
+  have hh_eq : LinearMap.toContinuousLinearMap h = g := hunique hh_strong hg
+  -- The directional derivative is attained by an owner subgradient, which must be the unique
+  -- strong-dual witness after finite-dimensional transport.
+  calc
+    directional_derivative f x d = (h d : EReal) := hhd.symm
+    _ = (g d : EReal) := by simpa using congrArg (fun k : StrongDual ℝ E ↦ (k d : EReal)) hh_eq
+
 end

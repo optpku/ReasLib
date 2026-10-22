@@ -1,16 +1,21 @@
+import ReasLib.Analysis.Convex.Conjugate.Smooth
+import ReasLib.Analysis.Convex.StrongConvexity
+import ReasLib.Analysis.Convex.PartialInfimum
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
-import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_9
+import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_2
+import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.ConjugateFunctionStrongDual
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26
 import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.Topology.Instances.EReal.Lemmas
 
@@ -31,7 +36,6 @@ variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
 #check conjugate_function
 #check is_l_smooth_on
 #check conjugate_function_strongDual
-#check infimal_convolution_eq_dual_conjugate_of_sum_conjugates
 
 /- Proposition 5.17 is `source-facing` in the infimal-convolution smoothing calculus. The owner
 abstractions already present in the project are:
@@ -40,9 +44,9 @@ abstractions already present in the project are:
 - `conjugate_function` for the algebraic-dual Fenchel conjugate appearing in the exact formula;
 - `conjugate_function_strongDual` from the chapter support owner and `is_l_smooth_on` from
   Definition 5.1 for the normed-dual/smoothness bridge;
-- `infimal_convolution_eq_dual_conjugate_of_sum_conjugates` from Theorem 4.9 together with the
-  Chapter 5 conjugate-side smoothness theorem from Theorem 5.26 for the canonical everywhere-finite
-  owner surfaces used by the present proposition.
+- biconjugation from Theorem 4.2 and infimal-convolution conjugacy from Theorem 4.7 for the
+  exact identity, together with conjugate-side smoothness from
+  `ReasLib.Analysis.Convex.Conjugate.Smooth` for the smoothness consequence.
 
 The item splits naturally into two atomic clauses: the exact conjugacy identity for `f □ ω`, then
 the smoothness consequence under strong convexity of the conjugate kernel. The second clause is
@@ -104,7 +108,7 @@ private lemma lowerSemicontinuous_of_isConvex_realValued
   have hgReal_convex : ConvexOn ℝ Set.univ gReal := by
     simpa [gReal] using convexOn_toReal_of_isConvex_realValued g hg_convex hreal
   have hgReal_cont : Continuous gReal := by
-    simpa [gReal, continuousOn_univ] using hgReal_convex.continuousOn
+    simpa [gReal, continuousOn_univ] using ConvexOn.continuousOn isOpen_univ hgReal_convex
   have hg_eq : g = gReal.toEReal := by
     simpa [gReal] using erealFunction_eq_toEReal_toReal_of_realValued g hreal
   -- Transfer lower semicontinuity through the continuous real-valued model.
@@ -137,7 +141,7 @@ private lemma infimalConvolution_isConvex_ofConvexEReal
         (fun p ↦ hf_ne_bot p.2)
         (fun p ↦ hω_ne_bot (p.1 - p.2))
   simpa [infimal_convolution_apply] using
-    partialIInfOnSecondIsConvex
+    partial_iInf_is_convex_function
       (f := fun p : E × E ↦ f p.2 + ω (p.1 - p.2))
       hKernel
 
@@ -277,13 +281,6 @@ private lemma sumConjugatesStrongDual_strongConvexOn
   simpa [add_comm, add_left_comm, add_assoc] using
     strongConvexOn_toReal_of_is_strongly_convex_function hsum_strong
 
-local instance proposition517DualSeminormedAddCommGroup :
-    SeminormedAddCommGroup (StrongDual ℝ E) :=
-  ContinuousLinearMap.toSeminormedAddCommGroup
-
-local instance proposition517DualNormedSpace : NormedSpace ℝ (StrongDual ℝ E) :=
-  ContinuousLinearMap.toNormedSpace
-
 omit [FiniteDimensional ℝ E] in
 /-- Helper for Proposition 5.17: precomposing an `L`-smooth bidual function with the canonical
 isometric inclusion `E → E**` preserves the same smoothness constant. -/
@@ -294,69 +291,63 @@ private lemma isLSmoothOn_precomposeInclusionInDoubleDual
       (fun x : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E x))
       Set.univ
       L := by
-  -- Route correction: use the canonical double-dual linear isometry instead of the old manual
-  -- evaluation-map transport chain.
+  let A : E →L[ℝ] StrongDual ℝ (StrongDual ℝ E) :=
+    NormedSpace.inclusionInDoubleDual ℝ E
   rw [is_l_smooth_on_iff] at hΦ ⊢
   refine ⟨?_, ?_⟩
   · intro x hx
     -- Differentiability passes through the continuous linear precomposition.
-    exact
-      (hΦ.1 (NormedSpace.inclusionInDoubleDual ℝ E x) (by simp)).comp x (by fun_prop)
+    exact (hΦ.1 (A x) (by simp)).comp x
+      (ContinuousLinearMap.differentiableAt (𝕜 := ℝ) (E := E)
+        (F := StrongDual ℝ (StrongDual ℝ E)) A (x := x))
   · intro x hx y hy
-    have hx_comp :
-        fderiv ℝ
-            (fun z : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E z)) x =
-          (fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x)).comp
-            (NormedSpace.inclusionInDoubleDual ℝ E) := by
-      -- The chain rule computes the derivative of the linear-precomposed function explicitly.
-      simpa using
-        ((hΦ.1 (NormedSpace.inclusionInDoubleDual ℝ E x) (by simp)).hasFDerivAt.comp x
-          (by fun_prop :
-            HasFDerivAt
-              (fun z : E ↦ NormedSpace.inclusionInDoubleDual ℝ E z)
-              (NormedSpace.inclusionInDoubleDual ℝ E) x)).fderiv
-    have hy_comp :
-        fderiv ℝ
-            (fun z : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E z)) y =
-          (fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y)).comp
-            (NormedSpace.inclusionInDoubleDual ℝ E) := by
-      -- The same chain rule formula applies at `y`.
-      simpa using
-        ((hΦ.1 (NormedSpace.inclusionInDoubleDual ℝ E y) (by simp)).hasFDerivAt.comp y
-          (by fun_prop :
-            HasFDerivAt
-              (fun z : E ↦ NormedSpace.inclusionInDoubleDual ℝ E z)
-              (NormedSpace.inclusionInDoubleDual ℝ E) y)).fderiv
-    have hA_le : ‖NormedSpace.inclusionInDoubleDual ℝ E‖ ≤ 1 := by
-      exact NormedSpace.inclusionInDoubleDual_norm_le ℝ E
-    have hnorm_map :
-        ‖NormedSpace.inclusionInDoubleDual ℝ E x -
-            NormedSpace.inclusionInDoubleDual ℝ E y‖ = ‖x - y‖ := by
-      -- The inclusion into the double dual is an isometry.
-      simpa [map_sub] using
-        (NormedSpace.inclusionInDoubleDualLi (𝕜 := ℝ) (E := E)).norm_map (x - y)
+    let dx : StrongDual ℝ (StrongDual ℝ E) →L[ℝ] ℝ := fderiv ℝ Φ (A x)
+    let dy : StrongDual ℝ (StrongDual ℝ E) →L[ℝ] ℝ := fderiv ℝ Φ (A y)
+    let D : StrongDual ℝ (StrongDual ℝ E) →L[ℝ] ℝ :=
+      (ContinuousLinearMap.sub (R := ℝ) (R₂ := ℝ)
+        (M := StrongDual ℝ (StrongDual ℝ E)) (M₂ := ℝ)
+        (σ₁₂ := RingHom.id ℝ)).sub dx dy
+    have hx_comp : fderiv ℝ (fun z : E ↦ Φ (A z)) x = dx.comp A := by
+      -- The chain rule computes the derivative of the linear-precomposed function.
+      exact ((hΦ.1 (A x) (by simp)).hasFDerivAt.comp x
+        (ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := E)
+          (F := StrongDual ℝ (StrongDual ℝ E)) A (x := x))).fderiv
+    have hy_comp : fderiv ℝ (fun z : E ↦ Φ (A z)) y = dy.comp A := by
+      exact ((hΦ.1 (A y) (by simp)).hasFDerivAt.comp y
+        (ContinuousLinearMap.hasFDerivAt (𝕜 := ℝ) (E := E)
+          (F := StrongDual ℝ (StrongDual ℝ E)) A (x := y))).fderiv
+    have hA_le := NormedSpace.inclusionInDoubleDual_norm_le ℝ E
+    have hnorm_map :=
+      (NormedSpace.inclusionInDoubleDualLi (𝕜 := ℝ) (E := E)).norm_map (x - y)
+    have hbound := hΦ.2 (A x) (by simp) (A y) (by simp)
+    have hsub := ContinuousLinearMap.map_sub (R := ℝ) (R₂ := ℝ)
+      (M := E) (M₂ := StrongDual ℝ (StrongDual ℝ E)) A x y
+    change ContinuousLinearMap.opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+      (E := StrongDual ℝ E) (F := ℝ) (σ₁₂ := RingHom.id ℝ) (A (x - y)) = ‖x - y‖ at hnorm_map
+    rw [← hsub] at hbound
+    change ContinuousLinearMap.opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+      (E := StrongDual ℝ (StrongDual ℝ E)) (F := ℝ) (σ₁₂ := RingHom.id ℝ) D ≤
+        (L : ℝ) * ContinuousLinearMap.opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+          (E := StrongDual ℝ E) (F := ℝ) (σ₁₂ := RingHom.id ℝ) (A (x - y)) at hbound
+    rw [hnorm_map] at hbound
+    let dNorm : ℝ := ContinuousLinearMap.opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+      (E := StrongDual ℝ (StrongDual ℝ E)) (F := ℝ) (σ₁₂ := RingHom.id ℝ) D
+    let aNorm : ℝ := ContinuousLinearMap.opNorm (𝕜 := ℝ) (𝕜₂ := ℝ)
+      (E := E) (F := StrongDual ℝ (StrongDual ℝ E)) (σ₁₂ := RingHom.id ℝ) A
+    have hcomp :=
+      ContinuousLinearMap.opNorm_comp_le (𝕜 := ℝ) (𝕜₂ := ℝ) (𝕜₃ := ℝ)
+        (E := E) (F := StrongDual ℝ (StrongDual ℝ E)) (G := ℝ)
+        (σ₁₂ := RingHom.id ℝ) (σ₂₃ := RingHom.id ℝ) (σ₁₃ := RingHom.id ℝ) D A
+    have hnonneg := ContinuousLinearMap.opNorm_nonneg (𝕜 := ℝ) (𝕜₂ := ℝ)
+        (E := StrongDual ℝ (StrongDual ℝ E)) (F := ℝ) (σ₁₂ := RingHom.id ℝ) D
     calc
-      ‖fderiv ℝ (fun z : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E z)) x -
-          fderiv ℝ (fun z : E ↦ Φ (NormedSpace.inclusionInDoubleDual ℝ E z)) y‖ =
-          ‖((fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x) -
-              fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y)).comp
-                (NormedSpace.inclusionInDoubleDual ℝ E))‖ := by
+      ‖(fderiv ℝ (fun z : E ↦ Φ (A z)) x -
+          fderiv ℝ (fun z : E ↦ Φ (A z)) y : E →L[ℝ] ℝ)‖ = ‖D.comp A‖ := by
             rw [hx_comp, hy_comp]
             rfl
-      _ ≤ ‖fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x) -
-            fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y)‖ *
-            ‖NormedSpace.inclusionInDoubleDual ℝ E‖ :=
-          ContinuousLinearMap.opNorm_comp_le _ _
-      _ ≤ ‖fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x) -
-            fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y)‖ := by
-            nlinarith [norm_nonneg
-              (fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E x) -
-                fderiv ℝ Φ (NormedSpace.inclusionInDoubleDual ℝ E y))]
-      _ ≤ (L : ℝ) *
-            ‖NormedSpace.inclusionInDoubleDual ℝ E x -
-              NormedSpace.inclusionInDoubleDual ℝ E y‖ :=
-          hΦ.2 _ (by simp) _ (by simp)
-      _ = (L : ℝ) * ‖x - y‖ := by rw [hnorm_map]
+      _ ≤ dNorm * aNorm := hcomp
+      _ ≤ dNorm := mul_le_of_le_one_right hnonneg hA_le
+      _ ≤ (L : ℝ) * ‖x - y‖ := hbound
 
 /-- Identity clause for Proposition 5.17: if `f` and `ω` are proper closed convex
 extended-real-valued functions,
@@ -365,7 +356,7 @@ of the sum of the conjugates. This is the owner-level rendering of the textbook 
 `f □ ω = (f^* + ω^*)^*`, with the bidual conjugate transported back to `E` by the canonical
 equivalence `Module.evalEquiv ℝ E`. The explicit finiteness hypothesis keeps the proposition on the
 same source-faithful surface as the chapter's canonical owner theorem. -/
-theorem proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugates
+theorem infimal_convolution.eq_conjugate_sum
     (f ω : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
     (hω_proper : IsProperExtendedRealFunction ω) (hf_closed : LowerSemicontinuous f)
     (hω_closed : LowerSemicontinuous ω) (hf_convex : is_convex_function f)
@@ -407,7 +398,7 @@ theorem proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugate
 
 /-- Pointwise companion to Proposition 5.17 (1), spelling the bidual pullback as evaluation at
 `Module.Dual.eval ℝ E x`. -/
-theorem proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugates_apply
+theorem infimal_convolution.eq_conjugate_sum_apply
     (f ω : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
     (hω_proper : IsProperExtendedRealFunction ω) (hf_closed : LowerSemicontinuous f)
     (hω_closed : LowerSemicontinuous ω) (hf_convex : is_convex_function f)
@@ -418,7 +409,7 @@ theorem proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugate
         (conjugate_function f + conjugate_function ω)
         (Module.Dual.eval ℝ E x) := by
   simpa using congrArg (fun h : E → EReal ↦ h x)
-    (proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugates
+    (infimal_convolution.eq_conjugate_sum
       f ω hf_proper hω_proper hf_closed hω_closed hf_convex hω_convex h_infimal_real)
 
 /-- Helper for Proposition 5.17: evaluating the conjugate of the continuous-dual conjugate sum on
@@ -473,7 +464,7 @@ private lemma conjugateSumStrongDual_eval_toReal_eq_infimalConvolution_toReal
   symm
   simpa using
     congrArg EReal.toReal
-      (proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugates_apply
+      (infimal_convolution.eq_conjugate_sum_apply
         f ω hf_proper hω_proper hf_closed hω_closed hf_convex hω_convex h_infimal_real x)
 
 /-- Proposition 5.17: if `f` and `ω` are proper closed convex extended-real-valued functions
@@ -533,7 +524,7 @@ theorem infimal_convolution_toReal_is_l_smooth_of_conjugate_strongConvex
         (Real.toNNReal (1 / (1 / (L : ℝ)))) := by
     -- This is exactly Theorem 5.26 applied to the conjugate sum `g`.
     simpa [g] using
-      is_l_smooth_on_toReal_conjugate_function_strongDual_of_proper_closed_strongConvexOn
+      conjugate_function_strongDual.isLSmoothOn_of_strongConvexOn
         (σ := 1 / (L : ℝ)) hσ_pos g hg_proper hg_closed hg_strong
   have hsmooth_primal :
       is_l_smooth_on

@@ -22,9 +22,9 @@
       "method": "original_type_proof"
     },
     {
-      "source_name": "mem_Λ_iff",
+      "source_name": "mem_\u039b_iff",
       "certificate": "recovered_3",
-      "public_reference": "_root_.mem_Λ_iff",
+      "public_reference": "_root_.mem_\u039b_iff",
       "method": "original_type_proof"
     },
     {
@@ -57,7 +57,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "fe9b2506601612678ff1eb142e48924b49cda8d3d25d4bd398f2f1280b61861d",
-  "source_target_sha256": "a80cf05a3e2a8768f18b8ad98a8e76339e543fc2a317cb3d4fe0ed9c84be2699"
+  "certificate_sha256": "ec5940bddf8df2949f0a76ec5b16a6a5bd57a4cfd2a08093306af247f338fd36",
+  "source_target_sha256": "79703d6e7f07bcd03286e0ee43b63c336cd90b41bc38f1cd62527e372929781c"
 }

@@ -437,6 +437,10 @@ lemma dualBasedDualStep_iff_memDualPrimalYStepZeroShift
   rw [mem_dual_based_proximal_gradient_dual_step_iff]
   -- Identify the smooth gradient term with the pushed-forward conjugate gradient `A xTilde`.
   rw [gradientConjugatePullback_eq (f := f) (g := g) (A := A) h_problem v]
+  have hscale :
+      (((1 / L : PosReal) : EReal)) = (((1 / (L : ℝ) : ℝ) : EReal)) := by
+    simp [PosReal.coe_div]
+  simp only [← hscale]
   -- Transport the proximal set of `z ↦ (g∗) (-z)` through negation.
   rw [proxNegatedConjugate_eq_negImageScaledConjugateProx
     (g := g) h_problem.g_proper h_problem.g_convex L]

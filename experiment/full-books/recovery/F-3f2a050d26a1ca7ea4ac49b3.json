@@ -12,7 +12,7 @@
     {
       "source_name": "differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton",
       "certificate": "recovered_1",
-      "public_reference": "_root_.differentiableAt_and_eq_gradient_of_singleton_subdifferential",
+      "public_reference": "_root_.Euclidean.differentiableAt_and_eq_gradient_of_singleton",
       "method": "original_type_proof"
     },
     {
@@ -35,6 +35,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5205ddcee5cddf256d1d191f8b4c3a9aa70b449425e7cdb1b53e04bf9c99f635",
-  "source_target_sha256": "c7ba4ded391f7a2ffaacb1d1166db4c16f881224bbc2668b8a81e2390f665342"
+  "certificate_sha256": "47b64c7e0cc3ffb2298d9dec7f2de3f5ec06646e8301f81818add12b25c6917e",
+  "source_target_sha256": "d565ecdb77bc96006940f10cb53efe0505cb093659b44633e16871a109a37551"
 }

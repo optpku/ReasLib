@@ -78,11 +78,10 @@ theorem proximal_gradient_step_eq_stepsize_form
     proximal_gradient_step f.toEReal g xk t⁻¹ =
       prox[(((t : ℝ) : EReal) • g)] (xk - (t : ℝ) • ∇ f xk) := by
   rw [proximal_gradient_step]
-  rw [show (((1 / t⁻¹ : PosReal) : EReal)) = (((t : ℝ) : EReal)) by
-    simp [PosReal.coe_inv]]
-  rw [show (1 / (t⁻¹ : PosReal) : ℝ) = (t : ℝ) by
-    simp [PosReal.coe_inv]]
-  rfl
+  have hrecip : (1 / ((t⁻¹ : PosReal) : ℝ) : ℝ) = (t : ℝ) := by
+    simp [PosReal.coe_inv]
+  rw [hrecip]
+  simp [Function.toEReal]
 
 /-- A Definition 10.8 trajectory satisfies, at each iteration `k`, the primitive textbook data:
 `f` is differentiable at `x^k` and `x^(k+1)` belongs to the stepsize proximal update set. -/

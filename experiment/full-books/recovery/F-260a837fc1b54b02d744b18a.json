@@ -24,19 +24,19 @@
     {
       "source_name": "halvingCount_succ",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.halvingCount_succ\")",
+      "public_reference": "_root_.halvingCount_succ",
       "method": "original_type_proof"
     },
     {
       "source_name": "strictHalfRatioCount_succ",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.strictHalfRatioCount_succ\")",
+      "public_reference": "_root_.strictHalfRatioCount_succ",
       "method": "original_type_proof"
     },
     {
       "source_name": "halvingCount_add_strictHalfRatioCount_eq",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.halvingCount_add_strictHalfRatioCount_eq\")",
+      "public_reference": "_root_.halvingCount_add_strictHalfRatioCount_eq",
       "method": "original_type_proof"
     },
     {
@@ -60,25 +60,25 @@
     {
       "source_name": "half_count_dichotomy_of_partition",
       "certificate": "recovered_9",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.half_count_dichotomy_of_partition\")",
+      "public_reference": "_root_.half_count_dichotomy_of_partition",
       "method": "original_type_proof"
     },
     {
       "source_name": "geometric_branch_le_target_of_halving_count",
       "certificate": "recovered_10",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.geometric_branch_le_target_of_halving_count\")",
+      "public_reference": "_root_.geometric_branch_le_target_of_halving_count",
       "method": "original_type_proof"
     },
     {
       "source_name": "sublinear_branch_le_target_of_strict_half_ratio_count",
       "certificate": "recovered_11",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.QuadraticStepRecurrence.0.QuadraticStepRecurrence.sublinear_branch_le_target_of_strict_half_ratio_count\")",
+      "public_reference": "_root_.sublinear_branch_le_target_of_strict_half_ratio_count",
       "method": "original_type_proof"
     },
     {
       "source_name": "geometric_term_le_epsilon_of_log_bound",
       "certificate": "recovered_12",
-      "public_reference": "_root_.geometric_term_le_epsilon_of_log_bound",
+      "public_reference": "_root_.Real.geometric_term_le_epsilon_of_log_bound",
       "method": "original_type_proof"
     },
     {
@@ -90,7 +90,7 @@
     {
       "source_name": "nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence",
       "certificate": "recovered_14",
-      "public_reference": "_root_.nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence",
+      "public_reference": "_root_.QuadraticStepRecurrence.le_epsilon_of_iteration_bound",
       "method": "original_type_proof"
     }
   ],
@@ -105,7 +105,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5039474e552fee5b988a279117b45f67f31881aa1ab5fa86aeeaaa3ce67d82f3",
-  "source_target_sha256": "e0c9c1fa62208afef351fd8e744140a6fd8773df2be16eb382bca49875a17df5"
+  "certificate_sha256": "dfa13dcf22e62073401484869afaa6d44a3297c82a666304399030524f5e5d22",
+  "source_target_sha256": "639d5dae3735f36dad5a06f2101f7e9ff88be08d2ad2630c4f6b46120d63bd12"
 }

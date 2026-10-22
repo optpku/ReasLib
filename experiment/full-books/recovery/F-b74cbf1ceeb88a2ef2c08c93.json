@@ -63,7 +63,9 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_10",
+      "owner": "Set.instStronglyConvexWithUniv",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     },
     {
       "source_name": "Set.StronglyConvex",
@@ -83,7 +85,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1cd92d28718123ac31212ba42951c6246ea8928b46b466482d09855b58aa7bd3",
-  "source_target_sha256": "04db8195c14649d599a2d09cf80dfc75693a6e1221ce0c8dc89973750a13a681"
+  "certificate_sha256": "9fa8c7f1bf7efd8b3b567a847645fd798b858b86720634ea238db180e6ac8583",
+  "source_target_sha256": "468daae179387a83eea284aed067da5e1cee4881ea44e03808f6c9765c936872"
 }

@@ -3,6 +3,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_10
+import ReasLib.Analysis.Convex.Conjugate.FenchelYoung
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -39,30 +40,15 @@ there to identify `f**` with `f`. -/
 #check IsMaxOn
 #check IsMinOn
 
-/-- Helper for Theorem 4.12: `y ∈ ∂ f(x)` is equivalent to `y` maximizing
+/- Helper for Theorem 4.12: `y ∈ ∂ f(x)` is equivalent to `y` maximizing
 `y' ↦ y' x - f*(y')` on the whole dual space. -/
-lemma mem_subdifferential_iff_isMaxOn_affine_minus_conjugate
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
-    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
-    (x : E) (y : Module.Dual ℝ E) :
-    y ∈ ∂ f(x) ↔
-      IsMaxOn (fun y' : Module.Dual ℝ E ↦ (y' x : EReal) - conjugate_function f y')
-        Set.univ y := by
-  have hyx_ne_top : (y x : EReal) ≠ ⊤ := EReal.coe_ne_top (y x)
-  have hconj_ne_bot : conjugate_function f y ≠ ⊥ :=
-    conjugateFunctionNeBot_ofProper f hf_proper y
-  have hpair :
-      y ∈ ∂ f(x) ↔ (y x : EReal) = f x + conjugate_function f y :=
-    (pairing_eq_add_conjugate_iff_mem_subdifferential_of_proper f hf_proper x y).symm
-  have hsub :
-      (y x : EReal) = f x + conjugate_function f y ↔
-        f x = (y x : EReal) - conjugate_function f y :=
-    eq_add_iff_left_eq_sub_of_ne_bot (hf_proper.ne_bot x) hconj_ne_bot hyx_ne_top
-  -- Chain the Fenchel--Young membership criterion with the dual argmax characterization.
-  exact hpair.trans <|
-    hsub.trans <|
-      (self_eq_pairing_sub_conjugate_iff_isMaxOn_dual_of_proper_closed_convex
-        f hf_proper hf_closed hf_convex x y)
+#check (mem_subdifferential_iff_isMaxOn_affine_minus_conjugate :
+    ∀ (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+      (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
+      (x : E) (y : Module.Dual ℝ E),
+      y ∈ ∂ f(x) ↔
+        IsMaxOn (fun y' : Module.Dual ℝ E ↦ (y' x : EReal) - conjugate_function f y')
+          Set.univ y)
 
 /-- Helper for Theorem 4.12: on `Set.univ`, maximizing the negation of an objective is equivalent
 to minimizing the original objective. -/

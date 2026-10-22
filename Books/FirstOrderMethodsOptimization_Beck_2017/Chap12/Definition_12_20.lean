@@ -231,9 +231,11 @@ theorem adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum
           rw [Fintype.sum_sum_type]
           simp [alternating_edge_index]
 
+namespace TotalVariation
+
 /-- Helper for Definition 12.20: the total-variation seminorm is the sum of the even-start and
 odd-start edge absolute-value blocks. -/
-theorem total_variation_eq_even_odd_edge_abs_sum
+theorem eq_even_odd_edge_abs_sum
     (x : En) :
     one_dimensional_total_variation x =
       (∑ i : Fin ((n + 1) / 2),
@@ -241,8 +243,12 @@ theorem total_variation_eq_even_odd_edge_abs_sum
       (∑ i : Fin (n / 2),
         |D[n + 1] x (one_dimensional_total_variation_split_odd_edge i)|) := by
   -- Expand the `ℓ¹` norm of the first-difference vector and apply the parity split.
-  rw [one_dimensional_total_variation, EuclideanSpace.l1Norm_eq_sum_abs]
+  change EuclideanSpace.l1Norm
+    (one_dimensional_total_variation_difference_operator (n + 1) x) = _
+  rw [EuclideanSpace.l1Norm_eq_sum_abs]
   exact adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum x
+
+end TotalVariation
 
 /-- The full one-dimensional total-variation penalty splits into the sum of the even-edge and
 odd-edge penalties. -/
@@ -256,7 +262,7 @@ theorem one_dimensional_total_variation_penalty_eq_split_penalties
     one_dimensional_total_variation_split_odd_edge_penalty_apply, ← EReal.coe_add]
   -- Collapse the total-variation term to the same pair of edge blocks before distributing `λ`.
   congr 1
-  rw [total_variation_eq_even_odd_edge_abs_sum]
+  rw [TotalVariation.eq_even_odd_edge_abs_sum]
   rw [mul_add]
 
 /-- Definition 12.20 [Splitting of the one-dimensional total variation denoising objective]:
@@ -276,6 +282,8 @@ theorem one_dimensional_total_variation_denoising_fits_dual_block_model
     one_dimensional_total_variation_split_penalties_apply]
   rfl
 
+namespace TotalVariation
+
 /-- Pointwise form of Definition 12.20: evaluating the one-dimensional total-variation denoising
 objective gives the quadratic fidelity term plus the even-edge and odd-edge split penalties. -/
 theorem denoising_objective_apply_eq_split_penalties
@@ -287,5 +295,7 @@ theorem denoising_objective_apply_eq_split_penalties
   rw [one_dimensional_total_variation_denoising_fits_dual_block_model,
     composite_model_objective_apply, one_dimensional_total_variation_split_penalties_apply]
   simp [add_assoc]
+
+end TotalVariation
 
 end

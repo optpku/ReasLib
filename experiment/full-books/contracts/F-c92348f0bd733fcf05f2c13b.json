@@ -1,0 +1,279 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+  "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+  "units": [
+    {
+      "item_key": "C-df6f6e09d353dbd37d965ecf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": null,
+      "kind": "instance",
+      "line": 38,
+      "original_header": "local instance : IsProperExtendedRealFunction (g i)",
+      "natural_language_context": "",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fd5a256351214cb9f7e82745",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": null,
+      "kind": "instance",
+      "line": 41,
+      "original_header": "local instance : Fact (LowerSemicontinuous (g i))",
+      "natural_language_context": "",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e261ff660c5f46f0f093fef4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": null,
+      "kind": "instance",
+      "line": 44,
+      "original_header": "local instance : Fact (is_convex_function (g i))",
+      "natural_language_context": "",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7d5cb7be79d5c84ac7a92420",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "translated_block_coordinate_slice_hasGradientAt",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma translated_block_coordinate_slice_hasGradientAt\n    (x : BlockSpace)\n    (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :\n    HasGradientAt\n      (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i))\n      (block_gradient i x)\n      (x i)",
+      "natural_language_context": "Helper for Theorem 11.2: translating the block slice from the displacement variable `d`\nto the coordinate variable `y = x_i + d` moves the gradient statement from `0` to `x_i`\nwithout changing the block gradient.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0bdc141e9c2ba81ccd10681c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_prox_grad_point_eq_prox_singleton",
+      "kind": "lemma",
+      "line": 75,
+      "original_header": "lemma block_partial_prox_grad_point_eq_prox_singleton\n    (L : PosReal) (x : BlockSpace) :\n    prox[((((1 / L : PosReal) : EReal) • g i))]\n      (x i - (1 / L : ℝ) • block_gradient i x) =\n        {T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i}",
+      "natural_language_context": "Helper for Theorem 11.2: the Chapter 11 one-block prox point is the unique proximal point of\n`(1 / L) g_i` at the forward block-gradient point.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8165be2b44483191016c943e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_point",
+      "kind": "lemma",
+      "line": 95,
+      "original_header": "lemma translated_block_coordinate_slice_prox_point_eq_block_partial_prox_grad_point\n    [IsProperExtendedRealFunction (g i)]\n    [Fact (LowerSemicontinuous (g i))]\n    [Fact (is_convex_function (g i))]\n    (L : PosReal) (x : BlockSpace)\n    (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :\n    T[L; (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i)), g i] (x i) =\n      T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i",
+      "natural_language_context": "Helper for Theorem 11.2: the translated Chapter 10 prox-gradient point agrees with the\nChapter 11 one-block proximal-gradient point.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ca00fd6e12af872606e8118c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradient_mapping",
+      "kind": "lemma",
+      "line": 157,
+      "original_header": "lemma translated_block_coordinate_slice_gradient_mapping_eq_block_partial_gradient_mapping\n    [IsProperExtendedRealFunction (g i)]\n    [Fact (LowerSemicontinuous (g i))]\n    [Fact (is_convex_function (g i))]\n    (L : PosReal) (x : BlockSpace)\n    (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :\n    G[L; (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i)), g i] (x i) =\n      G[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i",
+      "natural_language_context": "Helper for Theorem 11.2: the translated Chapter 10 gradient mapping is exactly the Chapter 11\npartial gradient mapping for the fixed block.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23ad04d0b4d8c5b0df83116c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_prox_grad_point_eq_sub_gradient_mapping",
+      "kind": "lemma",
+      "line": 182,
+      "original_header": "lemma block_partial_prox_grad_point_eq_sub_gradient_mapping\n    (L : PosReal) (x : BlockSpace) :\n    T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i =\n      x i - (1 / (L : ℝ)) • G[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i",
+      "natural_language_context": "Helper for Theorem 11.2: the Chapter 11 one-block prox point is the current block minus the\nscaled block partial gradient mapping residual.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cd8acb21805f9b8572b865cc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_gradient_mapping_support_ineq_real",
+      "kind": "lemma",
+      "line": 204,
+      "original_header": "lemma block_partial_gradient_mapping_support_ineq_real\n    (L : PosReal) (x : BlockSpace) :\n    T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i ∈ effective_domain (g i) ∧\n      ∀ y ∈ effective_domain (g i),\n        inner ℝ\n            (G[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i - block_gradient i x)\n            (y - T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i) ≤\n          (g i y).toReal -\n            (g i (T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i)).toReal",
+      "natural_language_context": "Helper for Theorem 11.2: the singleton proximal characterization of the one-block update\nyields the real-valued affine support inequality for the residual\n`G_L^i(x) - block_gradient i x`.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-26fb04413603afeab843993a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_gradient_mapping_quadratic_bound",
+      "kind": "lemma",
+      "line": 379,
+      "original_header": "lemma block_partial_gradient_mapping_quadratic_bound\n    (L₁ L₂ : PosReal) (x : BlockSpace) :\n    (1 / (L₁ : ℝ)) *\n          ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ^ (2 : ℕ) +\n        (1 / (L₂ : ℝ)) *\n          ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ^ (2 : ℕ) ≤\n      ((1 / (L₁ : ℝ)) + (1 / (L₂ : ℝ))) *\n        ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ *\n        ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖",
+      "natural_language_context": "Helper for Theorem 11.2: the two one-block support inequalities imply the quadratic norm\nbound for the Chapter 11 block partial gradient mappings.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b986482a3c0acd62ed2fa278",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_gradient_mapping_norm_ratio_bounds",
+      "kind": "lemma",
+      "line": 494,
+      "original_header": "lemma block_partial_gradient_mapping_norm_ratio_bounds\n    {L₁ L₂ : PosReal}\n    (hL : L₂ ≤ L₁)\n    (x : BlockSpace) :\n    ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ≤\n        ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ∧\n      ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₁ : ℝ) ≤\n        ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₂ : ℝ)",
+      "natural_language_context": "Helper for Theorem 11.2: the quadratic bound forces both monotonicity of\n`‖G_L^i(x)‖` and antitonicity of `‖G_L^i(x)‖ / L` in the block stepsize.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7f0618ed108f09332b32d895",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_gradient_mapping_norm_monotone",
+      "kind": "theorem",
+      "line": 578,
+      "original_header": "theorem block_partial_gradient_mapping_norm_monotone\n    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : BlockSpace)\n    (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :\n    ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ≤\n      ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖",
+      "natural_language_context": "Theorem 11.2 (1): for a fixed block index `i`, the norm of the partial gradient mapping\n`G_L^i(x)` is monotone nondecreasing in the positive parameter `L`. Thus if `L₁ ≥ L₂ > 0`, then\n`‖G^i_{L₂}(x)‖ ≤ ‖G^i_{L₁}(x)‖`.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4eb5c78a732f0cdb4c5d0c5e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_partial_gradient_mapping_norm_div_stepsize_antitone",
+      "kind": "theorem",
+      "line": 600,
+      "original_header": "theorem block_partial_gradient_mapping_norm_div_stepsize_antitone\n    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : BlockSpace)\n    (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :\n    ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₁ : ℝ) ≤\n      ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₂ : ℝ)",
+      "natural_language_context": "Theorem 11.2 (2): for a fixed block index `i`, the normalized norm of the partial gradient\nmapping `G_L^i(x)` is monotone nonincreasing in `L`. Thus if `L₁ ≥ L₂ > 0`, then\n`‖G^i_{L₁}(x)‖ / L₁ ≤ ‖G^i_{L₂}(x)‖ / L₂`.",
+      "source_sha256": "25a3387528c2f6e00cb394062a64e2e18cc24066f513ff261ba65df70d55232d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

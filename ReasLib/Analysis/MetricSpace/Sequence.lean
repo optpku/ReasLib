@@ -8,8 +8,17 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.Cauchy
 public import Mathlib.Tactic.Positivity
+public import ReasLib.Algebra.Order.Ring.Abs
 
 @[expose] public section
+
+/-- The real sequence of powers of minus one is not Cauchy. -/
+theorem Real.not_cauchySeq_neg_one_pow : ¬ CauchySeq (fun n : ℕ => (-1 : ℝ) ^ n) := by
+  intro h
+  obtain ⟨N, hN⟩ := Metric.cauchySeq_iff.mp h 1 (by norm_num)
+  have hdist := hN N le_rfl (N + 1) (Nat.le_succ N)
+  rw [Real.dist_eq, abs_neg_one_pow_sub_pow_succ] at hdist
+  exact (by norm_num : ¬ (2 : ℝ) < 1) hdist
 
 /-- A real sequence converges from a starting index when every positive error bounds all sufficiently late absolute differences. -/
 def RealSeqConvergesFrom (x : Nat -> Real) (m : Nat) (x0 : Real) : Prop :=

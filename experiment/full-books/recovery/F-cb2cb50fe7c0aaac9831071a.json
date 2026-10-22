@@ -1,0 +1,52 @@
+{
+  "item_key": "F-cb2cb50fe7c0aaac9831071a",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_25.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isConvexFunction_of_isStronglyConvex",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.isConvexFunction_of_isStronglyConvex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexSubgradientLowerBound",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.strongConvexSubgradientLowerBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedRealSublevelSets_of_stronglyConvexSubgradient",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.boundedRealSublevelSets_of_stronglyConvexSubgradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsUnique_isMinOn_univ_of_closed_strongly_convex",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.existsUnique_isMinOn_univ_of_closed_strongly_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lower_quadratic_bound_of_isMinOn_of_strongly_convex",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.lower_quadratic_bound_of_isMinOn_of_strongly_convex",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "404f6f757b49c77013be52ea47b55363c9a1afef6ceb08540f973daa736d60ed",
+  "source_target_sha256": "b536c50584a81003bee3a2924a0ee2175dee049ea99b8a5319d6257c3063a696"
+}

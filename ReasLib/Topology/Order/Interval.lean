@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Order.ProjIcc
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -214,3 +215,37 @@ theorem Real.locallyInvertibleNear_iff (f : ℝ → ℝ) (x0 : ℝ) :
         a < x0 ∧ x0 < b ∧ c < f x0 ∧ f x0 < d ∧
         Set.BijOn f (Set.Ioo a b) (Set.Ioo c d) := by
   rfl
+
+/-- The inclusion of a nonempty open interval into its closed interval is dense inducing
+in a densely ordered linear order with its order topology. -/
+theorem isDenseInducing_inclusion_Ioo_Icc {α : Type*} [TopologicalSpace α]
+    [LinearOrder α] [OrderTopology α] [DenselyOrdered α] {a b : α} (h : a < b) :
+    IsDenseInducing
+      (Set.inclusion (Set.Ioo_subset_Icc_self : Set.Ioo a b ⊆ Set.Icc a b)) := by
+  classical
+  set i :=
+    Set.inclusion (Set.Ioo_subset_Icc_self : Set.Ioo a b ⊆ Set.Icc a b)
+  have hi_comp :
+      Topology.IsInducing
+        ((fun x : Set.Icc a b => (x : α)) ∘ i) := by
+    simpa [i, Set.val_comp_inclusion] using
+      (Topology.IsInducing.subtypeVal :
+          Topology.IsInducing (Subtype.val : Set.Ioo a b → α))
+  have hi_ind :
+      Topology.IsInducing i :=
+    (Topology.IsInducing.of_comp_iff
+        (f := i)
+        (g := fun x : Set.Icc a b => (x : α))
+        (Topology.IsInducing.subtypeVal :
+            Topology.IsInducing (Subtype.val : Set.Icc a b → α))).1 hi_comp
+  have hclosureIoo : closure (Set.Ioo a b) = Set.Icc a b :=
+    closure_Ioo h.ne
+  have hclosure :
+      Set.Icc a b ⊆ closure (Set.Ioo a b) := by
+    intro x hx
+    simpa [hclosureIoo] using hx
+  have hdense :
+      DenseRange i :=
+    (denseRange_inclusion_iff
+        (Set.Ioo_subset_Icc_self : Set.Ioo a b ⊆ Set.Icc a b)).2 hclosure
+  exact ⟨hi_ind, hdense⟩

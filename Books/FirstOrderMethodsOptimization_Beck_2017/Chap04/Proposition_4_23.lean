@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Continuous
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_8
@@ -44,7 +45,7 @@ lemma toERealLowerSemicontinuousOfConvexOnUniv
     LowerSemicontinuous h₂.toEReal := by
   -- Finite-dimensional convex functions are continuous on the whole space.
   have hh₂_continuous : Continuous h₂ := by
-    simpa [continuousOn_univ] using hh₂_convex.continuousOn
+    simpa [continuousOn_univ] using ConvexOn.continuousOn isOpen_univ hh₂_convex
   -- The canonical `EReal` lift preserves lower semicontinuity.
   simpa [Function.toEReal] using
     Function.toEReal_lowerSemicontinuous_of_continuous hh₂_continuous

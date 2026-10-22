@@ -30,7 +30,7 @@
     {
       "source_name": "continuousOnToRealEffectiveDomainCore",
       "certificate": "recovered_4",
-      "public_reference": "_root_.continuousOnToRealEffectiveDomainCore",
+      "public_reference": "_root_.continuousOn_toReal_effective_domain",
       "method": "original_type_proof"
     },
     {
@@ -42,13 +42,13 @@
     {
       "source_name": "continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate",
       "certificate": "recovered_6",
-      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate",
+      "public_reference": "_root_.continuousOn_toReal_effective_domain",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper",
       "certificate": "recovered_7",
-      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper",
+      "public_reference": "_root_.continuousOn_toReal_effective_domain_of_proper",
       "method": "original_type_proof"
     }
   ],
@@ -65,6 +65,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "e4ed6d77af19d851209d881603c81b0210b4616615dac7a0d02627c6f4a21163",
+  "certificate_sha256": "e5bb250e5d08e4c1e34b7bcfae5e069e95a4d9a5eaf17d677263a274993c0749",
   "source_target_sha256": "ba167937c0dad4f05053d71dca898bd7be450eed82f74ea417e87c40439da44e"
 }

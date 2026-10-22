@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Analysis.Calculus.Gradient.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Comp
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
 public import Mathlib.Analysis.Normed.Group.Uniform
 
 @[expose] public section
@@ -25,6 +27,40 @@ theorem is_l_smooth_on_iff {f : E → ℝ} {D : Set E} {L : NNReal} :
       (∀ x ∈ D, DifferentiableAt ℝ f x) ∧
         ∀ x ∈ D, ∀ y ∈ D, ‖fderiv ℝ f x - fderiv ℝ f y‖ ≤ (L : ℝ) * ‖x - y‖ := by
   rw [is_l_smooth_on, lipschitzOnWith_iff_norm_sub_le]
+
+/-- Precomposition with a real linear isometry preserves global `L`-smoothness. -/
+theorem is_l_smooth_on.comp_linearIsometry
+    {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    (A : E →ₗᵢ[ℝ] F) (f : F → ℝ) (L : NNReal)
+    (hf : is_l_smooth_on f Set.univ L) :
+    is_l_smooth_on (fun x ↦ f (A x)) Set.univ L := by
+  rw [is_l_smooth_on_iff] at hf ⊢
+  have hderiv (x : E) :
+      fderiv ℝ (fun z ↦ f (A z)) x =
+        (fderiv ℝ f (A x)).comp A.toContinuousLinearMap :=
+    ((hf.1 (A x) (Set.mem_univ _)).hasFDerivAt.comp x
+      A.toContinuousLinearMap.hasFDerivAt).fderiv
+  refine ⟨fun x _ ↦ (hf.1 (A x) (Set.mem_univ _)).comp x
+    A.toContinuousLinearMap.differentiableAt, ?_⟩
+  intro x _ y _
+  rw [hderiv x, hderiv y]
+  have hsub :
+      (fderiv ℝ f (A x)).comp A.toContinuousLinearMap -
+          (fderiv ℝ f (A y)).comp A.toContinuousLinearMap =
+        (fderiv ℝ f (A x) - fderiv ℝ f (A y)).comp A.toContinuousLinearMap := by
+    ext z
+    rfl
+  rw [hsub]
+  calc
+    ‖(fderiv ℝ f (A x) - fderiv ℝ f (A y)).comp A.toContinuousLinearMap‖
+        ≤ ‖fderiv ℝ f (A x) - fderiv ℝ f (A y)‖ := by
+          refine ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg _) ?_
+          intro z
+          simpa only [ContinuousLinearMap.comp_apply, LinearIsometry.coe_toContinuousLinearMap,
+            A.norm_map] using (fderiv ℝ f (A x) - fderiv ℝ f (A y)).le_opNorm (A z)
+    _ ≤ (L : ℝ) * ‖A x - A y‖ :=
+      hf.2 (A x) (Set.mem_univ _) (A y) (Set.mem_univ _)
+    _ = (L : ℝ) * ‖x - y‖ := by rw [← map_sub, A.norm_map]
 
 end
 

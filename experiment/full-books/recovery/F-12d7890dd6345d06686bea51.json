@@ -29,7 +29,14 @@
     }
   ],
   "axioms": [],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "dc39191bf55fec7537eb718fe8ad55825aa53691626b2d34800398b158cb86c8",
-  "source_target_sha256": "292c88f8ea59ebaef04b2ab8fe91b5e228879f3dd26620eed9b5c480618e6e21"
+  "certificate_sha256": "388e1d568e568a4692f1583b50d8f4e16aa843e18609d8676d48195734a6e020",
+  "source_target_sha256": "41728948a1c775ba479aeec8a809f8ddb9dd23032161cf2a58ab3a75d153ba39"
 }

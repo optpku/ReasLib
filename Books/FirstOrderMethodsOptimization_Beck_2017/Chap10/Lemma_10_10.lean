@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1
@@ -56,7 +55,10 @@ theorem gradient_mapping_lipschitz
     let hg_closed : LowerSemicontinuous g := Fact.out
     let hg_convex : is_convex_function g := Fact.out
     let hg_scaled :=
-      scaled_function_proper_closed_convex_of_pos g inferInstance hg_closed hg_convex (1 / L)
+      scaled_function_proper_closed_convex_of_pos g inferInstance hg_closed hg_convex
+        ⟨1 / (L : ℝ), by
+          change (0 : ℝ) < 1 / (L : ℝ)
+          exact one_div_pos.mpr L.2⟩
     -- Apply the Chapter 6 nonexpansiveness theorem to the two singleton proximal points.
     simpa using
       (@prox_eq_singleton_nonexpansive E _ _

@@ -948,7 +948,7 @@ noncomputable instance recovered_59 (X : Type u) [MetricSpace X] :
 
 example : @recovered_59 = (by first | exact @_root_.completionViaFormalLimitsMetricSpace | (apply _root_.completionViaFormalLimitsMetricSpace <;> assumption) | (intros; apply _root_.completionViaFormalLimitsMetricSpace <;> assumption)) := rfl
 #print axioms recovered_59
-noncomputable abbrev completionViaFormalLimitsMetricSpace := @_root_.completionViaFormalLimitsMetricSpace
+noncomputable abbrev completionViaFormalLimitsMetricSpace := @recovered_59
 
 lemma recovered_60 (X : Type u) [MetricSpace X]
     (u : ℕ → CompletionViaFormalLimits X) :

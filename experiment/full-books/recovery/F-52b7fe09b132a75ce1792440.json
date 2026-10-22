@@ -12,7 +12,7 @@
     {
       "source_name": "shifted_sq_nonneg",
       "certificate": "recovered_1",
-      "public_reference": "_root_.shifted_sq_nonneg",
+      "public_reference": "_root_.sq_nonneg",
       "method": "original_type_proof"
     },
     {
@@ -105,7 +105,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "af9afbc30145728a320a07bde5ab570a504a14cba1c0310d59f7ab2f566995b4",
-  "source_target_sha256": "000797263891d923378e7b43604125429e440a4a76934ae8fbc50a2b1669d8db"
+  "certificate_sha256": "132c3c3e47dcbeccbaeadcc9738a63eb7992270fdd5d89edbff95ef6eee9ef8f",
+  "source_target_sha256": "56ec4c3fdf3847e6ad8954df1bee7e6ac466d342ea5467fa19cb6dad66b7700e"
 }

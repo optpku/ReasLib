@@ -66,7 +66,7 @@
     {
       "source_name": "one_div_pow_ten_lt",
       "certificate": "recovered_10",
-      "public_reference": "_root_.one_div_pow_ten_lt",
+      "public_reference": "_root_.exists_pow_lt_of_lt_one",
       "method": "original_type_proof"
     },
     {
@@ -120,7 +120,7 @@
     {
       "source_name": "cantor_uncountable_Ioc",
       "certificate": "recovered_19",
-      "public_reference": "_root_.cantor_uncountable_Ioc",
+      "public_reference": "_root_.Cardinal.Real.Ioc_countable_iff",
       "method": "original_type_proof"
     },
     {
@@ -138,13 +138,13 @@
     {
       "source_name": "Nat.triangle_zero",
       "certificate": "Nat.recovered_22",
-      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section05.0.Nat.triangle_zero\")",
+      "public_reference": "_root_.Nat.triangle_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "Nat.triangle_succ'",
       "certificate": "Nat.recovered_23",
-      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section05.0.Nat.triangle_succ'\")",
+      "public_reference": "_root_.Nat.triangle_succ'",
       "method": "original_type_proof"
     },
     {
@@ -208,12 +208,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "d3a6a022bb93d1687a08e336ce333c9b693efe3c5054b7f2b1c2782985adaf87",
-  "source_target_sha256": "ed3494642af7b68e32b03686af8aa48851a2d168c2074bca8986994e00e470fa",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "ce9941a8c588777baef2dbd17934341e71602949a3532057b239843294d5bd24",
+  "source_target_sha256": "1e0c3c99c798d95da262f040f3de0ee2d3dc00f5333ca97be33cd7a5a50b9906"
 }

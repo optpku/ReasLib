@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Tactic
+public import ReasLib.Analysis.MetricSpace.Continuity
 public import ReasLib.Analysis.MetricSpace.LimitAlongSet
 
 @[expose] public section
@@ -18,40 +19,22 @@ that for all `x ∈ E`, `dist x x0 < δ` implies `dist (f x) L < ε`. -/
   ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y), Prop)
 
-/-- Helper for Proposition 3.1: equivalence between unpunctured and punctured epsilon-delta conditions. -/
-lemma helperForProp_3_1_unpuncturedEpsDelta_iff_punctured
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
-    (f : X → Y) (x0 : X) :
+/- Helper for Proposition 3.1: equivalence between unpunctured and punctured epsilon-delta conditions. -/
+#check (Metric.epsDelta_self_iff_punctured :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    (f : X → Y) (x0 : X),
     (∀ ε > 0, ∃ δ > 0, ∀ x : X,
       dist x x0 < δ → dist (f x) (f x0) < ε) ↔
     (∀ ε > 0, ∃ δ > 0, ∀ x : X,
-      0 < dist x x0 ∧ dist x x0 < δ → dist (f x) (f x0) < ε) := by
-  constructor
-  · intro h ε ε_pos
-    rcases h ε ε_pos with ⟨δ, δ_pos, hδ⟩
-    refine ⟨δ, δ_pos, ?_⟩
-    intro x hx
-    exact hδ x hx.2
-  · intro h ε ε_pos
-    rcases h ε ε_pos with ⟨δ, δ_pos, hδ⟩
-    refine ⟨δ, δ_pos, ?_⟩
-    intro x hx
-    by_cases hx0 : x = x0
-    · subst hx0
-      simpa [dist_self] using ε_pos
-    · have hx_pos : 0 < dist x x0 := dist_pos.2 hx0
-      exact hδ x ⟨hx_pos, hx⟩
+      0 < dist x x0 ∧ dist x x0 < δ → dist (f x) (f x0) < ε))
 
-/-- Helper for Proposition 3.1: punctured epsilon-delta characterization of continuity at a point. -/
-lemma helperForProp_3_1_continuousAt_iff_punctured
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
-    (f : X → Y) (x0 : X) :
+/- Helper for Proposition 3.1: punctured epsilon-delta characterization of continuity at a point. -/
+#check (Metric.continuousAt_iff_punctured :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+    (f : X → Y) (x0 : X),
     ContinuousAt f x0 ↔
       ∀ ε > 0, ∃ δ > 0, ∀ x : X,
-        0 < dist x x0 ∧ dist x x0 < δ → dist (f x) (f x0) < ε := by
-  simpa using
-    (Metric.continuousAt_iff (f := f) (a := x0)).trans
-      (helperForProp_3_1_unpuncturedEpsDelta_iff_punctured (f := f) (x0 := x0))
+        0 < dist x x0 ∧ dist x x0 < δ → dist (f x) (f x0) < ε)
 
 /-- Proposition 3.1: A function between metric spaces is continuous at `x0` iff for
 every `ε > 0` there exists `δ > 0` such that `0 < dist x x0 < δ` implies
@@ -66,26 +49,12 @@ theorem continuousAt_iff_limit_and_continuous_iff_limit_all
     (Continuous f ↔
       ∀ x1 : X, ∀ ε > 0, ∃ δ > 0, ∀ x : X,
         0 < dist x x1 ∧ dist x x1 < δ → dist (f x) (f x1) < ε) := by
-  constructor
-  · exact helperForProp_3_1_continuousAt_iff_punctured (f := f) (x0 := x0)
-  · constructor
-    · intro hf x1 ε ε_pos
-      have h_unpunctured := (Metric.continuous_iff (f := f)).1 hf x1
-      have h_punctured :=
-        (helperForProp_3_1_unpuncturedEpsDelta_iff_punctured (f := f) (x0 := x1)).1
-          h_unpunctured
-      exact h_punctured ε ε_pos
-    · intro hf
-      refine (Metric.continuous_iff (f := f)).2 ?_
-      intro x1 ε ε_pos
-      have h_punctured := hf x1
-      have h_unpunctured :=
-        (helperForProp_3_1_unpuncturedEpsDelta_iff_punctured (f := f) (x0 := x1)).2
-          h_punctured
-      exact h_unpunctured ε ε_pos
+  refine ⟨Metric.continuousAt_iff_punctured f x0, ?_⟩
+  exact continuous_iff_continuousAt.trans
+    (forall_congr' fun x1 => Metric.continuousAt_iff_punctured f x1)
 
 /-- Helper for Example 3.1.1: continuity of `x ↦ x^2 - 4` at `1`. -/
-lemma helperForExample_3_1_1_continuousAt_quadraticMinusFour :
+private lemma helperForExample_3_1_1_continuousAt_quadraticMinusFour :
     ContinuousAt (fun x : Real => x^2 - 4) 1 := by
   have hcont : Continuous (fun x : Real => x^2 - 4) := by
     simpa [pow_two] using
@@ -126,62 +95,31 @@ lemma limit_quadratic_minus_four_at_one :
   ∀ {X : Type*} (E : Set X) (x0 x : X),
     x ∈ E ∪ ({x0} : Set X) → x ≠ x0 → x ∈ E)
 
-/-- Helper for Proposition 3.2: if `E ⊆ {x0}`, the punctured limit holds for any `L`. -/
-lemma helperForProposition_3_2_isLimitPunctured_of_subset_singleton
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+/- Helper for Proposition 3.2: if `E ⊆ {x0}`, the punctured limit holds for any `L`. -/
+#check (LimitAlongSet.IsLimitAlongPunctured.of_subset_singleton :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y)
-    (hE : E ⊆ ({x0} : Set X)) :
-    IsLimitAlongPunctured E f x0 L := by
-  intro ε ε_pos
-  refine ⟨1, ?_, ?_⟩
-  · have : (0 : ℝ) < (1 : ℝ) := by
-      norm_num
-    exact this
-  · intro x hx
-    have hx0 : (x : X) = x0 := by
-      have : (x : X) ∈ ({x0} : Set X) := hE x.property
-      simpa [Set.mem_singleton_iff] using this
-    have hpos : (0 : ℝ) < dist (x : X) x0 := hx.1
-    have hpos0 : (0 : ℝ) < 0 := by
-      have hpos' := hpos
-      rw [hx0] at hpos'
-      rw [dist_self] at hpos'
-      exact hpos'
-    have hfalse : False := (lt_irrefl 0 hpos0)
-    exact hfalse.elim
+    (hE : E ⊆ ({x0} : Set X)),
+    IsLimitAlongPunctured E f x0 L)
 
-/-- Helper for Proposition 3.2: if `E ⊆ {x0}`, the sequential condition is vacuous. -/
-lemma helperForProposition_3_2_seqCondition_of_subset_singleton
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+/- Helper for Proposition 3.2: if `E ⊆ {x0}`, the sequential condition is vacuous. -/
+#check (LimitAlongSet.sequence_condition_of_subset_singleton :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y)
-    (hE : E ⊆ ({x0} : Set X)) :
+    (hE : E ⊆ ({x0} : Set X)),
     (∀ x : ℕ → E,
       Filter.Tendsto (fun n => (x n : X)) Filter.atTop (nhds x0) →
       (∀ n, (x n : X) ≠ x0) →
-        Filter.Tendsto (fun n => f (x n)) Filter.atTop (nhds L)) := by
-  intro x hx_tendsto hx_ne
-  have hx0 : (x 0 : X) = x0 := by
-    have : (x 0 : X) ∈ ({x0} : Set X) := hE (x 0).property
-    simpa [Set.mem_singleton_iff] using this
-  have hfalse : False := (hx_ne 0) hx0
-  exact hfalse.elim
+        Filter.Tendsto (fun n => f (x n)) Filter.atTop (nhds L)))
 
-/-- Helper for Proposition 3.2: if `E ⊆ {x0}`, the open-set condition is vacuous. -/
-lemma helperForProposition_3_2_openCondition_of_subset_singleton
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+/- Helper for Proposition 3.2: if `E ⊆ {x0}`, the open-set condition is vacuous. -/
+#check (LimitAlongSet.open_condition_of_subset_singleton :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y)
-    (hE : E ⊆ ({x0} : Set X)) :
+    (hE : E ⊆ ({x0} : Set X)),
     (∀ V : Set Y, IsOpen V → L ∈ V →
       ∃ U : Set X, IsOpen U ∧ x0 ∈ U ∧
-        ∀ x : E, x.1 ∈ U → x.1 ≠ x0 → f x ∈ V) := by
-  intro V hV hL
-  refine ⟨Set.univ, isOpen_univ, ?_, ?_⟩
-  · simp
-  · intro x hxU hx_ne
-    have hx0 : (x : X) = x0 := by
-      have : (x : X) ∈ ({x0} : Set X) := hE x.property
-      simpa [Set.mem_singleton_iff] using this
-    exact (hx_ne hx0).elim
+        ∀ x : E, x.1 ∈ U → x.1 ≠ x0 → f x ∈ V))
 
 /- The extension of `f` to `E ∪ {x0}` taking the value `L` at `x0`. -/
 #check (LimitAlongSet.limitExtension :
@@ -189,20 +127,11 @@ lemma helperForProposition_3_2_openCondition_of_subset_singleton
     (E : Set X) (f : E → Y) (x0 : X) (L : Y),
       {x : X // x ∈ E ∪ {x0}} → Y)
 
-/-- Helper for Proposition 3.2: points of `E ∪ {x0}` are equal to `x0` when `E ⊆ {x0}`. -/
-lemma helperForProposition_3_2_eq_x0_of_mem_union_singleton
-    {X : Type*} (E : Set X) (x0 : X)
-    (hE : E ⊆ ({x0} : Set X)) :
-    ∀ x : {x : X // x ∈ E ∪ {x0}}, (x : X) = x0 := by
-  intro x
-  by_cases hx0 : (x : X) = x0
-  · exact hx0
-  · have hxE : (x : X) ∈ E :=
-      mem_of_mem_union_singleton_ne E x0 (x : X) x.property hx0
-    have hx0' : (x : X) = x0 := by
-      have : (x : X) ∈ ({x0} : Set X) := hE hxE
-      simpa [Set.mem_singleton_iff] using this
-    exact hx0'
+/- Helper for Proposition 3.2: points of `E ∪ {x0}` are equal to `x0` when `E ⊆ {x0}`. -/
+#check (LimitAlongSet.limitExtension_domain_eq_of_subset_singleton :
+  ∀ {X : Type*} (E : Set X) (x0 : X)
+    (hE : E ⊆ ({x0} : Set X)),
+    ∀ x : {x : X // x ∈ E ∪ {x0}}, (x : X) = x0)
 
 /- Helper for Proposition 3.2: the limit extension takes value `L` when `x = x0`. -/
 #check (LimitAlongSet.limitExtension_eq_L_of_eq :
@@ -215,38 +144,12 @@ lemma helperForProposition_3_2_eq_x0_of_mem_union_singleton
 #check (LimitAlongSet.mem_union_singleton_self :
   ∀ {X : Type*} (E : Set X) (x0 : X), x0 ∈ E ∪ {x0})
 
-/-- Helper for Proposition 3.2: continuity of the limit extension for `E ⊆ {x0}`. -/
-lemma helperForProposition_3_2_continuousAt_limitExtension_of_subset_singleton
-    {X Y : Type*} [MetricSpace X] [MetricSpace Y]
+/- Helper for Proposition 3.2: continuity of the limit extension for `E ⊆ {x0}`. -/
+#check (LimitAlongSet.continuousAt_limitExtension_of_subset_singleton :
+  ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y)
-    (hE : E ⊆ ({x0} : Set X)) :
-    ContinuousAt (limitExtension E f x0 L) ⟨x0, mem_union_singleton_self E x0⟩ := by
-  have hpos : (0 : ℝ) < (1 : ℝ) := by
-    norm_num
-  refine
-    (Metric.continuousAt_iff
-        (f := limitExtension E f x0 L)
-        (a := ⟨x0, mem_union_singleton_self E x0⟩)).2 ?_
-  intro ε ε_pos
-  refine ⟨1, hpos, ?_⟩
-  intro x hx
-  have hx0 : (x : X) = x0 :=
-    helperForProposition_3_2_eq_x0_of_mem_union_singleton E x0 hE x
-  have hxg : limitExtension E f x0 L x = L :=
-    limitExtension_eq_L_of_eq E f x0 L x hx0
-  have hx0g :
-      limitExtension E f x0 L ⟨x0, mem_union_singleton_self E x0⟩ = L :=
-    limitExtension_eq_L_of_eq E f x0 L
-      ⟨x0, mem_union_singleton_self E x0⟩ rfl
-  have hdist :
-      dist (limitExtension E f x0 L x)
-        (limitExtension E f x0 L ⟨x0, mem_union_singleton_self E x0⟩) = 0 := by
-    simp [hxg, hx0g]
-  have hlt :
-      dist (limitExtension E f x0 L x)
-        (limitExtension E f x0 L ⟨x0, mem_union_singleton_self E x0⟩) < ε := by
-    simpa [hdist] using ε_pos
-  exact hlt
+    (hE : E ⊆ ({x0} : Set X)),
+    ContinuousAt (limitExtension E f x0 L) ⟨x0, mem_union_singleton_self E x0⟩)
 
 /- Helper for Proposition 3.2: punctured epsilon-delta limit iff sequential criterion. -/
 #check (LimitAlongSet.IsLimitAlongPunctured_iff_sequence :
@@ -294,7 +197,7 @@ lemma helperForProposition_3_2_counterexample_isolated_point :
   have hpunct :
       IsLimitAlongPunctured ({0} : Set Real)
         (fun _ : ({0} : Set Real) => (0 : Real)) 0 1 :=
-    helperForProposition_3_2_isLimitPunctured_of_subset_singleton
+    LimitAlongSet.IsLimitAlongPunctured.of_subset_singleton
       ({0} : Set Real) (fun _ : ({0} : Set Real) => (0 : Real)) 0 1 hE
   refine ⟨hpunct, ?_⟩
   have hseq :
@@ -303,7 +206,7 @@ lemma helperForProposition_3_2_counterexample_isolated_point :
         (∀ n, (x n : Real) ≠ 0) →
           Filter.Tendsto (fun n => (fun _ : ({0} : Set Real) => (0 : Real)) (x n))
             Filter.atTop (nhds 1)) :=
-    helperForProposition_3_2_seqCondition_of_subset_singleton
+    LimitAlongSet.sequence_condition_of_subset_singleton
       ({0} : Set Real) (fun _ : ({0} : Set Real) => (0 : Real)) 0 1 hE
   refine ⟨hseq, ?_⟩
   have hopen :
@@ -311,14 +214,14 @@ lemma helperForProposition_3_2_counterexample_isolated_point :
         ∃ U : Set Real, IsOpen U ∧ (0 : Real) ∈ U ∧
           ∀ x : ({0} : Set Real), x.1 ∈ U → x.1 ≠ (0 : Real) →
             (fun _ : ({0} : Set Real) => (0 : Real)) x ∈ V) :=
-    helperForProposition_3_2_openCondition_of_subset_singleton
+    LimitAlongSet.open_condition_of_subset_singleton
       ({0} : Set Real) (fun _ : ({0} : Set Real) => (0 : Real)) 0 1 hE
   refine ⟨hopen, ?_⟩
   have hcont :
       ContinuousAt
         (limitExtension ({0} : Set Real) (fun _ : ({0} : Set Real) => (0 : Real)) 0 1)
         ⟨0, mem_union_singleton_self ({0} : Set Real) 0⟩ :=
-    helperForProposition_3_2_continuousAt_limitExtension_of_subset_singleton
+    LimitAlongSet.continuousAt_limitExtension_of_subset_singleton
       ({0} : Set Real) (fun _ : ({0} : Set Real) => (0 : Real)) 0 1 hE
   refine ⟨hcont, ?_⟩
   refine ⟨hx0E, ?_⟩
@@ -344,8 +247,8 @@ limit of `f` along `E` at `x0` equals `L`; (b) for every sequence in `E` converg
 to `x0` with all terms distinct from `x0`, the sequence of `f`-values converges to
 `L`; (c) for every open `V ⊆ Y` with `L ∈ V`, there is an open `U ⊆ X` with `x0 ∈ U`
 such that `f(U ∩ E \ {x0}) ⊆ V`; (d) the extension `g` to `E ∪ {x0}` with `g(x0)=L`
-and `g|_{E\{x0}} = f` is continuous at `x0`, and if `x0 ∈ E` and `f` is continuous
-at `x0` (as a function on `E`), then `f x0 = L`. -/
+and `g|_{E\{x0}} = f` is continuous at `x0`, and if `x0 ∈ closure (E \ {x0})`,
+`x0 ∈ E`, and `f` is continuous at `x0` (as a function on `E`), then `f x0 = L`. -/
 #check (LimitAlongSet.limit_along_equiv_sequence_open_continuous :
   ∀ {X Y : Type*} [MetricSpace X] [MetricSpace Y]
     (E : Set X) (f : E → Y) (x0 : X) (L : Y),

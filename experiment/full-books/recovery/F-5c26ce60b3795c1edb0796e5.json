@@ -41,7 +41,7 @@
     },
     {
       "source_name": "is_dual_based_proximal_gradient_dual_trajectory",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "is_dual_based_proximal_gradient_dual_trajectory_zero",
@@ -91,7 +91,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "a4f84176e15cc19bb961254feac217cd84a88f89d61653350dd32be32c7b2576",
-  "source_target_sha256": "21c25a7b6a6b38048a98470d011ba6162d4b99ff80da580b7f5cf4c1460b8b5d"
+  "certificate_sha256": "277d00843254ec7e4df7f70b98ad39bee27a13241a7a85da0fcd7c38e7c9285d",
+  "source_target_sha256": "a72755d65aecf064e58e7526e65a8b632b6c98f63d778b295dbf2a63125b3d7b"
 }

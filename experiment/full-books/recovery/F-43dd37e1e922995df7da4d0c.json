@@ -6,7 +6,7 @@
     {
       "source_name": "reciprocal_step_of_quadratic_decrease",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_70.0.reciprocal_step_of_quadratic_decrease\")",
+      "public_reference": "_root_.QuadraticStepRecurrence.reciprocal_step_of_quadratic_decrease",
       "method": "original_type_proof"
     },
     {
@@ -27,7 +27,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8544932971f16c58b4d877af6e061f79e21ccc0faf8072d8951eaf644cbbb097",
-  "source_target_sha256": "8e91ae7a5b87e5e423dd74d3db7812a6162043562b5445891620009676494613"
+  "certificate_sha256": "2826f75db7e84f0d96ecc09df430d5d510e206ff9e57aab5006933c754289231",
+  "source_target_sha256": "0d6535ce82f458ef515f9a823dc4151bf2dd963a8f8cf34756b6d5e44329f3d0"
 }

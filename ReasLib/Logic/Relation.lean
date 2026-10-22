@@ -1,0 +1,70 @@
+module
+
+public import Mathlib.Logic.Basic
+public import Mathlib.Data.Set.Basic
+
+public section
+
+namespace ReasLib.Relation
+
+universe u
+variable {X : Type u}
+
+/-- A relation is an equivalence relation exactly when it is reflexive, symmetric,
+and transitive. -/
+theorem equivalence_iff (R : X → X → Prop) :
+    (Reflexive R ∧ Symmetric R ∧ Transitive R) ↔ Equivalence R := by
+  constructor
+  · rintro ⟨hR, hS, hT⟩
+    refine ⟨?_, ?_, ?_⟩
+    · exact hR
+    · intro x y hxy
+      exact hS hxy
+    · intro x y z hxy hyz
+      exact hT hxy hyz
+  · intro h
+    constructor
+    · exact h.refl
+    · constructor
+      · intro x y hxy
+        exact h.symm hxy
+      · intro x y z hxy hyz
+        exact h.trans hxy hyz
+
+/-- Every element belongs to its own equivalence class, and every class containing
+that element equals its class. -/
+theorem equivalenceClass_unique (R : X → X → Prop) (hR : Equivalence R) (a : X) :
+    a ∈ setOf (R a) ∧
+      ∀ b : X, a ∈ setOf (R b) → setOf (R b) = setOf (R a) := by
+  constructor
+  · exact hR.refl a
+  · intro b hab
+    apply Set.ext
+    intro x
+    constructor
+    · intro hx
+      have hba : R a b := hR.symm hab
+      exact hR.trans hba hx
+    · intro hx
+      exact hR.trans hab hx
+
+/-- Two elements are related by an equivalence relation exactly when their
+row equivalence classes are equal. -/
+theorem related_iff_equivalenceClass_eq (R : X → X → Prop) (hR : Equivalence R)
+    (a b : X) : R a b ↔ setOf (R a) = setOf (R b) := by
+  constructor
+  · intro h
+    apply Set.ext
+    intro x
+    constructor
+    · intro hx
+      have hba : R b a := hR.symm h
+      exact hR.trans hba hx
+    · intro hx
+      exact hR.trans h hx
+  · intro h
+    have ha : a ∈ setOf (R a) := hR.refl a
+    have : a ∈ setOf (R b) := by simpa [h] using ha
+    exact hR.symm this
+
+end ReasLib.Relation

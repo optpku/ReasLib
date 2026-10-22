@@ -3,6 +3,7 @@ module
 public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Analysis.Convex.StdSimplex
+public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Order.Filter.Extr
 
 @[expose] public section
@@ -24,6 +25,42 @@ variable {g : Fin m → E → ℝ}
 @[simp] theorem mem_inequality_feasible_set {x : E} :
     x ∈ inequality_feasible_set g ↔ ∀ i, g i x ≤ 0 :=
   Iff.rfl
+
+end
+
+noncomputable section
+
+variable {n p : ℕ}
+
+/-- The polyhedral feasible set consists of the Euclidean vectors satisfying the matrix
+inequality `A x ≤ b`. -/
+def polyhedral_projection_feasible_set
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) :
+    Set (EuclideanSpace ℝ (Fin n)) :=
+  inequality_feasible_set (fun i x ↦ A.toEuclideanLin x i - b i)
+
+/-- Membership in the polyhedral feasible set means satisfying every row inequality
+`A x ≤ b`. -/
+@[simp] theorem mem_polyhedral_projection_feasible_set
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p))
+    {x : EuclideanSpace ℝ (Fin n)} :
+    x ∈ polyhedral_projection_feasible_set A b ↔
+      ∀ i : Fin p, A.toEuclideanLin x i ≤ b i := by
+  constructor
+  · intro hx i
+    exact sub_nonpos.mp (show A.toEuclideanLin x i - b i ≤ 0 from hx i)
+  · intro hx i
+    exact sub_nonpos.mpr (hx i)
+
+/-- The polyhedral feasible set is exactly the set of Euclidean vectors satisfying every row
+inequality `A x ≤ b`. -/
+theorem polyhedral_projection_feasible_set_eq_setOf
+    (A : Matrix (Fin p) (Fin n) ℝ) (b : EuclideanSpace ℝ (Fin p)) :
+    polyhedral_projection_feasible_set A b =
+      {x | ∀ i : Fin p, A.toEuclideanLin x i ≤ b i} := by
+  -- Extensionality reduces the set equality to the rowwise membership characterization.
+  ext x
+  simp [mem_polyhedral_projection_feasible_set]
 
 end
 

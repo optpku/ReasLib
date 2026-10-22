@@ -5,7 +5,7 @@
   "declarations": [
     {
       "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "is_randomized_generalized_block_conditional_gradient_trajectory_zero",
@@ -37,7 +37,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "2143a047e250d8fe52c6e5581fa2615765f37873be346c5d1cf9241900de6fb5",
-  "source_target_sha256": "48eaafa6137a10d15218ffe2e0d4c7725e3eb774c9b6359b582abef6c039ccb9"
+  "certificate_sha256": "1dda10e07646be9b6d51db50963b7fca774bf36f98a5569fc42190be0fde7382",
+  "source_target_sha256": "956e6c2a1a0aff5401037b728fcc6326ba7d7a5195b7a8b00927cc73e1f7d6b6"
 }

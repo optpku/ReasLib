@@ -1,7 +1,7 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_14
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_5
+import Batteries.Tactic.Alias
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -53,7 +53,7 @@ unfolding the primal block-step owner. -/
 /-- Lemma 12.15: for the dual block proximal-gradient method, the Chapter 12 block dual update at
 block `i` is equivalent to the Chapter 12 block primal update at the canonical point
 `xTilde = ∇ f^*(∑ j, v_j)`. -/
-theorem dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step
+theorem DualBlockProximalGradient.mem_primalYStep_iff
     (i : Fin p) (yNext v : Fin p → E) :
     yNext ∈ dual_block_proximal_gradient_dual_step
         (fun j z ↦ ((g j)∗) (-z))
@@ -137,6 +137,8 @@ theorem dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradi
     exact ⟨yiNext, (hstep yiNext).mp hyiNext, rfl⟩
   · rintro ⟨yiNext, hyiNext, rfl⟩
     exact ⟨yiNext, (hstep yiNext).mpr hyiNext, rfl⟩
+
+alias dual_block_proximal_gradient_dual_step_iff_mem_dual_block_proximal_gradient_primal_y_step := DualBlockProximalGradient.mem_primalYStep_iff
 
 -- Proof sketch: unfold `dual_block_proximal_gradient_primal_y_step` and then expand the active
 -- one-block owner `dual_proximal_gradient_primal_y_step` at the canonical value `L = σ⁻¹`.

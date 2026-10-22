@@ -9,7 +9,9 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_1",
+      "owner": "IsConditionalGradientProblem.isProperExtendedRealFunction",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     },
     {
       "source_name": "IsConditionalGradientProblem.feasible_subset_interior_effective_domain",
@@ -29,7 +31,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f089c0a18b0b01a48377a6f6ecbaa5524e69bf27075c68af19034cfa8da426a5",
-  "source_target_sha256": "cf40786852e28ba9b0ab4a130a6ad354e9197783a9ec0e8b9ea081074b7dfe80"
+  "certificate_sha256": "5f74963fc37337f49fb0d79444ad228fad603940292d1a40009c9c33516be7f6",
+  "source_target_sha256": "70b1ec920347db8aea7552f3df96787a0b7eb70503adcd87080eab98c8120371"
 }

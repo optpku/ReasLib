@@ -46,4 +46,30 @@ lemma prod_range_sub_natCast_eq_zero
   refine ⟨n, Finset.mem_range.mpr hnk, ?_⟩
   simp
 
+/-- Two to a natural power is at most the factorial of its successor. -/
+lemma pow_two_le_factorial_succ : ∀ n : ℕ, 2 ^ n ≤ Nat.factorial (n + 1) := by
+  intro n
+  induction n with
+  | zero =>
+      simp
+  | succ n ih =>
+      have h2 : 2 ≤ n + 2 := by
+        exact Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le n))
+      calc
+        2 ^ (n + 1) = 2 ^ n * 2 := by
+          simp [pow_succ]
+        _ ≤ Nat.factorial (n + 1) * (n + 2) := by
+          exact Nat.mul_le_mul ih h2
+        _ = Nat.factorial (n + 2) := by
+          simp [Nat.factorial_succ, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+
+/-- Two to the predecessor of a natural number is at most its factorial, including at zero. -/
+theorem pow_two_pred_le_factorial : ∀ n : ℕ, 2 ^ (n - 1) ≤ Nat.factorial n := by
+  intro n
+  cases n with
+  | zero =>
+      simp
+  | succ n =>
+      simpa [Nat.succ_sub_one] using pow_two_le_factorial_succ n
+
 end ReasLib

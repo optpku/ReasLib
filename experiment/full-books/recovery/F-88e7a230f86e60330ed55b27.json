@@ -12,7 +12,7 @@
     {
       "source_name": "real_abs_add_le",
       "certificate": "recovered_1",
-      "public_reference": "_root_.real_abs_add_le",
+      "public_reference": "_root_.abs_add_le",
       "method": "original_type_proof"
     },
     {
@@ -24,31 +24,31 @@
     {
       "source_name": "real_abs_sub_le",
       "certificate": "recovered_3",
-      "public_reference": "_root_.real_abs_sub_le",
+      "public_reference": "_root_.abs_sub",
       "method": "original_type_proof"
     },
     {
       "source_name": "real_abs_sum_le_sum_abs",
       "certificate": "recovered_4",
-      "public_reference": "_root_.real_abs_sum_le_sum_abs",
+      "public_reference": "_root_.Finset.abs_sum_le_sum_abs",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_x_le_five_of_mem_interval",
       "certificate": "recovered_5",
-      "public_reference": "_root_.abs_x_le_five_of_mem_interval",
+      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section03.0.abs_x_le_five_of_mem_interval\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_quad_le_linear_in_abs",
       "certificate": "recovered_6",
-      "public_reference": "_root_.abs_quad_le_linear_in_abs",
+      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section03.0.abs_quad_le_linear_in_abs\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "poly_bound_at_abs_le_five",
       "certificate": "recovered_7",
-      "public_reference": "_root_.poly_bound_at_abs_le_five",
+      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap01.section03.0.poly_bound_at_abs_le_five\")",
       "method": "original_type_proof"
     },
     {
@@ -60,22 +60,29 @@
     {
       "source_name": "isBoundedOnReal",
       "certificate": "recovered_9",
-      "public_reference": "_root_.isBoundedOnReal",
+      "public_reference": "_root_.Bornology.IsBounded",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "sup_inf_monotone_on_nonempty",
       "certificate": "recovered_10",
-      "public_reference": "_root_.sup_inf_monotone_on_nonempty",
+      "public_reference": "_root_.ciSup_mono",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "9d909f06d78327a15b1837daa87271b21cfa5b75ad0e3d954f3ca58b0440bf85",
-  "source_target_sha256": "c092777ffdebda8be44061ae64f4834b3e84c34af614046e559d6861d798421e",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7ff4b3d0bdb37a3b3d9895e6ceef885c3287dae74f7271309ed42668fb685d8e",
+  "source_target_sha256": "8913542c193250f727b6b0a5fd69e643623309833a4936029d4852a5db1c9c3e"
 }

@@ -1,0 +1,142 @@
+{
+  "item_key": "F-66aaa48e8043057e1e81768e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_30.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "iInf_add_real_eq_ereal",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.iInf_add_real_eq_ereal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_eq_affine_of_is_l_smooth_on_zero",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.convexOn_eq_affine_of_is_l_smooth_on_zero",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexGradientFirstOrderLowerBoundLocal",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.convexGradientFirstOrderLowerBoundLocal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimalConvolution_toReal_eq_affine_of_kernel_eq_affine",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.infimalConvolution_toReal_eq_affine_of_kernel_eq_affine",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sliceKernel_isConvexFunction",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.sliceKernel_isConvexFunction",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasGradientAt_sliceKernel",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.hasGradientAt_sliceKernel",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "sliceMinimizer_value_eq_infimalConvolution",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.sliceMinimizer_value_eq_infimalConvolution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradientSub_mem_subdifferential_of_isMinOn_slice",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.gradientSub_mem_subdifferential_of_isMinOn_slice",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "convexOn_infimalConvolution_toReal",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.convexOn_infimalConvolution_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradientSub_mem_euclideanSubdifferentialAt_infimalConvolution_toReal_of_isMinOn",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.InfimalConvolution.gradient_mem_subdifferential_of_isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_epsSlice_lt_infimalConvolution",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.exists_epsSlice_lt_infimalConvolution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "epsSlice_quadraticUpperModel_infimalConvolution_toReal",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.epsSlice_quadraticUpperModel_infimalConvolution_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subgradient_testDirection_le_epsSliceError",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.subgradient_testDirection_le_epsSliceError",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_sub_sq_le_two_mul_L_eps_of_subgradient_and_epsSlice",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.norm_sub_sq_le_two_mul_L_eps_of_subgradient_and_epsSlice",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "norm_sub_sq_le_eight_mul_L_eps_of_twoSubgradients_and_epsSlice",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.norm_sub_sq_le_eight_mul_L_eps_of_twoSubgradients_and_epsSlice",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclideanSubdifferentialAt_infimalConvolution_toReal_eq_singleton",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.euclideanSubdifferentialAt_infimalConvolution_toReal_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "quadraticUpperModel_infimalConvolution_toReal",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.quadraticUpperModel_infimalConvolution_toReal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "infimal_convolution_toReal_is_l_smooth",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.infimal_convolution_toReal_is_l_smooth",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasGradientAt_infimal_convolution_toReal_of_isMinOn",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.hasGradientAt_infimal_convolution_toReal_of_isMinOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "gradient_infimal_convolution_toReal_eq_gradient_sub_of_isMinOn",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.gradient_infimal_convolution_toReal_eq_gradient_sub_of_isMinOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "aed09c43876ed8a5dfcf95fa4e4599315fbda51d3f23bc10b262a2c29ca1d0c3",
+  "source_target_sha256": "3c7428e2570dd4855b83a5b638acb56bdaad6ef40052e7a974f063193626b936"
+}

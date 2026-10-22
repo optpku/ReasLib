@@ -35,9 +35,9 @@ abstractions already live upstream:
 - `cyclic_block_proximal_gradient_method` is the owner of the CBPG outer iterates;
 - `cbpg_quadratic_gap_constant` is the canonical Chapter 11 coefficient
   `L_min / (2 p (L_f + L_max)^2 R_α^2)`;
-- `nonnegative_sequence_le_max_geometric_or_sublinear_of_quadratic_step_recurrence` and
-  `nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence` are the scalar recurrence owners
-  from Lemma 11.7.
+- `QuadraticStepRecurrence.le_max_geometric_or_sublinear` and
+  `QuadraticStepRecurrence.le_epsilon_of_iteration_bound` are the shared scalar recurrence
+  estimates.
 
 Primitive data are therefore only the convex CBPG assumptions and the canonical initial datum
 `x0 ∈ effective_domain (separableSum g)`. The objective gap is derived API, and the passage from
@@ -1533,7 +1533,7 @@ lemma cbpg_objective_gap_step_recurrence_with_gamma
 is bounded by the maximum of the geometric term
 `(1 / 2)^((k - 1) / 2) (F(x^0) - F_opt)` and the sublinear term
 `8 p (L_f + L_max)^2 R_α^2 / (L_min (k - 1))`. -/
-theorem cbpg_objective_gap_le_max_geometric_or_sublinear_of_initial_sublevel_radius
+theorem CBPG.gap_le_max_of_radius
     (Rα : PosReal)
     (hRα : RadiusBound Rα)
     (k : ℕ) (hk : 2 ≤ k) :
@@ -1594,7 +1594,7 @@ theorem cbpg_objective_gap_le_max_geometric_or_sublinear
   refine ⟨Rα, hRα, ?_⟩
   -- Specialize the explicit-radius bound to the initial-sublevel witness.
   exact
-    cbpg_objective_gap_le_max_geometric_or_sublinear_of_initial_sublevel_radius
+    CBPG.gap_le_max_of_radius
       (hconvex := hconvex)
       (x0 := x0)
       Rα hRα k hk
@@ -1603,7 +1603,7 @@ theorem cbpg_objective_gap_le_max_geometric_or_sublinear
 -- recurrence proof is in place.
 /-- If a radius `R_α` controls the initial sublevel set and the iteration index `n` satisfies the
 textbook lower bound involving `ε`, then the CBPG objective gap at step `n` is at most `ε`. -/
-theorem cbpg_objective_gap_le_of_iteration_count_bound_of_initial_sublevel_radius
+theorem CBPG.gap_le_of_iteration_bound
     (Rα : PosReal)
     (hRα : RadiusBound Rα)
     (ε : PosReal) (n : ℕ)
@@ -1643,12 +1643,12 @@ theorem cbpg_objective_gap_le_of_iteration_count_bound_of_initial_sublevel_radiu
     exact hn
   -- Invoke the scalar epsilon-threshold lemma on the objective-gap sequence.
   exact
-    nonnegative_sequence_le_epsilon_of_quadratic_step_recurrence
+    QuadraticStepRecurrence.le_epsilon_of_iteration_bound
       (a := fun m ↦ Δ[m])
-      (γ := γ)
+      (γ := (γ : ℝ)) (ε := (ε : ℝ))
+      (PosReal.coe_pos γ) (PosReal.coe_pos ε)
       (cbpg_objective_gap_nonneg (hconvex := hconvex) (x0 := x0))
       hstep
-      ε
       hn'
 
 -- TODO: extract the initial-sublevel radius witness from Theorem 11.6 and specialize the
@@ -1669,7 +1669,7 @@ theorem cbpg_objective_gap_le_of_iteration_count_bound
   intro hn
   -- Reuse the explicit-radius epsilon bound with the chosen initial-sublevel witness.
   exact
-    cbpg_objective_gap_le_of_iteration_count_bound_of_initial_sublevel_radius
+    CBPG.gap_le_of_iteration_bound
       (hconvex := hconvex)
       (x0 := x0)
       Rα hRα ε n hn

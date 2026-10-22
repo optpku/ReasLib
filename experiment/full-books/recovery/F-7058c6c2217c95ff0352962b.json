@@ -36,25 +36,25 @@
     {
       "source_name": "subtype_pos_ne_zero",
       "certificate": "recovered_5",
-      "public_reference": "_root_.subtype_pos_ne_zero",
+      "public_reference": "_root_.ne_of_gt",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousAt_inv_subtype",
       "certificate": "recovered_6",
-      "public_reference": "_root_.continuousAt_inv_subtype",
+      "public_reference": "_root_.ContinuousAt.inv\u2080",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_2_3",
       "certificate": "recovered_7",
-      "public_reference": "_root_.example_3_2_3",
+      "public_reference": "_root_.Continuous.inv\u2080",
       "method": "original_type_proof"
     },
     {
       "source_name": "polynomial_continuous",
       "certificate": "recovered_8",
-      "public_reference": "_root_.polynomial_continuous",
+      "public_reference": "_root_.Polynomial.continuous",
       "method": "original_type_proof"
     },
     {
@@ -66,13 +66,13 @@
     {
       "source_name": "sin_is_continuous",
       "certificate": "recovered_10",
-      "public_reference": "_root_.sin_is_continuous",
+      "public_reference": "_root_.Real.continuous_sin",
       "method": "original_type_proof"
     },
     {
       "source_name": "cos_is_continuous",
       "certificate": "recovered_11",
-      "public_reference": "_root_.cos_is_continuous",
+      "public_reference": "_root_.Real.continuous_cos",
       "method": "original_type_proof"
     },
     {
@@ -84,25 +84,25 @@
     {
       "source_name": "comp_continuousAt_helper",
       "certificate": "recovered_13",
-      "public_reference": "_root_.comp_continuousAt_helper",
+      "public_reference": "_root_.ContinuousAt.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "composition_continuousAt",
       "certificate": "recovered_14",
-      "public_reference": "_root_.composition_continuousAt",
+      "public_reference": "_root_.ContinuousAt.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousOn_inv_Ioi",
       "certificate": "recovered_15",
-      "public_reference": "_root_.continuousOn_inv_Ioi",
+      "public_reference": "_root_.ContinuousOn.inv\u2080",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousOn_sin_inv",
       "certificate": "recovered_16",
-      "public_reference": "_root_.continuousOn_sin_inv",
+      "public_reference": "_root_.ContinuousOn.comp",
       "method": "original_type_proof"
     },
     {
@@ -120,115 +120,115 @@
     {
       "source_name": "neg_one_pow_even_real",
       "certificate": "recovered_19",
-      "public_reference": "_root_.neg_one_pow_even_real",
+      "public_reference": "_root_.Even.neg_one_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "neg_one_pow_odd_real",
       "certificate": "recovered_20",
-      "public_reference": "_root_.neg_one_pow_odd_real",
+      "public_reference": "_root_.Odd.neg_one_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "jumpDiscontinuity",
       "certificate": "recovered_21",
-      "public_reference": "_root_.jumpDiscontinuity",
+      "public_reference": "_root_.Real.jumpDiscontinuity",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "jumpDiscontinuity_of_neg",
       "certificate": "recovered_22",
-      "public_reference": "_root_.jumpDiscontinuity_of_neg",
+      "public_reference": "_root_.Real.jumpDiscontinuity_of_neg",
       "method": "original_type_proof"
     },
     {
       "source_name": "jumpDiscontinuity_of_nonneg",
       "certificate": "recovered_23",
-      "public_reference": "_root_.jumpDiscontinuity_of_nonneg",
+      "public_reference": "_root_.Real.jumpDiscontinuity_of_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "jumpDiscontinuity_left_sequence",
       "certificate": "recovered_24",
-      "public_reference": "_root_.jumpDiscontinuity_left_sequence",
+      "public_reference": "_root_.Real.jumpDiscontinuity_left_sequence",
       "method": "original_type_proof"
     },
     {
       "source_name": "jumpDiscontinuity_right_sequence",
       "certificate": "recovered_25",
-      "public_reference": "_root_.jumpDiscontinuity_right_sequence",
+      "public_reference": "_root_.Real.jumpDiscontinuity_right_sequence",
       "method": "original_type_proof"
     },
     {
       "source_name": "jumpDiscontinuity_alternating_sequence_diverges",
       "certificate": "recovered_26",
-      "public_reference": "_root_.jumpDiscontinuity_alternating_sequence_diverges",
+      "public_reference": "_root_.Real.jumpDiscontinuity_alternating_sequence_diverges",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_2_10",
       "certificate": "recovered_27",
-      "public_reference": "_root_.example_3_2_10",
+      "public_reference": "_root_.Real.not_continuousAt_jumpDiscontinuity_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "dirichlet",
       "certificate": "recovered_28",
-      "public_reference": "_root_.dirichlet",
+      "public_reference": "_root_.Real.dirichlet",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dirichlet_value_rational",
       "certificate": "recovered_29",
-      "public_reference": "_root_.dirichlet_value_rational",
+      "public_reference": "_root_.Real.dirichlet_value_rational",
       "method": "original_type_proof"
     },
     {
       "source_name": "dirichlet_value_irrational",
       "certificate": "recovered_30",
-      "public_reference": "_root_.dirichlet_value_irrational",
+      "public_reference": "_root_.Real.dirichlet_value_irrational",
       "method": "original_type_proof"
     },
     {
       "source_name": "dirichlet_irrational_seq_at_rational",
       "certificate": "recovered_31",
-      "public_reference": "_root_.dirichlet_irrational_seq_at_rational",
+      "public_reference": "_root_.mem_closure_iff_seq_limit",
       "method": "original_type_proof"
     },
     {
       "source_name": "dirichlet_rational_seq_at_irrational",
       "certificate": "recovered_32",
-      "public_reference": "_root_.dirichlet_rational_seq_at_irrational",
+      "public_reference": "_root_.Real.exists_seq_rat_strictMono_tendsto",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_2_11",
       "certificate": "recovered_33",
-      "public_reference": "_root_.example_3_2_11",
+      "public_reference": "_root_.Real.not_continuousAt_dirichlet",
       "method": "original_type_proof"
     },
     {
       "source_name": "popcorn",
       "certificate": "recovered_34",
-      "public_reference": "_root_.popcorn",
+      "public_reference": "_root_.Real.thomae",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "popcorn_value_rational",
       "certificate": "recovered_35",
-      "public_reference": "_root_.popcorn_value_rational",
+      "public_reference": "_root_.Real.thomae_value_rational",
       "method": "original_type_proof"
     },
     {
       "source_name": "popcorn_value_irrational",
       "certificate": "recovered_36",
-      "public_reference": "_root_.popcorn_value_irrational",
+      "public_reference": "_root_.Real.thomae_value_irrational",
       "method": "original_type_proof"
     },
     {
       "source_name": "finite_rat_interval_small_denom",
       "certificate": "recovered_37",
-      "public_reference": "_root_.finite_rat_interval_small_denom",
+      "public_reference": "_root_.Rat.finite_Icc_zero_one_den_le",
       "method": "original_type_proof"
     },
     {
@@ -240,37 +240,37 @@
     {
       "source_name": "popcorn_discontinuous_at_rational",
       "certificate": "recovered_39",
-      "public_reference": "_root_.popcorn_discontinuous_at_rational",
+      "public_reference": "_root_.Real.not_continuousAt_thomae_of_rational",
       "method": "original_type_proof"
     },
     {
       "source_name": "popcorn_continuous_at_irrational",
       "certificate": "recovered_40",
-      "public_reference": "_root_.popcorn_continuous_at_irrational",
+      "public_reference": "_root_.Real.continuousAt_thomae_of_irrational",
       "method": "original_type_proof"
     },
     {
       "source_name": "removableDiscontinuityExample",
       "certificate": "recovered_41",
-      "public_reference": "_root_.removableDiscontinuityExample",
+      "public_reference": "_root_.Set.indicator",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "removableDiscontinuityExample_not_continuous_at_zero",
       "certificate": "recovered_42",
-      "public_reference": "_root_.removableDiscontinuityExample_not_continuous_at_zero",
+      "public_reference": "_root_.Real.not_continuousAt_indicator_singleton",
       "method": "original_type_proof"
     },
     {
       "source_name": "removableDiscontinuityExample_continuous_away_zero",
       "certificate": "recovered_43",
-      "public_reference": "_root_.removableDiscontinuityExample_continuous_away_zero",
+      "public_reference": "_root_.ContinuousOn.continuousAt_indicator",
       "method": "original_type_proof"
     },
     {
       "source_name": "removableDiscontinuityExample_limit",
       "certificate": "recovered_44",
-      "public_reference": "_root_.removableDiscontinuityExample_limit",
+      "public_reference": "_root_.Real.tendsto_indicator_singleton_punctured",
       "method": "original_type_proof"
     },
     {
@@ -282,16 +282,23 @@
     {
       "source_name": "removableDiscontinuityExample_continuous_on_complement",
       "certificate": "recovered_46",
-      "public_reference": "_root_.removableDiscontinuityExample_continuous_on_complement",
+      "public_reference": "_root_.Real.continuousOn_indicator_singleton_compl",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "c20ad09f0993ea57c905d1290782a44b8319b96d85260d1d9535e27d3e100e20",
-  "source_target_sha256": "d887265dc6df2104f7612ee9901134e488807b18857886f44eb824d8942a88f8",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "14ac52fb3f5894d6335fddf249d2b1f184a761399a49481ab242d22b2491920e",
+  "source_target_sha256": "f55cc2ab425db3953e780e3b47f2999d678d180c990e64f8f4621528ba7d56fb"
 }

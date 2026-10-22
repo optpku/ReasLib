@@ -24,13 +24,13 @@
     {
       "source_name": "neg_one_pow_even_odd",
       "certificate": "recovered_3",
-      "public_reference": "_root_.neg_one_pow_even_odd",
+      "public_reference": "_root_.Even.neg_one_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "neg_one_pow_consecutive_abs",
       "certificate": "recovered_4",
-      "public_reference": "_root_.neg_one_pow_consecutive_abs",
+      "public_reference": "_root_.abs_neg_one_pow_sub_pow_succ",
       "method": "original_type_proof"
     },
     {
@@ -42,25 +42,25 @@
     {
       "source_name": "cauchySequence_bounded",
       "certificate": "recovered_6",
-      "public_reference": "_root_.cauchySequence_bounded",
+      "public_reference": "_root_.CauchySeq.isBounded_range",
       "method": "original_type_proof"
     },
     {
       "source_name": "convergentSequence_cauchySequence",
       "certificate": "recovered_7",
-      "public_reference": "_root_.convergentSequence_cauchySequence",
+      "public_reference": "_root_.Filter.Tendsto.cauchySeq",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySequence_convergentSequence",
       "certificate": "recovered_8",
-      "public_reference": "_root_.cauchySequence_convergentSequence",
+      "public_reference": "_root_.cauchySeq_tendsto_of_complete",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySequence_iff_convergentSequence",
       "certificate": "recovered_9",
-      "public_reference": "_root_.cauchySequence_iff_convergentSequence",
+      "public_reference": "_root_.cauchy_map_iff_exists_tendsto",
       "method": "original_type_proof"
     }
   ],
@@ -69,7 +69,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "7fecbc75cbe734b4028d8ff0241a2e78215b824eb583aeab39096d09d1cdc0b6",
-  "source_target_sha256": "a959ce430528074457400dc17f32db60b89b3676b454469fe16355d5efe50472"
+  "certificate_sha256": "7a589f92ba9a2fc3cb39ee29d850e1d04007e9f608eb71115a1b2550efaab0eb",
+  "source_target_sha256": "8c4b22193d0aa61ec784cd4192265f64a4a5de84ab29de8338f0421075d48ddf"
 }

@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_45
 
 -- Declarations for this item will be appended below by the statement pipeline.
@@ -32,6 +31,8 @@ theorem prox_conjugate_sum_eq_singleton
     prox[f] x + prox[(f∗)] x = {x} := by
   simpa using
     prox_scaled_conjugate_sum_eq_singleton
-      f hf_proper hf_closed hf_convex (1 : PosReal) x
+      f hf_proper hf_closed hf_convex (⟨1, by
+        change (0 : ℝ) < 1
+        exact zero_lt_one⟩ : Set.Ioi (0 : ℝ)) x
 
 end

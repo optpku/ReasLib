@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_59
+import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
+import ReasLib.Analysis.Optimization.ConstrainedProblem
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -35,6 +37,7 @@ theorem IsConvexLipschitzConstrainedMinimizationProblem.recovered_1
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_proper
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_proper (h := h) (C := C) (ℓh := ℓh) (hproblem := hproblem)
   | solve | apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_proper <;> assumption
+  | solve | symm; apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_proper <;> assumption
 
 #print axioms IsConvexLipschitzConstrainedMinimizationProblem.recovered_1
 
@@ -46,6 +49,7 @@ theorem IsConvexLipschitzConstrainedMinimizationProblem.recovered_2
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_lowerSemicontinuous
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_lowerSemicontinuous (h := h) (C := C) (ℓh := ℓh) (hproblem := hproblem)
   | solve | apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_lowerSemicontinuous <;> assumption
+  | solve | symm; apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_lowerSemicontinuous <;> assumption
 
 #print axioms IsConvexLipschitzConstrainedMinimizationProblem.recovered_2
 
@@ -57,6 +61,7 @@ theorem IsConvexLipschitzConstrainedMinimizationProblem.recovered_3
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_convex
   | exact _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_convex (h := h) (C := C) (ℓh := ℓh) (hproblem := hproblem)
   | solve | apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_convex <;> assumption
+  | solve | symm; apply _root_.IsConvexLipschitzConstrainedMinimizationProblem.objective_toEReal_convex <;> assumption
 
 #print axioms IsConvexLipschitzConstrainedMinimizationProblem.recovered_3
 end

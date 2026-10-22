@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
@@ -340,7 +341,7 @@ lemma convexOn_infimalConvolution_toReal :
 omit hf_closed in
 /-- Helper for Theorem 5.30: an exact minimizer of the defining slice problem produces the
 Euclidean subgradient `∇ ω (x - u)` of the real-valued infimal convolution at `x`. -/
-lemma gradientSub_mem_euclideanSubdifferentialAt_infimalConvolution_toReal_of_isMinOn
+lemma InfimalConvolution.gradient_mem_subdifferential_of_isMinOn
     (x u : E)
     (hu : IsMinOn (fun v : E ↦ f v + ω.toEReal (x - v)) Set.univ u) :
     ∇ ω (x - u) ∈ euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x := by
@@ -746,7 +747,7 @@ lemma quadraticUpperModel_infimalConvolution_toReal
         g ∈ euclideanSubdifferentialAt (fun z ↦ ((f □ ω.toEReal) z).toReal) x := by
       simp [hgset]
     have hgrad_data :=
-      differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton
+      Euclidean.differentiableAt_and_eq_gradient_of_singleton
         hconv hgset
     have hgrad : g = ∇ (fun z ↦ ((f □ ω.toEReal) z).toReal) x := hgrad_data.2
     -- Remove the residual `ε`-model error with an arbitrary positive slack.
@@ -855,7 +856,7 @@ theorem infimal_convolution_toReal_is_l_smooth
           (hω_smooth := hω_smooth) (hreal := hreal) hL_pos x with
         ⟨g, hgset⟩
       exact
-        (differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton
+        (Euclidean.differentiableAt_and_eq_gradient_of_singleton
           hconv hgset).1
     have hquad :=
       quadraticUpperModel_infimalConvolution_toReal
@@ -899,7 +900,7 @@ theorem hasGradientAt_infimal_convolution_toReal_of_isMinOn
   have hsub :
       ∇ ω (x - u) ∈
         euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x :=
-    gradientSub_mem_euclideanSubdifferentialAt_infimalConvolution_toReal_of_isMinOn
+    InfimalConvolution.gradient_mem_subdifferential_of_isMinOn
       (f := f) (ω := ω) (L := L) (hf_proper := hf_proper) (hf_convex := hf_convex)
       (hω_convex := hω_convex) (hω_smooth := hω_smooth) (hreal := hreal) (x := x) (u := u) hu
   have hgrad_eq :

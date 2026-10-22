@@ -6,7 +6,7 @@
     {
       "source_name": "log_one_add_lt_self",
       "certificate": "recovered_0",
-      "public_reference": "_root_.log_one_add_lt_self",
+      "public_reference": "_root_.Real.log_lt_sub_one_of_pos",
       "method": "original_type_proof"
     }
   ],
@@ -21,7 +21,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f80808c1a5564a679e42780ce84243f47f60c5a8499a3cd8b81889755902bacb",
-  "source_target_sha256": "1d6b799e325211c5382cdaa95da3078daeb4c566c68da34eda8eaa3b1e284fab"
+  "certificate_sha256": "7022f8e19a9ff2e38b2a9c9c4fcc59cc6ab8544137a1b3502625e9912fa55671",
+  "source_target_sha256": "046148cec84065e0bb566b149ec3273c451d6d259a47644101f19588fe686139"
 }

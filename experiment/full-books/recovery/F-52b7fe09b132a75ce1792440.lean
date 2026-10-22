@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_15
+import ReasLib.Analysis.Series.SquareTail
+import ReasLib.Analysis.SumIntegralComparisons
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -8,24 +10,24 @@ namespace Recovery_F_52b7fe09b132a75ce1792440
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
-/- Lemma 13.15 is `source-facing`: the primitive data are only the real sequence `a : ℕ → ℝ`, the
-non-summability hypothesis `¬ Summable (fun n ↦ |a n|)`, and the exponent `ε > 0`.
+                                                                                                 
+                                                                                  
 
-The domain-style owner sampling here is:
-- `_root_.summable_nat_add_iff` for canonical tail/shift control of series on `ℕ`;
-- `ENNReal.ofReal_tsum_of_nonneg` for nonnegative real series recorded in `ℝ≥0∞`;
-- `Filter.frequently_atTop'` for the canonical `atTop` formulation of "infinitely often";
-- `Set.Infinite.exists_gt` for the source-facing infinite-set view on `ℕ`.
+                                        
+                                                                                  
+                                                                                 
+                                                                                         
+                                                                          
 
-The square tail itself is genuinely a nonnegative infinite sum that need not be summable in `ℝ`, so
-the canonical owner remains the `ENNReal` series. The textbook conclusion speaks about infinitely
-many indices, so the main public statement stays `Set.Infinite`; the filter-level `atTop` view is
-kept only as a thin bridge theorem below. -/
+                                                                                                   
+                                                                                                 
+                                                                                                 
+                                            
 
-/-  Helper for Lemma 13.15: if the good-index set is not infinite, then beyond some positive index
-every square tail is strictly below the claimed lower bound. -/
+                                                                                                  
+                                                               
 
 lemma recovered_0
     {a : ℕ → ℝ} {ε : ℝ}
@@ -42,14 +44,16 @@ lemma recovered_0
   | exact _root_.eventually_tail_sq_lt_of_not_infinite
   | exact _root_.eventually_tail_sq_lt_of_not_infinite (a := a) (ε := ε) (hfinite := hfinite)
   | solve | apply _root_.eventually_tail_sq_lt_of_not_infinite <;> assumption
+  | solve | symm; apply _root_.eventually_tail_sq_lt_of_not_infinite <;> assumption
 
 #print axioms recovered_0
 
 lemma recovered_1 {a : ℕ → ℝ} (k n : ℕ) : 0 ≤ (a (n + k)) ^ 2 := by
   first
-  | exact _root_.shifted_sq_nonneg
-  | exact _root_.shifted_sq_nonneg (a := a) (k := k) (n := n)
-  | solve | apply _root_.shifted_sq_nonneg <;> assumption
+  | exact _root_.sq_nonneg
+  | exact _root_.sq_nonneg (a := a) (k := k) (n := n)
+  | solve | apply _root_.sq_nonneg <;> assumption
+  | solve | symm; apply _root_.sq_nonneg <;> assumption
 
 #print axioms recovered_1
 
@@ -62,6 +66,7 @@ lemma recovered_2
   | exact _root_.real_tail_sq_lt_of_ennreal_tail_sq_lt
   | exact _root_.real_tail_sq_lt_of_ennreal_tail_sq_lt (a := a) (k := k) (r := r) (_hr := _hr) (htail := htail)
   | solve | apply _root_.real_tail_sq_lt_of_ennreal_tail_sq_lt <;> assumption
+  | solve | symm; apply _root_.real_tail_sq_lt_of_ennreal_tail_sq_lt <;> assumption
 
 #print axioms recovered_2
 
@@ -73,6 +78,7 @@ lemma recovered_3
   | exact _root_.summable_shifted_sq_of_ennreal_tail_lt
   | exact _root_.summable_shifted_sq_of_ennreal_tail_lt (a := a) (k := k) (r := r) (htail := htail)
   | solve | apply _root_.summable_shifted_sq_of_ennreal_tail_lt <;> assumption
+  | solve | symm; apply _root_.summable_shifted_sq_of_ennreal_tail_lt <;> assumption
 
 #print axioms recovered_3
 
@@ -84,6 +90,7 @@ lemma recovered_4
   | exact _root_.rpow_sum_Ico_lower_bound
   | exact _root_.rpow_sum_Ico_lower_bound (δ := δ) (hδ := hδ) (K := K) (n := n) (hKn := hKn)
   | solve | apply _root_.rpow_sum_Ico_lower_bound <;> assumption
+  | solve | symm; apply _root_.rpow_sum_Ico_lower_bound <;> assumption
 
 #print axioms recovered_4
 
@@ -98,6 +105,7 @@ lemma recovered_5
   | exact _root_.weighted_square_interval_lower_bound
   | exact _root_.weighted_square_interval_lower_bound (a := a) (δ := δ) (hδ := hδ) (K := K) (m := m) (_hm := _hm)
   | solve | apply _root_.weighted_square_interval_lower_bound <;> assumption
+  | solve | symm; apply _root_.weighted_square_interval_lower_bound <;> assumption
 
 #print axioms recovered_5
 
@@ -113,6 +121,7 @@ lemma recovered_6
   | exact _root_.weighted_square_partial_sum_le_double_sum_add_correction
   | exact _root_.weighted_square_partial_sum_le_double_sum_add_correction (a := a) (δ := δ) (hδ := hδ) (K := K) (m := m) (hm := hm)
   | solve | apply _root_.weighted_square_partial_sum_le_double_sum_add_correction <;> assumption
+  | solve | symm; apply _root_.weighted_square_partial_sum_le_double_sum_add_correction <;> assumption
 
 #print axioms recovered_6
 
@@ -130,6 +139,7 @@ lemma recovered_7
   | exact _root_.double_sum_upper_bound_of_ennreal_tail_decay
   | exact _root_.double_sum_upper_bound_of_ennreal_tail_decay (a := a) (δ := δ) (hδ := hδ) (K := K) (hK := hK) (hTail := hTail)
   | solve | apply _root_.double_sum_upper_bound_of_ennreal_tail_decay <;> assumption
+  | solve | symm; apply _root_.double_sum_upper_bound_of_ennreal_tail_decay <;> assumption
 
 #print axioms recovered_7
 
@@ -146,6 +156,7 @@ lemma recovered_8
   | exact _root_.square_tail_correction_bound_at_K
   | exact _root_.square_tail_correction_bound_at_K (a := a) (δ := δ) (hδ := hδ) (K := K) (hK := hK) (hTail := hTail)
   | solve | apply _root_.square_tail_correction_bound_at_K <;> assumption
+  | solve | symm; apply _root_.square_tail_correction_bound_at_K <;> assumption
 
 #print axioms recovered_8
 
@@ -161,6 +172,7 @@ lemma recovered_9
   | exact _root_.weighted_square_partial_sums_bounded_of_ennreal_tail_decay
   | exact _root_.weighted_square_partial_sums_bounded_of_ennreal_tail_decay (a := a) (δ := δ) (hδ := hδ) (K := K) (hK := hK) (hTail := hTail)
   | solve | apply _root_.weighted_square_partial_sums_bounded_of_ennreal_tail_decay <;> assumption
+  | solve | symm; apply _root_.weighted_square_partial_sums_bounded_of_ennreal_tail_decay <;> assumption
 
 #print axioms recovered_9
 
@@ -177,6 +189,7 @@ lemma recovered_10
   | exact _root_.shifted_finite_cauchy_schwarz_abs_bound
   | exact _root_.shifted_finite_cauchy_schwarz_abs_bound (a := a) (δ := δ) (m := m)
   | solve | apply _root_.shifted_finite_cauchy_schwarz_abs_bound <;> assumption
+  | solve | symm; apply _root_.shifted_finite_cauchy_schwarz_abs_bound <;> assumption
 
 #print axioms recovered_10
 
@@ -188,6 +201,7 @@ lemma recovered_11
   | exact _root_.summable_abs_of_summable_weighted_sq
   | exact _root_.summable_abs_of_summable_weighted_sq (a := a) (δ := δ) (hδ := hδ) (hWeighted := hWeighted)
   | solve | apply _root_.summable_abs_of_summable_weighted_sq <;> assumption
+  | solve | symm; apply _root_.summable_abs_of_summable_weighted_sq <;> assumption
 
 #print axioms recovered_11
 
@@ -202,6 +216,7 @@ lemma recovered_12
   | exact _root_.summable_abs_of_eventually_sq_tail_decay
   | exact _root_.summable_abs_of_eventually_sq_tail_decay (a := a) (δ := δ) (hδ := hδ) (K := K) (hK := hK) (hTail := hTail)
   | solve | apply _root_.summable_abs_of_eventually_sq_tail_decay <;> assumption
+  | solve | symm; apply _root_.summable_abs_of_eventually_sq_tail_decay <;> assumption
 
 #print axioms recovered_12
 
@@ -216,6 +231,7 @@ theorem recovered_13
   | exact _root_.tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs
   | exact _root_.tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs (a := a) (ha := ha) (ε := ε) (hε := hε)
   | solve | apply _root_.tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs <;> assumption
+  | solve | symm; apply _root_.tail_sq_ge_rpow_neg_infinitely_often_of_not_summable_abs <;> assumption
 
 #print axioms recovered_13
 
@@ -229,6 +245,7 @@ theorem recovered_14
   | exact _root_.tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs
   | exact _root_.tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs (a := a) (ha := ha) (ε := ε) (hε := hε)
   | solve | apply _root_.tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs <;> assumption
+  | solve | symm; apply _root_.tail_sq_ge_rpow_neg_frequently_atTop_of_not_summable_abs <;> assumption
 
 #print axioms recovered_14
 

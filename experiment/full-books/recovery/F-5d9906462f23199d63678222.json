@@ -12,7 +12,7 @@
     {
       "source_name": "isMinOn_composite_model_objective_extendedIndicator_iff",
       "certificate": "recovered_1",
-      "public_reference": "_root_.isMinOn_composite_model_objective_extendedIndicator_iff",
+      "public_reference": "_root_.isMinOn_add_extendedIndicator_iff",
       "method": "original_type_proof"
     }
   ],
@@ -27,7 +27,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "87641831723037c12b36aa9a2fde9e07fccae2e53f7c63932345f6d7ad03b896",
-  "source_target_sha256": "82e228fe9118670402953097c965bf8c9b36d9b43c1ab38c71b6ca85a52ec16c"
+  "certificate_sha256": "ed674792c0b43dd7c4ece8a743b09da8997f8bbacafc81a8334a20464ea247dc",
+  "source_target_sha256": "dfde078a58083ebc5ef0740a0d7982fedc7daa383b8de24797f0fd1609165ced"
 }

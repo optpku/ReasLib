@@ -6,25 +6,25 @@
     {
       "source_name": "book_clusterPoint_atTop",
       "certificate": "recovered_0",
-      "public_reference": "_root_.book_clusterPoint_atTop",
+      "public_reference": "_root_.IsCofinal",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "book_clusterPoint_atBot",
       "certificate": "recovered_1",
-      "public_reference": "_root_.book_clusterPoint_atBot",
+      "public_reference": "_root_.IsCoinitial",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "book_clusterPoint_atTop_iff_not_bddAbove",
       "certificate": "recovered_2",
-      "public_reference": "_root_.book_clusterPoint_atTop_iff_not_bddAbove",
+      "public_reference": "_root_.not_bddAbove_iff_isCofinal",
       "method": "original_type_proof"
     },
     {
       "source_name": "book_clusterPoint_atBot_iff_not_bddBelow",
       "certificate": "recovered_3",
-      "public_reference": "_root_.book_clusterPoint_atBot_iff_not_bddBelow",
+      "public_reference": "_root_.not_bddAbove_iff_isCofinal",
       "method": "original_type_proof"
     },
     {
@@ -42,67 +42,67 @@
     {
       "source_name": "book_tendsto_atTop_iff_tendsto",
       "certificate": "recovered_6",
-      "public_reference": "_root_.book_tendsto_atTop_iff_tendsto",
+      "public_reference": "_root_.Real.tendsto_subtype_atTop_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "book_tendsto_atBot_iff_tendsto",
       "certificate": "recovered_7",
-      "public_reference": "_root_.book_tendsto_atBot_iff_tendsto",
+      "public_reference": "_root_.Real.tendsto_subtype_atBot_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "limit_atTop_unique",
       "certificate": "recovered_8",
-      "public_reference": "_root_.limit_atTop_unique",
+      "public_reference": "_root_.Real.tendsto_subtype_atTop_unique",
       "method": "original_type_proof"
     },
     {
       "source_name": "limit_atBot_unique",
       "certificate": "recovered_9",
-      "public_reference": "_root_.limit_atBot_unique",
+      "public_reference": "_root_.Real.tendsto_subtype_atBot_unique",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_3",
       "certificate": "recovered_10",
-      "public_reference": "_root_.example_3_5_3",
+      "public_reference": "_root_.Real.tendsto_one_div_abs_add_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_linear_shift_atTop",
       "certificate": "recovered_11",
-      "public_reference": "_root_.tendsto_linear_shift_atTop",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "sin_pi_two_n_add_half",
       "certificate": "recovered_12",
-      "public_reference": "_root_.sin_pi_two_n_add_half",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "sin_pi_two_n_add_three_halves",
       "certificate": "recovered_13",
-      "public_reference": "_root_.sin_pi_two_n_add_three_halves",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_4_limit_does_not_exist",
       "certificate": "recovered_14",
-      "public_reference": "_root_.example_3_5_4_limit_does_not_exist",
+      "public_reference": "_root_.Real.not_exists_tendsto_sin_pi_mul_atTop",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_4_sequence_limit",
       "certificate": "recovered_15",
-      "public_reference": "_root_.example_3_5_4_sequence_limit",
+      "public_reference": "_root_.Real.tendsto_sin_pi_mul_nat",
       "method": "original_type_proof"
     },
     {
       "source_name": "lemma_3_5_5",
       "certificate": "recovered_16",
-      "public_reference": "_root_.lemma_3_5_5",
+      "public_reference": "_root_.Real.tendsto_subtype_atTop_iff_seq_tendsto",
       "method": "original_type_proof"
     },
     {
@@ -114,25 +114,25 @@
     {
       "source_name": "book_tendsto_atTop_top_iff_tendsto",
       "certificate": "recovered_18",
-      "public_reference": "_root_.book_tendsto_atTop_top_iff_tendsto",
+      "public_reference": "_root_.Real.tendsto_subtype_atTop_atTop_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_7_lower_bound",
       "certificate": "recovered_19",
-      "public_reference": "_root_.example_3_5_7_lower_bound",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_7_half_eventually",
       "certificate": "recovered_20",
-      "public_reference": "_root_.example_3_5_7_half_eventually",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_7",
       "certificate": "recovered_21",
-      "public_reference": "_root_.example_3_5_7",
+      "public_reference": "_root_.Real.tendsto_one_add_sq_div_one_add_atTop",
       "method": "original_type_proof"
     },
     {
@@ -144,28 +144,35 @@
     {
       "source_name": "neg_quad_eventually_le",
       "certificate": "recovered_23",
-      "public_reference": "_root_.neg_quad_eventually_le",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_neg_quad_atTop_atBot",
       "certificate": "recovered_24",
-      "public_reference": "_root_.tendsto_neg_quad_atTop_atBot",
+      "public_reference": "_root_.Real.tendsto_neg_sq_add_atTop_atBot",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_9",
       "certificate": "recovered_25",
-      "public_reference": "_root_.example_3_5_9",
+      "public_reference": "_root_.Real.tendsto_exp_neg_sq_add_atTop",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "af78861892d6a77c213c53c5744c91e7312919896fbb54cf40b7e138c6d2407b",
-  "source_target_sha256": "6d572975392232962d4d547ce1ce02738b833d16f14c1c2bcc5fc51fb8b04f3d",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f7f201800baec2b611062fa7eef45c8f6baff59d2aa8511c4c3bc35f3c89f1a1",
+  "source_target_sha256": "999c430760003ee034a4e215d47d7d6444ca292219133860e69e679121b728ea"
 }

@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20
+import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_14
+import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_19
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -60,6 +62,7 @@ theorem recovered_0
   | exact _root_.one_dimensional_total_variation_split_even_edge_lt
   | exact _root_.one_dimensional_total_variation_split_even_edge_lt (i := i)
   | solve | apply _root_.one_dimensional_total_variation_split_even_edge_lt <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_even_edge_lt <;> assumption
 
 #print axioms recovered_0
 
@@ -69,7 +72,7 @@ def recovered_1
 
                                                                                          
 
-example : @recovered_1 = @_root_.one_dimensional_total_variation_split_even_edge := rfl
+example : @recovered_1 = (by first | exact @_root_.one_dimensional_total_variation_split_even_edge | (apply _root_.one_dimensional_total_variation_split_even_edge <;> assumption) | (intros; apply _root_.one_dimensional_total_variation_split_even_edge <;> assumption)) := rfl
 #print axioms recovered_1
 abbrev one_dimensional_total_variation_split_even_edge := @recovered_1
 
@@ -80,6 +83,7 @@ abbrev one_dimensional_total_variation_split_even_edge := @recovered_1
   | exact _root_.one_dimensional_total_variation_split_even_edge_val
   | exact _root_.one_dimensional_total_variation_split_even_edge_val (i := i)
   | solve | apply _root_.one_dimensional_total_variation_split_even_edge_val <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_even_edge_val <;> assumption
 
 #print axioms recovered_2
 
@@ -90,6 +94,7 @@ theorem recovered_3
   | exact _root_.one_dimensional_total_variation_split_odd_edge_lt
   | exact _root_.one_dimensional_total_variation_split_odd_edge_lt (i := i)
   | solve | apply _root_.one_dimensional_total_variation_split_odd_edge_lt <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_odd_edge_lt <;> assumption
 
 #print axioms recovered_3
 
@@ -99,7 +104,7 @@ def recovered_4
 
                                                                                             
 
-example : @recovered_4 = @_root_.one_dimensional_total_variation_split_odd_edge := rfl
+example : @recovered_4 = (by first | exact @_root_.one_dimensional_total_variation_split_odd_edge | (apply _root_.one_dimensional_total_variation_split_odd_edge <;> assumption) | (intros; apply _root_.one_dimensional_total_variation_split_odd_edge <;> assumption)) := rfl
 #print axioms recovered_4
 abbrev one_dimensional_total_variation_split_odd_edge := @recovered_4
 
@@ -110,6 +115,7 @@ abbrev one_dimensional_total_variation_split_odd_edge := @recovered_4
   | exact _root_.one_dimensional_total_variation_split_odd_edge_val
   | exact _root_.one_dimensional_total_variation_split_odd_edge_val (i := i)
   | solve | apply _root_.one_dimensional_total_variation_split_odd_edge_val <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_odd_edge_val <;> assumption
 
 #print axioms recovered_5
 
@@ -124,7 +130,7 @@ def recovered_6
                                                                                                   
                                  
 
-example : @recovered_6 = @_root_.one_dimensional_total_variation_split_even_edge_penalty := rfl
+example : @recovered_6 = (by first | exact @_root_.one_dimensional_total_variation_split_even_edge_penalty | (apply _root_.one_dimensional_total_variation_split_even_edge_penalty <;> assumption) | (intros; apply _root_.one_dimensional_total_variation_split_even_edge_penalty <;> assumption)) := rfl
 #print axioms recovered_6
 abbrev one_dimensional_total_variation_split_even_edge_penalty := @recovered_6
 
@@ -138,6 +144,7 @@ abbrev one_dimensional_total_variation_split_even_edge_penalty := @recovered_6
   | exact _root_.one_dimensional_total_variation_split_even_edge_penalty_apply
   | exact _root_.one_dimensional_total_variation_split_even_edge_penalty_apply (lam := lam) (x := x)
   | solve | apply _root_.one_dimensional_total_variation_split_even_edge_penalty_apply <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_even_edge_penalty_apply <;> assumption
 
 #print axioms recovered_7
 
@@ -152,7 +159,7 @@ def recovered_8
                                                                                                  
                                 
 
-example : @recovered_8 = @_root_.one_dimensional_total_variation_split_odd_edge_penalty := rfl
+example : @recovered_8 = (by first | exact @_root_.one_dimensional_total_variation_split_odd_edge_penalty | (apply _root_.one_dimensional_total_variation_split_odd_edge_penalty <;> assumption) | (intros; apply _root_.one_dimensional_total_variation_split_odd_edge_penalty <;> assumption)) := rfl
 #print axioms recovered_8
 abbrev one_dimensional_total_variation_split_odd_edge_penalty := @recovered_8
 
@@ -166,6 +173,7 @@ abbrev one_dimensional_total_variation_split_odd_edge_penalty := @recovered_8
   | exact _root_.one_dimensional_total_variation_split_odd_edge_penalty_apply
   | exact _root_.one_dimensional_total_variation_split_odd_edge_penalty_apply (lam := lam) (x := x)
   | solve | apply _root_.one_dimensional_total_variation_split_odd_edge_penalty_apply <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_odd_edge_penalty_apply <;> assumption
 
 #print axioms recovered_9
 local notation "G[" lam "]" =>
@@ -185,6 +193,7 @@ local notation "G[" lam "]" =>
   | exact _root_.one_dimensional_total_variation_split_penalties_apply
   | exact _root_.one_dimensional_total_variation_split_penalties_apply (lam := lam) (x := x)
   | solve | apply _root_.one_dimensional_total_variation_split_penalties_apply <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_split_penalties_apply <;> assumption
 
 #print axioms recovered_10
 
@@ -196,7 +205,7 @@ private def recovered_11 :
 
                                                                                            
 
-example : @recovered_11 = @(recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index") := rfl
+example : @recovered_11 = (by first | exact @(recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index") | (apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index") <;> assumption) | (intros; apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index") <;> assumption)) := rfl
 #print axioms recovered_11
 abbrev alternating_edge_index := @recovered_11
 
@@ -205,6 +214,7 @@ private theorem recovered_12 :
   first
   | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index_bijective")
   | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index_bijective") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_20.0.alternating_edge_index_bijective") <;> assumption
 
 #print axioms recovered_12
 
@@ -219,6 +229,7 @@ theorem recovered_13
   | exact _root_.adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum
   | exact _root_.adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum (x := x)
   | solve | apply _root_.adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum <;> assumption
+  | solve | symm; apply _root_.adjacent_edge_abs_sum_eq_even_edge_abs_sum_add_odd_edge_abs_sum <;> assumption
 
 #print axioms recovered_13
 
@@ -230,9 +241,10 @@ theorem recovered_14
       (∑ i : Fin (n / 2),
         |D[n + 1] x (one_dimensional_total_variation_split_odd_edge i)|) := by
   first
-  | exact _root_.total_variation_eq_even_odd_edge_abs_sum
-  | exact _root_.total_variation_eq_even_odd_edge_abs_sum (x := x)
-  | solve | apply _root_.total_variation_eq_even_odd_edge_abs_sum <;> assumption
+  | exact _root_.TotalVariation.eq_even_odd_edge_abs_sum
+  | exact _root_.TotalVariation.eq_even_odd_edge_abs_sum (x := x)
+  | solve | apply _root_.TotalVariation.eq_even_odd_edge_abs_sum <;> assumption
+  | solve | symm; apply _root_.TotalVariation.eq_even_odd_edge_abs_sum <;> assumption
 
 #print axioms recovered_14
 
@@ -245,6 +257,7 @@ theorem recovered_15
   | exact _root_.one_dimensional_total_variation_penalty_eq_split_penalties
   | exact _root_.one_dimensional_total_variation_penalty_eq_split_penalties (lam := lam) (x := x)
   | solve | apply _root_.one_dimensional_total_variation_penalty_eq_split_penalties <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_penalty_eq_split_penalties <;> assumption
 
 #print axioms recovered_15
 
@@ -258,6 +271,7 @@ theorem recovered_16
   | exact _root_.one_dimensional_total_variation_denoising_fits_dual_block_model
   | exact _root_.one_dimensional_total_variation_denoising_fits_dual_block_model (d := d) (lam := lam)
   | solve | apply _root_.one_dimensional_total_variation_denoising_fits_dual_block_model <;> assumption
+  | solve | symm; apply _root_.one_dimensional_total_variation_denoising_fits_dual_block_model <;> assumption
 
 #print axioms recovered_16
 
@@ -268,9 +282,10 @@ theorem recovered_17
         one_dimensional_total_variation_split_even_edge_penalty lam x +
         one_dimensional_total_variation_split_odd_edge_penalty lam x := by
   first
-  | exact _root_.denoising_objective_apply_eq_split_penalties
-  | exact _root_.denoising_objective_apply_eq_split_penalties (d := d) (x := x) (lam := lam)
-  | solve | apply _root_.denoising_objective_apply_eq_split_penalties <;> assumption
+  | exact _root_.TotalVariation.denoising_objective_apply_eq_split_penalties
+  | exact _root_.TotalVariation.denoising_objective_apply_eq_split_penalties (d := d) (x := x) (lam := lam)
+  | solve | apply _root_.TotalVariation.denoising_objective_apply_eq_split_penalties <;> assumption
+  | solve | symm; apply _root_.TotalVariation.denoising_objective_apply_eq_split_penalties <;> assumption
 
 #print axioms recovered_17
 end

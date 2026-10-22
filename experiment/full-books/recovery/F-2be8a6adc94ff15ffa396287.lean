@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_10
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15
+import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_4
+import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
+import ReasLib.Analysis.Optimization.PolytopeQuadratic
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -55,7 +59,7 @@ def recovered_0 (a : Fin l → E) : Set E :=
                                                                                                 
             
 
-example : @recovered_0 = @_root_.polytope_quadratic_feasible_set := rfl
+example : @recovered_0 = (by first | exact @_root_.polytope_quadratic_feasible_set | (apply _root_.polytope_quadratic_feasible_set <;> assumption) | (intros; apply _root_.polytope_quadratic_feasible_set <;> assumption)) := rfl
 #print axioms recovered_0
 
 abbrev recovered_1
@@ -67,7 +71,7 @@ abbrev recovered_1
                                                                                    
                            
 
-example : @recovered_1 = @_root_.polytope_quadratic_objective := rfl
+example : @recovered_1 = (by first | exact @_root_.polytope_quadratic_objective | (apply _root_.polytope_quadratic_objective <;> assumption) | (intros; apply _root_.polytope_quadratic_objective <;> assumption)) := rfl
 #print axioms recovered_1
 
 @[simp] theorem recovered_2
@@ -78,6 +82,7 @@ example : @recovered_1 = @_root_.polytope_quadratic_objective := rfl
   | exact _root_.polytope_quadratic_objective_apply
   | exact _root_.polytope_quadratic_objective_apply (Q := Q) (b := b) (x := x)
   | solve | apply _root_.polytope_quadratic_objective_apply <;> assumption
+  | solve | symm; apply _root_.polytope_quadratic_objective_apply <;> assumption
 
 #print axioms recovered_2
 
@@ -92,7 +97,7 @@ abbrev recovered_3
                                           
                                                                                                 
 
-example : @recovered_3 = @_root_.polytope_quadratic_problem := rfl
+example : @recovered_3 = (by first | exact @_root_.polytope_quadratic_problem | (apply _root_.polytope_quadratic_problem <;> assumption) | (intros; apply _root_.polytope_quadratic_problem <;> assumption)) := rfl
 #print axioms recovered_3
 
 @[simp] theorem recovered_4
@@ -103,6 +108,7 @@ example : @recovered_3 = @_root_.polytope_quadratic_problem := rfl
   | exact _root_.polytope_quadratic_problem_of_mem
   | exact _root_.polytope_quadratic_problem_of_mem (Q := Q) (b := b) (a := a) (x := x) (hx := hx)
   | solve | apply _root_.polytope_quadratic_problem_of_mem <;> assumption
+  | solve | symm; apply _root_.polytope_quadratic_problem_of_mem <;> assumption
 
 #print axioms recovered_4
 
@@ -114,6 +120,7 @@ example : @recovered_3 = @_root_.polytope_quadratic_problem := rfl
   | exact _root_.polytope_quadratic_problem_of_not_mem
   | exact _root_.polytope_quadratic_problem_of_not_mem (Q := Q) (b := b) (a := a) (x := x) (hx := hx)
   | solve | apply _root_.polytope_quadratic_problem_of_not_mem <;> assumption
+  | solve | symm; apply _root_.polytope_quadratic_problem_of_not_mem <;> assumption
 
 #print axioms recovered_5
 
@@ -126,7 +133,7 @@ def recovered_6
                                                                                             
                              
 
-example : @recovered_6 = @_root_.polytope_quadratic_optimal_value := rfl
+example : @recovered_6 = (by first | exact @_root_.polytope_quadratic_optimal_value | (apply _root_.polytope_quadratic_optimal_value <;> assumption) | (intros; apply _root_.polytope_quadratic_optimal_value <;> assumption)) := rfl
 #print axioms recovered_6
 
 theorem recovered_7
@@ -137,6 +144,7 @@ theorem recovered_7
   | exact _root_.polytope_quadratic_optimal_value_eq_sInf
   | exact _root_.polytope_quadratic_optimal_value_eq_sInf (Q := Q) (b := b) (a := a)
   | solve | apply _root_.polytope_quadratic_optimal_value_eq_sInf <;> assumption
+  | solve | symm; apply _root_.polytope_quadratic_optimal_value_eq_sInf <;> assumption
 
 #print axioms recovered_7
 end

@@ -1,0 +1,86 @@
+{
+  "item_key": "F-92f204e61182fd79caa34a39",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.ambient_toDual_comp_single_eq_block_toDual",
+      "certificate": "BlockProximalGradientAssumptions.recovered_1",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.ambient_toDual_comp_single_eq_block_toDual",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.piLp_block_update_hasFDerivAt",
+      "certificate": "BlockProximalGradientAssumptions.recovered_2",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.piLp_block_update_hasFDerivAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.ambient_fderiv_comp_single_eq_block_toDual",
+      "certificate": "BlockProximalGradientAssumptions.recovered_3",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.ambient_fderiv_comp_single_eq_block_toDual",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.ambient_gradient_coordinate_eq_block_gradient",
+      "certificate": "BlockProximalGradientAssumptions.recovered_4",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.ambient_gradient_coordinate_eq_block_gradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.ambientHasGradientAt_blockGradient",
+      "certificate": "BlockProximalGradientAssumptions.recovered_5",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.ambientHasGradientAt_blockGradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.scaled_piLp_separableSum_eq_coordinatewise",
+      "certificate": "BlockProximalGradientAssumptions.recovered_6",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.scaled_piLp_separableSum_eq_coordinatewise",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.prox_grad_operator_eq_block_partial_prox_grad_point_apply",
+      "certificate": "BlockProximalGradientAssumptions.recovered_7",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.prox_grad_operator_eq_block_partial_prox_grad_point_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.gradient_mapping_eq_block_partial_gradient_mapping_apply",
+      "certificate": "BlockProximalGradientAssumptions.recovered_8",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.gradient_mapping_eq_block_partial_gradient_mapping_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.prox_grad_operator_eq_block_partial_prox_grad_point_tuple",
+      "certificate": "BlockProximalGradientAssumptions.recovered_9",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.prox_grad_operator_eq_block_partial_prox_grad_point_tuple",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.gradient_mapping_eq_block_partial_gradient_mapping_tuple",
+      "certificate": "BlockProximalGradientAssumptions.recovered_10",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.gradient_mapping_eq_block_partial_gradient_mapping_tuple",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "2fc4fcfdc38cdd54d24effb22c006189add5744057043fd36a748eadf695ae8c",
+  "source_target_sha256": "c34938dd0b1999f8dc7f704d88c154a7a66b8524e69d48dffd166a38cdc3e2e8"
+}

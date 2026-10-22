@@ -30,7 +30,7 @@
     {
       "source_name": "tendsto_prod_one_sub_range_add_one_iff",
       "certificate": "recovered_4",
-      "public_reference": "_root_.tendsto_prod_one_sub_range_add_one_iff",
+      "public_reference": "_root_.Filter.tendsto_add_atTop_iff_nat",
       "method": "original_type_proof"
     },
     {
@@ -51,7 +51,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "96a854da2a13774fd27ab956c829d10078634e6b05ff2f9991a3d4924282fdcc",
-  "source_target_sha256": "483166c051c591a40b7100844e3c2369809c4bccdea7b1843517aa2915fb7bc6"
+  "certificate_sha256": "c81ab25249950000c9c5a27fa6988a8a13a71bf756f49d0db4bc535a4f77d0b9",
+  "source_target_sha256": "2aa703264af7a4fa48f20d89dca3f215817b074d33678582fc9acd2afe731343"
 }

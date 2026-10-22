@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Convex.Subdifferential
 public import ReasLib.Analysis.Normed.StrongDual
+public import ReasLib.Topology.Semicontinuity.EReal
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
@@ -223,6 +224,107 @@ lemma mem_strongDualSubdifferential_iff_forall_mem_effective_domain
   -- This is the public rewrite path from the strong-dual bridge back to the owner predicate.
   rw [mem_strongDualSubdifferential, mem_subdifferential,
     is_subgradient_at_iff_forall_mem_effective_domain]
+
+section
+
+open Filter
+open scoped Topology
+
+/-- A continuous-dual subgradient gives the affine support inequality at every point of the
+effective domain. -/
+lemma pointwise_subgradient_bound_on_effective_domain
+    (h : E → EReal) {x z : E} {g : StrongDual ℝ E}
+    (hg : g ∈ ∂ₛ h(x)) (hz : z ∈ effective_domain h) :
+    h x + (((g (z - x) : ℝ) : EReal)) ≤ h z := by
+  exact (mem_strongDualSubdifferential_iff_forall_mem_effective_domain h x g).mp hg |>.2 z hz
+
+/-- For a lower semicontinuous extended-real-valued function, the support value at the limits of
+convergent functional and base-point sequences is at most the liminf of the support values. -/
+lemma limit_support_liminf_lower_bound
+    (h : E → EReal) (hclosed : LowerSemicontinuous h) (a : ℕ → StrongDual ℝ E) (b : ℕ → E)
+    {aBar : StrongDual ℝ E} {bBar z : E}
+    (ha : Tendsto a atTop (𝓝 aBar))
+    (hb : Tendsto b atTop (𝓝 bBar)) :
+    h bBar + (((aBar (z - bBar) : ℝ) : EReal)) ≤
+      Filter.liminf (fun k ↦ h (b k) + (((a k) (z - b k) : ℝ) : EReal)) atTop := by
+  let v : ℕ → EReal := fun k ↦ (((a k) (z - b k) : ℝ) : EReal)
+  have hh :
+      h bBar ≤ Filter.liminf (fun k ↦ h (b k)) atTop :=
+    lowerSemicontinuous_value_le_liminf_along_sequence h hclosed hb
+  have hv :
+      Tendsto v atTop (𝓝 (((aBar (z - bBar) : ℝ) : EReal))) :=
+    tendsto_subgradient_pairing_ereal a b ha hb
+  calc
+    h bBar + (((aBar (z - bBar) : ℝ) : EReal))
+        = h bBar + Filter.liminf v atTop := by
+            rw [hv.liminf_eq]
+    _ ≤ Filter.liminf (fun k ↦ h (b k)) atTop + Filter.liminf v atTop := by
+      exact add_le_add hh le_rfl
+    _ ≤ Filter.liminf (fun k ↦ h (b k) + v k) atTop := by
+      simpa [v] using
+        (EReal.le_liminf_add (u := fun k ↦ h (b k)) (v := v) (f := atTop))
+
+/-- Limits of continuous-dual subgradients and their base points preserve the affine support
+inequality on the effective domain of a lower semicontinuous extended-real-valued function. -/
+lemma limit_subgradient_inequality_on_effective_domain
+    (h : E → EReal) (hclosed : LowerSemicontinuous h) (a : ℕ → StrongDual ℝ E) (b : ℕ → E)
+    {aBar : StrongDual ℝ E} {bBar z : E}
+    (hsub : ∀ k : ℕ, a k ∈ ∂ₛ h(b k))
+    (ha : Tendsto a atTop (𝓝 aBar))
+    (hb : Tendsto b atTop (𝓝 bBar))
+    (hz : z ∈ effective_domain h) :
+    h bBar + (((aBar (z - bBar) : ℝ) : EReal)) ≤ h z := by
+  let u : ℕ → EReal := fun k ↦ h (b k) + (((a k) (z - b k) : ℝ) : EReal)
+  have hu_le : ∀ᶠ k in atTop, u k ≤ h z := by
+    exact Eventually.of_forall fun k ↦
+      pointwise_subgradient_bound_on_effective_domain h (hsub k) hz
+  calc
+    h bBar + (((aBar (z - bBar) : ℝ) : EReal)) ≤ Filter.liminf u atTop := by
+      simpa [u] using
+        limit_support_liminf_lower_bound h hclosed a b ha hb (z := z)
+    _ ≤ h z := Filter.liminf_le_of_frequently_le' hu_le.frequently
+
+/-- The limit of base points of a convergent sequence of continuous-dual subgradients belongs
+to the effective domain of the lower semicontinuous extended-real-valued function. -/
+lemma limit_basepoint_mem_effective_domain
+    (h : E → EReal) (hclosed : LowerSemicontinuous h) (a : ℕ → StrongDual ℝ E) (b : ℕ → E)
+    {aBar : StrongDual ℝ E} {bBar : E}
+    (hsub : ∀ k : ℕ, a k ∈ ∂ₛ h(b k))
+    (ha : Tendsto a atTop (𝓝 aBar))
+    (hb : Tendsto b atTop (𝓝 bBar)) :
+    bBar ∈ effective_domain h := by
+  have hsub0 := hsub 0
+  rw [mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_iff_forall_mem_effective_domain] at hsub0
+  have hb0 : b 0 ∈ effective_domain h := hsub0.1
+  refine mem_effective_domain.mpr <| lt_top_iff_ne_top.mpr ?_
+  intro hbBar_top
+  have hlimit :
+      h bBar + (((aBar (b 0 - bBar) : ℝ) : EReal)) ≤ h (b 0) :=
+    limit_subgradient_inequality_on_effective_domain h hclosed a b
+      (z := b 0) hsub ha hb hb0
+  rw [hbBar_top, EReal.top_add_coe] at hlimit
+  have hb0_top : h (b 0) = ⊤ := le_antisymm le_top hlimit
+  exact (mem_effective_domain.mp hb0).ne hb0_top
+
+/-- For a lower semicontinuous extended-real-valued function, simultaneous convergence of
+continuous-dual subgradients and their base points preserves subgradient membership. -/
+theorem mem_strongDualSubdifferential_of_tendsto_subgradient_sequences
+    (h : E → EReal) (hclosed : LowerSemicontinuous h) (a : ℕ → StrongDual ℝ E) (b : ℕ → E)
+    {aBar : StrongDual ℝ E} {bBar : E}
+    (hsub : ∀ k : ℕ, a k ∈ ∂ₛ h(b k))
+    (ha : Tendsto a atTop (𝓝 aBar))
+    (hb : Tendsto b atTop (𝓝 bBar)) :
+    aBar ∈ ∂ₛ h(bBar) := by
+  rw [mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_iff_forall_mem_effective_domain]
+  refine ⟨limit_basepoint_mem_effective_domain h hclosed a b hsub ha hb, ?_⟩
+  intro z hz
+  simpa [ge_iff_le] using
+    limit_subgradient_inequality_on_effective_domain h hclosed a b
+      (z := z) hsub ha hb hz
+
+end
 
 /-- Adding a scalar multiple of a continuous linear functional annihilating the direction
 of the effective domain preserves continuous-dual subgradient membership. -/

@@ -6,7 +6,7 @@
     {
       "source_name": "normalized_norm_eq_one",
       "certificate": "recovered_0",
-      "public_reference": "_root_.normalized_norm_eq_one",
+      "public_reference": "_root_.norm_smul_inv_norm",
       "method": "original_type_proof"
     },
     {
@@ -45,7 +45,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "73b9de26ffd808fe2fef8c187780844bf6a51315088a9b272d78f3e429390564",
-  "source_target_sha256": "4e3505f8a56ac1e7a86eb8ccae4e4ef2d0875dcfcce61fa1de391860b70c704d"
+  "certificate_sha256": "fe5ff40cd51804ed835ba4225e3bf2c005ac0851bd946ede063bb424a1588865",
+  "source_target_sha256": "633b88474c092cec17cf8a844995005d2e3cd18a44d3e079c2e85e62ecfbd684"
 }

@@ -1,3 +1,5 @@
+import ReasLib.Analysis.Convex.Conjugate.Smooth
+import ReasLib.Analysis.Convex.StrongConvexity
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal
@@ -526,7 +528,7 @@ lemma differentiableAt_primalConjugate_of_proper_closed_strongConvexOn
         (fun y : StrongDual ℝ E ↦ (conjugate_function_strongDual f y).toReal)
         Set.univ
         (Real.toNNReal (1 / σ)) :=
-    is_l_smooth_on_toReal_conjugate_function_strongDual_of_proper_closed_strongConvexOn
+    conjugate_function_strongDual.isLSmoothOn_of_strongConvexOn
       σ hσ f hf_proper hf_closed hstrong
   have hdual :
       DifferentiableAt ℝ
@@ -704,7 +706,7 @@ lemma pairingEqAddConjugate_iff_memSubdifferential_ofProper
 /-- Helper for Text 9.4: after normalizing the primal conjugate through the Riesz map, a
 subgradient of `x ↦ ((f∗ x).toReal : EReal)` at `g` is the same as the evaluation subgradient of
 `conjugate_function f` at `toDualMap g`. -/
-lemma toDualMap_mem_subdifferential_primalConjugate_iff_eval_mem_subdifferential_conjugate
+lemma PrimalConjugate.mem_subdifferential_iff_eval
     {f : E → EReal}
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f)
@@ -856,7 +858,7 @@ lemma toDualMap_mem_subdifferential_primalConjugate_iff_eval_mem_subdifferential
 
 /-- Helper for Text 9.4: pulling the conjugate subdifferential back along the Riesz map turns
 evaluation functionals into Euclidean subgradients of the primal conjugate. -/
-lemma evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalConjugate
+lemma PrimalConjugate.eval_mem_iff_euclideanSubdifferentialAt
     {f : E → EReal}
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f)
@@ -868,7 +870,7 @@ lemma evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalCo
   -- Route correction: keep the owner Fenchel bridge separate from the Euclidean bookkeeping.
   rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
   exact
-    (toDualMap_mem_subdifferential_primalConjugate_iff_eval_mem_subdifferential_conjugate
+    (PrimalConjugate.mem_subdifferential_iff_eval
       hf_proper hf_closed hf_convex hfinite).symm
 
 -- Proof sketch: because `hω.subset_effective_domain` puts `C` inside `effective_domain ω` and
@@ -1060,7 +1062,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
           hfTilde_proper hsub_owner
       have hsub_primal :
           xNext ∈ euclideanSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 :=
-        (evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalConjugate
+        (PrimalConjugate.eval_mem_iff_euclideanSubdifferentialAt
           hfTilde_proper hfTilde_closed hfTilde_convex hfinite_primal).1 heval_conj
       -- Proposition 3.14 collapses the Euclidean subdifferential to the conjugate gradient.
       simpa [fTilde, g0, hsingleton] using hsub_primal
@@ -1077,7 +1079,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
       have heval_conj :
           Module.Dual.eval ℝ E xNext ∈
             ∂ (conjugate_function fTilde)(toDualMap ℝ E g0) :=
-        (evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalConjugate
+        (PrimalConjugate.eval_mem_iff_euclideanSubdifferentialAt
           hfTilde_proper hfTilde_closed hfTilde_convex hfinite_primal).2 hsub_primal
       have hsub_owner :
           (toDualMap ℝ E g0 : Module.Dual ℝ E) ∈ ∂ fTilde(xNext) :=

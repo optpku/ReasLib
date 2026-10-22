@@ -9,6 +9,10 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_22
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_23
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_17
 import Mathlib.Data.List.TFAE
+import ReasLib.Analysis.Convex.Subdifferential
+import ReasLib.Analysis.Convex.StrongConvexity
+import ReasLib.Analysis.Convex.EuclideanSubdifferential
+import ReasLib.Analysis.Convex.StrongConvexity.Euclidean
 
 -- Declarations for this item will be appended below by the statement pipeline.
 
@@ -18,60 +22,47 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/- This file is `source-facing` for the first-order characterization of strong convexity. The
-extended-real convex-analysis owners it uses are already upstream: `effective_domain` and
-`IsProperExtendedRealFunction` from Definition 2.5, `is_convex_function` from Definition 2.6, and
-`subdifferential` from Definition 3.2. This file keeps only the new strong-convexity predicates
-and equivalence theorem built on top of those owners. -/
+/- This file is `source-facing` for the first-order characterization of strong convexity.
+The algebraic-dual quadratic support and strong-monotonicity API is owned by
+`ReasLib.Analysis.Convex.Subdifferential`, and its strong-convexity implication by
+`ReasLib.Analysis.Convex.StrongConvexity`. The remaining source presentation and Euclidean
+equivalence theorem are retained here. -/
 
-#check subdifferential
+/- Theorem 5.24: subgradient_quadratic_lower_bound. -/
+#check (_root_.subgradient_quadratic_lower_bound :
+    ∀ (f : E → EReal) (σ : ℝ), Prop)
 
-/-- The first-order lower quadratic support inequality for an extended-real-valued convex
-function. This is the source clause (ii), written with dual pairings `g (y - x)` instead of the
-Euclidean inner-product notation. -/
-def subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
-    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal)
-
-/-- A quadratic lower-bound hypothesis may be applied directly to `x`, `g ∈ ∂ f(x)`, and
-`y ∈ effective_domain f`. -/
-theorem subgradient_quadratic_lower_bound.apply {f : E → EReal} {σ : ℝ}
+/- Theorem 5.24: subgradient_quadratic_lower_bound.apply. -/
+#check (_root_.subgradient_quadratic_lower_bound.apply :
+    ∀ {f : E → EReal} {σ : ℝ}
     (h : subgradient_quadratic_lower_bound f σ) (x : E) {g : Module.Dual ℝ E}
-    (hg : g ∈ ∂f(x)) (y : E) (hy : y ∈ effective_domain f) :
-    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-  h x g hg y hy
+    (hg : g ∈ ∂f(x)) (y : E) (hy : y ∈ effective_domain f),
+    f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal))
 
-/-- Unfolding `subgradient_quadratic_lower_bound` gives exactly the displayed quadratic
-subgradient lower bound. -/
-@[simp] theorem subgradient_quadratic_lower_bound_iff
-    {f : E → EReal} {σ : ℝ} :
+/- Theorem 5.24: subgradient_quadratic_lower_bound_iff. -/
+#check (_root_.subgradient_quadratic_lower_bound_iff :
+    ∀ {f : E → EReal} {σ : ℝ},
     subgradient_quadratic_lower_bound f σ ↔
       ∀ x : E, ∀ g ∈ ∂ f(x), ∀ y ∈ effective_domain f,
-        f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
-  rfl
+        f y ≥ f x + ((g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal))
 
-/-- The strong monotonicity inequality for the subdifferential of an extended-real-valued convex
-function. This is the source clause (iii), written in dual-pairing form. -/
-def subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
-    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y)
+/- Theorem 5.24: subdifferential_strong_monotonicity. -/
+#check (_root_.subdifferential_strong_monotonicity :
+    ∀ (f : E → EReal) (σ : ℝ), Prop)
 
-/-- A strong-monotonicity hypothesis may be applied directly to a pair of points and
-subgradients `gₓ ∈ ∂ f(x)`, `gᵧ ∈ ∂ f(y)`. -/
-theorem subdifferential_strong_monotonicity.apply {f : E → EReal} {σ : ℝ}
+/- Theorem 5.24: subdifferential_strong_monotonicity.apply. -/
+#check (_root_.subdifferential_strong_monotonicity.apply :
+    ∀ {f : E → EReal} {σ : ℝ}
     (h : subdifferential_strong_monotonicity f σ) (x y : E)
-    {gₓ gᵧ : Module.Dual ℝ E} (hgₓ : gₓ ∈ ∂f(x)) (hgᵧ : gᵧ ∈ ∂f(y)) :
-    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) :=
-  h x y gₓ hgₓ gᵧ hgᵧ
+    {gₓ gᵧ : Module.Dual ℝ E} (hgₓ : gₓ ∈ ∂f(x)) (hgᵧ : gᵧ ∈ ∂f(y)),
+    σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y))
 
-/-- Unfolding `subdifferential_strong_monotonicity` gives exactly the displayed strong
-monotonicity inequality for pairs of subgradients. -/
-@[simp] theorem subdifferential_strong_monotonicity_iff
-    {f : E → EReal} {σ : ℝ} :
+/- Theorem 5.24: subdifferential_strong_monotonicity_iff. -/
+#check (_root_.subdifferential_strong_monotonicity_iff :
+    ∀ {f : E → EReal} {σ : ℝ},
     subdifferential_strong_monotonicity f σ ↔
       ∀ x y : E, ∀ gₓ ∈ ∂ f(x), ∀ gᵧ ∈ ∂ f(y),
-        σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y) := by
-  rfl
+        σ * ‖x - y‖ ^ (2 : ℕ) ≤ (gₓ - gᵧ) (x - y))
 
 -- Proof sketch: use the canonical owner-level strong-convexity statement
 -- `StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal)` for clause (i). For
@@ -81,178 +72,17 @@ monotonicity inequality for pairs of subgradients. -/
 -- Lemma 5.22 together with the line-segment principle from Lemma 5.23, and integrate the strong
 -- monotonicity estimate. For `(ii) → (i)`, apply (ii) at interior convex-combination points along
 -- perturbed segments and pass to the endpoint limit using lower semicontinuity of `f`.
-/-- Helper for the main strong-convexity equivalence: strong convexity on `effective_domain f`
-implies the quadratic lower
-support inequality for every ambient subgradient. -/
-lemma subgradientQuadraticLowerBound_of_strongConvexOn
-    {f : E → EReal} {σ : ℝ} (hσ : 0 < σ) (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hstrong : StrongConvexOn (effective_domain f) σ (fun z ↦ (f z).toReal)) :
-    subgradient_quadratic_lower_bound f σ := by
-  intro x g hg y hy
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hg).1
-  by_cases hxy : x = y
-  · -- When the two points coincide, the quadratic term vanishes and the claim is tautological.
-    subst y
-    rw [ge_iff_le]
-    have hfx :
-        f x = (((f x).toReal : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-    rw [hfx]
-    simp
-  · -- Route correction: prove the lower support estimate directly from `StrongConvexOn` by
-    -- comparing the subgradient slope at `x` with the strong-convex Jensen inequality on short
-    -- segments from `x` to `y`, then force the endpoint coefficient by a small-parameter
-    -- contradiction.
-    let fx : ℝ := (f x).toReal
-    let fy : ℝ := (f y).toReal
-    let q : ℝ := (σ / 2) * ‖x - y‖ ^ (2 : ℕ)
-    have hq_pos : 0 < q := by
-      dsimp [q]
-      have hnorm_pos : 0 < ‖x - y‖ := by
-        refine norm_pos_iff.mpr ?_
-        exact sub_ne_zero.mpr hxy
-      positivity
-    have hfx :
-        f x = ((fx : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-    have hfy :
-        f y = ((fy : ℝ) : EReal) := by
-      exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-    have hsub_base :
-        g (y - x) ≤ fy - fx :=
-      subgradient_eval_le_toReal_sub f x y (fun z _ ↦ h_ne_bot z) hx hy hg
-    have hquad_real :
-        g (y - x) + q ≤ fy - fx := by
-      by_contra hfail
-      have hfail' : fy - fx < g (y - x) + q := by
-        linarith
-      let δ : ℝ := g (y - x) + q - (fy - fx)
-      have hδ_pos : 0 < δ := by
-        dsimp [δ]
-        linarith
-      let t : ℝ := min (1 / 2 : ℝ) (δ / (2 * q))
-      have ht_pos : 0 < t := by
-        dsimp [t]
-        refine lt_min ?_ ?_
-        · norm_num
-        · positivity
-      have ht_nonneg : 0 ≤ t := ht_pos.le
-      have ht_le_half : t ≤ (1 / 2 : ℝ) := by
-        dsimp [t]
-        exact min_le_left _ _
-      have ht_lt_one : t < 1 := by
-        linarith
-      have h_one_sub_nonneg : 0 ≤ 1 - t := by
-        linarith
-      let z : E := (1 - t) • x + t • y
-      have hz_mem : z ∈ effective_domain f := by
-        refine hstrong.1 hx hy h_one_sub_nonneg ht_nonneg ?_
-        linarith
-      have hz_sub : z - x = t • (y - x) := by
-        dsimp [z]
-        calc
-          ((1 - t) • x + t • y) - x
-              = ((1 - t) • x + t • y) + (-1 : ℝ) • x := by
-                  simp [sub_eq_add_neg]
-          _ = t • (y - x) := by
-                  simp [sub_eq_add_neg, smul_add, add_smul, add_left_comm, add_comm]
-      have hsub_z :
-          t * g (y - x) ≤ (f z).toReal - fx := by
-        have hsub :=
-          subgradient_eval_le_toReal_sub f x z (fun z' _ ↦ h_ne_bot z') hx hz_mem hg
-        rw [hz_sub, map_smul, smul_eq_mul] at hsub
-        simpa [fx] using hsub
-      have hstrong_z :
-          (f z).toReal ≤
-            (1 - t) * fx + t * fy - (1 - t) * t * q := by
-        dsimp [z, fx, fy, q]
-        simpa [mul_assoc, mul_left_comm, mul_comm] using
-          hstrong.2 hx hy h_one_sub_nonneg ht_nonneg (by linarith)
-      have hscaled :
-          t * g (y - x) ≤ t * (fy - fx) - t * (1 - t) * q := by
-        linarith
-      have hbound :
-          g (y - x) ≤ fy - fx - (1 - t) * q := by
-        nlinarith
-      have hδ_le_tq : δ ≤ t * q := by
-        dsimp [δ]
-        linarith
-      have ht_le_ratio : t ≤ δ / (2 * q) := by
-        dsimp [t]
-        exact min_le_right _ _
-      have htq_le_halfδ : t * q ≤ δ / 2 := by
-        have hmul : t * q ≤ (δ / (2 * q)) * q :=
-          mul_le_mul_of_nonneg_right ht_le_ratio hq_pos.le
-        calc
-          t * q ≤ (δ / (2 * q)) * q := hmul
-          _ = δ / 2 := by
-            field_simp [hq_pos.ne']
-      linarith
-    -- Convert the real inequality back to the original `EReal` lower support statement.
-    rw [ge_iff_le, hfx, hfy]
-    have hsum_real : fx + (g (y - x) + q) ≤ fy := by
-      linarith
-    have hsum_ereal :
-        (((fx + (g (y - x) + q) : ℝ) : EReal)) ≤ ((fy : ℝ) : EReal) :=
-      EReal.coe_le_coe hsum_real
-    simpa [fx, fy, q, norm_sub_rev, EReal.coe_add, add_assoc] using hsum_ereal
+/- Theorem 5.24: subgradientQuadraticLowerBound_of_strongConvexOn. -/
+#check (_root_.subgradientQuadraticLowerBound_of_strongConvexOn :
+    ∀ {f : E → EReal} {σ : ℝ} (hσ : 0 < σ) (h_ne_bot : ∀ z, f z ≠ ⊥)
+    (hstrong : StrongConvexOn (effective_domain f) σ (fun z ↦ (f z).toReal)),
+    subgradient_quadratic_lower_bound f σ)
 
-/-- Helper for the main strong-convexity equivalence: the quadratic lower support inequality
-implies strong monotonicity
-of the subdifferential by applying it once in each direction and adding the results. -/
-lemma subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound
-    {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
-    (hquad : subgradient_quadratic_lower_bound f σ) :
-    subdifferential_strong_monotonicity f σ := by
-  intro x y gₓ hgₓ gᵧ hgᵧ
-  have hx : x ∈ effective_domain f := (mem_subdifferential.mp hgₓ).1
-  have hy : y ∈ effective_domain f := (mem_subdifferential.mp hgᵧ).1
-  have hxy :
-      f y ≥
-        f x + ((gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad.apply x hgₓ y hy
-  have hyx :
-      f x ≥
-        f y + ((gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) : ℝ) : EReal) :=
-    hquad.apply y hgᵧ x hx
-  have hfx :
-      f x = ((((f x).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hx) (h_ne_bot x)).symm
-  have hfy :
-      f y = ((((f y).toReal : ℝ)) : EReal) := by
-    exact (EReal.coe_toReal (ne_of_lt hy) (h_ne_bot y)).symm
-  have hxy_real :
-      gₓ (y - x) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hxy
-    have hxy_real' :
-        (f x).toReal + (gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ)) ≤ (f y).toReal := by
-      exact_mod_cast hxy
-    have hxy_real'' :
-        gₓ (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal := by
-      linarith
-    simpa [norm_sub_rev] using hxy_real''
-  have hyx_real :
-      gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal := by
-    rw [ge_iff_le, hfx, hfy] at hyx
-    have hyx_real' :
-        (f y).toReal + (gᵧ (x - y) + (σ / 2) * ‖x - y‖ ^ (2 : ℕ)) ≤ (f x).toReal := by
-      exact_mod_cast hyx
-    linarith
-  -- Rewrite the two support estimates so the common quadratic term can be added.
-  have hxy_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f y).toReal - (f x).toReal + gₓ (x - y) := by
-    have hgₓ_neg : gₓ (y - x) = -gₓ (x - y) := by
-      rw [show y - x = -(x - y) by abel, map_neg]
-    rw [hgₓ_neg] at hxy_real
-    linarith
-  have hyx_shift :
-      (σ / 2) * ‖x - y‖ ^ (2 : ℕ) ≤ (f x).toReal - (f y).toReal - gᵧ (x - y) := by
-    linarith
-  -- The function-value differences cancel after adding the two directional estimates.
-  have hpairing :
-      σ * ‖x - y‖ ^ (2 : ℕ) ≤ gₓ (x - y) - gᵧ (x - y) := by
-    linarith
-  simpa [sub_eq_add_neg] using hpairing
+/- Theorem 5.24: subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound. -/
+#check (_root_.subdifferentialStrongMonotonicity_of_subgradientQuadraticLowerBound :
+    ∀ {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
+    (hquad : subgradient_quadratic_lower_bound f σ),
+    subdifferential_strong_monotonicity f σ)
 
 /-- Helper for the main strong-convexity equivalence: convexity of `f` keeps every segment between
 two effective-domain
@@ -458,9 +288,30 @@ section Euclidean
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
--- Semantic recall: Chapter 5 already provides the source-facing owner
--- `is_strongly_convex_function`, and Chapter 3 already provides the vector-side owner
--- `euclideanSubdifferential`; the dual-pairing predicates above remain companion bridge forms.
+-- The source-facing strong-convexity and Euclidean subdifferential owners are imported above;
+-- the dual-pairing predicates remain companion bridge forms.
+
+/-- The Euclidean subdifferential is strongly monotone with modulus `σ`. -/
+abbrev euclidean_subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
+  Euclidean.euclidean_subdifferential_strong_monotonicity f σ
+
+/-- The Euclidean strong-monotonicity predicate is equivalent to its defining inequality. -/
+theorem euclidean_subdifferential_strong_monotonicity_iff
+    {f : E → EReal} {σ : ℝ} :
+    euclidean_subdifferential_strong_monotonicity f σ ↔
+      ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
+        σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y) :=
+  Euclidean.euclidean_subdifferential_strong_monotonicity_iff
+
+/-- Strong convexity is equivalent to strong monotonicity of the Euclidean subdifferential. -/
+theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
+    [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
+    (hf_proper : IsProperExtendedRealFunction f)
+    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
+    is_strongly_convex_function f σ ↔
+      euclidean_subdifferential_strong_monotonicity f σ :=
+  Euclidean.is_strongly_convex_function_iff_euclidean_strong_monotonicity
+    hσ hf_proper hf_closed hf_convex
 
 /-- The Euclidean/vector-side quadratic lower support inequality from source clause (ii). -/
 def euclidean_subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
@@ -475,21 +326,6 @@ theorem euclidean_subgradient_quadratic_lower_bound_iff
       ∀ x : E, ∀ g ∈ euclideanSubdifferential f x, ∀ y ∈ effective_domain f,
         f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
   -- This clause is definitionally the displayed Euclidean quadratic support inequality.
-  rfl
-
-/-- The Euclidean/vector-side strong monotonicity inequality from source clause (iii). -/
-def euclidean_subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
-    σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y)
-
-/-- Unfolding `euclidean_subdifferential_strong_monotonicity` gives exactly the displayed
-strong monotonicity inequality for Euclidean subgradients. -/
-theorem euclidean_subdifferential_strong_monotonicity_iff
-    {f : E → EReal} {σ : ℝ} :
-    euclidean_subdifferential_strong_monotonicity f σ ↔
-      ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
-        σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y) := by
-  -- This clause is definitionally the displayed Euclidean strong-monotonicity inequality.
   rfl
 
 /-- Helper for Theorem 5.24: every owner subgradient has a Euclidean representative with the same
@@ -1308,22 +1144,7 @@ theorem is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, strong convexity is equivalent to strong monotonicity
 of the Euclidean subdifferential. -/
-theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
-    [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
-    (hf_proper : IsProperExtendedRealFunction f)
-    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
-    is_strongly_convex_function f σ ↔ euclidean_subdifferential_strong_monotonicity f σ := by
-  -- Read off the first and third clauses from the assembled TFAE.
-  exact
-    List.TFAE.out
-      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
-        f σ hσ hf_proper hf_closed hf_convex)
-      0 2
-      (by rfl)
-      (by rfl)
-
-
-@[deprecated is_strongly_convex_function_iff_euclidean_strong_monotonicity (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity := is_strongly_convex_function_iff_euclidean_strong_monotonicity
+@[deprecated Euclidean.is_strongly_convex_function_iff_euclidean_strong_monotonicity (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity := Euclidean.is_strongly_convex_function_iff_euclidean_strong_monotonicity
 
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, the Euclidean subgradient quadratic lower-support

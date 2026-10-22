@@ -3,6 +3,7 @@ import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_14
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
+import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -55,10 +56,10 @@ theorem recovered_1
     (hsub : euclideanSubdifferentialAt f x = {g}) :
     DifferentiableAt ℝ f x ∧ g = ∇ f x := by
   first
-  | exact _root_.differentiableAt_and_eq_gradient_of_singleton_subdifferential
-  | exact _root_.differentiableAt_and_eq_gradient_of_singleton_subdifferential (f := f) (hf := hf) (x := x) (g := g) (hsub := hsub)
-  | solve | apply _root_.differentiableAt_and_eq_gradient_of_singleton_subdifferential <;> assumption
-  | solve | symm; apply _root_.differentiableAt_and_eq_gradient_of_singleton_subdifferential <;> assumption
+  | exact _root_.Euclidean.differentiableAt_and_eq_gradient_of_singleton
+  | exact _root_.Euclidean.differentiableAt_and_eq_gradient_of_singleton (f := f) (hf := hf) (x := x) (g := g) (hsub := hsub)
+  | solve | apply _root_.Euclidean.differentiableAt_and_eq_gradient_of_singleton <;> assumption
+  | solve | symm; apply _root_.Euclidean.differentiableAt_and_eq_gradient_of_singleton <;> assumption
 
 #print axioms recovered_1
 

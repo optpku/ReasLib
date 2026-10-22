@@ -1,0 +1,58 @@
+{
+  "item_key": "F-2249b334937b735db6647093",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Proposition_4_23.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "toERealLowerSemicontinuousOfConvexOnUniv",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.toERealLowerSemicontinuousOfConvexOnUniv",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isConvexFunctionAddRealLift",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.isConvexFunctionAddRealLift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "addRealLiftClosedConvex",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.addRealLiftClosedConvex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isProperExtendedRealFunction_addRealLift",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_23.0.isProperExtendedRealFunction_addRealLift\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proper_closed_convex_add_real_convex_eq_conjugate_infimal_convolution",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.proper_closed_convex_add_real_convex_eq_conjugate_infimal_convolution",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proper_closed_convex_add_real_convex_eq_biconjugate",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.proper_closed_convex_add_real_convex_eq_biconjugate",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a92a473e8cf403a76cbbf18dedd108d98faf4f39476ca85d8ce2067dda61165a",
+  "source_target_sha256": "1fed7cb8126d9cac77e5357280f0846408f241686c144c1d5c882031291a0739"
+}

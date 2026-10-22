@@ -84,13 +84,13 @@
     {
       "source_name": "constant_one_converges",
       "certificate": "recovered_13",
-      "public_reference": "_root_.constant_one_converges",
+      "public_reference": "_root_.tendsto_const_nhds",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_inv_nat_succ",
       "certificate": "recovered_14",
-      "public_reference": "_root_.tendsto_inv_nat_succ",
+      "public_reference": "_root_.tendsto_one_div_add_atTop_nhds_zero_nat",
       "method": "original_type_proof"
     },
     {
@@ -102,7 +102,7 @@
     {
       "source_name": "alternating_signs_diverges",
       "certificate": "recovered_16",
-      "public_reference": "_root_.alternating_signs_diverges",
+      "public_reference": "_root_.Real.not_exists_tendsto_neg_one_pow",
       "method": "original_type_proof"
     },
     {
@@ -120,19 +120,19 @@
     {
       "source_name": "quadratic_fraction_abs_sub_eq",
       "certificate": "recovered_19",
-      "public_reference": "_root_.quadratic_fraction_abs_sub_eq",
+      "public_reference": "_root_.Real.quadratic_fraction_abs_sub_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadratic_fraction_abs_le_inv",
       "certificate": "recovered_20",
-      "public_reference": "_root_.quadratic_fraction_abs_le_inv",
+      "public_reference": "_root_.Real.quadratic_fraction_abs_le_inv",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadratic_fraction_converges_to_one",
       "certificate": "recovered_21",
-      "public_reference": "_root_.quadratic_fraction_converges_to_one",
+      "public_reference": "_root_.Real.tendsto_quadratic_fraction",
       "method": "original_type_proof"
     },
     {
@@ -186,19 +186,19 @@
     {
       "source_name": "inv_sqrt_sequence_converges",
       "certificate": "recovered_30",
-      "public_reference": "_root_.inv_sqrt_sequence_converges",
+      "public_reference": "_root_.Real.inv_sqrt_nat_succ_properties",
       "method": "original_type_proof"
     },
     {
       "source_name": "harmonic_partial_sums_unbounded",
       "certificate": "recovered_31",
-      "public_reference": "_root_.harmonic_partial_sums_unbounded",
+      "public_reference": "_root_.Real.harmonic_partial_sums_unbounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "exists_monotone_sequences_tendsto_sup_inf",
       "certificate": "recovered_32",
-      "public_reference": "_root_.exists_monotone_sequences_tendsto_sup_inf",
+      "public_reference": "_root_.Real.exists_monotone_sequences_tendsto_sSup_sInf",
       "method": "original_type_proof"
     },
     {
@@ -239,7 +239,7 @@
     },
     {
       "source_name": "RealSubsequence",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "subsequence_indices_ge_self",
@@ -274,16 +274,23 @@
     {
       "source_name": "alternatingZeroOne_subsequences_converge",
       "certificate": "recovered_45",
-      "public_reference": "_root_.alternatingZeroOne_subsequences_converge",
+      "public_reference": "_root_.Real.alternatingZeroOne_subsequences_converge",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "378e5707c0982de655ab5cd4f658d9fba453a2415006b02709ed0d2f276d5825",
-  "source_target_sha256": "63f44856fe0f5a1879690c8142c0480fc1f990e2c6d650117ae242f9700b62a6",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a27adc48a0a719c9b9a89aadbdab10af7c6b7f0d293befff14f8cc1a5777a450",
+  "source_target_sha256": "2a36d121403b5befd9cfba8b5be6e5c6fc7407bada93f2f275808b05bff11918"
 }

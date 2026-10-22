@@ -39,4 +39,28 @@ Riesz functional belongs to the continuous-dual subdifferential of that function
       toDualMap ℝ E z ∈ subdifferentialAt f x :=
   mem_euclideanSubdifferential_iff
 
+namespace Euclidean
+
+section StrongMonotonicity
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- The Euclidean subdifferential is strongly monotone with modulus `σ` when its
+values satisfy the corresponding quadratic pairing inequality. -/
+public def euclidean_subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
+  ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
+    σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y)
+
+/-- Unfolding Euclidean strong monotonicity gives the defining pairing inequality. -/
+@[simp] public theorem euclidean_subdifferential_strong_monotonicity_iff
+    {f : E → EReal} {σ : ℝ} :
+    euclidean_subdifferential_strong_monotonicity f σ ↔
+      ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
+        σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y) :=
+  Iff.rfl
+
+end StrongMonotonicity
+
+end Euclidean
+
 end

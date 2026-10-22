@@ -38,6 +38,7 @@ theorem recovered_0
   | exact _root_.sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn
   | exact _root_.sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn (f := f) (a := a) (b := b) (hab := hab) (h_cont := h_cont) (h_anti := h_anti)
   | solve | apply _root_.sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn <;> assumption
+  | solve | symm; apply _root_.sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn <;> assumption
 
 #print axioms recovered_0
 end

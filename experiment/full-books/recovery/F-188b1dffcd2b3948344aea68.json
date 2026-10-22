@@ -5,7 +5,7 @@
   "declarations": [
     {
       "source_name": "IsDualBlockProximalGradientProblem",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "qualification_nonempty_iff_exists_mem_intrinsicInterior",
@@ -16,7 +16,7 @@
     {
       "source_name": "IsDualBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem",
       "certificate": "IsDualBlockProximalGradientProblem.recovered_2",
-      "public_reference": "_root_.IsDualBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem",
+      "public_reference": "_root_.IsDualBlockProximalGradientProblem.toIsProperExtendedRealFunction",
       "method": "original_definition_rfl"
     },
     {
@@ -37,7 +37,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "993d89125270ae9f0d2dde4f121583ee9ccbe4c351379ab7c8a48a73d0feb2c0",
-  "source_target_sha256": "d2a7957fcf59c30b57f72017046de230524754dc46eda894286c94adfc3d1327"
+  "certificate_sha256": "98e823d8b7558dd6e1f24b67a31a9d84089574f1c4ce4df627707add0fe7b3b1",
+  "source_target_sha256": "1aa1b5b3f64fb38262715812a5ab220401b6400e1b89fec311f4e01ba215a7a3"
 }

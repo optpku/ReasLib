@@ -99,20 +99,6 @@ private lemma tendsto_zero_of_scaled_sq_norm_tendsto_zero
   refine tendsto_iff_norm_sub_tendsto_zero.2 ?_
   simpa using hnorm_tendsto_zero
 
-/-- Helper for Theorem 11.12: lower semicontinuity bounds the value at the limit point by the
-`liminf` along any convergent sequence. -/
-private lemma lowerSemicontinuous_value_le_liminf_along_sequence
-    {E : Type*} [TopologicalSpace E]
-    {h : E → EReal} (hclosed : LowerSemicontinuous h) {z : ℕ → E} {xBar : E}
-    (hz : Filter.Tendsto z Filter.atTop (nhds xBar)) :
-    h xBar ≤ Filter.liminf (fun n ↦ h (z n)) Filter.atTop := by
-  calc
-    h xBar ≤ Filter.liminf h (nhds xBar) := hclosed.le_liminf xBar
-    _ ≤ Filter.liminf h (Filter.map z Filter.atTop) := Filter.liminf_le_liminf_of_le hz
-    _ = Filter.liminf (fun n ↦ h (z n)) Filter.atTop := by
-      rw [← Filter.liminf_comp]
-      rfl
-
 /-- Helper for Theorem 11.12: an eventual upper bound by a constant forces the `liminf` to stay
 below that same constant. -/
 private lemma liminf_le_constant_of_eventually_le_ereal

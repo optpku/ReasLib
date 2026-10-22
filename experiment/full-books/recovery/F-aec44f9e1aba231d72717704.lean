@@ -1,6 +1,9 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap15.Definition_15_8
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_15
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8
+import ReasLib.Analysis.Optimization.BasisPursuit
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -50,7 +53,7 @@ def recovered_0
                                                                                                
                                          
 
-example : @recovered_0 = @_root_.basis_pursuit_problem := rfl
+example : @recovered_0 = (by first | exact @_root_.basis_pursuit_problem | (apply _root_.basis_pursuit_problem <;> assumption) | (intros; apply _root_.basis_pursuit_problem <;> assumption)) := rfl
 #print axioms recovered_0
 
 @[simp] theorem recovered_1
@@ -60,6 +63,7 @@ example : @recovered_0 = @_root_.basis_pursuit_problem := rfl
   | exact _root_.basis_pursuit_problem_of_eq
   | exact _root_.basis_pursuit_problem_of_eq (A := A) (b := b) (x := x) (hx := hx)
   | solve | apply _root_.basis_pursuit_problem_of_eq <;> assumption
+  | solve | symm; apply _root_.basis_pursuit_problem_of_eq <;> assumption
 
 #print axioms recovered_1
 
@@ -70,6 +74,7 @@ example : @recovered_0 = @_root_.basis_pursuit_problem := rfl
   | exact _root_.basis_pursuit_problem_of_ne
   | exact _root_.basis_pursuit_problem_of_ne (A := A) (b := b) (x := x) (hx := hx)
   | solve | apply _root_.basis_pursuit_problem_of_ne <;> assumption
+  | solve | symm; apply _root_.basis_pursuit_problem_of_ne <;> assumption
 
 #print axioms recovered_2
 
@@ -81,6 +86,7 @@ example : @recovered_0 = @_root_.basis_pursuit_problem := rfl
   | exact _root_.basis_pursuit_problem_apply
   | exact _root_.basis_pursuit_problem_apply (A := A) (b := b) (x := x)
   | solve | apply _root_.basis_pursuit_problem_apply <;> assumption
+  | solve | symm; apply _root_.basis_pursuit_problem_apply <;> assumption
 
 #print axioms recovered_3
 end

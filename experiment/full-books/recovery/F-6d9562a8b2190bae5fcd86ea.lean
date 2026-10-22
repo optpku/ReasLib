@@ -1,6 +1,9 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_60
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8
+import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_55
+import ReasLib.Analysis.Optimization.LeastSquares
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -46,7 +49,7 @@ abbrev recovered_0 : X → ℝ :=
 
                                                                     
 
-example : @recovered_0 = @_root_.least_squares_loss := rfl
+example : @recovered_0 = (by first | exact @_root_.least_squares_loss | (apply _root_.least_squares_loss <;> assumption) | (intros; apply _root_.least_squares_loss <;> assumption)) := rfl
 #print axioms recovered_0
 
 abbrev recovered_1 : X → ℝ :=
@@ -54,7 +57,7 @@ abbrev recovered_1 : X → ℝ :=
 
                                                                        
 
-example : @recovered_1 = @_root_.analysis_l1_penalty := rfl
+example : @recovered_1 = (by first | exact @_root_.analysis_l1_penalty | (apply _root_.analysis_l1_penalty <;> assumption) | (intros; apply _root_.analysis_l1_penalty <;> assumption)) := rfl
 #print axioms recovered_1
 
 abbrev recovered_2 (n : ℕ) (lam : ℝ) : EuclideanSpace ℝ (Fin n) → ℝ :=
@@ -66,7 +69,7 @@ abbrev recovered_2 (n : ℕ) (lam : ℝ) : EuclideanSpace ℝ (Fin n) → ℝ :=
 #check H[least_squares_loss A b, analysis_l1_penalty D, ambient_l1_regularizer n lam]
 
 
-example : @recovered_2 = @_root_.ambient_l1_regularizer := rfl
+example : @recovered_2 = (by first | exact @_root_.ambient_l1_regularizer | (apply _root_.ambient_l1_regularizer <;> assumption) | (intros; apply _root_.ambient_l1_regularizer <;> assumption)) := rfl
 #print axioms recovered_2
 
 @[simp] theorem recovered_3 (x : X) :
@@ -75,6 +78,7 @@ example : @recovered_2 = @_root_.ambient_l1_regularizer := rfl
   | exact _root_.least_squares_loss_apply
   | exact _root_.least_squares_loss_apply (x := x)
   | solve | apply _root_.least_squares_loss_apply <;> assumption
+  | solve | symm; apply _root_.least_squares_loss_apply <;> assumption
 
 #print axioms recovered_3
 
@@ -84,6 +88,7 @@ example : @recovered_2 = @_root_.ambient_l1_regularizer := rfl
   | exact _root_.analysis_l1_penalty_apply
   | exact _root_.analysis_l1_penalty_apply (x := x)
   | solve | apply _root_.analysis_l1_penalty_apply <;> assumption
+  | solve | symm; apply _root_.analysis_l1_penalty_apply <;> assumption
 
 #print axioms recovered_4
 
@@ -93,6 +98,7 @@ example : @recovered_2 = @_root_.ambient_l1_regularizer := rfl
   | exact _root_.ambient_l1_regularizer_apply
   | exact _root_.ambient_l1_regularizer_apply (x := x)
   | solve | apply _root_.ambient_l1_regularizer_apply <;> assumption
+  | solve | symm; apply _root_.ambient_l1_regularizer_apply <;> assumption
 
 #print axioms recovered_5
 end

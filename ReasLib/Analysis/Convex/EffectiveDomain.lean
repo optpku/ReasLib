@@ -32,6 +32,47 @@ def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
     x ∈ effective_domain f ↔ f x < ⊤ :=
   Iff.rfl
 
+/-- The effective domain of the sum of two functions that avoid bottom is the intersection of
+their effective domains. -/
+theorem effective_domain_add_eq_inter
+    {f g : E → EReal} (hf_ne_bot : ∀ x, f x ≠ ⊥) (hg_ne_bot : ∀ x, g x ≠ ⊥) :
+    effective_domain (fun x ↦ f x + g x) = effective_domain f ∩ effective_domain g := by
+  ext x
+  constructor
+  · intro hx
+    refine ⟨?_, ?_⟩
+    · refine mem_effective_domain.mpr ?_
+      by_contra hfx
+      have hfx_top : f x = ⊤ := le_antisymm le_top (not_lt.mp hfx)
+      have hsum_top : f x + g x = ⊤ := by
+        simpa [hfx_top] using EReal.top_add_of_ne_bot (hg_ne_bot x)
+      exact (ne_of_lt (mem_effective_domain.mp hx)) hsum_top
+    · refine mem_effective_domain.mpr ?_
+      by_contra hgx
+      have hgx_top : g x = ⊤ := le_antisymm le_top (not_lt.mp hgx)
+      have hsum_top : f x + g x = ⊤ := by
+        simpa [hgx_top] using EReal.add_top_of_ne_bot (hf_ne_bot x)
+      exact (ne_of_lt (mem_effective_domain.mp hx)) hsum_top
+  · rintro ⟨hx, hy⟩
+    -- Finite summands have a finite sum in `EReal`.
+    exact mem_effective_domain.mpr <|
+      EReal.add_lt_top (ne_of_lt (mem_effective_domain.mp hx))
+        (ne_of_lt (mem_effective_domain.mp hy))
+
+/-- On the effective domain of the sum of two functions that avoid bottom, `toReal` of the sum
+equals the sum of their `toReal` values. -/
+theorem toReal_add_eq_of_mem_effective_domain_add
+    {f g : E → EReal} (hf_ne_bot : ∀ x, f x ≠ ⊥) (hg_ne_bot : ∀ x, g x ≠ ⊥)
+    {x : E} (hx : x ∈ effective_domain (fun z ↦ f z + g z)) :
+    (f x + g x).toReal = (f x).toReal + (g x).toReal := by
+  have hx_fg : x ∈ effective_domain f ∩ effective_domain g := by
+    simpa [effective_domain_add_eq_inter hf_ne_bot hg_ne_bot] using hx
+  rcases hx_fg with ⟨hx_f, hx_g⟩
+  -- Membership in the effective domains excludes `⊤`, while the hypotheses exclude `⊥`.
+  exact
+    EReal.toReal_add (ne_of_lt (mem_effective_domain.mp hx_f)) (hf_ne_bot x)
+      (ne_of_lt (mem_effective_domain.mp hx_g)) (hg_ne_bot x)
+
 /-- An extended-real-valued function with empty effective domain is constantly `⊤`. -/
 lemma forall_eq_top_of_not_effectiveDomain_nonempty (h₁ : E → EReal)
     (h_empty : ¬ (effective_domain h₁).Nonempty) :

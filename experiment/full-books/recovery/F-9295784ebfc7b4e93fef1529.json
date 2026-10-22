@@ -1,0 +1,124 @@
+{
+  "item_key": "F-9295784ebfc7b4e93fef1529",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_26.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "isConvexFunction_of_isStronglyConvex",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26.0.isConvexFunction_of_isStronglyConvex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexSubgradientLowerBound",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.strongConvexSubgradientLowerBound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "boundedRealSublevelSets_of_stronglyConvexSubgradient",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.boundedRealSublevelSets_of_stronglyConvexSubgradient",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fderiv_mem_subdifferentialAt_of_convexOn_univ",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.fderiv_mem_subdifferentialAt_of_convexOn_univ",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "existsUniqueIsMaxOn_affineMinus_of_proper_closed_strongConvexOn",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.existsUniqueIsMaxOn_affineMinus_of_proper_closed_strongConvexOn\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineMinusMaximizer",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.affineMinusMaximizer\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "affineMinusMaximizer_isMaxOn",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.affineMinusMaximizer_isMaxOn\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_affineMinusMaximizer_of_isMaxOn",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.eq_affineMinusMaximizer_of_isMaxOn\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineMinusMaximizer_mem_subdifferential",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.affineMinusMaximizer_mem_subdifferential\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "affineMinusMaximizer_lipschitz",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.affineMinusMaximizer_lipschitz\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "weightedSqNorm_lowerBound",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26.0.weightedSqNorm_lowerBound\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugateStrongDual_lowerBound_of_smoothBasepoint",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26.0.conjugateStrongDual_lowerBound_of_smoothBasepoint\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "approxFenchelWitness_of_memEffectiveDomain_conjugateStrongDual",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26.0.approxFenchelWitness_of_memEffectiveDomain_conjugateStrongDual\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "strongConvexOn_toReal_conjugate_function_of_convex_is_l_smooth",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.strongConvexOn_toReal_conjugate_function_of_convex_is_l_smooth",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "conjugate_function_finite_of_proper_closed_strongConvexOn",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.conjugate_function_finite_of_proper_closed_strongConvexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "hasFDerivAt_toRealConjugate_of_affineMinusMaximizer",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Smooth.0.conjugate_function_strongDual.hasFDerivAt_toRealConjugate_of_affineMinusMaximizer\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "is_l_smooth_on_toReal_conjugate_function_strongDual_of_proper_closed_strongConvexOn",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.conjugate_function_strongDual.isLSmoothOn_of_strongConvexOn",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "76f749ff184e4b1d620e9322045831af66d92e3b8f4cbae9756f87dd0cdccbc7",
+  "source_target_sha256": "14dcc52387e2c8f785a571bd837e4038a9a388c8a9e6688ec0f8da2dd1d88ef9"
+}

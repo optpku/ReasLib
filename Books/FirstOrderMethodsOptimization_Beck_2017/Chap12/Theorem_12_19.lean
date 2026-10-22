@@ -1,3 +1,5 @@
+import ReasLib.Analysis.Convex.Conjugate.Smooth
+import ReasLib.Analysis.Convex.StrongConvexity
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_33
@@ -589,7 +591,7 @@ private lemma reducedConjugate_eq_infimalConvolutionFirstBlock
     _ = ((f∗) □ (g1∗)) y := by
           symm
           exact
-            proper_closed_convex_infimal_convolution_eq_dual_conjugate_sum_conjugates_apply
+            infimal_convolution.eq_conjugate_sum_apply
               (f∗)
               (g1∗)
               hf_star_proper

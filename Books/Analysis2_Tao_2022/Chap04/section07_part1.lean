@@ -6,6 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 public import ReasLib.Analysis.Calculus.IsolatedZeros
+public import ReasLib.Analysis.MetricSpace.Continuity
 public import ReasLib.Analysis.Complex.Polar
 public import ReasLib.Analysis.Complex.Trigonometric
 public import ReasLib.Analysis.Weierstrass
@@ -52,18 +53,7 @@ lemma helperForProposition_4_7_2_radius_from_eventually_punctured
     (x₀ : ℝ) {P : ℝ → Prop}
     (hP : ∀ᶠ y in nhdsWithin x₀ (({x₀} : Set ℝ)ᶜ), P y) :
     ∃ c > 0, ∀ y : ℝ, 0 < |y - x₀| ∧ |y - x₀| < c → P y := by
-  rcases (Metric.mem_nhdsWithin_iff.mp hP) with ⟨c, hc_pos, hc_subset⟩
-  refine ⟨c, hc_pos, ?_⟩
-  intro y hy
-  rcases hy with ⟨hy_pos, hy_lt⟩
-  have hy_ball : y ∈ Metric.ball x₀ c := by
-    rw [Metric.mem_ball, Real.dist_eq]
-    simpa [abs_sub_comm] using hy_lt
-  have hy_ne : y ≠ x₀ := by
-    exact sub_ne_zero.mp (abs_pos.mp hy_pos)
-  have hy_punctured : y ∈ ({x₀} : Set ℝ)ᶜ := by
-    simp [hy_ne]
-  exact hc_subset ⟨hy_ball, hy_punctured⟩
+  exact Real.exists_pos_radius_of_eventually_nhdsNE x₀ hP
 
 /- Proposition 4.7.2: If `f : ℝ → ℝ` is differentiable at `x₀`, with `f x₀ = 0`
 and `f' x₀ ≠ 0`, then there exists `c > 0` such that for every `y : ℝ`,

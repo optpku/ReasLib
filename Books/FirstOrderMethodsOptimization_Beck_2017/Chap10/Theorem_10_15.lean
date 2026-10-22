@@ -1,4 +1,3 @@
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1
@@ -110,10 +109,12 @@ lemma proximal_gradient_objective_eq_real_of_mem_effective_domain_g
   rw [composite_model_objective_apply, hfx_val, hgx_val]
   simp [EReal.coe_add]
 
+namespace ProximalGradient
+
 omit hrule in
 /-- Helper for Theorem 10.15: if the current iterate lies in `effective_domain g`, then the
 one-step objective gap is an ordinary real difference cast to `EReal`. -/
-lemma proximal_gradient_objective_gap_eq_coe_sub_toReal_of_mem_effective_domain_g
+lemma objective_gap_eq_coe_sub_toReal
     (k : ℕ) (hxkg : x k ∈ effective_domain g) :
     F (x k) - F (x (k + 1)) =
       (((((F (x k)).toReal - (F (x (k + 1))).toReal : ℝ))) : EReal) := by
@@ -156,6 +157,8 @@ lemma proximal_gradient_objective_gap_eq_coe_sub_toReal_of_mem_effective_domain_
   -- a real difference.
   rw [hxk_toReal, hxk1_toReal, hxk_val, hxk1_val]
   simp [EReal.coe_sub]
+
+end ProximalGradient
 
 omit hrule in
 /-- Helper for Theorem 10.15: on a step whose current iterate lies in `effective_domain g`, any
@@ -839,9 +842,11 @@ private lemma objective_gap_tendsto_zero_of_antitone_bddBelow
   -- Subtracting the shifted copy leaves a sequence converging to `ℓ - ℓ = 0`.
   simpa [ℓ] using hobj.sub hobj_shift
 
+namespace ProximalGradient
+
 /-- Helper for Theorem 10.15: a finite composite-objective gap to the lower bound `FOpt` is the
 cast of the corresponding real difference. -/
-lemma proximal_gradient_objective_minus_FOpt_eq_coe_sub_toReal_of_mem_effective_domain_g
+lemma optimality_gap_eq_coe_sub_toReal
     (hf_ne_bot_local : ∀ y, f y ≠ ⊥)
     (hg_subset_local : effective_domain g ⊆ interior (effective_domain f))
     {xPoint : E} (hxPoint : xPoint ∈ effective_domain g) :
@@ -862,6 +867,8 @@ lemma proximal_gradient_objective_minus_FOpt_eq_coe_sub_toReal_of_mem_effective_
   -- Rewrite the finite objective value through its real representative before subtracting `FOpt`.
   rw [hxPoint_toReal, hxPoint_val]
   simp [EReal.coe_sub]
+
+end ProximalGradient
 
 /-- Helper for Theorem 10.15: any feasible iterate has composite objective value at least the
 optimal lower bound `FOpt`. -/
@@ -913,7 +920,7 @@ lemma proximal_gradient_real_step_gap_lower_bound_of_mem_effective_domain_g
       ((gap : ℝ) : EReal) ≤
         ((((F (x k)).toReal - (F (x (k + 1))).toReal : ℝ)) : EReal) := by
     have htmp : ((gap : ℝ) : EReal) ≤ F (x k) - F (x (k + 1)) := hgap'
-    rw [proximal_gradient_objective_gap_eq_coe_sub_toReal_of_mem_effective_domain_g
+    rw [ProximalGradient.objective_gap_eq_coe_sub_toReal
       (f := f)
       (g := g)
       (Lf := Lf)
@@ -940,9 +947,11 @@ lemma proximal_gradient_backtracking_iterate_mem_effective_domain_g
   rcases hB1 k with ⟨hxk, _, _, _⟩
   simpa [proximal_gradient_trajectory_iterate] using hxk
 
+namespace ProximalGradient
+
 /-- Helper for Theorem 10.15: if the current iterate is feasible in the constant-stepsize regime,
 then the one-step sufficient-decrease inequality can be rewritten on the finite real layer. -/
-lemma proximal_gradient_constant_stepsize_real_sufficient_decrease_of_mem_effective_domain_g
+lemma constant_step_sufficient_decrease_of_mem
     (hf_ne_bot_local : ∀ y, f y ≠ ⊥)
     (hf_effective_domain_convex_local : Convex ℝ (effective_domain f))
     (hg_subset_local : effective_domain g ⊆ interior (effective_domain f))
@@ -977,6 +986,8 @@ lemma proximal_gradient_constant_stepsize_real_sufficient_decrease_of_mem_effect
         (hf_toReal_smooth_on_interior_effective_domain := hf_smooth_local)
         barL x htraj k)
 
+end ProximalGradient
+
 /-- Helper for Theorem 10.15: in the constant-stepsize regime, each positive iterate satisfies
 the real sufficient-decrease inequality used in clauses `(b)` and `(c)`. -/
 lemma proximal_gradient_constant_stepsize_real_sufficient_decrease
@@ -1004,7 +1015,7 @@ lemma proximal_gradient_constant_stepsize_real_sufficient_decrease
       k
   -- Specialize the unshifted real-gap bridge at the positive iterate `x^(k+1)`.
   simpa [Nat.add_assoc] using
-    proximal_gradient_constant_stepsize_real_sufficient_decrease_of_mem_effective_domain_g
+    ProximalGradient.constant_step_sufficient_decrease_of_mem
       hf_ne_bot_local
       hf_effective_domain_convex_local
       hg_subset_local
@@ -1354,11 +1365,13 @@ section
 -- Proof sketch: sum the sufficient-decrease inequality from Lemma 10.14 over `n = 0, ..., k`,
 -- telescope the objective values, and bound the sum below by `(k + 1)` times the squared running
 -- minimum residual norm.
+namespace ProximalGradient
+
 /-- Theorem 10.15 (4): clause (c), constant-step case. If `FOpt` is the greatest lower bound of
 `Set.range (f + g)`, then the squared complexity bound holds:
 `M (k + 1) (min_{0 ≤ n ≤ k} ‖G_barL(x^n)‖)^2 ≤ F(x^0) - F_opt`, where
 `M = ((barL : ℝ) - L_f / 2) / barL^2`. -/
-theorem proximal_gradient_constant_stepsize_best_residual_norm_sq_le_objective_gap
+theorem constant_step_best_residual_bound
     (hf_ne_bot : ∀ y, f y ≠ ⊥)
     (hf_effective_domain_convex : Convex ℝ (effective_domain f))
     (hg_effective_domain_subset_interior_f_effective_domain :
@@ -1412,7 +1425,7 @@ theorem proximal_gradient_constant_stepsize_best_residual_norm_sq_le_objective_g
       refine Finset.sum_le_sum ?_
       intro n hn
       exact
-        proximal_gradient_constant_stepsize_real_sufficient_decrease_of_mem_effective_domain_g
+        ProximalGradient.constant_step_sufficient_decrease_of_mem
           (f := f)
           (g := g)
           (Lf := Lf)
@@ -1475,7 +1488,7 @@ theorem proximal_gradient_constant_stepsize_best_residual_norm_sq_le_objective_g
         ((((F (x 0)).toReal - FOpt : ℝ) : EReal)) =
           F (x 0) - (FOpt : EReal) := by
       exact
-        proximal_gradient_objective_minus_FOpt_eq_coe_sub_toReal_of_mem_effective_domain_g
+        ProximalGradient.optimality_gap_eq_coe_sub_toReal
           (f := f)
           (g := g)
           (FOpt := FOpt)
@@ -1493,6 +1506,8 @@ theorem proximal_gradient_constant_stepsize_best_residual_norm_sq_le_objective_g
     -- If the initial iterate is infeasible for `g`, then `F(x^0) = ⊤` and the estimate is trivial.
     rw [hFx0_top]
     exact le_top
+
+end ProximalGradient
 
 -- Proof sketch: sum the B1 sufficient-decrease inequality from Lemma 10.14 over
 -- `n = 0, ..., k`, telescope the objective values, and bound the sum below by `(k + 1)` times
@@ -1608,7 +1623,7 @@ theorem proximal_gradient_backtracking_B1_best_residual_norm_sq_le_objective_gap
       ((((F (x 0)).toReal - FOpt : ℝ) : EReal)) =
         F (x 0) - (FOpt : EReal) := by
     exact
-      proximal_gradient_objective_minus_FOpt_eq_coe_sub_toReal_of_mem_effective_domain_g
+      ProximalGradient.optimality_gap_eq_coe_sub_toReal
         (f := f)
         (g := g)
         (FOpt := FOpt)
@@ -1830,23 +1845,6 @@ lemma subseq_succ_tendsto_of_step_tendsto_zero
   · ext n
     abel
   · simp
-
-omit hf_ne_bot hf_effective_domain_convex
-  hg_effective_domain_subset_interior_f_effective_domain
-  hf_toReal_smooth_on_interior_effective_domain in
-/-- Helper for Theorem 10.15: lower semicontinuity bounds the value at the limit point by the
-`liminf` along any convergent sequence. -/
-private lemma lowerSemicontinuous_value_le_liminf_along_sequence
-    {h : E → EReal} (hclosed : LowerSemicontinuous h) {z : ℕ → E} {xBar : E}
-    (hz : Filter.Tendsto z Filter.atTop (nhds xBar)) :
-    h xBar ≤ Filter.liminf (fun n ↦ h (z n)) Filter.atTop := by
-  -- Compare the neighborhood-filter `liminf` at `xBar` with the mapped sequence filter.
-  calc
-    h xBar ≤ Filter.liminf h (nhds xBar) := hclosed.le_liminf xBar
-    _ ≤ Filter.liminf h (Filter.map z Filter.atTop) := Filter.liminf_le_liminf_of_le hz
-    _ = Filter.liminf (fun n ↦ h (z n)) Filter.atTop := by
-      rw [← Filter.liminf_comp]
-      rfl
 
 omit hf_ne_bot hf_effective_domain_convex
   hg_effective_domain_subset_interior_f_effective_domain

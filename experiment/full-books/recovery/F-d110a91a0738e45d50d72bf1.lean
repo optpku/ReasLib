@@ -3,9 +3,7 @@ import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_18
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
-import ReasLib.Analysis.Convex.Conjugate
 import ReasLib.Analysis.Convex.Conjugate.Norm
-import ReasLib.Analysis.Convex.ExtendedIndicator
 import ReasLib.Analysis.Normed.StrongDual
 set_option pp.fullNames true
 open scoped Matrix

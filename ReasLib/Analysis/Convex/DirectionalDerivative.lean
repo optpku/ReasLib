@@ -1,6 +1,8 @@
 module
 
 public import ReasLib.Analysis.Convex.FiniteDomain
+public import ReasLib.Analysis.Convex.Lipschitz
+public import Mathlib.Analysis.Calculus.Rademacher
 public import ReasLib.Analysis.Calculus.DirectionalDerivative
 public import Mathlib.Analysis.Convex.Deriv
 public import Mathlib.Data.EReal.Operations
@@ -552,6 +554,145 @@ lemma directionalDerivativeToRealSublinear_of_memInterior_finiteDomain
   · intro u v
     exact directionalDerivativeToReal_add_le_at_interior_finiteDomain
       (f := f) (x := x) (u := u) (v := v) hconvex hx
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- If all directional derivatives of a convex extended-real-valued function at an interior
+finite-domain point are evaluations of a continuous linear functional, its real representative
+has the corresponding line derivative in every direction. -/
+lemma hasLineDerivAt_toReal_of_directionalDerivativeEq_apply
+    (f : E → EReal) (x : E) (hconvex : is_convex_function f)
+    (hx : x ∈ interior (finite_domain f)) {g : StrongDual ℝ E}
+    (hdir : ∀ d : E, directional_derivative f x d = (g d : EReal)) (v : E) :
+    HasLineDerivAt ℝ (fun y ↦ (f y).toReal) (g v) x v := by
+  have hdir_v : ∃ ℓv : ℝ, has_directional_derivative_at f x v ℓv :=
+    exists_real_has_directional_derivative_at_of_convex_interior_point
+      (f := f) (x := x) (d := v) hconvex hx
+  rcases hdir_v with ⟨ℓv, hℓv_raw⟩
+  have hℓv_eq : ℓv = g v := by
+    exact_mod_cast
+      (calc
+      ((ℓv : ℝ) : EReal) = directional_derivative f x v := by
+        symm
+        exact directional_derivative_eq_of_has_directional_derivative_at hℓv_raw
+      _ = (g v : EReal) := hdir v)
+  have hℓv : has_directional_derivative_at f x v ((g v : ℝ) : EReal) := by
+    simpa [hℓv_eq] using hℓv_raw
+  have hright :
+      Filter.Tendsto (fun t : ℝ ↦ ((f (x + t • v)).toReal - (f x).toReal) / t)
+        (𝓝[>] (0 : ℝ)) (𝓝 (g v)) := by
+    have hquotient :
+        ∀ {d : E} {ℓ : ℝ},
+          has_directional_derivative_at f x d (ℓ : EReal) →
+            Tendsto (fun t : ℝ ↦ ((f (x + t • d)).toReal - (f x).toReal) / t)
+              (𝓝[>] (0 : ℝ)) (𝓝 ℓ) :=
+      tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt (f := f) (x := x) hx
+    exact hquotient hℓv
+  have hdir_neg : ∃ ℓneg : ℝ, has_directional_derivative_at f x (-v) ℓneg :=
+    exists_real_has_directional_derivative_at_of_convex_interior_point
+      (f := f) (x := x) (d := (-v)) hconvex hx
+  rcases hdir_neg with ⟨ℓneg, hℓneg_raw⟩
+  have hℓneg_eq : ℓneg = g (-v) := by
+    exact_mod_cast
+      (calc
+      ((ℓneg : ℝ) : EReal) = directional_derivative f x (-v) := by
+        symm
+        exact directional_derivative_eq_of_has_directional_derivative_at hℓneg_raw
+      _ = (g (-v) : EReal) := hdir (-v))
+  have hℓneg : has_directional_derivative_at f x (-v) ((g (-v) : ℝ) : EReal) := by
+    simpa [hℓneg_eq] using hℓneg_raw
+  have hneg_right :
+      Filter.Tendsto (fun t : ℝ ↦ ((f (x + t • (-v))).toReal - (f x).toReal) / t)
+        (𝓝[>] (0 : ℝ)) (𝓝 (g (-v))) := by
+    have hquotient :
+        ∀ {d : E} {ℓ : ℝ},
+          has_directional_derivative_at f x d (ℓ : EReal) →
+            Tendsto (fun t : ℝ ↦ ((f (x + t • d)).toReal - (f x).toReal) / t)
+              (𝓝[>] (0 : ℝ)) (𝓝 ℓ) :=
+      tendstoRealDirectionalQuotientOfHasDirectionalDerivativeAt (f := f) (x := x) hx
+    exact hquotient hℓneg
+  have hleft_aux :
+      Filter.Tendsto (fun t : ℝ ↦ ((f (x + (-t) • v)).toReal - (f x).toReal) / (-t))
+        (𝓝[>] (0 : ℝ)) (𝓝 (g v)) := by
+    -- The left quotient in direction `v` is the negative of the right quotient in direction `-v`.
+    refine (show Tendsto (fun t : ℝ ↦ -(((f (x + t • (-v))).toReal - (f x).toReal) / t))
+      (𝓝[>] (0 : ℝ)) (𝓝 (g v)) from ?_).congr' ?_
+    · simpa using hneg_right.neg
+    · filter_upwards with t
+      simp [div_eq_mul_inv, mul_comm]
+  have hleft :
+      Filter.Tendsto (fun t : ℝ ↦ ((f (x + t • v)).toReal - (f x).toReal) / t)
+        (𝓝[<] (0 : ℝ)) (𝓝 (g v)) := by
+    -- Transfer the positive-direction estimate for `-v` through `t ↦ -t`.
+    refine (hleft_aux.comp
+      (show Tendsto Neg.neg (𝓝[<] (0 : ℝ)) (𝓝[>] (0 : ℝ)) by
+        have hneg_tendsto :
+            Tendsto Neg.neg (𝓝[<] (0 : ℝ)) (𝓝[>] (-(0 : ℝ))) :=
+          tendsto_neg_nhdsLT
+        simpa using hneg_tendsto)).congr' ?_
+    filter_upwards with t
+    simp
+  have hderiv :
+      HasDerivAt (fun t : ℝ ↦ (f (x + t • v)).toReal) (g v) (0 : ℝ) := by
+    -- The left and right slope limits agree, so the one-dimensional derivative exists.
+    let lineFun : ℝ → ℝ := fun t ↦ (f (x + t • v)).toReal
+    have hleft_slope :
+        Tendsto (slope lineFun 0) (𝓝[<] (0 : ℝ)) (𝓝 (g v)) := by
+      rw [show slope lineFun 0 = fun t : ℝ ↦ (lineFun t - lineFun 0) / (t - 0) by
+        funext t
+        rw [slope_def_field]]
+      simpa [lineFun] using hleft
+    have hright_slope :
+        Tendsto (slope lineFun 0) (𝓝[>] (0 : ℝ)) (𝓝 (g v)) := by
+      rw [show slope lineFun 0 = fun t : ℝ ↦ (lineFun t - lineFun 0) / (t - 0) by
+        funext t
+        rw [slope_def_field]]
+      simpa [lineFun] using hright
+    rw [hasDerivAt_iff_tendsto_slope_left_right]
+    exact ⟨hleft_slope, hright_slope⟩
+  simpa [HasLineDerivAt] using hderiv
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+
+/-- On a finite-dimensional real normed space, a convex extended-real-valued function whose
+directional derivatives at an interior finite-domain point are given by a continuous linear
+functional has that functional as the Fréchet derivative of its real representative. -/
+lemma hasFDerivAt_toReal_of_directionalDerivativeEq_apply
+    (f : E → EReal) (x : E) (hconvex : is_convex_function f)
+    (hx : x ∈ interior (finite_domain f)) {g : StrongDual ℝ E}
+    (hdir : ∀ d : E, directional_derivative f x d = (g d : EReal)) :
+    HasFDerivAt (fun y ↦ (f y).toReal) g x := by
+  have h_ne_bot : ∀ y : E, f y ≠ ⊥ :=
+    valueNeBotOfMemInteriorFiniteDomain (f := f) (x := x) hconvex hx
+  have hx_effective : x ∈ interior (effective_domain f) :=
+    interior_mono (fun _ hy ↦ hy.1) hx
+  obtain ⟨ε, hε_pos, L, hclosed_subset, hLip⟩ :=
+    exists_closedBall_lipschitzOnWith_toReal_of_mem_interior f x hconvex
+      (fun y _ ↦ h_ne_bot y) hx_effective
+  obtain ⟨F, hF_lip, hF_eqOn⟩ := hLip.extend_real
+  have hEqNhds : F =ᶠ[𝓝 x] fun y ↦ (f y).toReal := by
+    -- The Lipschitz extension agrees with the original real-valued restriction on a neighborhood.
+    filter_upwards [Metric.closedBall_mem_nhds x hε_pos] with y hy
+    exact (hF_eqOn hy).symm
+  have hF_line : ∀ v : E, HasLineDerivAt ℝ F (g v) x v := by
+    intro v
+    exact (hEqNhds.hasLineDerivAt_iff).2
+      (hasLineDerivAt_toReal_of_directionalDerivativeEq_apply f x hconvex hx hdir v)
+  have hFderiv : HasFDerivAt F g x := by
+    -- Rademacher's finite-dimensional reconstruction turns the line derivatives into a Fréchet derivative.
+    have hs_univ : Metric.sphere (0 : E) 1 ⊆ closure (Set.univ : Set E) := by simp
+    exact hF_lip.hasFDerivAt_of_hasLineDerivAt_of_closure
+      hs_univ
+      fun v _ ↦ hF_line v
+  exact (hEqNhds.hasFDerivAt_iff).1 hFderiv
 
 end
 

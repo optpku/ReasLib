@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Convex.Continuous
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
@@ -102,7 +103,7 @@ lemma lowerSemicontinuous_infimalConvolution_of_realValued
     simpa [hdom] using hg_convex_dom
   -- Finite-dimensional convexity on `univ` upgrades to continuity.
   have hg_cont : Continuous g := by
-    simpa [continuousOn_univ] using hg_convex.continuousOn
+    simpa [continuousOn_univ] using ConvexOn.continuousOn isOpen_univ hg_convex
   have hf_eq : f = g.toEReal := by
     simpa [f, g] using infimalConvolution_eq_toEReal_toReal h₁ h₂ hreal
   -- Lower semicontinuity is preserved by the canonical `toEReal` lift of a continuous function.

@@ -1,4 +1,4 @@
-import Mathlib
+import ReasLib.Analysis.Optimization.Moreau
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10
@@ -42,78 +42,24 @@ the Moreau envelope and to invoke the scaled Moreau-decomposition theorem. Deriv
 quadratic term should be stated through the chapter owner `ω(μ)`, not by a duplicate inline
 formula. -/
 #check conjugate_function_primal
-#check conjugate_function_primal_pos_real_mul
 #check pairing_eq_add_conjugate_iff_mem_subdifferential
 #check prox_eq_singleton_of_proper_closed_convex
 #check prox_scaled_conjugate_sum_eq_singleton
 #check scaled_function_proper_closed_convex_of_pos
 #check toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
 
-/-- Helper for Theorem 6.67: dividing the primal conjugate by `μ` is the same as scaling it by
-the reciprocal parameter `1 / μ`. -/
-lemma conjugate_div_eq_inv_pos_smul
-    (f : E → EReal) (μ : PosReal) :
-    (fun y : E ↦ (f∗) y / (μ : EReal)) = ((((1 / μ : PosReal) : EReal) • (f∗))) := by
-  -- Rewrite the pointwise scalar action on functions into the textbook division form.
-  funext y
-  change (f∗) y * (μ : EReal)⁻¹ = (((1 / μ : PosReal) : EReal) * (f∗) y)
-  rw [mul_comm]
-  congr 1
-  show (μ : EReal)⁻¹ = (((1 / μ : PosReal) : EReal))
-  simpa using (EReal.coe_inv (μ : ℝ)).symm
+/- conjugate_div_eq_inv_pos_smul -/
+#check (conjugate_div_eq_inv_pos_smul : ∀ (f : E → EReal) (μ : PosReal),
+  (fun y : E ↦ (f∗) y / (μ : EReal)) = ((((1 / μ : PosReal) : EReal) • (f∗))))
 
-/-- Helper for Theorem 6.67: the dual proximal point paired with `u = prox_{μ f}(x)` is exactly
-`μ⁻¹ • (x - u)` on the conjugate Moreau problem. -/
-lemma dual_moreau_prox_eq_singleton
-    (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
+/- dual_moreau_prox_eq_singleton -/
+#check (dual_moreau_prox_eq_singleton :
+  ∀ (f : E → EReal) (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
-    (μ : PosReal) (x u : E) (hprox : prox[((μ : EReal) • f)] x = {u}) :
+    (μ : PosReal) (x u : E)
+    (hprox : prox[((μ : EReal) • f)] x = {u}),
     prox[((((1 / μ : PosReal) : EReal) • (f∗)))] ((μ : ℝ)⁻¹ • x) =
-      {((μ : ℝ)⁻¹ • (x - u))} := by
-  have hdual_singleton :
-      prox[(((μ : EReal) • f)∗)] x = {x - u} :=
-    prox_scaled_function_conjugate_eq_singleton_residual
-      f hf_proper hf_closed hf_convex μ x u hprox
-  have htransport :
-      (μ : ℝ) • prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) = {x - u} := by
-    -- First transport the dual proximal problem through the canonical scaling equivalence.
-    calc
-      (μ : ℝ) • prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x)
-          = prox[(((μ : EReal) • f)∗)] x := by
-            symm
-            rw [conjugate_function_primal_pos_real_mul f (μ : ℝ) μ.2]
-            simpa [smul_eq_mul] using
-              proximal_mapping_smul_precompose_inv_smul (g := f∗) (lam := (μ : ℝ))
-                (ne_of_gt μ.2) x
-      _ = {x - u} := hdual_singleton
-  have hdescaled :
-      prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) = {((μ : ℝ)⁻¹ • (x - u))} := by
-    -- Then cancel the nonzero scalar `μ` on the singleton proximal set.
-    ext z
-    have hμ : (μ : ℝ) ≠ 0 := ne_of_gt μ.2
-    have hsmul :
-        (μ : ℝ) • z ∈ (μ : ℝ) • prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) ↔
-          z ∈ prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) := by
-      rw [Set.mem_smul_set_iff_inv_smul_mem₀ (a := (μ : ℝ))
-        (A := prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x)) (x := (μ : ℝ) • z)
-        (ha := hμ)]
-      simpa [smul_smul, inv_mul_cancel₀ hμ]
-    calc
-      z ∈ prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) ↔
-          (μ : ℝ) • z ∈ (μ : ℝ) • prox[fun y ↦ (f∗) y / (μ : EReal)] ((μ : ℝ)⁻¹ • x) := by
-            simpa using hsmul.symm
-      _ ↔ (μ : ℝ) • z ∈ {x - u} := by rw [htransport]
-      _ ↔ z ∈ {((μ : ℝ)⁻¹ • (x - u))} := by
-            simp only [Set.mem_singleton_iff]
-            constructor
-            · intro hz
-              rw [← hz]
-              simpa [smul_smul, inv_mul_cancel₀ hμ]
-            · intro hz
-              rw [hz]
-              simpa [smul_smul, mul_inv_cancel₀ hμ]
-  -- Finally rewrite the divided conjugate objective into the textbook `(1 / μ) • f∗` form.
-  simpa [conjugate_div_eq_inv_pos_smul] using hdescaled
+      {((μ : ℝ)⁻¹ • (x - u))})
 
 /-- Helper for Theorem 6.67: the scaled proximal singleton gives the Fenchel--Young equality for
 the primal point `u` and the dual residual `μ⁻¹ • (x - u)`. -/

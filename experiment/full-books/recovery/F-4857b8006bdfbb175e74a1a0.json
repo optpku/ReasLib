@@ -10,31 +10,31 @@
     {
       "source_name": "weightedValue_eq_coe_toRealCombo",
       "certificate": "recovered_1",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.weightedValue_eq_coe_toRealCombo\")",
+      "public_reference": "_root_.weightedValue_eq_coe_toRealCombo",
       "method": "original_type_proof"
     },
     {
       "source_name": "strongConvexSegmentRhs_coe",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.strongConvexSegmentRhs_coe\")",
+      "public_reference": "_root_.strongConvexSegmentRhs_coe",
       "method": "original_type_proof"
     },
     {
       "source_name": "segment_mem_effectiveDomain_of_isStronglyConvex",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.segment_mem_effectiveDomain_of_isStronglyConvex\")",
+      "public_reference": "_root_.segment_mem_effectiveDomain_of_isStronglyConvex",
       "method": "original_type_proof"
     },
     {
       "source_name": "toReal_segmentIneq_of_isStronglyConvex",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.toReal_segmentIneq_of_isStronglyConvex\")",
+      "public_reference": "_root_.toReal_segmentIneq_of_isStronglyConvex",
       "method": "original_type_proof"
     },
     {
       "source_name": "segmentIneq_of_strongConvexOn_toReal",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_16.0.segmentIneq_of_strongConvexOn_toReal\")",
+      "public_reference": "_root_.segmentIneq_of_strongConvexOn_toReal",
       "method": "original_type_proof"
     },
     {
@@ -67,7 +67,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "9cddc93f031774be0172ae1b5e10c6c4f21ca669e5e5f343111df5699fcdf625",
-  "source_target_sha256": "67e69d4e8d687a7c847562e67662bafad42f663365668cd4f0c32822cfc0643d"
+  "certificate_sha256": "dcbba209102d9c155d17f7915a3f043e3a63dab0e97633e90fbc279c02443421",
+  "source_target_sha256": "3c82c39c8194d1644e04b07c0fb8afa8538ab50382464649dc4d4d9ef1cb80e2"
 }

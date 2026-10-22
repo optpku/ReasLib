@@ -205,3 +205,25 @@ lemma lowerSemicontinuousWithinAt_toReal_effectiveDomain
     lt_of_lt_of_le hxE (EReal.le_coe_toReal hx_top)
   exact EReal.coe_lt_coe_iff.mp hy_toReal
 
+section
+
+open Filter
+open scoped Topology
+
+variable {X : Type u} [TopologicalSpace X]
+
+/-- The value of a lower semicontinuous extended-real-valued function at the limit of a
+convergent sequence is at most the liminf of its values along that sequence. -/
+lemma lowerSemicontinuous_value_le_liminf_along_sequence
+    (h : X → EReal) (hclosed : LowerSemicontinuous h) {b : ℕ → X} {bBar : X}
+    (hb : Tendsto b atTop (𝓝 bBar)) :
+    h bBar ≤ Filter.liminf (fun k ↦ h (b k)) atTop := by
+  -- Compare the neighborhood-filter liminf at `bBar` with the mapped sequence filter.
+  calc
+    h bBar ≤ Filter.liminf h (𝓝 bBar) := hclosed.le_liminf bBar
+    _ ≤ Filter.liminf h (Filter.map b atTop) := Filter.liminf_le_liminf_of_le hb
+    _ = Filter.liminf (fun k ↦ h (b k)) atTop := by
+      rw [← Filter.liminf_comp]
+      rfl
+
+end

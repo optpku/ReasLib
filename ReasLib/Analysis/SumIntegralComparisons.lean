@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Data.Int.Interval
 public import Mathlib.Tactic.Linarith
 
@@ -84,5 +85,81 @@ theorem sum_integer_samples_bounds_intervalIntegrals_of_antitoneOn
         exact h_right_window'.sum_le_integral
       _ = ∫ t in (((a - 1 : ℤ) : ℝ))..(b : ℝ), f t := by rw [h_end_left]
 
+/-- For a positive real exponent, the sum of natural-number powers over `Ico K (n + 1)`
+dominates the integral of the power function from `K` to `n`. -/
+public lemma rpow_sum_Ico_lower_bound
+    {δ : ℝ} (hδ : 0 < δ) {K n : ℕ} (hKn : K ≤ n) :
+    (((n : ℝ) ^ (1 + δ) - (K : ℝ) ^ (1 + δ)) / (1 + δ)) ≤
+      Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := by
+  have hδ_nonneg : 0 ≤ δ := le_of_lt hδ
+  have hIntegral :
+      ∫ x in (K : ℝ)..(n : ℝ), x ^ δ =
+        (((n : ℝ) ^ (1 + δ) - (K : ℝ) ^ (1 + δ)) / (1 + δ)) := by
+    rw [_root_.integral_rpow (a := (K : ℝ)) (b := (n : ℝ)) (r := δ) (by left; linarith)]
+    ring_nf
+  have hIntervalBound :
+      ∀ k ∈ Finset.Ico K n,
+        ∫ x in (k : ℝ)..(((k + 1 : ℕ) : ℝ)), x ^ δ ≤ (((k + 1 : ℕ) : ℝ) ^ δ) := by
+    intro k hk
+    have hk_le : (k : ℝ) ≤ (((k + 1 : ℕ) : ℝ)) := by exact_mod_cast Nat.le_succ k
+    have hδ_gt_neg_one : -1 < δ := by
+      linarith
+    have hfk :
+        IntervalIntegrable (fun x : ℝ ↦ x ^ δ) MeasureTheory.volume (k : ℝ) (((k + 1 : ℕ) : ℝ)) := by
+      exact intervalIntegral.intervalIntegrable_rpow' (a := (k : ℝ))
+        (b := (((k + 1 : ℕ) : ℝ))) hδ_gt_neg_one
+    have hgk :
+        IntervalIntegrable (fun _ : ℝ ↦ (((k + 1 : ℕ) : ℝ) ^ δ)) MeasureTheory.volume
+          (k : ℝ) (((k + 1 : ℕ) : ℝ)) := by
+      exact continuous_const.intervalIntegrable _ _
+    have hmono :
+        ∀ x ∈ Set.Icc (k : ℝ) (((k + 1 : ℕ) : ℝ)), x ^ δ ≤ (((k + 1 : ℕ) : ℝ) ^ δ) := by
+      intro x hx
+      have hx_nonneg : 0 ≤ x := le_trans (Nat.cast_nonneg k) hx.1
+      exact
+        (Real.monotoneOn_rpow_Ici_of_exponent_nonneg hδ_nonneg)
+          (show x ∈ Set.Ici (0 : ℝ) from hx_nonneg)
+          (show (((k + 1 : ℕ) : ℝ)) ∈ Set.Ici (0 : ℝ) from by
+            show 0 ≤ (((k + 1 : ℕ) : ℝ))
+            positivity)
+          hx.2
+    calc
+      ∫ x in (k : ℝ)..(((k + 1 : ℕ) : ℝ)), x ^ δ ≤
+          ∫ x in (k : ℝ)..(((k + 1 : ℕ) : ℝ)), (((k + 1 : ℕ) : ℝ) ^ δ) :=
+        intervalIntegral.integral_mono_on hk_le hfk hgk hmono
+      _ = (((k + 1 : ℕ) : ℝ) ^ δ) := by
+        simp [intervalIntegral.integral_const, hk_le]
+  have hPartitionLe :
+      ∫ x in (K : ℝ)..(n : ℝ), x ^ δ ≤
+        Finset.sum (Finset.Ico K n) (fun k ↦ (((k + 1 : ℕ) : ℝ) ^ δ)) := by
+    rw [← intervalIntegral.sum_integral_adjacent_intervals_Ico
+      (f := fun x : ℝ ↦ x ^ δ) (μ := MeasureTheory.volume) hKn]
+    · exact Finset.sum_le_sum hIntervalBound
+    · intro k hk
+      have hδ_gt_neg_one : -1 < δ := by
+        linarith
+      exact intervalIntegral.intervalIntegrable_rpow' (a := (k : ℝ))
+        (b := (((k + 1 : ℕ) : ℝ))) hδ_gt_neg_one
+  have hShift :
+      Finset.sum (Finset.Ico K n) (fun k ↦ (((k + 1 : ℕ) : ℝ) ^ δ)) =
+        Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := by
+    rw [Finset.sum_Ico_eq_sum_range, Finset.sum_Ico_eq_sum_range]
+    simp [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm]
+  have hInsert :
+      Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) ≤
+        Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := by
+    have hKterm_nonneg : 0 ≤ (K : ℝ) ^ δ := Real.rpow_nonneg (Nat.cast_nonneg K) δ
+    rw [Finset.sum_eq_sum_Ico_succ_bot (Nat.lt_succ_of_le hKn) (fun k ↦ (k : ℝ) ^ δ)]
+    simpa [add_comm] using (le_add_of_nonneg_left hKterm_nonneg :
+      Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) ≤
+        (K : ℝ) ^ δ +
+          Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ))
+  calc
+    (((n : ℝ) ^ (1 + δ) - (K : ℝ) ^ (1 + δ)) / (1 + δ)) =
+        ∫ x in (K : ℝ)..(n : ℝ), x ^ δ := by
+          rw [hIntegral]
+    _ ≤ Finset.sum (Finset.Ico K n) (fun k ↦ (((k + 1 : ℕ) : ℝ) ^ δ)) := hPartitionLe
+    _ = Finset.sum (Finset.Ico (K + 1) (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hShift
+    _ ≤ Finset.sum (Finset.Ico K (n + 1)) (fun k ↦ (k : ℝ) ^ δ) := hInsert
 
 end

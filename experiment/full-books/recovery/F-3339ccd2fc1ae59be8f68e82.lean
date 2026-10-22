@@ -133,10 +133,10 @@ theorem recovered_6
     (h_ne_bot : ∀ x ∈ effective_domain f, f x ≠ ⊥) :
     ContinuousOn (fun x ↦ (f x).toReal) (effective_domain f) := by
   first
-  | exact _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
-  | exact _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate (f := f) (h_closed := h_closed) (h_convex := h_convex) (h_ne_bot := h_ne_bot)
-  | solve | apply _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate <;> assumption
-  | solve | symm; apply _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate <;> assumption
+  | exact _root_.continuousOn_toReal_effective_domain
+  | exact _root_.continuousOn_toReal_effective_domain (f := f) (h_closed := h_closed) (h_convex := h_convex) (h_ne_bot := h_ne_bot)
+  | solve | apply _root_.continuousOn_toReal_effective_domain <;> assumption
+  | solve | symm; apply _root_.continuousOn_toReal_effective_domain <;> assumption
 
 #print axioms recovered_6
 alias «continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate» := recovered_6
@@ -146,10 +146,10 @@ theorem recovered_7
     (h_convex : is_convex_function f) :
     ContinuousOn (fun x ↦ (f x).toReal) (effective_domain f) := by
   first
-  | exact _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper
-  | exact _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper (f := f) (h_closed := h_closed) (h_convex := h_convex)
-  | solve | apply _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper <;> assumption
-  | solve | symm; apply _root_.continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper <;> assumption
+  | exact _root_.continuousOn_toReal_effective_domain_of_proper
+  | exact _root_.continuousOn_toReal_effective_domain_of_proper (f := f) (h_closed := h_closed) (h_convex := h_convex)
+  | solve | apply _root_.continuousOn_toReal_effective_domain_of_proper <;> assumption
+  | solve | symm; apply _root_.continuousOn_toReal_effective_domain_of_proper <;> assumption
 
 #print axioms recovered_7
 alias «continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate_of_proper» := recovered_7

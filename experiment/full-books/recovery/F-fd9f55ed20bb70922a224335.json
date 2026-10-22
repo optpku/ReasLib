@@ -24,7 +24,7 @@
     {
       "source_name": "helperForProposition_4_7_1_signed_series_summable",
       "certificate": "recovered_3",
-      "public_reference": "_root_.Real.hasSum_cos",
+      "public_reference": "_root_.helperForProposition_4_7_1_signed_series_summable",
       "method": "original_type_proof"
     },
     {
@@ -90,13 +90,13 @@
     {
       "source_name": "helperForTheorem_4_7_2_sin_deriv_pointwise",
       "certificate": "recovered_14",
-      "public_reference": "_root_.Real.deriv_sin",
+      "public_reference": "_root_.Real.hasDerivAt_sin",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_2_cos_deriv_pointwise",
       "certificate": "recovered_15",
-      "public_reference": "_root_.Real.deriv_cos",
+      "public_reference": "_root_.Real.hasDerivAt_cos",
       "method": "original_type_proof"
     },
     {
@@ -198,7 +198,7 @@
     {
       "source_name": "helperForProposition_4_7_9_deriv_arctan_pointwise_alt",
       "certificate": "recovered_32",
-      "public_reference": "_root_.Real.deriv_arctan",
+      "public_reference": "_root_.helperForProposition_4_7_9_deriv_arctan_pointwise_alt",
       "method": "original_type_proof"
     },
     {
@@ -258,7 +258,7 @@
     {
       "source_name": "helperForProposition_4_7_5_radius_eq_of_scaled_exp_eq",
       "certificate": "recovered_42",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Complex.Polar.0.Complex.radius_eq_of_polar_exp_eq\")",
+      "public_reference": "_root_.helperForProposition_4_7_5_radius_eq_of_scaled_exp_eq",
       "method": "original_type_proof"
     },
     {
@@ -294,7 +294,7 @@
     {
       "source_name": "helperForProposition_4_7_6_radius_angle_unique",
       "certificate": "recovered_48",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Complex.Polar.0.Complex.polar_coordinates_unique\")",
+      "public_reference": "_root_.helperForProposition_4_7_6_radius_angle_unique",
       "method": "original_type_proof"
     },
     {
@@ -312,13 +312,13 @@
     {
       "source_name": "helperForTheorem_4_7_6_exp_neg_I_mul_ofReal",
       "certificate": "recovered_51",
-      "public_reference": "_root_.Complex.exp_ofReal_mul_I",
+      "public_reference": "_root_.Complex.exp_mul_I",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_7_6_re_im_of_exp_I_mul",
       "certificate": "recovered_52",
-      "public_reference": "_root_.Complex.exp_ofReal_mul_I_re",
+      "public_reference": "_root_.helperForTheorem_4_7_6_re_im_of_exp_I_mul",
       "method": "original_type_proof"
     },
     {
@@ -330,7 +330,7 @@
     {
       "source_name": "helperForProposition_4_7_7_base_as_exp",
       "certificate": "recovered_54",
-      "public_reference": "_root_.Complex.exp_ofReal_mul_I",
+      "public_reference": "_root_.helperForProposition_4_7_7_base_as_exp",
       "method": "original_type_proof"
     },
     {
@@ -342,7 +342,7 @@
     {
       "source_name": "helperForProposition_4_7_7_power_as_exp_scaled",
       "certificate": "recovered_56",
-      "public_reference": "_root_.helperForProposition_4_7_7_power_as_exp_scaled",
+      "public_reference": "_root_.Complex.exp_int_mul",
       "method": "original_type_proof"
     },
     {
@@ -425,6 +425,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "48d0e09575d066e2b30984288edbaa8e6fd26bae4c4410a5d8f4d08bae823dd3",
-  "source_target_sha256": "23336ce55f5fe4c417ca5261c1d08d64a40d7a54888073d14d224d050e39c327"
+  "certificate_sha256": "9e2cae35b6f8054414d4d6ffc12272f48c67cb58627bc89347f8a641adf8e45c",
+  "source_target_sha256": "f81d65495a5ac35a130e5425533962d568b5de81c5fac85ecbc4e811427ba669"
 }

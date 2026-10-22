@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.WithLp
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
@@ -32,11 +33,10 @@ namespace BlockProximalGradientAssumptions
 
 variable [hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li]
 
+-- Local instance justification: classical decidable equality on the finite index type is required
+-- to elaborate canonical singleton insertion via ContinuousLinearMap.single in the statements;
+-- this instance is confined to this source section.
 local instance : DecidableEq ι := Classical.decEq ι
-
-local notation "hcore" => hproblem.toIsBlockProximalGradientProblem
-local notation "toPiLp" =>
-  ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei)
 
 /-- Helper for Lemma 11.1: composing the ambient `PiLp` dual functional with the canonical
 singleton block insertion recovers the block dual functional on the chosen coordinate. -/
@@ -53,7 +53,7 @@ lemma ambient_toDual_comp_single_eq_block_toDual
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   rw [InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDualMap_apply_apply]
   -- Transport the singleton direction to the canonical `PiLp` owner and collapse the finite sum.
-  change inner ℝ v (toPiLp (Pi.single j d)) = inner ℝ (v j) d
+  change inner ℝ v ((ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei)) (Pi.single j d)) = inner ℝ (v j) d
   rw [PiLp.coe_symm_continuousLinearEquiv, PiLp.toLp_single, PiLp.inner_apply]
   rw [Finset.sum_eq_single j]
   · simp
@@ -141,7 +141,7 @@ lemma ambient_fderiv_comp_single_eq_block_toDual
       DifferentiableAt ℝ ambientFun (WithLp.toLp 2 x) := by
     -- Transport differentiability from raw tuples to the canonical `PiLp` owner.
     have hcomp :
-        DifferentiableAt ℝ (ambientFun ∘ toPiLp) x := by
+        DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
       simpa [ambientFun, Function.comp] using hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
@@ -187,7 +187,7 @@ lemma ambient_gradient_coordinate_eq_block_gradient
       DifferentiableAt ℝ ambientFun (WithLp.toLp 2 x) := by
     -- The ambient `PiLp` model is just the raw tuple model viewed through `toPiLp`.
     have hcomp :
-        DifferentiableAt ℝ (ambientFun ∘ toPiLp) x := by
+        DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
       simpa [ambientFun, Function.comp] using hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
@@ -238,7 +238,7 @@ theorem ambientHasGradientAt_blockGradient
       DifferentiableAt ℝ ambientFun (WithLp.toLp 2 x) := by
     -- Transport differentiability of `f.toReal` to the canonical `PiLp` ambient model.
     have hcomp :
-        DifferentiableAt ℝ (ambientFun ∘ toPiLp) x := by
+        DifferentiableAt ℝ (ambientFun ∘ (ContinuousLinearEquiv.symm (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei))) x := by
       simpa [ambientFun, Function.comp] using hrawDiffAt
     exact ((ContinuousLinearEquiv.comp_right_differentiableAt_iff
       (iso := (PiLp.continuousLinearEquiv (2 : ENNReal) ℝ Ei).symm)
@@ -285,13 +285,19 @@ theorem prox_grad_operator_eq_block_partial_prox_grad_point_apply
     (hx : x ∈ interior (effective_domain f))
     (i : ι) :
     hproblem.aggregate_prox_grad_operator L (WithLp.toLp 2 x) i =
-      T[L; hcore] x i := by
+      T[L; hproblem.toIsBlockProximalGradientProblem] x i := by
   let μ : PosReal := 1 / L
   let μE : EReal := (μ : EReal)
   let z : PiLp 2 Ei :=
     WithLp.toLp 2 x - (1 / L : ℝ) • WithLp.toLp 2 (fun j ↦ block_gradient j x)
+  -- Local instance justification (proof-local temporary data): hproblem.piLp_separableSum_proper
+  -- supplies aggregate properness required by the class-based proximal API.
   letI : IsProperExtendedRealFunction (PiLp.separableSum g) := hproblem.piLp_separableSum_proper
+  -- Local instance justification (proof-local temporary data): hproblem.piLp_separableSum_closed
+  -- supplies aggregate lower semicontinuity required by the class-based proximal API.
   letI : Fact (LowerSemicontinuous (PiLp.separableSum g)) := hproblem.piLp_separableSum_closed
+  -- Local instance justification (proof-local temporary data): hproblem.piLp_separableSum_convex
+  -- supplies aggregate convexity required by the class-based proximal API.
   letI : Fact (is_convex_function (PiLp.separableSum g)) := hproblem.piLp_separableSum_convex
   have hscaled :
       ∀ j, IsProperExtendedRealFunction (μE • g j) := by
@@ -343,8 +349,8 @@ theorem prox_grad_operator_eq_block_partial_prox_grad_point_apply
     simpa [z, μ] using hcoords j
   have hi_singleton :
       prox[μE • g i] (x i - (1 / L : ℝ) • block_gradient i x) =
-        {T[L; hcore] x i} := by
-    simpa [μ, μE] using IsBlockProximalGradientProblem.prox_point_eq_singleton hcore L i x
+        {T[L; hproblem.toIsBlockProximalGradientProblem] x i} := by
+    simpa [μ, μE] using IsBlockProximalGradientProblem.prox_point_eq_singleton hproblem.toIsBlockProximalGradientProblem L i x
   have hi_mem := hmemCoordinatewise i
   rw [hi_singleton] at hi_mem
   simpa using hi_mem
@@ -358,7 +364,7 @@ theorem gradient_mapping_eq_block_partial_gradient_mapping_apply
     (hx : x ∈ interior (effective_domain f))
     (i : ι) :
     hproblem.aggregate_gradient_mapping L (WithLp.toLp 2 x) i =
-      G[L; hcore] x i := by
+      G[L; hproblem.toIsBlockProximalGradientProblem] x i := by
   -- Expand both gradient mappings as the stepsize-scaled residual of the current point and prox
   -- point, then substitute the coordinatewise prox-point bridge.
   calc
@@ -369,14 +375,14 @@ theorem gradient_mapping_eq_block_partial_gradient_mapping_apply
           rfl
     _ = (L : ℝ) • (x i - hproblem.aggregate_prox_grad_operator L (WithLp.toLp 2 x) i) := by
           simp
-    _ = (L : ℝ) • (x i - T[L; hcore] x i) := by
+    _ = (L : ℝ) • (x i - T[L; hproblem.toIsBlockProximalGradientProblem] x i) := by
           rw [prox_grad_operator_eq_block_partial_prox_grad_point_apply
             L
             x
             hx
             i]
-    _ = G[L; hcore] x i := by
-          rw [IsBlockProximalGradientProblem.gradient_mapping_def hcore]
+    _ = G[L; hproblem.toIsBlockProximalGradientProblem] x i := by
+          rw [IsBlockProximalGradientProblem.gradient_mapping_def hproblem.toIsBlockProximalGradientProblem]
 
 /-- Lemma 11.1 (1): on the canonical `PiLp 2 Ei` aggregate owner, the full Chapter 10
 prox-gradient update for `PiLp.separableSum g` is the `PiLp` block vector whose coordinates are
@@ -387,7 +393,7 @@ theorem prox_grad_operator_eq_block_partial_prox_grad_point_tuple
     (x : ((i : ι) → Ei i))
     (hx : x ∈ interior (effective_domain f)) :
     hproblem.aggregate_prox_grad_operator L (WithLp.toLp 2 x) =
-      WithLp.toLp 2 (fun i ↦ T[L; hcore] x i) := by
+      WithLp.toLp 2 (fun i ↦ T[L; hproblem.toIsBlockProximalGradientProblem] x i) := by
   -- The tuple identity is exactly the coordinatewise prox-point bridge on every block.
   ext i
   simpa using prox_grad_operator_eq_block_partial_prox_grad_point_apply
@@ -405,7 +411,7 @@ theorem gradient_mapping_eq_block_partial_gradient_mapping_tuple
     (x : ((i : ι) → Ei i))
     (hx : x ∈ interior (effective_domain f)) :
     hproblem.aggregate_gradient_mapping L (WithLp.toLp 2 x) =
-      WithLp.toLp 2 (fun i ↦ G[L; hcore] x i) := by
+      WithLp.toLp 2 (fun i ↦ G[L; hproblem.toIsBlockProximalGradientProblem] x i) := by
   -- The tuple identity is exactly the coordinatewise residual bridge on every block.
   ext i
   simpa using gradient_mapping_eq_block_partial_gradient_mapping_apply

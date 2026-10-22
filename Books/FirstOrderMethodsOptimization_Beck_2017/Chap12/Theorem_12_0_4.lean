@@ -1,22 +1,11 @@
-import Mathlib.Topology.Algebra.InfiniteSum.NatInt
-import Mathlib.Topology.MetricSpace.Bounded
-import FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_0_2
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.PSeries
 
 open scoped BigOperators
 open Bornology
 
-/- Theorem 12.0.4 is `source-facing`: the textbook object is the partial-sum sequence
-`s_m = ∑_{n=1}^m 1 / n^2`. Domain sampling shows that the owner abstraction is the chapter's
-summability theorem `one_div_nat_sq_summable_from_one`, together with mathlib's canonical
-derived API `Summable.hasSum`, `HasSum.tendsto_sum_nat`, and
-`CauchySeq.isBounded_range`. The primitive data are only the summable sequence
-`n ↦ 1 / ((n + 1 : ℕ) : ℝ)^2`; boundedness of its partial sums is derived API. -/
-
-/-- Theorem 12.0.4: the sequence `s_m = ∑_{n=1}^m 1 / n^2` is bounded. -/
-theorem one_div_nat_sq_partialSums_isBounded :
+/- Theorem 12.0.4: the sequence `s_m = ∑_{n=1}^m 1 / n^2` is bounded. -/
+#check (one_div_nat_sq_partialSums_isBounded :
     IsBounded
-      (Set.range (fun m : ℕ ↦ ∑ n ∈ Finset.range m, 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ))) := by
-  simpa using
-    one_div_nat_sq_summable_from_one.hasSum.tendsto_sum_nat.cauchySeq.isBounded_range
+      (Set.range (fun m : ℕ ↦ ∑ n ∈ Finset.range m, 1 / ((n + 1 : ℕ) : ℝ) ^ (2 : ℕ))))

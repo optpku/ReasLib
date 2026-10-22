@@ -1,6 +1,9 @@
 module
 
+public import ReasLib.Analysis.SpecialFunctions.Pow
 public import Mathlib.Order.Monotone.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Data.Finset.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Range
@@ -23,7 +26,9 @@ public import Mathlib.Tactic.NormNum
 For a scalar sequence `a : ℕ → ℝ` and a positive parameter `γ > 0` satisfying the quadratic-step
 recurrence inequality `a k - a (k + 1) ≥ (1 / γ) * (a (k + 1)) ^ 2`, this module develops the
 halving and strict-half-ratio step counts together with their geometric and sublinear prefix
-bounds.
+bounds. For the current-term-square recurrence
+`a k - a (k + 1) ≥ (1 / γ) * (a k) ^ 2`, it proves a reciprocal-increment estimate and the
+sublinear bound `a k ≤ γ / k` at every positive index.
 -/
 
 namespace QuadraticStepRecurrence
@@ -333,6 +338,154 @@ public lemma le_max_geometric_or_sublinear
               max (((1 / 2 : ℝ) ^ (((n - 1 : ℕ) : ℝ) / 2)) * a 0)
                 (4 * γ / ((n - 1 : ℕ) : ℝ)) := le_max_right _ _
 
+/-- A nonnegative sequence satisfying the quadratic-step recurrence is at most a positive
+tolerance once the index exceeds the maximum of the logarithmic geometric threshold and the
+sublinear threshold, plus one. -/
+public lemma le_epsilon_of_iteration_bound
+    {a : ℕ → ℝ} {γ ε : ℝ} (hγ : 0 < γ) (hε : 0 < ε)
+    (ha_nonneg : ∀ k : ℕ, 0 ≤ a k)
+    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / γ) * (a (k + 1)) ^ 2)
+    {n : ℕ}
+    (hn :
+      max
+          ((2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / ε)))
+          (4 * γ / ε) +
+        1 ≤
+        (n : ℝ)) :
+    a n ≤ ε := by
+  -- First extract the natural-number lower bound needed for part (1).
+  have hthreshold_pos : 0 < 4 * γ / ε := by
+    exact div_pos (mul_pos (by norm_num) hγ) hε
+  have hone_lt_n : (1 : ℝ) < n := by
+    have hmax_pos :
+        0 < max
+            ((2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / ε)))
+            (4 * γ / ε) := by
+      exact lt_of_lt_of_le hthreshold_pos (le_max_right _ _)
+    linarith
+  have hn_nat_lt : (1 : ℕ) < n := by
+    exact_mod_cast hone_lt_n
+  have hn_nat : 2 ≤ n := Nat.succ_le_of_lt hn_nat_lt
+  -- Apply the first part and reduce the `max` bound termwise to `ε`.
+  have hmain :=
+    le_max_geometric_or_sublinear hγ ha_nonneg hstep hn_nat
+  have hmax_le :
+      max
+          ((2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / ε)))
+          (4 * γ / ε) ≤
+        (n : ℝ) - 1 := by
+    linarith
+  have hgeom_threshold :
+      (2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / ε)) ≤
+        (((n - 1 : ℕ) : ℝ)) := by
+    have hgeom_to_sub : (2 / Real.log 2) * (Real.log (a 0) + Real.log (1 / ε)) ≤
+        (n : ℝ) - 1 := by
+      exact le_trans (le_max_left _ _) hmax_le
+    have hcast_sub : (n : ℝ) - 1 = (((n - 1 : ℕ) : ℝ)) := by
+      have h1 : 1 ≤ n := by omega
+      rw [show (1 : ℝ) = ((1 : ℕ) : ℝ) by norm_num, ← Nat.cast_sub h1]
+    rw [hcast_sub] at hgeom_to_sub
+    exact hgeom_to_sub
+  have hsub_threshold :
+      4 * γ / ε ≤ (((n - 1 : ℕ) : ℝ)) := by
+    have hsub_to_sub : 4 * γ / ε ≤ (n : ℝ) - 1 := by
+      exact le_trans (le_max_right _ _) hmax_le
+    have hcast_sub : (n : ℝ) - 1 = (((n - 1 : ℕ) : ℝ)) := by
+      have h1 : 1 ≤ n := by omega
+      rw [show (1 : ℝ) = ((1 : ℕ) : ℝ) by norm_num, ← Nat.cast_sub h1]
+    rw [hcast_sub] at hsub_to_sub
+    exact hsub_to_sub
+  have hgeom_le_eps :
+      ((1 / 2 : ℝ) ^ (((n - 1 : ℕ) : ℝ) / 2)) * a 0 ≤ ε := by
+    by_cases ha0_zero : a 0 = 0
+    · simpa [ha0_zero] using (show (0 : ℝ) ≤ ε by exact hε.le)
+    · have ha0_pos : 0 < a 0 := lt_of_le_of_ne (ha_nonneg 0) (Ne.symm ha0_zero)
+      exact Real.geometric_term_le_epsilon_of_log_bound ha0_pos hε hgeom_threshold
+  have hsub_le_eps :
+      4 * γ / (((n - 1 : ℕ) : ℝ)) ≤ ε := by
+    have hm_pos : 0 < (((n - 1 : ℕ) : ℝ)) := by
+      have hm_nat : 1 ≤ n - 1 := by
+        omega
+      exact_mod_cast hm_nat
+    have hmul :
+        4 * γ ≤ ε * (((n - 1 : ℕ) : ℝ)) := by
+      simpa [mul_comm, mul_left_comm, mul_assoc] using
+        (div_le_iff₀ hε).mp hsub_threshold
+    exact (div_le_iff₀ hm_pos).mpr (by simpa [mul_comm, mul_left_comm, mul_assoc] using hmul)
+  have hmax_target :
+      max (((1 / 2 : ℝ) ^ (((n - 1 : ℕ) : ℝ) / 2)) * a 0)
+        (4 * γ / (((n - 1 : ℕ) : ℝ))) ≤ ε := by
+    exact max_le hgeom_le_eps hsub_le_eps
+  exact le_trans hmain hmax_target
+
+/-- A positive quadratic decrease measured by the current value gives a reciprocal increment
+of at least the reciprocal of the positive scale. -/
+public lemma reciprocal_step_of_quadratic_decrease
+    {a b : ℝ} {γ : Set.Ioi (0 : ℝ)} (ha : 0 < a) (hb : 0 < b) (hba : b ≤ a)
+    (hstep : a - b ≥ (1 / (γ : ℝ)) * a ^ (2 : ℕ)) :
+    1 / b - 1 / a ≥ 1 / (γ : ℝ) := by
+  have hden : 0 < a * b := mul_pos ha hb
+  have hrecip : 1 / b - 1 / a = (a - b) / (a * b) := by
+    field_simp [ha.ne', hb.ne']
+  rw [hrecip]
+  have hab_nonneg : 0 ≤ a - b := sub_nonneg.mpr hba
+  have hmul : a * b ≤ a ^ (2 : ℕ) := by
+    simpa [pow_two] using mul_le_mul_of_nonneg_left hba ha.le
+  have hdiv : (a - b) / (a ^ (2 : ℕ)) ≤ (a - b) / (a * b) := by
+    exact div_le_div_of_nonneg_left hab_nonneg hden hmul
+  have hsq_pos : 0 < a ^ (2 : ℕ) := by positivity
+  have hstep_div : 1 / γ ≤ (a - b) / (a ^ (2 : ℕ)) := by
+    rw [le_div_iff₀ hsq_pos]
+    simpa [mul_assoc] using hstep
+  exact le_trans hstep_div hdiv
+
 end
 
 end QuadraticStepRecurrence
+
+/-- A real sequence whose decrease is at least its current square divided by a positive
+scale is bounded by that scale divided by the index at every positive index. -/
+public lemma sequence_le_gamma_div_of_step_difference_ge_inv_mul_sq
+    {a : ℕ → ℝ} {γ : Set.Ioi (0 : ℝ)}
+    (hstep : ∀ k : ℕ, a k - a (k + 1) ≥ (1 / (γ : ℝ)) * (a k) ^ (2 : ℕ))
+    {k : ℕ} (hk : 1 ≤ k) :
+    a k ≤ (γ : ℝ) / (k : ℝ) := by
+  have hsucc : ∀ n : ℕ, a (n + 1) ≤ a n := by
+    intro n
+    have hsq_nonneg : 0 ≤ (1 / (γ : ℝ)) * (a n) ^ (2 : ℕ) := by
+      exact mul_nonneg (one_div_nonneg.mpr γ.2.le) (sq_nonneg (a n))
+    linarith [hstep n]
+  have ha_anti : Antitone a := antitone_nat_of_succ_le hsucc
+  have hk_nat_pos : 0 < k := lt_of_lt_of_le Nat.zero_lt_one hk
+  have hk_pos : 0 < (k : ℝ) := Nat.cast_pos.mpr hk_nat_pos
+  have hkγ_pos : 0 < (γ : ℝ) / (k : ℝ) := div_pos γ.2 hk_pos
+  by_cases hak_nonpos : a k ≤ 0
+  · exact le_trans hak_nonpos hkγ_pos.le
+  · have hak_pos : 0 < a k := lt_of_not_ge hak_nonpos
+    have hpos : ∀ n : ℕ, n ≤ k → 0 < a n := by
+      intro n hnk
+      exact lt_of_lt_of_le hak_pos (ha_anti hnk)
+    have hstep_recip : ∀ n : ℕ, n < k → 1 / a (n + 1) - 1 / a n ≥ 1 / (γ : ℝ) := by
+      intro n hnk
+      exact QuadraticStepRecurrence.reciprocal_step_of_quadratic_decrease
+        (hpos n (Nat.le_of_lt hnk))
+        (hpos (n + 1) (Nat.succ_le_of_lt hnk))
+        (hsucc n)
+        (hstep n)
+    have hsum_lower :
+        ∑ n ∈ Finset.range k, (1 / (γ : ℝ) : ℝ) ≤
+          ∑ n ∈ Finset.range k, (1 / a (n + 1) - 1 / a n) := by
+      exact Finset.sum_le_sum fun n hn ↦ hstep_recip n (Finset.mem_range.mp hn)
+    have htelescoping :
+        ∑ n ∈ Finset.range k, (1 / a (n + 1) - 1 / a n) = 1 / a k - 1 / a 0 := by
+      simpa using (Finset.sum_range_sub (fun n ↦ (1 / a n : ℝ)) k)
+    rw [htelescoping] at hsum_lower
+    have hrecip_lower : (k : ℝ) * (1 / (γ : ℝ)) ≤ 1 / a k - 1 / a 0 := by
+      simpa using hsum_lower
+    have hrecip_nonneg : 0 ≤ 1 / a 0 := by
+      exact one_div_nonneg.mpr (hpos 0 (Nat.zero_le _)).le
+    have hrecip_bound : (k : ℝ) * (1 / (γ : ℝ)) ≤ 1 / a k := by
+      linarith
+    have htarget_recip : 1 / ((γ : ℝ) / (k : ℝ)) ≤ 1 / a k := by
+      simpa [div_eq_mul_inv, one_div_div, mul_comm, mul_left_comm, mul_assoc] using hrecip_bound
+    exact (one_div_le_one_div hkγ_pos hak_pos).1 htarget_recip

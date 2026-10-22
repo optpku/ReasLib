@@ -18,13 +18,13 @@
     {
       "source_name": "inv_mul_sqrt_bounds",
       "certificate": "recovered_2",
-      "public_reference": "_root_.inv_mul_sqrt_bounds",
+      "public_reference": "_root_.Real.inv_mul_sqrt_bounds",
       "method": "original_type_proof"
     },
     {
       "source_name": "inv_mul_sqrt_converges_to_zero",
       "certificate": "recovered_3",
-      "public_reference": "_root_.inv_mul_sqrt_converges_to_zero",
+      "public_reference": "_root_.Real.tendsto_inv_mul_sqrt",
       "method": "original_type_proof"
     },
     {
@@ -36,19 +36,19 @@
     {
       "source_name": "limit_nonneg_of_pointwise_nonneg",
       "certificate": "recovered_5",
-      "public_reference": "_root_.limit_nonneg_of_pointwise_nonneg",
+      "public_reference": "_root_.ge_of_tendsto'",
       "method": "original_type_proof"
     },
     {
       "source_name": "limit_lower_bound_of_pointwise",
       "certificate": "recovered_6",
-      "public_reference": "_root_.limit_lower_bound_of_pointwise",
+      "public_reference": "_root_.ge_of_tendsto'",
       "method": "original_type_proof"
     },
     {
       "source_name": "limit_upper_bound_of_pointwise",
       "certificate": "recovered_7",
-      "public_reference": "_root_.limit_upper_bound_of_pointwise",
+      "public_reference": "_root_.le_of_tendsto'",
       "method": "original_type_proof"
     },
     {
@@ -90,7 +90,7 @@
     {
       "source_name": "limit_abs_of_convergent",
       "certificate": "recovered_14",
-      "public_reference": "_root_.limit_abs_of_convergent",
+      "public_reference": "_root_.Filter.Tendsto.abs",
       "method": "original_type_proof"
     },
     {
@@ -120,13 +120,13 @@
     {
       "source_name": "sqrtTwoNewtonSequence_monotone",
       "certificate": "recovered_19",
-      "public_reference": "_root_.sqrtTwoNewtonSequence_monotone",
+      "public_reference": "_root_.Real.antitone_sqrtTwoNewtonSequence",
       "method": "original_type_proof"
     },
     {
       "source_name": "sqrtTwoNewtonSequence_tendsto",
       "certificate": "recovered_20",
-      "public_reference": "_root_.sqrtTwoNewtonSequence_tendsto",
+      "public_reference": "_root_.Real.tendsto_sqrtTwoNewtonSequence",
       "method": "original_type_proof"
     },
     {
@@ -150,13 +150,13 @@
     {
       "source_name": "quadraticRecursiveSequence_unbounded",
       "certificate": "recovered_24",
-      "public_reference": "_root_.quadraticRecursiveSequence_unbounded",
+      "public_reference": "_root_.Real.not_isBounded_range_quadraticRecursiveSequence_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadraticRecursiveSequence_diverges",
       "certificate": "recovered_25",
-      "public_reference": "_root_.quadraticRecursiveSequence_diverges",
+      "public_reference": "_root_.Real.not_exists_tendsto_quadraticRecursiveSequence_one",
       "method": "original_type_proof"
     },
     {
@@ -168,7 +168,7 @@
     {
       "source_name": "quadraticRecursiveSequence_zero_converges",
       "certificate": "recovered_27",
-      "public_reference": "_root_.quadraticRecursiveSequence_zero_converges",
+      "public_reference": "_root_.Real.tendsto_quadraticRecursiveSequence_zero",
       "method": "original_type_proof"
     },
     {
@@ -192,25 +192,25 @@
     {
       "source_name": "ratio_test_for_sequences",
       "certificate": "recovered_31",
-      "public_reference": "_root_.ratio_test_for_sequences",
+      "public_reference": "_root_.Real.ratio_test_for_sequences",
       "method": "original_type_proof"
     },
     {
       "source_name": "pow_two_over_factorial_nonzero",
       "certificate": "recovered_32",
-      "public_reference": "_root_.pow_two_over_factorial_nonzero",
+      "public_reference": "_root_.Real.pow_two_over_factorial_nonzero",
       "method": "original_type_proof"
     },
     {
       "source_name": "pow_two_over_factorial_ratio_limit",
       "certificate": "recovered_33",
-      "public_reference": "_root_.pow_two_over_factorial_ratio_limit",
+      "public_reference": "_root_.Real.tendsto_pow_two_over_factorial_ratio",
       "method": "original_type_proof"
     },
     {
       "source_name": "pow_two_over_factorial_converges_to_zero",
       "certificate": "recovered_34",
-      "public_reference": "_root_.pow_two_over_factorial_converges_to_zero",
+      "public_reference": "_root_.FloorSemiring.tendsto_pow_div_factorial_atTop",
       "method": "original_type_proof"
     },
     {
@@ -225,7 +225,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "a6eb3a54532f8dedeaaebbc79c70e32f85c90db1234d723f4a1fe06328a6fc3e",
-  "source_target_sha256": "8fd456e874ba0f2b2934c56d5713714bc69dbf952d57b0f2c224ce91908bb1d4"
+  "certificate_sha256": "cbc78d474ef9268adcd2948af463e94e99d548029f694218402aefcaeec9b1cf",
+  "source_target_sha256": "846d4489cbb201f09365a5cf71b43d365a1523e536974bf642e5f0e7e103a362"
 }

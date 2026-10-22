@@ -12,19 +12,19 @@
     {
       "source_name": "scalar_recurrence_control_nonneg",
       "certificate": "recovered_1",
-      "public_reference": "_root_.scalar_recurrence_control_nonneg",
+      "public_reference": "_root_.le_max_of_le_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "weighted_scalar_recurrence_step",
       "certificate": "recovered_2",
-      "public_reference": "_root_.weighted_scalar_recurrence_step",
+      "public_reference": "_root_.DiminishingStepRecurrence.weighted_scalar_recurrence_step",
       "method": "original_type_proof"
     },
     {
       "source_name": "weighted_scalar_recurrence_bound",
       "certificate": "recovered_3",
-      "public_reference": "_root_.weighted_scalar_recurrence_bound",
+      "public_reference": "_root_.DiminishingStepRecurrence.weighted_scalar_recurrence_bound",
       "method": "original_type_proof"
     },
     {
@@ -36,37 +36,37 @@
     {
       "source_name": "shifted_scalar_recurrence_interval_sum",
       "certificate": "recovered_5",
-      "public_reference": "_root_.shifted_scalar_recurrence_interval_sum",
+      "public_reference": "_root_.DiminishingStepRecurrence.shifted_scalar_recurrence_interval_sum",
       "method": "original_type_proof"
     },
     {
       "source_name": "shifted_reciprocal_square_sum_le",
       "certificate": "recovered_6",
-      "public_reference": "_root_.shifted_reciprocal_square_sum_le",
+      "public_reference": "_root_.sum_Ioc_inv_sq_le_sub",
       "method": "original_type_proof"
     },
     {
       "source_name": "tail_weighted_sum_le_four_control_div",
       "certificate": "recovered_7",
-      "public_reference": "_root_.tail_weighted_sum_le_four_control_div",
+      "public_reference": "_root_.DiminishingStepRecurrence.tail_weighted_sum_le_four_control_div",
       "method": "original_type_proof"
     },
     {
       "source_name": "shifted_stepsize_sum_lower",
       "certificate": "recovered_8",
-      "public_reference": "_root_.shifted_stepsize_sum_lower",
+      "public_reference": "_root_.DiminishingStepRecurrence.shifted_stepsize_sum_lower",
       "method": "original_type_proof"
     },
     {
       "source_name": "exists_interval_index_le_tail_bound",
       "certificate": "recovered_9",
-      "public_reference": "_root_.exists_interval_index_le_tail_bound",
+      "public_reference": "_root_.DiminishingStepRecurrence.exists_interval_index_le_tail_bound",
       "method": "original_type_proof"
     },
     {
       "source_name": "half_tail_ratio_le_four_div",
       "certificate": "recovered_10",
-      "public_reference": "_root_.half_tail_ratio_le_four_div",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Optimization.DiminishingStepRecurrence.0.DiminishingStepRecurrence.half_tail_ratio_le_four_div\")",
       "method": "original_type_proof"
     },
     {
@@ -87,7 +87,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "d4f3aba408d76a08520a2a948a8ab6ea57397e365c7caba60e7b4c9d2627d3b5",
-  "source_target_sha256": "28481a171de2d6ade7c126bf6207f8cf9f0f647dbf8e498a9647c234d0626891"
+  "certificate_sha256": "fa165cb95313cd07b52af7707cf1f2a995aa8ebcd53456a405f46eb1f9285a55",
+  "source_target_sha256": "c73655b5c16fba90512cae4a0af95b0e3af8f1b1091295643f5add1c10c3b740"
 }

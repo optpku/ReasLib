@@ -1,0 +1,54 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_10.lean",
+  "source_sha256": "8017b96e479ca1917525950143a367ba7dcc9315992ce27f832d2de1bc87f88a",
+  "units": [
+    {
+      "item_key": "C-22c288c9a22d2a72d5ffb6b5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_10.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_mapping_lipschitz",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem gradient_mapping_lipschitz\n    (hf_smooth :\n      is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f)) Lf)\n    (L : PosReal) :\n    LipschitzWith (2 * PosReal.toNNReal L + Lf) (G[L, f, g])",
+      "natural_language_context": "Lemma 10.10 (1): for a proper closed convex `g` and an `L_f`-smooth extended-real-valued\nfunction `f` on `interior (effective_domain f)`, the gradient mapping `G_L` is\n`(2L + L_f)`-Lipschitz on `interior (effective_domain f)`.",
+      "source_sha256": "8017b96e479ca1917525950143a367ba7dcc9315992ce27f832d2de1bc87f88a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-875e5935c4e1527cd7236142",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_10.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_mapping_lipschitz_at_smoothness_constant",
+      "kind": "theorem",
+      "line": 160,
+      "original_header": "theorem gradient_mapping_lipschitz_at_smoothness_constant\n    (L : PosReal)\n    (hf_smooth :\n      is_l_smooth_on (fun x ↦ (f x).toReal) (interior (effective_domain f))\n        (PosReal.toNNReal L)) :\n    LipschitzWith (3 * PosReal.toNNReal L) (G[L, f, g])",
+      "natural_language_context": "Lemma 10.10 (2): when the smoothness constant is represented by a positive parameter `L`, the\ngradient mapping `G_L` is `3L`-Lipschitz on `interior (effective_domain f)`.",
+      "source_sha256": "8017b96e479ca1917525950143a367ba7dcc9315992ce27f832d2de1bc87f88a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    }
+  ]
+}
