@@ -114,13 +114,13 @@
     {
       "source_name": "dist_eval_le_sup",
       "certificate": "recovered_18",
-      "public_reference": "_root_.dist_eval_le_sup",
+      "public_reference": "_root_.ContinuousMap.dist_apply_le_dist",
       "method": "original_type_proof"
     },
     {
       "source_name": "sup_norm_le_of_pointwise",
       "certificate": "recovered_19",
-      "public_reference": "_root_.sup_norm_le_of_pointwise",
+      "public_reference": "_root_.ContinuousMap.dist_le",
       "method": "original_type_proof"
     },
     {
@@ -189,7 +189,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "c279f2fcfaecdffe6dbb8d72dec675a8829c3393d1ff927587f145af155c65ea",
-  "source_target_sha256": "bdbbaebd9d0e9528a848e9f4bf9623479c12a0eb22e34115cf3ee1d1bef22d2f"
+  "certificate_sha256": "67e9b3ab26cb4a71b940806d4113b866cc35ecdd4391d37a0fcb4acaa3804986",
+  "source_target_sha256": "28aad724153245b160079661b6a9827254b3fab97394c6649e7504839ccf02aa"
 }

@@ -140,3 +140,28 @@ theorem nonnegative_ray_projection_eq_of_sq_eq
       simp [le_of_lt hxpos]
     rw [hc_eq] at heq ⊢
     nlinarith
+
+/-- Points sufficiently close to `x₀` stay inside `(a, b)`, and the whole interval between
+them and `x₀` also lies in `(a, b)`. -/
+lemma interval_subset_Ioo_of_abs_sub_lt {a b x0 x : ℝ}
+    (hx0 : x0 ∈ Set.Ioo a b)
+    (hx : |x - x0| < min (x0 - a) (b - x0)) :
+    Set.Icc (min x x0) (max x x0) ⊆ Set.Ioo a b := by
+  intro y hy
+  have hx0_left : a < x0 := hx0.1
+  have hx0_right : x0 < b := hx0.2
+  have hx_lt_left : |x - x0| < x0 - a := lt_of_lt_of_le hx (min_le_left _ _)
+  have hx_lt_right : |x - x0| < b - x0 := lt_of_lt_of_le hx (min_le_right _ _)
+  have hx_gt : a < x := by
+    have hx_lower : a - x0 < x - x0 := by
+      simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using
+        (abs_lt.mp hx_lt_left).1
+    have hx_lower' := add_lt_add_right hx_lower x0
+    simpa using hx_lower'
+  have hx_lt' : x < b := by
+    have hx_upper : x - x0 < b - x0 := (abs_lt.mp hx_lt_right).2
+    have hx_upper' := add_lt_add_right hx_upper x0
+    simpa using hx_upper'
+  have hmin : a < min x x0 := lt_min hx_gt hx0_left
+  have hmax : max x x0 < b := max_lt_iff.mpr ⟨hx_lt', hx0_right⟩
+  refine ⟨lt_of_lt_of_le hmin hy.1, lt_of_le_of_lt hy.2 hmax⟩

@@ -1,12 +1,15 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Topology.Algebra.Order.Archimedean
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring
 
 @[expose] public section
 
 open Filter
+open scoped Topology
 
 namespace Real
 
@@ -291,5 +294,159 @@ lemma tendsto_sin_pi_mul_nat :
     simpa [mul_comm] using Real.sin_nat_mul_pi n
   exact hconst.symm ▸
     (tendsto_const_nhds : Tendsto (fun _ : ℕ => (0 : ℝ)) atTop (nhds 0))
+
+/-- Every nondegenerate closed real interval contains a point whose quotient by two pi is irrational. -/
+lemma exists_irrational_div_two_pi_in_Icc {a b : ℝ} (h : a < b) :
+    ∃ x ∈ Set.Icc a b, Irrational (x / (2 * Real.pi)) := by
+  have hpi : 0 < (2 * Real.pi) := by
+    have hpi' : 0 < Real.pi := Real.pi_pos
+    linarith
+  have hlt : a / (2 * Real.pi) < b / (2 * Real.pi) := by
+    exact (div_lt_div_iff_of_pos_right hpi).2 h
+  obtain ⟨y, hy_irr, hy_lt, hy_gt⟩ := exists_irrational_btwn hlt
+  refine ⟨y * (2 * Real.pi), ?_, ?_⟩
+  · have hy_lt' : a < y * (2 * Real.pi) := (div_lt_iff₀ hpi).1 hy_lt
+    have hy_gt' : y * (2 * Real.pi) < b := (lt_div_iff₀ hpi).1 hy_gt
+    exact ⟨le_of_lt hy_lt', le_of_lt hy_gt'⟩
+  · have hne : (2 * Real.pi : ℝ) ≠ 0 := by nlinarith [hpi]
+    simpa [hne] using hy_irr
+
+/-- The sine sequence of natural multiples of a phase with irrational quotient by two pi has no finite real limit. -/
+lemma not_tendsto_sin_nat_mul_of_irrational {x : ℝ}
+    (hx : Irrational (x / (2 * Real.pi))) :
+    ¬ ∃ l : ℝ, Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x)) atTop (𝓝 l) := by
+  intro h
+  rcases h with ⟨l, hsin⟩
+  have hsin_shift :
+      Tendsto (fun n : ℕ => Real.sin (((n + 1 : ℕ) : ℝ) * x)) atTop (𝓝 l) := by
+    simpa using
+      (tendsto_add_atTop_iff_nat (f := fun n : ℕ => Real.sin ((n : ℝ) * x)) (k := 1)).2 hsin
+  by_cases hsinx : Real.sin x = 0
+  · rcases Real.sin_eq_zero_iff.1 hsinx with ⟨n, hn⟩
+    have hpi : (Real.pi : ℝ) ≠ 0 := by nlinarith [Real.pi_pos]
+    have hxrat : x / (2 * Real.pi) ∈ Set.range ((↑) : ℚ → ℝ) := by
+      refine ⟨(n : ℚ) / 2, ?_⟩
+      have hx : x / (2 * Real.pi) = (n : ℝ) / 2 := by
+        calc
+          x / (2 * Real.pi) = ((n : ℝ) * Real.pi) / (2 * Real.pi) := by simp [hn]
+          _ = (n : ℝ) / 2 := by
+            simpa [mul_comm] using
+              (mul_div_mul_left (a := (n : ℝ)) (b := (2 : ℝ)) (c := Real.pi) hpi)
+      simp [hx]
+    exact hx hxrat
+  · set c : ℝ := (l - l * Real.cos x) / Real.sin x with hc
+    have hsin_add :
+        (fun n : ℕ => Real.sin (((n : ℝ) + 1) * x)) =
+          fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.cos x +
+            Real.cos ((n : ℝ) * x) * Real.sin x := by
+      funext n
+      simp [add_mul, Real.sin_add]
+    have hsin_shift' :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.cos x +
+          Real.cos ((n : ℝ) * x) * Real.sin x) atTop (𝓝 l) := by
+      simpa [hsin_add] using hsin_shift
+    have hA :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.cos x) atTop
+          (𝓝 (l * Real.cos x)) :=
+      hsin.mul_const (Real.cos x)
+    have hcos_term :
+        Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.sin x) atTop
+          (𝓝 (l - l * Real.cos x)) := by
+      have hdiff := hsin_shift'.sub hA
+      simpa [add_sub_cancel_left] using hdiff
+    have hcos : Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x)) atTop (𝓝 c) := by
+      have hmul := hcos_term.mul_const (1 / Real.sin x)
+      simpa [hc, div_eq_mul_inv, mul_assoc, hsinx] using hmul
+    have hcos_add :
+        (fun n : ℕ => Real.cos (((n : ℝ) + 1) * x)) =
+          fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.cos x -
+            Real.sin ((n : ℝ) * x) * Real.sin x := by
+      funext n
+      simp [add_mul, Real.cos_add]
+    have hcos_shift : Tendsto (fun n : ℕ => Real.cos (((n + 1 : ℕ) : ℝ) * x)) atTop (𝓝 c) := by
+      simpa using
+        (tendsto_add_atTop_iff_nat (f := fun n : ℕ => Real.cos ((n : ℝ) * x)) (k := 1)).2 hcos
+    have hcos_shift' :
+        Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.cos x -
+          Real.sin ((n : ℝ) * x) * Real.sin x) atTop (𝓝 c) := by
+      simpa [hcos_add] using hcos_shift
+    have hcos_sum :
+        Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.cos x -
+          Real.sin ((n : ℝ) * x) * Real.sin x) atTop
+          (𝓝 (c * Real.cos x - l * Real.sin x)) := by
+      have hA' :
+          Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.cos x) atTop
+            (𝓝 (c * Real.cos x)) :=
+        hcos.mul_const (Real.cos x)
+      have hB' :
+          Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.sin x) atTop
+            (𝓝 (l * Real.sin x)) :=
+        hsin.mul_const (Real.sin x)
+      exact hA'.sub hB'
+    have hcos_eq : c = c * Real.cos x - l * Real.sin x :=
+      tendsto_nhds_unique hcos_shift' hcos_sum
+    have hsin_sum :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.cos x +
+          Real.cos ((n : ℝ) * x) * Real.sin x) atTop
+          (𝓝 (l * Real.cos x + c * Real.sin x)) := by
+      have hA1 :
+          Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) * Real.cos x) atTop
+            (𝓝 (l * Real.cos x)) :=
+        hsin.mul_const (Real.cos x)
+      have hB1 :
+          Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) * Real.sin x) atTop
+            (𝓝 (c * Real.sin x)) :=
+        hcos.mul_const (Real.sin x)
+      exact hA1.add hB1
+    have hsin_eq : l = l * Real.cos x + c * Real.sin x :=
+      tendsto_nhds_unique hsin_shift' hsin_sum
+    have hsin_sq :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) ^ 2) atTop (𝓝 (l ^ 2)) :=
+      hsin.pow 2
+    have hcos_sq :
+        Tendsto (fun n : ℕ => Real.cos ((n : ℝ) * x) ^ 2) atTop (𝓝 (c ^ 2)) :=
+      hcos.pow 2
+    have hsum_sq :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) ^ 2 +
+          Real.cos ((n : ℝ) * x) ^ 2) atTop (𝓝 (l ^ 2 + c ^ 2)) :=
+      hsin_sq.add hcos_sq
+    have hsum_const :
+        Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x) ^ 2 +
+          Real.cos ((n : ℝ) * x) ^ 2) atTop (𝓝 (1 : ℝ)) := by
+      simp
+    have hsum : l ^ 2 + c ^ 2 = 1 :=
+      tendsto_nhds_unique hsum_sq hsum_const
+    have hAeq : (1 - Real.cos x) * l = c * Real.sin x := by linarith [hsin_eq]
+    have hBeq : (1 - Real.cos x) * c = - l * Real.sin x := by linarith [hcos_eq]
+    have hEq : c ^ 2 * Real.sin x = - l ^ 2 * Real.sin x := by
+      calc
+        c ^ 2 * Real.sin x = c * (c * Real.sin x) := by
+          simp [pow_two, mul_assoc]
+        _ = c * ((1 - Real.cos x) * l) := by
+          simp [hAeq.symm]
+        _ = l * ((1 - Real.cos x) * c) := by
+          ring
+        _ = l * (- l * Real.sin x) := by
+          simp [hBeq]
+        _ = - l ^ 2 * Real.sin x := by
+          simp [pow_two, mul_assoc]
+    have hmul : (c ^ 2 + l ^ 2) * Real.sin x = 0 := by
+      have htmp : c ^ 2 * Real.sin x + l ^ 2 * Real.sin x = 0 := by
+        linarith [hEq]
+      simpa [mul_add, add_mul, mul_assoc] using htmp
+    have hsum_zero : c ^ 2 + l ^ 2 = 0 := by
+      rcases mul_eq_zero.mp hmul with hzero | hzero
+      · exact hzero
+      · exact (hsinx hzero).elim
+    have hsum' : c ^ 2 + l ^ 2 = 1 := by
+      simpa [add_comm] using hsum
+    linarith [hsum', hsum_zero]
+
+/-- Every nondegenerate closed real interval contains a phase whose sine sequence has no finite real limit. -/
+theorem exists_nonconvergent_sin_nat_mul (a b : ℝ) (h : a < b) :
+    ∃ x ∈ Set.Icc a b,
+      ¬ ∃ l : ℝ, Tendsto (fun n : ℕ => Real.sin ((n : ℝ) * x)) atTop (𝓝 l) := by
+  obtain ⟨x, hx, hirr⟩ := exists_irrational_div_two_pi_in_Icc (a := a) (b := b) h
+  exact ⟨x, hx, not_tendsto_sin_nat_mul_of_irrational hirr⟩
 
 end Real

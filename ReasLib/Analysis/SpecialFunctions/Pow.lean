@@ -1,5 +1,8 @@
 module
 
+public import Mathlib.Analysis.SpecificLimits.Basic
+public import Mathlib.Data.ENNReal.Real
+
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Tactic.Ring
 public import Mathlib.Tactic.FieldSimp
@@ -92,3 +95,32 @@ public theorem Real.exists_pos_pow_eq {k : ℕ} (hk : 0 < k) {y : ℝ} (hy : 0 <
     ∃ x : ℝ, 0 < x ∧ x ^ k = y := by
   exact ⟨y ^ ((k : ℝ)⁻¹), Real.rpow_pos_of_pos hy _,
     Real.rpow_inv_natCast_pow hy.le (Nat.ne_of_gt hk)⟩
+
+open scoped BigOperators Topology
+
+namespace Real
+
+/-- For a nonnegative real `c`, the roots `(c^n)^(1 / (n + 1))`, viewed in
+`ℝ≥0∞`, tend to `c`. -/
+lemma root_const_pow_tendsto_const {c : ℝ} (hc : 0 ≤ c) :
+    Filter.Tendsto
+      (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (c ^ n) (1 / (n + 1 : ℝ)))) Filter.atTop
+      (𝓝 (ENNReal.ofReal c)) := by
+  refine ENNReal.tendsto_ofReal ?_
+  have hpow :
+      Filter.Tendsto (fun n : ℕ => Real.rpow c ((n : ℝ) / (n + 1))) Filter.atTop
+        (𝓝 (Real.rpow c 1)) := by
+    refine Filter.Tendsto.rpow ?_ (tendsto_natCast_div_add_atTop (1 : ℝ)) ?_
+    · exact tendsto_const_nhds
+    · exact Or.inr (by norm_num)
+  have hpow' :
+      Filter.Tendsto (fun n : ℕ => Real.rpow (c ^ n) (1 / (n + 1 : ℝ))) Filter.atTop
+        (𝓝 (Real.rpow c 1)) := by
+    refine hpow.congr' ?_
+    exact Filter.Eventually.of_forall (fun n => by
+      simpa [Real.rpow_eq_pow, div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using
+        (Real.rpow_natCast_mul hc n (1 / (n + 1 : ℝ))))
+  simpa [Real.rpow_one] using hpow'
+
+end Real

@@ -36,13 +36,13 @@
     {
       "source_name": "min_half_delta_mem_Ioo",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo\")",
+      "public_reference": "_root_.min_half_delta_mem_Ioo",
       "method": "original_type_proof"
     },
     {
       "source_name": "inv_gap_for_double",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double\")",
+      "public_reference": "_root_.inv_gap_for_double",
       "method": "original_type_proof"
     },
     {
@@ -179,6 +179,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "b74d1e921592329d00413f4610312893976b24c2500d2fcc4d07150e6ef96ddb",
+  "certificate_sha256": "61323071931a06717c816c4c6032e4da522d956f43365859904929529e9f6370",
   "source_target_sha256": "389dbb12e9d4b8959bacf0af33497810048068dcb74ad7cf5c55cc6a678efad6"
 }

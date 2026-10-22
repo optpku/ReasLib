@@ -2,6 +2,9 @@ module
 
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Topology.UniformSpace.UniformConvergence
+public import Mathlib.Topology.MetricSpace.Pseudo.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Tactic.Ring
 public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Tactic.FieldSimp
@@ -11,6 +14,7 @@ public import Mathlib.Tactic.Positivity
 
 @[expose] public section
 
+open Filter
 open scoped Topology
 
 namespace Real
@@ -125,5 +129,253 @@ theorem tendstoUniformly_div_nat_on_Icc_zero_one :
     one_div_le_one_div_of_le hNpos hle'
   have hlt : (1 / (n : ℝ)) < ε := lt_of_le_of_lt hle hN
   exact lt_of_le_of_lt hdist hlt
+
+/-- Even powers converge on the closed interval from minus one to one to one at both endpoints and zero elsewhere. -/
+lemma tendsto_pow_even_on_Icc_neg_one_one :
+    ∀ x ∈ Set.Icc (-1 : ℝ) 1,
+      Tendsto (fun n : ℕ => x ^ (2 * n)) atTop
+        (𝓝 (if x = 1 ∨ x = -1 then (1 : ℝ) else 0)) := by
+  intro x hx
+  by_cases h : x = 1 ∨ x = -1
+  · have hconst : (fun n : ℕ => x ^ (2 * n)) = fun _ => (1 : ℝ) := by
+      funext n
+      rcases h with h1 | h2
+      · simp [h1]
+      · simp [h2, pow_mul]
+    simp [h, hconst]
+  · have hx_ne1 : x ≠ 1 := by
+      intro h1
+      exact h (Or.inl h1)
+    have hx_ne_neg1 : x ≠ -1 := by
+      intro h2
+      exact h (Or.inr h2)
+    have hx_lt1 : x < 1 := lt_of_le_of_ne hx.2 hx_ne1
+    have hx_ne_neg1' : (-1 : ℝ) ≠ x := by
+      intro h'
+      apply hx_ne_neg1
+      simpa [eq_comm] using h'
+    have hx_gt_neg1 : -1 < x := lt_of_le_of_ne hx.1 hx_ne_neg1'
+    have hx_abs : |x| < 1 := (abs_lt).2 ⟨hx_gt_neg1, hx_lt1⟩
+    have hx2_nonneg : 0 ≤ x ^ 2 := by
+      simpa [pow_two] using sq_nonneg x
+    have hx2_lt1 : x ^ 2 < 1 := (sq_lt_one_iff_abs_lt_one x).2 hx_abs
+    have hpow : Tendsto (fun n : ℕ => (x ^ 2) ^ n) atTop (𝓝 0) :=
+      tendsto_pow_atTop_nhds_zero_of_lt_one hx2_nonneg hx2_lt1
+    have hpow' : Tendsto (fun n : ℕ => x ^ (2 * n)) atTop (𝓝 0) := by
+      simpa [pow_mul] using hpow
+    simpa [h] using hpow'
+
+/-- For every natural index, some point strictly between minus one and one has its corresponding even power greater than one half. -/
+private lemma exists_x_pow_even_ge_half (N : ℕ) :
+    ∃ x ∈ Set.Ioo (-1 : ℝ) 1, x ^ (2 * N) > (1 / 2 : ℝ) := by
+  let x : ℕ → ℝ := fun k => 1 - 1 / ((k : ℝ) + 1)
+  have hx_tendsto : Tendsto x atTop (𝓝 (1 : ℝ)) := by
+    have h1 : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 (1 : ℝ)) :=
+      tendsto_const_nhds
+    have h2 : Tendsto (fun k : ℕ => 1 / ((k : ℝ) + 1)) atTop (𝓝 (0 : ℝ)) := by
+      simpa using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+    have h := h1.sub h2
+    simpa [x] using h
+  have hxpow_tendsto :
+      Tendsto (fun k : ℕ => (x k) ^ (2 * N)) atTop (𝓝 (1 : ℝ)) := by
+    have hcont : Continuous (fun t : ℝ => t ^ (2 * N)) := by
+      simpa using (continuous_pow (n := 2 * N) : Continuous fun t : ℝ => t ^ (2 * N))
+    have hcont_at : ContinuousAt (fun t : ℝ => t ^ (2 * N)) 1 :=
+      hcont.continuousAt
+    simpa [Function.comp, one_pow] using hcont_at.tendsto.comp hx_tendsto
+  have hmem : Set.Ioi (1 / 2 : ℝ) ∈ 𝓝 (1 : ℝ) := by
+    refine isOpen_Ioi.mem_nhds ?_
+    norm_num
+  have h_event : ∀ᶠ k in atTop, (x k) ^ (2 * N) ∈ Set.Ioi (1 / 2 : ℝ) :=
+    hxpow_tendsto.eventually_mem hmem
+  rcases (eventually_atTop.1 h_event) with ⟨K, hK⟩
+  refine ⟨x K, ?_, ?_⟩
+  · have hpos : 0 < 1 / ((K : ℝ) + 1) := by
+      have hk : 0 < (K : ℝ) + 1 := by nlinarith
+      exact one_div_pos.mpr hk
+    have hxlt : x K < 1 := by
+      simpa [x] using (sub_lt_self (1 : ℝ) hpos)
+    have hle : 1 / ((K : ℝ) + 1) ≤ (1 : ℝ) := by
+      have hk : (1 : ℝ) ≤ (K : ℝ) + 1 := by nlinarith
+      have hle' : (1 : ℝ) / ((K : ℝ) + 1) ≤ (1 : ℝ) / 1 :=
+        one_div_le_one_div_of_le (by norm_num) hk
+      simpa using hle'
+    have hxnonneg : 0 ≤ x K := by
+      have : (0 : ℝ) ≤ 1 - 1 / ((K : ℝ) + 1) := by linarith
+      simpa [x] using this
+    have hxgt_neg1 : -1 < x K := by linarith
+    exact ⟨hxgt_neg1, hxlt⟩
+  · have hK' : (x K) ^ (2 * N) ∈ Set.Ioi (1 / 2 : ℝ) := hK K (le_rfl)
+    simpa [Set.mem_Ioi] using hK'
+
+/-- Even powers do not converge uniformly on the closed interval from minus one to one to their pointwise limit. -/
+lemma not_tendstoUniformly_pow_even_on_Icc_neg_one_one :
+    ¬ TendstoUniformly
+      (fun n : ℕ => fun x : {x // x ∈ Set.Icc (-1 : ℝ) 1} => (x : ℝ) ^ (2 * n))
+      (fun x : {x // x ∈ Set.Icc (-1 : ℝ) 1} =>
+        if (x : ℝ) = 1 ∨ (x : ℝ) = -1 then (1 : ℝ) else 0) atTop := by
+  intro h
+  have hε := eventually_atTop.1 ((Metric.tendstoUniformly_iff.1 h) (1 / 2 : ℝ) (by norm_num))
+  rcases hε with ⟨N, hN⟩
+  rcases exists_x_pow_even_ge_half N with ⟨x, hx, hxpow⟩
+  have hxIcc : x ∈ Set.Icc (-1 : ℝ) 1 := ⟨le_of_lt hx.1, le_of_lt hx.2⟩
+  let x' : {x // x ∈ Set.Icc (-1 : ℝ) 1} := ⟨x, hxIcc⟩
+  have hxne1 : (x : ℝ) ≠ 1 := ne_of_lt hx.2
+  have hxne_neg1 : (x : ℝ) ≠ -1 := ne_of_gt hx.1
+  have hxg : (if (x' : ℝ) = 1 ∨ (x' : ℝ) = -1 then (1 : ℝ) else 0) = 0 := by
+    have hxne1' : (x' : ℝ) ≠ 1 := by simpa using hxne1
+    have hxne_neg1' : (x' : ℝ) ≠ -1 := by simpa using hxne_neg1
+    have hnot : ¬ ((x' : ℝ) = 1 ∨ (x' : ℝ) = -1) := by
+      intro h
+      rcases h with h1 | h2
+      · exact hxne1' h1
+      · exact hxne_neg1' h2
+    simp [hnot]
+  have hbound : |(x : ℝ) ^ (2 * N)| < (1 / 2 : ℝ) := by
+    simpa [hxg, Real.dist_eq, abs_sub_comm] using hN N (le_rfl) x'
+  have hnonneg : 0 ≤ (x : ℝ) ^ (2 * N) := by
+    have hx2_nonneg : 0 ≤ (x : ℝ) ^ 2 := by
+      simpa [pow_two] using sq_nonneg (x : ℝ)
+    have hpow_nonneg : 0 ≤ ((x : ℝ) ^ 2) ^ N := by
+      exact pow_nonneg hx2_nonneg N
+    simpa [pow_mul] using hpow_nonneg
+  have hlt : (x : ℝ) ^ (2 * N) < (1 / 2 : ℝ) := by
+    simpa [abs_of_nonneg hnonneg] using hbound
+  linarith
+
+/-- Even powers converge uniformly to zero on every symmetric closed interval with positive radius less than one. -/
+lemma tendstoUniformly_pow_even_on_Icc {a : ℝ} (ha_pos : 0 < a)
+    (ha_lt_one : a < 1) :
+    TendstoUniformly
+      (fun n : ℕ => fun x : {x // x ∈ Set.Icc (-a : ℝ) a} => (x : ℝ) ^ (2 * n))
+      (fun _ => 0) atTop := by
+  apply Metric.tendstoUniformly_iff.2
+  intro ε hε
+  have ha_abs : |a| < 1 := by
+    have ha_nonneg : 0 ≤ a := le_of_lt ha_pos
+    simpa [abs_of_nonneg ha_nonneg] using ha_lt_one
+  have ha2_nonneg : 0 ≤ a ^ 2 := by
+    simpa [pow_two] using sq_nonneg a
+  have ha2_lt1 : a ^ 2 < 1 := (sq_lt_one_iff_abs_lt_one a).2 ha_abs
+  have hpow : Tendsto (fun n : ℕ => (a ^ 2) ^ n) atTop (𝓝 0) :=
+    tendsto_pow_atTop_nhds_zero_of_lt_one ha2_nonneg ha2_lt1
+  have hpow' : Tendsto (fun n : ℕ => a ^ (2 * n)) atTop (𝓝 0) := by
+    simpa [pow_mul] using hpow
+  have hmem : Set.Iio ε ∈ 𝓝 (0 : ℝ) := by
+    refine isOpen_Iio.mem_nhds ?_
+    simpa using hε
+  have h_event : ∀ᶠ n in atTop, a ^ (2 * n) ∈ Set.Iio ε :=
+    hpow'.eventually_mem hmem
+  rcases (eventually_atTop.1 h_event) with ⟨N, hN⟩
+  refine eventually_atTop.2 ⟨N, ?_⟩
+  intro n hn x
+  have hN' : a ^ (2 * n) < ε := by
+    have hmem' : a ^ (2 * n) ∈ Set.Iio ε := hN n hn
+    simpa [Set.mem_Iio] using hmem'
+  have hxabs : |(x : ℝ)| ≤ a := by
+    have hx : (x : ℝ) ∈ Set.Icc (-a) a := x.property
+    exact (abs_le).2 ⟨hx.1, hx.2⟩
+  have hpowle : |(x : ℝ) ^ (2 * n)| ≤ a ^ (2 * n) := by
+    have hpowle' : |(x : ℝ)| ^ (2 * n) ≤ a ^ (2 * n) :=
+      pow_le_pow_left₀ (abs_nonneg _) hxabs (2 * n)
+    simpa [abs_pow] using hpowle'
+  have hlt : |(x : ℝ) ^ (2 * n)| < ε := lt_of_le_of_lt hpowle hN'
+  simpa [Real.dist_eq, abs_sub_comm] using hlt
+
+/-- The successor-index sine perturbations of the identity converge uniformly to the identity on the closed unit interval. -/
+theorem tendstoUniformly_nat_mul_add_sin_div_nat :
+    TendstoUniformly
+      (fun n : ℕ => fun x : {x // x ∈ Set.Icc (0 : ℝ) 1} =>
+        (((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ)))
+      (fun x : {x // x ∈ Set.Icc (0 : ℝ) 1} => (x : ℝ)) atTop := by
+  apply Metric.tendstoUniformly_iff.2
+  intro ε hε
+  rcases (exists_nat_one_div_lt (K := ℝ) hε) with ⟨N, hN⟩
+  refine eventually_atTop.2 ⟨N, ?_⟩
+  intro n hn x
+  have hn1pos : 0 < (Nat.succ n : ℝ) := by
+    exact_mod_cast (Nat.succ_pos n)
+  have hn1ne : (Nat.succ n : ℝ) ≠ 0 := by
+    exact_mod_cast (Nat.succ_ne_zero n)
+  have hdiff :
+      |(((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ) - (x : ℝ))|
+        = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| / ((n : ℝ) + 1) := by
+    have hdiff' :
+        (((Nat.succ n : ℝ) * (x : ℝ) +
+              Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+            (Nat.succ n : ℝ) - (x : ℝ))
+          = Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ)) /
+            (Nat.succ n : ℝ) := by
+      field_simp [hn1ne]
+      ring
+    have hn1pos' : 0 < ((n : ℝ) + 1) := by
+      simpa using hn1pos
+    calc
+      |(((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ) - (x : ℝ))|
+          = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ)) /
+              (Nat.succ n : ℝ)| := by
+            simpa using congrArg abs hdiff'
+      _ = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| /
+            |(Nat.succ n : ℝ)| := by
+            simp [abs_div]
+      _ = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| / |((n : ℝ) + 1)| := by
+            simp [Nat.cast_succ]
+      _ = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| / ((n : ℝ) + 1) := by
+            simp [abs_of_pos hn1pos']
+  have hsinle :
+      |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| ≤ (1 : ℝ) := by
+    simpa using
+      (Real.abs_sin_le_one ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ)))
+  have hbound :
+      |(((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ) - (x : ℝ))|
+        ≤ 1 / (Nat.succ n : ℝ) := by
+    have hinv_nonneg : 0 ≤ (Nat.succ n : ℝ)⁻¹ := by
+      exact inv_nonneg.mpr (le_of_lt hn1pos)
+    have hmul :
+        |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| *
+            (Nat.succ n : ℝ)⁻¹ ≤
+          (1 : ℝ) * (Nat.succ n : ℝ)⁻¹ :=
+      mul_le_mul_of_nonneg_right hsinle hinv_nonneg
+    have hdiv :
+        |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| /
+            (Nat.succ n : ℝ) ≤
+          1 / (Nat.succ n : ℝ) := by
+      simpa [div_eq_mul_inv] using hmul
+    have hdiv' :
+        |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| /
+            ((n : ℝ) + 1) ≤
+          1 / ((n : ℝ) + 1) := by
+      simpa [Nat.cast_succ] using hdiv
+    calc
+      |(((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ) - (x : ℝ))|
+          = |Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))| / ((n : ℝ) + 1) := hdiff
+      _ ≤ 1 / ((n : ℝ) + 1) := hdiv'
+      _ = 1 / (Nat.succ n : ℝ) := by
+        simp [Nat.cast_succ]
+  have hmono :
+      1 / (Nat.succ n : ℝ) ≤ 1 / (Nat.succ N : ℝ) := by
+    have hle : (Nat.succ N : ℝ) ≤ (Nat.succ n : ℝ) := by
+      exact_mod_cast (Nat.succ_le_succ hn)
+    have hNpos : 0 < (Nat.succ N : ℝ) := by
+      exact_mod_cast (Nat.succ_pos N)
+    exact one_div_le_one_div_of_le hNpos hle
+  have hbound' :
+      |(((Nat.succ n : ℝ) * (x : ℝ) +
+            Real.sin ((Nat.succ n : ℝ) * (x : ℝ) ^ (2 : ℕ))) /
+          (Nat.succ n : ℝ) - (x : ℝ))|
+        ≤ 1 / (Nat.succ N : ℝ) := by
+    exact le_trans hbound hmono
+  simpa only [Real.dist_eq, abs_sub_comm] using
+    (lt_of_le_of_lt hbound' (by simpa using hN))
 
 end Real

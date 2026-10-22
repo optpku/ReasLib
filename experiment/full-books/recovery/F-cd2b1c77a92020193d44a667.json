@@ -36,73 +36,73 @@
     {
       "source_name": "rolle",
       "certificate": "recovered_5",
-      "public_reference": "_root_.rolle",
+      "public_reference": "_root_.exists_hasDerivAt_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "mean_value_theorem",
       "certificate": "recovered_6",
-      "public_reference": "_root_.mean_value_theorem",
+      "public_reference": "_root_.exists_deriv_eq_slope",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchy_mean_value_theorem",
       "certificate": "recovered_7",
-      "public_reference": "_root_.cauchy_mean_value_theorem",
+      "public_reference": "_root_.exists_ratio_deriv_eq_ratio_slope",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_zero_on_interval_const",
       "certificate": "recovered_8",
-      "public_reference": "_root_.deriv_zero_on_interval_const",
+      "public_reference": "_root_.Set.OrdConnected.eq_of_deriv_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "increasingOn_iff_deriv_nonneg",
       "certificate": "recovered_9",
-      "public_reference": "_root_.increasingOn_iff_deriv_nonneg",
+      "public_reference": "_root_.Set.OrdConnected.monotoneOn_iff_deriv_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "decreasingOn_iff_deriv_nonpos",
       "certificate": "recovered_10",
-      "public_reference": "_root_.decreasingOn_iff_deriv_nonpos",
+      "public_reference": "_root_.Set.OrdConnected.antitoneOn_iff_deriv_nonpos",
       "method": "original_type_proof"
     },
     {
       "source_name": "strictMonoOn_of_deriv_pos'",
       "certificate": "recovered_11",
-      "public_reference": "_root_.strictMonoOn_of_deriv_pos'",
+      "public_reference": "_root_.strictMonoOn_of_deriv_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "strictAntiOn_of_deriv_neg'",
       "certificate": "recovered_12",
-      "public_reference": "_root_.strictAntiOn_of_deriv_neg'",
+      "public_reference": "_root_.strictAntiOn_of_deriv_neg",
       "method": "original_type_proof"
     },
     {
       "source_name": "mvt_le_of_deriv_nonpos",
       "certificate": "recovered_13",
-      "public_reference": "_root_.mvt_le_of_deriv_nonpos",
+      "public_reference": "_root_.antitoneOn_of_deriv_nonpos",
       "method": "original_type_proof"
     },
     {
       "source_name": "mvt_ge_of_deriv_nonneg",
       "certificate": "recovered_14",
-      "public_reference": "_root_.mvt_ge_of_deriv_nonneg",
+      "public_reference": "_root_.monotoneOn_of_deriv_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "absMinOf_deriv_nonpos_left_nonneg_right",
       "certificate": "recovered_15",
-      "public_reference": "_root_.absMinOf_deriv_nonpos_left_nonneg_right",
+      "public_reference": "_root_.isMinOn_Ioo_of_deriv",
       "method": "original_type_proof"
     },
     {
       "source_name": "absMaxOf_deriv_nonneg_left_nonpos_right",
       "certificate": "recovered_16",
-      "public_reference": "_root_.absMaxOf_deriv_nonneg_left_nonpos_right",
+      "public_reference": "_root_.isMaxOn_Ioo_of_deriv",
       "method": "original_type_proof"
     },
     {
@@ -120,13 +120,13 @@
     {
       "source_name": "derivWithin_left_eq_deriv",
       "certificate": "recovered_19",
-      "public_reference": "_root_.derivWithin_left_eq_deriv",
+      "public_reference": "_root_.DifferentiableAt.derivWithin",
       "method": "original_type_proof"
     },
     {
       "source_name": "derivWithin_right_eq_deriv",
       "certificate": "recovered_20",
-      "public_reference": "_root_.derivWithin_right_eq_deriv",
+      "public_reference": "_root_.DifferentiableAt.derivWithin",
       "method": "original_type_proof"
     },
     {
@@ -138,151 +138,151 @@
     {
       "source_name": "oscillatorySquared",
       "certificate": "recovered_22",
-      "public_reference": "_root_.oscillatorySquared",
+      "public_reference": "_root_.Real.oscillatorySquared",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "oscillatorySquared_abs_le_square",
       "certificate": "recovered_23",
-      "public_reference": "_root_.oscillatorySquared_abs_le_square",
+      "public_reference": "_root_.Real.oscillatorySquared_abs_le_square",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_oscillatorySquared_zero",
       "certificate": "recovered_24",
-      "public_reference": "_root_.hasDerivAt_oscillatorySquared_zero",
+      "public_reference": "_root_.Real.hasDerivAt_oscillatorySquared_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_oscillatorySquared_of_ne_zero",
       "certificate": "recovered_25",
-      "public_reference": "_root_.hasDerivAt_oscillatorySquared_of_ne_zero",
+      "public_reference": "_root_.Real.hasDerivAt_oscillatorySquared_of_ne_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "differentiable_oscillatorySquared",
       "certificate": "recovered_26",
-      "public_reference": "_root_.differentiable_oscillatorySquared",
+      "public_reference": "_root_.Real.differentiable_oscillatorySquared",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_oscillatorySquared_of_ne_zero",
       "certificate": "recovered_27",
-      "public_reference": "_root_.deriv_oscillatorySquared_of_ne_zero",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_of_ne_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_oscillatorySquared_at_zero",
       "certificate": "recovered_28",
-      "public_reference": "_root_.deriv_oscillatorySquared_at_zero",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_at_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "oscillatorySquared_isGlobalMin",
       "certificate": "recovered_29",
-      "public_reference": "_root_.oscillatorySquared_isGlobalMin",
+      "public_reference": "_root_.Real.oscillatorySquared_isGlobalMin",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₁",
+      "source_name": "oscSeq\u2081",
       "certificate": "recovered_30",
-      "public_reference": "_root_.oscSeq₁",
+      "public_reference": "_root_.Real.oscSeq\u2081",
       "method": "original_definition_rfl"
     },
     {
-      "source_name": "oscSeq₂",
+      "source_name": "oscSeq\u2082",
       "certificate": "recovered_31",
-      "public_reference": "_root_.oscSeq₂",
+      "public_reference": "_root_.Real.oscSeq\u2082",
       "method": "original_definition_rfl"
     },
     {
-      "source_name": "oscSeq₁_pos",
+      "source_name": "oscSeq\u2081_pos",
       "certificate": "recovered_32",
-      "public_reference": "_root_.oscSeq₁_pos",
+      "public_reference": "_root_.Real.oscSeq\u2081_pos",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₂_pos",
+      "source_name": "oscSeq\u2082_pos",
       "certificate": "recovered_33",
-      "public_reference": "_root_.oscSeq₂_pos",
+      "public_reference": "_root_.Real.oscSeq\u2082_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_nat_mul_add_const_atTop",
       "certificate": "recovered_34",
-      "public_reference": "_root_.tendsto_nat_mul_add_const_atTop",
+      "public_reference": "_root_.Filter.tendsto_atTop_add_const_right",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₁_tendsto_zero",
+      "source_name": "oscSeq\u2081_tendsto_zero",
       "certificate": "recovered_35",
-      "public_reference": "_root_.oscSeq₁_tendsto_zero",
+      "public_reference": "_root_.Real.oscSeq\u2081_tendsto_zero",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₂_tendsto_zero",
+      "source_name": "oscSeq\u2082_tendsto_zero",
       "certificate": "recovered_36",
-      "public_reference": "_root_.oscSeq₂_tendsto_zero",
+      "public_reference": "_root_.Real.oscSeq\u2082_tendsto_zero",
       "method": "original_type_proof"
     },
     {
-      "source_name": "sin_inv_oscSeq₁",
+      "source_name": "sin_inv_oscSeq\u2081",
       "certificate": "recovered_37",
-      "public_reference": "_root_.sin_inv_oscSeq₁",
+      "public_reference": "_root_.Real.sin_inv_oscSeq\u2081",
       "method": "original_type_proof"
     },
     {
-      "source_name": "cos_inv_oscSeq₁",
+      "source_name": "cos_inv_oscSeq\u2081",
       "certificate": "recovered_38",
-      "public_reference": "_root_.cos_inv_oscSeq₁",
+      "public_reference": "_root_.Real.cos_inv_oscSeq\u2081",
       "method": "original_type_proof"
     },
     {
-      "source_name": "sin_inv_oscSeq₂",
+      "source_name": "sin_inv_oscSeq\u2082",
       "certificate": "recovered_39",
-      "public_reference": "_root_.sin_inv_oscSeq₂",
+      "public_reference": "_root_.Real.sin_inv_oscSeq\u2082",
       "method": "original_type_proof"
     },
     {
-      "source_name": "cos_inv_oscSeq₂",
+      "source_name": "cos_inv_oscSeq\u2082",
       "certificate": "recovered_40",
-      "public_reference": "_root_.cos_inv_oscSeq₂",
+      "public_reference": "_root_.Real.cos_inv_oscSeq\u2082",
       "method": "original_type_proof"
     },
     {
-      "source_name": "deriv_oscillatorySquared_oscSeq₁",
+      "source_name": "deriv_oscillatorySquared_oscSeq\u2081",
       "certificate": "recovered_41",
-      "public_reference": "_root_.deriv_oscillatorySquared_oscSeq₁",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_oscSeq\u2081",
       "method": "original_type_proof"
     },
     {
-      "source_name": "deriv_oscillatorySquared_oscSeq₂",
+      "source_name": "deriv_oscillatorySquared_oscSeq\u2082",
       "certificate": "recovered_42",
-      "public_reference": "_root_.deriv_oscillatorySquared_oscSeq₂",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_oscSeq\u2082",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_oscillatorySquared_not_continuous_at_zero",
       "certificate": "recovered_43",
-      "public_reference": "_root_.deriv_oscillatorySquared_not_continuous_at_zero",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_not_continuous_at_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_oscillatorySquared_sign_changes",
       "certificate": "recovered_44",
-      "public_reference": "_root_.deriv_oscillatorySquared_sign_changes",
+      "public_reference": "_root_.Real.deriv_oscillatorySquared_sign_changes",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₁_ne_zero",
+      "source_name": "oscSeq\u2081_ne_zero",
       "certificate": "recovered_45",
-      "public_reference": "_root_.oscSeq₁_ne_zero",
+      "public_reference": "_root_.ne_of_gt",
       "method": "original_type_proof"
     },
     {
-      "source_name": "oscSeq₂_ne_zero",
+      "source_name": "oscSeq\u2082_ne_zero",
       "certificate": "recovered_46",
-      "public_reference": "_root_.oscSeq₂_ne_zero",
+      "public_reference": "_root_.ne_of_gt",
       "method": "original_type_proof"
     }
   ],
@@ -291,7 +291,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "70fea10675ed099bd5c2096203a88814588fe6b77346341274672b19038e6dfb",
-  "source_target_sha256": "5971be01aa370da9a817e6c0472633e7b6dda95c4a945ff992dc601e2d7d5de6"
+  "certificate_sha256": "2c32cf4d34d8586edade221ecc614ec9bb6dc5363d51dbb3b5950f348266cdec",
+  "source_target_sha256": "8f0f20bc08d495f165ce479f8b82c0c37120f3124b9d53f8ab29ab109d6b5c8c"
 }

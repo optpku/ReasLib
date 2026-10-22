@@ -30,4 +30,27 @@ public theorem bounded_and_exists_extrema {X : Type*} [TopologicalSpace X] [Comp
     · simpa [isMaxOn_univ_iff] using hx_max
     · simpa [isMinOn_univ_iff] using hx_min
 
+/-- A continuous real-valued function on a nonempty compact pseudo-metric space attains
+both a minimum and a maximum. -/
+public theorem exists_min_max {X : Type*} [PseudoMetricSpace X]
+    [CompactSpace X] [Nonempty X] {f : X → ℝ} (hf : Continuous f) :
+    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max := by
+  classical
+  have hcompact :
+      IsCompact (f '' (Set.univ : Set X)) :=
+    isCompact_univ.image hf
+  have hnonempty : (f '' (Set.univ : Set X)).Nonempty := by
+    obtain ⟨x0⟩ := (inferInstance : Nonempty X)
+    exact ⟨f x0, ⟨x0, trivial, rfl⟩⟩
+  obtain ⟨ymax, hymax⟩ := hcompact.exists_isGreatest hnonempty
+  obtain ⟨ymin, hymin⟩ := hcompact.exists_isLeast hnonempty
+  rcases hymax.1 with ⟨x_max, -, rfl⟩
+  rcases hymin.1 with ⟨x_min, -, rfl⟩
+  refine ⟨x_min, x_max, ?_⟩
+  intro x
+  have hx : f x ∈ f '' (Set.univ : Set X) := ⟨x, trivial, rfl⟩
+  constructor
+  · exact hymin.2 hx
+  · exact hymax.2 hx
+
 end Continuous

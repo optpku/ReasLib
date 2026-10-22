@@ -54,6 +54,29 @@ def comap {X Y : Type*} {d : Y → Y → ℝ} (hd : MetricAxioms d)
   triangle x y z := hd.triangle (f x) (f y) (f z)
   nonneg x y := hd.nonneg (f x) (f y)
 
+/-- A distance satisfying the four metric laws defines an explicit metric space. -/
+@[implicit_reducible]
+def toMetricSpace {X : Type*} {d : X → X → ℝ} (h : MetricAxioms d) : MetricSpace X where
+  dist := d
+  dist_self := h.self
+  dist_comm := h.comm
+  dist_triangle := h.triangle
+  eq_of_dist_eq_zero := (h.eq_zero_iff _ _).mp
+
+/-- The metric reconstructed from the four laws has the prescribed distance function. -/
+theorem toMetricSpace_dist {X : Type*} {d : X → X → ℝ} (h : MetricAxioms d) :
+    h.toMetricSpace.dist = d := rfl
+
+/-- The four metric laws hold exactly when a metric space has the prescribed distance. -/
+theorem iff_exists_metricSpace {X : Type*} (d : X → X → ℝ) :
+    MetricAxioms d ↔ ∃ inst : MetricSpace X, inst.dist = d := by
+  constructor
+  · intro h
+    exact ⟨h.toMetricSpace, h.toMetricSpace_dist⟩
+  · rintro ⟨inst, hdist⟩
+    rw [← hdist]
+    exact @MetricAxioms.dist X inst
+
 end MetricAxioms
 
 end

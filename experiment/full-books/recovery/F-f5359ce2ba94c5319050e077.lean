@@ -4,7 +4,6 @@ import Analysis2_Tao_2022.Chap02.section04
 import Analysis2_Tao_2022.Chap01.section01_part1
 import ReasLib.Order.OrdConnected
 import ReasLib.Topology.Connected
-import ReasLib.Topology.Connected.Order
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -87,10 +86,10 @@ lemma recovered_4
     (Y : Type*) [MetricSpace Y] :
     IsDisconnectedMetricSpace Y ↔ ¬ IsPreconnected (Set.univ : Set Y) := by
   first
-  | exact _root_.isDisconnectedMetricSpace_iff_not_isPreconnected_univ
-  | exact _root_.isDisconnectedMetricSpace_iff_not_isPreconnected_univ (Y := Y)
-  | solve | apply _root_.isDisconnectedMetricSpace_iff_not_isPreconnected_univ <;> assumption
-  | solve | symm; apply _root_.isDisconnectedMetricSpace_iff_not_isPreconnected_univ <;> assumption
+  | exact _root_.exists_open_separation_iff_not_isPreconnected_univ
+  | exact _root_.exists_open_separation_iff_not_isPreconnected_univ (Y := Y)
+  | solve | apply _root_.exists_open_separation_iff_not_isPreconnected_univ <;> assumption
+  | solve | symm; apply _root_.exists_open_separation_iff_not_isPreconnected_univ <;> assumption
 
 #print axioms recovered_4
 alias «helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ» := recovered_4

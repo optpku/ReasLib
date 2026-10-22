@@ -42,7 +42,7 @@
     {
       "source_name": "sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "certificate": "recovered_6",
-      "public_reference": "_root_.sum_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
+      "public_reference": "_root_.sum_le_div_strict_feasibility_margin",
       "method": "original_type_proof"
     },
     {
@@ -54,7 +54,7 @@
     {
       "source_name": "norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
       "certificate": "recovered_8",
-      "public_reference": "_root_.norm_le_div_strict_feasibility_margin_of_mem_dual_objective_superlevel_set",
+      "public_reference": "_root_.norm_le_div_strict_feasibility_margin",
       "method": "original_type_proof"
     }
   ],

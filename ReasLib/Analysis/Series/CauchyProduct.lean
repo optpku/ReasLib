@@ -1,0 +1,219 @@
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
+
+open scoped BigOperators Topology
+
+namespace Real
+
+/-- The Cauchy product of the sequence `(-1)^n / √(n + 1)` with itself is not summable. -/
+lemma cauchy_product_conditional_diverges :
+    let a : ℕ → ℝ := fun n => (-1 : ℝ) ^ n / Real.sqrt (n + 1)
+    let c : ℕ → ℝ := fun n =>
+      (Finset.range (n + 1)).sum fun i => a i * a (n - i)
+    ¬ Summable c := by
+  classical
+  dsimp
+  set a : ℕ → ℝ := fun n => (-1 : ℝ) ^ n / Real.sqrt (n + 1) with ha
+  set c : ℕ → ℝ :=
+    fun n => (Finset.range (n + 1)).sum fun i => a i * a (n - i) with hc
+  change ¬ Summable c
+  have hc_formula :
+      ∀ n,
+        c n =
+          (-1 : ℝ) ^ n *
+            (Finset.range (n + 1)).sum
+              (fun i => (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+    intro n
+    classical
+    unfold c
+    calc
+      (Finset.range (n + 1)).sum (fun i => a i * a (n - i))
+          =
+            (Finset.range (n + 1)).sum
+              (fun i =>
+                (-1 : ℝ) ^ n *
+                  ((1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1)))) := by
+            refine Finset.sum_congr rfl ?_
+            intro i hi
+            have hle : i ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+            have hpows :
+                (-1 : ℝ) ^ i * (-1 : ℝ) ^ (n - i) = (-1 : ℝ) ^ n := by
+              have hsum : i + (n - i) = n := Nat.add_sub_cancel' hle
+              calc
+                (-1 : ℝ) ^ i * (-1 : ℝ) ^ (n - i)
+                    = (-1 : ℝ) ^ (i + (n - i)) := by
+                      simp [pow_add]
+                _ = (-1 : ℝ) ^ n := by simp [hsum]
+            have hcalc :
+                a i * a (n - i) =
+                  (-1 : ℝ) ^ i * (-1 : ℝ) ^ (n - i) *
+                    ((1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+              simp [a, div_eq_mul_inv, Nat.cast_sub hle, sub_eq_add_neg, add_assoc,
+                mul_left_comm, mul_assoc]
+            have hcalc' :
+                a i * a (n - i) =
+                  (-1 : ℝ) ^ n *
+                    ((1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+              simpa [hpows] using hcalc
+            exact hcalc'
+      _ =
+          (-1 : ℝ) ^ n *
+            (Finset.range (n + 1)).sum
+              (fun i => (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+            simp [Finset.mul_sum]
+  -- absolute value of `c n`
+  have hc_abs :
+      ∀ n,
+        |c n| =
+          (Finset.range (n + 1)).sum
+            (fun i => (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+    intro n
+    have hpos_sum :
+        0 ≤
+          (Finset.range (n + 1)).sum
+            (fun i => (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+      refine Finset.sum_nonneg ?_
+      intro i hi
+      have h1 : 0 ≤ (Real.sqrt (i + 1)) := Real.sqrt_nonneg _
+      have h2 : 0 ≤ (Real.sqrt (n - i + 1)) := Real.sqrt_nonneg _
+      have h1' : 0 ≤ 1 / Real.sqrt (i + 1) := one_div_nonneg.mpr h1
+      have h2' : 0 ≤ 1 / Real.sqrt (n - i + 1) := one_div_nonneg.mpr h2
+      nlinarith
+    have hpos_sum' :
+        0 ≤
+          (Finset.range (n + 1)).sum
+            (fun i =>
+              (Real.sqrt (i + 1))⁻¹ * (Real.sqrt (n - i + 1))⁻¹) := by
+      simpa [one_div] using hpos_sum
+    have hcf := hc_formula n
+    calc
+      |c n| =
+          |(-1 : ℝ) ^ n *
+              (Finset.range (n + 1)).sum
+                (fun i =>
+                  (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1)))| := by
+            simp [hcf]
+      _ =
+          |(-1 : ℝ) ^ n|
+              *
+                (Finset.range (n + 1)).sum
+                  (fun i =>
+                    (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+            simp [abs_mul, abs_of_nonneg hpos_sum']
+      _ =
+          (Finset.range (n + 1)).sum
+            (fun i => (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+            simp
+  -- estimate each summand from below
+  have hterm :
+      ∀ {n i : ℕ}, i < n + 1 →
+        (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1)) ≥ 1 / (n + 1 : ℝ) := by
+    intro n i hi
+    have hi_le : i ≤ n := Nat.le_of_lt_succ hi
+    have hle1 : (i + 1 : ℝ) ≤ n + 1 := by exact_mod_cast Nat.succ_le_succ hi_le
+    have hle2 : (n - i + 1 : ℝ) ≤ n + 1 := by
+      exact_mod_cast Nat.succ_le_succ (Nat.sub_le _ _)
+    have hpos : 0 < (n + 1 : ℝ) := by exact_mod_cast Nat.succ_pos n
+    have hpos1 : 0 < Real.sqrt (i + 1) := by
+      have : 0 < (i + 1 : ℝ) := by nlinarith
+      exact Real.sqrt_pos.2 this
+    have hpos2 : 0 < Real.sqrt (n - i + 1) := by
+      have : 0 < (n - i + 1 : ℝ) := by nlinarith
+      exact Real.sqrt_pos.2 this
+    have hle_sqrt1 : Real.sqrt (i + 1) ≤ Real.sqrt (n + 1) :=
+      Real.sqrt_le_sqrt hle1
+    have hle_sqrt2 : Real.sqrt (n - i + 1) ≤ Real.sqrt (n + 1) :=
+      Real.sqrt_le_sqrt hle2
+    have hge1 :
+        1 / Real.sqrt (n + 1) ≤ 1 / Real.sqrt (i + 1) :=
+      one_div_le_one_div_of_le hpos1 hle_sqrt1
+    have hge2 :
+        1 / Real.sqrt (n + 1) ≤ 1 / Real.sqrt (n - i + 1) :=
+      one_div_le_one_div_of_le hpos2 hle_sqrt2
+    have hge_prod :
+        (1 / Real.sqrt (n + 1)) * (1 / Real.sqrt (n + 1)) ≤
+          (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1)) := by
+      have hnonneg_c : 0 ≤ 1 / Real.sqrt (n + 1) := by positivity
+      have hnonneg_b : 0 ≤ 1 / Real.sqrt (i + 1) := by positivity
+      have h := mul_le_mul hge1 hge2 hnonneg_c hnonneg_b
+      simpa [pow_two] using h
+    have htarget :
+        (1 / Real.sqrt (n + 1)) * (1 / Real.sqrt (n + 1)) = 1 / (n + 1 : ℝ) := by
+      have hnonneg : 0 ≤ (n + 1 : ℝ) := by nlinarith
+      have hsq : (Real.sqrt (n + 1)) ^ 2 = (n + 1 : ℝ) := by
+        simpa [pow_two] using (Real.sq_sqrt hnonneg)
+      have hpos : Real.sqrt (n + 1) ≠ 0 := by
+        have : 0 < Real.sqrt (n + 1) := Real.sqrt_pos.2 (by nlinarith)
+        exact ne_of_gt this
+      calc
+        (1 / Real.sqrt (n + 1)) * (1 / Real.sqrt (n + 1))
+            = 1 / ((Real.sqrt (n + 1)) ^ 2) := by
+              field_simp [hpos, pow_two]
+        _ = 1 / (n + 1 : ℝ) := by simp [hsq]
+    have hprod_ge' :
+        (1 / (n + 1 : ℝ)) ≤
+          (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1)) := by
+      linarith [hge_prod, htarget]
+    exact hprod_ge'
+  -- lower bound for `|c n|`
+  have habs_ge_one : ∀ n, (1 : ℝ) ≤ |c n| := by
+    intro n
+    have hbound :
+        (Finset.range (n + 1)).sum (fun _ => (1 : ℝ) / (n + 1)) ≤
+          (Finset.range (n + 1)).sum
+            (fun i =>
+              (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) :=
+      Finset.sum_le_sum (fun i hi => by
+        have hi' : i < n + 1 := Finset.mem_range.mp hi
+        have h := hterm (n := n) (i := i) hi'
+        linarith)
+    have hconst :
+        (Finset.range (n + 1)).sum (fun _ => (1 : ℝ) / (n + 1)) =
+          (n + 1 : ℝ) * (1 / (n + 1 : ℝ)) := by
+      simp [Finset.sum_const, Finset.card_range, nsmul_eq_mul, one_div]
+    have hsum_ge :
+        (1 : ℝ) ≤
+          (Finset.range (n + 1)).sum
+            (fun i =>
+              (1 / Real.sqrt (i + 1)) * (1 / Real.sqrt (n - i + 1))) := by
+      have hne : (n + 1 : ℝ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero n
+      have hconst_one : (n + 1 : ℝ) * (1 / (n + 1 : ℝ)) = 1 := by
+        field_simp [hne]
+      linarith [hbound, hconst, hconst_one]
+    simpa [hc_abs n] using hsum_ge
+  -- conclude by contradiction with the necessary condition for summability
+  have h_not_tendsto :
+      ¬ Filter.Tendsto c Filter.atTop (𝓝 (0 : ℝ)) := by
+    intro hlim
+    have hlim_abs : Filter.Tendsto (fun n => |c n|) Filter.atTop (𝓝 (0 : ℝ)) := by
+      simpa using hlim.abs
+    have hsmall : ∀ᶠ n in Filter.atTop, |c n| < (1 : ℝ) / 2 := by
+      have hpos : (0 : ℝ) < (1 : ℝ) / 2 := by norm_num
+      have hmem :
+          {x : ℝ | dist x 0 < (1 : ℝ) / 2} ∈ 𝓝 (0 : ℝ) := by
+        simpa [Metric.ball, Real.dist_eq, one_div] using
+          (Metric.ball_mem_nhds (0 : ℝ) hpos)
+      have hpre :=
+        (Filter.tendsto_def.1 hlim_abs)
+          {x : ℝ | dist x 0 < (1 : ℝ) / 2} hmem
+      refine Filter.Eventually.mono hpre ?_
+      intro n hn
+      simpa [Real.dist_eq, one_div] using hn
+    rcases (Filter.eventually_atTop.1 hsmall) with ⟨N, hN⟩
+    have hge := habs_ge_one N
+    have hlt := hN N le_rfl
+    linarith
+  -- a summable series must tend to zero
+  intro hsum
+  exact h_not_tendsto (hsum.tendsto_atTop_zero)
+
+end Real

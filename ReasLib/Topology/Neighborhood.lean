@@ -4,6 +4,7 @@ public import Mathlib.Topology.Basic
 public import Mathlib.Data.Set.Image
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.Order
+public import Mathlib.Topology.MetricSpace.Basic
 
 /-!
 # Neighborhoods and the basic open-set topology vocabulary
@@ -150,6 +151,32 @@ public theorem isRelClosed_iff_eq_inter {X : Type u} [TopologicalSpace X] {Y E :
       simpa [hPre] using hClosedPreK
     exact And.intro hEY hClosedPreE
 
+/-- A function is continuous at a point if and only if every open set containing its value
+contains the image of some open set containing the point. -/
+public theorem continuousAt_iff_exists_open_image_subset
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) (x0 : X) :
+    ContinuousAt f x0 ↔
+      ∀ V : Set Y, IsOpen V → f x0 ∈ V →
+        ∃ U : Set X, IsOpen U ∧ x0 ∈ U ∧ f '' U ⊆ V := by
+  constructor
+  · intro hcont V hVopen hx0V
+    have hVnhds : V ∈ nhds (f x0) := IsOpen.mem_nhds hVopen hx0V
+    have hpre : f ⁻¹' V ∈ nhds x0 :=
+      (continuousAt_def (f:=f) (x:=x0)).1 hcont V hVnhds
+    rcases (mem_nhds_iff).1 hpre with ⟨U, hUsub, hUopen, hx0U⟩
+    refine ⟨U, hUopen, hx0U, ?_⟩
+    exact (Set.image_subset_iff).2 hUsub
+  · intro hopen
+    refine (continuousAt_def (f:=f) (x:=x0)).2 ?_
+    intro A hA
+    rcases (mem_nhds_iff).1 hA with ⟨V, hVsub, hVopen, hx0V⟩
+    rcases hopen V hVopen hx0V with ⟨U, hUopen, hx0U, himage⟩
+    have hUsubV : U ⊆ f ⁻¹' V := (Set.image_subset_iff).1 himage
+    have hUsubA : U ⊆ f ⁻¹' A := by
+      intro x hx
+      exact hVsub (hUsubV hx)
+    exact (mem_nhds_iff).2 ⟨U, hUsubA, hUopen, hx0U⟩
+
 /-- A function is continuous at a point if every neighborhood of its value at the point contains
 the image of a neighborhood of the point. -/
 public def IsContinuousAtTopological {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
@@ -160,5 +187,22 @@ public def IsContinuousAtTopological {X Y : Type u} [TopologicalSpace X] [Topolo
 public def IsContinuousTopological {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (f : X → Y) : Prop :=
   ∀ x : X, IsContinuousAtTopological f x
+
+
+/-- Every open ball of positive radius is an open neighborhood of its center. -/
+public theorem metric_ball_isNeighborhood {X : Type u} [MetricSpace X] (x : X) {r : ℝ}
+    (hr : 0 < r) :
+    IsNeighborhood x (Metric.ball x r) := by
+  unfold IsNeighborhood
+  constructor
+  · simpa using (Metric.isOpen_ball : IsOpen (Metric.ball x r))
+  · simpa using (Metric.mem_ball_self (x := x) hr)
+
+/-- Every type admits a topology whose open sets are exactly the empty set and the whole space. -/
+public theorem exists_topology_only_empty_univ (X : Type u) :
+    ∃ T : TopologicalSpace X, ∀ U : Set X, @IsOpen X T U ↔ U = ∅ ∨ U = Set.univ := by
+  refine ⟨⊤, ?_⟩
+  intro U
+  simpa using (TopologicalSpace.isOpen_top_iff (U := U))
 
 end Neighborhood

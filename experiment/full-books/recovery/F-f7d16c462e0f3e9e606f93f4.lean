@@ -1,6 +1,12 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_10
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno
+import Mathlib.Analysis.Calculus.Taylor
+import Mathlib.Analysis.Convex.Segment
+import Mathlib.Analysis.InnerProductSpace.Laplacian
+import Mathlib.Analysis.InnerProductSpace.PiL2
 import ReasLib.Analysis.Calculus.LineMap
 import ReasLib.Analysis.Calculus.Taylor
 set_option pp.fullNames true
@@ -50,6 +56,7 @@ lemma recovered_0
   | exact _root_.segmentPullbackContDiffOn
   | exact _root_.segmentPullbackContDiffOn (U := U) (f := f) (x := x) (y := y) (hf := hf) (hsegment := hsegment)
   | solve | apply _root_.segmentPullbackContDiffOn <;> assumption
+  | solve | symm; apply _root_.segmentPullbackContDiffOn <;> assumption
 
 #print axioms recovered_0
 
@@ -62,6 +69,7 @@ lemma recovered_1
   | exact _root_.segmentPullbackDerivWithinZero
   | exact _root_.segmentPullbackDerivWithinZero (U := U) (f := f) (x := x) (y := y) (hU_open := hU_open) (hf := hf) (hsegment := hsegment)
   | solve | apply _root_.segmentPullbackDerivWithinZero <;> assumption
+  | solve | symm; apply _root_.segmentPullbackDerivWithinZero <;> assumption
 
 #print axioms recovered_1
 omit [CompleteSpace E] in
@@ -74,6 +82,7 @@ lemma recovered_2
   | exact _root_.iteratedDerivTwoLineMap
   | exact _root_.iteratedDerivTwoLineMap (x := x) (y := y) (t := t)
   | solve | apply _root_.iteratedDerivTwoLineMap <;> assumption
+  | solve | symm; apply _root_.iteratedDerivTwoLineMap <;> assumption
 
 #print axioms recovered_2
 omit [CompleteSpace E] in
@@ -90,6 +99,7 @@ lemma recovered_3
   | exact _root_.segmentPullbackIteratedDerivTwo
   | exact _root_.segmentPullbackIteratedDerivTwo (U := U) (f := f) (x := x) (y := y) (hU_open := hU_open) (hf := hf) (hsegment := hsegment) (t := t) (ht := ht)
   | solve | apply _root_.segmentPullbackIteratedDerivTwo <;> assumption
+  | solve | symm; apply _root_.segmentPullbackIteratedDerivTwo <;> assumption
 
 #print axioms recovered_3
 
@@ -103,6 +113,7 @@ theorem recovered_4
   | exact _root_.linear_approximation_on_segment_with_lagrange_remainder
   | exact _root_.linear_approximation_on_segment_with_lagrange_remainder (U := U) (f := f) (x := x) (y := y) (hU_open := hU_open) (hf := hf) (hsegment := hsegment)
   | solve | apply _root_.linear_approximation_on_segment_with_lagrange_remainder <;> assumption
+  | solve | symm; apply _root_.linear_approximation_on_segment_with_lagrange_remainder <;> assumption
 
 #print axioms recovered_4
 end
@@ -131,6 +142,7 @@ theorem recovered_5
   | exact _root_.linear_approximation_with_lagrange_remainder
   | exact _root_.linear_approximation_with_lagrange_remainder (U := U) (f := f) (x := x) (y := y) (r := r) (hU_open := hU_open) (hf := hf) (hball := hball) (hy := hy)
   | solve | apply _root_.linear_approximation_with_lagrange_remainder <;> assumption
+  | solve | symm; apply _root_.linear_approximation_with_lagrange_remainder <;> assumption
 
 #print axioms recovered_5
 end

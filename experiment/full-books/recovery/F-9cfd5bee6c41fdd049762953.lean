@@ -10,14 +10,6 @@ open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_9cfd5bee6c41fdd049762953
 
-open Lean Elab Term in
-elab "recoveryPrivate% " key:str : term => do
-  let env ← getEnv
-  let requested := key.getString
-  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
-    | throwError "Private proof was not found"
-  Lean.Meta.mkConstWithFreshMVarLevels name
-
 
 
 open Filter Topology
@@ -87,22 +79,44 @@ alias «not_uniformContinuous_sq» := recovered_4
 
 lemma recovered_5 {δ : ℝ} (hδ : 0 < δ) :
     min (δ / 2) (1 / 3) ∈ Set.Ioo (0 : ℝ) 1 := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo") (δ := δ) (hδ := hδ)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.min_half_delta_mem_Ioo") <;> assumption
+  refine ⟨?_, ?_⟩
+  · have hhalf : 0 < δ / 2 := half_pos hδ
+    have hthird : 0 < (1 : ℝ) / 3 := by norm_num
+    exact lt_min hhalf hthird
+  · have hthird_lt_one : (1 / 3 : ℝ) < 1 := by norm_num
+    exact lt_of_le_of_lt (min_le_right _ _) hthird_lt_one
 
 #print axioms recovered_5
 alias «min_half_delta_mem_Ioo» := recovered_5
 
 lemma recovered_6 {t : ℝ} (ht : 0 < t) (hle : t ≤ 1 / 3) :
     |t⁻¹ - (2 * t)⁻¹| ≥ (3 : ℝ) / 2 := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double") (t := t) (ht := ht) (hle := hle)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Real.UniformContinuity.0.Real.inv_gap_for_double") <;> assumption
+  have h2t_pos : 0 < 2 * t := mul_pos (by norm_num) ht
+  have hdiff : |t⁻¹ - (2 * t)⁻¹| = 1 / (2 * t) := by
+    have hpos : 0 < 1 / (2 * t) := one_div_pos.mpr h2t_pos
+    have hneg : t⁻¹ - (2 * t)⁻¹ = 1 / (2 * t) := by
+      have htne : t ≠ 0 := ne_of_gt ht
+      have htwo : (2 : ℝ) ≠ 0 := by norm_num
+      have hcalc : t⁻¹ - (2 * t)⁻¹ = ((2 : ℝ) - 1) / (2 * t) := by
+        field_simp [htne, htwo]
+      have : ((2 : ℝ) - 1) = 1 := by norm_num
+      simpa [this] using hcalc
+    have hpos' : 0 < t⁻¹ - (2 * t)⁻¹ := hneg.symm ▸ hpos
+    have habs : |t⁻¹ - (2 * t)⁻¹| = t⁻¹ - (2 * t)⁻¹ := abs_of_pos hpos'
+    calc
+      |t⁻¹ - (2 * t)⁻¹| = t⁻¹ - (2 * t)⁻¹ := habs
+      _ = 1 / (2 * t) := hneg
+  have htwo_nonneg : (0 : ℝ) ≤ (2 : ℝ) := by norm_num
+  have h2t_le : 2 * t ≤ 2 / 3 := by
+    have := mul_le_mul_of_nonneg_left hle htwo_nonneg
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
+  have hbound :
+      (3 : ℝ) / 2 ≤ 1 / (2 * t) := by
+    have haux : 1 / (2 / 3 : ℝ) ≤ 1 / (2 * t) :=
+      one_div_le_one_div_of_le h2t_pos h2t_le
+    have : 1 / (2 / 3 : ℝ) = (3 : ℝ) / 2 := by norm_num
+    simpa [this] using haux
+  exact hdiff.symm ▸ hbound
 
 #print axioms recovered_6
 alias «inv_gap_for_double» := recovered_6

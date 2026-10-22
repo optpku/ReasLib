@@ -126,7 +126,7 @@
     {
       "source_name": "helperForProposition_1_28_completeSpace_of_compactSpace",
       "certificate": "recovered_20",
-      "public_reference": "_root_.complete_of_compact",
+      "public_reference": "_root_.helperForProposition_1_28_completeSpace_of_compactSpace",
       "method": "original_type_proof"
     },
     {
@@ -144,7 +144,7 @@
     {
       "source_name": "compactSpace_complete_and_bounded",
       "certificate": "recovered_23",
-      "public_reference": "_root_.compactSpace_complete_and_bounded",
+      "public_reference": "_root_.SeqCompactSpace.complete_and_bounded",
       "method": "original_type_proof"
     },
     {
@@ -162,7 +162,7 @@
     {
       "source_name": "compactSubset_closed_and_bounded",
       "certificate": "recovered_26",
-      "public_reference": "_root_.compactSubset_closed_and_bounded",
+      "public_reference": "_root_.IsSeqCompact.isClosed_and_isBounded",
       "method": "original_type_proof"
     },
     {
@@ -174,13 +174,13 @@
     {
       "source_name": "heineBorel_Rn_iff_isClosed_isBounded",
       "certificate": "recovered_28",
-      "public_reference": "_root_.heineBorel_Rn_iff_isClosed_isBounded",
+      "public_reference": "_root_.Metric.isCompact_iff_isClosed_bounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_1_8_isCompact",
       "certificate": "recovered_29",
-      "public_reference": "_root_.IsSeqCompact.isCompact",
+      "public_reference": "_root_.helperForTheorem_1_8_isCompact",
       "method": "original_type_proof"
     },
     {
@@ -192,7 +192,7 @@
     {
       "source_name": "helperForTheorem_1_9_isCompact_univ_of_openCover",
       "certificate": "recovered_31",
-      "public_reference": "_root_.isCompact_of_finite_subcover",
+      "public_reference": "_root_.helperForTheorem_1_9_isCompact_univ_of_openCover",
       "method": "original_type_proof"
     },
     {
@@ -222,7 +222,7 @@
     {
       "source_name": "helperForTheorem_1_12_isCompact_univ_subtype",
       "certificate": "recovered_36",
-      "public_reference": "_root_.isCompact_iff_isCompact_univ",
+      "public_reference": "_root_.helperForTheorem_1_12_isCompact_univ_subtype",
       "method": "original_type_proof"
     },
     {
@@ -258,7 +258,7 @@
     {
       "source_name": "sequentiallyCompactSpace_iff_compactOpenCoverSpace",
       "certificate": "recovered_42",
-      "public_reference": "_root_.sequentiallyCompactSpace_iff_compactOpenCoverSpace",
+      "public_reference": "_root_.compactSpace_iff_seqCompactSpace",
       "method": "original_type_proof"
     },
     {
@@ -401,6 +401,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "2f425a3ec0219676ef7784eced351db16d35f83b421fe60272cf6bd89deb48c8",
+  "certificate_sha256": "afcc8fd03bff1a23f9525bfa52a38e94de2a7dff301ae993090503a5130931c5",
   "source_target_sha256": "c7d267f4c2cadb8c0f31b628a6e7ddf860a9a4fb8aaa5f3f1688cd74e86bbe14"
 }

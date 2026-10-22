@@ -1,8 +1,9 @@
 module
 public import Mathlib.Topology.MetricSpace.Bounded
-public import Mathlib.Analysis.Complex.Basic
-
-public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Topology.Sequences
+public import ReasLib.Analysis.MetricSpace.Sequence
+public import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+public import ReasLib.Analysis.Complex.Topology
 public import Mathlib.Topology.ContinuousMap.Compact
 
 @[expose] public section
@@ -66,8 +67,8 @@ theorem metricBoundedSequence_iff_isBounded_range (x : MetricSequence X) :
 
 /-- A subsequence of `x` is obtained by precomposing with a strictly increasing
 map of indices. -/
-def IsMetricSubsequence (y x : MetricSequence X) : Prop :=
-  ∃ n : ℕ → ℕ, StrictMono n ∧ ∀ k, y k = x (n k)
+abbrev IsMetricSubsequence (y x : MetricSequence X) : Prop :=
+  Function.IsSubsequence y x
 
 /-- Definition 7.3.2. A sequence `{xₙ}` in a metric space converges to a point
 `p` if for every `ε > 0` there exists `M ∈ ℕ` such that `dist (xₙ) p < ε` for
@@ -94,74 +95,17 @@ limit. -/
 theorem metricConvergentSequence_limit_unique {X : Type u} [MetricSpace X]
     {x : MetricSequence X} {p q : X} (hp : MetricConvergesTo (X := X) x p)
     (hq : MetricConvergesTo (X := X) x q) : p = q := by
-  classical
-  have hε : ∀ ε > 0, dist p q < ε := by
-    intro ε hεpos
-    obtain ⟨M1, hM1⟩ := hp (ε / 2) (by have h := half_pos hεpos; linarith)
-    obtain ⟨M2, hM2⟩ := hq (ε / 2) (by have h := half_pos hεpos; linarith)
-    let n := Nat.max M1 M2
-    have hx1 : dist p (x n) < ε / 2 := by
-      have hx := hM1 (n := n) (Nat.le_max_left _ _)
-      simpa [n, dist_comm] using hx
-    have hx2 : dist (x n) q < ε / 2 := by
-      have hx := hM2 (n := n) (Nat.le_max_right _ _)
-      simpa [n] using hx
-    have htriangle :
-        dist p q ≤ dist p (x n) + dist (x n) q := by
-      have := dist_triangle (x := p) (y := x n) (z := q)
-      simpa [n] using this
-    have hsum : dist p (x n) + dist (x n) q < ε := by
-      have hlt : dist p (x n) + dist (x n) q < ε / 2 + ε / 2 :=
-        add_lt_add hx1 hx2
-      have hadd : ε / 2 + ε / 2 = ε := by ring
-      simpa [hadd] using hlt
-    exact lt_of_le_of_lt htriangle hsum
-  have hzero : dist p q = 0 := by
-    by_contra hne
-    have hpos : 0 < dist p q := lt_of_le_of_ne (dist_nonneg) (by simpa [eq_comm] using hne)
-    have hlt := hε (dist p q / 2) (by have h := half_pos hpos; linarith)
-    linarith
-  exact dist_eq_zero.mp hzero
+  exact tendsto_nhds_unique
+    ((metricConvergesTo_iff_tendsto x p).mp hp)
+    ((metricConvergesTo_iff_tendsto x q).mp hq)
 
 /-- Proposition 7.3.4. A convergent sequence in a metric space is bounded. -/
 theorem metricConvergentSequence_bounded {X : Type u} [PseudoMetricSpace X]
     {x : MetricSequence X} (hx : MetricConvergentSequence (X := X) x) :
     MetricBoundedSequence (X := X) x := by
-  classical
-  rcases hx with ⟨p, hp⟩
-  obtain ⟨M, hM⟩ := hp 1 (by exact one_pos)
-  let s : Finset ℝ := (Finset.range (M + 1)).image (fun n => dist p (x n))
-  have hs : s.Nonempty := by
-    refine ⟨dist p (x 0), ?_⟩
-    refine (Finset.mem_image).2 ?_
-    refine ⟨0, ?_, rfl⟩
-    exact (Finset.mem_range).2 (Nat.succ_pos M)
-  -- Helper: distances in the initial segment are bounded by the finite max.
-  have hinit : ∀ {n}, n < M → dist p (x n) ≤ s.max' hs := by
-    intro n hn
-    have hmem : dist p (x n) ∈ s := by
-      refine (Finset.mem_image).2 ?_
-      refine ⟨n, ?_, rfl⟩
-      exact (Finset.mem_range).2 (Nat.lt_succ_of_lt hn)
-    have hle' :
-        dist p (x n) ≤ s.max' ⟨dist p (x n), hmem⟩ :=
-      Finset.le_max' (s := s) (x := dist p (x n)) hmem
-    have hproof : (⟨dist p (x n), hmem⟩ : s.Nonempty) = hs := by
-      apply Subsingleton.elim
-    simpa [hproof] using hle'
-  -- Helper: the tail is bounded by 1 via convergence.
-  have htail : ∀ {n}, M ≤ n → dist p (x n) ≤ 1 := by
-    intro n hn
-    have hlt : dist (x n) p < 1 := hM hn
-    have hle : dist (x n) p ≤ 1 := le_of_lt hlt
-    simpa [dist_comm] using hle
-  refine ⟨p, max 1 (s.max' hs), ?_⟩
-  intro n
-  by_cases hn : n < M
-  · have hle : dist p (x n) ≤ s.max' hs := hinit hn
-    exact le_trans hle (le_max_right _ _)
-  · have hle : dist p (x n) ≤ 1 := htail (le_of_not_gt hn)
-    exact le_trans hle (le_max_left _ _)
+  obtain ⟨p, hp⟩ := hx
+  exact (metricBoundedSequence_iff_isBounded_range x).mpr
+    (Metric.isBounded_range_of_tendsto x ((metricConvergesTo_iff_tendsto x p).mp hp))
 
 /-- Nonnegative reals have distance to zero equal to themselves. -/
 lemma real_dist_eq_self_of_nonneg {r : ℝ} (hr : 0 ≤ r) : dist r 0 = r := by
@@ -171,35 +115,17 @@ lemma real_dist_eq_self_of_nonneg {r : ℝ} (hr : 0 ≤ r) : dist r 0 = r := by
 lemma metricConvergesTo_dist_to_zero {X : Type u} [PseudoMetricSpace X]
     {x : MetricSequence X} {p : X} (hx : MetricConvergesTo (X := X) x p) :
     MetricConvergesTo (X := ℝ) (fun n => dist (x n) p) 0 := by
-  intro ε hεpos
-  obtain ⟨M, hM⟩ := hx ε hεpos
-  refine ⟨M, ?_⟩
-  intro n hn
-  have hlt : dist (x n) p < ε := hM hn
-  have hnonneg : 0 ≤ dist (x n) p := by
-    exact dist_nonneg
-  simpa [real_dist_eq_self_of_nonneg hnonneg] using hlt
+  exact (metricConvergesTo_iff_tendsto _ _).mpr
+    (tendsto_iff_dist_tendsto_zero.mp ((metricConvergesTo_iff_tendsto x p).mp hx))
 
 /-- A distance bound by a sequence tending to zero forces convergence. -/
 lemma metricConvergesTo_of_dist_le_of_tendsto {X : Type u} [PseudoMetricSpace X]
     {x : MetricSequence X} {p : X} {a : ℕ → ℝ} (ha : ∀ n, dist (x n) p ≤ a n)
     (hat : Filter.Tendsto a Filter.atTop (nhds (0 : ℝ))) :
     MetricConvergesTo (X := X) x p := by
-  have ha0 : MetricConvergesTo (X := ℝ) a 0 :=
-    (metricConvergesTo_iff_tendsto (X := ℝ) a 0).2 hat
-  intro ε hεpos
-  obtain ⟨M, hM⟩ := ha0 ε hεpos
-  refine ⟨M, ?_⟩
-  intro n hn
-  have hle : dist (x n) p ≤ a n := ha n
-  have hnonneg : 0 ≤ a n := by
-    have hnonneg' : 0 ≤ dist (x n) p := by
-      exact dist_nonneg
-    exact le_trans hnonneg' hle
-  have hlt : dist (a n) 0 < ε := hM hn
-  have hlt' : a n < ε := by
-    simpa [real_dist_eq_self_of_nonneg hnonneg] using hlt
-  exact lt_of_le_of_lt hle hlt'
+  exact (metricConvergesTo_iff_tendsto x p).mpr
+    (tendsto_iff_dist_tendsto_zero.mpr
+      (squeeze_zero (fun _ => dist_nonneg) ha hat))
 
 /-- Proposition 7.3.5. A sequence in a metric space converges to `p` if and
 only if there is a real sequence controlling the distances to `p` that itself
@@ -209,17 +135,8 @@ theorem metricConvergesTo_iff_exists_distance_bound {X : Type u} [PseudoMetricSp
     MetricConvergesTo (X := X) x p ↔
       ∃ a : ℕ → ℝ, (∀ n, dist (x n) p ≤ a n) ∧
         Filter.Tendsto a Filter.atTop (nhds (0 : ℝ)) := by
-  constructor
-  · intro hx
-    refine ⟨fun n => dist (x n) p, ?_, ?_⟩
-    · intro n
-      exact le_rfl
-    · have hx' :
-        MetricConvergesTo (X := ℝ) (fun n => dist (x n) p) 0 :=
-        metricConvergesTo_dist_to_zero (X := X) (x := x) (p := p) hx
-      exact (metricConvergesTo_iff_tendsto (X := ℝ) (fun n => dist (x n) p) 0).1 hx'
-  · rintro ⟨a, ha, hat⟩
-    exact metricConvergesTo_of_dist_le_of_tendsto (X := X) (x := x) (p := p) ha hat
+  rw [metricConvergesTo_iff_tendsto]
+  exact Metric.tendsto_iff_exists_distance_bound
 
 /-- Proposition 7.3.6. (i) A subsequence of a sequence converging to `p`
 also converges to `p`. (ii) If some tail of a sequence converges to `p`, then
@@ -228,49 +145,28 @@ theorem metricConvergesTo_subsequence {X : Type u} [PseudoMetricSpace X]
     {x y : MetricSequence X} {p : X} (hx : MetricConvergesTo (X := X) x p)
     (hy : IsMetricSubsequence (X := X) y x) :
     MetricConvergesTo (X := X) y p := by
-  rcases hy with ⟨n, hnmono, hyx⟩
-  intro ε hεpos
-  obtain ⟨M, hM⟩ := hx ε hεpos
-  refine ⟨M, ?_⟩
-  intro k hk
-  have hkn : M ≤ n k := le_trans hk (StrictMono.le_apply hnmono)
-  have hdist : dist (x (n k)) p < ε := hM hkn
-  simpa [hyx k] using hdist
+  exact (metricConvergesTo_iff_tendsto y p).mpr
+    (hy.tendsto ((metricConvergesTo_iff_tendsto x p).mp hx))
 
 theorem metricConvergesTo_of_tail {X : Type u} [PseudoMetricSpace X]
     {x : MetricSequence X} {p : X} {K : ℕ}
     (hx : MetricConvergesTo (X := X) (fun n => x (n + K.succ)) p) :
     MetricConvergesTo (X := X) x p := by
-  intro ε hεpos
-  obtain ⟨M, hM⟩ := hx ε hεpos
-  refine ⟨M + K.succ, ?_⟩
-  intro n hn
-  have hkn : K.succ ≤ n := le_trans (Nat.le_add_left _ _) hn
-  have hle : M ≤ n - K.succ := by
-    have h' : M + K.succ ≤ n - K.succ + K.succ := by
-      simpa [Nat.sub_add_cancel hkn] using hn
-    exact Nat.le_of_add_le_add_right h'
-  have hdist : dist (x ((n - K.succ) + K.succ)) p < ε := hM hle
-  simpa [Nat.sub_add_cancel hkn] using hdist
+  exact (metricConvergesTo_iff_tendsto x p).mpr
+    ((Filter.tendsto_add_atTop_iff_nat K.succ).mp
+      ((metricConvergesTo_iff_tendsto _ p).mp hx))
 
-/-- The distance between evaluations of two continuous functions is controlled
+/- The distance between evaluations of two continuous functions is controlled
 by their supremum distance. -/
-lemma dist_eval_le_sup {a b : ℝ} (h k : C(Set.Icc a b, ℝ)) (x : Set.Icc a b) :
-    dist (h x) (k x) ≤ dist h k := by
-  have hle := ContinuousMap.norm_coe_le_norm (f := h - k) x
-  simpa [dist_eq_norm, sub_eq_add_neg] using hle
+#check (ContinuousMap.dist_apply_le_dist :
+  ∀ {a b : ℝ} {h k : C(Set.Icc a b, ℝ)} (x : Set.Icc a b),
+    dist (h x) (k x) ≤ dist h k)
 
-/-- A uniform pointwise bound on two continuous functions gives a bound on
+/- A uniform pointwise bound on two continuous functions gives a bound on
 their supremum distance. -/
-lemma sup_norm_le_of_pointwise {a b : ℝ} (h k : C(Set.Icc a b, ℝ)) {ε : ℝ}
-    (hε : 0 ≤ ε) (hpoint : ∀ x : Set.Icc a b, dist (h x) (k x) ≤ ε) :
-    dist h k ≤ ε := by
-  have hpoint' : ∀ x : Set.Icc a b, ‖(h - k) x‖ ≤ ε := by
-    intro x
-    simpa [dist_eq_norm, sub_eq_add_neg] using hpoint x
-  have hnorm : ‖h - k‖ ≤ ε :=
-    (ContinuousMap.norm_le (f := h - k) hε).2 hpoint'
-  simpa [dist_eq_norm] using hnorm
+#check (ContinuousMap.dist_le :
+  ∀ {a b : ℝ} {h k : C(Set.Icc a b, ℝ)} {ε : ℝ}, 0 ≤ ε →
+    (dist h k ≤ ε ↔ ∀ x : Set.Icc a b, dist (h x) (k x) ≤ ε))
 
 /-- Example 7.3.7. For continuous real-valued functions on a closed interval
 `[a, b]` endowed with the uniform (supremum) norm, convergence of a sequence in
@@ -280,29 +176,18 @@ theorem uniformConvergence_iff_convergesInSupMetric {a b : ℝ}
     (∀ ε > 0, ∃ M : ℕ, ∀ ⦃n⦄, M ≤ n → ∀ x : Set.Icc a b,
       dist (f n x) (g x) < ε) ↔
       MetricConvergesTo (X := C(Set.Icc a b, ℝ)) f g := by
-  constructor
-  · intro h ε hεpos
-    obtain ⟨M, hM⟩ := h (ε / 2) (half_pos hεpos)
-    refine ⟨M, ?_⟩
-    intro n hn
-    have hpoint :
-        ∀ x : Set.Icc a b, dist (f n x) (g x) ≤ ε / 2 := by
-      intro x
-      have hx := hM (n := n) hn x
-      exact le_of_lt hx
-    have hdist : dist (f n) g ≤ ε / 2 :=
-      sup_norm_le_of_pointwise (h := f n) (k := g)
-        (le_of_lt (half_pos hεpos)) hpoint
-    have hhalf : ε / 2 < ε := half_lt_self hεpos
-    exact lt_of_le_of_lt hdist hhalf
-  · intro h ε hεpos
-    obtain ⟨M, hM⟩ := h ε hεpos
-    refine ⟨M, ?_⟩
-    intro n hn x
-    have hdist : dist (f n) g < ε := hM (n := n) hn
-    have hle : dist (f n x) (g x) ≤ dist (f n) g :=
-      dist_eval_le_sup (h := f n) (k := g) x
-    exact lt_of_le_of_lt hle hdist
+  rw [metricConvergesTo_iff_tendsto]
+  let e := ContinuousMap.isometryEquivBoundedOfCompact (Set.Icc a b) ℝ
+  have hmetric :
+      Filter.Tendsto f Filter.atTop (nhds g) ↔
+        Filter.Tendsto (fun n => e (f n)) Filter.atTop (nhds (e g)) :=
+    e.isometry.tendsto_nhds_iff
+  have huniform :
+      Filter.Tendsto f Filter.atTop (nhds g) ↔
+        TendstoUniformly (fun n => (f n : Set.Icc a b → ℝ)) g Filter.atTop :=
+    hmetric.trans BoundedContinuousFunction.tendsto_iff_tendstoUniformly
+  simpa only [Metric.tendstoUniformly_iff, Filter.eventually_atTop, dist_comm]
+    using huniform.symm
 
 /-- Proposition 7.3.9. A sequence in Euclidean space `ℝⁿ` converges if and
 only if each coordinate sequence converges, and the limit vector has the
@@ -358,26 +243,8 @@ theorem convergent_euclidean_iff_coordinates {n : ℕ}
     (x : MetricSequence (EuclideanSpace ℝ (Fin n))) :
     MetricConvergentSequence (X := EuclideanSpace ℝ (Fin n)) x ↔
       ∀ k : Fin n, MetricConvergentSequence (X := ℝ) (fun m => x m k) := by
-  constructor
-  · intro hx k
-    rcases hx with ⟨l, hl⟩
-    have hcoord :
-        ∀ k : Fin n, MetricConvergesTo (X := ℝ) (fun m => x m k) (l k) :=
-      (metricConvergesTo_euclidean_iff_coordinates (x := x) (l := l)).1 hl
-    exact ⟨l k, hcoord k⟩
-  · intro hx
-    classical
-    let l : EuclideanSpace ℝ (Fin n) :=
-      (WithLp.equiv (2 : ENNReal) (Fin n → ℝ)).symm
-        (fun k => Classical.choose (hx k))
-    have hcoord :
-        ∀ k : Fin n, MetricConvergesTo (X := ℝ) (fun m => x m k) (l k) :=
-      by
-        intro k
-        simpa [l] using Classical.choose_spec (hx k)
-    refine ⟨l, ?_⟩
-    exact
-      (metricConvergesTo_euclidean_iff_coordinates (x := x) (l := l)).2 hcoord
+  simpa only [MetricConvergentSequence, metricConvergesTo_iff_tendsto]
+    using (EuclideanSpace.exists_tendsto_iff_coordinates (F := Filter.atTop) x)
 
 /-- Convergence of complex numbers is equivalent to convergence of the
 real and imaginary parts. -/
@@ -385,34 +252,9 @@ lemma tendsto_complex_iff_real_im (z : MetricSequence ℂ) (x y : ℝ) :
     Filter.Tendsto z Filter.atTop (nhds (x + y * Complex.I)) ↔
       Filter.Tendsto (fun n => (z n).re) Filter.atTop (nhds x) ∧
         Filter.Tendsto (fun n => (z n).im) Filter.atTop (nhds y) := by
-  constructor
-  · intro hz
-    have hz' :
-        Filter.Tendsto (fun n => Complex.equivRealProdCLM (z n))
-          Filter.atTop (nhds (Complex.equivRealProdCLM (x + y * Complex.I))) :=
-      (Complex.equivRealProdCLM.continuous.tendsto (x + y * Complex.I)).comp hz
-    have hprod :=
-      (Prod.tendsto_iff
-        (seq := fun n => Complex.equivRealProdCLM (z n))
-        (f := Filter.atTop)
-        (p := Complex.equivRealProdCLM (x + y * Complex.I))).mp hz'
-    constructor
-    · simpa using hprod.1
-    · simpa using hprod.2
-  · rintro ⟨hre, him⟩
-    have hprod :
-        Filter.Tendsto (fun n => Complex.equivRealProdCLM (z n))
-          Filter.atTop (nhds (x, y)) :=
-      (Prod.tendsto_iff
-        (seq := fun n => Complex.equivRealProdCLM (z n))
-        (f := Filter.atTop)
-        (p := (x, y))).mpr ⟨hre, him⟩
-    have hz :
-        Filter.Tendsto (fun n => Complex.equivRealProdCLM.symm
-          (Complex.equivRealProdCLM (z n))) Filter.atTop
-          (nhds (Complex.equivRealProdCLM.symm (x, y))) :=
-      (Complex.equivRealProdCLM.symm.continuous.tendsto (x, y)).comp hprod
-    simpa [Complex.equivRealProdCLM_symm_apply] using hz
+  simpa using
+    (Complex.tendsto_iff_re_im (F := Filter.atTop) (z := z)
+      (p := x + y * Complex.I))
 
 /-- Example 7.3.10. In the complex plane viewed as `ℝ²`, a sequence
 `zₙ = xₙ + i yₙ` converges to `x + i y` if and only if the real parts converge
@@ -421,52 +263,22 @@ theorem metricConvergesTo_complex_iff_re_im (z : MetricSequence ℂ) (x y : ℝ)
     MetricConvergesTo (X := ℂ) z (x + y * Complex.I) ↔
       MetricConvergesTo (X := ℝ) (fun n => (z n).re) x ∧
         MetricConvergesTo (X := ℝ) (fun n => (z n).im) y := by
-  constructor
-  · intro hz
-    have ht :
-        Filter.Tendsto z Filter.atTop (nhds (x + y * Complex.I)) :=
-      (metricConvergesTo_iff_tendsto (X := ℂ) z (x + y * Complex.I)).1 hz
-    have hproj := (tendsto_complex_iff_real_im (z := z) x y).1 ht
-    constructor
-    · exact
-        (metricConvergesTo_iff_tendsto (X := ℝ) (fun n => (z n).re) x).2 hproj.1
-    · exact
-        (metricConvergesTo_iff_tendsto (X := ℝ) (fun n => (z n).im) y).2 hproj.2
-  · rintro ⟨hre, him⟩
-    have hre' :
-        Filter.Tendsto (fun n => (z n).re) Filter.atTop (nhds x) :=
-      (metricConvergesTo_iff_tendsto (X := ℝ) (fun n => (z n).re) x).1 hre
-    have him' :
-        Filter.Tendsto (fun n => (z n).im) Filter.atTop (nhds y) :=
-      (metricConvergesTo_iff_tendsto (X := ℝ) (fun n => (z n).im) y).1 him
-    have ht :
-        Filter.Tendsto z Filter.atTop (nhds (x + y * Complex.I)) :=
-      (tendsto_complex_iff_real_im (z := z) x y).2 ⟨hre', him'⟩
-    exact (metricConvergesTo_iff_tendsto (X := ℂ) z (x + y * Complex.I)).2 ht
+  simpa only [metricConvergesTo_iff_tendsto] using tendsto_complex_iff_real_im z x y
 
 lemma metricConvergesTo_eventually_mem_open {x : MetricSequence X} {p : X} {U : Set X}
     (hx : MetricConvergesTo (X := X) x p) (hUopen : IsOpen U) (hpU : p ∈ U) :
     ∃ M : ℕ, ∀ ⦃n⦄, M ≤ n → x n ∈ U := by
-  have ht : Filter.Tendsto x Filter.atTop (nhds p) :=
-    (metricConvergesTo_iff_tendsto (X := X) x p).1 hx
-  have hmem : U ∈ nhds p := hUopen.mem_nhds hpU
-  have hEV : Filter.Eventually (fun n => x n ∈ U) Filter.atTop :=
-    ht.eventually hmem
-  rcases Filter.eventually_atTop.1 hEV with ⟨M, hM⟩
-  exact ⟨M, by intro n hn; exact hM n hn⟩
+  obtain ⟨M, hM⟩ := tendsto_atTop_nhds.mp
+    ((metricConvergesTo_iff_tendsto x p).mp hx) U hpU hUopen
+  exact ⟨M, fun {n} hn => hM n hn⟩
 
 lemma tendsto_of_eventually_mem_open {x : MetricSequence X} {p : X}
     (hx : ∀ {U : Set X}, IsOpen U → p ∈ U →
       ∃ M : ℕ, ∀ ⦃n⦄, M ≤ n → x n ∈ U) :
     Filter.Tendsto x Filter.atTop (nhds p) := by
-  refine Filter.tendsto_def.2 ?_
-  intro s hs
-  rcases mem_nhds_iff.1 hs with ⟨U, hUsubset, hUopen, hpU⟩
-  obtain ⟨M, hM⟩ := hx hUopen hpU
-  refine Filter.eventually_atTop.2 ?_
-  refine ⟨M, ?_⟩
-  intro n hn
-  exact hUsubset (hM hn)
+  exact tendsto_atTop_nhds.mpr fun U hpU hUopen => by
+    obtain ⟨M, hM⟩ := hx hUopen hpU
+    exact ⟨M, fun n hn => hM hn⟩
 
 /-- Proposition 7.3.11. A sequence in a metric space converges to `p` exactly
 when eventually all of its terms lie in every open neighborhood of `p`. -/
@@ -489,17 +301,8 @@ a convergent sequence of its points. -/
 theorem mem_closed_of_converges {X : Type u} [PseudoMetricSpace X] {E : Set X}
     (hE : IsClosed E) {x : MetricSequence X} (hx : ∀ n, x n ∈ E) {p : X}
     (hxlim : MetricConvergesTo (X := X) x p) : p ∈ E := by
-  classical
-  by_contra hp
-  have hOpen : IsOpen (Eᶜ) := hE.isOpen_compl
-  rcases
-      metricConvergesTo_eventually_mem_open (X := X) (x := x) (p := p) (U := Eᶜ)
-        hxlim hOpen (by simpa using hp) with
-    ⟨M, hM⟩
-  have hxc : x M ∉ E := by
-    have h := hM (n := M) le_rfl
-    simpa using h
-  exact hxc (hx M)
+  exact hE.mem_of_tendsto ((metricConvergesTo_iff_tendsto x p).mp hxlim)
+    (Filter.Eventually.of_forall hx)
 
 /-- Proposition 7.3.13. A point lies in the closure of a set in a metric space
 exactly when it is the limit of a sequence of points from that set. -/
@@ -507,41 +310,8 @@ theorem mem_closure_iff_metricConvergesTo_seq {X : Type u} [PseudoMetricSpace X]
     {A : Set X} {p : X} :
     p ∈ closure A ↔ ∃ x : MetricSequence X,
       (∀ n, x n ∈ A) ∧ MetricConvergesTo (X := X) x p := by
-  constructor
-  · intro hp
-    classical
-    -- choose a point in `A` within distance `1/(n+1)` of `p` for each `n`
-    have hx :
-        ∀ n : ℕ, ∃ y : X, y ∈ A ∧ dist y p < (1 : ℝ) / (n.succ : ℝ) := by
-      intro n
-      have hpos : 0 < (1 : ℝ) / (n.succ : ℝ) :=
-        one_div_pos.mpr (by exact_mod_cast Nat.succ_pos n)
-      rcases (Metric.mem_closure_iff.mp hp) ((1 : ℝ) / (n.succ : ℝ)) hpos with
-        ⟨y, hyA, hylt⟩
-      exact ⟨y, hyA, by simpa [dist_comm] using hylt⟩
-    choose x hxA hxlt using hx
-    -- the distance bound forces convergence to `p`
-    have hxlim : MetricConvergesTo (X := X) x p := by
-      intro ε hεpos
-      obtain ⟨M, hM⟩ := exists_nat_one_div_lt hεpos
-      refine ⟨M, ?_⟩
-      intro n hn
-      have hle : (1 : ℝ) / (n.succ : ℝ) ≤ (1 : ℝ) / (M.succ : ℝ) := by
-        have hle_nat : M.succ ≤ n.succ := Nat.succ_le_succ hn
-        have hpos : (0 : ℝ) < (M.succ : ℝ) := by exact_mod_cast Nat.succ_pos M
-        have hle' : (M.succ : ℝ) ≤ (n.succ : ℝ) := by exact_mod_cast hle_nat
-        exact one_div_le_one_div_of_le hpos hle'
-      have hlt : dist (x n) p < (1 : ℝ) / (M.succ : ℝ) :=
-        lt_of_lt_of_le (hxlt n) hle
-      have hM' : (1 : ℝ) / (M.succ : ℝ) < ε := by
-        simpa [Nat.succ_eq_add_one] using hM
-      exact lt_trans hlt hM'
-    exact ⟨x, hxA, hxlim⟩
-  · rintro ⟨x, hxA, hxlim⟩
-    have hxclosure : ∀ n, x n ∈ closure A := fun n => subset_closure (hxA n)
-    have hclosed : IsClosed (closure A) := isClosed_closure
-    exact
-      mem_closed_of_converges (X := X) (E := closure A) hclosed hxclosure hxlim
+  simpa only [MetricSequence, metricConvergesTo_iff_tendsto]
+    using (mem_closure_iff_seq_limit (s := A) (a := p))
 
 end
 

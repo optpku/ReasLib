@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Calculus.LineMap
 public import Mathlib.Analysis.Calculus.Taylor
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Module.Convex
 
@@ -92,5 +93,286 @@ theorem linear_approximation_with_lagrange_remainder
   apply linear_approximation_on_segment_with_lagrange_remainder hU_open hf
   have hr : 0 < r := lt_of_le_of_lt dist_nonneg (Metric.mem_ball.mp hy)
   exact ((convex_ball x r).segment_subset (Metric.mem_ball_self hr) hy).trans hball
+
+end
+
+section
+
+open Set
+
+/-- The Taylor polynomial of order `n` at `x0` is the finite sum of the ordinary
+iterated derivatives at `x0`, divided by their factorials and multiplied by powers of `X - x0`. -/
+noncomputable def taylorPolynomial (f : ℝ → ℝ) (x0 : ℝ) (n : ℕ) :
+    Polynomial ℝ :=
+  Finset.sum (Finset.range (n + 1)) fun k =>
+    Polynomial.C ((iteratedDeriv k f x0) / (Nat.factorial k)) *
+      (Polynomial.X - Polynomial.C x0) ^ k
+
+/-- For `x0 < x`, if `f` is `C^(n+1)` at `x0`, its Taylor evaluation within
+`[x0, x]` equals the evaluation of its ordinary-derivative Taylor polynomial. -/
+lemma taylorWithinEval_eq_taylorPolynomial {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}
+    (hx0x : x0 < x) (hcontAt : ContDiffAt ℝ (n + 1) f x0) :
+    taylorWithinEval f n (Set.Icc x0 x) x0 x =
+      (taylorPolynomial f x0 n).eval x := by
+  classical
+  have huniq : UniqueDiffOn ℝ (Set.Icc x0 x) := uniqueDiffOn_Icc hx0x
+  have hx0mem : x0 ∈ Set.Icc x0 x := ⟨le_rfl, le_of_lt hx0x⟩
+  have hderiv_eq :
+      ∀ k ∈ Finset.range (n + 1),
+        iteratedDerivWithin k f (Set.Icc x0 x) x0 = iteratedDeriv k f x0 := by
+    intro k hk
+    have hk_le : k ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hk)
+    have hcontAt' : ContDiffAt ℝ k f x0 :=
+      hcontAt.of_le (by exact_mod_cast Nat.le_trans hk_le (Nat.le_succ n))
+    exact iteratedDerivWithin_eq_iteratedDeriv huniq hcontAt' hx0mem
+  have htaylor :
+      taylorWithinEval f n (Set.Icc x0 x) x0 x =
+        ∑ k ∈ Finset.range (n + 1),
+          ((Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) • iteratedDeriv k f x0 := by
+    classical
+    have hsum :
+        ∑ k ∈ Finset.range (n + 1),
+          ((Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) •
+            iteratedDerivWithin k f (Set.Icc x0 x) x0 =
+          ∑ k ∈ Finset.range (n + 1),
+            ((Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) • iteratedDeriv k f x0 := by
+      refine Finset.sum_congr rfl ?_
+      intro k hk
+      simp [hderiv_eq k hk]
+    simpa [taylor_within_apply] using hsum
+  have hpoly :
+      (taylorPolynomial f x0 n).eval x =
+        ∑ k ∈ Finset.range (n + 1),
+          ((Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) • iteratedDeriv k f x0 := by
+    classical
+    simp [taylorPolynomial, Polynomial.eval_finset_sum, smul_eq_mul, div_eq_mul_inv,
+      Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_sub,
+      Polynomial.eval_X, mul_comm, mul_assoc]
+  exact htaylor.trans hpoly.symm
+
+/-- A function that is `C^(n+1)` on `[x0, x]` and at `x0`, with `x0 < x`,
+has a Taylor polynomial expansion at `x` with a Lagrange remainder at a point in `[x0, x]`. -/
+lemma taylor_with_remainder_pos {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}
+    (hx0x : x0 < x) (hcont : ContDiffOn ℝ (n + 1) f (Set.Icc x0 x))
+    (hcontAt : ContDiffAt ℝ (n + 1) f x0) :
+    ∃ c ∈ Set.Icc x0 x,
+      f x =
+        (taylorPolynomial f x0 n).eval x +
+          (iteratedDeriv (n + 1) f c) / (Nat.factorial (n + 1)) *
+            (x - x0) ^ (n + 1) := by
+  classical
+  have hcont' : ContDiffOn ℝ (n + 1) f (Set.uIcc x0 x) := by
+    simpa [Set.uIcc_of_lt hx0x] using hcont
+  rcases taylor_mean_remainder_lagrange_iteratedDeriv hx0x.ne hcont' with ⟨c, hc, hceq⟩
+  have hpoly := taylorWithinEval_eq_taylorPolynomial (n := n) hx0x hcontAt
+  have hc' : c ∈ Set.Ioo x0 x := by
+    simpa [Set.uIoo_of_lt hx0x] using hc
+  have hcIcc : c ∈ Set.Icc x0 x := Set.Ioo_subset_Icc_self hc'
+  have hceq' :
+      f x =
+        taylorWithinEval f n (Set.Icc x0 x) x0 x +
+          iteratedDeriv (n + 1) f c * (x - x0) ^ (n + 1) /
+            (Nat.factorial (n + 1)) := by
+    have h := eq_add_of_sub_eq hceq
+    simpa [Set.uIcc_of_lt hx0x, add_comm] using h
+  refine ⟨c, hcIcc, ?_⟩
+  calc
+    f x =
+        taylorWithinEval f n (Set.Icc x0 x) x0 x +
+          iteratedDeriv (n + 1) f c * (x - x0) ^ (n + 1) /
+            (Nat.factorial (n + 1)) := hceq'
+    _ =
+        (taylorPolynomial f x0 n).eval x +
+          iteratedDeriv (n + 1) f c * (x - x0) ^ (n + 1) /
+            (Nat.factorial (n + 1)) := by
+      simp [hpoly]
+    _ =
+        (taylorPolynomial f x0 n).eval x +
+          (iteratedDeriv (n + 1) f c) / (Nat.factorial (n + 1)) *
+            (x - x0) ^ (n + 1) := by
+      simp [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc]
+
+/-- A function that is `C^(n+1)` on `[x, x0]` and at `x0`, with `x < x0`,
+has a Taylor polynomial expansion at `x` with a Lagrange remainder at a point in `[x, x0]`. -/
+lemma taylor_with_remainder_neg {f : ℝ → ℝ} {x0 x : ℝ} {n : ℕ}
+    (hx0x : x < x0) (hcont : ContDiffOn ℝ (n + 1) f (Set.Icc x x0))
+    (hcontAt : ContDiffAt ℝ (n + 1) f x0) :
+    ∃ c ∈ Set.Icc x x0,
+      f x =
+        (taylorPolynomial f x0 n).eval x +
+          (iteratedDeriv (n + 1) f c) / (Nat.factorial (n + 1)) *
+            (x - x0) ^ (n + 1) := by
+  classical
+  let g : ℝ → ℝ := fun t => f (-t)
+  have hxneg : -x0 < -x := by linarith
+  have hmaps : Set.MapsTo (fun t : ℝ => -t) (Set.Icc (-x0) (-x)) (Set.Icc x x0) := by
+    intro t ht
+    constructor <;> linarith [ht.1, ht.2]
+  have hcont_neg : ContDiffOn ℝ (n + 1) g (Set.Icc (-x0) (-x)) :=
+    hcont.comp (contDiff_neg.contDiffOn) hmaps
+  have hcontAt_neg : ContDiffAt ℝ (n + 1) g (-x0) :=
+    by
+      have houter : ContDiffAt ℝ (n + 1) f (-(-x0)) := by
+        simpa [neg_neg] using hcontAt
+      simpa [g] using houter.comp (-x0) (by simpa using contDiff_neg.contDiffAt)
+  obtain ⟨c, hc, hceq⟩ :=
+    taylor_with_remainder_pos (f := g) (x0 := -x0) (x := -x) (n := n)
+      hxneg hcont_neg hcontAt_neg
+  have hc' : -c ∈ Set.Icc x x0 := by
+    have hcIcc : c ∈ Set.Icc (-x0) (-x) := hc
+    constructor <;> linarith [hcIcc.1, hcIcc.2]
+  have hpow :
+      ∀ k, ((-x) - (-x0)) ^ k = (-1 : ℝ) ^ k * (x - x0) ^ k := by
+    intro k
+    have hx : (-x) - (-x0) = (-1 : ℝ) * (x - x0) := by ring
+    calc
+      ((-x) - (-x0)) ^ k = ((-1 : ℝ) * (x - x0)) ^ k := by simp [hx]
+      _ = (-1 : ℝ) ^ k * (x - x0) ^ k := by
+        simpa [mul_comm] using (mul_pow (-1 : ℝ) (x - x0) k)
+  have hpoly :
+      (taylorPolynomial g (-x0) n).eval (-x) =
+        (taylorPolynomial f x0 n).eval x := by
+    classical
+    have hrewrite :
+        ∀ k, iteratedDeriv k g (-x0) = (-1 : ℝ) ^ k * iteratedDeriv k f x0 := by
+      intro k
+      simp [g, iteratedDeriv_comp_neg, smul_eq_mul]
+    simp [taylorPolynomial, Polynomial.eval_finset_sum, Polynomial.eval_mul,
+      Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X,
+      div_eq_mul_inv]
+    refine Finset.sum_congr rfl ?_
+    intro k hk
+    have hderiv := hrewrite k
+    have hpow' : (-x + x0) ^ k = (-1 : ℝ) ^ k * (x - x0) ^ k := by
+      have hx : (-x) - (-x0) = -x + x0 := by ring
+      calc
+        (-x + x0) ^ k = ((-x) - (-x0)) ^ k := by simp [hx]
+        _ = (-1 : ℝ) ^ k * (x - x0) ^ k := hpow k
+    calc
+      (iteratedDeriv k g (-x0) * (Nat.factorial k : ℝ)⁻¹) *
+          (-x + x0) ^ k =
+          ((-1 : ℝ) ^ k * iteratedDeriv k f x0 * (Nat.factorial k : ℝ)⁻¹) *
+            ((-1 : ℝ) ^ k * (x - x0) ^ k) := by
+        simp [hderiv, hpow']
+      _ =
+          (-1 : ℝ) ^ (2 * k) *
+            (iteratedDeriv k f x0 * (Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k) := by
+        ring
+      _ =
+          iteratedDeriv k f x0 * (Nat.factorial k : ℝ)⁻¹ * (x - x0) ^ k := by
+        have hsign : (-1 : ℝ) ^ (2 * k) = (1 : ℝ) := by
+          calc
+            (-1 : ℝ) ^ (2 * k) = ((-1 : ℝ) ^ 2) ^ k := by
+              simp [pow_mul]
+            _ = (1 : ℝ) := by simp
+        simp [hsign]
+  have hiter :
+      iteratedDeriv (n + 1) g c =
+        (-1 : ℝ) ^ (n + 1) * iteratedDeriv (n + 1) f (-c) := by
+    simp [g, iteratedDeriv_comp_neg, smul_eq_mul]
+  have hpow_succ :
+      ((-x) - (-x0)) ^ (n + 1) =
+        (-1 : ℝ) ^ (n + 1) * (x - x0) ^ (n + 1) :=
+    hpow (n + 1)
+  have hsign : (-1 : ℝ) ^ (2 * (n + 1)) = (1 : ℝ) := by
+    calc
+      (-1 : ℝ) ^ (2 * (n + 1)) = ((-1 : ℝ) ^ 2) ^ (n + 1) := by
+        simp [pow_mul]
+      _ = (1 : ℝ) := by simp
+  have hterm :
+      iteratedDeriv (n + 1) g c / Nat.factorial (n + 1) *
+          (-x + x0) ^ (n + 1) =
+        iteratedDeriv (n + 1) f (-c) / Nat.factorial (n + 1) *
+          (x - x0) ^ (n + 1) := by
+    have hpow' : (-x + x0) ^ (n + 1) =
+        (-1 : ℝ) ^ (n + 1) * (x - x0) ^ (n + 1) := by
+      have hx : (-x) - (-x0) = -x + x0 := by ring
+      calc
+        (-x + x0) ^ (n + 1) = ((-x) - (-x0)) ^ (n + 1) := by simp [hx]
+        _ = (-1 : ℝ) ^ (n + 1) * (x - x0) ^ (n + 1) := hpow_succ
+    calc
+      iteratedDeriv (n + 1) g c / Nat.factorial (n + 1) *
+          (-x + x0) ^ (n + 1)
+          = ((-1 : ℝ) ^ (n + 1) * iteratedDeriv (n + 1) f (-c)) /
+              Nat.factorial (n + 1) *
+            ((-1 : ℝ) ^ (n + 1) * (x - x0) ^ (n + 1)) := by
+            simp [hiter, hpow', div_eq_mul_inv]
+      _ =
+          ((-1 : ℝ) ^ (n + 1) * (-1 : ℝ) ^ (n + 1)) *
+            (iteratedDeriv (n + 1) f (-c) / Nat.factorial (n + 1) *
+              (x - x0) ^ (n + 1)) := by
+        ring
+      _ =
+          iteratedDeriv (n + 1) f (-c) / Nat.factorial (n + 1) *
+            (x - x0) ^ (n + 1) := by
+        have hsign' : (-1 : ℝ) ^ (n + 1) * (-1 : ℝ) ^ (n + 1) = (1 : ℝ) := by
+          calc
+            (-1 : ℝ) ^ (n + 1) * (-1 : ℝ) ^ (n + 1)
+                = (-1 : ℝ) ^ ((n + 1) + (n + 1)) := by
+                  simpa using (pow_add (-1 : ℝ) (n + 1) (n + 1)).symm
+            _ = (-1 : ℝ) ^ (2 * (n + 1)) := by ring
+            _ = (1 : ℝ) := hsign
+        simp [hsign', div_eq_mul_inv]
+  have hxg : g (-x) = f x := by simp [g]
+  refine ⟨-c, hc', ?_⟩
+  calc
+    f x =
+        (taylorPolynomial g (-x0) n).eval (-x) +
+          iteratedDeriv (n + 1) g c / Nat.factorial (n + 1) *
+            ((-x) - (-x0)) ^ (n + 1) := by
+      simpa [hxg] using hceq
+    _ =
+        (taylorPolynomial g (-x0) n).eval (-x) +
+          iteratedDeriv (n + 1) g c / Nat.factorial (n + 1) *
+            (-x + x0) ^ (n + 1) := by
+      have hx : (-x) - (-x0) = -x + x0 := by ring
+      simp [hx]
+    _ =
+        (taylorPolynomial f x0 n).eval x +
+          iteratedDeriv (n + 1) f (-c) / Nat.factorial (n + 1) *
+            (x - x0) ^ (n + 1) := by
+      simp [hpoly, hterm]
+
+/-- If `f` is `C^(n+1)` on `[a, b]`, `x0` is in `(a, b)`, and `x` is a
+distinct point of `[a, b]`, then its Taylor expansion at `x0`, evaluated at `x`, has a
+Lagrange remainder at a point of the closed interval between `x0` and `x`. -/
+theorem taylor_with_remainder {f : ℝ → ℝ} {a b x0 x : ℝ} {n : ℕ}
+    (hx0 : x0 ∈ Set.Ioo a b) (hx : x ∈ Set.Icc a b) (hx0x : x0 ≠ x)
+    (hcont : ContDiffOn ℝ (n + 1) f (Set.Icc a b)) :
+    ∃ c ∈ Set.Icc (min x0 x) (max x0 x),
+      f x =
+        (taylorPolynomial f x0 n).eval x +
+          (iteratedDeriv (n + 1) f c) / (Nat.factorial (n + 1)) *
+            (x - x0) ^ (n + 1) := by
+  classical
+  have hx0Icc : x0 ∈ Set.Icc a b := ⟨le_of_lt hx0.1, le_of_lt hx0.2⟩
+  have hcontAt :
+      ContDiffAt ℝ (n + 1) f x0 :=
+    (contDiffWithinAt_iff_contDiffAt (Icc_mem_nhds hx0.1 hx0.2)).1 (hcont x0 hx0Icc)
+  rcases lt_or_gt_of_ne hx0x with hlt | hgt
+  · -- case `x0 < x`
+    have hsubset : Set.Icc x0 x ⊆ Set.Icc a b := by
+      intro y hy
+      have hx_le : x ≤ b := hx.2
+      have ha_le : a ≤ x0 := hx0Icc.1
+      exact ⟨le_trans ha_le hy.1, le_trans hy.2 hx_le⟩
+    have hcont' : ContDiffOn ℝ (n + 1) f (Set.Icc x0 x) := hcont.mono hsubset
+    obtain ⟨c, hc, hceq⟩ := taylor_with_remainder_pos hlt hcont' hcontAt
+    refine ⟨c, ?_, hceq⟩
+    have hmin : min x0 x = x0 := min_eq_left (le_of_lt hlt)
+    have hmax : max x0 x = x := max_eq_right (le_of_lt hlt)
+    simpa [hmin, hmax] using hc
+  · -- case `x < x0`
+    have hsubset : Set.Icc x x0 ⊆ Set.Icc a b := by
+      intro y hy
+      have ha : a ≤ x := hx.1
+      have hb : x0 ≤ b := hx0Icc.2
+      exact ⟨le_trans ha hy.1, le_trans hy.2 hb⟩
+    have hcont' : ContDiffOn ℝ (n + 1) f (Set.Icc x x0) := hcont.mono hsubset
+    obtain ⟨c, hc, hceq⟩ := taylor_with_remainder_neg hgt hcont' hcontAt
+    refine ⟨c, ?_, hceq⟩
+    have hmin : min x0 x = x := min_eq_right (le_of_lt hgt)
+    have hmax : max x0 x = x0 := max_eq_left (le_of_lt hgt)
+    simpa [hmin, hmax] using hc
 
 end

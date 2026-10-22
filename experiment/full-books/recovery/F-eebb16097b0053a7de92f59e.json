@@ -42,19 +42,19 @@
     {
       "source_name": "instCompleteSpace_realEuclideanSpace",
       "certificate": "recovered_6",
-      "public_reference": "_root_.instCompleteSpace_realEuclideanSpace",
+      "public_reference": "_root_.PiLp.completeSpace",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "instCompleteSpace_continuousMap_interval",
       "certificate": "recovered_7",
-      "public_reference": "_root_.instCompleteSpace_continuousMap_interval",
+      "public_reference": "_root_.ContinuousMap.instCompleteSpaceOfCompactlyCoherentSpace",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "instCompleteSpace_closed_subset",
       "certificate": "recovered_8",
-      "public_reference": "_root_.instCompleteSpace_closed_subset",
+      "public_reference": "_root_.IsClosed.completeSpace_coe",
       "method": "original_definition_rfl"
     },
     {
@@ -72,7 +72,7 @@
     {
       "source_name": "real_univ_not_compact",
       "certificate": "recovered_11",
-      "public_reference": "_root_.real_univ_not_compact",
+      "public_reference": "_root_.noncompact_univ",
       "method": "original_type_proof"
     },
     {
@@ -84,55 +84,55 @@
     {
       "source_name": "real_singleton_zero_compact",
       "certificate": "recovered_13",
-      "public_reference": "_root_.real_singleton_zero_compact",
+      "public_reference": "_root_.isCompact_singleton",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_isClosed",
       "certificate": "recovered_14",
-      "public_reference": "_root_.compact_isClosed",
+      "public_reference": "_root_.IsCompact.isClosed",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_isBounded",
       "certificate": "recovered_15",
-      "public_reference": "_root_.compact_isBounded",
+      "public_reference": "_root_.IsCompact.isBounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_isClosed_and_bounded",
       "certificate": "recovered_16",
-      "public_reference": "_root_.compact_isClosed_and_bounded",
+      "public_reference": "_root_.IsCompact.isClosed_and_isBounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "lebesgue_covering_lemma",
       "certificate": "recovered_17",
-      "public_reference": "_root_.lebesgue_covering_lemma",
+      "public_reference": "_root_.IsSeqCompact.lebesgue_number_lemma",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_iff_isSeqCompact",
       "certificate": "recovered_18",
-      "public_reference": "_root_.compact_iff_isSeqCompact",
+      "public_reference": "_root_.isCompact_iff_isSeqCompact",
       "method": "original_type_proof"
     },
     {
       "source_name": "real_interval_isSeqCompact",
       "certificate": "recovered_19",
-      "public_reference": "_root_.real_interval_isSeqCompact",
+      "public_reference": "_root_.IsCompact.isSeqCompact",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_of_closed_subset",
       "certificate": "recovered_20",
-      "public_reference": "_root_.compact_of_closed_subset",
+      "public_reference": "_root_.IsCompact.of_isClosed_subset",
       "method": "original_type_proof"
     },
     {
       "source_name": "heineBorel_closed_bounded",
       "certificate": "recovered_21",
-      "public_reference": "_root_.heineBorel_closed_bounded",
+      "public_reference": "_root_.Metric.isCompact_of_isClosed_isBounded",
       "method": "original_type_proof"
     },
     {
@@ -183,7 +183,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "4cd5fe2c9615a4bec9c6977fcf18bae03df8d33f1ad5fb2e1058c21141bead3e",
-  "source_target_sha256": "033bf07b3aaccd678986e10df5e14459b9aa764e930a5c86c278bbbdbb77f5eb"
+  "certificate_sha256": "05773a16fb4ef36c642bb430a9bc929d4adb495cc0c4c3246c38dad2532ef870",
+  "source_target_sha256": "17b624a096c54c4d23dec758470755d2c6d83b48d8a40cd325946a6dcc73853e"
 }

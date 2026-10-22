@@ -447,3 +447,33 @@ lemma tendsto_of_antitone_dist_subseq_tendsto_zero
 end
 
 end
+
+/-- A sequence is a subsequence of another when a strictly increasing reindexing
+produces each of its terms. -/
+@[expose] public def Function.IsSubsequence {X : Type*} (y x : ℕ → X) : Prop :=
+  ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ k, y k = x (φ k)
+
+/-- Every subsequence of a convergent sequence converges to the same limit. -/
+public theorem Function.IsSubsequence.tendsto {X : Type*} [TopologicalSpace X]
+    {y x : ℕ → X} {p : X} (hy : Function.IsSubsequence y x)
+    (hx : Filter.Tendsto x Filter.atTop (nhds p)) :
+    Filter.Tendsto y Filter.atTop (nhds p) := by
+  obtain ⟨φ, hφ, hy⟩ := hy
+  have heq : y = x ∘ φ := funext hy
+  rw [heq]
+  exact hx.comp hφ.tendsto_atTop
+
+/-- A function converges to a point exactly when its distances to that point
+are bounded pointwise by a real function converging to zero. -/
+public theorem Metric.tendsto_iff_exists_distance_bound {ι X : Type*} [PseudoMetricSpace X]
+    {F : Filter ι} {x : ι → X} {p : X} :
+    Filter.Tendsto x F (nhds p) ↔
+      ∃ a : ι → ℝ, (∀ i, dist (x i) p ≤ a i) ∧
+        Filter.Tendsto a F (nhds (0 : ℝ)) := by
+  constructor
+  · intro hx
+    exact ⟨fun i => dist (x i) p, fun _ => le_rfl,
+      tendsto_iff_dist_tendsto_zero.mp hx⟩
+  · rintro ⟨a, ha, hat⟩
+    exact tendsto_iff_dist_tendsto_zero.mpr
+      (squeeze_zero (fun _ => dist_nonneg) ha hat)

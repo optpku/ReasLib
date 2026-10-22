@@ -61,3 +61,42 @@ lemma norm_le_sum_coords_of_nonneg
   constructor
   · exact hsum_nonneg
   · simpa [Real.norm_eq_abs, abs_of_nonneg, hnonneg] using hsum_sq_le
+
+/-- A function into finite-dimensional real Euclidean space has a limit along
+a filter exactly when each coordinate function has a real limit along that filter. -/
+theorem EuclideanSpace.exists_tendsto_iff_coordinates {ι : Type*} {n : ℕ}
+    {F : Filter ι} (x : ι → EuclideanSpace ℝ (Fin n)) :
+    (∃ l, Filter.Tendsto x F (nhds l)) ↔
+      ∀ k : Fin n, ∃ r : ℝ, Filter.Tendsto (fun i => x i k) F (nhds r) := by
+  classical
+  let hHomeo :=
+    PiLp.homeomorph (p := (2 : ENNReal)) (β := fun _ : Fin n => ℝ)
+  have hlim (l : EuclideanSpace ℝ (Fin n)) :
+      Filter.Tendsto x F (nhds l) ↔
+        ∀ k : Fin n, Filter.Tendsto (fun i => x i k) F (nhds (l k)) := by
+    constructor
+    · intro hx
+      have hxfun :
+          Filter.Tendsto (fun i => hHomeo (x i)) F (nhds (hHomeo l)) :=
+        hHomeo.continuous.continuousAt.tendsto.comp hx
+      have hcoord := tendsto_pi_nhds.mp hxfun
+      intro k
+      simpa [hHomeo] using hcoord k
+    · intro hcoord
+      have hxfun :
+          Filter.Tendsto (fun i => hHomeo (x i)) F (nhds (hHomeo l)) :=
+        tendsto_pi_nhds.mpr (by
+          intro k
+          simpa [hHomeo] using hcoord k)
+      have hx := hHomeo.symm.continuous.continuousAt.tendsto.comp hxfun
+      simpa [hHomeo] using hx
+  constructor
+  · rintro ⟨l, hl⟩ k
+    exact ⟨l k, (hlim l).mp hl k⟩
+  · intro hx
+    choose r hr using hx
+    let l : EuclideanSpace ℝ (Fin n) :=
+      (WithLp.equiv (2 : ENNReal) (Fin n → ℝ)).symm r
+    refine ⟨l, (hlim l).mpr ?_⟩
+    intro k
+    simpa [l] using hr k

@@ -249,3 +249,45 @@ theorem isDenseInducing_inclusion_Ioo_Icc {α : Type*} [TopologicalSpace α]
     (denseRange_inclusion_iff
         (Set.Ioo_subset_Icc_self : Set.Ioo a b ⊆ Set.Icc a b)).2 hclosure
   exact ⟨hi_ind, hdense⟩
+
+
+/-- If an interval `I` contains a point strictly to the left of `c`, then `c`
+is a closure point of `I ∩ (-∞, c)`. -/
+lemma Set.OrdConnected.mem_closure_inter_Iio {I : Set ℝ} (hI : I.OrdConnected)
+    {c : I} (hleft : ∃ x ∈ I, x < c) :
+    (c : ℝ) ∈ closure (I ∩ Set.Iio (c : ℝ)) := by
+  rcases hleft with ⟨x0, hx0I, hx0c⟩
+  have hsubset : Set.Ioo x0 (c : ℝ) ⊆ I ∩ Set.Iio (c : ℝ) := by
+    intro x hx
+    have hxI : x ∈ I := by
+      have hseg := hI.out hx0I c.property
+      exact hseg ⟨hx.1.le, hx.2.le⟩
+    exact ⟨hxI, hx.2⟩
+  have hc_mem : (c : ℝ) ∈ closure (Set.Ioo x0 (c : ℝ)) := by
+    have hclosure : closure (Set.Ioo (x0 : ℝ) c) = Set.Icc (x0 : ℝ) c := by
+      simpa using closure_Ioo (ne_of_lt hx0c)
+    have hcIcc : (c : ℝ) ∈ Set.Icc (x0 : ℝ) c := by
+      simp [hx0c.le]
+    simpa [hclosure] using hcIcc
+  exact closure_mono hsubset hc_mem
+
+
+/-- If an interval `I` contains a point strictly to the right of `c`, then `c`
+is a closure point of `I ∩ (c, ∞)`. -/
+lemma Set.OrdConnected.mem_closure_inter_Ioi {I : Set ℝ} (hI : I.OrdConnected)
+    {c : I} (hright : ∃ x ∈ I, c < x) :
+    (c : ℝ) ∈ closure (I ∩ Set.Ioi (c : ℝ)) := by
+  rcases hright with ⟨x0, hx0I, hcx0⟩
+  have hsubset : Set.Ioo (c : ℝ) x0 ⊆ I ∩ Set.Ioi (c : ℝ) := by
+    intro x hx
+    have hxI : x ∈ I := by
+      have hseg := hI.out c.property hx0I
+      exact hseg ⟨hx.1.le, hx.2.le⟩
+    exact ⟨hxI, hx.1⟩
+  have hc_mem : (c : ℝ) ∈ closure (Set.Ioo (c : ℝ) x0) := by
+    have hclosure : closure (Set.Ioo (c : ℝ) x0) = Set.Icc (c : ℝ) x0 := by
+      simpa using closure_Ioo (ne_of_lt hcx0)
+    have hcIcc : (c : ℝ) ∈ Set.Icc (c : ℝ) x0 := by
+      simp [hcx0.le]
+    simpa [hclosure] using hcIcc
+  exact closure_mono hsubset hc_mem

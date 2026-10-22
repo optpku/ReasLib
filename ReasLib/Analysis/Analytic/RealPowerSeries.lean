@@ -1,5 +1,10 @@
 module
 
+public import ReasLib.Analysis.Series.RootTest
+public import ReasLib.Analysis.SpecialFunctions.Pow
+public import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import Mathlib.Analysis.Normed.Module.FiniteDimension
+
 public import ReasLib.Analysis.Real.Interval
 public import Mathlib.Analysis.Analytic.OfScalars
 public import Mathlib.Analysis.Calculus.FDeriv.Analytic
@@ -639,3 +644,723 @@ theorem summable_abs_shifted_coeff_of_Ioo_subset
   exact hSummableTarget
 
 end ReasLib
+
+open scoped BigOperators Topology
+
+namespace Real
+
+/-- For every nonzero real `x`, the series with terms `(n + 1)^(n + 1) * x^(n + 1)`
+is not summable. -/
+lemma power_series_nn_pow_diverges {x : ℝ} (hx : x ≠ 0) :
+    ¬ Summable (fun n : ℕ => ((n + 1 : ℝ) ^ (n + 1)) * x ^ (n + 1)) := by
+  classical
+  set a : ℕ → ℝ := fun n => ((n + 1 : ℝ) ^ (n + 1)) * x ^ (n + 1)
+  have hx_abs : 0 < |x| := abs_pos.mpr hx
+  have habs_simp :
+      ∀ n : ℕ, |a n| = ((n + 1 : ℝ) * |x|) ^ (n + 1) := by
+    intro n
+    unfold a
+    have hpos : 0 ≤ (n + 1 : ℝ) := by nlinarith
+    have hpow_nonneg : 0 ≤ (n + 1 : ℝ) ^ (n + 1) := pow_nonneg hpos _
+    calc
+      |((n + 1 : ℝ) ^ (n + 1) * x ^ (n + 1))|
+          = |(n + 1 : ℝ) ^ (n + 1)| * |x ^ (n + 1)| := by
+              simp [abs_mul]
+      _ = (n + 1 : ℝ) ^ (n + 1) * |x| ^ (n + 1) := by
+              simp [abs_pow, abs_of_nonneg hpow_nonneg]
+      _ = ((n + 1 : ℝ) * |x|) ^ (n + 1) := by
+              simp [mul_pow]
+  have hbase_gt :
+      ∀ᶠ n : ℕ in Filter.atTop, 1 < (n + 1 : ℝ) * |x| := by
+    obtain ⟨N, hN⟩ := exists_nat_gt (1 / |x|)
+    refine Filter.eventually_atTop.2 ⟨N, ?_⟩
+    intro n hn
+    have hxpos : 0 < |x| := abs_pos.mpr hx
+    have hN' : (1 : ℝ) < (N : ℝ) * |x| := by
+      have hmul : (1 / |x|) * |x| < (N : ℝ) * |x| := by
+        have hpos : 0 < |x| := abs_pos.mpr hx
+        have h := mul_lt_mul_of_pos_right hN hpos
+        simpa using h
+      have hleft : (1 / |x|) * |x| = (1 : ℝ) := by
+        have hxne : |x| ≠ 0 := by exact ne_of_gt hxpos
+        field_simp [hxne]
+      linarith
+    have hmono : (N : ℝ) * |x| ≤ (n + 1 : ℝ) * |x| := by
+      have hNat_nat : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+      have hNat : (N : ℝ) ≤ n + 1 := by linarith
+      exact mul_le_mul_of_nonneg_right hNat (abs_nonneg x)
+    exact lt_of_lt_of_le hN' hmono
+  have hbig :
+      ∀ᶠ n in Filter.atTop, (1 : ℝ) < |a n| := by
+    refine hbase_gt.mono ?_
+    intro n hn
+    have hpos_base : 0 < (n + 1 : ℝ) * |x| := by nlinarith
+    have hpow_ge_one :
+        (1 : ℝ) ≤ ((n + 1 : ℝ) * |x|) ^ n :=
+      one_le_pow₀ (by nlinarith : (1 : ℝ) ≤ (n + 1 : ℝ) * |x|)
+    have hpow :
+        (1 : ℝ) < ((n + 1 : ℝ) * |x|) ^ (n + 1) := by
+      have hmul :
+          ((n + 1 : ℝ) * |x|) ^ n <
+            ((n + 1 : ℝ) * |x|) ^ n * ((n + 1 : ℝ) * |x|) := by
+        have h :=
+          mul_lt_mul_of_pos_right hn (pow_pos hpos_base n)
+        simpa [mul_comm, mul_left_comm, mul_assoc] using h
+      have hmul' :
+          ((n + 1 : ℝ) * |x|) ^ n < ((n + 1 : ℝ) * |x|) ^ (n + 1) := by
+        simpa [pow_succ, mul_comm] using hmul
+      exact lt_of_le_of_lt hpow_ge_one hmul'
+    simpa [habs_simp n] using hpow
+  have h_not_tendsto_zero : ¬ Filter.Tendsto a Filter.atTop (𝓝 (0 : ℝ)) := by
+    intro hlim
+    have hsmall : ∀ᶠ n in Filter.atTop, |a n| < (1 : ℝ) := by
+      have hpos : (0 : ℝ) < (1 : ℝ) := by norm_num
+      have hmem : {y : ℝ | dist y 0 < 1} ∈ 𝓝 (0 : ℝ) := by
+        simpa [Metric.ball, Real.dist_eq] using (Metric.ball_mem_nhds (0 : ℝ) hpos)
+      have h := (Filter.tendsto_def.1 hlim) {y : ℝ | dist y 0 < 1} hmem
+      have h' : ∀ᶠ n in Filter.atTop, dist (a n) 0 < 1 := by
+        simpa using h
+      refine h'.mono ?_
+      intro n hn
+      simpa [Real.dist_eq] using hn
+    rcases (Filter.eventually_atTop.1 hbig) with ⟨N1, hN1⟩
+    rcases (Filter.eventually_atTop.1 hsmall) with ⟨N2, hN2⟩
+    have hgt := hN1 (Nat.max N1 N2) (Nat.le_max_left _ _)
+    have hlt := hN2 (Nat.max N1 N2) (Nat.le_max_right _ _)
+    have : (1 : ℝ) < (1 : ℝ) := lt_trans hgt hlt
+    linarith
+  intro hsum
+  exact h_not_tendsto_zero (hsum.tendsto_atTop_zero)
+
+/-- Multiplication of real coefficients by `c^n`, for nonnegative `c`, multiplies
+the ENNReal limsup of their norms raised to `1 / (n + 1)` by `c`. -/
+lemma limsup_mul_const_rpow {u : ℕ → ℝ} {c : ℝ} (hc : 0 ≤ c) :
+    Filter.limsup (fun n : ℕ =>
+      ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
+        Filter.atTop =
+      ENNReal.ofReal c *
+        Filter.limsup (fun n : ℕ =>
+          ENNReal.ofReal (Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+  by_cases hc0 : c = 0
+  · have hzero :
+        ∀ᶠ n in Filter.atTop,
+          ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))) = 0 := by
+      refine Filter.eventually_atTop.2 ?_
+      refine ⟨1, ?_⟩
+      intro n hn
+      cases n with
+      | zero =>
+          cases (Nat.not_succ_le_zero _ hn)
+      | succ n =>
+          have hbase : ‖u (Nat.succ n)‖ * c ^ (Nat.succ n) = 0 := by
+            simp [hc0]
+          have hne : (1 / ((Nat.succ n) + 1 : ℝ)) ≠ 0 := by
+            exact one_div_ne_zero (by nlinarith : (Nat.succ n + 1 : ℝ) ≠ 0)
+          have hzero :
+              Real.rpow (‖u (Nat.succ n)‖ * c ^ (Nat.succ n))
+                  (1 / ((Nat.succ n) + 1 : ℝ)) = 0 := by
+            rw [hbase]
+            rw [Real.rpow_eq_pow]
+            exact Real.zero_rpow hne
+          exact (ENNReal.ofReal_eq_zero).2 (le_of_eq hzero)
+    have hlim :
+        Filter.Tendsto
+          (fun n : ℕ =>
+            ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
+          Filter.atTop (𝓝 (0 : ENNReal)) := by
+      refine (tendsto_const_nhds : Filter.Tendsto (fun _ : ℕ => (0 : ENNReal))
+        Filter.atTop (𝓝 (0 : ENNReal))).congr' ?_
+      exact hzero.mono (fun _ hn => hn.symm)
+    have hlimsup :
+        Filter.limsup (fun n : ℕ =>
+          ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
+          Filter.atTop = (0 : ENNReal) :=
+      Filter.Tendsto.limsup_eq hlim
+    simpa [hc0, Real.norm_eq_abs] using hlimsup
+  · let a : ℕ → ENNReal :=
+      fun n => ENNReal.ofReal (Real.rpow (c ^ n) (1 / (n + 1 : ℝ)))
+    let b : ℕ → ENNReal :=
+      fun n => ENNReal.ofReal (Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)))
+    have hrewrite :
+      (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ)))) =
+        fun n : ℕ => b n * a n := by
+      funext n
+      have hmul :
+        Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ)) =
+          Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)) *
+            Real.rpow (c ^ n) (1 / (n + 1 : ℝ)) := by
+        simpa using
+          (Real.mul_rpow (x := ‖u n‖) (y := c ^ n) (z := (1 / (n + 1 : ℝ)))
+            (norm_nonneg _) (pow_nonneg hc _))
+      have hnonneg : 0 ≤ Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)) :=
+        Real.rpow_nonneg (norm_nonneg _) _
+      calc
+      ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ)))
+          = ENNReal.ofReal (Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)) *
+              Real.rpow (c ^ n) (1 / (n + 1 : ℝ))) := by
+              simpa using congrArg ENNReal.ofReal hmul
+      _ = ENNReal.ofReal (Real.rpow (‖u n‖) (1 / (n + 1 : ℝ))) *
+            ENNReal.ofReal (Real.rpow (c ^ n) (1 / (n + 1 : ℝ))) := by
+              simpa using
+                (ENNReal.ofReal_mul (p := Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)))
+                  (q := Real.rpow (c ^ n) (1 / (n + 1 : ℝ))) hnonneg)
+    have hconst :
+      Filter.Tendsto a Filter.atTop (𝓝 (ENNReal.ofReal c)) := by
+      simpa [a] using (root_const_pow_tendsto_const (c := c) hc)
+    have hlimsup_a : Filter.limsup a Filter.atTop = ENNReal.ofReal c :=
+      (Filter.Tendsto.limsup_eq hconst)
+    have hliminf_a : Filter.liminf a Filter.atTop = ENNReal.ofReal c :=
+      (Filter.Tendsto.liminf_eq hconst)
+    have hle :
+      ENNReal.ofReal c * Filter.limsup b Filter.atTop ≤
+        Filter.limsup (fun n => b n * a n) Filter.atTop := by
+      have h := ENNReal.le_limsup_mul (u := b) (v := a) (f := Filter.atTop)
+      simpa [hliminf_a, mul_comm, mul_left_comm, mul_assoc] using h
+    have hge : Filter.limsup (fun n => b n * a n) Filter.atTop ≤
+        ENNReal.ofReal c * Filter.limsup b Filter.atTop := by
+      have hne_top : Filter.limsup a Filter.atTop ≠ ⊤ := by
+        intro htop
+        rw [hlimsup_a] at htop
+        exact (ENNReal.ofReal_ne_top (r := c)) htop
+      have hne_zero : Filter.limsup a Filter.atTop ≠ 0 := by
+        have hcpos : 0 < c := lt_of_le_of_ne hc (Ne.symm hc0)
+        have hcne : ENNReal.ofReal c ≠ 0 :=
+          (ENNReal.ofReal_eq_zero).not.mpr (not_le_of_gt hcpos)
+        simpa [hlimsup_a] using hcne
+      have h := ENNReal.limsup_mul_le' (u := b) (v := a) (f := Filter.atTop)
+        (h := Or.inr hne_top) (h' := Or.inr hne_zero)
+      simpa [hlimsup_a, mul_comm, mul_left_comm, mul_assoc] using h
+    calc
+      Filter.limsup (fun n : ℕ =>
+          ENNReal.ofReal (Real.rpow (‖u n‖ * c ^ n) (1 / (n + 1 : ℝ))))
+          Filter.atTop
+          = Filter.limsup (fun n => b n * a n) Filter.atTop := by
+              simpa using congrArg (fun f => Filter.limsup f Filter.atTop) hrewrite
+      _ = ENNReal.ofReal c * Filter.limsup b Filter.atTop := by
+              exact le_antisymm hge hle
+      _ =
+        ENNReal.ofReal c *
+          Filter.limsup (fun n : ℕ =>
+            ENNReal.ofReal (Real.rpow (‖u n‖) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+              simp [b]
+
+/-- The ENNReal limsup of the norms of centered monomial terms raised to
+`1 / (n + 1)` equals the absolute displacement times the corresponding coefficient limsup. -/
+lemma limsup_scaled_power_series {a : ℕ → ℝ} {x x0 : ℝ} :
+    Filter.limsup (fun n : ℕ =>
+      ENNReal.ofReal
+        (Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)))) Filter.atTop =
+      ENNReal.ofReal (|x - x0|) *
+        Filter.limsup (fun n : ℕ =>
+          ENNReal.ofReal (Real.rpow (‖a n‖) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+  have hnorm :
+      (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)))) =
+        fun n : ℕ =>
+          ENNReal.ofReal (Real.rpow (‖a n‖ * |x - x0| ^ n) (1 / (n + 1 : ℝ))) := by
+    funext n
+    simp [Real.norm_eq_abs]
+  simpa [hnorm] using
+    (limsup_mul_const_rpow (u := a) (c := |x - x0|) (hc := abs_nonneg _))
+
+/-- For a finite ENNReal coefficient-root limsup with exponent `1 / (n + 1)`, the
+real limsup of the rooted centered terms is the real value of the scaled ENNReal limsup. -/
+lemma limsup_scaled_real {a : ℕ → ℝ} {x x0 : ℝ} {R : ENNReal}
+    (hR :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (‖a n‖) (1 / (n + 1 : ℝ)))) Filter.atTop = R)
+    (hfin : R ≠ ⊤) :
+    Filter.limsup (fun n : ℕ =>
+      Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ))) Filter.atTop =
+      ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) := by
+  have hR' :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (|a n|) (1 / (n + 1 : ℝ)))) Filter.atTop = R := by
+    simpa [Real.norm_eq_abs, div_eq_mul_inv, Nat.cast_add] using hR
+  have hRinv :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (|a n|) (((n : ℝ) + 1)⁻¹))) Filter.atTop = R := by
+    simpa [div_eq_mul_inv, Nat.cast_add] using hR'
+  let u : ℕ → ENNReal := fun n =>
+    ENNReal.ofReal (Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)))
+  let S : ENNReal := ENNReal.ofReal (|x - x0|) * R
+  have hlimsup_u' :
+      Filter.limsup u Filter.atTop =
+        ENNReal.ofReal (|x - x0|) *
+          Filter.limsup (fun n : ℕ =>
+            ENNReal.ofReal (Real.rpow (|a n|) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+    simpa [u, Real.norm_eq_abs, div_eq_mul_inv, Nat.cast_add, -Real.rpow_eq_pow] using
+      (limsup_scaled_power_series (a := a) (x := x) (x0 := x0))
+  have hlimsup_uR : Filter.limsup u Filter.atTop = ENNReal.ofReal (|x - x0|) * R := by
+    simpa [hRinv, -Real.rpow_eq_pow] using hlimsup_u'
+  have hlimsup_u : Filter.limsup u Filter.atTop = S := by
+    simpa [S] using hlimsup_uR
+  have hS_ne_top : S ≠ ⊤ := by
+    simpa [S] using (ENNReal.mul_ne_top (by simp) hfin)
+  have hbounded_u : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop u := by
+    refine ⟨⊤, Filter.Eventually.of_forall (fun _ => le_top)⟩
+  have hS1_ne_top : S + 1 ≠ ⊤ := by
+    exact (ENNReal.add_ne_top.2 ⟨hS_ne_top, by simp⟩)
+  have hSlt : S < S + 1 := by
+    have hto :
+        ENNReal.toReal S < ENNReal.toReal (S + 1) := by
+      have htoReal_add :
+          ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
+        simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+      rw [htoReal_add]
+      linarith
+    exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto
+  have hlt : Filter.limsup u Filter.atTop < S + 1 := by
+    simpa [hlimsup_u] using hSlt
+  have hle : ∀ᶠ n in Filter.atTop, u n ≤ S + 1 := by
+    have hlt_ev := Filter.eventually_lt_of_limsup_lt hlt hbounded_u
+    exact hlt_ev.mono (fun _ hn => le_of_lt hn)
+  have htoReal :
+      Filter.limsup (fun n => (u n).toReal) Filter.atTop =
+        ENNReal.toReal S := by
+    simpa [hlimsup_u, S] using
+      (ENNReal.limsup_toReal_eq (f := Filter.atTop) (u := u) (b := S + 1) hS1_ne_top hle)
+  have htoReal' :
+      Filter.limsup (fun n =>
+        Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ))) Filter.atTop =
+        ENNReal.toReal S := by
+    have hpoint :
+        (fun n => (u n).toReal) =
+          fun n => Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)) := by
+      funext n
+      have hnonneg :
+          0 ≤ Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)) :=
+        Real.rpow_nonneg (norm_nonneg _) _
+      dsimp [u]
+      simpa using (ENNReal.toReal_ofReal hnonneg)
+    simpa [hpoint] using htoReal
+  simpa [S] using htoReal'
+
+private lemma abs_mul_toReal_lt_one {R : ENNReal} {x x0 : ℝ}
+    (hpos : R ≠ 0) (hfin : R ≠ ⊤) (hx : |x - x0| < (ENNReal.toReal R)⁻¹) :
+    ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) < 1 := by
+  have hne : ENNReal.toReal R ≠ 0 :=
+    (ENNReal.toReal_ne_zero).2 ⟨hpos, hfin⟩
+  have hRpos : 0 < ENNReal.toReal R := by
+    exact lt_of_le_of_ne ENNReal.toReal_nonneg (Ne.symm hne)
+  have hmul : |x - x0| * ENNReal.toReal R < 1 := by
+    have hmul' := mul_lt_mul_of_pos_right hx hRpos
+    simpa [inv_mul_cancel₀ hne] using hmul'
+  have htoReal :
+      ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) =
+        |x - x0| * ENNReal.toReal R := by
+    simp [abs_nonneg]
+  simpa [htoReal] using hmul
+
+private lemma abs_mul_toReal_gt_one {R : ENNReal} {x x0 : ℝ}
+    (hpos : R ≠ 0) (hfin : R ≠ ⊤) (hx : (ENNReal.toReal R)⁻¹ < |x - x0|) :
+    (1 : ℝ) < ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) := by
+  have hne : ENNReal.toReal R ≠ 0 :=
+    (ENNReal.toReal_ne_zero).2 ⟨hpos, hfin⟩
+  have hRpos : 0 < ENNReal.toReal R := by
+    exact lt_of_le_of_ne ENNReal.toReal_nonneg (Ne.symm hne)
+  have hmul : (1 : ℝ) < |x - x0| * ENNReal.toReal R := by
+    have hmul' := mul_lt_mul_of_pos_right hx hRpos
+    simpa [inv_mul_cancel₀ hne] using hmul'
+  have htoReal :
+      ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) =
+        |x - x0| * ENNReal.toReal R := by
+    simp [abs_nonneg]
+  simpa [htoReal] using hmul
+
+/-- The ENNReal limsup of coefficient norms raised to `1 / (n + 1)` determines
+absolute convergence inside its reciprocal and nonsummability outside it. An infinite
+limsup gives nonsummability away from the center; a zero limsup gives absolute convergence
+everywhere. -/
+theorem power_series_radius_by_limsup {a : ℕ → ℝ} {x0 : ℝ} {R : ENNReal}
+    (hR :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (‖a n‖) (1 / (n + 1 : ℝ)))) Filter.atTop = R) :
+    (R = ⊤ →
+      ∀ x : ℝ, x ≠ x0 → ¬ Summable fun n : ℕ => a n * (x - x0) ^ n) ∧
+    (R = 0 →
+      ∀ x : ℝ, Summable fun n : ℕ => ‖a n * (x - x0) ^ n‖) ∧
+    (R ≠ 0 → R ≠ ⊤ →
+      let ρ : ℝ := (ENNReal.toReal R)⁻¹;
+      (∀ x : ℝ, |x - x0| < ρ →
+        Summable fun n : ℕ => ‖a n * (x - x0) ^ n‖) ∧
+      (∀ x : ℝ, ρ < |x - x0| →
+        ¬ Summable fun n : ℕ => a n * (x - x0) ^ n)) := by
+  classical
+  let seq : ℝ → ℕ → ℝ := fun x n =>
+    match n with
+    | 0 => 0
+    | n + 1 => a n * (x - x0) ^ n
+  have hR' :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (|a n|) (1 / (n + 1 : ℝ)))) Filter.atTop = R := by
+    simpa [Real.norm_eq_abs, div_eq_mul_inv, Nat.cast_add] using hR
+  have hRinv :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (|a n|) (((n : ℝ) + 1)⁻¹))) Filter.atTop = R := by
+    simpa [div_eq_mul_inv, Nat.cast_add] using hR'
+  have hbounded (x : ℝ) (hfin : R ≠ ⊤) :
+      Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun n : ℕ =>
+          Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) := by
+    let u : ℕ → ENNReal := fun n =>
+      ENNReal.ofReal (Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)))
+    let S : ENNReal := ENNReal.ofReal (|x - x0|) * R
+    have hlimsup_u' :
+        Filter.limsup u Filter.atTop =
+          ENNReal.ofReal (|x - x0|) *
+            Filter.limsup (fun n : ℕ =>
+              ENNReal.ofReal (Real.rpow (|a n|) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+      simpa [u, Real.norm_eq_abs, div_eq_mul_inv, Nat.cast_add, -Real.rpow_eq_pow] using
+        (limsup_scaled_power_series (a := a) (x := x) (x0 := x0))
+    have hlimsup_uR : Filter.limsup u Filter.atTop = ENNReal.ofReal (|x - x0|) * R := by
+      simpa [hRinv, -Real.rpow_eq_pow] using hlimsup_u'
+    have hlimsup_u : Filter.limsup u Filter.atTop = S := by
+      simpa [S] using hlimsup_uR
+    have hS_ne_top : S ≠ ⊤ := by
+      simpa [S] using (ENNReal.mul_ne_top (by simp) hfin)
+    have hbounded_u : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop u := by
+      refine ⟨⊤, Filter.Eventually.of_forall (fun _ => le_top)⟩
+    have hS1_ne_top : S + 1 ≠ ⊤ := by
+      exact (ENNReal.add_ne_top.2 ⟨hS_ne_top, by simp⟩)
+    have hSlt : S < S + 1 := by
+      have hto :
+          ENNReal.toReal S < ENNReal.toReal (S + 1) := by
+        have htoReal_add :
+            ENNReal.toReal (S + 1) = ENNReal.toReal S + 1 := by
+          simpa using (ENNReal.toReal_add hS_ne_top (by simp))
+        rw [htoReal_add]
+        linarith
+      exact (ENNReal.toReal_lt_toReal hS_ne_top hS1_ne_top).1 hto
+    have hlt : Filter.limsup u Filter.atTop < S + 1 := by
+      simpa [hlimsup_u] using hSlt
+    have hle : ∀ᶠ n in Filter.atTop, u n ≤ S + 1 := by
+      have hlt_ev := Filter.eventually_lt_of_limsup_lt hlt hbounded_u
+      exact hlt_ev.mono (fun _ hn => le_of_lt hn)
+    refine ⟨ENNReal.toReal (S + 1), ?_⟩
+    refine hle.mono ?_
+    intro n hn
+    have hne_top : u n ≠ ⊤ := by simp [u]
+    have hle_real : (u n).toReal ≤ (S + 1).toReal :=
+      (ENNReal.toReal_le_toReal hne_top hS1_ne_top).2 hn
+    have hnonneg_abs :
+        0 ≤ (|a n * (x - x0) ^ n|) ^ (1 / (n + 1 : ℝ)) :=
+      Real.rpow_nonneg (abs_nonneg _) _
+    have hle_real' :
+        (|a n * (x - x0) ^ n|) ^ (1 / (n + 1 : ℝ)) ≤ (S + 1).toReal := by
+      have hle_real' := hle_real
+      dsimp [u] at hle_real'
+      rw [ENNReal.toReal_ofReal hnonneg_abs] at hle_real'
+      exact hle_real'
+    simpa [seq, Real.norm_eq_abs] using hle_real'
+  refine ⟨?_, ?_, ?_⟩
+  · intro hRtop x hx
+    have hxpos : 0 < |x - x0| := abs_pos.mpr (sub_ne_zero.mpr hx)
+    have hxne : ENNReal.ofReal (|x - x0|) ≠ 0 :=
+      (ENNReal.ofReal_eq_zero).not.mpr (not_le_of_gt hxpos)
+    let u : ℕ → ENNReal := fun n =>
+      ENNReal.ofReal (Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)))
+    have hlimsup_u :
+        Filter.limsup u Filter.atTop = ⊤ := by
+      have hlimsup' :
+          Filter.limsup u Filter.atTop =
+            ENNReal.ofReal (|x - x0|) *
+              Filter.limsup (fun n : ℕ =>
+                ENNReal.ofReal (Real.rpow (|a n|) (1 / (n + 1 : ℝ)))) Filter.atTop := by
+        simpa [u, Real.norm_eq_abs, div_eq_mul_inv, Nat.cast_add, -Real.rpow_eq_pow] using
+          (limsup_scaled_power_series (a := a) (x := x) (x0 := x0))
+      have hlimsup'' :
+          Filter.limsup u Filter.atTop = ENNReal.ofReal (|x - x0|) * R := by
+        simpa [hRinv, -Real.rpow_eq_pow] using hlimsup'
+      simpa [hRtop, ENNReal.mul_top hxne] using hlimsup''
+    have hfreq :
+        ∃ᶠ n in Filter.atTop,
+          1 < Real.rpow (‖a n * (x - x0) ^ n‖) (1 / (n + 1 : ℝ)) := by
+      have hlt : (ENNReal.ofReal (1 : ℝ)) < Filter.limsup u Filter.atTop := by
+        simp [hlimsup_u]
+      have hfreq' :
+          ∃ᶠ n in Filter.atTop, ENNReal.ofReal (1 : ℝ) < u n :=
+        Filter.frequently_lt_of_lt_limsup (u := u) (f := Filter.atTop)
+          (hu := Filter.isCoboundedUnder_le_of_le Filter.atTop
+            (f := u) (x := 0) (by intro n; exact bot_le)) hlt
+      refine hfreq'.mono ?_
+      intro n hn
+      exact (ENNReal.ofReal_lt_ofReal_iff').1 hn |>.1
+    have hfreq_norm :
+        ∃ᶠ n in Filter.atTop, (1 : ℝ) < ‖a n * (x - x0) ^ n‖ := by
+      refine hfreq.mono ?_
+      intro n hn
+      have hpow :
+          (1 : ℝ) ^ (n + 1) < ‖a n * (x - x0) ^ n‖ := by
+        have h' :
+            Real.rpow (‖a n * (x - x0) ^ n‖) (1 / ((n + 1 : ℕ) : ℝ)) > 1 := by
+          simpa using hn
+        have hn_pos : (0 : ℝ) < ((n + 1 : ℕ) : ℝ) := by positivity
+        simpa only [Real.rpow_natCast] using
+          (Real.lt_rpow_inv_iff_of_pos (by norm_num : (0 : ℝ) ≤ 1)
+            (norm_nonneg _) hn_pos).mp (by simpa only [one_div] using h')
+      simpa using hpow
+    intro hsum
+    have hlim :
+        Filter.Tendsto (fun n : ℕ => a n * (x - x0) ^ n) Filter.atTop (𝓝 0) :=
+      hsum.tendsto_atTop_zero
+    have hsmall :
+        ∀ᶠ n in Filter.atTop, ‖a n * (x - x0) ^ n‖ < 1 := by
+      have hsmall' :
+          ∀ᶠ n in Filter.atTop, |a n * (x - x0) ^ n| < 1 :=
+        by
+          simpa using hlim.abs.eventually_lt_const (by norm_num : |(0 : ℝ)| < 1)
+      simpa [Real.norm_eq_abs] using hsmall'
+    have hcontr : ∃ᶠ n : ℕ in Filter.atTop, False := by
+      refine (hfreq_norm.and_eventually hsmall).mono ?_
+      intro n hn
+      exact (not_lt_of_ge (le_of_lt hn.1)) hn.2
+    exact (Filter.frequently_false Filter.atTop) hcontr
+  · intro hRzero x
+    have hlimsup_real :
+        Filter.limsup (fun n : ℕ =>
+          Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) Filter.atTop = 0 := by
+      have hlim :=
+        limsup_scaled_real (a := a) (x := x) (x0 := x0) (R := R) hR (by
+          simp [hRzero])
+      simpa [seq, Real.norm_eq_abs, hRzero] using hlim
+    have hbounded' : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+        (fun n : ℕ => Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) :=
+      hbounded x (by simp [hRzero])
+    have hsum :
+        Summable (fun n : ℕ => ‖seq x (n + 1)‖) := by
+      refine root_test_abs_converges (x := seq x) (L := 0) ?_ ?_ hbounded'
+      · simpa using hlimsup_real
+      · norm_num
+    simpa [seq] using hsum
+  · intro hRpos hRtop
+    let ρ : ℝ := (ENNReal.toReal R)⁻¹
+    refine ⟨?_, ?_⟩
+    · intro x hx
+      have hlimsup_real :
+          Filter.limsup (fun n : ℕ =>
+            Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) Filter.atTop =
+            ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) := by
+        have hlim :=
+          limsup_scaled_real (a := a) (x := x) (x0 := x0) (R := R) hR hRtop
+        simpa [seq, Real.norm_eq_abs] using hlim
+      have hbounded' : Filter.IsBoundedUnder (· ≤ ·) Filter.atTop
+          (fun n : ℕ => Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) :=
+        hbounded x hRtop
+      have hlt :
+          ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) < 1 := by
+        have hx' : |x - x0| < (ENNReal.toReal R)⁻¹ := by
+          simpa [ρ] using hx
+        exact abs_mul_toReal_lt_one (R := R) (x := x) (x0 := x0) hRpos hRtop hx'
+      have hsum :
+          Summable (fun n : ℕ => ‖seq x (n + 1)‖) := by
+        refine root_test_abs_converges (x := seq x)
+          (L := ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R)) ?_ hlt hbounded'
+        simpa using hlimsup_real
+      simpa [seq] using hsum
+    · intro x hx
+      have hlimsup_real :
+          Filter.limsup (fun n : ℕ =>
+            Real.rpow (|seq x (n + 1)|) (1 / (n + 1 : ℝ))) Filter.atTop =
+            ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) := by
+        have hlim :=
+          limsup_scaled_real (a := a) (x := x) (x0 := x0) (R := R) hR hRtop
+        simpa [seq, Real.norm_eq_abs] using hlim
+      have hgt :
+          (1 : ℝ) < ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R) := by
+        have hx' : (ENNReal.toReal R)⁻¹ < |x - x0| := by
+          simpa [ρ] using hx
+        exact abs_mul_toReal_gt_one (R := R) (x := x) (x0 := x0) hRpos hRtop hx'
+      have hnot :
+          ¬ Summable (fun n : ℕ => seq x (n + 1)) := by
+        refine root_test_diverges (x := seq x)
+          (L := ENNReal.toReal (ENNReal.ofReal (|x - x0|) * R)) ?_ hgt
+        simpa using hlimsup_real
+      simpa [seq] using hnot
+
+/-- A real power series summable at some point either converges absolutely everywhere
+or has a nonnegative radius with absolute convergence strictly inside and nonsummability
+strictly outside. -/
+theorem power_series_real_radius {a : ℕ → ℝ} {x0 : ℝ}
+    (hconv : ∃ x : ℝ, Summable fun n : ℕ => a n * (x - x0) ^ n) :
+    (∀ x : ℝ, Summable fun n : ℕ => ‖a n * (x - x0) ^ n‖) ∨
+      ∃ ρ : ℝ,
+        0 ≤ ρ ∧
+          (∀ x : ℝ, |x - x0| < ρ →
+            Summable fun n : ℕ => ‖a n * (x - x0) ^ n‖) ∧
+          (∀ x : ℝ, ρ < |x - x0| →
+            ¬ Summable fun n : ℕ => a n * (x - x0) ^ n) := by
+  classical
+  have _ := hconv
+  let R : ENNReal :=
+    Filter.limsup (fun n : ℕ =>
+      ENNReal.ofReal (Real.rpow (‖a n‖) (1 / (n + 1 : ℝ)))) Filter.atTop
+  have hR :
+      Filter.limsup (fun n : ℕ =>
+        ENNReal.ofReal (Real.rpow (‖a n‖) (1 / (n + 1 : ℝ)))) Filter.atTop = R := rfl
+  rcases power_series_radius_by_limsup (a := a) (x0 := x0) (R := R) hR with
+    ⟨h_top, h_zero, h_pos⟩
+  by_cases hRtop : R = ⊤
+  · right
+    refine ⟨0, le_of_eq rfl, ?_, ?_⟩
+    · intro x hx
+      have : False := (not_lt.mpr (abs_nonneg _)) hx
+      exact this.elim
+    · intro x hx
+      have hx_ne' : |x - x0| ≠ 0 := ne_of_gt hx
+      have hx_ne : x ≠ x0 := by
+        intro hx_eq
+        apply hx_ne'
+        simp [hx_eq]
+      exact h_top hRtop x hx_ne
+  · by_cases hRzero : R = 0
+    · left
+      intro x
+      exact h_zero hRzero x
+    · right
+      have h := h_pos hRzero hRtop
+      rcases h with ⟨hconv', hdiv⟩
+      set ρ : ℝ := (ENNReal.toReal R)⁻¹
+      have hρ_nonneg : 0 ≤ ρ := by
+        have hnonneg : 0 ≤ ENNReal.toReal R := ENNReal.toReal_nonneg
+        exact inv_nonneg.mpr hnonneg
+      refine ⟨ρ, hρ_nonneg, ?_, ?_⟩
+      · intro x hx
+        have hx' : |x - x0| < ρ := hx
+        have hres := hconv' x
+        have hsum := hres (by simpa [ρ] using hx')
+        simpa [ρ] using hsum
+      · intro x hx
+        have hres := hdiv x
+        have hsum := hres (by simpa [ρ] using hx)
+        simpa [ρ] using hsum
+
+/-- Real power series summable throughout a common positive-radius interval satisfy
+termwise addition, scalar reassociation, and the Cauchy-product identity inside that interval. -/
+theorem power_series_algebra
+    {a b : ℕ → ℝ} {x x0 ρ α : ℝ}
+    (hρ : 0 < ρ)
+    (ha : ∀ x : ℝ, |x - x0| < ρ → Summable fun n : ℕ => a n * (x - x0) ^ n)
+    (hb : ∀ x : ℝ, |x - x0| < ρ → Summable fun n : ℕ => b n * (x - x0) ^ n)
+    (hx : |x - x0| < ρ) :
+    (tsum (fun n : ℕ => a n * (x - x0) ^ n) +
+        tsum (fun n : ℕ => b n * (x - x0) ^ n) =
+      tsum (fun n : ℕ => (a n + b n) * (x - x0) ^ n)) ∧
+    (tsum (fun n : ℕ => α * a n * (x - x0) ^ n) =
+      tsum (fun n : ℕ => α * (a n * (x - x0) ^ n))) ∧
+    (let c : ℕ → ℝ := fun n =>
+        (Finset.range (n + 1)).sum fun i => a i * b (n - i);
+      tsum (fun n : ℕ => a n * (x - x0) ^ n) *
+          tsum (fun n : ℕ => b n * (x - x0) ^ n) =
+        tsum (fun n : ℕ => c n * (x - x0) ^ n)) := by
+  classical
+  have ha_sum : Summable (fun n : ℕ => a n * (x - x0) ^ n) := ha x hx
+  have hb_sum : Summable (fun n : ℕ => b n * (x - x0) ^ n) := hb x hx
+  have ha_abs :
+      Summable (fun n : ℕ => ‖a n * (x - x0) ^ n‖) := by
+    have hconv : ∃ y : ℝ, Summable fun n : ℕ => a n * (y - x0) ^ n := by
+      refine ⟨x0, ?_⟩
+      have hx0 : |x0 - x0| < ρ := by simpa using hρ
+      simpa using ha x0 hx0
+    rcases power_series_real_radius (a := a) (x0 := x0) hconv with
+      h_abs | ⟨ρa, hρa_nonneg, hconv_abs, hdiv⟩
+    · exact h_abs x
+    · have hρ_le : ρ ≤ ρa := by
+        by_contra hρ_lt
+        have hρ_lt' : ρa < ρ := lt_of_not_ge hρ_lt
+        obtain ⟨r, hr1, hr2⟩ := exists_between hρ_lt'
+        have hrpos : 0 < r := lt_of_le_of_lt hρa_nonneg hr1
+        let y : ℝ := x0 + r
+        have hy : |y - x0| = r := by
+          simp [y, abs_of_nonneg (le_of_lt hrpos)]
+        have hsum_y : Summable (fun n : ℕ => a n * (y - x0) ^ n) := by
+          have hy_lt : |y - x0| < ρ := by simpa [hy] using hr2
+          simpa using ha y hy_lt
+        have hnot_y : ¬ Summable (fun n : ℕ => a n * (y - x0) ^ n) := by
+          have hy_gt : ρa < |y - x0| := by simpa [hy] using hr1
+          exact hdiv y hy_gt
+        exact hnot_y hsum_y
+      have hx' : |x - x0| < ρa := lt_of_lt_of_le hx hρ_le
+      exact hconv_abs x hx'
+  have hb_abs :
+      Summable (fun n : ℕ => ‖b n * (x - x0) ^ n‖) := by
+    have hconv : ∃ y : ℝ, Summable fun n : ℕ => b n * (y - x0) ^ n := by
+      refine ⟨x0, ?_⟩
+      have hx0 : |x0 - x0| < ρ := by simpa using hρ
+      simpa using hb x0 hx0
+    rcases power_series_real_radius (a := b) (x0 := x0) hconv with
+      h_abs | ⟨ρb, hρb_nonneg, hconv_abs, hdiv⟩
+    · exact h_abs x
+    · have hρ_le : ρ ≤ ρb := by
+        by_contra hρ_lt
+        have hρ_lt' : ρb < ρ := lt_of_not_ge hρ_lt
+        obtain ⟨r, hr1, hr2⟩ := exists_between hρ_lt'
+        have hrpos : 0 < r := lt_of_le_of_lt hρb_nonneg hr1
+        let y : ℝ := x0 + r
+        have hy : |y - x0| = r := by
+          simp [y, abs_of_nonneg (le_of_lt hrpos)]
+        have hsum_y : Summable (fun n : ℕ => b n * (y - x0) ^ n) := by
+          have hy_lt : |y - x0| < ρ := by simpa [hy] using hr2
+          simpa using hb y hy_lt
+        have hnot_y : ¬ Summable (fun n : ℕ => b n * (y - x0) ^ n) := by
+          have hy_gt : ρb < |y - x0| := by simpa [hy] using hr1
+          exact hdiv y hy_gt
+        exact hnot_y hsum_y
+      have hx' : |x - x0| < ρb := lt_of_lt_of_le hx hρ_le
+      exact hconv_abs x hx'
+  refine ⟨?_, ?_, ?_⟩
+  · simpa [add_mul] using (ha_sum.tsum_add hb_sum).symm
+  · simp [mul_assoc]
+  · let f : ℕ → ℝ := fun n => a n * (x - x0) ^ n
+    let g : ℕ → ℝ := fun n => b n * (x - x0) ^ n
+    let c : ℕ → ℝ := fun n =>
+      (Finset.range (n + 1)).sum fun i => a i * b (n - i)
+    have hconv :=
+      hasSum_sum_range_mul_of_summable_norm (f := f) (g := g) ha_abs hb_abs
+    have hterm :
+        ∀ n,
+          (Finset.range (n + 1)).sum (fun i => f i * g (n - i)) =
+            c n * (x - x0) ^ n := by
+      intro n
+      classical
+      have hsum :
+          (Finset.range (n + 1)).sum (fun i => f i * g (n - i)) =
+            (Finset.range (n + 1)).sum
+              (fun i => (x - x0) ^ n * (a i * b (n - i))) := by
+        refine Finset.sum_congr rfl ?_
+        intro i hi
+        have hle : i ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hi)
+        have hpow :
+            (x - x0) ^ i * (x - x0) ^ (n - i) = (x - x0) ^ n := by
+          calc
+            (x - x0) ^ i * (x - x0) ^ (n - i) =
+                (x - x0) ^ (i + (n - i)) := by
+                  simp [pow_add]
+            _ = (x - x0) ^ n := by
+                  simp [Nat.add_sub_cancel' hle]
+        calc
+          f i * g (n - i)
+              = (a i * b (n - i)) * ((x - x0) ^ i * (x - x0) ^ (n - i)) := by
+                simp [f, g, mul_left_comm, mul_assoc]
+          _ = (a i * b (n - i)) * (x - x0) ^ n := by
+                simp [hpow]
+          _ = (x - x0) ^ n * (a i * b (n - i)) := by
+                simp [mul_comm, mul_assoc]
+      calc
+        (Finset.range (n + 1)).sum (fun i => f i * g (n - i))
+            = (Finset.range (n + 1)).sum
+                (fun i => (x - x0) ^ n * (a i * b (n - i))) := hsum
+        _ = (x - x0) ^ n * (Finset.range (n + 1)).sum (fun i => a i * b (n - i)) := by
+              simp [Finset.mul_sum]
+        _ = (x - x0) ^ n * c n := by
+              simp [c]
+        _ = c n * (x - x0) ^ n := by
+              simp [mul_comm]
+    have htsum :
+        tsum (fun n : ℕ => c n * (x - x0) ^ n) =
+          tsum f * tsum g := by
+      simpa [f, g, c, hterm] using hconv.tsum_eq
+    simpa [f, g, c] using htsum.symm
+
+end Real

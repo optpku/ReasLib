@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section02_part1
+import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section03
+import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap03.section03
+import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap05.section01
+import ReasLib.Analysis.OneVariable.Darboux
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -19,13 +23,15 @@ open scoped Pointwise
 section Chap05
 section Section02
 
-/-  A three-point partition of `[a, c]` with an interior point `b`. -/
+                                                                      
 
 lemma recovered_0 {a b c : ℝ} (hab : a < b) (hbc : b < c) :
     ∃ P : IntervalPartition a c, b ∈ Set.range P.points := by
   first
   | exact _root_.intervalPartition_three_points
+  | exact _root_.intervalPartition_three_points (a := a) (b := b) (c := c) (hab := hab) (hbc := hbc)
   | solve | apply _root_.intervalPartition_three_points <;> assumption
+  | solve | symm; apply _root_.intervalPartition_three_points <;> assumption
 
 #print axioms recovered_0
 
@@ -35,7 +41,9 @@ lemma recovered_1 {a b c : ℝ} (hab : a < b) (hbc : b < c)
       IntervalPartition.IsRefinement P Q ∧ b ∈ Set.range Q.points := by
   first
   | exact _root_.intervalPartition_refine_with_point
+  | exact _root_.intervalPartition_refine_with_point (a := a) (b := b) (c := c) (hab := hab) (hbc := hbc) (P := P)
   | solve | apply _root_.intervalPartition_refine_with_point <;> assumption
+  | solve | symm; apply _root_.intervalPartition_refine_with_point <;> assumption
 
 #print axioms recovered_1
 
@@ -43,7 +51,9 @@ lemma recovered_2 {a b δ : ℝ} (hab : a < b) (hδ : 0 < δ) :
     ∃ P : IntervalPartition a b, ∀ i : Fin P.n, P.delta i < δ := by
   first
   | exact _root_.intervalPartition_small_delta
+  | exact _root_.intervalPartition_small_delta (a := a) (b := b) (δ := δ) (hab := hab) (hδ := hδ)
   | solve | apply _root_.intervalPartition_small_delta <;> assumption
+  | solve | symm; apply _root_.intervalPartition_small_delta <;> assumption
 
 #print axioms recovered_2
 
@@ -60,7 +70,9 @@ lemma recovered_3 {a b c : ℝ} {f : ℝ → ℝ}
             upperDarbouxSum f P.1)) := by
   first
   | exact _root_.darbouxIntegral_restrict_to_partitions_with_point
+  | exact _root_.darbouxIntegral_restrict_to_partitions_with_point (a := a) (b := b) (c := c) (f := f) (hab := hab) (hbc := hbc) (hbound := hbound)
   | solve | apply _root_.darbouxIntegral_restrict_to_partitions_with_point <;> assumption
+  | solve | symm; apply _root_.darbouxIntegral_restrict_to_partitions_with_point <;> assumption
 
 #print axioms recovered_3
 
@@ -71,7 +83,9 @@ lemma recovered_4 {a b c : ℝ} {f : ℝ → ℝ}
       upperDarbouxSum f P = upperDarbouxSum f P1 + upperDarbouxSum f P2 := by
   first
   | exact _root_.intervalPartition_split_at_point
+  | exact _root_.intervalPartition_split_at_point (a := a) (b := b) (c := c) (f := f) (P := P) (hb := hb)
   | solve | apply _root_.intervalPartition_split_at_point <;> assumption
+  | solve | symm; apply _root_.intervalPartition_split_at_point <;> assumption
 
 #print axioms recovered_4
 
@@ -82,7 +96,9 @@ lemma recovered_5 {a b c : ℝ} {f : ℝ → ℝ}
       upperDarbouxSum f P = upperDarbouxSum f P1 + upperDarbouxSum f P2 := by
   first
   | exact _root_.intervalPartition_append
+  | exact _root_.intervalPartition_append (a := a) (b := b) (c := c) (f := f) (P1 := P1) (P2 := P2)
   | solve | apply _root_.intervalPartition_append <;> assumption
+  | solve | symm; apply _root_.intervalPartition_append <;> assumption
 
 #print axioms recovered_5
 end Section02

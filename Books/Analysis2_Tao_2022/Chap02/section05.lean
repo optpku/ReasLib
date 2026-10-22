@@ -1,18 +1,8 @@
 module
 
-public import Mathlib.Topology.Order
-public import Mathlib.Topology.Separation.Hausdorff
-
-
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.Constructions
-public import Mathlib.Topology.Order.Basic
-public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Order.LiminfLimsup
-public import Mathlib.Topology.Instances.EReal.Lemmas
 public import ReasLib.Topology.Cocountable
 public import ReasLib.Topology.Neighborhood
+public import ReasLib.Analysis.Order.LiminfLimsup
 
 @[expose] public section
 
@@ -123,52 +113,24 @@ synonym. -/
 cocountable topology on `X`. -/
 #check (cocountableTopology : ∀ (X : Type u), TopologicalSpace X)
 
-/-- Proposition 2.23: In a metric space, the open ball `Metric.ball x r` with `r > 0` is a
+/- Proposition 2.23: In a metric space, the open ball `Metric.ball x r` with `r > 0` is a
 neighborhood of `x`. -/
-public theorem metric_ball_isNeighborhood {X : Type u} [MetricSpace X] (x : X) {r : ℝ}
-    (hr : 0 < r) :
-    IsNeighborhood x (Metric.ball x r) := by
-  unfold IsNeighborhood
-  constructor
-  · simpa using (Metric.isOpen_ball : IsOpen (Metric.ball x r))
-  · simpa using (Metric.mem_ball_self (x := x) hr)
+#check (metric_ball_isNeighborhood : ∀ {X : Type u} [MetricSpace X] (x : X)
+  {r : ℝ}, 0 < r → IsNeighborhood x (Metric.ball x r))
 
-/-- Proposition 2.24: For a sequence of real numbers regarded as extended reals, the sequence
+/- Proposition 2.24: For a sequence of real numbers regarded as extended reals, the sequence
 tends to `⊤` if and only if its limit inferior equals `⊤`, and it tends to `⊥` if and only if
 its limit superior equals `⊥`. -/
-public theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot
-    (x : ℕ → ℝ) :
+#check (tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot : ∀ (x : ℕ → ℝ),
     (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊤ : EReal)) ↔
         Filter.liminf (fun n => (x n : EReal)) Filter.atTop = (⊤ : EReal)) ∧
       (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊥ : EReal)) ↔
-        Filter.limsup (fun n => (x n : EReal)) Filter.atTop = (⊥ : EReal)) := by
-  constructor
-  · constructor
-    · intro h
-      simpa using
-        (Filter.Tendsto.liminf_eq (f := Filter.atTop) (u := fun n => (x n : EReal))
-          (a := (⊤ : EReal)) h)
-    · intro h
-      refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
-      · simpa [h]
-      · exact le_top
-  · constructor
-    · intro h
-      simpa using
-        (Filter.Tendsto.limsup_eq (f := Filter.atTop) (u := fun n => (x n : EReal))
-          (a := (⊥ : EReal)) h)
-    · intro h
-      refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
-      · exact bot_le
-      · simpa [h]
+        Filter.limsup (fun n => (x n : EReal)) Filter.atTop = (⊥ : EReal)))
 
-/-- Proposition 2.25: Let `X` be a set and define `𝓕 := {∅, X}`. Then `(X, 𝓕)` is a topology on
+/- Proposition 2.25: Let `X` be a set and define `𝓕 := {∅, X}`. Then `(X, 𝓕)` is a topology on
 `X`, i.e. there is a topological structure whose open sets are exactly `∅` and `Set.univ`. -/
-public theorem exists_topology_only_empty_univ (X : Type u) :
-    ∃ T : TopologicalSpace X, ∀ U : Set X, @IsOpen X T U ↔ U = ∅ ∨ U = Set.univ := by
-  refine ⟨⊤, ?_⟩
-  intro U
-  simpa using (TopologicalSpace.isOpen_top_iff (U := U))
+#check (exists_topology_only_empty_univ : ∀ (X : Type u),
+  ∃ T : TopologicalSpace X, ∀ U : Set X, @IsOpen X T U ↔ U = ∅ ∨ U = Set.univ)
 
 /- Definition 2.26: [First countable topological space] A topological space `(X, F)` is first
 countable if for every `x in X` there exists a countable collection of neighborhoods

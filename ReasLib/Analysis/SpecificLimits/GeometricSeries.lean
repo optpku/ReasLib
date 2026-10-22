@@ -528,4 +528,162 @@ theorem scaledGeometricSeries_tsum_and_summable_abs
                 r x m hr hx
   · exact summable_abs_scaledGeometricSeries r x m hr hx
 
+open scoped Topology
+
+/-- For `|x| < 1`, the series with terms `(-1)^n * (n + 1) * x^(n + 1)` is summable
+with sum `x / (1 + 2*x + x^2)`; for `|x| > 1`, it is not summable. -/
+lemma x_over_square_power_series :
+    (∀ x : ℝ, |x| < 1 →
+      Summable (fun n : ℕ => (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) ∧
+        tsum (fun n : ℕ => (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) =
+          x / (1 + 2 * x + x ^ 2)) ∧
+    (∀ x : ℝ, 1 < |x| →
+      ¬ Summable (fun n : ℕ => (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1))) := by
+  constructor
+  · intro x hx
+    have hr : ‖x‖ < 1 := by simpa [Real.norm_eq_abs] using hx
+    -- the series with coefficients `(n + 1) (-x)^n` is summable
+    have hsum_geom : Summable (fun n : ℕ => (-x) ^ n) :=
+      summable_geometric_of_abs_lt_one (by simpa [abs_neg] using hx)
+    have hsum_n_mul : Summable (fun n : ℕ => (n : ℝ) * (-x) ^ n) :=
+      (hasSum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ)
+            (r := -x) (by simpa [Real.norm_eq_abs, abs_neg] using hr)).summable
+    have hsum_nplus :
+        Summable (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) := by
+      have hfun :
+          (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) =
+            fun n : ℕ => (n : ℝ) * (-x) ^ n + (-x) ^ n := by
+        funext n; ring
+      simpa [hfun] using hsum_n_mul.add hsum_geom
+    have htsum_nplus :
+        tsum (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) = 1 / (1 + x) ^ 2 := by
+      have htsum_add := hsum_n_mul.hasSum.add hsum_geom.hasSum
+      have hfun :
+          (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) =
+            fun n : ℕ => (n : ℝ) * (-x) ^ n + (-x) ^ n := by
+        funext n; ring
+      have htsum_add' :
+          tsum (fun n : ℕ => (n : ℝ) * (-x) ^ n + (-x) ^ n) =
+            tsum (fun n : ℕ => (n : ℝ) * (-x) ^ n) +
+              tsum (fun n : ℕ => (-x) ^ n) := htsum_add.tsum_eq
+      have htsum_n_mul :
+          tsum (fun n : ℕ => (n : ℝ) * (-x) ^ n) = (-x) / (1 + x) ^ 2 := by
+        have hden2 : (1 - (-x)) ^ 2 = (1 + x) ^ 2 := by ring
+        simpa [hden2] using
+          (tsum_coe_mul_geometric_of_norm_lt_one (𝕜 := ℝ)
+            (r := -x) (by simpa [Real.norm_eq_abs, abs_neg] using hr))
+      have htsum_geom :
+          tsum (fun n : ℕ => (-x) ^ n) = 1 / (1 + x) := by
+        have hden : (1 - (-x)) = 1 + x := by ring
+        simpa [hden] using
+          (tsum_geometric_of_abs_lt_one (r := -x) (by simpa [abs_neg] using hx))
+      calc
+        tsum (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) =
+            tsum (fun n : ℕ => (n : ℝ) * (-x) ^ n + (-x) ^ n) := by
+              simp [hfun]
+        _ = tsum (fun n : ℕ => (n : ℝ) * (-x) ^ n) +
+              tsum (fun n : ℕ => (-x) ^ n) := htsum_add'
+        _ = (-x) / (1 + x) ^ 2 + 1 / (1 + x) := by
+              simp [htsum_n_mul, htsum_geom]
+        _ = 1 / (1 + x) ^ 2 := by
+              have hx1 : (1 + x) ≠ 0 := by
+                have hxlt : -1 < x := (abs_lt.mp hx).1
+                linarith
+              have hfrac : 1 / (1 + x) = (1 + x) / (1 + x) ^ 2 := by
+                field_simp [hx1]
+              calc
+                (-x) / (1 + x) ^ 2 + 1 / (1 + x)
+                    = (-x) / (1 + x) ^ 2 + (1 + x) / (1 + x) ^ 2 := by
+                        simp [hfrac]
+                _ = ((-x) + (1 + x)) / (1 + x) ^ 2 := by ring
+                _ = 1 / (1 + x) ^ 2 := by ring
+    have hsum_target :
+        Summable (fun n : ℕ =>
+          (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) := by
+      -- rewrite the terms as `x * ((n+1) * (-x)^n)`
+      have hfun :
+          (fun n : ℕ => (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) =
+            fun n : ℕ => x * ((n + 1 : ℝ) * (-x) ^ n) := by
+        funext n
+        calc
+          (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)
+              = (-1 : ℝ) ^ n * (n + 1 : ℝ) * (x ^ n * x) := by simp [pow_succ]
+          _ = x * ((n + 1 : ℝ) * ((-1 : ℝ) ^ n * x ^ n)) := by ring
+          _ = x * ((n + 1 : ℝ) * (-x) ^ n) := by
+                have h := (mul_pow (-1 : ℝ) x n)
+                simpa [mul_comm, mul_left_comm, mul_assoc] using
+                  congrArg (fun t => x * ((n + 1 : ℝ) * t)) h.symm
+      have h := hsum_nplus.mul_left x
+      simpa [hfun] using h
+    have htsum_target :
+        tsum (fun n : ℕ =>
+          (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) =
+          x / (1 + 2 * x + x ^ 2) := by
+      have hfun :
+          (fun n : ℕ => (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)) =
+            fun n : ℕ => x * ((n + 1 : ℝ) * (-x) ^ n) := by
+        funext n
+        calc
+          (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)
+              = (-1 : ℝ) ^ n * (n + 1 : ℝ) * (x ^ n * x) := by simp [pow_succ]
+          _ = x * ((n + 1 : ℝ) * ((-1 : ℝ) ^ n * x ^ n)) := by ring
+          _ = x * ((n + 1 : ℝ) * (-x) ^ n) := by
+                have h := (mul_pow (-1 : ℝ) x n)
+                simpa [mul_comm, mul_left_comm, mul_assoc] using
+                  congrArg (fun t => x * ((n + 1 : ℝ) * t)) h.symm
+      have htsum_mul :
+          tsum (fun n : ℕ => x * ((n + 1 : ℝ) * (-x) ^ n)) =
+            x * tsum (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) := by
+        simpa using
+          (tsum_mul_left (a := x) (f := fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)))
+      have hxpos : (1 + x) ^ 2 = 1 + 2 * x + x ^ 2 := by ring
+      calc
+        tsum (fun n : ℕ =>
+            (-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1))
+            = x * tsum (fun n : ℕ => ((n + 1 : ℝ) * (-x) ^ n)) := by
+                simpa [hfun] using htsum_mul
+        _ = x * (1 / (1 + x) ^ 2) := by simp [htsum_nplus]
+        _ = x / (1 + 2 * x + x ^ 2) := by
+              simp [hxpos, div_eq_mul_inv]
+    exact ⟨hsum_target, htsum_target⟩
+  · intro x hx hsum
+    -- terms do not tend to zero when `|x| > 1`
+    have hxge : (1 : ℝ) ≤ |x| := le_of_lt hx
+    have hxnonneg : 0 ≤ |x| := abs_nonneg x
+    have hpow_ge : ∀ m : ℕ, (1 : ℝ) ≤ |x| ^ m := by
+      intro m
+      induction m with
+      | zero => simp
+      | succ m hm =>
+          have hnonneg : 0 ≤ |x| ^ m := pow_nonneg hxnonneg _
+          have hmul : (1 : ℝ) ≤ |x| ^ m * |x| := by nlinarith
+          simpa [pow_succ] using hmul
+    have hpow_lb : ∀ n : ℕ, (1 : ℝ) ≤ |x| ^ (n + 1) := by
+      intro n
+      simpa using hpow_ge (n + 1)
+    have hbig :
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          (1 : ℝ) ≤ ‖(-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)‖ :=
+      Filter.Eventually.of_forall (fun n => by
+        have hnorm :
+            ‖(-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)‖ =
+              (n + 1 : ℝ) * |x| ^ (n + 1) := by
+          have hpos : 0 ≤ (n + 1 : ℝ) := by exact_mod_cast Nat.zero_le (n + 1)
+          simp [Real.norm_eq_abs, hpos]
+        have hpos : (1 : ℝ) ≤ (n + 1 : ℝ) := by
+          exact_mod_cast Nat.succ_le_succ (Nat.zero_le n)
+        have : (1 : ℝ) ≤ (n + 1 : ℝ) * |x| ^ (n + 1) := by nlinarith [hpow_lb n, hpos]
+        simpa [hnorm] using this)
+    have hlim := hsum.tendsto_atTop_zero
+    have hsmall :
+        ∀ᶠ (n : ℕ) in Filter.atTop,
+          ‖(-1 : ℝ) ^ n * (n + 1 : ℝ) * x ^ (n + 1)‖ < (1 : ℝ) := by
+      have hmem : {y : ℝ | ‖y‖ < 1} ∈ 𝓝 (0 : ℝ) := by
+        simpa [Metric.ball, Real.dist_eq, Real.norm_eq_abs] using
+          (Metric.ball_mem_nhds (0 : ℝ) (by norm_num : (0 : ℝ) < 1))
+      exact hlim.eventually hmem
+    have hcontr := hsmall.and hbig
+    rcases hcontr.exists with ⟨n, hnlt, hnge⟩
+    exact not_lt_of_ge hnge hnlt
+
 end ReasLib

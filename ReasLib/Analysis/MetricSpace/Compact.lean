@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
+public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Topology.Sequences
 
 @[expose] public section
@@ -25,5 +26,19 @@ theorem SeqCompactSpace.complete_and_bounded (X : Type*) [MetricSpace X]
 theorem IsSeqCompact.isClosed_and_isBounded {X : Type*} [MetricSpace X] {s : Set X}
     (hs : IsSeqCompact s) : IsClosed s ∧ Bornology.IsBounded s :=
   ⟨hs.isCompact.isClosed, hs.isCompact.isBounded⟩
+
+/-- A compact set in a Hausdorff pseudometric space is closed and bounded. -/
+theorem IsCompact.isClosed_and_isBounded {X : Type*} [PseudoMetricSpace X]
+    [T2Space X] {K : Set X} (hK : IsCompact K) :
+    IsClosed K ∧ Bornology.IsBounded K :=
+  ⟨hK.isClosed, hK.isBounded⟩
+
+/-- Every open cover of a sequentially compact set in a pseudometric space admits
+a positive radius such that each ball centered in the set lies in a cover member. -/
+theorem IsSeqCompact.lebesgue_number_lemma {X : Type*} [PseudoMetricSpace X]
+    {K : Set X} (hseq : IsSeqCompact K) {I : Type*} (U : I → Set X)
+    (hUopen : ∀ i, IsOpen (U i)) (hcover : K ⊆ ⋃ i, U i) :
+    ∃ δ > 0, ∀ x ∈ K, ∃ i : I, Metric.ball x δ ⊆ U i :=
+  lebesgue_number_lemma_of_metric hseq.isCompact hUopen hcover
 
 end

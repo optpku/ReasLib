@@ -30,7 +30,7 @@
     {
       "source_name": "helperForTheorem_2_8_isDisconnectedMetricSpace_iff_not_isPreconnected_univ",
       "certificate": "recovered_4",
-      "public_reference": "_root_.isDisconnectedMetricSpace_iff_not_isPreconnected_univ",
+      "public_reference": "_root_.exists_open_separation_iff_not_isPreconnected_univ",
       "method": "original_type_proof"
     },
     {
@@ -48,7 +48,7 @@
     {
       "source_name": "helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty",
       "certificate": "recovered_7",
-      "public_reference": "_root_.isPreconnected_iff_ordConnected",
+      "public_reference": "_root_.helperForTheorem_2_8_isConnected_iff_ordConnected_of_nonempty",
       "method": "original_type_proof"
     },
     {
@@ -102,7 +102,7 @@
     {
       "source_name": "helperForTheorem_2_11_isOpen_singleton_subtype",
       "certificate": "recovered_16",
-      "public_reference": "_root_.DiscreteTopology.of_forall_le_dist",
+      "public_reference": "_root_.helperForTheorem_2_11_isOpen_singleton_subtype",
       "method": "original_type_proof"
     },
     {
@@ -185,6 +185,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "e940583a4de21c44e8d758885c9a0ce8e7bb360c4e03c2bac464f7059a6377ec",
+  "certificate_sha256": "0c82d3ddb15b9f17e18146e0e0f25f319025693c1840f552db210545e9b21693",
   "source_target_sha256": "566db17b529f026ad3e261a9379e2e8da9c772741f411ea7248769d0b4e33db0"
 }

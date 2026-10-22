@@ -9,14 +9,6 @@ open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_e6cd7be265caf2b2e88e7534
 
-open Lean Elab Term in
-elab "recoveryPrivate% " key:str : term => do
-  let env ← getEnv
-  let requested := key.getString
-  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
-    | throwError "Private proof was not found"
-  Lean.Meta.mkConstWithFreshMVarLevels name
-
 
 
 section Chap04
@@ -103,11 +95,7 @@ alias «realEulerNumber_eq_tsum» := recovered_5
 
 lemma recovered_6 (x : ℝ) :
     Real.exp x = (Real.exp 1) ^ x := by
-  first
-  | exact _root_.Real.exp_one_rpow
-  | exact _root_.Real.exp_one_rpow (x := x)
-  | solve | apply _root_.Real.exp_one_rpow <;> assumption
-  | solve | symm; apply _root_.Real.exp_one_rpow <;> assumption
+  simpa using (Real.exp_one_rpow x).symm
 
 #print axioms recovered_6
 alias «helperForProposition_4_5_1_exp_eq_expOne_rpow» := recovered_6
@@ -204,11 +192,7 @@ alias «helperForTheorem_4_5_7_deriv_log_of_pos» := recovered_15
 lemma recovered_16
     (a b : ℝ) (ha : 0 < a) (hab : a < b) :
     0 < b := by
-  first
-  | exact _root_.lt_trans
-  | exact _root_.lt_trans (a := a) (b := b) (ha := ha) (hab := hab)
-  | solve | apply _root_.lt_trans <;> assumption
-  | solve | symm; apply _root_.lt_trans <;> assumption
+  exact lt_trans ha hab
 
 #print axioms recovered_16
 alias «helperForTheorem_4_5_7_rightEndpoint_pos» := recovered_16
@@ -259,10 +243,7 @@ theorem recovered_20 :
 alias «logarithm_properties_part_b» := recovered_20
 
 lemma recovered_21 : Real.log 1 = 0 := by
-  first
-  | exact _root_.Real.log_one
-  | solve | apply _root_.Real.log_one <;> assumption
-  | solve | symm; apply _root_.Real.log_one <;> assumption
+  simpa using (Real.log_one : Real.log 1 = 0)
 
 #print axioms recovered_21
 alias «helperForTheorem_4_5_9_log_one» := recovered_21
@@ -307,11 +288,7 @@ alias «helperForTheorem_4_5_10_rpow_def_of_pos» := recovered_25
 
 lemma recovered_26 {x y : ℝ} (hx : 0 < x) :
     Real.log (x ^ y) = y * Real.log x := by
-  first
-  | exact _root_.Real.log_rpow
-  | exact _root_.Real.log_rpow (x := x) (y := y) (hx := hx)
-  | solve | apply _root_.Real.log_rpow <;> assumption
-  | solve | symm; apply _root_.Real.log_rpow <;> assumption
+  simpa using (Real.log_rpow hx y)
 
 #print axioms recovered_26
 alias «helperForTheorem_4_5_10_log_rpow_of_pos» := recovered_26
@@ -347,11 +324,20 @@ alias «helperForTheorem_4_5_11_log_one_sub_eq_neg_tsum_of_mem_Ioo_neg_one_one»
 lemma recovered_29 (x : ℝ) (n : ℕ) :
     ((-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) * (x - 1) ^ (n + 1) =
       -((1 - x) ^ (n + 1) / ((n + 1 : ℕ) : ℝ)) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.LogSeries.0.Real.logSeries_term_rewrite_center_one")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.LogSeries.0.Real.logSeries_term_rewrite_center_one") (x := x) (n := n)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.LogSeries.0.Real.logSeries_term_rewrite_center_one") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.LogSeries.0.Real.logSeries_term_rewrite_center_one") <;> assumption
+  let d : ℝ := ((n + 1 : ℕ) : ℝ)
+  let p : ℝ := (x - 1) ^ (n + 1)
+  have hbase : (1 - x) ^ (n + 1) = (-1 : ℝ) ^ (n + 1) * p := by
+    dsimp [p]
+    have hsub : 1 - x = (-1 : ℝ) * (x - 1) := by ring
+    rw [hsub, mul_pow]
+  calc
+    ((-1 : ℝ) ^ n / d) * p = (((-1 : ℝ) ^ n) * p) / d := by ring
+    _ = ((-((-1 : ℝ) ^ (n + 1))) * p) / d := by
+      congr 1
+      simp [pow_succ]
+    _ = -(((-1 : ℝ) ^ (n + 1) * p) / d) := by ring
+    _ = -((1 - x) ^ (n + 1) / d) := by rw [hbase]
+    _ = -((1 - x) ^ (n + 1) / ((n + 1 : ℕ) : ℝ)) := by rfl
 
 #print axioms recovered_29
 alias «helperForTheorem_4_5_11_term_rewrite_center_one» := recovered_29
@@ -412,11 +398,12 @@ alias «logarithm_properties_part_e» := recovered_32
 lemma recovered_33
     (n : ℕ) :
     |(-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)| = (1 : ℝ) / ((n + 1 : ℕ) : ℝ) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.abs_alternating_harmonic_term")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.abs_alternating_harmonic_term") (n := n)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.abs_alternating_harmonic_term") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.abs_alternating_harmonic_term") <;> assumption
+  have hdenNonneg : (0 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by positivity
+  calc
+    |(-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)|
+        = |(-1 : ℝ) ^ n| / |((n + 1 : ℕ) : ℝ)| := by rw [abs_div]
+    _ = (1 : ℝ) / |((n + 1 : ℕ) : ℝ)| := by simp
+    _ = (1 : ℝ) / ((n + 1 : ℕ) : ℝ) := by rw [abs_of_nonneg hdenNonneg]
 
 #print axioms recovered_33
 alias «helperForProposition_4_5_2_abs_alternating_harmonic_term» := recovered_33
@@ -600,10 +587,21 @@ lemma recovered_48 :
     ∃ l : ℝ, Filter.Tendsto
       (fun n : ℕ => ∑ i ∈ Finset.range n, (-1 : ℝ) ^ i / ((i + 1 : ℕ) : ℝ))
       Filter.atTop (nhds l) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.alternating_harmonic_partial_sums_tendsto_some_limit")
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.alternating_harmonic_partial_sums_tendsto_some_limit") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.alternating_harmonic_partial_sums_tendsto_some_limit") <;> assumption
+  have hAntitone : Antitone (fun n : ℕ => (1 : ℝ) / ((n + 1 : ℕ) : ℝ)) := by
+    intro m n hmn
+    simpa [Nat.cast_add, Nat.cast_one, add_assoc, add_comm, add_left_comm] using
+      (Nat.one_div_le_one_div (α := ℝ) hmn)
+  have hZero : Filter.Tendsto
+      (fun n : ℕ => (1 : ℝ) / ((n + 1 : ℕ) : ℝ))
+      Filter.atTop (nhds (0 : ℝ)) := by
+    simpa [Nat.cast_add, Nat.cast_one, add_assoc, add_comm, add_left_comm] using
+      (tendsto_one_div_add_atTop_nhds_zero_nat :
+        Filter.Tendsto (fun n : ℕ => (1 : ℝ) / ((n : ℝ) + 1))
+          Filter.atTop (nhds (0 : ℝ)))
+  obtain ⟨l, hl⟩ := Antitone.tendsto_alternating_series_of_tendsto_zero hAntitone hZero
+  refine ⟨l, ?_⟩
+  convert hl using 1 with n
+  simp [div_eq_mul_inv]
 
 #print axioms recovered_48
 alias «helperForProposition_4_5_2_partial_sums_tendsto_some_limit» := recovered_48

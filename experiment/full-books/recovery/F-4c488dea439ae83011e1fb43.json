@@ -36,49 +36,49 @@
     {
       "source_name": "polynomial_two_vars_continuous",
       "certificate": "recovered_5",
-      "public_reference": "_root_.polynomial_two_vars_continuous",
+      "public_reference": "_root_.MvPolynomial.continuous_eval",
       "method": "original_type_proof"
     },
     {
       "source_name": "polynomial_finite_vars_continuous",
       "certificate": "recovered_6",
-      "public_reference": "_root_.polynomial_finite_vars_continuous",
+      "public_reference": "_root_.MvPolynomial.continuous_eval",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousAt_complex_iff_real_im",
       "certificate": "recovered_7",
-      "public_reference": "_root_.continuousAt_complex_iff_real_im",
+      "public_reference": "_root_.Complex.continuousAt_iff_re_im",
       "method": "original_type_proof"
     },
     {
       "source_name": "compact_image_of_continuous",
       "certificate": "recovered_8",
-      "public_reference": "_root_.compact_image_of_continuous",
+      "public_reference": "_root_.IsCompact.image",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_on_compact_real_extrema",
       "certificate": "recovered_9",
-      "public_reference": "_root_.continuous_on_compact_real_extrema",
+      "public_reference": "_root_.Continuous.exists_min_max",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousAt_iff_preimage_open_nhds",
       "certificate": "recovered_10",
-      "public_reference": "_root_.continuousAt_iff_preimage_open_nhds",
+      "public_reference": "_root_.continuousAt_iff_exists_open_subset_preimage",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_iff_preimage_open",
       "certificate": "recovered_11",
-      "public_reference": "_root_.continuous_iff_preimage_open",
+      "public_reference": "_root_.continuous_def",
       "method": "original_type_proof"
     },
     {
       "source_name": "preimage_closed_of_continuous",
       "certificate": "recovered_12",
-      "public_reference": "_root_.preimage_closed_of_continuous",
+      "public_reference": "_root_.IsClosed.preimage",
       "method": "original_type_proof"
     },
     {
@@ -114,7 +114,7 @@
     {
       "source_name": "continuous_uniformContinuous_of_compact",
       "certificate": "recovered_18",
-      "public_reference": "_root_.continuous_uniformContinuous_of_compact",
+      "public_reference": "_root_.CompactSpace.uniformContinuous_of_continuous",
       "method": "original_type_proof"
     },
     {
@@ -126,19 +126,19 @@
     {
       "source_name": "lipschitz_uniformContinuous",
       "certificate": "recovered_20",
-      "public_reference": "_root_.lipschitz_uniformContinuous",
+      "public_reference": "_root_.LipschitzWith.uniformContinuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "sqrt_uniformContinuous_on_Icc",
       "certificate": "recovered_21",
-      "public_reference": "_root_.sqrt_uniformContinuous_on_Icc",
+      "public_reference": "_root_.Real.uniformContinuous_sqrt_Icc",
       "method": "original_type_proof"
     },
     {
       "source_name": "sqrt_not_Lipschitz_on_Icc",
       "certificate": "recovered_22",
-      "public_reference": "_root_.sqrt_not_Lipschitz_on_Icc",
+      "public_reference": "_root_.Real.not_lipschitzWith_sqrt_Icc",
       "method": "original_type_proof"
     },
     {
@@ -183,7 +183,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5081ccdd9a688548a851da073882aafdbbc01711f85c786158041f8507eef4be",
-  "source_target_sha256": "ceccc76ab335be7a869348f5e02fc9f6b4fd931d4748f06e5eb5e6613694c85c"
+  "certificate_sha256": "6e838b732c610017040ea1e9391f8e7e9808e907c536c6243584b5c8ec0feff8",
+  "source_target_sha256": "c2b77c05fffd2f1b6631d6bf2186f5d9cd3723e45b40560bbb3170814ec6838d"
 }

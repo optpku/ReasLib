@@ -1,6 +1,8 @@
 module
 
 public import Mathlib.Order.LiminfLimsup
+public import Mathlib.Topology.Order.LiminfLimsup
+public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Order.Filter.AtTopBot.Basic
 public import Mathlib.Data.Real.Archimedean
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -289,3 +291,31 @@ public theorem iterated_limsup_liminf_eq_of_continuousAt
         exact h2.trans hsections.2
       exact hL1_eq.trans hL2_eq.symm
 
+/-- A real sequence viewed in the extended real line tends to the top element if and only if
+its limit inferior is the top element, and tends to the bottom element if and only if its limit
+superior is the bottom element. -/
+public theorem tendsto_ereal_top_iff_liminf_eq_top_and_tendsto_ereal_bot_iff_limsup_eq_bot
+    (x : ℕ → ℝ) :
+    (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊤ : EReal)) ↔
+        Filter.liminf (fun n => (x n : EReal)) Filter.atTop = (⊤ : EReal)) ∧
+      (Filter.Tendsto (fun n => (x n : EReal)) Filter.atTop (nhds (⊥ : EReal)) ↔
+        Filter.limsup (fun n => (x n : EReal)) Filter.atTop = (⊥ : EReal)) := by
+  constructor
+  · constructor
+    · intro h
+      simpa using
+        (Filter.Tendsto.liminf_eq (f := Filter.atTop) (u := fun n => (x n : EReal))
+          (a := (⊤ : EReal)) h)
+    · intro h
+      refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
+      · simpa [h]
+      · exact le_top
+  · constructor
+    · intro h
+      simpa using
+        (Filter.Tendsto.limsup_eq (f := Filter.atTop) (u := fun n => (x n : EReal))
+          (a := (⊥ : EReal)) h)
+    · intro h
+      refine tendsto_of_le_liminf_of_limsup_le ?_ ?_
+      · exact bot_le
+      · simpa [h]

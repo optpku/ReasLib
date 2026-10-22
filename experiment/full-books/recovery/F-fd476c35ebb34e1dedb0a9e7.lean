@@ -9,14 +9,6 @@ open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_fd476c35ebb34e1dedb0a9e7
 
-open Lean Elab Term in
-elab "recoveryPrivate% " key:str : term => do
-  let env ← getEnv
-  let requested := key.getString
-  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
-    | throwError "Private proof was not found"
-  Lean.Meta.mkConstWithFreshMVarLevels name
-
 
 
 open Filter
@@ -176,33 +168,111 @@ alias «example_3_5_3» := recovered_10
 
 lemma recovered_11 (c : ℝ) :
     Tendsto (fun n : ℕ => (2 : ℝ) * (n : ℝ) + c) atTop atTop := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop") (c := c)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop") <;> assumption
+  refine Filter.tendsto_atTop.2 ?_
+  intro B
+  obtain ⟨N, hN⟩ := exists_nat_ge ((B - c) / 2)
+  refine Filter.eventually_atTop.2 ?_
+  refine ⟨N, ?_⟩
+  intro n hn
+  have hNreal : (B - c) / 2 ≤ (n : ℝ) := by
+    have hN' : (B - c) / 2 ≤ (N : ℝ) := by exact_mod_cast hN
+    have hn' : (N : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    exact hN'.trans hn'
+  have hmul : B - c ≤ (2 : ℝ) * (n : ℝ) := by
+    have :=
+        mul_le_mul_of_nonneg_left hNreal (by norm_num : (0 : ℝ) ≤ (2 : ℝ))
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using this
+  have : B ≤ (2 : ℝ) * (n : ℝ) + c := by
+    have := add_le_add_right hmul c
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
+  simpa using this
 
 #print axioms recovered_11
 alias «tendsto_linear_shift_atTop» := recovered_11
 
 lemma recovered_12 (n : ℕ) :
     Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2)) = 1 := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half") (n := n)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half") <;> assumption
+  have hcos_even : Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ))) = 1 := by
+    have h := Real.cos_nat_mul_pi (2 * n)
+    have hpow' : ((-1 : ℝ) ^ 2) ^ n = 1 := by simp [pow_two]
+    have hpow := (pow_mul (-1 : ℝ) 2 n).trans hpow'
+    simpa [Nat.cast_mul, mul_comm, mul_left_comm, mul_assoc, hpow] using h
+  have hsin_add :
+      Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2) =
+        Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ))) := by
+    have := Real.sin_add (Real.pi * ((2 : ℝ) * (n : ℝ))) (Real.pi / 2)
+    simpa [Real.sin_pi_div_two, Real.cos_pi_div_two, add_comm, add_left_comm,
+      add_assoc, mul_comm, mul_left_comm, mul_assoc, zero_mul, zero_add,
+      one_mul] using this
+  have hpi : Real.pi * (1 / 2 : ℝ) = Real.pi / 2 := by
+    simp [div_eq_mul_inv]
+  have harg :
+      Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2)) =
+        Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2) := by
+    have harg_eq :
+        Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2) =
+          Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2 := by
+      simpa [hpi] using
+        (mul_add Real.pi ((2 : ℝ) * (n : ℝ)) (1 / 2))
+    exact congrArg Real.sin harg_eq
+  calc
+    Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1 / 2))
+        = Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ)) + Real.pi / 2) := harg
+    _ = Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ))) := hsin_add
+    _ = 1 := hcos_even
 
 #print axioms recovered_12
 alias «sin_pi_two_n_add_half» := recovered_12
 
 lemma recovered_13 (n : ℕ) :
     Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2)) = -1 := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves") (n := n)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves") <;> assumption
+  have hcos_int : Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ) + 1)) = -1 := by
+    have h := Real.cos_nat_mul_pi (2 * n + 1)
+    have hpow_even : (-1 : ℝ) ^ (2 * n) = 1 := by
+      have hpow' : ((-1 : ℝ) ^ 2) ^ n = 1 := by simp [pow_two]
+      exact (pow_mul (-1 : ℝ) 2 n).trans hpow'
+    have hpow_odd' : (-1 : ℝ) ^ (2 * n + 1) = -1 := by
+      simpa [Nat.succ_eq_add_one, hpow_even] using
+        (pow_succ (-1 : ℝ) (2 * n))
+    have hpow_odd : (-1 : ℝ) ^ (n * 2 + 1) = -1 := by
+      simpa [Nat.mul_comm] using hpow_odd'
+    simpa [Nat.cast_mul, Nat.cast_add, Nat.cast_one, mul_comm, mul_left_comm,
+      mul_assoc, Nat.mul_comm, hpow_odd] using h
+  have hcos_pi_two : Real.cos (Real.pi / 2) = 0 := by
+    simp
+  have hsin_pi_two : Real.sin (Real.pi / 2) = 1 := by
+    simp
+  have hsin_add :
+      Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2) =
+        Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ) + 1)) := by
+    have := Real.sin_add (Real.pi * ((2 : ℝ) * (n : ℝ) + 1)) (Real.pi / 2)
+    simpa [Real.sin_pi_div_two, Real.cos_pi_div_two, add_comm, add_left_comm,
+      add_assoc, mul_comm, mul_left_comm, mul_assoc, zero_mul, zero_add,
+      one_mul] using this
+  have hpi : Real.pi * (1 / 2 : ℝ) = Real.pi / 2 := by
+    simp [div_eq_mul_inv]
+  have harg :
+      Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2)) =
+        Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2) := by
+    have hthree :
+        (2 : ℝ) * (n : ℝ) + 3 / 2 =
+          ((2 : ℝ) * (n : ℝ) + 1) + 1 / 2 := by
+      ring
+    have hmul :
+        Real.pi * (((2 : ℝ) * (n : ℝ) + 1) + 1 / 2) =
+          Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2 := by
+      simpa [hpi] using
+        (mul_add Real.pi ((2 : ℝ) * (n : ℝ) + 1) (1 / 2))
+    have harg_eq :
+        Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2) =
+          Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2 := by
+      simpa [hthree] using hmul
+    exact congrArg Real.sin harg_eq
+  calc
+    Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 3 / 2))
+        = Real.sin (Real.pi * ((2 : ℝ) * (n : ℝ) + 1) + Real.pi / 2) := harg
+    _ = Real.cos (Real.pi * ((2 : ℝ) * (n : ℝ) + 1)) := hsin_add
+    _ = -1 := hcos_int
 
 #print axioms recovered_13
 alias «sin_pi_two_n_add_three_halves» := recovered_13
@@ -269,22 +339,44 @@ alias «book_tendsto_atTop_top_iff_tendsto» := recovered_18
 
 lemma recovered_19 {x : ℝ} (hx : 1 ≤ x) :
     (1 + x ^ 2) / (1 + x) ≥ x / 2 := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound") (x := x) (hx := hx)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound") <;> assumption
+  have hpos : 0 < 1 + x := by linarith
+  have hxquad' : 0 ≤ (x - 1 / 2) ^ 2 + 7 / 4 :=
+    add_nonneg (sq_nonneg _) (by norm_num)
+  have hxquad : 0 ≤ x ^ 2 - x + 2 := by
+    convert hxquad' using 1
+    · ring
+  have hdiff : 2 * (1 + x ^ 2) - x * (1 + x) = x ^ 2 - x + 2 := by ring
+  have hxineq : x * (1 + x) ≤ 2 * (1 + x ^ 2) := by
+    have hnonneg : 0 ≤ 2 * (1 + x ^ 2) - x * (1 + x) := by
+      simpa [hdiff] using hxquad
+    exact sub_nonneg.mp hnonneg
+  have hxhalf : (x / 2) * (1 + x) ≤ 1 + x ^ 2 := by
+    have hxmul :=
+      (mul_le_mul_of_nonneg_right hxineq (by norm_num : (0 : ℝ) ≤ (1 / 2)))
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hxmul
+  have hne : (1 + x) ≠ 0 := ne_of_gt hpos
+  have hxhalf' :
+      (x / 2) * (1 + x) ≤ ((1 + x ^ 2) / (1 + x)) * (1 + x) := by
+    simpa [div_eq_mul_inv, hne, mul_comm, mul_left_comm, mul_assoc] using hxhalf
+  exact le_of_mul_le_mul_right hxhalf' hpos
 
 #print axioms recovered_19
 alias «example_3_5_7_lower_bound» := recovered_19
 
 lemma recovered_20 (N : ℝ) :
     (∀ᶠ x : ℝ in atTop, N < x / 2) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop") (N := N)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop") <;> assumption
+  refine Filter.eventually_atTop.2 ?_
+  refine ⟨2 * (N + 1), ?_⟩
+  intro x hx
+  have hx_half : N + 1 ≤ x / 2 := by
+    have hx_mul : (N + 1) * 2 ≤ x := by
+      simpa [mul_comm, mul_left_comm, mul_assoc] using hx
+    have hx_mul' :
+        ((N + 1) * 2) * (1 / 2) ≤ x * (1 / 2) :=
+      mul_le_mul_of_nonneg_right hx_mul (by norm_num : (0 : ℝ) ≤ (1 / 2))
+    simpa [div_eq_mul_inv, mul_comm, mul_left_comm, mul_assoc] using hx_mul'
+  have hNlt : N < N + 1 := by linarith
+  exact hNlt.trans_le hx_half
 
 #print axioms recovered_20
 alias «example_3_5_7_half_eventually» := recovered_20
@@ -318,11 +410,40 @@ alias «proposition_3_5_8» := recovered_22
 
 lemma recovered_23 (M : ℝ) :
     (∀ᶠ x : ℝ in atTop, -x ^ 2 + x ≤ M) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le") (M := M)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le") <;> assumption
+  refine Filter.eventually_atTop.2 ?_
+  refine ⟨|M| + 1, ?_⟩
+  intro x hx
+  have h_abs_le : |M| ≤ x - 1 := by
+    have hx' := sub_le_sub_right hx (1 : ℝ)
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using hx'
+  have hx_nonneg : 0 ≤ x := by
+    have hB : 0 ≤ |M| + 1 := by
+      exact add_nonneg (abs_nonneg M) (by norm_num)
+    exact hB.trans hx
+  have hx_mul₁ :
+      (|M| + 1) * |M| ≤ x * |M| :=
+    mul_le_mul_of_nonneg_right hx (abs_nonneg M)
+  have hx_mul₂ :
+      x * |M| ≤ x * (x - 1) :=
+    mul_le_mul_of_nonneg_left h_abs_le hx_nonneg
+  have h_mul : (|M| + 1) * |M| ≤ x * (x - 1) := hx_mul₁.trans hx_mul₂
+  have h_abs_le_mul : |M| ≤ (|M| + 1) * |M| := by
+    have h_abs_nonneg : 0 ≤ |M| := abs_nonneg M
+    have h_one_le : (1 : ℝ) ≤ |M| + 1 := by
+      have := h_abs_nonneg
+      linarith
+    have hmul :=
+      mul_le_mul_of_nonneg_left h_one_le h_abs_nonneg
+    simpa [mul_comm, mul_left_comm, mul_assoc] using hmul
+  have hx_sq : |M| ≤ x ^ 2 - x := by
+    calc
+      |M| ≤ (|M| + 1) * |M| := h_abs_le_mul
+      _ ≤ x * (x - 1) := h_mul
+      _ = x ^ 2 - x := by ring
+  have hx_neg : -x ^ 2 + x ≤ -|M| := by
+    have := neg_le_neg hx_sq
+    simpa [sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using this
+  exact hx_neg.trans (neg_abs_le M)
 
 #print axioms recovered_23
 alias «neg_quad_eventually_le» := recovered_23

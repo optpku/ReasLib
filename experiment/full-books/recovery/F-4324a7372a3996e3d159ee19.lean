@@ -218,11 +218,7 @@ alias «helperForProposition_1_28_compactSpace_of_isCompactSpace» := recovered_
 
 lemma recovered_20 (X : Type*) [MetricSpace X]
     [CompactSpace X] : CompleteSpace X := by
-  first
-  | exact _root_.complete_of_compact
-  | exact _root_.complete_of_compact (X := X)
-  | solve | apply _root_.complete_of_compact <;> assumption
-  | solve | symm; apply _root_.complete_of_compact <;> assumption
+  infer_instance
 
 #print axioms recovered_20
 alias «helperForProposition_1_28_completeSpace_of_compactSpace» := recovered_20
@@ -323,11 +319,9 @@ lemma recovered_31 (Y : Type u) [TopologicalSpace Y]
       ∀ {ι : Type u} (U : ι → Set Y), (∀ i, IsOpen (U i)) →
         (Set.univ ⊆ ⋃ i, U i) → ∃ s : Finset ι, Set.univ ⊆ ⋃ i ∈ s, U i) :
     IsCompact (Set.univ : Set Y) := by
-  first
-  | exact _root_.isCompact_of_finite_subcover
-  | exact _root_.isCompact_of_finite_subcover (Y := Y) (hcover := hcover)
-  | solve | apply _root_.isCompact_of_finite_subcover <;> assumption
-  | solve | symm; apply _root_.isCompact_of_finite_subcover <;> assumption
+  refine isCompact_of_finite_subcover (s := (Set.univ : Set Y)) ?_
+  intro ι U hUopen hUcover
+  exact hcover U hUopen hUcover
 
 #print axioms recovered_31
 alias «helperForTheorem_1_9_isCompact_univ_of_openCover» := recovered_31

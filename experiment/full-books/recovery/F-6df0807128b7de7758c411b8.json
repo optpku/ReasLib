@@ -12,7 +12,7 @@
     {
       "source_name": "helperForProposition_2_15_abs_bound",
       "certificate": "recovered_1",
-      "public_reference": "_root_.IsCompact.exists_bound_of_continuousOn",
+      "public_reference": "_root_.helperForProposition_2_15_abs_bound",
       "method": "original_type_proof"
     },
     {

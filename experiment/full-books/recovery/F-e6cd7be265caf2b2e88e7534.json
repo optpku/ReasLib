@@ -42,7 +42,7 @@
     {
       "source_name": "helperForProposition_4_5_1_exp_eq_expOne_rpow",
       "certificate": "recovered_6",
-      "public_reference": "_root_.Real.exp_one_rpow",
+      "public_reference": "_root_.helperForProposition_4_5_1_exp_eq_expOne_rpow",
       "method": "original_type_proof"
     },
     {
@@ -96,25 +96,25 @@
     {
       "source_name": "helperForTheorem_4_5_7_deriv_log_of_pos",
       "certificate": "recovered_15",
-      "public_reference": "_root_.Real.deriv_log",
+      "public_reference": "_root_.helperForTheorem_4_5_7_deriv_log_of_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_7_rightEndpoint_pos",
       "certificate": "recovered_16",
-      "public_reference": "_root_.lt_trans",
+      "public_reference": "_root_.helperForTheorem_4_5_7_rightEndpoint_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_7_integral_one_div_eq_log_div",
       "certificate": "recovered_17",
-      "public_reference": "_root_.integral_one_div_of_pos",
+      "public_reference": "_root_.helperForTheorem_4_5_7_integral_one_div_eq_log_div",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_7_log_div_eq_sub",
       "certificate": "recovered_18",
-      "public_reference": "_root_.Real.log_div",
+      "public_reference": "_root_.helperForTheorem_4_5_7_log_div_eq_sub",
       "method": "original_type_proof"
     },
     {
@@ -132,13 +132,13 @@
     {
       "source_name": "helperForTheorem_4_5_9_log_one",
       "certificate": "recovered_21",
-      "public_reference": "_root_.Real.log_one",
+      "public_reference": "_root_.helperForTheorem_4_5_9_log_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_9_log_one_div_eq_neg_log",
       "certificate": "recovered_22",
-      "public_reference": "_root_.Real.log_inv",
+      "public_reference": "_root_.helperForTheorem_4_5_9_log_one_div_eq_neg_log",
       "method": "original_type_proof"
     },
     {
@@ -156,13 +156,13 @@
     {
       "source_name": "helperForTheorem_4_5_10_rpow_def_of_pos",
       "certificate": "recovered_25",
-      "public_reference": "_root_.Real.rpow_def_of_pos",
+      "public_reference": "_root_.helperForTheorem_4_5_10_rpow_def_of_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_10_log_rpow_of_pos",
       "certificate": "recovered_26",
-      "public_reference": "_root_.Real.log_rpow",
+      "public_reference": "_root_.helperForTheorem_4_5_10_log_rpow_of_pos",
       "method": "original_type_proof"
     },
     {
@@ -174,13 +174,13 @@
     {
       "source_name": "helperForTheorem_4_5_11_log_one_sub_eq_neg_tsum_of_mem_Ioo_neg_one_one",
       "certificate": "recovered_28",
-      "public_reference": "_root_.Real.hasSum_pow_div_log_of_abs_lt_one",
+      "public_reference": "_root_.helperForTheorem_4_5_11_log_one_sub_eq_neg_tsum_of_mem_Ioo_neg_one_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_5_11_term_rewrite_center_one",
       "certificate": "recovered_29",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.LogSeries.0.Real.logSeries_term_rewrite_center_one\")",
+      "public_reference": "_root_.helperForTheorem_4_5_11_term_rewrite_center_one",
       "method": "original_type_proof"
     },
     {
@@ -204,7 +204,7 @@
     {
       "source_name": "helperForProposition_4_5_2_abs_alternating_harmonic_term",
       "certificate": "recovered_33",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.abs_alternating_harmonic_term\")",
+      "public_reference": "_root_.helperForProposition_4_5_2_abs_alternating_harmonic_term",
       "method": "original_type_proof"
     },
     {
@@ -216,7 +216,7 @@
     {
       "source_name": "helperForProposition_4_5_2_not_summable_unconditional_alternating_harmonic",
       "certificate": "recovered_35",
-      "public_reference": "_root_.not_summable_alt_harmonic",
+      "public_reference": "_root_.Real.not_summable_alternating_harmonic",
       "method": "original_type_proof"
     },
     {
@@ -228,13 +228,13 @@
     {
       "source_name": "helperForProposition_4_5_2_log_two_ne_zero",
       "certificate": "recovered_37",
-      "public_reference": "_root_.Real.log_pos",
+      "public_reference": "_root_.helperForProposition_4_5_2_log_two_ne_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_5_2_tsum_eq_zero_unconditional",
       "certificate": "recovered_38",
-      "public_reference": "_root_.tsum_eq_zero_of_not_summable",
+      "public_reference": "_root_.helperForProposition_4_5_2_tsum_eq_zero_unconditional",
       "method": "original_type_proof"
     },
     {
@@ -294,7 +294,7 @@
     {
       "source_name": "helperForProposition_4_5_2_partial_sums_tendsto_some_limit",
       "certificate": "recovered_48",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.AlternatingHarmonic.0.Real.alternating_harmonic_partial_sums_tendsto_some_limit\")",
+      "public_reference": "_root_.helperForProposition_4_5_2_partial_sums_tendsto_some_limit",
       "method": "original_type_proof"
     },
     {
@@ -306,7 +306,7 @@
     {
       "source_name": "helperForProposition_4_5_2_partial_sums_limit_unique",
       "certificate": "recovered_50",
-      "public_reference": "_root_.tendsto_nhds_unique",
+      "public_reference": "_root_.helperForProposition_4_5_2_partial_sums_limit_unique",
       "method": "original_type_proof"
     },
     {
@@ -335,6 +335,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8d833b5e49ba089293c4a235f94a5b406d9096d4ea33a9f217b6ab627d7412b4",
+  "certificate_sha256": "8216aed58edf8af2d6985ae99a5cd4045d44ffece6d69928a5c7f429a0467040",
   "source_target_sha256": "9b9545e35fa6024d69bf9f1ebbbb012221cff3d8bea4f966e517921cba8b1852"
 }

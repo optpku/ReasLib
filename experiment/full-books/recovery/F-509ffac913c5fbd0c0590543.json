@@ -30,7 +30,7 @@
     {
       "source_name": "example_3_3_3_min_bound",
       "certificate": "recovered_4",
-      "public_reference": "_root_.sq_nonneg",
+      "public_reference": "_root_.example_3_3_3_min_bound",
       "method": "original_type_proof"
     },
     {
@@ -72,7 +72,7 @@
     {
       "source_name": "example_3_3_6_function_pos",
       "certificate": "recovered_11",
-      "public_reference": "_root_.one_div",
+      "public_reference": "_root_.example_3_3_6_function_pos",
       "method": "original_type_proof"
     },
     {
@@ -126,7 +126,7 @@
     {
       "source_name": "example_3_3_11_pow_pos",
       "certificate": "recovered_20",
-      "public_reference": "_root_.lt_self_pow\u2080",
+      "public_reference": "_root_.example_3_3_11_pow_pos",
       "method": "original_type_proof"
     },
     {
@@ -198,13 +198,13 @@
     {
       "source_name": "corollary_3_3_13_image_subset",
       "certificate": "recovered_32",
-      "public_reference": "_root_.Set.image_subset_iff",
+      "public_reference": "_root_.corollary_3_3_13_image_subset",
       "method": "original_type_proof"
     },
     {
       "source_name": "corollary_3_3_13_Icc_subset_image",
       "certificate": "recovered_33",
-      "public_reference": "_root_.ContinuousOn.surjOn_Icc",
+      "public_reference": "_root_.corollary_3_3_13_Icc_subset_image",
       "method": "original_type_proof"
     },
     {

@@ -12,31 +12,31 @@
     {
       "source_name": "rpow_inv_natCast_le_pow",
       "certificate": "recovered_1",
-      "public_reference": "_root_.rpow_inv_natCast_le_pow",
+      "public_reference": "_root_.Real.rpow_inv_le_iff_of_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "root_test_abs_converges",
       "certificate": "recovered_2",
-      "public_reference": "_root_.root_test_abs_converges",
+      "public_reference": "_root_.Real.root_test_abs_converges",
       "method": "original_type_proof"
     },
     {
       "source_name": "rpow_inv_natCast_lt_pow",
       "certificate": "recovered_3",
-      "public_reference": "_root_.rpow_inv_natCast_lt_pow",
+      "public_reference": "_root_.Real.lt_rpow_inv_iff_of_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_zero_eventually_abs_lt_one",
       "certificate": "recovered_4",
-      "public_reference": "_root_.tendsto_zero_eventually_abs_lt_one",
+      "public_reference": "_root_.Filter.Tendsto.eventually_lt_const",
       "method": "original_type_proof"
     },
     {
       "source_name": "root_test_diverges",
       "certificate": "recovered_5",
-      "public_reference": "_root_.root_test_diverges",
+      "public_reference": "_root_.Real.root_test_diverges",
       "method": "original_type_proof"
     },
     {
@@ -60,7 +60,7 @@
     {
       "source_name": "cauchy_product_conditional_diverges",
       "certificate": "recovered_9",
-      "public_reference": "_root_.cauchy_product_conditional_diverges",
+      "public_reference": "_root_.Real.cauchy_product_conditional_diverges",
       "method": "original_type_proof"
     },
     {
@@ -72,19 +72,19 @@
     {
       "source_name": "harmonic_power_series_behavior",
       "certificate": "recovered_11",
-      "public_reference": "_root_.harmonic_power_series_behavior",
+      "public_reference": "_root_.Real.harmonic_power_series_behavior",
       "method": "original_type_proof"
     },
     {
       "source_name": "alternating_harmonic_conditional",
       "certificate": "recovered_12",
-      "public_reference": "_root_.alternating_harmonic_conditional",
+      "public_reference": "_root_.Real.alternating_harmonic_conditional",
       "method": "original_type_proof"
     },
     {
       "source_name": "exists_perm_tsum_eq_of_conditional",
       "certificate": "recovered_13",
-      "public_reference": "_root_.exists_perm_tsum_eq_of_conditional",
+      "public_reference": "(recoveryPrivate% \"_private.Books.IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap02.section06.0.exists_perm_tsum_eq_of_conditional\")",
       "method": "original_type_proof"
     },
     {
@@ -96,100 +96,107 @@
     {
       "source_name": "power_series_nn_pow_diverges",
       "certificate": "recovered_15",
-      "public_reference": "_root_.power_series_nn_pow_diverges",
+      "public_reference": "_root_.Real.power_series_nn_pow_diverges",
       "method": "original_type_proof"
     },
     {
       "source_name": "rpow_pow_div_eq_rpow_const",
       "certificate": "recovered_16",
-      "public_reference": "_root_.rpow_pow_div_eq_rpow_const",
+      "public_reference": "_root_.Real.rpow_natCast_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "tendsto_nat_div_add_one",
       "certificate": "recovered_17",
-      "public_reference": "_root_.tendsto_nat_div_add_one",
+      "public_reference": "_root_.tendsto_natCast_div_add_atTop",
       "method": "original_type_proof"
     },
     {
       "source_name": "root_const_pow_tendsto_const",
       "certificate": "recovered_18",
-      "public_reference": "_root_.root_const_pow_tendsto_const",
+      "public_reference": "_root_.Real.root_const_pow_tendsto_const",
       "method": "original_type_proof"
     },
     {
       "source_name": "limsup_mul_const_rpow",
       "certificate": "recovered_19",
-      "public_reference": "_root_.limsup_mul_const_rpow",
+      "public_reference": "_root_.Real.limsup_mul_const_rpow",
       "method": "original_type_proof"
     },
     {
       "source_name": "limsup_scaled_power_series",
       "certificate": "recovered_20",
-      "public_reference": "_root_.limsup_scaled_power_series",
+      "public_reference": "_root_.Real.limsup_scaled_power_series",
       "method": "original_type_proof"
     },
     {
       "source_name": "limsup_scaled_real",
       "certificate": "recovered_21",
-      "public_reference": "_root_.limsup_scaled_real",
+      "public_reference": "_root_.Real.limsup_scaled_real",
       "method": "original_type_proof"
     },
     {
       "source_name": "summable_limsup_ne_top",
       "certificate": "recovered_22",
-      "public_reference": "_root_.summable_limsup_ne_top",
+      "public_reference": "_root_.Real.summable_limsup_ne_top",
       "method": "original_type_proof"
     },
     {
       "source_name": "limsup_infinite_not_summable",
       "certificate": "recovered_23",
-      "public_reference": "_root_.limsup_infinite_not_summable",
+      "public_reference": "_root_.Real.limsup_infinite_not_summable",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_mul_toReal_lt_one",
       "certificate": "recovered_24",
-      "public_reference": "_root_.abs_mul_toReal_lt_one",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Analytic.RealPowerSeries.0.Real.abs_mul_toReal_lt_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_mul_toReal_gt_one",
       "certificate": "recovered_25",
-      "public_reference": "_root_.abs_mul_toReal_gt_one",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Analytic.RealPowerSeries.0.Real.abs_mul_toReal_gt_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "power_series_radius_by_limsup",
       "certificate": "recovered_26",
-      "public_reference": "_root_.power_series_radius_by_limsup",
+      "public_reference": "_root_.Real.power_series_radius_by_limsup",
       "method": "original_type_proof"
     },
     {
       "source_name": "power_series_real_radius",
       "certificate": "recovered_27",
-      "public_reference": "_root_.power_series_real_radius",
+      "public_reference": "_root_.Real.power_series_real_radius",
       "method": "original_type_proof"
     },
     {
       "source_name": "power_series_algebra",
       "certificate": "recovered_28",
-      "public_reference": "_root_.power_series_algebra",
+      "public_reference": "_root_.Real.power_series_algebra",
       "method": "original_type_proof"
     },
     {
       "source_name": "x_over_square_power_series",
       "certificate": "recovered_29",
-      "public_reference": "_root_.x_over_square_power_series",
+      "public_reference": "_root_.ReasLib.x_over_square_power_series",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "e18a4aaddfe3f7c078655e454ba6c019efa2ffbecb4ee6fe8f286dfbdf11c084",
-  "source_target_sha256": "1df3b55ffced0840d840d91ae94b97dca84d14f6ddf3ac089d6e0baf62310428",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "e7e04576ebe1b5634691bb386ae1c00b83f31d3fa871f2ccefb6fedcab00a313",
+  "source_target_sha256": "2e1d3291f065b1b83356bdc5bed027c3d2d71f6aedea130b3f5548663323008e"
 }

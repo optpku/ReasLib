@@ -5,24 +5,24 @@
   "declarations": [
     {
       "source_name": "MetricAxioms",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "metricSpace_metricAxioms",
       "certificate": "recovered_1",
-      "public_reference": "_root_.metricSpace_metricAxioms",
+      "public_reference": "_root_.MetricAxioms.dist",
       "method": "original_type_proof"
     },
     {
       "source_name": "metricAxioms_iff_metricSpace",
       "certificate": "recovered_2",
-      "public_reference": "_root_.metricAxioms_iff_metricSpace",
+      "public_reference": "_root_.MetricAxioms.iff_exists_metricSpace",
       "method": "original_type_proof"
     },
     {
       "source_name": "real_standard_metric",
       "certificate": "recovered_3",
-      "public_reference": "_root_.real_standard_metric",
+      "public_reference": "_root_.Real.dist_eq",
       "method": "original_type_proof"
     },
     {
@@ -40,85 +40,85 @@
     {
       "source_name": "cauchySchwarz_fin",
       "certificate": "recovered_6",
-      "public_reference": "_root_.cauchySchwarz_fin",
+      "public_reference": "_root_.Finset.sum_mul_sq_le_sq_mul_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "euclideanStandardDist",
       "certificate": "recovered_7",
-      "public_reference": "_root_.euclideanStandardDist",
+      "public_reference": "_root_.Dist.dist",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "euclideanStandardDist_eq_dist",
       "certificate": "recovered_8",
-      "public_reference": "_root_.euclideanStandardDist_eq_dist",
+      "public_reference": "_root_.EuclideanSpace.dist_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "euclideanStandardDist_triangle",
       "certificate": "recovered_9",
-      "public_reference": "_root_.euclideanStandardDist_triangle",
+      "public_reference": "_root_.dist_triangle",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_dist_eq_abs",
       "certificate": "recovered_10",
-      "public_reference": "_root_.complex_dist_eq_abs",
+      "public_reference": "_root_.Complex.dist_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_abs_sq",
       "certificate": "recovered_11",
-      "public_reference": "_root_.complex_abs_sq",
+      "public_reference": "_root_.Complex.sq_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteDist",
       "certificate": "recovered_12",
-      "public_reference": "_root_.discreteDist",
+      "public_reference": "_root_.discreteMetric",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "discreteDist_nonneg",
       "certificate": "recovered_13",
-      "public_reference": "_root_.discreteDist_nonneg",
+      "public_reference": "_root_.discreteMetric_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteDist_eq_zero_iff",
       "certificate": "recovered_14",
-      "public_reference": "_root_.discreteDist_eq_zero_iff",
+      "public_reference": "_root_.discreteMetric_eq_zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteDist_triangle",
       "certificate": "recovered_15",
-      "public_reference": "_root_.discreteDist_triangle",
+      "public_reference": "_root_.discreteMetric_triangle",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteDist_metricAxioms",
       "certificate": "recovered_16",
-      "public_reference": "_root_.discreteDist_metricAxioms",
+      "public_reference": "_root_.discreteMetric_metricAxioms",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteDist_metric_space",
       "certificate": "recovered_17",
-      "public_reference": "_root_.discreteDist_metric_space",
+      "public_reference": "_root_.discreteMetricSpace",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_interval_dist_eq_uniform",
       "certificate": "recovered_18",
-      "public_reference": "_root_.continuous_interval_dist_eq_uniform",
+      "public_reference": "_root_.dist_eq_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "spherePoints",
       "certificate": "recovered_19",
-      "public_reference": "_root_.spherePoints",
+      "public_reference": "_root_.Metric.sphere",
       "method": "original_definition_rfl"
     },
     {
@@ -130,7 +130,7 @@
     {
       "source_name": "spherePoints_norm_eq_one",
       "certificate": "recovered_21",
-      "public_reference": "_root_.spherePoints_norm_eq_one",
+      "public_reference": "_root_.norm_eq_of_mem_sphere",
       "method": "original_type_proof"
     },
     {
@@ -160,13 +160,13 @@
     {
       "source_name": "restricted_dist_metric",
       "certificate": "recovered_26",
-      "public_reference": "_root_.restricted_dist_metric",
+      "public_reference": "_root_.Subtype.metricSpace",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "subspaceMetric",
       "certificate": "recovered_27",
-      "public_reference": "_root_.subspaceMetric",
+      "public_reference": "_root_.Subtype.metricSpace",
       "method": "original_definition_rfl"
     },
     {
@@ -178,19 +178,19 @@
     {
       "source_name": "boundedSubset",
       "certificate": "recovered_29",
-      "public_reference": "_root_.boundedSubset",
+      "public_reference": "_root_.Metric.HasBoundedCenter",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "boundedSpace",
       "certificate": "recovered_30",
-      "public_reference": "_root_.boundedSpace",
+      "public_reference": "_root_.Metric.HasBoundedCenter",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "boundedSubset_iff_isBounded",
       "certificate": "recovered_31",
-      "public_reference": "_root_.boundedSubset_iff_isBounded",
+      "public_reference": "_root_.Metric.hasBoundedCenter_iff_isBounded",
       "method": "original_type_proof"
     }
   ],
@@ -199,7 +199,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "3b73a042b2af5e7a736f8001ad8b2cf24ad931b6cc39ec47fbc98b382d2a8008",
-  "source_target_sha256": "bc0c73afc5bd9db54c589c25548c506ccb62c28656f221165444f8cdc0c45e9c"
+  "certificate_sha256": "5bf69f6ccac98da1dfd4b394d6f0ff363cabbe60c468774c49ae97d8a6e6d76e",
+  "source_target_sha256": "b74cb0d23e3a55cc97f64a28fba563fd11d4de3aeca90814bda783ed23971d30"
 }

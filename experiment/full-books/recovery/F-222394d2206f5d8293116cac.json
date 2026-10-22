@@ -18,13 +18,13 @@
     {
       "source_name": "helperForProp_3_3_3_comap_neBot",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProp_3_3_3_comap_neBot",
+      "public_reference": "_root_.mem_closure_iff_comap_neBot",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProp_3_3_3_eventually_dist_lt_of_hlim",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForProp_3_3_3_eventually_dist_lt_of_hlim",
+      "public_reference": "_root_.Metric.tendsto_nhds",
       "method": "original_type_proof"
     },
     {
@@ -48,13 +48,13 @@
     {
       "source_name": "helperForProp_3_3_4_unif_dist_lt",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForProp_3_3_4_unif_dist_lt",
+      "public_reference": "_root_.Metric.tendstoUniformly_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProp_3_3_4_dist_triangle5",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForProp_3_3_4_dist_triangle5",
+      "public_reference": "_root_.dist_le_range_sum_dist",
       "method": "original_type_proof"
     },
     {
@@ -84,16 +84,23 @@
     {
       "source_name": "uniformLimit_boundedness",
       "certificate": "recovered_13",
-      "public_reference": "_root_.uniformLimit_boundedness",
+      "public_reference": "_root_.BoundedFunction.mem_space_of_tendstoUniformly",
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "db1498b05b7d0dddec97ebf9a31dabd7a700fcf7609b5409b3d8f676ae973022",
-  "source_target_sha256": "c0424320aea5ecdea95a342924e96ca59a54f520daf73f97fd44ce200ad1698e",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fd5a7e72d7f35a88ff3cb58915082f5c5f3960b59a07d979f81d02cebf787824",
+  "source_target_sha256": "9b91a2851ed610860e0a7eb783a619d2e388ad8f922324578fcb959145448be5"
 }

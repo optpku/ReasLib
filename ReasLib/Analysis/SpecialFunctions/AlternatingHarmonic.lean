@@ -140,4 +140,29 @@ theorem tendsto_sum_range_alternating_harmonic :
   have hl : l = Real.log 2 := tendsto_nhds_unique hAbelLog hLogCont
   simpa [hl] using hlim
 
+/-- The one-based alternating harmonic series is conditionally summable, while its
+norm series is not unconditionally summable. -/
+lemma alternating_harmonic_conditional :
+    Summable (L := SummationFilter.conditional ℕ)
+      (fun n : ℕ => (-1 : ℝ) ^ (n + 1) / (n + 1)) ∧
+      ¬ Summable (L := SummationFilter.unconditional ℕ)
+        (fun n : ℕ => ‖(-1 : ℝ) ^ (n + 1) / (n + 1)‖) := by
+  have hterm (n : ℕ) :
+      (-1 : ℝ) ^ (n + 1) / (n + 1) =
+        -((-1 : ℝ) ^ n / ((n + 1 : ℕ) : ℝ)) := by
+    simp [pow_succ, Nat.cast_add, Nat.cast_one, neg_div]
+  constructor
+  · refine ⟨-Real.log 2, ?_⟩
+    have hlim' : Filter.Tendsto
+        (fun N : ℕ => ∑ n ∈ Finset.range N, (-1 : ℝ) ^ (n + 1) / (n + 1))
+        Filter.atTop (𝓝 (-Real.log 2)) := by
+      simpa only [hterm, Finset.sum_neg_distrib] using
+        tendsto_sum_range_alternating_harmonic.neg
+    simpa only [HasSum, SummationFilter.conditional_filter_eq_map_range,
+      Filter.tendsto_map'_iff, Function.comp_def] using hlim'
+  · intro hnorm
+    have hsum : Summable (fun n : ℕ => (-1 : ℝ) ^ (n + 1) / (n + 1)) := hnorm.of_norm
+    apply not_summable_alternating_harmonic
+    simpa only [hterm, neg_neg] using hsum.neg
+
 end Real

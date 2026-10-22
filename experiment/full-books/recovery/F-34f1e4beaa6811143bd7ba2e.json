@@ -30,7 +30,7 @@
     {
       "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq",
       "certificate": "recovered_4",
-      "public_reference": "_root_.Subtype.preimage_coe_eq_preimage_coe_iff",
+      "public_reference": "_root_.helperForProposition_1_18_eq_inter_of_preimage_eq",
       "method": "original_type_proof"
     },
     {

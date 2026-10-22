@@ -5,7 +5,10 @@ public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Order.OrderClosed
 public import Mathlib.Topology.Algebra.MvPolynomial
-public import Mathlib.Analysis.Complex.Basic
+public import ReasLib.Analysis.Complex.Continuity
+public import ReasLib.Topology.Continuity
+public import ReasLib.Topology.Compact.RealValued
+public import ReasLib.Analysis.Real.Sqrt
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Mathlib.Data.Real.Sqrt
@@ -65,127 +68,63 @@ theorem metricContinuous_iff_continuous (f : X → Y) :
     have hc : ContinuousAt f c := (continuous_iff_continuousAt).1 h c
     exact (metricContinuousAt_iff_continuousAt (f := f) (c := c)).2 hc
 
-/-- Example 7.5.3. A polynomial on `ℝ × ℝ` (and more generally on finitely many
+/- Example 7.5.3. A polynomial on `ℝ × ℝ` (and more generally on finitely many
 variables) defines a continuous function. -/
-theorem polynomial_two_vars_continuous (p : MvPolynomial (Fin 2) ℝ) :
-    Continuous (fun x : Fin 2 → ℝ => MvPolynomial.eval x p) := by
-  simpa using (MvPolynomial.continuous_eval (p := p))
+#check (MvPolynomial.continuous_eval :
+    ∀ (p : MvPolynomial (Fin 2) ℝ),
+      Continuous (fun x : Fin 2 → ℝ => MvPolynomial.eval x p))
 
-theorem polynomial_finite_vars_continuous {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
-    Continuous (fun x : Fin n → ℝ => MvPolynomial.eval x p) := by
-  simpa using (MvPolynomial.continuous_eval (p := p))
+#check (MvPolynomial.continuous_eval :
+    ∀ {n : ℕ} (p : MvPolynomial (Fin n) ℝ),
+      Continuous (fun x : Fin n → ℝ => MvPolynomial.eval x p))
 
-/-- Example 7.5.4. A complex-valued function on a metric space is continuous at
+/- Example 7.5.4. A complex-valued function on a metric space is continuous at
 `c` exactly when its real and imaginary parts are continuous at `c`. -/
-theorem continuousAt_complex_iff_real_im {X : Type u} [PseudoMetricSpace X]
-    {f : X → ℂ} {c : X} :
-    ContinuousAt f c ↔
-      ContinuousAt (fun x => Complex.re (f x)) c ∧
-      ContinuousAt (fun x => Complex.im (f x)) c := by
-  constructor
-  · intro h
-    constructor
-    · -- compose with the continuous real part
-      simpa using (Complex.continuous_re.continuousAt.comp (x := c) h)
-    · -- compose with the continuous imaginary part
-      simpa using (Complex.continuous_im.continuousAt.comp (x := c) h)
-  · rintro ⟨hre, him⟩
-    -- combine the real and imaginary parts into a product
-    have hprod :
-        ContinuousAt (fun x => (Complex.re (f x), Complex.im (f x))) c :=
-      hre.prodMk him
-    have :
-        ContinuousAt
-          (fun x =>
-            Complex.equivRealProdCLM.symm (Complex.re (f x), Complex.im (f x))) c :=
-      (Complex.equivRealProdCLM.symm.continuousAt.comp (x := c) hprod)
-    simpa [Complex.equivRealProdCLM_symm_apply, Complex.re_add_im] using this
+#check (Complex.continuousAt_iff_re_im :
+    ∀ {X : Type u} [PseudoMetricSpace X] {f : X → ℂ} {c : X},
+      ContinuousAt f c ↔
+        ContinuousAt (fun x => Complex.re (f x)) c ∧
+        ContinuousAt (fun x => Complex.im (f x)) c)
 
-/-- Lemma 7.5.5. A continuous function maps compact sets to compact sets. -/
-lemma compact_image_of_continuous {X : Type u} [PseudoMetricSpace X]
-    {Y : Type v} [PseudoMetricSpace Y] {f : X → Y} (hf : Continuous f)
-    {K : Set X} (hK : IsCompact K) : IsCompact (f '' K) := by
-  exact hK.image hf
+/- Lemma 7.5.5. A continuous function maps compact sets to compact sets. -/
+#check (IsCompact.image :
+    ∀ {f : X → Y} {K : Set X}, IsCompact K → Continuous f → IsCompact (f '' K))
 
-/-- Theorem 7.5.6. A continuous real-valued function on a nonempty compact
+/- Theorem 7.5.6. A continuous real-valued function on a nonempty compact
 metric space is bounded and attains both its absolute minimum and maximum. -/
-theorem continuous_on_compact_real_extrema {X : Type u} [PseudoMetricSpace X]
-    [CompactSpace X] [Nonempty X] {f : X → ℝ} (hf : Continuous f) :
-    ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max := by
-  classical
-  have hcompact :
-      IsCompact (f '' (Set.univ : Set X)) :=
-    compact_image_of_continuous (X := X) (Y := ℝ) (f := f) hf isCompact_univ
-  have hnonempty : (f '' (Set.univ : Set X)).Nonempty := by
-    obtain ⟨x0⟩ := (inferInstance : Nonempty X)
-    exact ⟨f x0, ⟨x0, trivial, rfl⟩⟩
-  obtain ⟨ymax, hymax⟩ := hcompact.exists_isGreatest hnonempty
-  obtain ⟨ymin, hymin⟩ := hcompact.exists_isLeast hnonempty
-  rcases hymax.1 with ⟨x_max, -, rfl⟩
-  rcases hymin.1 with ⟨x_min, -, rfl⟩
-  refine ⟨x_min, x_max, ?_⟩
-  intro x
-  have hx : f x ∈ f '' (Set.univ : Set X) := ⟨x, trivial, rfl⟩
-  constructor
-  · exact hymin.2 hx
-  · exact hymax.2 hx
+#check (Continuous.exists_min_max :
+    ∀ {X : Type u} [PseudoMetricSpace X] [CompactSpace X] [Nonempty X]
+      {f : X → ℝ}, Continuous f →
+      ∃ x_min x_max : X, ∀ x : X, f x_min ≤ f x ∧ f x ≤ f x_max)
 
-/-- Lemma 7.5.7. A function between metric spaces is continuous at a point
+/- Lemma 7.5.7. A function between metric spaces is continuous at a point
 exactly when every open neighborhood of its value has a preimage that is an
 open neighborhood of the point. -/
-lemma continuousAt_iff_preimage_open_nhds {f : X → Y} {c : X} :
-    ContinuousAt f c ↔
+#check (continuousAt_iff_exists_open_subset_preimage :
+    ∀ {f : X → Y} {c : X}, ContinuousAt f c ↔
       ∀ ⦃U : Set Y⦄, IsOpen U → f c ∈ U →
-        ∃ V : Set X, IsOpen V ∧ c ∈ V ∧ V ⊆ f ⁻¹' U := by
-  constructor
-  · intro hf U hU hfc
-    have hpre : f ⁻¹' U ∈ 𝓝 c := hf.preimage_mem_nhds (IsOpen.mem_nhds hU hfc)
-    rcases mem_nhds_iff.1 hpre with ⟨V, hVsubset, hVopen, hVc⟩
-    exact ⟨V, hVopen, hVc, hVsubset⟩
-  · intro hU
-    refine Filter.tendsto_def.2 ?_
-    intro s hs
-    rcases mem_nhds_iff.1 hs with ⟨U, hUsubset, hUopen, hfcU⟩
-    rcases hU hUopen hfcU with ⟨V, hVopen, hVc, hVsubset⟩
-    have hVmem : V ∈ 𝓝 c := hVopen.mem_nhds hVc
-    have hVs : V ⊆ f ⁻¹' s := by
-      intro x hx
-      exact hUsubset (hVsubset hx)
-    exact mem_of_superset hVmem hVs
+        ∃ V : Set X, IsOpen V ∧ c ∈ V ∧ V ⊆ f ⁻¹' U)
 
-/-- Theorem 7.5.8. A function between metric spaces is continuous if and only if
+/- Theorem 7.5.8. A function between metric spaces is continuous if and only if
 for every open set in the codomain, its preimage is open in the domain. -/
-theorem continuous_iff_preimage_open {f : X → Y} :
-    Continuous f ↔ ∀ U : Set Y, IsOpen U → IsOpen (f ⁻¹' U) := by
-  constructor
-  · intro hf U hU
-    exact hU.preimage hf
-  · intro hU
-    refine (continuous_iff_continuousAt).2 ?_
-    intro c
-    refine (continuousAt_iff_preimage_open_nhds (f := f) (c := c)).2 ?_
-    intro U hUopen hfc
-    refine ⟨f ⁻¹' U, hU U hUopen, ?_, subset_rfl⟩
-    simpa using hfc
+#check (continuous_def :
+    ∀ {f : X → Y}, Continuous f ↔ ∀ U : Set Y, IsOpen U → IsOpen (f ⁻¹' U))
 
-/-- Example 7.5.9. For a continuous function, closed sets pull back to closed
+/- Example 7.5.9. For a continuous function, closed sets pull back to closed
 sets. In particular, if `f : X → ℝ` is continuous, then its zero set and its
 nonnegative set are closed, while the positive set is open. -/
-theorem preimage_closed_of_continuous {f : X → Y} (hf : Continuous f)
-    {E : Set Y} (hE : IsClosed E) : IsClosed (f ⁻¹' E) := by
-  simpa using hE.preimage hf
+#check (IsClosed.preimage :
+    ∀ {f : X → Y}, Continuous f → ∀ {E : Set Y}, IsClosed E → IsClosed (f ⁻¹' E))
 
 theorem zero_set_closed_of_continuous {f : X → ℝ} (hf : Continuous f) :
     IsClosed {x : X | f x = 0} := by
   simpa [Set.preimage, Set.mem_singleton_iff] using
-    (preimage_closed_of_continuous (X := X) (Y := ℝ) (f := f) hf
-      (E := ({0} : Set ℝ)) isClosed_singleton)
+    (IsClosed.preimage hf (t := ({0} : Set ℝ)) isClosed_singleton)
 
 theorem nonneg_preimage_closed_of_continuous {f : X → ℝ} (hf : Continuous f) :
     IsClosed {x : X | 0 ≤ f x} := by
   simpa [Set.preimage, Set.mem_Ici] using
-    (preimage_closed_of_continuous (X := X) (Y := ℝ) (f := f) hf
-      (E := Set.Ici (0 : ℝ)) isClosed_Ici)
+    (IsClosed.preimage hf (t := Set.Ici (0 : ℝ)) isClosed_Ici)
 
 theorem pos_preimage_open_of_continuous {f : X → ℝ} (hf : Continuous f) :
     IsOpen {x : X | 0 < f x} := by
@@ -205,12 +144,10 @@ theorem metricUniformContinuous_iff_uniformContinuous (f : X → Y) :
   simpa [metricUniformContinuous] using
     (Metric.uniformContinuous_iff (f := f)).symm
 
-/-- Theorem 7.5.11. A continuous function from a compact metric space to another
+/- Theorem 7.5.11. A continuous function from a compact metric space to another
 metric space is uniformly continuous. -/
-theorem continuous_uniformContinuous_of_compact [CompactSpace X] {f : X → Y}
-    (hf : Continuous f) : UniformContinuous f := by
-  simpa using
-    (CompactSpace.uniformContinuous_of_continuous (f := f) hf)
+#check (CompactSpace.uniformContinuous_of_continuous :
+    ∀ [CompactSpace X] {f : X → Y}, Continuous f → UniformContinuous f)
 
 /-- Proposition 7.5.12. If `f : [a,b] × [c,d] → ℝ` is continuous, then
 `g : [c,d] → ℝ` defined by `g y = ∫ x in a..b, f (x,y)` is continuous. -/
@@ -233,67 +170,19 @@ theorem intervalIntegral_continuous_on_rectangle {a b c d : ℝ}
       (a₀ := a) (b₀ := b)
       (hf := hcont))
 
-/-- Example 7.5.13. A `K`-Lipschitz map between metric spaces is uniformly
+/- Example 7.5.13. A `K`-Lipschitz map between metric spaces is uniformly
 continuous. Conversely, the square root on `[0,1]` is uniformly continuous but
 fails to be Lipschitz. -/
-theorem lipschitz_uniformContinuous {K : NNReal} {f : X → Y}
-    (hf : LipschitzWith K f) : UniformContinuous f := by
-  simpa using hf.uniformContinuous
+#check (LipschitzWith.uniformContinuous :
+    ∀ {K : NNReal} {f : X → Y}, LipschitzWith K f → UniformContinuous f)
 
-theorem sqrt_uniformContinuous_on_Icc :
-    UniformContinuous (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x) := by
-  simpa using
-    (continuous_uniformContinuous_of_compact
-      (X := Set.Icc (0 : ℝ) 1) (Y := ℝ)
-      (f := fun x => Real.sqrt x)
-      (hf := Real.continuous_sqrt.comp continuous_subtype_val))
+/- Example 7.5.13. The square root on `[0,1]` is uniformly continuous. -/
+#check (Real.uniformContinuous_sqrt_Icc :
+    UniformContinuous (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x))
 
-theorem sqrt_not_Lipschitz_on_Icc :
-    ¬ ∃ K : NNReal, LipschitzWith K (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x) := by
-  classical
-  intro h
-  rcases h with ⟨K, hK⟩
-  have hKge1 : (1 : ℝ) ≤ (K : ℝ) := by
-    have h := hK.dist_le_mul (x := ⟨1, by norm_num⟩) (y := ⟨0, by norm_num⟩)
-    change dist (Real.sqrt (1 : ℝ)) (Real.sqrt 0) ≤ (K : ℝ) * dist (1 : ℝ) 0 at h
-    have hsqrt : dist (Real.sqrt (1 : ℝ)) (Real.sqrt 0) = (1 : ℝ) := by norm_num
-    have hdist : dist (1 : ℝ) 0 = (1 : ℝ) := by norm_num
-    have : (1 : ℝ) ≤ (K : ℝ) * (1 : ℝ) := by simpa [hsqrt, hdist] using h
-    simpa using this
-  have hKpos : 0 < (K : ℝ) := lt_of_lt_of_le (by norm_num) hKge1
-  set t : ℝ := 1 / (2 * (K : ℝ))
-  have ht_pos : 0 < t := by
-    have hden_pos : 0 < 2 * (K : ℝ) := mul_pos (by norm_num) hKpos
-    exact one_div_pos.mpr hden_pos
-  have ht_nonneg : 0 ≤ t := le_of_lt ht_pos
-  have ht_le_half : t ≤ 1 / 2 := by
-    have hden_le : (2 : ℝ) ≤ 2 * (K : ℝ) := by nlinarith
-    have htwo_pos : 0 < (2 : ℝ) := by norm_num
-    have h := one_div_le_one_div_of_le htwo_pos hden_le
-    simpa [t, mul_comm, mul_left_comm, mul_assoc] using h
-  have htsq_le_one : t ^ 2 ≤ 1 := by
-    have htsq_le_half : t ^ 2 ≤ (1 / 2) ^ 2 := by nlinarith [ht_nonneg, ht_le_half]
-    have hhalf_sq_le_one : (1 / 2 : ℝ) ^ 2 ≤ 1 := by norm_num
-    exact htsq_le_half.trans hhalf_sq_le_one
-  set x0 : Set.Icc (0 : ℝ) 1 := ⟨t ^ 2, by exact ⟨sq_nonneg t, htsq_le_one⟩⟩
-  set y0 : Set.Icc (0 : ℝ) 1 := ⟨0, by simp⟩
-  have hineq := hK.dist_le_mul x0 y0
-  change dist (Real.sqrt (x0 : ℝ)) (Real.sqrt (y0 : ℝ))
-      ≤ (K : ℝ) * dist (x0 : ℝ) (y0 : ℝ) at hineq
-  simp [x0, y0] at hineq
-  have hineq' : t ≤ (K : ℝ) * t ^ 2 := by
-    simpa [Real.sqrt_sq_eq_abs, abs_of_nonneg ht_nonneg] using hineq
-  have hcontr : (1 : ℝ) ≤ (K : ℝ) * t := by
-    have hfactor_nonneg : 0 ≤ 1 / t := le_of_lt (one_div_pos.mpr ht_pos)
-    have h := mul_le_mul_of_nonneg_left hineq' hfactor_nonneg
-    have ht_ne : t ≠ 0 := ne_of_gt ht_pos
-    simpa [pow_two, ht_ne, mul_comm, mul_left_comm, mul_assoc] using h
-  have hKne : (K : ℝ) ≠ 0 := ne_of_gt hKpos
-  have hcalc : (K : ℝ) * t = (1 : ℝ) / 2 := by
-    unfold t
-    field_simp [hKne]
-  have : (1 : ℝ) ≤ (1 / 2 : ℝ) := by simpa [hcalc] using hcontr
-  linarith
+/- Example 7.5.13. The square root on `[0,1]` fails to be Lipschitz. -/
+#check (Real.not_lipschitzWith_sqrt_Icc :
+    ¬ ∃ K : NNReal, LipschitzWith K (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x))
 
 /-- Definition 7.5.14. In a metric space `(X, d)` and subset `S`, a point `p`
 is a cluster point of `S` if every open ball around `p` meets `S` at some point

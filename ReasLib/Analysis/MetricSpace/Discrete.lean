@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.MetricSpace.Sequence
+public import ReasLib.Analysis.MetricSpace.Axioms
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Topology.MetricSpace.Cauchy
@@ -96,6 +97,18 @@ lemma discreteMetric_eq_zero_iff {X : Type*} (a b : X) :
   classical
   by_cases h : a = b <;> simp [discreteMetric, h]
 
+/-- The discrete distance is nonnegative. -/
+lemma discreteMetric_nonneg {X : Type*} (a b : X) : 0 ≤ discreteMetric a b := by
+  classical
+  by_cases h : a = b <;> simp [discreteMetric, h]
+
+/-- The discrete distance satisfies the four explicit metric laws. -/
+lemma discreteMetric_metricAxioms (X : Type*) : MetricAxioms (discreteMetric (X := X)) where
+  eq_zero_iff := discreteMetric_eq_zero_iff
+  comm := discreteMetric_comm
+  triangle := discreteMetric_triangle
+  nonneg := discreteMetric_nonneg
+
 /-- The zero-or-one distance defines a metric on any type. -/
 @[implicit_reducible]
 noncomputable def discreteMetricSpace (X : Type*) : MetricSpace X :=
@@ -160,5 +173,206 @@ theorem discreteMetricSpace_closed_bounded_not_compact (X : Type*) [Infinite X] 
   intro hc
   exact hnc ((@isCompact_univ_iff X
     (discreteMetricSpace X).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace).mp hc)
+
+section
+
+universe u v
+
+open Filter
+open scoped Topology
+
+variable {X : Type u} [PseudoMetricSpace X] [DecidableEq X]
+
+/-- In a zero-or-one pseudometric, two points have distance less than one exactly when they are equal. -/
+lemma discreteMetric_dist_lt_one_iff_eq
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    {x y : X} :
+    dist x y < 1 ↔ x = y := by
+  classical
+  by_cases hxy : x = y
+  · subst hxy
+    simp
+  · have hval : dist x y = 1 := by simpa [hxy] using hdiscrete x y
+    constructor
+    · intro hlt
+      have : False := by linarith
+      exact this.elim
+    · intro hcontr
+      exact (hxy hcontr).elim
+
+/-- Every ball of positive radius at most one in a zero-or-one pseudometric is a singleton. -/
+lemma discreteMetric_ball_eq_singleton
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    (x : X) {r : ℝ}
+    (hrpos : 0 < r) (hrle : r ≤ 1) :
+    Metric.ball x r = ({x} : Set X) := by
+  classical
+  ext y
+  constructor
+  · intro hy
+    have hy' : dist y x < 1 :=
+      lt_of_lt_of_le (by simpa [Metric.mem_ball] using hy) hrle
+    have hy_eq :
+        y = x :=
+      (discreteMetric_dist_lt_one_iff_eq (X := X) hdiscrete).1 hy'
+    simp [hy_eq]
+  · intro hy
+    rcases Set.mem_singleton_iff.mp hy with rfl
+    have hpos : (0 : ℝ) < r := hrpos
+    simpa [Metric.mem_ball] using hpos
+
+/-- Every Cauchy sequence for a zero-or-one pseudometric is eventually constant. -/
+lemma discreteMetric_cauchySeq_eventually_const
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    (u : ℕ → X)
+    (hu : CauchySeq u) :
+    ∃ x0, u =ᶠ[atTop] fun _ => x0 := by
+  classical
+  rcases (Metric.cauchySeq_iff (u := u)).1 hu (1 / 2 : ℝ) (by norm_num) with
+    ⟨M, hM⟩
+  refine ⟨u M, ?_⟩
+  refine (eventually_atTop.2 ⟨M, ?_⟩)
+  intro n hn
+  have hdist : dist (u n) (u M) < (1 / 2 : ℝ) := hM n hn M le_rfl
+  have hlt : dist (u n) (u M) < 1 := lt_of_lt_of_le hdist (by norm_num)
+  exact (discreteMetric_dist_lt_one_iff_eq (X := X) hdiscrete).1 hlt
+
+/-- Every pseudometric space whose distance is zero on equal points and one on distinct points is complete. -/
+theorem discreteMetric_complete
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1)) :
+    CompleteSpace X := by
+  classical
+  refine Metric.complete_of_cauchySeq_tendsto ?_
+  intro u hC
+  rcases
+      discreteMetric_cauchySeq_eventually_const (X := X) hdiscrete u hC with
+    ⟨x0, hx0⟩
+  have hconst : Tendsto (fun _ : ℕ => x0) atTop (𝓝 x0) := tendsto_const_nhds
+  have hlim :
+      Tendsto u atTop (𝓝 x0) :=
+    (tendsto_congr' (hx0.symm : (fun _ : ℕ => x0) =ᶠ[atTop] u)).mp hconst
+  exact ⟨x0, hlim⟩
+
+/-- Every subset of an infinite zero-or-one pseudometric space is closed and bounded. -/
+theorem discreteMetric_closed_and_bounded
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    (hXinf : Infinite X) (K : Set X) :
+    IsClosed K ∧ Bornology.IsBounded K := by
+  classical
+  have hOpen : IsOpen K := by
+    refine isOpen_iff_mem_nhds.mpr ?_
+    intro x hxK
+    have hsubset : Metric.ball x (1 / 2 : ℝ) ⊆ K := by
+      intro y hy
+      have hy' :
+          y = x :=
+        (discreteMetric_dist_lt_one_iff_eq (X := X) hdiscrete).1
+          (lt_of_lt_of_le hy (by norm_num))
+      simp [hy', hxK]
+    have hpos : (0 : ℝ) < (1 / 2 : ℝ) := by norm_num
+    have hballmem : Metric.ball x (1 / 2 : ℝ) ∈ 𝓝 x :=
+      Metric.ball_mem_nhds _ hpos
+    exact mem_of_superset hballmem hsubset
+  have hOpenCompl : IsOpen Kᶜ := by
+    refine isOpen_iff_mem_nhds.mpr ?_
+    intro x hxKc
+    have hsubset : Metric.ball x (1 / 2 : ℝ) ⊆ Kᶜ := by
+      intro y hy
+      have hy' :
+          y = x :=
+        (discreteMetric_dist_lt_one_iff_eq (X := X) hdiscrete).1
+          (lt_of_lt_of_le hy (by norm_num))
+      have hxnot : x ∉ K := by simpa using hxKc
+      have hynot : y ∉ K := by simpa [hy'] using hxnot
+      simpa using hynot
+    have hpos : (0 : ℝ) < (1 / 2 : ℝ) := by norm_num
+    have hballmem : Metric.ball x (1 / 2 : ℝ) ∈ 𝓝 x :=
+      Metric.ball_mem_nhds _ hpos
+    exact mem_of_superset hballmem hsubset
+  have hClosed : IsClosed K := by
+    simpa using hOpenCompl.isClosed_compl
+  let x0 : X := Classical.choice hXinf.nonempty
+  have hsubset : K ⊆ Metric.closedBall x0 1 := by
+    intro x hx
+    have hle : dist x x0 ≤ 1 := by
+      have h := hdiscrete x x0
+      by_cases hxx0 : x = x0
+      · subst hxx0
+        have : dist x0 x0 = (0 : ℝ) := dist_self _
+        linarith
+      · have hval : dist x x0 = 1 := by simpa [hxx0] using h
+        linarith
+    simpa [Metric.mem_closedBall] using hle
+  have hbounded :
+      Bornology.IsBounded K :=
+    (Metric.isBounded_iff_subset_closedBall (c := x0) (s := K)).2
+      ⟨1, hsubset⟩
+  exact ⟨hClosed, hbounded⟩
+
+/-- A subset of a zero-or-one pseudometric space is compact exactly when it is finite. -/
+theorem discreteMetric_compact_iff_finite
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    (K : Set X) :
+    IsCompact K ↔ Set.Finite K := by
+  classical
+  constructor
+  · intro hK
+    let U : K → Set X := fun k => ({(k : X)} : Set X)
+    have hUopen : ∀ k : K, IsOpen (U k) := by
+      intro k
+      have hball :
+          Metric.ball (k : X) (1 / 2 : ℝ) = ({(k : X)} : Set X) :=
+        discreteMetric_ball_eq_singleton (X := X) hdiscrete (k : X)
+          (by norm_num) (by norm_num)
+      have hsingleton : IsOpen ({(k : X)} : Set X) :=
+        hball ▸ (Metric.isOpen_ball :
+          IsOpen (Metric.ball (k : X) (1 / 2 : ℝ)))
+      simpa [U] using hsingleton
+    have hcover : K ⊆ ⋃ k : K, U k := by
+      intro x hx
+      refine Set.mem_iUnion.2 ?_
+      refine ⟨⟨x, hx⟩, ?_⟩
+      simp [U]
+    rcases hK.elim_finite_subcover (U := U) hUopen hcover with ⟨t, hsub⟩
+    have hfinite_image :
+        (Set.Finite (Subtype.val '' (t : Set K))) :=
+      (t.finite_toSet.image Subtype.val)
+    have hsubset : K ⊆ Subtype.val '' (t : Set K) := by
+      intro x hx
+      have hx' := hsub hx
+      rcases Set.mem_iUnion.mp hx' with ⟨k, hk⟩
+      rcases Set.mem_iUnion.mp hk with ⟨hkt, hxk⟩
+      have hx_eq : x = k := by
+        have : x ∈ ({(k : X)} : Set X) := hxk
+        simpa using this
+      have hk' : k ∈ (t : Set K) := by simpa using hkt
+      refine hx_eq ▸ ?_
+      exact Set.mem_image_of_mem Subtype.val hk'
+    exact hfinite_image.subset hsubset
+  · intro hfin
+    simpa using hfin.isCompact
+
+/-- Every open cover of any subset of a zero-or-one pseudometric space contains a ball of radius one half around each point of the subset. -/
+theorem discreteMetric_lebesgue_covering
+    (hdiscrete : ∀ x y : X, dist x y = (if x = y then 0 else 1))
+    (K : Set X)
+    {I : Type v} (U : I → Set X) (hUopen : ∀ i, IsOpen (U i))
+    (hcover : K ⊆ ⋃ i, U i) :
+    ∀ x ∈ K, ∃ i : I, Metric.ball x (1 / 2 : ℝ) ⊆ U i := by
+  classical
+  intro x hxK
+  have hxU : x ∈ ⋃ i, U i := hcover hxK
+  rcases Set.mem_iUnion.mp hxU with ⟨i, hi⟩
+  have hUi : IsOpen (U i) := hUopen i
+  refine ⟨i, ?_⟩
+  intro y hy
+  have hy' :
+      y = x :=
+    (discreteMetric_dist_lt_one_iff_eq (X := X) hdiscrete).1
+      (lt_of_lt_of_le hy (by norm_num))
+  simpa [hy'] using hi
+
+
+end
 
 end

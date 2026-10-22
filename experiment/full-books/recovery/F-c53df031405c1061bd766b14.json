@@ -42,7 +42,7 @@
     {
       "source_name": "abs_sub_le_of_mem_interval",
       "certificate": "recovered_6",
-      "public_reference": "_root_.abs_sub_le_of_mem_interval",
+      "public_reference": "_root_.Set.abs_sub_left_of_mem_uIcc",
       "method": "original_type_proof"
     },
     {
@@ -63,7 +63,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5eb5085a156eb1cf2526dca64a96ecc7b897cb755044c2d5910284f0eddd7954",
-  "source_target_sha256": "3a76c6ee1c3c19bcab00b6e55f4657aa9b9f007a8ac6009709649e519c350894"
+  "certificate_sha256": "f3f602120a5e920acc2db7e4295e4d08fd8a7996282e25b028416df93dd5e135",
+  "source_target_sha256": "6e0c3fd82dd4f8db0cae600699bf317dbaa385402a3c8bdb4cddcec0e774c0f1"
 }

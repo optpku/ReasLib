@@ -30,14 +30,14 @@ noncomputable def recovered_0 (n : ℕ) (x : ℝ) : ℝ :=
 
                                          
 
-example : @recovered_0 = @_root_.sinScaledSeq := rfl
+example : @recovered_0 = (by first | exact @_root_.sinScaledSeq | (apply _root_.sinScaledSeq <;> assumption) | (intros; apply _root_.sinScaledSeq <;> assumption)) := rfl
 #print axioms recovered_0
 
 def recovered_1 : ℝ → ℝ := fun _ => 0
 
                                                                          
 
-example : @recovered_1 = @_root_.sinScaledLimit := rfl
+example : @recovered_1 = (by first | exact @_root_.sinScaledLimit | (apply _root_.sinScaledLimit <;> assumption) | (intros; apply _root_.sinScaledLimit <;> assumption)) := rfl
 #print axioms recovered_1
 
 lemma recovered_2 {ε : ℝ} (hε : 0 < ε) :
@@ -46,6 +46,7 @@ lemma recovered_2 {ε : ℝ} (hε : 0 < ε) :
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.eventually_inv_sqrt_natCast_lt")
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.eventually_inv_sqrt_natCast_lt") (ε := ε) (hε := hε)
   | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.eventually_inv_sqrt_natCast_lt") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.eventually_inv_sqrt_natCast_lt") <;> assumption
 
 #print axioms recovered_2
 
@@ -55,6 +56,7 @@ lemma recovered_3 (n : ℕ) (x : ℝ) :
   | exact _root_.norm_sinScaledSeq_le_inv_sqrt
   | exact _root_.norm_sinScaledSeq_le_inv_sqrt (n := n) (x := x)
   | solve | apply _root_.norm_sinScaledSeq_le_inv_sqrt <;> assumption
+  | solve | symm; apply _root_.norm_sinScaledSeq_le_inv_sqrt <;> assumption
 
 #print axioms recovered_3
 
@@ -65,6 +67,7 @@ lemma recovered_4 (n : ℕ) (x : ℝ) :
   | exact _root_.deriv_sinScaledSeq
   | exact _root_.deriv_sinScaledSeq (n := n) (x := x)
   | solve | apply _root_.deriv_sinScaledSeq <;> assumption
+  | solve | symm; apply _root_.deriv_sinScaledSeq <;> assumption
 
 #print axioms recovered_4
 
@@ -74,6 +77,7 @@ lemma recovered_5 :
   first
   | exact _root_.helperForProposition_3_19_not_tendsto_deriv_at_zero
   | solve | apply _root_.helperForProposition_3_19_not_tendsto_deriv_at_zero <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_19_not_tendsto_deriv_at_zero <;> assumption
 
 #print axioms recovered_5
 
@@ -88,6 +92,7 @@ theorem recovered_6 :
   first
   | exact _root_.proposition_3_19
   | solve | apply _root_.proposition_3_19 <;> assumption
+  | solve | symm; apply _root_.proposition_3_19 <;> assumption
 
 #print axioms recovered_6
 
@@ -96,14 +101,14 @@ noncomputable def recovered_7 (n : ℕ) (x : ℝ) : ℝ :=
 
                                           
 
-example : @recovered_7 = @_root_.sqrtShiftedSeq := rfl
+example : @recovered_7 = (by first | exact @_root_.sqrtShiftedSeq | (apply _root_.sqrtShiftedSeq <;> assumption) | (intros; apply _root_.sqrtShiftedSeq <;> assumption)) := rfl
 #print axioms recovered_7
 
 def recovered_8 : ℝ → ℝ := fun x => |x|
 
                                                                                        
 
-example : @recovered_8 = @_root_.absFun := rfl
+example : @recovered_8 = (by first | exact @_root_.absFun | (apply _root_.absFun <;> assumption) | (intros; apply _root_.absFun <;> assumption)) := rfl
 #print axioms recovered_8
 
 lemma recovered_9 :
@@ -111,6 +116,7 @@ lemma recovered_9 :
   first
   | exact _root_.sqrtShiftedSeq_zero
   | solve | apply _root_.sqrtShiftedSeq_zero <;> assumption
+  | solve | symm; apply _root_.sqrtShiftedSeq_zero <;> assumption
 
 #print axioms recovered_9
 
@@ -119,6 +125,7 @@ lemma recovered_10 :
   first
   | exact _root_.helperForProposition_3_20_not_differentiableAt_absFun_zero
   | solve | apply _root_.helperForProposition_3_20_not_differentiableAt_absFun_zero <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_not_differentiableAt_absFun_zero <;> assumption
 
 #print axioms recovered_10
 
@@ -127,6 +134,7 @@ lemma recovered_11 :
   first
   | exact _root_.helperForProposition_3_20_Icc_mem_nhds_zero
   | solve | apply _root_.helperForProposition_3_20_Icc_mem_nhds_zero <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_Icc_mem_nhds_zero <;> assumption
 
 #print axioms recovered_11
 
@@ -135,6 +143,7 @@ lemma recovered_12 :
   first
   | exact _root_.helperForProposition_3_20_not_differentiableOn_absFun_Icc
   | solve | apply _root_.helperForProposition_3_20_not_differentiableOn_absFun_Icc <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_not_differentiableOn_absFun_Icc <;> assumption
 
 #print axioms recovered_12
 
@@ -143,6 +152,7 @@ lemma recovered_13 :
   first
   | exact _root_.helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero
   | solve | apply _root_.helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_not_differentiableOn_sqrtShiftedSeq_zero <;> assumption
 
 #print axioms recovered_13
 
@@ -151,6 +161,7 @@ lemma recovered_14 :
   first
   | exact _root_.helperForProposition_3_20_not_forall_differentiableOn
   | solve | apply _root_.helperForProposition_3_20_not_forall_differentiableOn <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_not_forall_differentiableOn <;> assumption
 
 #print axioms recovered_14
 
@@ -160,6 +171,7 @@ lemma recovered_15 {ε : ℝ} (hε : 0 < ε) :
   | exact _root_.helperForProposition_3_20_eventually_inv_lt
   | exact _root_.helperForProposition_3_20_eventually_inv_lt (ε := ε) (hε := hε)
   | solve | apply _root_.helperForProposition_3_20_eventually_inv_lt <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_eventually_inv_lt <;> assumption
 
 #print axioms recovered_15
 
@@ -169,6 +181,7 @@ lemma recovered_16 {ε : ℝ} (hε : 0 < ε) :
   | exact _root_.helperForProposition_3_20_eventually_inv_succ_lt
   | exact _root_.helperForProposition_3_20_eventually_inv_succ_lt (ε := ε) (hε := hε)
   | solve | apply _root_.helperForProposition_3_20_eventually_inv_succ_lt <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_eventually_inv_succ_lt <;> assumption
 
 #print axioms recovered_16
 
@@ -178,6 +191,7 @@ lemma recovered_17 (n : ℕ) (x : ℝ) :
   | exact _root_.norm_sqrtShiftedSeq_sub_abs_le_inv
   | exact _root_.norm_sqrtShiftedSeq_sub_abs_le_inv (n := n) (x := x)
   | solve | apply _root_.norm_sqrtShiftedSeq_sub_abs_le_inv <;> assumption
+  | solve | symm; apply _root_.norm_sqrtShiftedSeq_sub_abs_le_inv <;> assumption
 
 #print axioms recovered_17
 
@@ -187,6 +201,7 @@ lemma recovered_18 (n : ℕ) (hn : 1 ≤ n) (x : ℝ) :
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.sqrtShiftedSeq_inner_ne_zero")
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.sqrtShiftedSeq_inner_ne_zero") (n := n) (hn := hn) (x := x)
   | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.sqrtShiftedSeq_inner_ne_zero") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.sqrtShiftedSeq_inner_ne_zero") <;> assumption
 
 #print axioms recovered_18
 
@@ -197,6 +212,7 @@ lemma recovered_19
   | exact _root_.differentiableAt_sqrtShiftedSeq
   | exact _root_.differentiableAt_sqrtShiftedSeq (n := n) (hn := hn) (x := x)
   | solve | apply _root_.differentiableAt_sqrtShiftedSeq <;> assumption
+  | solve | symm; apply _root_.differentiableAt_sqrtShiftedSeq <;> assumption
 
 #print axioms recovered_19
 
@@ -207,6 +223,7 @@ lemma recovered_20
   | exact _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le
   | exact _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le (n := n) (hn := hn)
   | solve | apply _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_of_one_le <;> assumption
 
 #print axioms recovered_20
 
@@ -216,6 +233,7 @@ lemma recovered_21 (n : ℕ) :
   | exact _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ
   | exact _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ (n := n)
   | solve | apply _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ <;> assumption
+  | solve | symm; apply _root_.helperForProposition_3_20_differentiableOn_sqrtShiftedSeq_succ <;> assumption
 
 #print axioms recovered_21
 
@@ -226,6 +244,7 @@ theorem recovered_22 :
   first
   | exact _root_.proposition_3_20
   | solve | apply _root_.proposition_3_20 <;> assumption
+  | solve | symm; apply _root_.proposition_3_20 <;> assumption
 
 #print axioms recovered_22
 
@@ -238,6 +257,7 @@ lemma recovered_23
   | exact _root_.helperForTheorem_3_9_continuousOn_g_Icc
   | exact _root_.helperForTheorem_3_9_continuousOn_g_Icc (a := a) (b := b) (f := f) (g := g) (h_diff_cont := h_diff_cont) (h_unif := h_unif)
   | solve | apply _root_.helperForTheorem_3_9_continuousOn_g_Icc <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_9_continuousOn_g_Icc <;> assumption
 
 #print axioms recovered_23
 
@@ -248,6 +268,7 @@ lemma recovered_24
   | exact _root_.helperForTheorem_3_9_abs_sub_le_interval_length
   | exact _root_.helperForTheorem_3_9_abs_sub_le_interval_length (a := a) (b := b) (x := x) (x0 := x0) (ha := ha) (hx := hx) (hx0 := hx0)
   | solve | apply _root_.helperForTheorem_3_9_abs_sub_le_interval_length <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_9_abs_sub_le_interval_length <;> assumption
 
 #print axioms recovered_24
 
@@ -262,6 +283,7 @@ lemma recovered_25
   | exact _root_.helperForTheorem_3_9_sub_eq_integral_deriv
   | exact _root_.helperForTheorem_3_9_sub_eq_integral_deriv (a := a) (b := b) (f := f) (h_diff := h_diff) (h_diff_cont := h_diff_cont) (n := n) (hn := hn) (x0 := x0) (x := x) (hx0 := hx0) (hx := hx)
   | solve | apply _root_.helperForTheorem_3_9_sub_eq_integral_deriv <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_9_sub_eq_integral_deriv <;> assumption
 
 #print axioms recovered_25
 
@@ -277,6 +299,7 @@ lemma recovered_26
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.integral_error_bound")
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.integral_error_bound") (a := a) (b := b) (ha := ha) (f := f) (g := g) (gExt := gExt) (n := n) (x0 := x0) (x := x) (δ := δ) (h_gExt_eq := h_gExt_eq) (h_bound := h_bound) (hδ_nonneg := hδ_nonneg) (hx0 := hx0) (hx := hx)
   | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.integral_error_bound") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.integral_error_bound") <;> assumption
 
 #print axioms recovered_26
 
@@ -293,6 +316,7 @@ lemma recovered_27
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.dist_le_base_error_add_integral_error")
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.dist_le_base_error_add_integral_error") (a := a) (b := b) (f := f) (gExt := gExt) (h_diff := h_diff) (h_diff_cont := h_diff_cont) (n := n) (hn := hn) (x0 := x0) (x := x) (l := l) (hx0 := hx0) (hx := hx) (h_int_gExt := h_int_gExt)
   | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.dist_le_base_error_add_integral_error") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.dist_le_base_error_add_integral_error") <;> assumption
 
 #print axioms recovered_27
 
@@ -312,6 +336,7 @@ theorem recovered_28
   | exact _root_.uniformLimit_of_uniformlyConvergentDerivatives
   | exact _root_.uniformLimit_of_uniformlyConvergentDerivatives (a := a) (b := b) (ha := ha) (f := f) (g := g) (h_diff := h_diff) (h_diff_cont := h_diff_cont) (h_unif := h_unif) (hx0 := hx0)
   | solve | apply _root_.uniformLimit_of_uniformlyConvergentDerivatives <;> assumption
+  | solve | symm; apply _root_.uniformLimit_of_uniformlyConvergentDerivatives <;> assumption
 
 #print axioms recovered_28
 
@@ -321,7 +346,7 @@ noncomputable def recovered_29 {α β : Type*} [NormedAddCommGroup β] (s : Set 
                                                                                      
                           
 
-example : @recovered_29 = @_root_.supNormOn := rfl
+example : @recovered_29 = (by first | exact @_root_.supNormOn | (apply _root_.supNormOn <;> assumption) | (intros; apply _root_.supNormOn <;> assumption)) := rfl
 #print axioms recovered_29
 
 lemma recovered_30
@@ -335,6 +360,7 @@ lemma recovered_30
   | exact _root_.helperForTheorem_3_10_norm_deriv_le_supNormOn
   | exact _root_.helperForTheorem_3_10_norm_deriv_le_supNormOn (a := a) (b := b) (f := f) (h_diff_cont := h_diff_cont) (n := n) (x := x) (hx := hx)
   | solve | apply _root_.helperForTheorem_3_10_norm_deriv_le_supNormOn <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_norm_deriv_le_supNormOn <;> assumption
 
 #print axioms recovered_30
 
@@ -354,6 +380,7 @@ lemma recovered_31
   | exact _root_.helperForTheorem_3_10_tendstoUniformlyOn_derivSeries
   | exact _root_.helperForTheorem_3_10_tendstoUniformlyOn_derivSeries (a := a) (b := b) (f := f) (h_diff_cont := h_diff_cont) (h_summable := h_summable)
   | solve | apply _root_.helperForTheorem_3_10_tendstoUniformlyOn_derivSeries <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_tendstoUniformlyOn_derivSeries <;> assumption
 
 #print axioms recovered_31
 
@@ -368,7 +395,7 @@ noncomputable def recovered_32
 
                                                                                      
 
-example : @recovered_32 = @_root_.helperForTheorem_3_10_liftedPartialSum := rfl
+example : @recovered_32 = (by first | exact @_root_.helperForTheorem_3_10_liftedPartialSum | (apply _root_.helperForTheorem_3_10_liftedPartialSum <;> assumption) | (intros; apply _root_.helperForTheorem_3_10_liftedPartialSum <;> assumption)) := rfl
 #print axioms recovered_32
 
 lemma recovered_33
@@ -383,6 +410,7 @@ lemma recovered_33
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.IntervalExtension.0.IntervalExtension.continuous_derivPartialSum_restrict")
   | exact (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.IntervalExtension.0.IntervalExtension.continuous_derivPartialSum_restrict") (a := a) (b := b) (f := f) (h_diff_cont := h_diff_cont) (N := N)
   | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.IntervalExtension.0.IntervalExtension.continuous_derivPartialSum_restrict") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Calculus.IntervalExtension.0.IntervalExtension.continuous_derivPartialSum_restrict") <;> assumption
 
 #print axioms recovered_33
 
@@ -401,6 +429,7 @@ lemma recovered_34
   | exact _root_.hasDerivAt_derivPartialSumExtension
   | exact _root_.hasDerivAt_derivPartialSumExtension (a := a) (b := b) (ha := ha) (f := f) (h_diff_cont := h_diff_cont) (x0 := x0) (N := N) (x := x)
   | solve | apply _root_.hasDerivAt_derivPartialSumExtension <;> assumption
+  | solve | symm; apply _root_.hasDerivAt_derivPartialSumExtension <;> assumption
 
 #print axioms recovered_34
 
@@ -417,6 +446,7 @@ lemma recovered_35
   | exact _root_.deriv_derivPartialSumExtension
   | exact _root_.deriv_derivPartialSumExtension (a := a) (b := b) (ha := ha) (f := f) (h_diff_cont := h_diff_cont) (x0 := x0) (N := N) (x := x)
   | solve | apply _root_.deriv_derivPartialSumExtension <;> assumption
+  | solve | symm; apply _root_.deriv_derivPartialSumExtension <;> assumption
 
 #print axioms recovered_35
 
@@ -431,6 +461,7 @@ lemma recovered_36
   | exact _root_.helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc
   | exact _root_.helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc (a := a) (b := b) (ha := ha) (f := f) (h_diff_cont := h_diff_cont) (x0 := x0) (N := N) (x := x) (hx := hx)
   | solve | apply _root_.helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_deriv_liftedPartialSum_on_Icc <;> assumption
 
 #print axioms recovered_36
 
@@ -444,6 +475,7 @@ lemma recovered_37
   | exact _root_.helperForTheorem_3_10_differentiableOn_liftedPartialSum
   | exact _root_.helperForTheorem_3_10_differentiableOn_liftedPartialSum (a := a) (b := b) (ha := ha) (f := f) (h_diff_cont := h_diff_cont) (x0 := x0) (N := N)
   | solve | apply _root_.helperForTheorem_3_10_differentiableOn_liftedPartialSum <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_differentiableOn_liftedPartialSum <;> assumption
 
 #print axioms recovered_37
 
@@ -459,6 +491,7 @@ lemma recovered_38
   | exact _root_.helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum
   | exact _root_.helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum (a := a) (b := b) (ha := ha) (f := f) (h_diff_cont := h_diff_cont) (x0 := x0) (N := N)
   | solve | apply _root_.helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_continuousOn_deriv_liftedPartialSum <;> assumption
 
 #print axioms recovered_38
 
@@ -474,6 +507,7 @@ lemma recovered_39
   | exact _root_.helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc
   | exact _root_.helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc (a := a) (b := b) (ha := ha) (f := f) (h_diff := h_diff) (h_diff_cont := h_diff_cont) (x0 := x0) (x := x) (hx0 := hx0) (hx := hx) (N := N)
   | solve | apply _root_.helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc <;> assumption
+  | solve | symm; apply _root_.helperForTheorem_3_10_lifted_eq_rawPartialSum_on_Icc <;> assumption
 
 #print axioms recovered_39
 end Section07

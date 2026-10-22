@@ -6,109 +6,109 @@
     {
       "source_name": "differenceQuotient",
       "certificate": "recovered_0",
-      "public_reference": "_root_.differenceQuotient",
+      "public_reference": "_root_.slope",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "DifferentiableAtOn",
       "certificate": "recovered_1",
-      "public_reference": "_root_.DifferentiableAtOn",
+      "public_reference": "_root_.Real.DifferentiableAtOn",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "derivativeAtOn",
       "certificate": "recovered_2",
-      "public_reference": "_root_.derivativeAtOn",
+      "public_reference": "_root_.Real.derivativeAtOn",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "differentiableAtOn_iff_hasDerivAt",
       "certificate": "recovered_3",
-      "public_reference": "_root_.differentiableAtOn_iff_hasDerivAt",
+      "public_reference": "_root_.Real.differentiableAtOn_iff_hasDerivAt",
       "method": "original_type_proof"
     },
     {
       "source_name": "derivativeOn",
       "certificate": "recovered_4",
-      "public_reference": "_root_.derivativeOn",
+      "public_reference": "_root_.Real.derivativeOn",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "hasDerivAt_sq",
       "certificate": "recovered_5",
-      "public_reference": "_root_.hasDerivAt_sq",
+      "public_reference": "_root_.hasDerivAt_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_affine",
       "certificate": "recovered_6",
-      "public_reference": "_root_.hasDerivAt_affine",
+      "public_reference": "_root_.HasDerivAt.add_const",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_sqrt_pos",
       "certificate": "recovered_7",
-      "public_reference": "_root_.hasDerivAt_sqrt_pos",
+      "public_reference": "_root_.Real.hasDerivAt_sqrt",
       "method": "original_type_proof"
     },
     {
       "source_name": "differenceQuotient_abs_pos",
       "certificate": "recovered_8",
-      "public_reference": "_root_.differenceQuotient_abs_pos",
+      "public_reference": "_root_.Real.slope_abs_zero_pos",
       "method": "original_type_proof"
     },
     {
       "source_name": "differenceQuotient_abs_neg",
       "certificate": "recovered_9",
-      "public_reference": "_root_.differenceQuotient_abs_neg",
+      "public_reference": "_root_.Real.slope_abs_zero_neg",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_not_differentiable_at_zero",
       "certificate": "recovered_10",
-      "public_reference": "_root_.abs_not_differentiable_at_zero",
+      "public_reference": "_root_.not_differentiableAt_abs_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "differentiableAt_real_continuousAt",
       "certificate": "recovered_11",
-      "public_reference": "_root_.differentiableAt_real_continuousAt",
+      "public_reference": "_root_.DifferentiableAt.continuousAt",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_const_mul_at",
       "certificate": "recovered_12",
-      "public_reference": "_root_.deriv_const_mul_at",
+      "public_reference": "_root_.HasDerivAt.const_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_add_at",
       "certificate": "recovered_13",
-      "public_reference": "_root_.deriv_add_at",
+      "public_reference": "_root_.HasDerivAt.add",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_mul_at",
       "certificate": "recovered_14",
-      "public_reference": "_root_.deriv_mul_at",
+      "public_reference": "_root_.HasDerivAt.mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_div_at",
       "certificate": "recovered_15",
-      "public_reference": "_root_.deriv_div_at",
+      "public_reference": "_root_.HasDerivAt.div",
       "method": "original_type_proof"
     },
     {
       "source_name": "hasDerivAt_comp_at",
       "certificate": "recovered_16",
-      "public_reference": "_root_.hasDerivAt_comp_at",
+      "public_reference": "_root_.HasDerivAt.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "deriv_comp_at",
       "certificate": "recovered_17",
-      "public_reference": "_root_.deriv_comp_at",
+      "public_reference": "_root_.HasDerivAt.comp",
       "method": "original_type_proof"
     }
   ],
@@ -117,7 +117,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1f8e3126c7df3c3e8020cd41ecec9f87cfeb1f6a88f625e9877810d5827aec44",
-  "source_target_sha256": "4f8b1535d8511bb33b2eb7941a8ca9fb2402e7de938a4dac825f234abf11b64d"
+  "certificate_sha256": "6c373d4edd81eba2fa0480693806e68efc4c4f15c3a52235fb794b2e3b0cc130",
+  "source_target_sha256": "4380f9fc9eb7a7506bd8f5e899f5e9d000a79ee438af1f938d1800059aa1d898"
 }

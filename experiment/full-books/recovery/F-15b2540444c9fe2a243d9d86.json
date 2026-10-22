@@ -54,13 +54,13 @@
     {
       "source_name": "exp_mul_rpow",
       "certificate": "recovered_8",
-      "public_reference": "_root_.exp_mul_rpow",
+      "public_reference": "_root_.Real.exp_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "log_rpow_pos",
       "certificate": "recovered_9",
-      "public_reference": "_root_.log_rpow_pos",
+      "public_reference": "_root_.Real.log_rpow",
       "method": "original_type_proof"
     }
   ],
@@ -69,7 +69,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "38f5603e0e5cf2be17ddbfea6f5a513e1bf8bb935c00c0b2fcc49cda32fae2cf",
-  "source_target_sha256": "5967a8dde8929a3659feae297320a8de5be0e8e2a4590e91425e66a47d2bcadc"
+  "certificate_sha256": "dc8692e67f729e0213c035e42e6c99fdf486419732717684b41363e51b71d4a1",
+  "source_target_sha256": "47bebfc025321f9222ee85dcc99dbf074107f119e437b666a887bcb633786e57"
 }

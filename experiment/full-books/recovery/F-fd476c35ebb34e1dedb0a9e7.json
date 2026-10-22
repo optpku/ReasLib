@@ -72,19 +72,19 @@
     {
       "source_name": "tendsto_linear_shift_atTop",
       "certificate": "recovered_11",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.tendsto_linear_shift_atTop\")",
+      "public_reference": "_root_.tendsto_linear_shift_atTop",
       "method": "original_type_proof"
     },
     {
       "source_name": "sin_pi_two_n_add_half",
       "certificate": "recovered_12",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_half\")",
+      "public_reference": "_root_.sin_pi_two_n_add_half",
       "method": "original_type_proof"
     },
     {
       "source_name": "sin_pi_two_n_add_three_halves",
       "certificate": "recovered_13",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Trigonometric.0.Real.sin_pi_two_n_add_three_halves\")",
+      "public_reference": "_root_.sin_pi_two_n_add_three_halves",
       "method": "original_type_proof"
     },
     {
@@ -120,13 +120,13 @@
     {
       "source_name": "example_3_5_7_lower_bound",
       "certificate": "recovered_19",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.one_add_sq_div_one_add_lower_bound\")",
+      "public_reference": "_root_.example_3_5_7_lower_bound",
       "method": "original_type_proof"
     },
     {
       "source_name": "example_3_5_7_half_eventually",
       "certificate": "recovered_20",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_half_gt_atTop\")",
+      "public_reference": "_root_.example_3_5_7_half_eventually",
       "method": "original_type_proof"
     },
     {
@@ -144,7 +144,7 @@
     {
       "source_name": "neg_quad_eventually_le",
       "certificate": "recovered_23",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.Real.0.Real.eventually_neg_sq_add_le\")",
+      "public_reference": "_root_.neg_quad_eventually_le",
       "method": "original_type_proof"
     },
     {
@@ -173,6 +173,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f7f201800baec2b611062fa7eef45c8f6baff59d2aa8511c4c3bc35f3c89f1a1",
+  "certificate_sha256": "05deebf32641b12d47a22af340431f13186a73cce940a1a2136495a759140277",
   "source_target_sha256": "999c430760003ee034a4e215d47d7d6444ca292219133860e69e679121b728ea"
 }

@@ -96,7 +96,7 @@
     {
       "source_name": "continuousOn_inv_Ioi",
       "certificate": "recovered_15",
-      "public_reference": "_root_.ContinuousOn.inv\u2080",
+      "public_reference": "_root_.ContinuousOn.div",
       "method": "original_type_proof"
     },
     {

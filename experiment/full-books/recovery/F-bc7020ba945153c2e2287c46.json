@@ -78,73 +78,73 @@
     {
       "source_name": "monotoneOn_left_limit_sup",
       "certificate": "recovered_12",
-      "public_reference": "_root_.monotoneOn_left_limit_sup",
+      "public_reference": "_root_.Real.monotoneOn_left_limit_sup",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotoneOn_left_limit_atTop",
       "certificate": "recovered_13",
-      "public_reference": "_root_.monotoneOn_left_limit_atTop",
+      "public_reference": "_root_.Real.monotoneOn_left_limit_atTop",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotoneOn_right_limit_inf",
       "certificate": "recovered_14",
-      "public_reference": "_root_.monotoneOn_right_limit_inf",
+      "public_reference": "_root_.Real.monotoneOn_right_limit_inf",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotoneOn_right_limit_atBot",
       "certificate": "recovered_15",
-      "public_reference": "_root_.monotoneOn_right_limit_atBot",
+      "public_reference": "_root_.Real.monotoneOn_right_limit_atBot",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotoneOn_limit_atTop_cases",
       "certificate": "recovered_16",
-      "public_reference": "_root_.monotoneOn_limit_atTop_cases",
+      "public_reference": "_root_.Real.monotoneOn_limit_atTop_cases",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotoneOn_limit_atBot_cases",
       "certificate": "recovered_17",
-      "public_reference": "_root_.monotoneOn_limit_atBot_cases",
+      "public_reference": "_root_.Real.monotoneOn_limit_atBot_cases",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_left_limit_inf",
       "certificate": "recovered_18",
-      "public_reference": "_root_.antitoneOn_left_limit_inf",
+      "public_reference": "_root_.Real.antitoneOn_left_limit_inf",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_left_limit_atBot",
       "certificate": "recovered_19",
-      "public_reference": "_root_.antitoneOn_left_limit_atBot",
+      "public_reference": "_root_.Real.antitoneOn_left_limit_atBot",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_right_limit_sup",
       "certificate": "recovered_20",
-      "public_reference": "_root_.antitoneOn_right_limit_sup",
+      "public_reference": "_root_.Real.antitoneOn_right_limit_sup",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_right_limit_atTop",
       "certificate": "recovered_21",
-      "public_reference": "_root_.antitoneOn_right_limit_atTop",
+      "public_reference": "_root_.Real.antitoneOn_right_limit_atTop",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_limit_atTop_cases",
       "certificate": "recovered_22",
-      "public_reference": "_root_.antitoneOn_limit_atTop_cases",
+      "public_reference": "_root_.Real.antitoneOn_limit_atTop_cases",
       "method": "original_type_proof"
     },
     {
       "source_name": "antitoneOn_limit_atBot_cases",
       "certificate": "recovered_23",
-      "public_reference": "_root_.antitoneOn_limit_atBot_cases",
+      "public_reference": "_root_.Real.antitoneOn_limit_atBot_cases",
       "method": "original_type_proof"
     },
     {
@@ -156,19 +156,19 @@
     {
       "source_name": "closure_left_slice_of_ordConnected",
       "certificate": "recovered_25",
-      "public_reference": "_root_.closure_left_slice_of_ordConnected",
+      "public_reference": "_root_.Set.OrdConnected.mem_closure_inter_Iio",
       "method": "original_type_proof"
     },
     {
       "source_name": "closure_right_slice_of_ordConnected",
       "certificate": "recovered_26",
-      "public_reference": "_root_.closure_right_slice_of_ordConnected",
+      "public_reference": "_root_.Set.OrdConnected.mem_closure_inter_Ioi",
       "method": "original_type_proof"
     },
     {
       "source_name": "monotone_range_interval_iff_continuous",
       "certificate": "recovered_27",
-      "public_reference": "_root_.monotone_range_interval_iff_continuous",
+      "public_reference": "_root_.Real.monotone_range_ordConnected_iff_continuous",
       "method": "original_type_proof"
     },
     {
@@ -180,7 +180,7 @@
     {
       "source_name": "example_3_6_5",
       "certificate": "recovered_29",
-      "public_reference": "_root_.example_3_6_5",
+      "public_reference": "_root_.Real.exists_strictMonoOn_Icc_discontinuous_at_one_sub_inv_nat",
       "method": "original_type_proof"
     },
     {
@@ -192,7 +192,7 @@
     {
       "source_name": "example_3_6_7",
       "certificate": "recovered_31",
-      "public_reference": "_root_.example_3_6_7",
+      "public_reference": "_root_.Real.jump_function_discontinuous_range_continuous_inverse",
       "method": "original_type_proof"
     }
   ],
@@ -201,7 +201,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "965a9e6bb9307d913cf9130747f0022f5765962f36477993b1f95fcf615244e7",
-  "source_target_sha256": "e3c4e76b88b576e8439c32951d13bfca1d80fbb881859fab02bab340aa502acd"
+  "certificate_sha256": "0822b0dde7893fe8fa254b60a7897715d12d04e26da72f7117d38394be7c89d7",
+  "source_target_sha256": "dbed2a14e32546e466502ea4f9fe7f9d70d83571db16adf52c177eb580667e36"
 }

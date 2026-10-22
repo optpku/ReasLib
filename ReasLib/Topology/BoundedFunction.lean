@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.Bounded
 public import Mathlib.Tactic.Linarith
 
@@ -23,6 +24,36 @@ lemma mem_space_iff_nonempty_isBounded_range {X Y : Type*} [MetricSpace Y]
   · rintro ⟨⟨y0⟩, hf⟩
     rcases (Metric.isBounded_iff_subset_closedBall y0).1 hf with ⟨M, hM⟩
     exact ⟨y0, M, fun x => hM ⟨x, rfl⟩⟩
+
+/-- A function belongs to the bounded function space if and only if all its values
+lie in an open ball of positive radius. -/
+lemma mem_space_iff_exists_pos {X Y : Type*} [MetricSpace Y] (f : X → Y) :
+    f ∈ space X Y ↔ ∃ y0 : Y, ∃ R : ℝ, 0 < R ∧ ∀ x, dist (f x) y0 < R := by
+  constructor
+  · rintro ⟨y0, M, hM⟩
+    refine ⟨y0, max M 0 + 1, ?_, ?_⟩
+    · linarith [le_max_right M 0]
+    · intro x
+      linarith [hM x, le_max_left M 0]
+  · rintro ⟨y0, R, _, hR⟩
+    exact ⟨y0, R, fun x => (hR x).le⟩
+
+/-- A function at uniformly bounded distance from a bounded function is bounded. -/
+lemma mem_space_of_dist_le {X Y : Type*} [MetricSpace Y]
+    {f g : X → Y} {C : ℝ} (hg : g ∈ space X Y)
+    (hfg : ∀ x, dist (f x) (g x) ≤ C) : f ∈ space X Y := by
+  rcases hg with ⟨y0, M, hM⟩
+  refine ⟨y0, C + M, fun x => ?_⟩
+  exact (dist_triangle (f x) (g x) y0).trans (add_le_add (hfg x) (hM x))
+
+/-- A uniform limit of bounded functions is bounded. -/
+lemma mem_space_of_tendstoUniformly {X Y : Type*} [MetricSpace Y]
+    {fseq : ℕ → X → Y} {f : X → Y}
+    (h_unif : TendstoUniformly fseq f Filter.atTop)
+    (hbounded : ∀ n, fseq n ∈ space X Y) : f ∈ space X Y := by
+  have h := Metric.tendstoUniformly_iff.1 h_unif 1 zero_lt_one
+  obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 h
+  exact mem_space_of_dist_le (hbounded N) (fun x => (hN N le_rfl x).le)
 
 /-- The supremum of the pointwise distances between two bounded functions,
 with value zero on an empty domain. -/

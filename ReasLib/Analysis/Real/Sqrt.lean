@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.Data.Real.Sqrt
+public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Topology.UniformSpace.HeineCantor
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
@@ -440,5 +442,59 @@ lemma uniformContinuous_sqrt_Ici_zero :
         |Real.sqrt (x : ℝ) - Real.sqrt (y : ℝ)| := by
     simp [Real.dist_eq]
   simpa [hdist] using hstrict
+
+/-- The square root is uniformly continuous on the closed interval `[0, 1]`. -/
+theorem uniformContinuous_sqrt_Icc :
+    UniformContinuous (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x) := by
+  exact CompactSpace.uniformContinuous_of_continuous
+    (Real.continuous_sqrt.comp continuous_subtype_val)
+
+/-- There is no Lipschitz constant for the square root on the closed interval `[0, 1]`. -/
+theorem not_lipschitzWith_sqrt_Icc :
+    ¬ ∃ K : NNReal, LipschitzWith K (fun x : Set.Icc (0 : ℝ) 1 => Real.sqrt x) := by
+  classical
+  intro h
+  rcases h with ⟨K, hK⟩
+  have hKge1 : (1 : ℝ) ≤ (K : ℝ) := by
+    have h := hK.dist_le_mul (x := ⟨1, by norm_num⟩) (y := ⟨0, by norm_num⟩)
+    change dist (Real.sqrt (1 : ℝ)) (Real.sqrt 0) ≤ (K : ℝ) * dist (1 : ℝ) 0 at h
+    have hsqrt : dist (Real.sqrt (1 : ℝ)) (Real.sqrt 0) = (1 : ℝ) := by norm_num
+    have hdist : dist (1 : ℝ) 0 = (1 : ℝ) := by norm_num
+    have : (1 : ℝ) ≤ (K : ℝ) * (1 : ℝ) := by simpa [hsqrt, hdist] using h
+    simpa using this
+  have hKpos : 0 < (K : ℝ) := lt_of_lt_of_le (by norm_num) hKge1
+  set t : ℝ := 1 / (2 * (K : ℝ))
+  have ht_pos : 0 < t := by
+    have hden_pos : 0 < 2 * (K : ℝ) := mul_pos (by norm_num) hKpos
+    exact one_div_pos.mpr hden_pos
+  have ht_nonneg : 0 ≤ t := le_of_lt ht_pos
+  have ht_le_half : t ≤ 1 / 2 := by
+    have hden_le : (2 : ℝ) ≤ 2 * (K : ℝ) := by nlinarith
+    have htwo_pos : 0 < (2 : ℝ) := by norm_num
+    have h := one_div_le_one_div_of_le htwo_pos hden_le
+    simpa [t, mul_comm, mul_left_comm, mul_assoc] using h
+  have htsq_le_one : t ^ 2 ≤ 1 := by
+    have htsq_le_half : t ^ 2 ≤ (1 / 2) ^ 2 := by nlinarith [ht_nonneg, ht_le_half]
+    have hhalf_sq_le_one : (1 / 2 : ℝ) ^ 2 ≤ 1 := by norm_num
+    exact htsq_le_half.trans hhalf_sq_le_one
+  set x0 : Set.Icc (0 : ℝ) 1 := ⟨t ^ 2, by exact ⟨sq_nonneg t, htsq_le_one⟩⟩
+  set y0 : Set.Icc (0 : ℝ) 1 := ⟨0, by simp⟩
+  have hineq := hK.dist_le_mul x0 y0
+  change dist (Real.sqrt (x0 : ℝ)) (Real.sqrt (y0 : ℝ))
+      ≤ (K : ℝ) * dist (x0 : ℝ) (y0 : ℝ) at hineq
+  simp [x0, y0] at hineq
+  have hineq' : t ≤ (K : ℝ) * t ^ 2 := by
+    simpa [Real.sqrt_sq_eq_abs, abs_of_nonneg ht_nonneg] using hineq
+  have hcontr : (1 : ℝ) ≤ (K : ℝ) * t := by
+    have hfactor_nonneg : 0 ≤ 1 / t := le_of_lt (one_div_pos.mpr ht_pos)
+    have h := mul_le_mul_of_nonneg_left hineq' hfactor_nonneg
+    have ht_ne : t ≠ 0 := ne_of_gt ht_pos
+    simpa [pow_two, ht_ne, mul_comm, mul_left_comm, mul_assoc] using h
+  have hKne : (K : ℝ) ≠ 0 := ne_of_gt hKpos
+  have hcalc : (K : ℝ) * t = (1 : ℝ) / 2 := by
+    unfold t
+    field_simp [hKne]
+  have : (1 : ℝ) ≤ (1 / 2 : ℝ) := by simpa [hcalc] using hcontr
+  linarith
 
 end Real
