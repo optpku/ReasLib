@@ -1,6 +1,13 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30
+import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
+import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3
+import ReasLib.Analysis.Convex.EffectiveDomain
+import ReasLib.Analysis.Optimization.ProximalGradient
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -54,6 +61,7 @@ theorem recovered_0
   | exact _root_.mem_interior_effective_domain_of_coe_real
   | exact _root_.mem_interior_effective_domain_of_coe_real (f := f) (x := x)
   | solve | apply _root_.mem_interior_effective_domain_of_coe_real <;> assumption
+  | solve | symm; apply _root_.mem_interior_effective_domain_of_coe_real <;> assumption
 
 #print axioms recovered_0
 
@@ -63,7 +71,7 @@ def recovered_1
   ⟨x, mem_interior_effective_domain_of_coe_real f x⟩
 
 
-example : @recovered_1 = @_root_.interior_effective_domain_point_of_real := rfl
+example : @recovered_1 = (by first | exact @_root_.interior_effective_domain_point_of_real | (apply _root_.interior_effective_domain_point_of_real <;> assumption) | (intros; apply _root_.interior_effective_domain_point_of_real <;> assumption)) := rfl
 #print axioms recovered_1
 end CoeReal
 
@@ -82,6 +90,7 @@ theorem recovered_2
   | exact _root_.proximal_gradient_step_eq_singleton
   | exact _root_.proximal_gradient_step_eq_singleton (f := f) (g := g) (L := L) (x := x)
   | solve | apply _root_.proximal_gradient_step_eq_singleton <;> assumption
+  | solve | symm; apply _root_.proximal_gradient_step_eq_singleton <;> assumption
 
 #print axioms recovered_2
 
@@ -101,7 +110,7 @@ def recovered_3 (f g : E → EReal) [IsProperExtendedRealFunction g]
                                     
                                                                                        
 
-example : @recovered_3 = @_root_.prox_grad_operator := rfl
+example : @recovered_3 = (by first | exact @_root_.prox_grad_operator | (apply _root_.prox_grad_operator <;> assumption) | (intros; apply _root_.prox_grad_operator <;> assumption)) := rfl
 #print axioms recovered_3
 
 theorem recovered_4
@@ -114,6 +123,7 @@ theorem recovered_4
   | exact _root_.prox_grad_operator_eq_singleton
   | exact _root_.prox_grad_operator_eq_singleton (f := f) (g := g) (L := L) (x := x)
   | solve | apply _root_.prox_grad_operator_eq_singleton <;> assumption
+  | solve | symm; apply _root_.prox_grad_operator_eq_singleton <;> assumption
 
 #print axioms recovered_4
 section CoeReal
@@ -141,7 +151,7 @@ abbrev recovered_5
                                                                                                 
                                                                         
 
-example : @recovered_5 = @_root_.prox_gradient_operator := rfl
+example : @recovered_5 = (by first | exact @_root_.prox_gradient_operator | (apply _root_.prox_gradient_operator <;> assumption) | (intros; apply _root_.prox_gradient_operator <;> assumption)) := rfl
 #print axioms recovered_5
 
 @[simp] theorem recovered_6 (L : PosReal) (x : E) :
@@ -150,6 +160,7 @@ example : @recovered_5 = @_root_.prox_gradient_operator := rfl
   | exact _root_.prox_gradient_operator_apply
   | exact _root_.prox_gradient_operator_apply (L := L) (x := x)
   | solve | apply _root_.prox_gradient_operator_apply <;> assumption
+  | solve | symm; apply _root_.prox_gradient_operator_apply <;> assumption
 
 #print axioms recovered_6
 end CoeReal

@@ -2,6 +2,7 @@ module
 
 public import ReasLib.Analysis.Optimization.Proximal
 public import ReasLib.Analysis.Convex.EffectiveDomain
+public import ReasLib.Analysis.Convex.FunctionScaling
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 
 @[expose] public section
@@ -69,5 +70,80 @@ def proximal_gradient_trajectory_iterate
     (htraj : is_proximal_gradient_trajectory f g x L) (k : ℕ) :
     interior (effective_domain f) :=
   ⟨x k, proximal_gradient_trajectory_mem_interior_effective_domain htraj k⟩
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [ProperSpace E]
+
+/-- Under the proper lower semicontinuous convex hypotheses on `g`, every proximal-gradient
+step is a singleton. -/
+theorem proximal_gradient_step_eq_singleton
+    (f g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]
+    (L : Set.Ioi (0 : ℝ)) (x : E) :
+    ∃ y : E, proximal_gradient_step f g x L = {y} := by
+  let hg_closed : LowerSemicontinuous g := Fact.out
+  let hg_convex : is_convex_function g := Fact.out
+  let invL : Set.Ioi (0 : ℝ) :=
+    ⟨1 / (L : ℝ), one_div_pos.mpr (show 0 < (L : ℝ) from L.2)⟩
+  let hg_scaled :=
+    scaled_function_proper_closed_convex_of_pos g inferInstance hg_closed hg_convex invL
+  simpa [proximal_gradient_step, invL] using
+    prox_eq_singleton_of_proper_closed_convex
+      (((invL : EReal) • g))
+      hg_scaled.1
+      hg_scaled.2.1
+      hg_scaled.2.2
+      ((x : E) - (1 / (L : ℝ)) • ∇ (fun y ↦ (f y).toReal) (x : E))
+
+/-- For a proper lower semicontinuous convex function `g` and a positive parameter `L`, the
+proximal-gradient operator sends each point of the interior effective domain of `f` to the
+unique member of its proximal-gradient step. -/
+def prox_grad_operator (f g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)] (L : Set.Ioi (0 : ℝ)) :
+    interior (effective_domain f) → E :=
+  fun x ↦
+    Classical.choose <|
+      proximal_gradient_step_eq_singleton f g L (x : E)
+
+@[inherit_doc] scoped[Gradient] notation:max "T[" L ", " f ", " g "]" =>
+  prox_grad_operator f g L
+
+/-- The proximal-gradient step is the singleton containing the proximal-gradient operator's
+value. -/
+theorem prox_grad_operator_eq_singleton
+    (f g : E → EReal) [IsProperExtendedRealFunction g]
+    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]
+    (L : Set.Ioi (0 : ℝ)) (x : interior (effective_domain f)) :
+    proximal_gradient_step f g (x : E) L =
+      {T[L, f, g] x} :=
+  Classical.choose_spec <| proximal_gradient_step_eq_singleton f g L (x : E)
+
+section CoeReal
+
+variable (f : E → ℝ) (g : E → EReal)
+variable [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+  [Fact (is_convex_function g)]
+
+/-- The proximal-gradient operator for a real-valued function `f` evaluates the operator for
+`f.toEReal` at the canonical interior-domain point associated to each input. -/
+abbrev prox_gradient_operator
+    (f : E → ℝ) (g : E → EReal)
+    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]
+    [Fact (is_convex_function g)] (L : Set.Ioi (0 : ℝ)) : E → E :=
+  fun x ↦
+    T[L, f.toEReal, g] (interior_effective_domain_point_of_real f x)
+
+@[inherit_doc] scoped[Gradient] notation:max "T[" L "; " f ", " g "]" =>
+  prox_gradient_operator f g L
+
+/-- Evaluating the real-valued proximal-gradient operator at `x` is evaluating the operator
+for `f.toEReal` at the canonical interior-domain point associated to `x`. -/
+@[simp] theorem prox_gradient_operator_apply (L : Set.Ioi (0 : ℝ)) (x : E) :
+    T[L; f, g] x = T[L, f.toEReal, g] (interior_effective_domain_point_of_real f x) := rfl
+
+end CoeReal
 
 end

@@ -10,6 +10,7 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.ContinuousOn
 public import Mathlib.Topology.Constructions
+public import ReasLib.Data.EReal.Function
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -31,6 +32,26 @@ def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
 @[simp] lemma mem_effective_domain {f : E → EReal} {x : E} :
     x ∈ effective_domain f ↔ f x < ⊤ :=
   Iff.rfl
+
+section CoeReal
+
+variable [NormedAddCommGroup E]
+
+/-- Every point belongs to the interior of the effective domain of the `EReal` coercion of a
+real-valued function. -/
+theorem mem_interior_effective_domain_of_coe_real
+    (f : E → ℝ) (x : E) :
+    x ∈ interior (effective_domain (Function.toEReal f)) := by
+  simp [effective_domain]
+
+/-- A point of `E` canonically determines a point of the interior effective domain of the
+`EReal` coercion of a real-valued function. -/
+def interior_effective_domain_point_of_real
+    (f : E → ℝ) (x : E) :
+    interior (effective_domain (Function.toEReal f)) :=
+  ⟨x, mem_interior_effective_domain_of_coe_real f x⟩
+
+end CoeReal
 
 /-- The effective domain of the sum of two functions that avoid bottom is the intersection of
 their effective domains. -/

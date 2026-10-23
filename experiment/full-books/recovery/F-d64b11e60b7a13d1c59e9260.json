@@ -5,7 +5,7 @@
   "declarations": [
     {
       "source_name": "IsCompositeSmoothMinimizationProblem",
-      "method": "identical_structural_declaration"
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
     },
     {
       "source_name": "IsCompositeSmoothMinimizationProblem.f_effective_domain_nonempty",
@@ -56,6 +56,6 @@
     }
   ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "fdf0f96521df6f9fb1712fbaea9cb4555f86976cb85243deff7947c0107a18c5",
-  "source_target_sha256": "37b9281f8da8e3568769616c1b0b53b67d55862b00e6642c7b7f6bf6ad5c83a1"
+  "certificate_sha256": "c8fc4ed3b8edb28d461fb4f403534fb0953b7cd2d936379ffd23a4a0ead9ebb7",
+  "source_target_sha256": "754d81240d0450968e02ae71238d7a01faa5f9af9cfe21685c4e7c865debfb60"
 }

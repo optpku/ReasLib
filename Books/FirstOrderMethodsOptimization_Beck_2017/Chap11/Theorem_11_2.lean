@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Calculus.FDeriv.Add
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
 
