@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Tactic.FieldSimp
@@ -217,3 +219,125 @@ theorem derivativeInSeveralVariables_unique
   exact congrArg
     (fun T : EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin m) => (T v) i)
     hEqCLM
+
+open Classical
+
+/-- Canonical extension of `f : E → ℝ` to `ℝ`, taking value `0` off `E`. -/
+noncomputable def SubtypeExtension (E : Set ℝ) (f : E → ℝ) : ℝ → ℝ :=
+  fun x => if hx : x ∈ E then f ⟨x, hx⟩ else 0
+
+/-- The first derivative `f' : E → ℝ`, defined by the within-set derivative on `E`. -/
+noncomputable def FirstDerivativeSub (E : Set ℝ) (f : E → ℝ) : E → ℝ :=
+  fun x => derivWithin (SubtypeExtension E f) E x
+
+/-- Iterated derivatives on `E`: `f^(0)=f` and `f^(n+1)` is the first derivative of `f^(n)`. -/
+noncomputable def IteratedDerivativeSub (E : Set ℝ) (f : E → ℝ) : ℕ → E → ℝ
+  | 0 => f
+  | n + 1 => FirstDerivativeSub E (IteratedDerivativeSub E f n)
+
+/-- A function `f : E → ℝ` is once differentiable on `E` when it is differentiable within `E` at every point of `E`. -/
+def IsOnceDifferentiableSub (E : Set ℝ) (f : E → ℝ) : Prop :=
+  ∀ x : E, DifferentiableWithinAt ℝ (SubtypeExtension E f) E (x : ℝ)
+
+/-- A function on a real set is differentiable to order `k` when every point of the set lies in the closure of its punctured domain and its first `k` recursive subtype derivatives are once differentiable. The closure condition is required even at order zero. -/
+def IsKTimesDifferentiableSub (E : Set ℝ) (f : E → ℝ) : ℕ → Prop :=
+  fun k =>
+    (∀ x ∈ E, x ∈ closure (E \ {x})) ∧
+      Nat.rec (motive := fun _ => Prop) True
+        (fun n ih => IsOnceDifferentiableSub E (IteratedDerivativeSub E f n) ∧ ih) k
+
+/-- A function on `E` is smooth when it is `k`-times differentiable for every `k : ℕ`. -/
+def IsSmoothSub (E : Set ℝ) (f : E → ℝ) : Prop :=
+  ∀ k : ℕ, IsKTimesDifferentiableSub E f k
+
+/-- The zero extension agrees with the subtype function at each point of its domain. -/
+@[simp] theorem SubtypeExtension_apply_mem (E : Set ℝ) (f : E → ℝ)
+    (x : ℝ) (hx : x ∈ E) : SubtypeExtension E f x = f ⟨x, hx⟩ := by
+  simp [SubtypeExtension, hx]
+
+/-- The zero extension vanishes outside its domain. -/
+@[simp] theorem SubtypeExtension_apply_not_mem (E : Set ℝ) (f : E → ℝ)
+    (x : ℝ) (hx : x ∉ E) : SubtypeExtension E f x = 0 := by
+  simp [SubtypeExtension, hx]
+
+/-- The zeroth recursive subtype derivative is the original function. -/
+@[simp] theorem IteratedDerivativeSub_zero (E : Set ℝ) (f : E → ℝ) :
+    IteratedDerivativeSub E f 0 = f := rfl
+
+/-- The successor recursive subtype derivative is the first derivative of the preceding stage. -/
+theorem IteratedDerivativeSub_succ (E : Set ℝ) (f : E → ℝ) (n : ℕ) :
+    IteratedDerivativeSub E f (n + 1) = FirstDerivativeSub E (IteratedDerivativeSub E f n) := rfl
+
+/-- Every recursive subtype derivative agrees on its domain with the corresponding iterated within-set derivative of the zero extension. -/
+lemma iteratedDerivativeSub_eq_iteratedDerivWithin
+    (E : Set ℝ) (f : E → ℝ) :
+    ∀ k x (hx : x ∈ E),
+      IteratedDerivativeSub E f k ⟨x, hx⟩ =
+        iteratedDerivWithin k (SubtypeExtension E f) E x := by
+  intro k
+  induction k with
+  | zero =>
+      intro x hx
+      simp [IteratedDerivativeSub, iteratedDerivWithin_zero, SubtypeExtension, hx]
+  | succ k ih =>
+      intro x hx
+      have hEqOn :
+          Set.EqOn
+            (SubtypeExtension E (IteratedDerivativeSub E f k))
+            (iteratedDerivWithin k (SubtypeExtension E f) E)
+            E := by
+        intro y hy
+        have hyEq := ih y hy
+        simpa [SubtypeExtension, hy] using hyEq
+      have hEqAt :
+          (SubtypeExtension E (IteratedDerivativeSub E f k)) x =
+            iteratedDerivWithin k (SubtypeExtension E f) E x := by
+        have hxEq := ih x hx
+        simpa [SubtypeExtension, hx] using hxEq
+      calc
+        IteratedDerivativeSub E f (k + 1) ⟨x, hx⟩
+            = derivWithin (SubtypeExtension E (IteratedDerivativeSub E f k)) E x := by
+                rfl
+        _ = derivWithin (iteratedDerivWithin k (SubtypeExtension E f) E) E x := by
+              exact derivWithin_congr hEqOn hEqAt
+        _ = iteratedDerivWithin (k + 1) (SubtypeExtension E f) E x := by
+              rw [iteratedDerivWithin_succ]
+
+/-- If the zero extension is smooth on a set with unique within-set derivatives, every recursive subtype derivative is once differentiable. -/
+lemma isOnceDifferentiableSub_iteratedDerivativeSub_of_contDiffOn
+    {E : Set ℝ} (f : E → ℝ)
+    (hcont : ContDiffOn ℝ ⊤ (SubtypeExtension E f) E)
+    (hunique : UniqueDiffOn ℝ E) :
+    ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n) := by
+  intro n x
+  have hDiff :
+      DifferentiableWithinAt ℝ (iteratedDerivWithin n (SubtypeExtension E f) E) E x := by
+    exact (hcont.differentiableOn_iteratedDerivWithin
+      (by simpa using (WithTop.coe_lt_top : ((n : ℕ∞) : WithTop ℕ∞) < ⊤)) hunique) x x.property
+  have hEqOn :
+      Set.EqOn
+        (SubtypeExtension E (IteratedDerivativeSub E f n))
+        (iteratedDerivWithin n (SubtypeExtension E f) E)
+        E := by
+    intro y hy
+    have hyEq := iteratedDerivativeSub_eq_iteratedDerivWithin E f n y hy
+    simpa [SubtypeExtension, hy] using hyEq
+  have hEqAt :
+      (SubtypeExtension E (IteratedDerivativeSub E f n)) x =
+        iteratedDerivWithin n (SubtypeExtension E f) E x := by
+    have hxEq := iteratedDerivativeSub_eq_iteratedDerivWithin E f n x x.property
+    simpa [SubtypeExtension, x.property] using hxEq
+  exact hDiff.congr hEqOn hEqAt
+
+/-- If every point of a real set is in the closure of its punctured domain and every recursive subtype derivative is once differentiable, the function is differentiable to every finite order. -/
+lemma isKTimesDifferentiableSub_of_allOnceDifferentiable
+    {E : Set ℝ} (f : E → ℝ) (hNoIso : (∀ x ∈ E, x ∈ closure (E \ {x})))
+    (hOnce : ∀ n : ℕ, IsOnceDifferentiableSub E (IteratedDerivativeSub E f n)) :
+    ∀ k : ℕ, IsKTimesDifferentiableSub E f k := by
+  intro k
+  refine ⟨hNoIso, ?_⟩
+  induction k with
+  | zero =>
+      simp [IsKTimesDifferentiableSub]
+  | succ k ih =>
+      simpa [IsKTimesDifferentiableSub] using And.intro (hOnce k) ih

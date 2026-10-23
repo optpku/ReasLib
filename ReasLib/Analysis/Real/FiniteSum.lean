@@ -67,7 +67,7 @@ lemma sum_add_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
           simp [hmul, add_assoc]
 
 /-- The sum of squared coordinate sums is bounded by the square of the sum of the Euclidean lengths. -/
-private lemma sum_add_sq_le_rhs_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
+lemma sum_add_sq_le_rhs_sq {ι : Type*} (s : Finset ι) (a b : ι → ℝ) :
     s.sum (fun i : ι => (a i + b i) ^ (2 : ℕ)) ≤
       (Real.sqrt (s.sum (fun i : ι => (a i) ^ (2 : ℕ))) +
         Real.sqrt (s.sum (fun i : ι => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) := by

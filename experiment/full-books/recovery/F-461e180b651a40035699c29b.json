@@ -18,43 +18,43 @@
     {
       "source_name": "cauchySchwarz_sum_mul_upper",
       "certificate": "recovered_2",
-      "public_reference": "_root_.cauchySchwarz_sum_mul_upper",
+      "public_reference": "_root_.Real.sum_mul_le_sqrt_mul_sqrt",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySchwarz_sum_mul_lower",
       "certificate": "recovered_3",
-      "public_reference": "_root_.cauchySchwarz_sum_mul_lower",
+      "public_reference": "_root_.Real.neg_sqrt_mul_sqrt_le_sum_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySchwarz_abs_sum_mul",
       "certificate": "recovered_4",
-      "public_reference": "_root_.cauchySchwarz_abs_sum_mul",
+      "public_reference": "_root_.Real.abs_sum_mul_le_sqrt_mul_sqrt",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySchwarz_fin_sum_real",
       "certificate": "recovered_5",
-      "public_reference": "_root_.cauchySchwarz_fin_sum_real",
+      "public_reference": "_root_.Real.abs_sum_mul_le_sqrt_mul_sqrt",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_1_2_sum_add_sq",
       "certificate": "recovered_6",
-      "public_reference": "_root_.helperForTheorem_1_2_sum_add_sq",
+      "public_reference": "_root_.Real.sum_add_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_1_2_sum_add_sq_le_rhs_sq",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForTheorem_1_2_sum_add_sq_le_rhs_sq",
+      "public_reference": "_root_.Real.sum_add_sq_le_rhs_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "triangle_inequality_euclidean_norm_fin",
       "certificate": "recovered_8",
-      "public_reference": "_root_.triangle_inequality_euclidean_norm_fin",
+      "public_reference": "_root_.Real.sqrt_sum_add_sq_le",
       "method": "original_type_proof"
     },
     {
@@ -66,13 +66,13 @@
     {
       "source_name": "realDist",
       "certificate": "recovered_10",
-      "public_reference": "_root_.realDist",
+      "public_reference": "_root_.Dist.dist",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "realSeqConvergesFrom_iff_realDist_tendsto_zero",
       "certificate": "recovered_11",
-      "public_reference": "_root_.realSeqConvergesFrom_iff_realDist_tendsto_zero",
+      "public_reference": "_root_.RealSeqConvergesFrom.dist_iff",
       "method": "original_type_proof"
     },
     {
@@ -82,91 +82,91 @@
     {
       "source_name": "eq_zero_iff_of_self_of_eq_zero_imp",
       "certificate": "recovered_13",
-      "public_reference": "_root_.eq_zero_iff_of_self_of_eq_zero_imp",
+      "public_reference": "_root_.MetricAxioms.zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "self_of_eq_zero_iff",
       "certificate": "recovered_14",
-      "public_reference": "_root_.self_of_eq_zero_iff",
+      "public_reference": "_root_.MetricAxioms.zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "eq_of_eq_zero_of_eq_zero_iff",
       "certificate": "recovered_15",
-      "public_reference": "_root_.eq_of_eq_zero_of_eq_zero_iff",
+      "public_reference": "_root_.MetricAxioms.zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "proposition_1_1",
       "certificate": "recovered_16",
-      "public_reference": "_root_.proposition_1_1",
+      "public_reference": "_root_.MetricAxioms.zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "metricAxioms_dist",
       "certificate": "recovered_17",
-      "public_reference": "_root_.metricAxioms_dist",
+      "public_reference": "_root_.MetricAxioms.dist",
       "method": "original_type_proof"
     },
     {
       "source_name": "metricAxioms_realDist",
       "certificate": "recovered_18",
-      "public_reference": "_root_.metricAxioms_realDist",
+      "public_reference": "_root_.MetricAxioms.dist",
       "method": "original_type_proof"
     },
     {
       "source_name": "TaoMetricAxioms.self",
       "certificate": "TaoMetricAxioms.recovered_19",
-      "public_reference": "_root_.TaoMetricAxioms.self",
+      "public_reference": "_root_.MetricAxioms.self",
       "method": "original_type_proof"
     },
     {
       "source_name": "realDist_eq_abs_sub",
       "certificate": "recovered_20",
-      "public_reference": "_root_.realDist_eq_abs_sub",
+      "public_reference": "_root_.Real.dist_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "abs_sub_eq_realDist",
       "certificate": "recovered_21",
-      "public_reference": "_root_.abs_sub_eq_realDist",
+      "public_reference": "_root_.Real.dist_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "standardMetric",
       "certificate": "recovered_22",
-      "public_reference": "_root_.standardMetric",
+      "public_reference": "_root_.Dist.dist",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "standardMetric_eq_realDist",
       "certificate": "recovered_23",
-      "public_reference": "_root_.standardMetric_eq_realDist",
+      "public_reference": "_root_.Real.dist_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "metricAxioms_standardMetric",
       "certificate": "recovered_24",
-      "public_reference": "_root_.metricAxioms_standardMetric",
+      "public_reference": "_root_.MetricAxioms.dist",
       "method": "original_type_proof"
     },
     {
       "source_name": "inducedMetric",
       "certificate": "recovered_25",
-      "public_reference": "_root_.inducedMetric",
+      "public_reference": "_root_.Dist.dist",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "subspaceMetricSpace",
       "certificate": "recovered_26",
-      "public_reference": "_root_.subspaceMetricSpace",
+      "public_reference": "_root_.Subtype.metricSpace",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "euclideanMetric",
       "certificate": "recovered_27",
-      "public_reference": "_root_.euclideanMetric",
+      "public_reference": "_root_.Dist.dist",
       "method": "original_definition_rfl"
     },
     {
@@ -184,7 +184,7 @@
     {
       "source_name": "sum_abs_sub_sq_le_sq_sum_abs_sub",
       "certificate": "recovered_30",
-      "public_reference": "_root_.sum_abs_sub_sq_le_sq_sum_abs_sub",
+      "public_reference": "_root_.Finset.sum_sq_le_sq_sum_of_nonneg",
       "method": "original_type_proof"
     },
     {
@@ -214,37 +214,37 @@
     {
       "source_name": "prop_1_3_range_abs_sub_nonempty",
       "certificate": "recovered_35",
-      "public_reference": "_root_.prop_1_3_range_abs_sub_nonempty",
+      "public_reference": "_root_.Set.range_nonempty_iff_nonempty",
       "method": "original_type_proof"
     },
     {
       "source_name": "prop_1_3_bddAbove_range_abs_sub",
       "certificate": "recovered_36",
-      "public_reference": "_root_.prop_1_3_bddAbove_range_abs_sub",
+      "public_reference": "_root_.Set.Finite.bddAbove",
       "method": "original_type_proof"
     },
     {
       "source_name": "prop_1_3_abs_sub_le_supNormMetric",
       "certificate": "recovered_37",
-      "public_reference": "_root_.prop_1_3_abs_sub_le_supNormMetric",
+      "public_reference": "_root_.abs_sub_le_supNormMetric",
       "method": "original_type_proof"
     },
     {
       "source_name": "prop_1_3_supNormMetric_nonneg",
       "certificate": "recovered_38",
-      "public_reference": "_root_.prop_1_3_supNormMetric_nonneg",
+      "public_reference": "_root_.supNormMetric_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "prop_1_3_abs_sub_le_l2Distance",
       "certificate": "recovered_39",
-      "public_reference": "_root_.prop_1_3_abs_sub_le_l2Distance",
+      "public_reference": "_root_.abs_sub_le_l2Distance",
       "method": "original_type_proof"
     },
     {
       "source_name": "prop_1_3_l2Distance_le_sqrt_n_mul_supNormMetric",
       "certificate": "recovered_40",
-      "public_reference": "_root_.prop_1_3_l2Distance_le_sqrt_n_mul_supNormMetric",
+      "public_reference": "_root_.l2Distance_le_sqrt_n_mul_supNormMetric",
       "method": "original_type_proof"
     },
     {
@@ -262,7 +262,7 @@
     {
       "source_name": "tail_converges_of_converges",
       "certificate": "recovered_43",
-      "public_reference": "_root_.tail_converges_of_converges",
+      "public_reference": "_root_.MetricSeqConvergesFrom.tail",
       "method": "original_type_proof"
     },
     {
@@ -286,7 +286,7 @@
     {
       "source_name": "exists_uniform_index_forall_fin",
       "certificate": "recovered_47",
-      "public_reference": "_root_.exists_uniform_index_forall_fin",
+      "public_reference": "_root_.Filter.eventually_all",
       "method": "original_type_proof"
     },
     {
@@ -310,13 +310,13 @@
     {
       "source_name": "discreteMetric_eventually_eq_of_converges",
       "certificate": "recovered_51",
-      "public_reference": "_root_.discreteMetric_eventually_eq_of_converges",
+      "public_reference": "_root_.discreteMetric_converges_iff_eventually_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "discreteMetric_converges_of_eventually_eq",
       "certificate": "recovered_52",
-      "public_reference": "_root_.discreteMetric_converges_of_eventually_eq",
+      "public_reference": "_root_.discreteMetric_converges_iff_eventually_eq",
       "method": "original_type_proof"
     },
     {
@@ -328,13 +328,13 @@
     {
       "source_name": "metric_limit_unique",
       "certificate": "recovered_54",
-      "public_reference": "_root_.metric_limit_unique",
+      "public_reference": "_root_.SeqConvergesFromWith.unique",
       "method": "original_type_proof"
     },
     {
       "source_name": "metricAxioms_comp_bijective",
       "certificate": "recovered_55",
-      "public_reference": "_root_.metricAxioms_comp_bijective",
+      "public_reference": "_root_.MetricAxioms.comap",
       "method": "original_type_proof"
     },
     {
@@ -375,6 +375,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1c2556b156ebc8978ca4a8c49f6d59beb46487988ff716072c8095678f41b811",
-  "source_target_sha256": "f9b8608ec1b82b5252a809e14afbffc658ffa05844346d0f1971a3eb00b1085c"
+  "certificate_sha256": "3abbac62cfba2ed374d61abfda887d11f05dce55620bac2fecfc3d477440e770",
+  "source_target_sha256": "0a595a3fd25c2ac0f76f2d3bc17a04daf13b6580d8867c1c53d353982f508bbb"
 }

@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.InnerProductSpace.NormPow
+public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.ENNReal.Real
 
@@ -124,3 +126,121 @@ lemma root_const_pow_tendsto_const {c : ℝ} (hc : 0 ≤ c) :
   simpa [Real.rpow_one] using hpow'
 
 end Real
+
+@[expose] public section
+
+/-- The function `x ↦ |x|^3` on `ℝ`. -/
+def Real.absCube : ℝ → ℝ :=
+  fun x => |x| ^ (3 : ℕ)
+
+/-- The natural absolute cube agrees with the real power of exponent three. -/
+private lemma Real.absCube_eq_absRpowThree :
+    Real.absCube = fun x : ℝ => |x| ^ (3 : ℝ) := by
+  funext x
+  simp [Real.absCube]
+
+/-- The derivative of the absolute cube at `x` is `3 * x * |x|`. -/
+lemma Real.hasDerivAt_absCube (x : ℝ) :
+    HasDerivAt Real.absCube (3 * x * |x|) x := by
+  have hRpow := hasDerivAt_abs_rpow x (by norm_num : (1 : ℝ) < 3)
+  have hDerivEq : 3 * |x| ^ ((3 : ℝ) - 2) * x = 3 * x * |x| := by
+    calc
+      3 * |x| ^ ((3 : ℝ) - 2) * x = 3 * |x| ^ (1 : ℝ) * x := by norm_num
+      _ = 3 * |x| * x := by simp [Real.rpow_one]
+      _ = 3 * x * |x| := by ring
+  have hMain : HasDerivAt (fun y : ℝ => |y| ^ (3 : ℝ)) (3 * x * |x|) x :=
+    hRpow.congr_deriv hDerivEq
+  simpa [Real.absCube_eq_absRpowThree] using hMain
+
+/-- The function `x ↦ x * |x|` has derivative `2 * |x|` at every real point. -/
+lemma Real.hasDerivAt_mul_abs (x : ℝ) :
+    HasDerivAt (fun y : ℝ => y * |y|) (2 * |x|) x := by
+  by_cases hx0 : x = 0
+  · subst hx0
+    have hZero : HasDerivAt (fun y : ℝ => y * |y|) 0 0 := by
+      refine (hasDerivAt_iff_tendsto_slope_zero).2 ?_
+      have hAbs : Filter.Tendsto (fun t : ℝ => |t|) (nhdsWithin (0 : ℝ) ({0}ᶜ)) (nhds (0 : ℝ)) := by
+        have hcont : Continuous (fun t : ℝ => |t|) := continuous_abs
+        simpa using hcont.continuousAt.tendsto.mono_left
+          (nhdsWithin_le_nhds : nhdsWithin (0 : ℝ) ({0}ᶜ) ≤ nhds (0 : ℝ))
+      have hEq :
+          (fun t : ℝ => t⁻¹ • ((0 + t) * |0 + t| - 0 * |0|)) =ᶠ[nhdsWithin (0 : ℝ) ({0}ᶜ)]
+            (fun t : ℝ => |t|) := by
+        filter_upwards [self_mem_nhdsWithin] with t ht
+        have ht0 : t ≠ 0 := by simpa using ht
+        calc
+          t⁻¹ • ((0 + t) * |0 + t| - 0 * |0|) = t⁻¹ * (t * |t|) := by simp [smul_eq_mul]
+          _ = (t⁻¹ * t) * |t| := by ring
+          _ = |t| := by simp [ht0]
+      have hSlope :
+          Filter.Tendsto (fun t : ℝ => t⁻¹ • ((0 + t) * |0 + t| - 0 * |0|))
+            (nhdsWithin (0 : ℝ) ({0}ᶜ)) (nhds (0 : ℝ)) :=
+        Filter.Tendsto.congr' hEq.symm hAbs
+      exact hSlope
+    exact hZero.congr_deriv (by simp)
+  · by_cases hxpos : 0 < x
+    · have hMul : HasDerivAt (fun y : ℝ => y * |y|) (1 * |x| + x * 1) x := by
+        exact (hasDerivAt_id x).mul (hasDerivAt_abs_pos hxpos)
+      have hDerivEq : 1 * |x| + x * 1 = 2 * |x| := by
+        rw [abs_of_pos hxpos]
+        ring
+      exact hMul.congr_deriv hDerivEq
+    · have hxneg : x < 0 := lt_of_le_of_ne (le_of_not_gt hxpos) hx0
+      have hMul : HasDerivAt (fun y : ℝ => y * |y|) (1 * |x| + x * (-1)) x := by
+        exact (hasDerivAt_id x).mul (hasDerivAt_abs_neg hxneg)
+      have hDerivEq : 1 * |x| + x * (-1) = 2 * |x| := by
+        rw [abs_of_neg hxneg]
+        ring
+      exact hMul.congr_deriv hDerivEq
+
+/-- The derivative of the first derivative of the absolute cube at `x` is `6 * |x|`. -/
+lemma Real.hasDerivAt_deriv_absCube (x : ℝ) :
+    HasDerivAt (deriv Real.absCube) (6 * |x|) x := by
+  have hDerivAbsCube : deriv Real.absCube = fun y : ℝ => 3 * y * |y| := by
+    funext y
+    exact (Real.hasDerivAt_absCube y).deriv
+  have hCore : HasDerivAt (fun y : ℝ => 3 * y * |y|) (3 * (2 * |x|)) x := by
+    simpa [mul_assoc] using (Real.hasDerivAt_mul_abs x).const_mul 3
+  have hMain : HasDerivAt (deriv Real.absCube) (3 * (2 * |x|)) x := by
+    simpa [hDerivAbsCube] using hCore
+  exact hMain.congr_deriv (by ring)
+
+/-- The function `x ↦ 6 * |x|` is not differentiable at zero. -/
+private lemma Real.not_differentiableAt_six_mul_abs_zero :
+    ¬DifferentiableAt ℝ (fun x : ℝ => 6 * |x|) 0 := by
+  intro h
+  have hAbs : DifferentiableAt ℝ (fun x : ℝ => |x|) 0 := by
+    simpa [mul_assoc] using h.const_mul (1 / (6 : ℝ))
+  exact not_differentiableAt_abs_zero hAbs
+
+/-- The absolute cube and its first derivative are differentiable everywhere, with derivatives `3 * x * |x|` and `6 * |x|`, while its second derivative is not differentiable at zero. -/
+theorem Real.absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero :
+    Differentiable ℝ Real.absCube ∧
+      Differentiable ℝ (deriv Real.absCube) ∧
+        (∀ x : ℝ, deriv Real.absCube x = 3 * x * |x|) ∧
+          (∀ x : ℝ, deriv (deriv Real.absCube) x = 6 * |x|) ∧
+            ¬DifferentiableAt ℝ (deriv (deriv Real.absCube)) 0 := by
+  have hDiffAbsCube : Differentiable ℝ Real.absCube := by
+    intro x
+    exact (Real.hasDerivAt_absCube x).differentiableAt
+  have hDerivFormula : ∀ x : ℝ, deriv Real.absCube x = 3 * x * |x| := by
+    intro x
+    exact (Real.hasDerivAt_absCube x).deriv
+  have hHasDerivDerivAbsCube : ∀ x : ℝ, HasDerivAt (deriv Real.absCube) (6 * |x|) x := by
+    intro x
+    exact Real.hasDerivAt_deriv_absCube x
+  have hDiffDerivAbsCube : Differentiable ℝ (deriv Real.absCube) := by
+    intro x
+    exact (hHasDerivDerivAbsCube x).differentiableAt
+  have hSecondDerivFormula : ∀ x : ℝ, deriv (deriv Real.absCube) x = 6 * |x| := by
+    intro x
+    exact (hHasDerivDerivAbsCube x).deriv
+  have hNotDiffAtZero : ¬DifferentiableAt ℝ (deriv (deriv Real.absCube)) 0 := by
+    intro h
+    have hEq : deriv (deriv Real.absCube) = fun x : ℝ => 6 * |x| := by
+      funext x
+      exact hSecondDerivFormula x
+    have hContradiction : DifferentiableAt ℝ (fun x : ℝ => 6 * |x|) 0 := by
+      simpa [hEq] using h
+    exact Real.not_differentiableAt_six_mul_abs_zero hContradiction
+  exact ⟨hDiffAbsCube, hDiffDerivAbsCube, hDerivFormula, hSecondDerivFormula, hNotDiffAtZero⟩

@@ -147,6 +147,42 @@ lemma l2Distance_le_sqrt_n_mul_supNormMetric
         symm
         exact hsqrt_sq
 
+/-- The Euclidean distance is bounded by the taxicab distance, which is bounded by the square root of the positive dimension times the Euclidean distance. -/
+theorem l2Distance_le_l1Distance_le_sqrt_n_l2Distance
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    l2Distance n x y ≤ taxicabMetric n x y ∧
+      taxicabMetric n x y ≤ Real.sqrt (n : ℝ) * l2Distance n x y := by
+  constructor
+  · exact l2Distance_le_taxicabMetric n x y
+  · exact taxicabMetric_le_sqrt_n_mul_l2Distance n x y
+
+/-- In positive dimension, the supremum distance lies between the Euclidean distance divided by the square root of the dimension and the Euclidean distance. -/
+theorem one_div_sqrt_n_l2Distance_le_supNormMetric_le_l2Distance
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    (1 / Real.sqrt (n : ℝ)) * l2Distance n x y ≤ supNormMetric n x y ∧
+      supNormMetric n x y ≤ l2Distance n x y := by
+  classical
+  constructor
+  · have hmain :
+        l2Distance n x y ≤ Real.sqrt (n : ℝ) * supNormMetric n x y :=
+      l2Distance_le_sqrt_n_mul_supNormMetric n hn x y
+    have hnpos : 0 < (n : ℝ) :=
+      (Nat.cast_pos).2 (Nat.lt_of_lt_of_le Nat.zero_lt_one hn)
+    have hsqrt_pos : 0 < Real.sqrt (n : ℝ) := (Real.sqrt_pos).2 hnpos
+    have hdiv :
+        l2Distance n x y / Real.sqrt (n : ℝ) ≤ supNormMetric n x y := by
+      apply (div_le_iff₀' hsqrt_pos).2
+      exact hmain
+    simpa [div_eq_mul_inv, one_div, mul_comm, mul_left_comm, mul_assoc] using hdiv
+  · unfold supNormMetric
+    have hnonempty :
+        (Set.range (fun i : Fin n => |x i - y i|)).Nonempty :=
+      Set.range_nonempty_iff_nonempty.mpr ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one hn⟩⟩
+    apply csSup_le hnonempty
+    intro b hb
+    rcases hb with ⟨i, rfl⟩
+    exact abs_sub_le_l2Distance n x y i
+
 /-- For finite real coordinate functions, convergence in the taxicab, Euclidean, and supremum distances is equivalent to coordinatewise real convergence, including dimension zero. -/
 theorem equiv_l1_l2_linf_convergence_Rn
     (n : ℕ) (m : ℕ) (x : ℕ → Fin n → ℝ) (x0 : Fin n → ℝ) :

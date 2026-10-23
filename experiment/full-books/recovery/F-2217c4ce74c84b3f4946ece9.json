@@ -60,43 +60,43 @@
     {
       "source_name": "absCube",
       "certificate": "recovered_9",
-      "public_reference": "_root_.absCube",
+      "public_reference": "_root_.Real.absCube",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForProposition_4_2_1_absCube_eq_absRpowThree",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForProposition_4_2_1_absCube_eq_absRpowThree",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Pow.0.Real.absCube_eq_absRpowThree\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_1_hasDerivAt_absCube",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_absCube",
+      "public_reference": "_root_.Real.hasDerivAt_absCube",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_1_hasDerivAt_xMulAbs",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_xMulAbs",
+      "public_reference": "_root_.Real.hasDerivAt_mul_abs",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_1_hasDerivAt_derivAbsCube",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_4_2_1_hasDerivAt_derivAbsCube",
+      "public_reference": "_root_.Real.hasDerivAt_deriv_absCube",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForProposition_4_2_1_notDifferentiableAt_zero_secondDeriv",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecialFunctions.Pow.0.Real.not_differentiableAt_six_mul_abs_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
       "certificate": "recovered_15",
-      "public_reference": "_root_.absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
+      "public_reference": "_root_.Real.absCube_twiceDifferentiable_and_not_threeTimesDifferentiableAt_zero",
       "method": "original_type_proof"
     },
     {
@@ -108,13 +108,13 @@
     {
       "source_name": "helperForProposition_4_2_2_kZero_seriesTerm_eq",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForProposition_4_2_2_kZero_seriesTerm_eq",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Analytic.Subtype.0.SubtypePowerSeries.seriesTerm_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_2_seriesFormula_kZero",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForProposition_4_2_2_seriesFormula_kZero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Analytic.Subtype.0.SubtypePowerSeries.seriesFormula_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -126,7 +126,7 @@
     {
       "source_name": "helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_4_2_2_isOnceDifferentiableSub_of_contDiffOn",
+      "public_reference": "_root_.isOnceDifferentiableSub_iteratedDerivativeSub_of_contDiffOn",
       "method": "original_type_proof"
     },
     {
@@ -144,19 +144,19 @@
     {
       "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_step",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Analytic.IteratedSeries.0.FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_coeff_one_succ\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeriesCoeffOnes_closedForm",
+      "public_reference": "_root_.FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_coeff_one",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_2_iteratedFDerivSeries_term_formula",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForProposition_4_2_2_iteratedFDerivSeries_term_formula",
+      "public_reference": "_root_.FormalMultilinearSeries.iteratedFDerivSeries_ofScalars_apply",
       "method": "original_type_proof"
     },
     {
@@ -168,7 +168,7 @@
     {
       "source_name": "helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForProposition_4_2_2_onceDifferentiable_all_orders_of_analytic",
+      "public_reference": "_root_.isOnceDifferentiableSub_iteratedDerivativeSub_of_series",
       "method": "original_type_proof"
     },
     {
@@ -183,7 +183,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "3194c0dcbf3b1063a03415526dce188cc5c67e832a72c9f7e3139abe591d5942",
-  "source_target_sha256": "57cab1a650fda2d844e6adf46aebb3043158ed1b48a86e15424d016e5ddba3e7"
+  "certificate_sha256": "1abf4d0c524ddac88dca34a900ce7dfc376212ec22f4f2796f97447ee834c2a9",
+  "source_target_sha256": "d9c5226b66ca3bdf43e030a02d1dac6deeae5490dd870be95186754345b65c8b"
 }

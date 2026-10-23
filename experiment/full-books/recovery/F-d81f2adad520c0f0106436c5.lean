@@ -1,9 +1,6 @@
 import Lean
 import Mathlib
 import IntroductiontoRealAnalysisVolumeI_JiriLebl_2025.Chap07.section03
-import ReasLib.Analysis.Complex.Topology
-import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
-import ReasLib.Analysis.MetricSpace.Sequence
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000

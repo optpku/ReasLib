@@ -1,9 +1,11 @@
 import Lean
 import Mathlib
 import Analysis2_Tao_2022.Chap01.section01_part1
+import ReasLib.Analysis.MetricSpace.Axioms
 import ReasLib.Analysis.MetricSpace.Discrete
 import ReasLib.Analysis.MetricSpace.Sequence
 import ReasLib.Analysis.Normed.Lp.PiLp
+import ReasLib.Analysis.Real.FiniteSum
 import ReasLib.Analysis.Real.UnitInterval
 set_option pp.fullNames true
 open scoped Matrix
@@ -254,7 +256,7 @@ abbrev recovered_10 (x y : ℝ) : ℝ := dist x y
                                                                    
                                                                            
 
-theorem recovered_owner_equation_10 (x y : ℝ) : recovered_10 (x := x) (y := y) = (_root_.realDist x y) := by rfl
+theorem recovered_owner_equation_10 (x y : ℝ) : recovered_10 (x := x) (y := y) = (_root_.Dist.dist x y) := by rfl
 #print axioms recovered_owner_equation_10
 #print axioms recovered_10
 abbrev realDist (x y : ℝ) : ℝ := dist x y
@@ -292,7 +294,7 @@ structure recovered_structure_12 {X : Type*} (d : X → X → ℝ) : Prop where
 
                                                                         
 
-theorem recovered_structure_equivalence_12 {X : Type*} (d : X → X → ℝ) : recovered_structure_12 (X := X) (d := d) ↔ (_root_.TaoMetricAxioms d) := by
+theorem recovered_structure_equivalence_12 {X : Type*} (d : X → X → ℝ) : recovered_structure_12 (X := X) (d := d) ↔ (_root_.MetricAxioms d) := by
   constructor
   · intro h
     exact { eq_zero_iff := h.eq_zero_iff, comm := h.comm, triangle := h.triangle, nonneg := h.nonneg }
@@ -412,7 +414,7 @@ def recovered_22 (x y : ℝ) : ℝ := |x - y|
 
                                                          
 
-theorem recovered_owner_equation_22 (x y : ℝ) : recovered_22 (x := x) (y := y) = (_root_.standardMetric x y) := by rfl
+theorem recovered_owner_equation_22 (x y : ℝ) : recovered_22 (x := x) (y := y) = (_root_.Dist.dist x y) := by exact (Real.dist_eq x y).symm
 #print axioms recovered_owner_equation_22
 #print axioms recovered_22
 abbrev standardMetric (x y : ℝ) : ℝ := |x - y|
@@ -441,7 +443,7 @@ def recovered_25 {X : Type*} [MetricSpace X] (Y : Set X) :
 
                                                                             
 
-theorem recovered_owner_equation_25 {X : Type*} [MetricSpace X] (Y : Set X) : recovered_25 (X := X) (Y := Y) = (_root_.inducedMetric Y) := by rfl
+theorem recovered_owner_equation_25 {X : Type*} [MetricSpace X] (Y : Set X) : recovered_25 (X := X) (Y := Y) = ((fun y1 y2 : Subtype Y => _root_.Dist.dist y1 y2)) := by rfl
 #print axioms recovered_owner_equation_25
 #print axioms recovered_25
 abbrev inducedMetric {X : Type*} [MetricSpace X] (Y : Set X) :
@@ -456,7 +458,7 @@ abbrev recovered_26 {X : Type*} [MetricSpace X] (Y : Set X) :
 
                                                                                                                                                                                                 
 
-example : @recovered_26 = (by first | exact @_root_.subspaceMetricSpace | (apply _root_.subspaceMetricSpace <;> assumption) | (intros; apply _root_.subspaceMetricSpace <;> assumption)) := rfl
+example : @recovered_26 = (by first | exact @_root_.Subtype.metricSpace | (apply _root_.Subtype.metricSpace <;> assumption) | (intros; apply _root_.Subtype.metricSpace <;> assumption)) := rfl
 #print axioms recovered_26
 abbrev subspaceMetricSpace {X : Type*} [MetricSpace X] (Y : Set X) :
     MetricSpace (Subtype Y) :=
@@ -472,7 +474,7 @@ noncomputable abbrev recovered_27 (n : ℕ) :
                                                                   
                          
 
-theorem recovered_owner_equation_27 (n : ℕ) : recovered_27 (n := n) = (_root_.euclideanMetric n) := by rfl
+theorem recovered_owner_equation_27 (n : ℕ) : recovered_27 (n := n) = ((@_root_.Dist.dist (EuclideanSpace ℝ (Fin n)) inferInstance)) := by rfl
 #print axioms recovered_owner_equation_27
 #print axioms recovered_27
 noncomputable abbrev euclideanMetric (n : ℕ) :

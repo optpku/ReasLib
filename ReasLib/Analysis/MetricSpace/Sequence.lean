@@ -119,6 +119,17 @@ lemma SeqConvergesFromWith.dist_iff_tendsto {X : Type*} [MetricSpace X] (x : ℕ
     rcases h ε hε with ⟨N, hN⟩
     exact ⟨max N m, le_max_right _ _, fun n hn => (hN n (le_trans (le_max_left _ _) hn)).le⟩
 
+/-- Two limits of a bounded-start sequence in a metric space are equal. -/
+theorem SeqConvergesFromWith.unique {X : Type*} [MetricSpace X]
+    (x : ℕ → X) (m : ℕ) (x0 x1 : X) :
+    SeqConvergesFromWith (d := dist) x m x0 →
+      SeqConvergesFromWith (d := dist) x m x1 →
+      x0 = x1 := by
+  intro hx0 hx1
+  exact tendsto_nhds_unique
+    ((SeqConvergesFromWith.dist_iff_tendsto x m x0).mp hx0)
+    ((SeqConvergesFromWith.dist_iff_tendsto x m x1).mp hx1)
+
 /-- Bounded-start metric convergence is equivalent to convergence along the filter at infinity. -/
 lemma MetricSeqConvergesFrom.iff_tendsto {X : Type*} [MetricSpace X] (x : ℤ → X) (m : ℤ) (x0 : X) :
     MetricSeqConvergesFrom x m x0 ↔ Filter.Tendsto x Filter.atTop (nhds x0) := by
