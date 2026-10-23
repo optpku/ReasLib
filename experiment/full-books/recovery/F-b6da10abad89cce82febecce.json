@@ -45,7 +45,6 @@
       "exit_code": 0
     }
   ],
-  "reused": true,
   "status": "source_recovery_passed",
   "certificate_sha256": "9e070f27cbb4722d308072da03e8e1622a0bc1bd974c0be611c8d9a8ddf7d448",
   "source_target_sha256": "01726adbd4b366fd4a707d600f242682f1e1f516914538909ce14e6ccc5a7329"

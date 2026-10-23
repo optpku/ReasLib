@@ -905,3 +905,38 @@ theorem StrongDualSubdifferential.sum_eq_of_intrinsicInterior
       simp_rw [hstrong]
 
 end
+
+/-- For a finite family of real-valued functions convex on a finite-dimensional real normed
+space, the continuous-dual subdifferential of their pointwise sum at any point is the finite
+Minkowski sum of their individual continuous-dual subdifferentials at that point. -/
+theorem subdifferentialAt_finset_sum_eq_sum_subdifferentialAt
+    {m : ℕ} (f : Fin m → E → ℝ) (x : E)
+    (hconvex : ∀ i : Fin m, ConvexOn ℝ Set.univ (f i)) :
+    subdifferentialAt (fun y ↦ ∑ i : Fin m, f i y) x =
+      ∑ i : Fin m, subdifferentialAt (f i) x := by
+  let F : Fin m → E → EReal := fun i y ↦ (f i y : EReal)
+  have h_ne_bot : ∀ i : Fin m, ∀ y : E, F i y ≠ ⊥ := by
+    intro i y
+    simp [F]
+  have hconvexF : ∀ i : Fin m, is_convex_function (F i) := by
+    intro i
+    refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
+    · intro y hy
+      simp [F]
+    · simpa [F, effective_domain] using hconvex i
+  have hqual : (⋂ i : Fin m, intrinsicInterior ℝ (effective_domain (F i))).Nonempty := by
+    refine ⟨x, ?_⟩
+    simp [F, effective_domain]
+  have hsum :
+      (fun y ↦ ((∑ i : Fin m, f i y : ℝ) : EReal)) = fun y ↦ ∑ i : Fin m, F i y := by
+    funext y
+    change Real.toEReal (∑ i : Fin m, f i y) =
+      ∑ i : Fin m, Real.toEReal (f i y)
+    exact
+      map_sum (⟨⟨Real.toEReal, EReal.coe_zero⟩, EReal.coe_add⟩ : ℝ →+ EReal)
+        (fun i : Fin m ↦ f i y) Finset.univ
+  unfold subdifferentialAt
+  rw [hsum]
+  simpa [F] using
+    StrongDualSubdifferential.sum_eq_of_intrinsicInterior
+      F x h_ne_bot hconvexF hqual

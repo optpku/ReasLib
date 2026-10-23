@@ -39,6 +39,38 @@ Riesz functional belongs to the continuous-dual subdifferential of that function
       toDualMap ℝ E z ∈ subdifferentialAt f x :=
   mem_euclideanSubdifferential_iff
 
+/-- If two residual Riesz functionals are subgradients at points with values different from
+bottom, the points satisfy the firm nonexpansive inner-product inequality. -/
+theorem toDualMap_sub_mem_strongDualSubdifferential_firmly_nonexpansive
+    (f : E → EReal)
+    (x y u v : E)
+    (hx : toDualMap ℝ E (x - u) ∈ strongDualSubdifferential f u)
+    (hy : toDualMap ℝ E (y - v) ∈ strongDualSubdifferential f v)
+    (hfu_bot : f u ≠ ⊥) (hfv_bot : f v ≠ ⊥) :
+    inner ℝ (x - y) (u - v) ≥ ‖u - v‖ ^ (2 : ℕ) := by
+  -- First apply the owner-level monotonicity theorem to the two Riesz representatives.
+  have hmono :=
+    strongDualSubdifferential_mono (f := f) u v hx hy hfu_bot hfv_bot
+  -- Then rewrite the dual pairing as the desired inner-product expression.
+  have hrewrite :
+      (toDualMap ℝ E (x - u) - toDualMap ℝ E (y - v)) (u - v) =
+        inner ℝ (x - y) (u - v) - ‖u - v‖ ^ (2 : ℕ) := by
+    change inner ℝ (x - u) (u - v) - inner ℝ (y - v) (u - v) =
+      inner ℝ (x - y) (u - v) - ‖u - v‖ ^ (2 : ℕ)
+    rw [inner_sub_left, inner_sub_left, inner_sub_left]
+    have huv :
+        inner ℝ u (u - v) - inner ℝ v (u - v) = ‖u - v‖ ^ (2 : ℕ) := by
+      calc
+        inner ℝ u (u - v) - inner ℝ v (u - v) = inner ℝ (u - v) (u - v) := by
+          rw [← inner_sub_left]
+        _ = ‖u - v‖ ^ (2 : ℕ) := by
+          rw [real_inner_self_eq_norm_sq]
+    linarith
+  have hgoal : 0 ≤ inner ℝ (x - y) (u - v) - ‖u - v‖ ^ (2 : ℕ) := by
+    rw [← hrewrite]
+    exact hmono
+  linarith
+
 namespace Euclidean
 
 section StrongMonotonicity

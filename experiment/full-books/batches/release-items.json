@@ -1,1191 +1,198 @@
 [
   {
-    "changed_files": [
-      {
-        "after_sha256": "0035934c69521cc50f76fc5f21ea92817686761f884094f923f8cf3a420c2406",
-        "before_sha256": "be5aaa7a8bb5d6c4fd99477b999351010ca69946ce4333a894301d2552e04eda",
-        "operation": "edit",
-        "path": "Books/Analysis2_Tao_2022/Chap02/section01.lean"
-      }
-    ],
-    "declarations": [
-      {
-        "action": "reuse_existing",
-        "final_name": "ContinuousAt",
-        "owner_file": null,
-        "source_name": "IsContinuousAt"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Continuous",
-        "owner_file": null,
-        "source_name": "IsContinuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Continuous.pow",
-        "owner_file": null,
-        "source_name": "continuous_sq_of_continuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "continuousAt_iff_exists_open_image_subset",
-        "owner_file": "ReasLib/Topology/Neighborhood.lean",
-        "source_name": "helperForTheorem_2_1_openImage_iff_continuousAt"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "tendsto_nhds_iff_seq_tendsto",
-        "owner_file": null,
-        "source_name": "continuity_preserves_convergence"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "continuous_subtype_val",
-        "owner_file": null,
-        "source_name": "isContinuous_inclusion_subtype"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "continuous_iff_continuousAt",
-        "owner_file": null,
-        "source_name": "helperForTheorem_2_2_isContinuous_iff_continuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "continuous_iff_seqContinuous",
-        "owner_file": null,
-        "source_name": "continuous_iff_sequential_iff_preimage_open_iff_preimage_closed"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "ContinuousAt.comp",
-        "owner_file": null,
-        "source_name": "helperForProposition_2_3_restrict_isContinuousAt"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Pi.continuous_restrict_apply",
-        "owner_file": null,
-        "source_name": "helperForProposition_2_3_restrict_isContinuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Pi.continuous_restrict_apply",
-        "owner_file": null,
-        "source_name": "continuous_restrict_of_continuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "ContinuousAt.comp",
-        "owner_file": null,
-        "source_name": "continuity_preserved_by_composition"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "continuousAt_codRestrict_iff",
-        "owner_file": null,
-        "source_name": "continuousAt_codomainRestrict_iff"
-      }
-    ],
-    "item_key": "F-1047aa97f8a39da00c3172e2",
-    "plan_version": 2,
-    "proof_units": [],
-    "schema_version": 1,
-    "source_digest_after": "0035934c69521cc50f76fc5f21ea92817686761f884094f923f8cf3a420c2406",
-    "source_digest_before": "be5aaa7a8bb5d6c4fd99477b999351010ca69946ce4333a894301d2552e04eda",
-    "source_target": "Books/Analysis2_Tao_2022/Chap02/section01.lean",
-    "verification": {
-      "agent_p_verdict": "APPROVED",
-      "compile_targets": [
-        "Books/Analysis2_Tao_2022/Chap02/section01.lean",
-        "ReasLib/Topology/Neighborhood.lean"
-      ],
-      "static_gates": "passed"
-    }
-  },
-  {
-    "changed_files": [
-      {
-        "after_sha256": "bef170efe63328f3d99c7e72277d19ce79e53ebb3068bb389c51d4d95616ef5e",
-        "before_sha256": "e185513bada57fb23095f4f65ef9a65e710d3754aab37c7485493d0c46474dd3",
-        "operation": "edit",
-        "path": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean"
-      },
-      {
-        "after_sha256": "7ce39067fc60d74c2104fb0b0197e8bb839923e59d721b8392bb1e7c90aa887c",
-        "before_sha256": "61a8eeb84c4441aece4592717d9643b148b11aa65fb40cb29e6f2a0d51576a0a",
-        "operation": "edit",
-        "path": "ReasLib/Topology/UniformSpace/Cauchy.lean"
-      }
-    ],
-    "declarations": [
-      {
-        "action": "reuse_existing",
-        "final_name": "IsSubsequenceFrom",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "IsSubsequenceFrom"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Function.IsSubsequence.tendsto",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "tendsto_subseq_of_tendsto"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsLimitPointSeqFrom",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "IsLimitPointSeqFrom"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isLimitPointSeqFrom_iff",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "isLimitPointSeqFrom_iff"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCauchySeqFrom",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "IsCauchySeqFrom"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isCauchySeqFrom_imp_cauchySeq_tail",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "isCauchySeqFrom_imp_cauchySeq_tail"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "cauchySeq_tail_imp_isCauchySeqFrom",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "cauchySeq_tail_imp_isCauchySeqFrom"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isCauchySeqFrom_iff_cauchySeq_tail",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "isCauchySeqFrom_iff_cauchySeq_tail"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_19_one_div_pos"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_19_extend_tail"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_19_tendsto_of_one_div_bound"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "limitPointSeqFrom_iff_subseq_tendsto",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "limitPointSeqFrom_iff_subseq_tendsto"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForLemma_1_3_dist_lt_of_tail_dist_lt"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "convergentSeqFrom_isCauchy",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "convergentSeqFrom_isCauchy"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForLemma_1_4_eventually_ge_subseqIndex"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForLemma_1_4_choose_subseqIndex_close"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "tendsto_of_cauchySeqFrom_of_subseq_tendsto",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "tendsto_of_cauchySeqFrom_of_subseq_tendsto"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForLemma_1_5_le_apply_of_le"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "cauchySeqFrom_subseq",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "cauchySeqFrom_subseq"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompleteMetricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "IsCompleteMetricSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isCompleteMetricSpace_iff_completeSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "isCompleteMetricSpace_iff_completeSpace"
-      },
-      {
-        "action": "promote",
-        "final_name": "completeSpace_subtype_closed",
-        "owner_file": "ReasLib/Topology/UniformSpace/Cauchy.lean",
-        "source_name": "completeSpace_subtype_closed"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_21_exists_index_ge_m"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_21_mem_tail_set"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "limitPointSeqFrom_adherent_point",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "source_name": "limitPointSeqFrom_adherent_point"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "tendsto_nhds_unique",
-        "owner_file": null,
-        "source_name": "cauchySeq_limit_unique"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "tendsto_nhds_unique",
-        "owner_file": null,
-        "source_name": "cauchySeq_limit_unique'"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "FormalLimit"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitRel",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "FormalLimitRel"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitRel.refl",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_23_refl"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitRel.symm",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_23_symm"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitRel.trans",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_23_trans"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "formalLimitRel_equivalence",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "formalLimitRel_equivalence"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitSetoid",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "FormalLimitSetoid"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "CompletionViaFormalLimits"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.cauchySeq_dist",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_distSeq_cauchy"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForProposition_1_24_formalLimitDist",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForProposition_1_24_formalLimitDist"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForProposition_1_24_formalLimitDist_tendsto",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForProposition_1_24_formalLimitDist_tendsto"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.dist_congr",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_formalLimitDist_congr"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "completionViaFormalLimitsDist",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "completionViaFormalLimitsDist"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_24_formalLimit_coe_cauchy"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.toCompletion",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.tendsto_coe_toCompletion",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_tendsto"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.toCompletion_congr",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_formalLimit_to_uniformCompletion_congr"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.toCompletion",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completion_to_uniformCompletion"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_24_tendsto_pow_one_half"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_24_pow_eventually_lt"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.toCompletion_surjective",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_surjective"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.toCompletion_injective",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completion_to_uniformCompletion_injective"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "completionViaFormalLimits_equiv_uniformCompletion",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "completionViaFormalLimits_equiv_uniformCompletion"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.dist_self",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionDist_self"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.dist_comm",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionDist_comm"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.dist_triangle",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionDist_triangle"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.eq_of_dist_eq_zero",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionDist_eq_zero"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_24_completion_edist_dist"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.pseudoMetricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionPseudoMetricSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompletionViaFormalLimits.metricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForProposition_1_24_completionMetricSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "completionViaFormalLimitsDist_wellDefined_and_metricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "completionViaFormalLimitsDist_wellDefined_and_metricSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "completionViaFormalLimitsDist_wellDefined",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "completionViaFormalLimitsDist_wellDefined"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "completionViaFormalLimitsMetricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "completionViaFormalLimitsMetricSpace"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_chooseRepresentatives",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_chooseRepresentatives"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CauchySeq.comp_tendsto",
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_4_reindex_cauchy"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimitRel.reindex",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForTheorem_1_4_equiv_reindex"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "FormalLimit.eventually_dist_lt",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "source_name": "helperForTheorem_1_4_eventually_dist_lt"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_pow_eventually_lt",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_pow_eventually_lt"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_cauchySeq_subseq_geometric",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_cauchySeq_subseq_geometric"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_diagonal_index",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_diagonal_index"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_diagonal_cauchy",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_diagonal_cauchy"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "helperForTheorem_1_4_tendsto_of_cauchy_of_subseq",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "source_name": "helperForTheorem_1_4_tendsto_of_cauchy_of_subseq"
-      }
-    ],
-    "item_key": "F-2c11bcdec8d7287f8204689e",
-    "plan_version": 2,
-    "proof_units": [],
-    "schema_version": 1,
-    "source_digest_after": "bef170efe63328f3d99c7e72277d19ce79e53ebb3068bb389c51d4d95616ef5e",
-    "source_digest_before": "e185513bada57fb23095f4f65ef9a65e710d3754aab37c7485493d0c46474dd3",
-    "source_target": "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-    "verification": {
-      "agent_p_verdict": "APPROVED",
-      "compile_targets": [
-        "Books/Analysis2_Tao_2022/Chap01/section04_part1.lean",
-        "ReasLib/Analysis/MetricSpace/Completion.lean",
-        "ReasLib/Analysis/MetricSpace/Sequence.lean",
-        "ReasLib/Topology/UniformSpace/Cauchy.lean"
-      ],
-      "static_gates": "passed"
-    }
-  },
-  {
     "changed_files": [],
     "declarations": [
       {
         "action": "reuse_existing",
-        "final_name": "Subtype",
-        "owner_file": null,
-        "source_name": "inducedMetricSubspace"
+        "final_name": "finset_sum_ne_bot_of_forall_neBot",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "finset_sum_ne_bot_of_forall_neBot"
       },
       {
         "action": "reuse_existing",
-        "final_name": "IsRelOpen",
-        "owner_file": "ReasLib/Topology/Neighborhood.lean",
-        "source_name": "IsRelOpen"
+        "final_name": "mem_effectiveDomain_finset_sumOn_iff_forall",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "mem_effectiveDomain_finset_sumOn_iff_forall"
       },
       {
         "action": "reuse_existing",
-        "final_name": "IsRelClosed",
-        "owner_file": "ReasLib/Topology/Neighborhood.lean",
-        "source_name": "IsRelClosed"
+        "final_name": "effectiveDomain_fintype_sum_eq_iInter_of_forall_neBot",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "effectiveDomain_fintype_sum_eq_iInter_of_forall_neBot"
       },
       {
         "action": "reuse_existing",
-        "final_name": "Subtype.preimage_coe_inter_self",
-        "owner_file": null,
-        "source_name": "helperForProposition_1_18_preimage_inter_eq"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "relOpen_relClosed_iff_eq_inter",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
-        "source_name": "relOpen_relClosed_iff_eq_inter"
+        "final_name": "effectiveDomain_finset_sumOn_eq_iInter_of_forall_neBot",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "effectiveDomain_finset_sumOn_eq_iInter_of_forall_neBot"
       },
       {
         "action": "reuse_existing",
-        "final_name": "isRelOpen_iff_eq_inter",
-        "owner_file": "ReasLib/Topology/Neighborhood.lean",
-        "source_name": "isRelOpen_iff_eq_inter"
+        "final_name": "subdifferential_zero",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "subdifferential_zero_eq_singleton"
       },
       {
         "action": "reuse_existing",
-        "final_name": "isRelClosed_iff_eq_inter",
-        "owner_file": "ReasLib/Topology/Neighborhood.lean",
-        "source_name": "isRelClosed_iff_eq_inter"
-      }
-    ],
-    "item_key": "F-34f1e4beaa6811143bd7ba2e",
-    "plan_version": 2,
-    "proof_units": [],
-    "schema_version": 1,
-    "source_digest_after": "249948c70a231e5a8e5ac11f4428922b6d7c6256b2d385025e1d95cc56bc6304",
-    "source_digest_before": "249948c70a231e5a8e5ac11f4428922b6d7c6256b2d385025e1d95cc56bc6304",
-    "source_target": "Books/Analysis2_Tao_2022/Chap01/section03.lean",
-    "verification": {
-      "agent_p_verdict": "APPROVED",
-      "compile_targets": [
-        "Books/Analysis2_Tao_2022/Chap01/section03.lean",
-        "ReasLib/Topology/Neighborhood.lean"
-      ],
-      "static_gates": "passed"
-    }
-  },
-  {
-    "changed_files": [
-      {
-        "after_sha256": "cb964e4c668f8c9f9b66e1113acb3521e4573d680bd1ff4c86cc4b39b6c67497",
-        "before_sha256": "c7d267f4c2cadb8c0f31b628a6e7ddf860a9a4fb8aaa5f3f1688cd74e86bbe14",
-        "operation": "edit",
-        "path": "Books/Analysis2_Tao_2022/Chap01/section05.lean"
-      }
-    ],
-    "declarations": [
-      {
-        "action": "reuse_existing",
-        "final_name": "IsSeqCompact",
-        "owner_file": null,
-        "source_name": "IsSequentiallyCompact"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isSequentiallyCompact_iff_isSeqCompact"
+        "final_name": "mem_intrinsicInterior_inter",
+        "owner_file": "ReasLib/Analysis/Convex/IntrinsicInterior.lean",
+        "source_name": "mem_intrinsicInterior_inter"
       },
       {
         "action": "reuse_existing",
-        "final_name": "Metric.isClosed_bounded_iff_isSeqCompact",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "source_name": "heineBorel_real_iff_isSequentiallyCompact"
+        "final_name": "mem_intrinsicInterior_iInter_finset_of_forall",
+        "owner_file": "ReasLib/Analysis/Convex/IntrinsicInterior.lean",
+        "source_name": "mem_intrinsicInterior_iInter_finset_of_forall"
       },
       {
         "action": "reuse_existing",
-        "final_name": "SeqCompactSpace",
-        "owner_file": null,
-        "source_name": "IsSequentiallyCompactSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "SeqCompactSpace",
-        "owner_file": null,
-        "source_name": "IsCompactSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isCompactSpace_iff_seqCompactSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsSeqCompact",
-        "owner_file": null,
-        "source_name": "IsCompactSubset"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isCompactSubset_iff_isSeqCompact"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Bornology.IsBounded",
-        "owner_file": null,
-        "source_name": "IsBoundedSubset"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.empty_or_subset_ball_iff_isBounded",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Bounded.lean",
-        "source_name": "isBoundedSubset_iff_isBounded"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "BoundedSpace",
-        "owner_file": null,
-        "source_name": "IsBoundedSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isBoundedSpace_iff_boundedSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Bornology.isBounded_univ",
-        "owner_file": null,
-        "source_name": "isBoundedSpace_iff_isBounded_univ"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact",
-        "owner_file": null,
-        "source_name": "IsCompactOpenCover"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isCompactOpenCover_iff_isCompact"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "CompactSpace",
-        "owner_file": null,
-        "source_name": "IsCompactOpenCoverSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "isCompactOpenCoverSpace_iff_compactSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "TotallyBounded",
-        "owner_file": null,
-        "source_name": "IsTotallyBoundedSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.totallyBounded_iff",
-        "owner_file": null,
-        "source_name": "isTotallyBoundedSpace_iff_ball_cover"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_28_compactSpace_of_isCompactSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_28_completeSpace_of_compactSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_28_boundedSpace_of_compactSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "SeqCompactSpace.complete_and_bounded",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "source_name": "compactSpace_complete_and_bounded_prop"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "SeqCompactSpace.complete_and_bounded",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "source_name": "compactSpace_complete_and_bounded"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_6_isClosed"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsSeqCompact.isClosed_and_isBounded",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "source_name": "compactSubset_closed_and_bounded_prop"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsSeqCompact.isClosed_and_isBounded",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "source_name": "compactSubset_closed_and_bounded"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.isCompact_iff_isClosed_bounded",
-        "owner_file": null,
-        "source_name": "heineBorel_Rn_iff_isClosed_isBounded_prop"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.isCompact_iff_isClosed_bounded",
-        "owner_file": null,
-        "source_name": "heineBorel_Rn_iff_isClosed_isBounded"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_8_isCompact"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact.elim_finite_subcover",
-        "owner_file": null,
-        "source_name": "compactSubset_finite_subcover"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_9_isCompact_univ_of_openCover"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "compactSpace_of_finite_subcover",
-        "owner_file": "ReasLib/Topology/Compact/Basic.lean",
-        "source_name": "heineBorelProperty_implies_compactSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact.nonempty_iInter_of_sequence_nonempty",
-        "owner_file": "ReasLib/Topology/Compact/Basic.lean",
-        "source_name": "nested_compact_inter_nonempty"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact.nonempty_iInter_of_sequence_nonempty",
-        "owner_file": "ReasLib/Topology/Compact/Basic.lean",
-        "source_name": "nested_compact_inter_nonempty_from_one_prop"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact.nonempty_iInter_of_sequence_nonempty",
-        "owner_file": "ReasLib/Topology/Compact/Basic.lean",
-        "source_name": "nested_compact_inter_nonempty_from_one"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_12_isCompact_univ_subtype"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "compact_basic_properties",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section05.lean",
-        "source_name": "compact_basic_properties"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "IsCompact.isCompact_iff_isClosed_subtype",
-        "owner_file": "ReasLib/Topology/Compact/Basic.lean",
-        "source_name": "compact_subset_iff_closed_in_compact"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Finset.isCompact_biUnion",
-        "owner_file": null,
-        "source_name": "compact_iUnion_finset"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Set.Finite.isCompact",
-        "owner_file": null,
-        "source_name": "finite_isCompact"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "compactSpace_iff_seqCompactSpace",
-        "owner_file": null,
-        "source_name": "sequentiallyCompactSpace_iff_compactOpenCoverSpace_prop"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "compactSpace_iff_seqCompactSpace",
-        "owner_file": null,
-        "source_name": "sequentiallyCompactSpace_iff_compactOpenCoverSpace"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetric",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteDist"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetric_self",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteDist_self"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetric_comm",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteDist_comm"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetric_triangle",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteDist_triangle"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetric_eq_zero_iff",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteDist_eq_of_dist_eq_zero"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetricSpace",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "intDiscreteMetricSpace"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_29_eq_of_dist_lt_one_half"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_29_discreteTopology_intDiscrete"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_29_completeSpace_intDiscrete"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_29_boundedSpace_intDiscrete"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_29_not_compactSpace_intDiscrete"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetricSpace_complete_bounded_not_compact",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "int_discreteMetric_complete_bounded_not_compact"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_36_mem_ball_zero_two_intDiscrete"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_36_isBoundedSubset_univ_intDiscrete"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_36_not_isCompact_univ_intDiscrete"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "discreteMetricSpace_closed_bounded_not_compact",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "source_name": "int_discrete_closed_bounded_not_compact"
-      }
-    ],
-    "item_key": "F-4324a7372a3996e3d159ee19",
-    "plan_version": 2,
-    "proof_units": [],
-    "schema_version": 1,
-    "source_digest_after": "cb964e4c668f8c9f9b66e1113acb3521e4573d680bd1ff4c86cc4b39b6c67497",
-    "source_digest_before": "c7d267f4c2cadb8c0f31b628a6e7ddf860a9a4fb8aaa5f3f1688cd74e86bbe14",
-    "source_target": "Books/Analysis2_Tao_2022/Chap01/section05.lean",
-    "verification": {
-      "agent_p_verdict": "APPROVED",
-      "compile_targets": [
-        "Books/Analysis2_Tao_2022/Chap01/section05.lean",
-        "ReasLib/Analysis/MetricSpace/Bounded.lean",
-        "ReasLib/Analysis/MetricSpace/Compact.lean",
-        "ReasLib/Analysis/MetricSpace/Discrete.lean",
-        "ReasLib/Topology/Compact/Basic.lean"
-      ],
-      "static_gates": "passed"
-    }
-  },
-  {
-    "changed_files": [],
-    "declarations": [
-      {
-        "action": "keep_source",
-        "final_name": "book_uniformContinuous",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "book_uniformContinuous"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "book_uniformContinuous_iff_uniformContinuous",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "book_uniformContinuous_iff_uniformContinuous"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.abs_sq_sub_sq_le_two_abs_sub",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "abs_sq_sub_sq_le_two_abs_sub"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.uniformContinuous_sq_on_Icc",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "uniformContinuous_sq_on_Icc"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.not_uniformContinuous_sq",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "not_uniformContinuous_sq"
+        "final_name": "effectiveDomain_sub_pairing_eq",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "effectiveDomain_sub_pairing_eq"
       },
       {
         "action": "keep_item_local",
-        "final_name": null,
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "min_half_delta_mem_Ioo"
+        "final_name": "intrinsicInterior_effectiveDomain_sub_pairing_eq",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "intrinsicInterior_effectiveDomain_sub_pairing_eq"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "sub_pairing_neBot",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "sub_pairing_neBot"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "is_convex_function_sub_pairing",
+        "owner_file": "ReasLib/Analysis/Convex/Function.lean",
+        "source_name": "is_convex_function_sub_pairing"
       },
       {
         "action": "keep_item_local",
-        "final_name": null,
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "inv_gap_for_double"
+        "final_name": "subgradientInequality_sub_pairing_iff",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "subgradientInequality_sub_pairing_iff"
       },
       {
         "action": "reuse_existing",
-        "final_name": "Real.not_uniformContinuous_inv_on_Ioo",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "not_uniformContinuous_inv_on_Ioo"
+        "final_name": "mem_subdifferential_sub_pairing_iff",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "mem_subdifferential_sub_pairing_iff"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zeroCaseValue",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zeroCaseValue"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "mem_effectiveDomain_zeroCaseValue_of_mem_domains",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "mem_effectiveDomain_zeroCaseValue_of_mem_domains"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zeroCaseValue_eq_bot_of_exists_eq_bot_left",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zeroCaseValue_eq_bot_of_exists_eq_bot_left"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zeroCaseValue_eq_bot_of_exists_eq_bot_right",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zeroCaseValue_eq_bot_of_exists_eq_bot_right"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "mem_effectiveDomain_zeroCaseValue_iff_exists",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "mem_effectiveDomain_zeroCaseValue_iff_exists"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zeroCaseValue_isConvex",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zeroCaseValue_isConvex"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zeroCaseValue_zero_eq_sumAtPoint",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zeroCaseValue_zero_eq_sumAtPoint"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "zero_mem_intrinsicInterior_effectiveDomain_zeroCaseValue",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "zero_mem_intrinsicInterior_effectiveDomain_zeroCaseValue"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "split_subgradients_of_mem_zeroCaseValue_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "split_subgradients_of_mem_zeroCaseValue_subdifferential"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "exists_split_subgradients_of_zero_mem_sum_underQualification",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "exists_split_subgradients_of_zero_mem_sum_underQualification"
+      },
+      {
+        "action": "keep_item_local",
+        "final_name": "mem_sum_subdifferential_of_mem_subdifferential_add_underQualification",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "mem_sum_subdifferential_of_mem_subdifferential_add_underQualification"
       },
       {
         "action": "reuse_existing",
-        "final_name": "IsCompact.uniformContinuousOn_of_continuous",
+        "final_name": "Subdifferential.add_eq_of_intrinsicInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_add_eq_sum_subdifferential_of_nonempty_inter_intrinsicInterior"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Subdifferential.finset_sum_eq_of_intrinsicInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_finset_sum_eq_sum_subdifferential_sumOn_of_nonempty_relativeInterior"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Subdifferential.sum_eq_of_intrinsicInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_finset_sum_eq_sum_subdifferential_of_nonempty_iInter_relativeInterior"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Set.image_finsetSum",
         "owner_file": null,
-        "source_name": "uniformContinuousOn_Icc_of_continuous"
+        "source_name": "image_finset_sum"
       },
       {
         "action": "reuse_existing",
-        "final_name": "UniformContinuous.comp_cauchySeq",
-        "owner_file": null,
-        "source_name": "uniformContinuous.cauchySeq_image"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "UniformContinuousOn.comp_cauchySeq",
-        "owner_file": "ReasLib/Topology/UniformSpace/Cauchy.lean",
-        "source_name": "uniformContinuousOn.cauchySeq_image"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Filter.Tendsto.cauchySeq",
-        "owner_file": null,
-        "source_name": "cauchySeq_of_tendsto"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Set.Ioo_subset_Icc_self",
-        "owner_file": null,
-        "source_name": "inclusion_Ioo_Icc_subset"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isDenseInducing_inclusion_Ioo_Icc",
-        "owner_file": "ReasLib/Topology/Order/Interval.lean",
-        "source_name": "denseInducing_subtype_Ioo_Icc"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isUniformEmbedding_set_inclusion",
-        "owner_file": null,
-        "source_name": "uniformInducing_subtype_Ioo_Icc"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.uniformContinuousOn_extend_to_Icc",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "uniformContinuousOn_extend_to_Icc"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.uniformContinuousOn_Ioo_iff_limits_extend",
-        "owner_file": "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "source_name": "uniformContinuousOn_Ioo_iff_limits_extend"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "book_lipschitzOn",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "book_lipschitzOn"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "book_lipschitzOn_iff_lipschitzWith",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "book_lipschitzOn_iff_lipschitzWith"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "uniformContinuous_of_book_lipschitzOn",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "uniformContinuous_of_book_lipschitzOn"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.lipschitzWith_sin",
-        "owner_file": null,
-        "source_name": "lipschitzWith_one_real_sin"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.lipschitzWith_cos",
-        "owner_file": null,
-        "source_name": "lipschitzWith_one_real_cos"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.sqrt_sub_le_sqrt_sub",
-        "owner_file": "ReasLib/Analysis/Real/Sqrt.lean",
-        "source_name": "sqrt_sub_le_sqrt_sub"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.abs_sqrt_sub_le_sqrt_abs",
-        "owner_file": "ReasLib/Analysis/Real/Sqrt.lean",
-        "source_name": "abs_sqrt_sub_le_sqrt_abs"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "book_lipschitzOn_sqrt_Ici_one",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "book_lipschitzOn_sqrt_Ici_one"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "not_book_lipschitzOn_sqrt_Ici_zero",
-        "owner_file": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "source_name": "not_book_lipschitzOn_sqrt_Ici_zero"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Real.uniformContinuous_sqrt_Ici_zero",
-        "owner_file": "ReasLib/Analysis/Real/Sqrt.lean",
-        "source_name": "uniformContinuous_sqrt_Ici_zero"
+        "final_name": "StrongDualSubdifferential.sum_eq_of_intrinsicInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "strongDualSubdifferential_finset_sum_eq_sum_of_nonempty_iInter_relativeInterior"
       }
     ],
-    "item_key": "F-9cfd5bee6c41fdd049762953",
+    "item_key": "F-02c8edb8bfe7eeba56359dc5",
     "plan_version": 1,
     "proof_units": [],
     "schema_version": 1,
-    "source_digest_after": "389dbb12e9d4b8959bacf0af33497810048068dcb74ad7cf5c55cc6a678efad6",
-    "source_digest_before": "389dbb12e9d4b8959bacf0af33497810048068dcb74ad7cf5c55cc6a678efad6",
-    "source_target": "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
+    "source_digest_after": "6a88c3ec3ba3d6ad91413a460e619fc96b5f8f95228abfa03a2779da605bf1e4",
+    "source_digest_before": "6a88c3ec3ba3d6ad91413a460e619fc96b5f8f95228abfa03a2779da605bf1e4",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_18.lean",
     "verification": {
       "agent_p_verdict": "APPROVED",
       "compile_targets": [
-        "Books/IntroductiontoRealAnalysisVolumeI_JiriLebl_2025/Chap03/section04.lean",
-        "ReasLib/Analysis/Real/Sqrt.lean",
-        "ReasLib/Analysis/Real/UniformContinuity.lean",
-        "ReasLib/Topology/Order/Interval.lean",
-        "ReasLib/Topology/UniformSpace/Cauchy.lean"
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_18.lean",
+        "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "ReasLib/Analysis/Convex/Function.lean",
+        "ReasLib/Analysis/Convex/IntrinsicInterior.lean",
+        "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "ReasLib/Analysis/Convex/SubdifferentialSum.lean"
       ],
       "static_gates": "passed"
     }
@@ -1195,41 +202,67 @@
     "declarations": [
       {
         "action": "reuse_existing",
-        "final_name": "box",
-        "owner_file": "ReasLib/Analysis/Order/CoordinateBox.lean",
-        "source_name": "box"
+        "final_name": "lowerSemicontinuous_proximal_objective",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "lowerSemicontinuous_proximal_objective"
       },
       {
         "action": "reuse_existing",
-        "final_name": "mem_box_iff",
-        "owner_file": "ReasLib/Analysis/Order/CoordinateBox.lean",
-        "source_name": "mem_box_iff"
+        "final_name": "proximal_objective_coercive_of_proper_convex",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_objective_coercive_of_proper_convex"
       },
       {
         "action": "reuse_existing",
-        "final_name": "isClosed_box",
-        "owner_file": "ReasLib/Analysis/Order/CoordinateBox.lean",
-        "source_name": "isClosed_box"
+        "final_name": "eq_of_mem_proximal_mapping_of_mem_proximal_mapping",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "eq_of_mem_proximal_mapping_of_mem_proximal_mapping"
       },
       {
         "action": "reuse_existing",
-        "final_name": "box_eq_Icc",
-        "owner_file": "ReasLib/Analysis/Order/CoordinateBox.lean",
-        "source_name": "box_eq_Icc"
+        "final_name": "prox_eq_singleton_of_proper_closed_convex",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_eq_singleton_of_proper_closed_convex"
       }
     ],
-    "item_key": "F-cee4fae50bad9ad6b9d35266",
-    "plan_version": 2,
+    "item_key": "F-09f60851c896c7ab18e47b3d",
+    "plan_version": 1,
     "proof_units": [],
     "schema_version": 1,
-    "source_digest_after": "fc63cb4dd3333953ef66b1767933f732b6baa4aad40aee95c578921281057358",
-    "source_digest_before": "fc63cb4dd3333953ef66b1767933f732b6baa4aad40aee95c578921281057358",
-    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
+    "source_digest_after": "0f8daa9b1c8f1e380d1486b9ba5be13bf4f29d96c37cfd7e888803d75eaf9b35",
+    "source_digest_before": "0f8daa9b1c8f1e380d1486b9ba5be13bf4f29d96c37cfd7e888803d75eaf9b35",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_3.lean",
     "verification": {
       "agent_p_verdict": "APPROVED",
       "compile_targets": [
-        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_24.lean",
-        "ReasLib/Analysis/Order/CoordinateBox.lean"
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_3.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "proximal_mapping_scaling_translation",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_mapping_scaling_translation"
+      }
+    ],
+    "item_key": "F-3755fe2d0a12ebb4b485852a",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "3076f0866e124cf3173e371b32ab304a3054dcc2045302095bb8c71262b5f792",
+    "source_digest_before": "3076f0866e124cf3173e371b32ab304a3054dcc2045302095bb8c71262b5f792",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
       ],
       "static_gates": "passed"
     }
@@ -1237,393 +270,1205 @@
   {
     "changed_files": [
       {
-        "after_sha256": "cabeb79f4ee67f3260872a4e868a2cc11d104f9be3d01ff4686fcd1e3f1cd55e",
-        "before_sha256": "607c7598d965559374a65fb7cd815bd787e7e08558a18f85d752b031af89101d",
+        "after_sha256": "3d69788a0cc10c2d68b23c5b5db625add569df890d591fe3a1b0f63fbb38f094",
+        "before_sha256": "639b817a78d0f81903ed9b8bc3370873cb5295c6d972feb1f182da25f47623b8",
         "operation": "edit",
-        "path": "Books/Analysis2_Tao_2022/Chap01/section02.lean"
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_42.lean"
+      },
+      {
+        "after_sha256": "c3da043f51b692d0a166d4cc38f2287963e8d21993f53d5eab5831f348db3d0a",
+        "before_sha256": "2f53897613c392556a07c8bd7b57497ae76ef18353985cbc9a8deb5f34828105",
+        "operation": "edit",
+        "path": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean"
+      },
+      {
+        "after_sha256": "54f611de59eff8055061433467bd2c715e1cfedadee45277d3713c36a6847bcd",
+        "before_sha256": "ecc16a30a7071de122eecae68d2ca4c96e42159176585fe6a8b4375aedb8743b",
+        "operation": "edit",
+        "path": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+      },
+      {
+        "after_sha256": "e8d93751176dcffaf52d44f21b984973399934c82ec35b69b9e7a16f92b6be1e",
+        "before_sha256": null,
+        "operation": "create",
+        "path": "ReasLib/Analysis/InnerProductSpace/Quadratic.lean"
+      },
+      {
+        "after_sha256": "2573ee5caed36cbba61cf2544f021fe7bd3a55f598187e31094dbe2bc10e602b",
+        "before_sha256": "a7b9dd2523648b9138a8c8eba6f69257b5e9fde00ea7c1db6169c071fc1b8cac",
+        "operation": "edit",
+        "path": "ReasLib/Analysis/Optimization/Moreau.lean"
+      },
+      {
+        "after_sha256": "440ec1c7898c0572063e908af13eb4cfedf6e0b2fb641de612ed382d38beb125",
+        "before_sha256": "bd413fcb278639352dc14c3aa7ea192c2687197a13a903c5552425069a1c1c8b",
+        "operation": "edit",
+        "path": "ReasLib/Analysis/Optimization/Proximal.lean"
       }
     ],
     "declarations": [
       {
-        "action": "reuse_existing",
-        "final_name": "Metric.ball",
-        "owner_file": null,
-        "source_name": "taoOpenBall"
+        "action": "promote",
+        "final_name": "strongDualSubdifferential_mono",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential_mono"
       },
       {
-        "action": "keep_source",
-        "final_name": "IsInteriorPoint",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsInteriorPoint"
+        "action": "promote",
+        "final_name": "toDualMap_sub_mem_strongDualSubdifferential_firmly_nonexpansive",
+        "owner_file": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "source_name": "toDualMap_sub_mem_strongDualSubdifferential_firmly_nonexpansive"
       },
       {
-        "action": "keep_source",
-        "final_name": "IsExteriorPoint",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsExteriorPoint"
+        "action": "promote",
+        "final_name": "prox_eq_singleton_firmly_nonexpansive",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_eq_singleton_firmly_nonexpansive"
       },
       {
-        "action": "keep_source",
-        "final_name": "IsBoundaryPoint",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsBoundaryPoint"
+        "action": "promote",
+        "final_name": "prox_eq_singleton_nonexpansive",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_eq_singleton_nonexpansive"
       },
       {
-        "action": "keep_source",
-        "final_name": "isInteriorPoint_iff_mem_interior",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isInteriorPoint_iff_mem_interior"
+        "action": "promote",
+        "final_name": "InnerProductSpace.half_norm_sub_sq_translate",
+        "owner_file": "ReasLib/Analysis/InnerProductSpace/Quadratic.lean",
+        "source_name": "quadratic_translate_identity"
       },
       {
-        "action": "keep_source",
-        "final_name": "isExteriorPoint_iff_mem_interior_compl",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isExteriorPoint_iff_mem_interior_compl"
+        "action": "promote",
+        "final_name": "proximal_point_mem_effective_domain",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_point_mem_effective_domain"
       },
       {
-        "action": "keep_source",
-        "final_name": "isBoundaryPoint_iff_mem_closure_inter_closure_compl",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isBoundaryPoint_iff_mem_closure_inter_closure_compl"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.mem_frontier_iff_ball_intersects",
-        "owner_file": "ReasLib/Analysis/MetricSpace/Boundary.lean",
-        "source_name": "isBoundaryPoint_iff_mem_frontier"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "interiorSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "interiorSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "exteriorSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "exteriorSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "boundarySet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "boundarySet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "interiorSet_eq_interior",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "interiorSet_eq_interior"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "exteriorSet_eq_interior_compl",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "exteriorSet_eq_interior_compl"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "boundarySet_eq_frontier",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "boundarySet_eq_frontier"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_11",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_11"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "real_Ico_interior_exterior_boundary",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "real_Ico_interior_exterior_boundary"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_13",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_13"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "closureSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "closureSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "IsAdherentPoint",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsAdherentPoint"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "isAdherentPoint_iff_mem_closure",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isAdherentPoint_iff_mem_closure"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "closureSet_eq_setOf_isAdherentPoint",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "closureSet_eq_setOf_isAdherentPoint"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "closureSet_eq_closure",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "closureSet_eq_closure"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_14",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_14"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "IsClosedSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsClosedSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "IsOpenSet",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "IsOpenSet"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "isClosedSet_iff_isClosed",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isClosedSet_iff_isClosed"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "isOpenSet_iff_isOpen",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "isOpenSet_iff_isOpen"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_15",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_15"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_16",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_16"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_17",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_17"
+        "action": "promote",
+        "final_name": "proximal_singleton_support",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_singleton_support"
       },
       {
         "action": "keep_item_local",
-        "final_name": "ulift_Ico_one_two_not_isOpen",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "ulift_Ico_one_two_not_isOpen"
-      },
-      {
-        "action": "keep_item_local",
-        "final_name": "ulift_Ico_one_two_not_isClosed",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "ulift_Ico_one_two_not_isClosed"
-      },
-      {
-        "action": "keep_source",
-        "final_name": "proposition_1_35",
-        "owner_file": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "source_name": "proposition_1_35"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "mem_closure_iff_nhds_basis'",
-        "owner_file": null,
-        "source_name": "mem_closure_iff_forall_ball_inter_nonempty"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "mem_of_mem_interiorSet"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "mem_compl_of_mem_exteriorSet"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "interiorSet_inter_exteriorSet_eq_empty"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "mem_or_not_mem_of_mem_boundarySet"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "one_lt_two",
-        "owner_file": null,
-        "source_name": "helperForProposition_1_12_one_lt_two"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "interior_Ico",
-        "owner_file": null,
-        "source_name": "helperForProposition_1_12_interior_Ico"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "interior_compl_Ico",
-        "owner_file": "ReasLib/Topology/Order/Interval.lean",
-        "source_name": "helperForProposition_1_12_interior_compl_Ico"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "frontier_Ico",
-        "owner_file": null,
-        "source_name": "helperForProposition_1_12_frontier_Ico"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "Metric.mem_nhds_iff",
-        "owner_file": null,
-        "source_name": "helperForProposition_1_13_exists_ball_subset_singleton"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_13_mem_interiorSet_of_mem"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_13_mem_exteriorSet_of_mem_compl"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_13_boundarySet_eq_empty"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_14_isAdherentPoint_iff_mem_closure"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_14_adherent_iff_interior_or_boundary"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_14_adherent_iff_exists_seq_tendsto"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_3_closureSet_eq_compl_exteriorSet"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForTheorem_1_3_interiorSet_union_boundarySet_eq_compl_exteriorSet"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "open_closed_univ_empty"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_17_part_a"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_17_part_b"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_17_parts_c_to_g"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "helperForProposition_1_17_part_h"
-      },
-      {
-        "action": "remove",
-        "final_name": null,
-        "owner_file": null,
-        "source_name": "proposition_1_17'"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "not_isOpen_Ico",
-        "owner_file": "ReasLib/Topology/Order/Interval.lean",
-        "source_name": "real_Ico_one_two_not_isOpen"
-      },
-      {
-        "action": "reuse_existing",
-        "final_name": "isClosed_Ico_iff",
-        "owner_file": null,
-        "source_name": "real_Ico_one_two_not_isClosed"
+        "final_name": "prox_eq_singleton_of_effective_domain_and_inner_support",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "prox_eq_singleton_of_effective_domain_and_inner_support"
       }
     ],
-    "item_key": "F-f99ebc08e822c64a14cfd6c0",
+    "item_key": "F-3e6b7a4aec5c75ed48e5199c",
     "plan_version": 2,
     "proof_units": [],
     "schema_version": 1,
-    "source_digest_after": "cabeb79f4ee67f3260872a4e868a2cc11d104f9be3d01ff4686fcd1e3f1cd55e",
-    "source_digest_before": "607c7598d965559374a65fb7cd815bd787e7e08558a18f85d752b031af89101d",
-    "source_target": "Books/Analysis2_Tao_2022/Chap01/section02.lean",
+    "source_digest_after": "3d69788a0cc10c2d68b23c5b5db625add569df890d591fe3a1b0f63fbb38f094",
+    "source_digest_before": "639b817a78d0f81903ed9b8bc3370873cb5295c6d972feb1f182da25f47623b8",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_42.lean",
     "verification": {
       "agent_p_verdict": "APPROVED",
       "compile_targets": [
-        "Books/Analysis2_Tao_2022/Chap01/section02.lean",
-        "ReasLib/Analysis/MetricSpace/Boundary.lean",
-        "ReasLib/Topology/Order/Interval.lean"
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_42.lean",
+        "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "ReasLib/Analysis/InnerProductSpace/Quadratic.lean",
+        "ReasLib/Analysis/Optimization/Moreau.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferentialAt",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "subdifferentialAt"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferentialAt_nonempty_of_convexOn",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialExistence.lean",
+        "source_name": "subdifferentialAt_nonempty_of_convexOn"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "euclideanSubdifferentialAt",
+        "owner_file": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "source_name": "euclideanSubdifferentialAt"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_euclideanSubdifferentialAt_iff",
+        "owner_file": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "source_name": "mem_euclideanSubdifferentialAt_iff"
+      }
+    ],
+    "item_key": "F-50a98caf12e4e90a54b45bc0",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "7b40232c4c8811e630750bb7ce3cd006b84519d5f44ae5eddfa846ab4ebb3ef1",
+    "source_digest_before": "7b40232c4c8811e630750bb7ce3cd006b84519d5f44ae5eddfa846ab4ebb3ef1",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_4.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_4.lean",
+        "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "ReasLib/Analysis/Convex/SubdifferentialExistence.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "conjugate_div_eq_inv_pos_smul",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "conjugate_div_eq_inv_pos_smul"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "dual_moreau_prox_eq_singleton",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "dual_moreau_prox_eq_singleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "fenchel_young_eq_of_scaled_prox_singleton",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_67.lean",
+        "source_name": "fenchel_young_eq_of_scaled_prox_singleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "dual_quadratic_term_eq_scaled_norm",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_67.lean",
+        "source_name": "dual_quadratic_term_eq_scaled_norm"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "moreau_envelope_decomposition",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_67.lean",
+        "source_name": "moreau_envelope_decomposition"
+      }
+    ],
+    "item_key": "F-5fea0aea42c6c8c28d8976ef",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "8149f746d7b94bffd01c88b73ca06feb3375bcfe3b7c9a1e5965590d8ab4353c",
+    "source_digest_before": "8149f746d7b94bffd01c88b73ca06feb3375bcfe3b7c9a1e5965590d8ab4353c",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_67.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_67.lean",
+        "ReasLib/Analysis/Optimization/Moreau.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "strongDualSubdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "isClosed_subgradientSupportHalfspace",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "isClosed_subgradientSupportHalfspace"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "strongDualSubdifferential_eq_iInter_supportHalfspaces",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential_eq_iInter_supportHalfspaces"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "strongDualSubdifferential_linearPreimage",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential_linearPreimage"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "isClosed_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "isClosed_subdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "convex_strongDualSubdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "convex_strongDualSubdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "strongDualSubdifferential_eq_image_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential_eq_image_subdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "euclideanSubdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "source_name": "euclideanSubdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_euclideanSubdifferential_iff",
+        "owner_file": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "source_name": "mem_euclideanSubdifferential_iff"
+      }
+    ],
+    "item_key": "F-609612e788974286bf7e899c",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "b3e9da1e56dfcc7015f1111196a7406f170c8a56694a9137aef03079f63a05a7",
+    "source_digest_before": "b3e9da1e56dfcc7015f1111196a7406f170c8a56694a9137aef03079f63a05a7",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+        "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "proximal_objective",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_objective"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "proximal_objective_apply",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_objective_apply"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_proximal_mapping_iff",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "mem_proximal_mapping_iff"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_eq_of_proximal_objective_eq_pos_mul_add_const",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_eq_of_proximal_objective_eq_pos_mul_add_const"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_add_const",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_add_const"
+      }
+    ],
+    "item_key": "F-750f573691e27c5040064fbe",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "c12882e2ef7106376719ae1e85370574bad852d96aead49a6e03c6a19245fefd",
+    "source_digest_before": "c12882e2ef7106376719ae1e85370574bad852d96aead49a6e03c6a19245fefd",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "proximal_mapping_quadratic_perturbation",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "proximal_mapping_quadratic_perturbation"
+      }
+    ],
+    "item_key": "F-77d2bb62e25c8e6fd0d2073d",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "e16cd8eec015fbabd999f06ba98d2f0ec57a3fec24630c9ad6eca18fcc3c86c7",
+    "source_digest_before": "e16cd8eec015fbabd999f06ba98d2f0ec57a3fec24630c9ad6eca18fcc3c86c7",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [
+      {
+        "after_sha256": "bbc59417482d8e35982194f52b947d2b9d167bfac030717524f8cdaf48893d07",
+        "before_sha256": "b50419ec89c4a17736e9826b5008053832800ee13f35f2183050efa73b7be30c",
+        "operation": "edit",
+        "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_17.lean"
+      },
+      {
+        "after_sha256": "59672360a88653b2ea3205dbd9af91cbf0bdfb1fe4973971d9918167d82fef30",
+        "before_sha256": "b8b7b804f9d42e33b063e3b094e65fd2fd0f9e9c332fbbec4a757c016979d066",
+        "operation": "edit",
+        "path": "ReasLib/Analysis/Convex/SubdifferentialSum.lean"
+      }
+    ],
+    "declarations": [
+      {
+        "action": "promote",
+        "final_name": "subdifferentialAt_finset_sum_eq_sum_subdifferentialAt",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferentialAt_finset_sum_eq_sum_subdifferentialAt"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferentialAt",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "subdifferentialAt"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "is_convex_function_iff_convexOn_toReal",
+        "owner_file": "ReasLib/Analysis/Convex/Function.lean",
+        "source_name": "is_convex_function_iff_convexOn_toReal"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "StrongDualSubdifferential.sum_eq_of_intrinsicInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "strongDualSubdifferential_finset_sum_eq_sum_of_nonempty_iInter_relativeInterior"
+      }
+    ],
+    "item_key": "F-7e397d413f0224ed8ebd85ad",
+    "plan_version": 2,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "bbc59417482d8e35982194f52b947d2b9d167bfac030717524f8cdaf48893d07",
+    "source_digest_before": "b50419ec89c4a17736e9826b5008053832800ee13f35f2183050efa73b7be30c",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_17.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_17.lean",
+        "ReasLib/Analysis/Convex/Function.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "ReasLib/Analysis/Convex/SubdifferentialSum.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "sum_subdifferential_subset_subdifferential_add",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "sum_subdifferential_subset_subdifferential_add"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+        "source_name": "sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "memInterior_finiteDomain_add_of_memInteriors",
+        "owner_file": "ReasLib/Analysis/Convex/FiniteDomain.lean",
+        "source_name": "memInterior_finiteDomain_add_of_memInteriors"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "directionalDerivativeToReal_add_le_of_memInteriors",
+        "owner_file": "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "source_name": "directionalDerivativeToReal_add_le_of_memInteriors"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "exists_linearSplit_le_sublinearSum",
+        "owner_file": "ReasLib/Analysis/Convex/Sublinear.lean",
+        "source_name": "exists_linearSplit_le_sublinearSum"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_sum_subdifferential_of_mem_subdifferential_add",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "mem_sum_subdifferential_of_mem_subdifferential_add"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_add_eq_sum_subdifferential_of_mem_interiors",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_add_eq_sum_subdifferential_of_mem_interiors"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "subdifferential_add_eq_sum_subdifferential_of_proper_convex",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+        "source_name": "subdifferential_add_eq_sum_subdifferential_of_proper_convex"
+      }
+    ],
+    "item_key": "F-9627912cbf9cfddf50aa9a49",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "522da71917cee5a1265c2f26e208e1fa548756a3b54e5cd588a9f6603aecd52b",
+    "source_digest_before": "522da71917cee5a1265c2f26e208e1fa548756a3b54e5cd588a9f6603aecd52b",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+        "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "ReasLib/Analysis/Convex/FiniteDomain.lean",
+        "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "ReasLib/Analysis/Convex/Sublinear.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential_iff_forall_mem_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential_iff_forall_mem_effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "exists_annihilating_strongDual_of_affineSpan_direction_finrank_lt"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "add_smul_mem_strongDualSubdifferential_of_annihilates_direction",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "add_smul_mem_strongDualSubdifferential_of_annihilates_direction"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "not_isBounded_range_add_smul_of_eval_ne_zero",
+        "owner_file": "ReasLib/Analysis/Normed/StrongDual.lean",
+        "source_name": "not_isBounded_range_add_smul_of_eval_ne_zero"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_unbounded_of_dim_lt",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "subdifferential_unbounded_of_affineSpan_effective_domain_direction_finrank_lt"
+      }
+    ],
+    "item_key": "F-96594372433546c24088974f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "e756c866aa8648966f3da54ab6031ccd611ed6691cbfefa59e85125677587f56",
+    "source_digest_before": "e756c866aa8648966f3da54ab6031ccd611ed6691cbfefa59e85125677587f56",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_9.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_9.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "ReasLib/Analysis/Normed/StrongDual.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "conjugate_function_primal_proper_of_proper_convex",
+        "owner_file": "ReasLib/Analysis/Convex/Conjugate/Proper.lean",
+        "source_name": "conjugate_function_primal_proper_of_proper_convex"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_scaled_function_conjugate_eq_singleton_residual",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "prox_scaled_function_conjugate_eq_singleton_residual"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_scaled_conjugate_sum_eq_singleton",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "prox_scaled_conjugate_sum_eq_singleton"
+      }
+    ],
+    "item_key": "F-9871e0fe64c81746d8f7d92b",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "64ad96106958a2efd6776aac425c2babd30481d5662757ea32df20bd8334d6a1",
+    "source_digest_before": "64ad96106958a2efd6776aac425c2babd30481d5662757ea32df20bd8334d6a1",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_45.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_45.lean",
+        "ReasLib/Analysis/Convex/Conjugate/Proper.lean",
+        "ReasLib/Analysis/Optimization/Moreau.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "level_set_projection_residual",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "level_set_projection_residual"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_sublevel_eq_effective_domain",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "projection_mapping_sublevel_eq_effective_domain"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_sublevel_eq_projection_effective_domain_of_projection_mem_sublevel",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "projection_mapping_sublevel_eq_projection_effective_domain_of_projection_mem_sublevel"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "realEpigraph_scaled_function_eq_preimage_of_pos",
+        "owner_file": "ReasLib/Analysis/Convex/FunctionScaling.lean",
+        "source_name": "realEpigraph_scaled_function_eq_preimage_of_pos"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "scaled_function_proper_closed_convex_of_pos",
+        "owner_file": "ReasLib/Analysis/Convex/FunctionScaling.lean",
+        "source_name": "scaled_function_proper_closed_convex_of_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "ereal_sub_real_eq_coe_sub",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "ereal_sub_real_eq_coe_sub"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "level_set_projection_residual_eq_of_scaled_prox_eq_singleton",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "level_set_projection_residual_eq_of_scaled_prox_eq_singleton"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "mem_effective_domain_of_mem_scaled_prox_of_pos",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "mem_effective_domain_of_mem_scaled_prox_of_pos"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "scaled_prox_function_value_antitone_of_le",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "scaled_prox_function_value_antitone_of_le"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "mem_projection_mapping_sublevel_of_mem_scaled_prox_and_eq_level",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "mem_projection_mapping_sublevel_of_mem_scaled_prox_and_eq_level"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sublevel_convex_of_is_convex_function",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "sublevel_convex_of_is_convex_function"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_sublevel_eq_scaled_prox",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "projection_mapping_sublevel_eq_scaled_prox"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_residual_eq_zero",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "projection_mapping_sublevel_eq_scaled_prox_of_level_set_projection_residual_eq_zero"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "level_set_projection_residual_antitoneOn_nonneg",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "source_name": "level_set_projection_residual_antitoneOn_nonneg"
+      }
+    ],
+    "item_key": "F-9e2b6b9d89d340c38ed85e35",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "31499bd8d7a38fc3f481d42d663190fb12fd20974925f02b30e0d0cb3c161da4",
+    "source_digest_before": "31499bd8d7a38fc3f481d42d663190fb12fd20974925f02b30e0d0cb3c161da4",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_30.lean",
+        "ReasLib/Analysis/Convex/FunctionScaling.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "projection_mapping",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "projection_mapping"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_projection_mapping_iff",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "mem_projection_mapping_iff"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_of_mem_projection_mapping",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "mem_of_mem_projection_mapping"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "norm_eq_iInf_of_mem_projection_mapping",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "norm_eq_iInf_of_mem_projection_mapping"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "projection_mapping_inter_eq_of_projection_mapping_subset",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "projection_mapping_inter_eq_of_projection_mapping_subset"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "projection_mapping_nonempty_of_nonempty_isClosed",
+        "owner_file": "ReasLib/Analysis/Normed/Projection.lean",
+        "source_name": "projection_mapping_nonempty_of_nonempty_isClosed"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "eq_of_mem_projection_mapping",
+        "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+        "source_name": "eq_of_mem_projection_mapping"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "projection_mapping_subsingleton",
+        "owner_file": "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+        "source_name": "projection_mapping_subsingleton"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_extendedIndicator_eq_projection_mapping",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_extendedIndicator_eq_projection_mapping"
+      }
+    ],
+    "item_key": "F-a3b689cf64bae30354ae1d1f",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "21d644989172db271b7e8703430ea80ff5f40f71f882bd17a54f3afc730f853e",
+    "source_digest_before": "21d644989172db271b7e8703430ea80ff5f40f71f882bd17a54f3afc730f853e",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+        "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+        "ReasLib/Analysis/Normed/Projection.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "lowerSemicontinuous_proximal_objective",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "lowerSemicontinuous_proximal_objective"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_nonempty_of_closed_and_proximal_objective_coercive",
+        "owner_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+        "source_name": "prox_nonempty_of_closed_and_proximal_objective_coercive"
+      }
+    ],
+    "item_key": "F-aeff722e813db4be90228a57",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "2021d3ce6db81e87651abb39befbdac242189956050a0a8c24d30897ddf9a1f3",
+    "source_digest_before": "2021d3ce6db81e87651abb39befbdac242189956050a0a8c24d30897ddf9a1f3",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_4.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_4.lean",
+        "ReasLib/Analysis/Optimization/Proximal.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_zero",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "subdifferential_zero_eq_singleton"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "sum_subdifferential_subset_subdifferential_finset_sumOn",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "sum_subdifferential_subset_subdifferential_finset_sumOn"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "sum_subdifferential_subset_subdifferential_finset_sum",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "sum_subdifferential_subset_subdifferential_finset_sum"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "sum_subdifferential_subset_subdifferential_finset_sum_of_proper_convex",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+        "source_name": "sum_subdifferential_subset_subdifferential_finset_sum_of_proper_convex"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "is_convex_function_finset_sumOn",
+        "owner_file": "ReasLib/Analysis/Convex/FiniteDomain.lean",
+        "source_name": "is_convex_function_finset_sumOn"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "memInterior_finiteDomain_finset_sumOn",
+        "owner_file": "ReasLib/Analysis/Convex/FiniteDomain.lean",
+        "source_name": "memInterior_finiteDomain_finset_sumOn"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "directionalDerivative_eq_coe_toReal_of_memInterior_finiteDomain",
+        "owner_file": "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "source_name": "directionalDerivative_eq_coe_toReal_of_memInterior_finiteDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "directionalDerivativeToReal_add_le_at_interior_finiteDomain",
+        "owner_file": "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "source_name": "directionalDerivativeToReal_add_le_at_interior_finiteDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "directionalDerivativeToRealSublinear_of_memInterior_finiteDomain",
+        "owner_file": "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "source_name": "directionalDerivativeToRealSublinear_of_memInterior_finiteDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "dominatedLinearFunctional_memSubdifferential_of_memInterior_finiteDomain",
+        "owner_file": "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean",
+        "source_name": "dominatedLinearFunctional_memSubdifferential_of_memInterior_finiteDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subgradientPairing_leDirectionalDerivative_of_memInterior_finiteDomain",
+        "owner_file": "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean",
+        "source_name": "subgradientPairing_leDirectionalDerivative_of_memInterior_finiteDomain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_sum_subdifferential_of_mem_subdifferential_add_at_commonInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "mem_sum_subdifferential_of_mem_subdifferential_add_at_commonInterior"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_add_eq_sum_subdifferential_at_commonInterior",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_add_eq_sum_subdifferential_at_commonInterior"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_finset_sum_eq_sum_subdifferential_sumOn",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_finset_sum_eq_sum_subdifferential_sumOn"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_finset_sum_eq_sum_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "source_name": "subdifferential_finset_sum_eq_sum_subdifferential_of_mem_iInter_interior_finiteDomain"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "subdifferential_finset_sum_eq_sum_subdifferential_of_mem_iInter_interior",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+        "source_name": "subdifferential_finset_sum_eq_sum_subdifferential_of_mem_iInter_interior"
+      }
+    ],
+    "item_key": "F-b19c7729efc9402a1a26f2fb",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "8e667ebb892846b9b23116dd3839fedece9aa36f13a5758716b85057e67663d8",
+    "source_digest_before": "8e667ebb892846b9b23116dd3839fedece9aa36f13a5758716b85057e67663d8",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+        "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+        "ReasLib/Analysis/Convex/FiniteDomain.lean",
+        "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+        "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "subdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "mem_subdifferential"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "subdifferential_eq_empty_of_not_mem_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "subdifferential_eq_empty_of_not_mem_effective_domain"
+      },
+      {
+        "action": "keep_source",
+        "final_name": "evalConvexCombo_le_max",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_2.lean",
+        "source_name": "evalConvexCombo_le_max"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "convex_subdifferential",
+        "owner_file": "ReasLib/Analysis/Convex/Subdifferential.lean",
+        "source_name": "convex_subdifferential"
+      }
+    ],
+    "item_key": "F-b6a8c89b2c3c8ecc57492def",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "a8bddb2052fdbb2fcac931df145cb967f2923efe12857d6ec73d3721f4d15b90",
+    "source_digest_before": "a8bddb2052fdbb2fcac931df145cb967f2923efe12857d6ec73d3721f4d15b90",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_2.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_2.lean",
+        "ReasLib/Analysis/Convex/Subdifferential.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential_norm_zero_iff_forall_apply_le_norm"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "abs_apply_le_norm_of_mem_strongDualSubdifferential_norm_zero",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "abs_apply_le_norm_of_mem_strongDualSubdifferential_norm_zero"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential_norm_zero_of_norm_le_one",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential_norm_zero_of_norm_le_one"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "strongDualSubdifferential_norm_zero_eq_closedBall",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "strongDualSubdifferential_norm_zero_eq_closedBall"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential_norm_zero_iff",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential_norm_zero_iff"
+      }
+    ],
+    "item_key": "F-b6da10abad89cce82febecce",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "01726adbd4b366fd4a707d600f242682f1e1f516914538909ce14e6ccc5a7329",
+    "source_digest_before": "01726adbd4b366fd4a707d600f242682f1e1f516914538909ce14e6ccc5a7329",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_1.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "keep_source",
+        "final_name": "prox_conjugate_sum_eq_singleton",
+        "owner_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_44.lean",
+        "source_name": "prox_conjugate_sum_eq_singleton"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "prox_scaled_conjugate_sum_eq_singleton",
+        "owner_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+        "source_name": "prox_scaled_conjugate_sum_eq_singleton"
+      }
+    ],
+    "item_key": "F-c0fa3338981751996b2a8209",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "d510acb5dc1767192830727c2323882e14fa451b0450bc5af7ec6c4762d64b1a",
+    "source_digest_before": "d510acb5dc1767192830727c2323882e14fa451b0450bc5af7ec6c4762d64b1a",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_44.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_44.lean",
+        "ReasLib/Analysis/Optimization/Moreau.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "mem_effective_domain"
+      }
+    ],
+    "item_key": "F-dbb35311f73002d6893d6b00",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "52c572a002bb6588606eccbd0b1d16acef626e24f01b2b9703d378f98abe3d7e",
+    "source_digest_before": "52c572a002bb6588606eccbd0b1d16acef626e24f01b2b9703d378f98abe3d7e",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_1.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_1.lean",
+        "ReasLib/Analysis/Convex/EffectiveDomain.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "finite_domain",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "finite_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_finite_domain",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "mem_finite_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "finite_domain_eq_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+        "source_name": "finite_domain_eq_effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "is_differentiable_at",
+        "owner_file": "ReasLib/Analysis/Calculus/ERealDifferentiability.lean",
+        "source_name": "is_differentiable_at"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "is_differentiable_at_iff_exists_hasFDerivAt",
+        "owner_file": "ReasLib/Analysis/Calculus/ERealDifferentiability.lean",
+        "source_name": "is_differentiable_at_iff_exists_hasFDerivAt"
+      }
+    ],
+    "item_key": "F-ec9133ec647650fe7aa497db",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "6c9492d7068c5d0f3ba4caa288658d03797936a4e1ada558db59918fcf8806c0",
+    "source_digest_before": "6c9492d7068c5d0f3ba4caa288658d03797936a4e1ada558db59918fcf8806c0",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_10.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_10.lean",
+        "ReasLib/Analysis/Calculus/ERealDifferentiability.lean",
+        "ReasLib/Analysis/Convex/EffectiveDomain.lean"
+      ],
+      "static_gates": "passed"
+    }
+  },
+  {
+    "changed_files": [],
+    "declarations": [
+      {
+        "action": "reuse_existing",
+        "final_name": "lowerSemicontinuous_value_le_liminf_along_sequence",
+        "owner_file": "ReasLib/Topology/Semicontinuity/EReal.lean",
+        "source_name": "lowerSemicontinuous_value_le_liminf_along_sequence"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "tendsto_subgradient_pairing_ereal",
+        "owner_file": "ReasLib/Analysis/Normed/StrongDual.lean",
+        "source_name": "tendsto_subgradient_pairing_ereal"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "pointwise_subgradient_bound_on_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "pointwise_subgradient_bound_on_effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "Filter.liminf_le_of_frequently_le'",
+        "owner_file": null,
+        "source_name": "liminf_le_constant_of_eventually_le_ereal"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "limit_support_liminf_lower_bound",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "limit_support_liminf_lower_bound"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "limit_subgradient_inequality_on_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "limit_subgradient_inequality_on_effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "limit_basepoint_mem_effective_domain",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "limit_basepoint_mem_effective_domain"
+      },
+      {
+        "action": "reuse_existing",
+        "final_name": "mem_strongDualSubdifferential_of_tendsto_subgradient_sequences",
+        "owner_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "source_name": "mem_strongDualSubdifferential_of_tendsto_subgradient_sequences"
+      }
+    ],
+    "item_key": "F-fc5ba0e0d895a4c823730b4a",
+    "plan_version": 1,
+    "proof_units": [],
+    "schema_version": 1,
+    "source_digest_after": "aa068385c0ef556406949e789b83c318df02c00bbce2b1468259ff88c15e6c2c",
+    "source_digest_before": "aa068385c0ef556406949e789b83c318df02c00bbce2b1468259ff88c15e6c2c",
+    "source_target": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_3.lean",
+    "verification": {
+      "agent_p_verdict": "APPROVED",
+      "compile_targets": [
+        "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Proposition_14_3.lean",
+        "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+        "ReasLib/Analysis/Normed/StrongDual.lean",
+        "ReasLib/Topology/Semicontinuity/EReal.lean"
       ],
       "static_gates": "passed"
     }

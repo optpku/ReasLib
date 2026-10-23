@@ -40,6 +40,57 @@ when its underlying algebraic functional belongs to the algebraic subdifferentia
     g ∈ ∂ₛ f(x) ↔ (g : Module.Dual ℝ E) ∈ ∂ f(x) :=
   Iff.rfl
 
+/-- Continuous-dual subgradients at two points where the function is finite from below
+satisfy the monotonicity pairing inequality. -/
+theorem strongDualSubdifferential_mono
+    (f : E → EReal)
+    (u v : E) {gᵤ gᵥ : StrongDual ℝ E}
+    (hu : gᵤ ∈ strongDualSubdifferential f u)
+    (hv : gᵥ ∈ strongDualSubdifferential f v)
+    (hfu_bot : f u ≠ ⊥) (hfv_bot : f v ≠ ⊥) :
+    0 ≤ (gᵤ - gᵥ) (u - v) := by
+  -- Route correction: without excluding `⊥`, the project's Chapter 3 subgradient predicate is too
+  -- weak for monotonicity, since `f u = ⊥` makes every linear functional a subgradient at `u`.
+  rw [mem_strongDualSubdifferential, mem_subdifferential,
+    is_subgradient_at_iff_forall_mem_effective_domain] at hu hv
+  rcases hu with ⟨hu_eff, hsub_u⟩
+  rcases hv with ⟨hv_eff, hsub_v⟩
+  have hu_val :
+      f u = (((f u).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal (mem_effective_domain.mp hu_eff).ne hfu_bot).symm
+  have hv_val :
+      f v = (((f v).toReal : ℝ) : EReal) :=
+    (EReal.coe_toReal (mem_effective_domain.mp hv_eff).ne hfv_bot).symm
+  -- Convert the two subgradient inequalities to real inequalities at the opposite base points.
+  have huv_real : (f u).toReal + gᵤ (v - u) ≤ (f v).toReal := by
+    have huv := hsub_u v hv_eff
+    rw [hu_val, hv_val] at huv
+    have huv' :
+        ((((f u).toReal + gᵤ (v - u) : ℝ)) : EReal) ≤ (((f v).toReal : ℝ) : EReal) := by
+      simpa [ge_iff_le, EReal.coe_add, add_comm, add_left_comm, add_assoc] using huv
+    exact EReal.coe_le_coe_iff.mp huv'
+  have hvu_real : (f v).toReal + gᵥ (u - v) ≤ (f u).toReal := by
+    have hvu := hsub_v u hu_eff
+    rw [hv_val, hu_val] at hvu
+    have hvu' :
+        ((((f v).toReal + gᵥ (u - v) : ℝ)) : EReal) ≤ (((f u).toReal : ℝ) : EReal) := by
+      simpa [ge_iff_le, EReal.coe_add, add_comm, add_left_comm, add_assoc] using hvu
+    exact EReal.coe_le_coe_iff.mp hvu'
+  have hsum : gᵤ (v - u) + gᵥ (u - v) ≤ 0 := by
+    linarith
+  have hgᵤ_neg : gᵤ (v - u) = -gᵤ (u - v) := by
+    have hneg : v - u = -(u - v) := by
+      abel
+    rw [hneg, map_neg]
+  -- Re-express the dual difference on `u - v` in the monotone form obtained above.
+  have hgoal_eq : (gᵤ - gᵥ) (u - v) = -(gᵤ (v - u) + gᵥ (u - v)) := by
+    change gᵤ (u - v) - gᵥ (u - v) = -(gᵤ (v - u) + gᵥ (u - v))
+    rw [hgᵤ_neg]
+    ring
+  have hgoal_nonneg : 0 ≤ -(gᵤ (v - u) + gᵥ (u - v)) := by
+    linarith
+  simpa [hgoal_eq] using hgoal_nonneg
+
 /-- Each pointwise affine support inequality defines a closed subset of the strong dual. -/
 private lemma isClosed_subgradientSupportHalfspace
     (f : E → EReal) (x y : E) :
