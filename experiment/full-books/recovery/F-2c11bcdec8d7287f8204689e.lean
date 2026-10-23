@@ -3,6 +3,7 @@ import Mathlib
 import Analysis2_Tao_2022.Chap01.section04_part1
 import ReasLib.Analysis.MetricSpace.Completion
 import ReasLib.Analysis.MetricSpace.Sequence
+import ReasLib.Topology.UniformSpace.Cauchy
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -42,13 +43,7 @@ abbrev IsSubsequenceFrom {X : Type*} [MetricSpace X] (x : Nat -> X) (m : Nat) (y
 
 lemma recovered_1 {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 : X}
     (hx : Tendsto x atTop (nhds x0)) {n : ℕ → ℕ} (hn : StrictMono n) :
-    Tendsto (fun j => x (n j)) atTop (nhds x0) := by
-  first
-  | exact _root_.tendsto_subseq_of_tendsto
-  | exact _root_.tendsto_subseq_of_tendsto (X := X) (x := x) (x0 := x0) (hx := hx) (n := n) (hn := hn)
-  | solve | apply _root_.tendsto_subseq_of_tendsto <;> assumption
-  | solve | symm; apply _root_.tendsto_subseq_of_tendsto <;> assumption
-
+    Tendsto (fun j => x (n j)) atTop (nhds x0) := by exact hx.comp hn.tendsto_atTop
 #print axioms recovered_1
 alias «tendsto_subseq_of_tendsto» := recovered_1
 
@@ -309,26 +304,14 @@ alias «limitPointSeqFrom_adherent_point» := recovered_24
 theorem recovered_25 {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 y0 : X}
     (hx : CauchySeq x) (hx' : Tendsto x atTop (nhds x0))
     (hy' : Tendsto x atTop (nhds y0)) :
-    x0 = y0 := by
-  first
-  | exact _root_.cauchySeq_limit_unique
-  | exact _root_.cauchySeq_limit_unique (X := X) (x := x) (x0 := x0) (y0 := y0) (hx := hx) (hx' := hx') (hy' := hy')
-  | solve | apply _root_.cauchySeq_limit_unique <;> assumption
-  | solve | symm; apply _root_.cauchySeq_limit_unique <;> assumption
-
+    x0 = y0 := by exact tendsto_nhds_unique hx' hy'
 #print axioms recovered_25
 alias «cauchySeq_limit_unique» := recovered_25
 
 lemma recovered_26 {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 y0 : X}
     (hx : CauchySeq x) (hx' : Tendsto x atTop (nhds x0))
     (hy' : Tendsto x atTop (nhds y0)) :
-    x0 = y0 := by
-  first
-  | exact _root_.cauchySeq_limit_unique
-  | exact _root_.cauchySeq_limit_unique (X := X) (x := x) (x0 := x0) (y0 := y0) (hx := hx) (hx' := hx') (hy' := hy')
-  | solve | apply _root_.cauchySeq_limit_unique <;> assumption
-  | solve | symm; apply _root_.cauchySeq_limit_unique <;> assumption
-
+    x0 = y0 := by exact tendsto_nhds_unique hx' hy'
 #print axioms recovered_26
 alias «cauchySeq_limit_unique'» := recovered_26
 

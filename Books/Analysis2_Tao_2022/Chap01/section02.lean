@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Sequences
+public import ReasLib.Analysis.MetricSpace.Boundary
 public import ReasLib.Topology.Order.Interval
 
 @[expose] public section Chap01
@@ -12,9 +13,13 @@ The (open) ball in `X` centered at `x0` with radius `r` is the set
 `B_{(X,d)}(x0,r) = {x ∈ X : d(x,x0) < r}`. -/
 #check (Metric.ball : {X : Type*} → [MetricSpace X] → X → ℝ → Set X)
 
-/-- The open ball about a point consists of the points at distance less than its radius. -/
-abbrev taoOpenBall (X : Type*) [MetricSpace X] (x0 : X) (r : Real) : Set X :=
-  Metric.ball x0 r
+section
+variable {X : Type*} [MetricSpace X] (x0 x : X) (r : ℝ)
+
+/- taoOpenBall: Membership in the open ball is the strict distance inequality. -/
+#check (Metric.mem_ball : x ∈ Metric.ball x0 r ↔ dist x x0 < r)
+
+end
 
 /-- Definition 1.11 (Interior/exterior/boundary points): Let `(X,d)` be a metric space and `E ⊆ X`.
 (1) `x ∈ X` is an interior point of `E` iff there exists `r > 0` with `B(x,r) ⊆ E`.
@@ -83,12 +88,15 @@ by
       (mem_closure_iff_nhds_basis' (t := Eᶜ) (Metric.nhds_basis_ball (x := x))).1 hxEc r hr
     exact ⟨hE, hEc⟩
 
-/-- Boundary points defined via balls coincide with membership in `frontier`. -/
-lemma isBoundaryPoint_iff_mem_frontier {X : Type*} [MetricSpace X] (E : Set X) (x : X) :
-    IsBoundaryPoint E x ↔ x ∈ frontier E :=
-by
-  simpa [frontier_eq_closure_inter_closure] using
-    (isBoundaryPoint_iff_mem_closure_inter_closure_compl (E := E) (x := x))
+section
+variable {X : Type*} [MetricSpace X] (E : Set X) (x : X)
+
+/- isBoundaryPoint_iff_mem_frontier: Boundary points defined via balls coincide
+with membership in the frontier. -/
+#check ((Metric.mem_frontier_iff_ball_intersects (A := E) (x := x)).symm :
+  IsBoundaryPoint E x ↔ x ∈ frontier E)
+
+end
 
 /-- Definition 1.12 (Interior, exterior, boundary): Let `(X,d)` be a metric space and `E ⊆ X`.
 (1) `x ∈ X` is an interior point of `E` iff there exists `r > 0` with `B(x,r) ⊆ E`.
@@ -262,7 +270,8 @@ lemma proposition_1_14 {X : Type*} [MetricSpace X] (E : Set X) (x0 : X) :
 by
   constructor
   · rw [isAdherentPoint_iff_mem_closure, isInteriorPoint_iff_mem_interior,
-      isBoundaryPoint_iff_mem_frontier, closure_eq_interior_union_frontier]
+      IsBoundaryPoint, ← Metric.mem_frontier_iff_ball_intersects,
+      closure_eq_interior_union_frontier]
     rfl
   · rw [isAdherentPoint_iff_mem_closure]
     exact mem_closure_iff_seq_limit
@@ -444,7 +453,7 @@ by
                               exact closure_minimal hEsub hK
 
 /-- Helper for Proposition 1.35: the lifted `Ico (1,2)` is not open. -/
-lemma ulift_Ico_one_two_not_isOpen :
+private lemma ulift_Ico_one_two_not_isOpen :
     ¬ IsOpen ((ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2) :=
 by
   intro hopen
@@ -456,7 +465,7 @@ by
   exact not_isOpen_Ico (by norm_num : (1 : ℝ) < 2) hopen'
 
 /-- Helper for Proposition 1.35: the lifted `Ico (1,2)` is not closed. -/
-lemma ulift_Ico_one_two_not_isClosed :
+private lemma ulift_Ico_one_two_not_isClosed :
     ¬ IsClosed ((ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2) :=
 by
   intro hclosed
@@ -505,144 +514,196 @@ by
       intro E
       simpa using (isClosed_compl_iff (s := E)).symm
 
-/-- A point lies in the closure exactly when every positive ball about it meets the set. -/
-lemma mem_closure_iff_forall_ball_inter_nonempty {X : Type*} [MetricSpace X] (s : Set X) (x : X) :
-    x ∈ closure s ↔ ∀ r : ℝ, 0 < r → ((Metric.ball x r) ∩ s).Nonempty := by
-  exact mem_closure_iff_nhds_basis' (Metric.nhds_basis_ball (x := x))
+section
+variable {X : Type*} [MetricSpace X] {E : Set X} {x0 : X}
 
-/-- Every point of the interior set belongs to the set. -/
-lemma mem_of_mem_interiorSet {X : Type*} [MetricSpace X] {E : Set X} {x0 : X} :
-    x0 ∈ interiorSet E → x0 ∈ E := by
-  exact (proposition_1_11 E).1 x0
+/- mem_of_mem_interiorSet: Every point of the interior set belongs to the set. -/
+#check ((proposition_1_11 E).1 x0 :
+    x0 ∈ interiorSet E → x0 ∈ E)
 
-/-- Every point of the exterior set lies outside the set. -/
-lemma mem_compl_of_mem_exteriorSet {X : Type*} [MetricSpace X] {E : Set X} {x0 : X} :
-    x0 ∈ exteriorSet E → x0 ∉ E := by
-  exact (proposition_1_11 E).2.1 x0
+end
 
-/-- The interior and exterior sets are disjoint. -/
-lemma interiorSet_inter_exteriorSet_eq_empty {X : Type*} [MetricSpace X] (E : Set X) :
-    interiorSet E ∩ exteriorSet E = (∅ : Set X) := by
-  exact (proposition_1_11 E).2.2.1
+section
+variable {X : Type*} [MetricSpace X] {E : Set X} {x0 : X}
 
-/-- A point of the boundary set either belongs to the set or lies outside it. -/
-lemma mem_or_not_mem_of_mem_boundarySet {X : Type*} [MetricSpace X] {E : Set X} {x0 : X} :
-    x0 ∈ boundarySet E → (x0 ∈ E ∨ x0 ∉ E) := by
-  exact (proposition_1_11 E).2.2.2 x0
+/- mem_compl_of_mem_exteriorSet: Every point of the exterior set lies outside the set. -/
+#check ((proposition_1_11 E).2.1 x0 :
+    x0 ∈ exteriorSet E → x0 ∉ E)
 
-/-- The real number one is less than two. -/
-lemma helperForProposition_1_12_one_lt_two : (1 : ℝ) < 2 := by
-  norm_num
+end
 
-/-- The interior of the real interval `[1,2)` is `(1,2)`. -/
-lemma helperForProposition_1_12_interior_Ico :
-    interior (Set.Ico (1 : ℝ) 2) = Set.Ioo (1 : ℝ) 2 := by
-  exact interior_Ico
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
 
-/-- The interior of the complement of `[1,2)` is the union of the open rays below one and above two. -/
-lemma helperForProposition_1_12_interior_compl_Ico :
-    interior ((Set.Ico (1 : ℝ) 2)ᶜ) = Set.Iio (1 : ℝ) ∪ Set.Ioi (2 : ℝ) := by
-  exact interior_compl_Ico (by norm_num)
+/- interiorSet_inter_exteriorSet_eq_empty: The interior and exterior sets are disjoint. -/
+#check ((proposition_1_11 E).2.2.1 :
+    interiorSet E ∩ exteriorSet E = (∅ : Set X))
 
-/-- The frontier of the real interval `[1,2)` consists of its endpoints. -/
-lemma helperForProposition_1_12_frontier_Ico :
-    frontier (Set.Ico (1 : ℝ) 2) = ({1, 2} : Set ℝ) := by
-  exact frontier_Ico (by norm_num)
+end
 
-/-- In a discrete metric space, every singleton contains a positive ball about its point. -/
-lemma helperForProposition_1_13_exists_ball_subset_singleton
-    {X : Type*} [MetricSpace X] [DiscreteTopology X] (x : X) :
-    ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ ({x} : Set X) := by
-  have hopen : IsOpen ({x} : Set X) := isOpen_discrete _
-  have hopen' :
-      ∀ y ∈ ({x} : Set X), ∃ r > 0, Metric.ball y r ⊆ ({x} : Set X) :=
-    (Metric.isOpen_iff).1 hopen
-  have hxmem : x ∈ ({x} : Set X) := by
-    simp
-  exact hopen' x hxmem
+section
+variable {X : Type*} [MetricSpace X] {E : Set X} {x0 : X}
 
-/-- In a discrete metric space, every point of a set belongs to its interior set. -/
-lemma helperForProposition_1_13_mem_interiorSet_of_mem
-    {X : Type*} [MetricSpace X] [DiscreteTopology X] {E : Set X} {x : X} :
-    x ∈ E → x ∈ interiorSet E := by
-  intro hx
-  simpa only [(proposition_1_13 E).1] using hx
+/- mem_or_not_mem_of_mem_boundarySet: A point of the boundary set either belongs to the set or lies outside it. -/
+#check ((proposition_1_11 E).2.2.2 x0 :
+    x0 ∈ boundarySet E → (x0 ∈ E ∨ x0 ∉ E))
 
-/-- In a discrete metric space, every point outside a set belongs to its exterior set. -/
-lemma helperForProposition_1_13_mem_exteriorSet_of_mem_compl
-    {X : Type*} [MetricSpace X] [DiscreteTopology X] {E : Set X} {x : X} :
-    x ∈ Eᶜ → x ∈ exteriorSet E := by
-  intro hx
-  simpa only [(proposition_1_13 E).2.1] using hx
+end
 
-/-- The boundary set of any subset of a discrete metric space is empty. -/
-lemma helperForProposition_1_13_boundarySet_eq_empty
-    {X : Type*} [MetricSpace X] [DiscreteTopology X] (E : Set X) :
-    boundarySet E = (∅ : Set X) := by
-  exact (proposition_1_13 E).2.2
+/- helperForProposition_1_12_one_lt_two: The real number one is less than two. -/
+#check (one_lt_two :
+    (1 : ℝ) < 2)
 
-/-- Adherent points are precisely the points in the closure. -/
-lemma helperForProposition_1_14_isAdherentPoint_iff_mem_closure
-    {X : Type*} [MetricSpace X] (E : Set X) (x0 : X) :
-    IsAdherentPoint E x0 ↔ x0 ∈ closure E := by
-  exact isAdherentPoint_iff_mem_closure E x0
+/- helperForProposition_1_12_interior_Ico: The interior of the real interval `[1,2)` is `(1,2)`. -/
+#check (interior_Ico :
+    interior (Set.Ico (1 : ℝ) 2) = Set.Ioo (1 : ℝ) 2)
 
-/-- A point is adherent to a set exactly when it is an interior point or a boundary point. -/
-lemma helperForProposition_1_14_adherent_iff_interior_or_boundary
-    {X : Type*} [MetricSpace X] (E : Set X) (x0 : X) :
-    IsAdherentPoint E x0 ↔ IsInteriorPoint E x0 ∨ IsBoundaryPoint E x0 := by
-  exact (proposition_1_14 E x0).1
+/- helperForProposition_1_12_interior_compl_Ico: The interior of the complement of `[1,2)` is the union of the open rays below one and above two. -/
+#check (interior_compl_Ico (ne_of_lt (one_lt_two : (1 : ℝ) < 2)) :
+    interior ((Set.Ico (1 : ℝ) 2)ᶜ) = Set.Iio (1 : ℝ) ∪ Set.Ioi (2 : ℝ))
 
-/-- A point is adherent to a set exactly when a sequence in the set converges to it. -/
-lemma helperForProposition_1_14_adherent_iff_exists_seq_tendsto
-    {X : Type*} [MetricSpace X] (E : Set X) (x0 : X) :
+/- helperForProposition_1_12_frontier_Ico: The frontier of the real interval `[1,2)` consists of its endpoints. -/
+#check (frontier_Ico (one_lt_two : (1 : ℝ) < 2) :
+    frontier (Set.Ico (1 : ℝ) 2) = ({1, 2} : Set ℝ))
+
+section
+variable {X : Type*} [MetricSpace X] [DiscreteTopology X] (x : X)
+
+/- helperForProposition_1_13_exists_ball_subset_singleton: In a discrete metric space, every singleton contains a positive ball about its point. -/
+#check ((Metric.mem_nhds_iff (x := x) (s := ({x} : Set X))).mp
+    ((isOpen_discrete ({x} : Set X)).mem_nhds (Set.mem_singleton x)) :
+    ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ ({x} : Set X))
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] [DiscreteTopology X] {E : Set X} {x : X}
+
+/- helperForProposition_1_13_mem_interiorSet_of_mem: In a discrete metric space, every point of a set belongs to its interior set. -/
+#check ((Set.ext_iff.mp (proposition_1_13 E).1 x).mpr :
+    x ∈ E → x ∈ interiorSet E)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] [DiscreteTopology X] {E : Set X} {x : X}
+
+/- helperForProposition_1_13_mem_exteriorSet_of_mem_compl: In a discrete metric space, every point outside a set belongs to its exterior set. -/
+#check ((Set.ext_iff.mp (proposition_1_13 E).2.1 x).mpr :
+    x ∈ Eᶜ → x ∈ exteriorSet E)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] [DiscreteTopology X] (E : Set X)
+
+/- helperForProposition_1_13_boundarySet_eq_empty: The boundary set of any subset of a discrete metric space is empty. -/
+#check ((proposition_1_13 E).2.2 :
+    boundarySet E = (∅ : Set X))
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X) (x0 : X)
+
+/- helperForProposition_1_14_isAdherentPoint_iff_mem_closure: Adherent points are precisely the points in the closure. -/
+#check (isAdherentPoint_iff_mem_closure E x0 :
+    IsAdherentPoint E x0 ↔ x0 ∈ closure E)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X) (x0 : X)
+
+/- helperForProposition_1_14_adherent_iff_interior_or_boundary: A point is adherent to a set exactly when it is an interior point or a boundary point. -/
+#check ((proposition_1_14 E x0).1 :
+    IsAdherentPoint E x0 ↔ IsInteriorPoint E x0 ∨ IsBoundaryPoint E x0)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X) (x0 : X)
+
+/- helperForProposition_1_14_adherent_iff_exists_seq_tendsto: A point is adherent to a set exactly when a sequence in the set converges to it. -/
+#check ((proposition_1_14 E x0).2 :
     IsAdherentPoint E x0 ↔
       ∃ u : ℕ → X, (∀ n, u n ∈ E) ∧
-        Filter.Tendsto u Filter.atTop (nhds x0) := by
-  exact (proposition_1_14 E x0).2
+        Filter.Tendsto u Filter.atTop (nhds x0))
 
-/-- The closure set is the complement of the exterior set. -/
-lemma helperForTheorem_1_3_closureSet_eq_compl_exteriorSet
-    {X : Type*} [MetricSpace X] (E : Set X) :
-    closureSet E = (exteriorSet E)ᶜ := by
-  exact (closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E).2
+end
 
-/-- The union of the interior and boundary sets is the complement of the exterior set. -/
-lemma helperForTheorem_1_3_interiorSet_union_boundarySet_eq_compl_exteriorSet
-    {X : Type*} [MetricSpace X] (E : Set X) :
-    interiorSet E ∪ boundarySet E = (exteriorSet E)ᶜ := by
-  have h := closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E
-  exact h.1.symm.trans h.2
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
 
-/-- The closure is the union of the interior and boundary and is the complement of the exterior. -/
-lemma closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'
-    {X : Type*} [MetricSpace X] (E : Set X) :
+/- helperForTheorem_1_3_closureSet_eq_compl_exteriorSet: The closure set is the complement of the exterior set. -/
+#check ((closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E).2 :
+    closureSet E = (exteriorSet E)ᶜ)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
+
+/- helperForTheorem_1_3_interiorSet_union_boundarySet_eq_compl_exteriorSet: The union of the interior and boundary sets is the complement of the exterior set. -/
+#check ((closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E).1.symm.trans
+    (closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E).2 :
+    interiorSet E ∪ boundarySet E = (exteriorSet E)ᶜ)
+
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
+
+/- closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet': The closure is the union of the interior and boundary and is the complement of the exterior. -/
+#check (closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E :
     closureSet E = interiorSet E ∪ boundarySet E ∧
-    closureSet E = (exteriorSet E)ᶜ := by
-  exact closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet E
+    closureSet E = (exteriorSet E)ᶜ)
 
-/-- The universal and empty sets in a metric space are both open and closed. -/
-lemma open_closed_univ_empty {X : Type*} [MetricSpace X] :
+end
+
+section
+variable {X : Type*} [MetricSpace X]
+
+/- open_closed_univ_empty: The universal and empty sets in a metric space are both open and closed. -/
+#check (proposition_1_15 (X := X) :
     IsOpen (Set.univ : Set X) ∧ IsClosed (Set.univ : Set X) ∧
-    IsOpen (∅ : Set X) ∧ IsClosed (∅ : Set X) := by
-  exact proposition_1_15
+    IsOpen (∅ : Set X) ∧ IsClosed (∅ : Set X))
 
-/-- A set is open exactly when it equals its interior, or equivalently contains a positive ball about each of its points. -/
-lemma helperForProposition_1_17_part_a {X : Type*} [MetricSpace X] (E : Set X) :
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
+
+/- helperForProposition_1_17_part_a: A set is open exactly when it equals its interior, or equivalently contains a positive ball about each of its points. -/
+#check ((proposition_1_17.{_, 0, 0} (X := X)).1 E :
     (IsOpen E ↔ E = interior E) ∧
-    (IsOpen E ↔ ∀ x ∈ E, ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ E) := by
-  exact (proposition_1_17.{_, 0, 0} (X := X)).1 E
+    (IsOpen E ↔ ∀ x ∈ E, ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ E))
 
-/-- A set is closed exactly when it contains its adherent points, or equivalently all limits of sequences in the set. -/
-lemma helperForProposition_1_17_part_b {X : Type*} [MetricSpace X] (E : Set X) :
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
+
+/- helperForProposition_1_17_part_b: A set is closed exactly when it contains its adherent points, or equivalently all limits of sequences in the set. -/
+#check ((proposition_1_17.{_, 0, 0} (X := X)).2.1 E :
     (IsClosed E ↔ ∀ x, IsAdherentPoint E x → x ∈ E) ∧
     (IsClosed E ↔
       ∀ u : ℕ → X, (∀ n, u n ∈ E) →
-        ∀ x, Filter.Tendsto u Filter.atTop (nhds x) → x ∈ E) := by
-  exact (proposition_1_17.{_, 0, 0} (X := X)).2.1 E
+        ∀ x, Filter.Tendsto u Filter.atTop (nhds x) → x ∈ E))
 
-/-- Metric balls are open, closed balls and singletons are closed, and open and closed sets obey the complement and union-intersection laws. -/
-lemma helperForProposition_1_17_parts_c_to_g {X : Type*} [MetricSpace X] :
+end
+
+section
+variable {X : Type*} [MetricSpace X]
+
+/- helperForProposition_1_17_parts_c_to_g: Metric balls are open, closed balls and singletons are closed, and open and closed sets obey the complement and union-intersection laws. -/
+#check (⟨(proposition_1_17 (X := X)).2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.2.2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.2.2.2.2.1,
+    (proposition_1_17 (X := X)).2.2.2.2.2.2.2.2.1⟩ :
     (∀ x0 : X, ∀ r : ℝ, 0 < r →
         IsOpen (Metric.ball x0 r) ∧ IsClosed (Metric.closedBall x0 r)) ∧
     (∀ x0 : X, IsClosed ({x0} : Set X)) ∧
@@ -654,22 +715,29 @@ lemma helperForProposition_1_17_parts_c_to_g {X : Type*} [MetricSpace X] :
     (∀ {I : Type*} (E : I → Set X),
         (∀ i, IsOpen (E i)) → IsOpen (⋃ i, E i)) ∧
     (∀ {I : Type*} (F : I → Set X),
-        (∀ i, IsClosed (F i)) → IsClosed (⋂ i, F i)) := by
-  obtain ⟨_, _, hc, hd, he, hf1, hf2, hg1, hg2, _⟩ := proposition_1_17 (X := X)
-  exact ⟨hc, hd, he, hf1, hf2, hg1, hg2⟩
+        (∀ i, IsClosed (F i)) → IsClosed (⋂ i, F i)))
 
-/-- The interior is the largest open subset and the closure is the smallest closed superset. -/
-lemma helperForProposition_1_17_part_h {X : Type*} [MetricSpace X] (E : Set X) :
+end
+
+section
+variable {X : Type*} [MetricSpace X] (E : Set X)
+
+/- helperForProposition_1_17_part_h: The interior is the largest open subset and the closure is the smallest closed superset. -/
+#check ((proposition_1_17.{_, 0, 0} (X := X)).2.2.2.2.2.2.2.2.2 E :
     IsOpen (interior E) ∧
     interior E ⊆ E ∧
     (∀ V, IsOpen V → V ⊆ E → V ⊆ interior E) ∧
     IsClosed (closure E) ∧
     E ⊆ closure E ∧
-    (∀ K, IsClosed K → E ⊆ K → closure E ⊆ K) := by
-  exact (proposition_1_17.{_, 0, 0} (X := X)).2.2.2.2.2.2.2.2.2 E
+    (∀ K, IsClosed K → E ⊆ K → closure E ⊆ K))
 
-/-- Open and closed subsets of a metric space satisfy the ball, limit, complement, union-intersection and extremal characterizations. -/
-lemma proposition_1_17' {X : Type*} [MetricSpace X] :
+end
+
+section
+variable {X : Type*} [MetricSpace X]
+
+/- proposition_1_17': Open and closed subsets of a metric space satisfy the ball, limit, complement, union-intersection and extremal characterizations. -/
+#check (proposition_1_17 (X := X) :
     (∀ E : Set X,
         (IsOpen E ↔ E = interior E) ∧
         (IsOpen E ↔ ∀ x ∈ E, ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ E)) ∧
@@ -696,18 +764,17 @@ lemma proposition_1_17' {X : Type*} [MetricSpace X] :
         (∀ V, IsOpen V → V ⊆ E → V ⊆ interior E) ∧
         IsClosed (closure E) ∧
         E ⊆ closure E ∧
-        (∀ K, IsClosed K → E ⊆ K → closure E ⊆ K)) := by
-  exact proposition_1_17
+        (∀ K, IsClosed K → E ⊆ K → closure E ⊆ K)))
 
-/-- The real interval `[1,2)` is not open. -/
-lemma real_Ico_one_two_not_isOpen : ¬ IsOpen (Set.Ico (1 : ℝ) 2) := by
-  exact not_isOpen_Ico (by norm_num)
+end
 
-/-- The real interval `[1,2)` is not closed. -/
-lemma real_Ico_one_two_not_isClosed : ¬ IsClosed (Set.Ico (1 : ℝ) 2) := by
-  intro hclosed
-  have hle : (2 : ℝ) ≤ 1 := isClosed_Ico_iff.mp hclosed
-  norm_num at hle
+/- real_Ico_one_two_not_isOpen: The real interval `[1,2)` is not open. -/
+#check (not_isOpen_Ico (one_lt_two : (1 : ℝ) < 2) :
+    ¬ IsOpen (Set.Ico (1 : ℝ) 2))
+
+/- real_Ico_one_two_not_isClosed: The real interval `[1,2)` is not closed. -/
+#check (mt isClosed_Ico_iff.mp (not_le_of_gt (one_lt_two : (1 : ℝ) < 2)) :
+    ¬ IsClosed (Set.Ico (1 : ℝ) 2))
 
 end Section02
 end Chap01

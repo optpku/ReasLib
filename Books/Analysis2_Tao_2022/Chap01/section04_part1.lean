@@ -1,18 +1,9 @@
 module
 
 
-public import Mathlib.Analysis.InnerProductSpace.PiL2
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.Topology.MetricSpace.Basic
-public import Mathlib.Topology.MetricSpace.Completion
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.UniformSpace.Cauchy
-public import Mathlib.Topology.UniformSpace.Completion
-public import Mathlib.Tactic
-
 public import ReasLib.Analysis.MetricSpace.Sequence
 public import ReasLib.Analysis.MetricSpace.Completion
+public import ReasLib.Topology.UniformSpace.Cauchy
 
 @[expose] public section
 
@@ -30,13 +21,12 @@ subsequence of `(x^(n))_{n=m}^infty`. -/
 #check (IsSubsequenceFrom : ∀ {X : Type*} [MetricSpace X] (x : Nat -> X) (m : Nat) (y : Nat -> X),
     Prop)
 
-/-- Lemma 1.2: Let `(X,d)` be a metric space, `(x^{(n)})` a sequence in `X`, and `x0 ∈ X`. If
+/- Lemma 1.2: Let `(X,d)` be a metric space, `(x^{(n)})` a sequence in `X`, and `x0 ∈ X`. If
 `x^{(n)} → x0` as `n → ∞`, then for every strictly increasing sequence of indices `(n_j)`, the
 subsequence `(x^{(n_j)})` converges to `x0`. -/
-lemma tendsto_subseq_of_tendsto {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 : X}
-    (hx : Tendsto x atTop (nhds x0)) {n : ℕ → ℕ} (hn : StrictMono n) :
-    Tendsto (fun j => x (n j)) atTop (nhds x0) := by
-  simpa [Function.comp] using (hx.comp hn.tendsto_atTop)
+#check (Function.IsSubsequence.tendsto : ∀ {X : Type*} [TopologicalSpace X]
+    {y x : ℕ → X} {x0 : X}, Function.IsSubsequence y x →
+    Tendsto x atTop (nhds x0) → Tendsto y atTop (nhds x0))
 
 /- Definition 1.17 (Limit point of a sequence): Let `(X,d)` be a metric space, let `m` be a
 starting index, and let `(x^(n))_{n=m}^infty` be a sequence in `X`. A point `L ∈ X` is called a
@@ -111,18 +101,11 @@ that `d(x_n, x) → 0` as `n → ∞`. -/
 #check (isCompleteMetricSpace_iff_completeSpace : ∀ (X : Type*) [MetricSpace X],
     IsCompleteMetricSpace X ↔ CompleteSpace X)
 
-/-- Proposition 1.20: Let `(X,d)` be a metric space and let `Y ⊆ X` be equipped with the
+/- Proposition 1.20: Let `(X,d)` be a metric space and let `Y ⊆ X` be equipped with the
 subspace metric `d|_{Y×Y}`. (a) If `(Y, d|_{Y×Y})` is complete, then `Y` is closed in `X`. (b) If
 `(X,d)` is complete and `Y` is closed in `X`, then `(Y, d|_{Y×Y})` is complete. -/
-theorem completeSpace_subtype_closed {X : Type*} [MetricSpace X] {Y : Set X} :
-    (CompleteSpace Y → IsClosed Y) ∧ (CompleteSpace X → IsClosed Y → CompleteSpace Y) := by
-  constructor
-  · intro hY
-    have hcomp : IsComplete Y := (completeSpace_coe_iff_isComplete (s := Y)).1 hY
-    exact IsComplete.isClosed hcomp
-  · intro hX hY
-    have hcomp : IsComplete Y := @IsClosed.isComplete X _ hX Y hY
-    exact (completeSpace_coe_iff_isComplete (s := Y)).2 hcomp
+#check (completeSpace_subtype_closed : ∀ {X : Type*} [UniformSpace X] [T0Space X] {Y : Set X},
+    (CompleteSpace Y → IsClosed Y) ∧ (CompleteSpace X → IsClosed Y → CompleteSpace Y))
 
 /- Proposition 1.21: Let `(X,d)` be a metric space, let `m ∈ ℕ`, and let `(x^(n))_{n=m}^∞` be a
 sequence in `X`. Let `L ∈ X`. Assume that `L` is a limit point of the sequence, i.e., for every
@@ -134,14 +117,11 @@ A limit point of a tail of a sequence is an adherent point of the tail set. -/
     (hL : ∀ ε > 0, ∀ N ≥ m, ∃ n ≥ N, dist (x n) L < ε),
     ∀ ε > 0, ∃ a ∈ {a | ∃ n ≥ m, a = x n}, dist a L < ε)
 
-/-- Proposition 1.22: Let `(X,d)` be a metric space, and let `(x_n)_{n∈ℕ}` be a Cauchy sequence
+/- Proposition 1.22: Let `(X,d)` be a metric space, and let `(x_n)_{n∈ℕ}` be a Cauchy sequence
 in `X`. If `x_n → x` and `x_n → y` for some `x,y ∈ X`, then `x = y`. Equivalently, a Cauchy
 sequence in a metric space has at most one limit. -/
-theorem cauchySeq_limit_unique {X : Type*} [MetricSpace X] (x : ℕ → X) {x0 y0 : X}
-    (hx : CauchySeq x) (hx' : Tendsto x atTop (nhds x0))
-    (hy' : Tendsto x atTop (nhds y0)) :
-    x0 = y0 := by
-  exact tendsto_nhds_unique hx' hy'
+#check (tendsto_nhds_unique : ∀ {X : Type*} [MetricSpace X] {x : ℕ → X} {x0 y0 : X},
+    Tendsto x atTop (nhds x0) → Tendsto x atTop (nhds y0) → x0 = y0)
 
 /- Definition 1.20 (Completion via formal limits): Let `(X,d)` be a metric space. (1) For every
 Cauchy sequence `(x_n)_{n=1}^∞` in `X`, introduce a formal symbol `LIM_{n→∞} x_n`. (2) Define an

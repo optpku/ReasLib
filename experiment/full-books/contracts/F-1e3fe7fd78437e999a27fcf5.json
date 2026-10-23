@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+  "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+  "units": [
+    {
+      "item_key": "C-3a1fd06205571f38ace826c3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_effective_domain_inner_perturbation_iff",
+      "kind": "theorem",
+      "line": 23,
+      "original_header": "@[simp] theorem mem_effective_domain_inner_perturbation_iff\n    (h : E \u2192 EReal) (a u : E) :\n    u \u2208 effective_domain (fun v \u21a6 ((inner \u211d a v : \u211d) : EReal) + h v) \u2194\n      u \u2208 effective_domain h",
+      "natural_language_context": "Adding the everywhere-finite linear perturbation `u \u21a6 \u27eaa, u\u27eb` does not change the effective\ndomain.",
+      "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Proposition_15_2"
+      ]
+    },
+    {
+      "item_key": "C-d26cb2f2452890b13da116b3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "zero_mem_subdifferential_inner_perturbation_iff_neg_mem_euclideanSubdifferential",
+      "kind": "theorem",
+      "line": 41,
+      "original_header": "theorem zero_mem_subdifferential_inner_perturbation_iff_neg_mem_euclideanSubdifferential\n    (h : E \u2192 EReal) (a x : E) :\n    (0 : Module.Dual \u211d E) \u2208\n        subdifferential (fun u \u21a6 ((inner \u211d a u : \u211d) : EReal) + h u) x \u2194\n      -a \u2208 euclideanSubdifferential h x",
+      "natural_language_context": "Zero is a subgradient of the affine perturbation `u \u21a6 \u27eaa, u\u27eb + h(u)` at `x` exactly when\n`-a` belongs to the Euclidean subdifferential of `h` at `x`.",
+      "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Proposition_15_2"
+      ]
+    },
+    {
+      "item_key": "C-143e22b91575289fbe6d876c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_x_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferential",
+      "kind": "theorem",
+      "line": 138,
+      "original_header": "theorem mem_admm_x_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferential\n    (h\u2081 : X \u2192 EReal) (A : X \u2192\u2097[\u211d] Y)\n    (hh\u2081_dom : (effective_domain h\u2081).Nonempty)\n    (y : Y) (x : X) :\n    x \u2208 unconstrained_problem_solutions (admm_x_subproblem h\u2081 A y) \u2194\n      -A.adjoint y \u2208 euclideanSubdifferential h\u2081 x",
+      "natural_language_context": "A point minimizes the `x`-subproblem from Proposition 15.2 exactly when `-A\u1d40 y` belongs to\nthe Euclidean subdifferential of `h\u2081` at that point.",
+      "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Proposition_15_2"
+      ]
+    },
+    {
+      "item_key": "C-61381a77006d3940a5908d5f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_z_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferential",
+      "kind": "theorem",
+      "line": 166,
+      "original_header": "theorem mem_admm_z_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferential\n    (h\u2082 : Z \u2192 EReal) (B : Z \u2192\u2097[\u211d] Y)\n    (hh\u2082_dom : (effective_domain h\u2082).Nonempty)\n    (y : Y) (z : Z) :\n    z \u2208 unconstrained_problem_solutions (admm_z_subproblem h\u2082 B y) \u2194\n      -B.adjoint y \u2208 euclideanSubdifferential h\u2082 z",
+      "natural_language_context": "A point minimizes the `z`-subproblem from Proposition 15.2 exactly when `-B\u1d40 y` belongs to\nthe Euclidean subdifferential of `h\u2082` at that point.",
+      "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Proposition_15_2"
+      ]
+    },
+    {
+      "item_key": "C-1d821e781952e9be8ff64d8d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_dual_optimality_condition_iff_exists_primal_subgradient_and_affine_update",
+      "kind": "theorem",
+      "line": 196,
+      "original_header": "theorem admm_dual_optimality_condition_iff_exists_primal_subgradient_and_affine_update\n    (\u03c1 : \u211d)\n    (h\u2081 : X \u2192 EReal) (h\u2082 : Z \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y) (c yk yNext : Y)\n    (hPair : IsADMMConvexObjectivePair h\u2081 h\u2082) :\n    admm_dual_optimality_condition \u03c1 h\u2081 h\u2082 A B c yk yNext \u2194\n      \u2203 xNext,\n        -A.adjoint yNext \u2208 euclideanSubdifferential h\u2081 xNext \u2227\n          \u2203 zNext,\n            -B.adjoint yNext \u2208 euclideanSubdifferential h\u2082 zNext \u2227\n              yNext = yk + \u03c1 \u2022 (A xNext + B zNext - c)",
+      "natural_language_context": "Proposition 15.3: equation (15.5) is equivalent to the existence of primal witnesses\n`x^(k+1)` and `z^(k+1)` satisfying the affine update (15.6) together with the Euclidean\nsubdifferential conditions corresponding to (15.7) and (15.8).",
+      "source_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Proposition_15_2"
+      ]
+    }
+  ]
+}

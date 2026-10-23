@@ -1,0 +1,78 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_60.lean",
+  "source_sha256": "8f6a79d6b743a3e4ed34e3f6459e0ffc2b74583bee564c8a78a0e5d69b46a59a",
+  "units": [
+    {
+      "item_key": "C-96da25ca1958da211892811c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_60.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_quadratic_kernel_hasGradientAt",
+      "kind": "lemma",
+      "line": 58,
+      "original_header": "lemma moreau_quadratic_kernel_hasGradientAt (\u03bc : PosReal) (x : E) :\n    HasGradientAt (fun y : E \u21a6 (1 / (2 * \u03bc : \u211d)) * \u2016y\u2016 ^ (2 : \u2115)) ((1 / \u03bc : \u211d) \u2022 x) x",
+      "natural_language_context": "Helper for Theorem 6.60: the quadratic kernel `x \u21a6 (1 / (2 * \u03bc)) \u2016x\u2016\u00b2` has gradient\n`(1 / \u03bc) \u2022 x`.",
+      "source_sha256": "8f6a79d6b743a3e4ed34e3f6459e0ffc2b74583bee564c8a78a0e5d69b46a59a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_55"
+      ]
+    },
+    {
+      "item_key": "C-3a69cefc2a2d7bdfaea42fb9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_60.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_quadratic_kernel_is_inv_mu_smooth",
+      "kind": "lemma",
+      "line": 79,
+      "original_header": "lemma moreau_quadratic_kernel_is_inv_mu_smooth (\u03bc : PosReal) :\n    is_l_smooth_on (fun y : E \u21a6 (1 / (2 * \u03bc : \u211d)) * \u2016y\u2016 ^ (2 : \u2115))\n      Set.univ (Real.toNNReal (1 / \u03bc))",
+      "natural_language_context": "Helper for Theorem 6.60: the Moreau quadratic kernel is globally `(1 / \u03bc)`-smooth.",
+      "source_sha256": "8f6a79d6b743a3e4ed34e3f6459e0ffc2b74583bee564c8a78a0e5d69b46a59a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_55"
+      ]
+    },
+    {
+      "item_key": "C-5a722aef8623895f81d20153",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_60.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_envelope_toReal_is_inv_mu_smooth",
+      "kind": "theorem",
+      "line": 112,
+      "original_header": "theorem moreau_envelope_toReal_is_inv_mu_smooth\n    (f : E \u2192 EReal) (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)\n    (\u03bc : PosReal) :\n    is_l_smooth_on (fun x \u21a6 (M[\u03bc, f] x).toReal) Set.univ (Real.toNNReal (1 / \u03bc))",
+      "natural_language_context": "Theorem 6.60 (1): if `f` is a proper closed convex extended-real-valued function and `\u03bc > 0`,\nthen the real-valued Moreau envelope `x \u21a6 (M[\u03bc, f] x).toReal` is globally `(1 / \u03bc)`-smooth.",
+      "source_sha256": "8f6a79d6b743a3e4ed34e3f6459e0ffc2b74583bee564c8a78a0e5d69b46a59a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_30",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_55"
+      ]
+    }
+  ]
+}

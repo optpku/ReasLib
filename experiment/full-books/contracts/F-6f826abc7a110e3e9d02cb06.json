@@ -1,0 +1,111 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+  "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+  "units": [
+    {
+      "item_key": "C-ab511e0667fa7cb5f9ae522d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+      "chapter": "Chap10",
+      "source_name": "piecewise_affine_max",
+      "kind": "def",
+      "line": 30,
+      "original_header": "def piecewise_affine_max (A : Matrix (Fin m) (Fin n) \u211d) (b : F) : E \u2192 \u211d",
+      "natural_language_context": "The piecewise affine maximum\n`x \u21a6 max_i ((A x)_i + b_i)` associated to the matrix `A` and offset vector `b`.",
+      "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6dcca923b1c2a673ae6d0a82",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+      "chapter": "Chap10",
+      "source_name": "piecewise_affine_max_apply",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "@[simp] theorem piecewise_affine_max_apply\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : F) (x : E) :\n    piecewise_affine_max A b x =\n      coordinatewiseMax (fun i \u21a6 Matrix.mulVec A (ofLp x) i + ofLp b i)",
+      "natural_language_context": "Evaluating `piecewise_affine_max A b` at `x` gives the textbook formula\n`max_i ((A x)_i + b_i)`.",
+      "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1bd800ef74654ae0ffb4f199",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+      "chapter": "Chap10",
+      "source_name": "piecewise_affine_max_smoothing",
+      "kind": "def",
+      "line": 45,
+      "original_header": "def piecewise_affine_max_smoothing\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : F) (\u03bc : PosReal) : E \u2192 \u211d",
+      "natural_language_context": "The log-sum-exp smoothing of the piecewise affine maximum:\n`x \u21a6 \u03bc log (\u2211 i, exp (((A x)_i + b_i) / \u03bc)) - \u03bc log m`.",
+      "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7a50264547237ae84d0029ee",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+      "chapter": "Chap10",
+      "source_name": "piecewise_affine_max_smoothing_apply",
+      "kind": "theorem",
+      "line": 51,
+      "original_header": "@[simp] theorem piecewise_affine_max_smoothing_apply\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : F) (\u03bc : PosReal) (x : E) :\n    piecewise_affine_max_smoothing A b \u03bc x =\n      (\u03bc : \u211d) *\n          Real.log\n            (\u2211 i : Fin m, Real.exp (((Matrix.mulVec A (ofLp x) i + ofLp b i) / (\u03bc : \u211d)))) -\n        (\u03bc : \u211d) * Real.log (m : \u211d)",
+      "natural_language_context": "Evaluating `piecewise_affine_max_smoothing A b \u03bc` at `x` gives the textbook log-sum-exp\nformula from Example 10.49.",
+      "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0f6885e09d22fdd8fa3a7cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_49.lean",
+      "chapter": "Chap10",
+      "source_name": "piecewise_affine_max_smoothing_is_smooth_approximation",
+      "kind": "theorem",
+      "line": 67,
+      "original_header": "theorem piecewise_affine_max_smoothing_is_smooth_approximation\n    (hm : 0 < m) (A : Matrix (Fin m) (Fin n) \u211d) (b : F) (\u03bc : PosReal) :\n    IsSmoothApproximationNonneg\n      (piecewise_affine_max A b)\n      (piecewise_affine_max_smoothing A b \u03bc)\n      (\u2016(Matrix.toEuclideanLin A).toContinuousLinearMap\u2016\u208a ^ (2 : \u2115))\n      (log_cardinality_nonneg hm)\n      \u03bc",
+      "natural_language_context": "Example 10.49: for a piecewise affine maximum\n`q(x) = max_i ((A x)_i + b_i)`, the log-sum-exp function `q_\u03bc` is a `1 / \u03bc`-smooth approximation\nwith parameters `(\u2016A\u2016\u2082,\u2082\u00b2, log m)`.",
+      "source_sha256": "e7a89212d457ddff441dbb6ede02dcbe3b673941506f1f3e4065573601171377",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    }
+  ]
+}

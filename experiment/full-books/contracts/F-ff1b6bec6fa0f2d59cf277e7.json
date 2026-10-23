@@ -1,0 +1,46 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_30.lean",
+  "source_sha256": "b299fe5f548494fcad419b31043bbf2c6f8a00fbfde0c14baa6674d3b83832d0",
+  "units": [
+    {
+      "item_key": "C-c3315940e4b3ca0ad5a7cd59",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_30.lean",
+      "chapter": "Chap03",
+      "source_name": "isMinOn_piecewiseLinearMax_iff_exists_activeWeights",
+      "kind": "theorem",
+      "line": 33,
+      "original_header": "theorem isMinOn_piecewiseLinearMax_iff_exists_activeWeights\n    (hm : 0 < m) (a : Fin m \u2192 (Fin n \u2192 \u211d)) (b : Fin m \u2192 \u211d) (x : Fin n \u2192 \u211d) :\n    IsMinOn (piecewiseLinearMax a b) Set.univ x \u2194\n      \u2203 weights : Fin m \u2192 \u211d,\n        weights \u2208 activeCoordinateFace (fun i \u21a6 a i \u2b1d\u1d65 x + b i) \u2227\n          (\u2211 i, weights i \u2022 a i) = 0",
+      "natural_language_context": "A point `x` minimizes the max-affine objective globally if and only if there are simplex\nweights in the active coordinate face of the affine-value vector\n`i \u21a6 a i \u2b1d\u1d65 x + b i` whose weighted sum of the slope vectors is zero.",
+      "source_sha256": "b299fe5f548494fcad419b31043bbf2c6f8a00fbfde0c14baa6674d3b83832d0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-925a1d11522c3dbf352a868a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_30.lean",
+      "chapter": "Chap03",
+      "source_name": "isMinOn_piecewiseLinearMax_matrix_iff_exists_activeWeights",
+      "kind": "theorem",
+      "line": 59,
+      "original_header": "theorem isMinOn_piecewiseLinearMax_matrix_iff_exists_activeWeights\n    (hm : 0 < m) (A : Matrix (Fin m) (Fin n) \u211d) (b : Fin m \u2192 \u211d) (x : Fin n \u2192 \u211d) :\n    IsMinOn (piecewiseLinearMax (fun i \u21a6 A i) b) Set.univ x \u2194\n      \u2203 weights : Fin m \u2192 \u211d,\n        weights \u2208 activeCoordinateFace (fun i \u21a6 A i \u2b1d\u1d65 x + b i) \u2227\n          A\u1d40 *\u1d65 weights = 0",
+      "natural_language_context": "",
+      "source_sha256": "b299fe5f548494fcad419b31043bbf2c6f8a00fbfde0c14baa6674d3b83832d0",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    }
+  ]
+}

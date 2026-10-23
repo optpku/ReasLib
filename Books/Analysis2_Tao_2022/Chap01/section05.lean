@@ -36,21 +36,15 @@ variable (X : Type u) [MetricSpace X]
 #check (isSeqCompact_iff_seqCompactSpace :
   ∀ {Y : Set X}, IsSeqCompact Y ↔ SeqCompactSpace Y)
 
-/-- Definition 1.23 (Bounded sets): In a metric space `(X,d)`, a subset `Y` is bounded if there
+/- Definition 1.23 (Bounded sets): In a metric space `(X,d)`, a subset `Y` is bounded if there
 exist `x ∈ X` and `r ∈ ℝ` with `0 ≤ r < ∞` such that `Y ⊆ B(x,r) = {y ∈ X : d(x,y) < r}`. The
 metric space `(X,d)` is bounded if the set `X` is bounded. -/
-def IsBoundedSubset {X : Type*} [MetricSpace X] (Y : Set X) : Prop :=
-  Y = ∅ ∨ ∃ x : X, ∃ r : ℝ, 0 ≤ r ∧ Y ⊆ Metric.ball x r
-
 #check (Metric.empty_or_subset_ball_iff_isBounded :
-  ∀ Y : Set X, IsBoundedSubset Y ↔ Bornology.IsBounded Y)
+  ∀ Y : Set X,
+    (Y = ∅ ∨ ∃ x : X, ∃ r : ℝ, 0 ≤ r ∧ Y ⊆ Metric.ball x r) ↔ Bornology.IsBounded Y)
 #check (BoundedSpace X : Prop)
-
-/-- A metric space is bounded iff its underlying set is bounded in the book's sense. -/
-lemma isBoundedSpace_iff_isBounded_univ (X : Type*) [MetricSpace X] :
-    BoundedSpace X ↔ IsBoundedSubset (X:=X) (Set.univ : Set X) :=
-  Bornology.isBounded_univ.symm.trans
-    (Metric.empty_or_subset_ball_iff_isBounded Set.univ).symm
+#check (Bornology.isBounded_univ :
+  Bornology.IsBounded (Set.univ : Set X) ↔ BoundedSpace X)
 
 /- Definition 1.24: In a metric space `(X,d)`, a subset `K ⊆ X` is compact if every open cover
 of `K` has a finite subcover; i.e. for every family of open sets `(U_i)_{i ∈ I}` in `X` with
@@ -95,13 +89,11 @@ variable (X : Type*) [MetricSpace X]
 #check (SeqCompactSpace.complete_and_bounded X :
   SeqCompactSpace X → CompleteSpace X ∧ BoundedSpace X)
 
-/-- Theorem 1.6: (Compact subsets of metric spaces are closed and bounded) Let `(X,d)` be a metric
+/- Theorem 1.6: (Compact subsets of metric spaces are closed and bounded) Let `(X,d)` be a metric
 space and let `Y ⊆ X` be compact. Then: (i) `Y` is closed in `X`. (ii) `Y` is bounded, i.e. there
 exist `x₀ ∈ X` and `R > 0` such that `Y ⊆ {x ∈ X : d x x₀ ≤ R}`. -/
-theorem compactSubset_closed_and_bounded_prop {X : Type*} [MetricSpace X] {Y : Set X}
-    (hY : IsSeqCompact Y) : IsClosed Y ∧ IsBoundedSubset (X := X) Y := by
-  obtain ⟨hc, hb⟩ := hY.isClosed_and_isBounded
-  exact ⟨hc, (Metric.empty_or_subset_ball_iff_isBounded Y).mpr hb⟩
+#check (IsSeqCompact.isClosed_and_isBounded (X := X) :
+  ∀ {Y : Set X}, IsSeqCompact Y → IsClosed Y ∧ Bornology.IsBounded Y)
 
 end MetricResults
 
@@ -118,14 +110,19 @@ and bounded. -/
 
 end EuclideanPresentation
 
-/-- Theorem 1.8: Let `(X,d)` be a metric space, let `Y ⊆ X` be compact, and let `(V_α)_{α∈A}` be a
+section FiniteSubcoverPresentation
+
+variable {X : Type*} [MetricSpace X] {Y : Set X}
+  (hY : IsSeqCompact Y) {A : Type*} (V : A → Set X)
+  (hV : ∀ α, IsOpen (V α)) (hcover : Y ⊆ ⋃ α, V α)
+
+/- Theorem 1.8: Let `(X,d)` be a metric space, let `Y ⊆ X` be compact, and let `(V_α)_{α∈A}` be a
 family of open subsets of `X` with `Y ⊆ ⋃ α, V α`. Then there exists a finite `F ⊆ A` such that
 `Y ⊆ ⋃ α ∈ F, V α`. -/
-theorem compactSubset_finite_subcover {X : Type*} [MetricSpace X] {Y : Set X}
-    (hY : IsSeqCompact Y) {A : Type*} (V : A → Set X)
-    (hV : ∀ α, IsOpen (V α)) (hcover : Y ⊆ ⋃ α, V α) :
-    ∃ F : Finset A, Y ⊆ ⋃ α ∈ F, V α :=
-  hY.isCompact.elim_finite_subcover V hV hcover
+#check (IsCompact.elim_finite_subcover hY.isCompact V hV hcover :
+  ∃ F : Finset A, Y ⊆ ⋃ α ∈ F, V α)
+
+end FiniteSubcoverPresentation
 
 /- Theorem 1.9 (Heine--Borel property implies compactness): Let `Y` be a topological space. If
 every open cover of `Y` admits a finite subcover, then `Y` is compact. -/
@@ -148,15 +145,19 @@ Nested nonempty compact sets have nonempty intersection. -/
 
 end NestedPresentation
 
-/-- Theorem 1.11: For a metric space `(X,d)` and a nested sequence of nonempty compact subsets
+section ShiftedNestedPresentation
+
+variable {X : Type*} [MetricSpace X] (K : ℕ → Set X)
+  (hKcompact : ∀ n, IsCompact (K n)) (hKnonempty : ∀ n, (K n).Nonempty)
+  (hmono : ∀ n, K (n + 1) ⊆ K n)
+
+/- Theorem 1.11: For a metric space `(X,d)` and a nested sequence of nonempty compact subsets
 `K n` with `K (n+1) ⊆ K n`, the intersection `⋂_{n=1}^∞ K_n` is nonempty. -/
-theorem nested_compact_inter_nonempty_from_one_prop {X : Type*} [MetricSpace X] (K : ℕ → Set X)
-    (hKcompact : ∀ n, IsCompact (K n)) (hKnonempty : ∀ n, (K n).Nonempty)
-    (hmono : ∀ n, K (n + 1) ⊆ K n) :
-    (⋂ n, K (n + 1)).Nonempty :=
-  IsCompact.nonempty_iInter_of_sequence_nonempty (fun n => K (n + 1))
+#check (IsCompact.nonempty_iInter_of_sequence_nonempty (fun n => K (n + 1))
     (fun n => hKcompact (n + 1)) (fun n => hKnonempty (n + 1))
-    (fun n => hmono (n + 1))
+    (fun n => hmono (n + 1)) : (⋂ n, K (n + 1)).Nonempty)
+
+end ShiftedNestedPresentation
 
 /-- Theorem 1.12: Let `(X,d)` be a metric space.
     (a) If `Y ⊆ X` is compact and `Z ⊆ Y`, then `Z` is compact iff `Z` is closed in `Y`.
@@ -222,20 +223,16 @@ end CompactPropertiesPresentation
     ¬ @CompactSpace ℤ
       (discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace)
 
-/-- Proposition 1.36: [Heine-Borel fails for discrete metric on `ℤ`]
+/- Proposition 1.36: [Heine-Borel fails for discrete metric on `ℤ`]
 In the discrete metric on `ℤ`, the set `ℤ` is closed and bounded, but not compact.
 In the discrete metric on `ℤ`, the whole space is closed and bounded but not compact. -/
-theorem int_discrete_closed_bounded_not_compact :
-    @IsClosed ℤ
+#check (discreteMetricSpace_closed_bounded_not_compact ℤ :
+  @IsClosed ℤ
         (discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace Set.univ ∧
-      @IsBoundedSubset ℤ (discreteMetricSpace ℤ) Set.univ ∧
+      @Bornology.IsBounded ℤ (discreteMetricSpace ℤ).toPseudoMetricSpace.toBornology Set.univ ∧
       ¬ @IsCompact ℤ
         (discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
-        Set.univ := by
-  obtain ⟨hc, hb, hnc⟩ := discreteMetricSpace_closed_bounded_not_compact ℤ
-  exact ⟨hc,
-    (@Metric.empty_or_subset_ball_iff_isBounded ℤ
-      (discreteMetricSpace ℤ).toPseudoMetricSpace Set.univ).mpr hb, hnc⟩
+        Set.univ)
 
 end Section05
 end Chap01

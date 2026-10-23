@@ -103,7 +103,27 @@ def recovered_8 {X : Type*} [MetricSpace X] (Y : Set X) : Prop :=
 
                                                                             
 
-example : @recovered_8 = (by first | exact @_root_.IsBoundedSubset | (apply _root_.IsBoundedSubset <;> assumption) | (intros; apply _root_.IsBoundedSubset <;> assumption)) := rfl
+theorem recovered_owner_equation_8 {X : Type*} [MetricSpace X] (Y : Set X) : recovered_8 (X := X) (Y := Y) = (_root_.Bornology.IsBounded Y) := by
+  apply propext
+  classical
+    constructor
+    · intro h
+      rcases h with hY | hY
+      · subst hY
+        simpa using (Bornology.isBounded_empty : Bornology.IsBounded (∅ : Set X))
+      · rcases hY with ⟨x, r, _, hsub⟩
+        exact (Metric.isBounded_ball (x := x) (r := r)).subset hsub
+    · intro h
+      by_cases hY : Y = ∅
+      · exact Or.inl hY
+      · have hne : Y.Nonempty := Set.nonempty_iff_ne_empty.2 hY
+        rcases hne with ⟨x, hx⟩
+        rcases (h.subset_ball_lt 0 x) with ⟨r, hrpos, hsub⟩
+        have hr0 : 0 ≤ r := le_of_lt hrpos
+        exact Or.inr ⟨x, r, hr0, hsub⟩
+
+  /-  A metric space is bounded if it is a `BoundedSpace`. -/
+#print axioms recovered_owner_equation_8
 #print axioms recovered_8
 abbrev IsBoundedSubset {X : Type*} [MetricSpace X] (Y : Set X) : Prop :=
   Y = ∅ ∨ ∃ x : X, ∃ r : ℝ, 0 ≤ r ∧ Y ⊆ Metric.ball x r
@@ -357,25 +377,22 @@ theorem recovered_34 {X : Type*} [MetricSpace X] (K : ℕ → Set X)
     (hKcompact : ∀ n, IsCompact (K n)) (hKnonempty : ∀ n, (K n).Nonempty)
     (hmono : ∀ n, K (n + 1) ⊆ K n) :
     (⋂ n, K (n + 1)).Nonempty := by
-  first
-  | exact _root_.nested_compact_inter_nonempty_from_one_prop
-  | exact _root_.nested_compact_inter_nonempty_from_one_prop (X := X) (K := K) (hKcompact := hKcompact) (hKnonempty := hKnonempty) (hmono := hmono)
-  | solve | apply _root_.nested_compact_inter_nonempty_from_one_prop <;> assumption
-  | solve | symm; apply _root_.nested_compact_inter_nonempty_from_one_prop <;> assumption
+  simpa using
+    (nested_compact_inter_nonempty (K := fun n => K (n + 1))
+      (hKcompact := fun n => hKcompact (n + 1))
+      (hKnonempty := fun n => hKnonempty (n + 1))
+      (hmono := fun n => hmono (n + 1)))
 
+/-  A nested sequence of nonempty compact subsets has nonempty intersection starting at `n = 1`. -/
 #print axioms recovered_34
 alias «nested_compact_inter_nonempty_from_one_prop» := recovered_34
 
 theorem recovered_35 {X : Type*} [MetricSpace X] (K : ℕ → Set X)
     (hKcompact : ∀ n, IsCompact (K n)) (hKnonempty : ∀ n, (K n).Nonempty)
     (hmono : ∀ n, K (n + 1) ⊆ K n) :
-    (⋂ n, K (n + 1)).Nonempty := by
-  first
-  | exact _root_.nested_compact_inter_nonempty_from_one_prop
-  | exact _root_.nested_compact_inter_nonempty_from_one_prop (X := X) (K := K) (hKcompact := hKcompact) (hKnonempty := hKnonempty) (hmono := hmono)
-  | solve | apply _root_.nested_compact_inter_nonempty_from_one_prop <;> assumption
-  | solve | symm; apply _root_.nested_compact_inter_nonempty_from_one_prop <;> assumption
+    (⋂ n, K (n + 1)).Nonempty := by exact nested_compact_inter_nonempty_from_one_prop (K := K) hKcompact hKnonempty hmono
 
+/-  Helper for Theorem 1.12: compactness of `univ` in the subtype of a compact set. -/
 #print axioms recovered_35
 alias «nested_compact_inter_nonempty_from_one» := recovered_35
 
@@ -531,29 +548,44 @@ section IntDiscreteMetricInstances
 
 local instance recovered_49 : MetricSpace ℤ := intDiscreteMetricSpace
 
+theorem recovered_49_owner_equation : @recovered_49 = ((_root_.discreteMetricSpace ℤ)) := by exact recovered_owner_equation_48
+#print axioms recovered_49_owner_equation
 #print axioms recovered_49
 
 local instance recovered_50 : Dist ℤ := ⟨intDiscreteDist⟩
 
+theorem recovered_50_owner_equation : @recovered_50 = ((_root_.discreteMetricSpace ℤ).toPseudoMetricSpace.toDist) := by
+  apply Dist.ext
+  funext x y
+  exact recovered_owner_equation_43 x y
+#print axioms recovered_50_owner_equation
 #print axioms recovered_50
 
 local instance recovered_51 : PseudoMetricSpace ℤ := intDiscreteMetricSpace.toPseudoMetricSpace
 
+theorem recovered_51_owner_equation : @recovered_51 = ((_root_.discreteMetricSpace ℤ).toPseudoMetricSpace) := by exact congrArg (fun d : MetricSpace ℤ => d.toPseudoMetricSpace) recovered_owner_equation_48
+#print axioms recovered_51_owner_equation
 #print axioms recovered_51
 
 local instance recovered_52 : UniformSpace ℤ := intDiscreteMetricSpace.toPseudoMetricSpace.toUniformSpace
 
+theorem recovered_52_owner_equation : @recovered_52 = ((_root_.discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace) := by exact congrArg (fun d : MetricSpace ℤ => d.toPseudoMetricSpace.toUniformSpace) recovered_owner_equation_48
+#print axioms recovered_52_owner_equation
 #print axioms recovered_52
 
 local instance recovered_53 : TopologicalSpace ℤ :=
   intDiscreteMetricSpace.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
 
+theorem recovered_53_owner_equation : @recovered_53 = ((_root_.discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) := by exact congrArg (fun d : MetricSpace ℤ => d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace) recovered_owner_equation_48
+#print axioms recovered_53_owner_equation
 #print axioms recovered_53
 
 local instance recovered_54 : Bornology ℤ := intDiscreteMetricSpace.toPseudoMetricSpace.toBornology
 
                                                                                                   
 
+theorem recovered_54_owner_equation : @recovered_54 = ((_root_.discreteMetricSpace ℤ).toPseudoMetricSpace.toBornology) := by exact congrArg (fun d : MetricSpace ℤ => d.toPseudoMetricSpace.toBornology) recovered_owner_equation_48
+#print axioms recovered_54_owner_equation
 #print axioms recovered_54
 
 lemma recovered_55 {m n : ℤ} :

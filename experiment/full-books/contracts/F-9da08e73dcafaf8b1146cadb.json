@@ -1,0 +1,94 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/PartialSumsDivergence.lean",
+  "source_sha256": "09367aa2e337281e75b9b17a471ce46515494e1a8cbf1183bd5d92fe407409a6",
+  "units": [
+    {
+      "item_key": "C-ef6405e3ed98bb45e89f7a9d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/PartialSumsDivergence.lean",
+      "chapter": "Chap13",
+      "source_name": "Lemma_13_19_PartialSumsDivergence.exists_strictly_positive_limit_weights_of_summable_ratio",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem exists_strictly_positive_limit_weights_of_summable_ratio\n    (hinit :\n      IsStrictVertexSublevelInitialPoint\n        (polytope_quadratic_objective Q b) a (x 0 : Fin n \u2192 \u211d) v0)\n    (htraj :\n      is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory Q b a x i)\n    (hs : Summable (polytope_quadratic_exact_line_search_ratios Q b a x i)) :\n    \u2203 wBar : stdSimplex \u211d (Fin l), \u2203 \u03c8 : \u2115 \u2192 \u2115,\n      StrictMono \u03c8 \u2227\n      Filter.Tendsto (fun m \u21a6 v[\u03c8 m]) Filter.atTop (nhds (wBar : Fin l \u2192 \u211d)) \u2227\n      (\u2200 j, 0 < wBar j)",
+      "natural_language_context": "Helper for Lemma 13.19: summable exact-line-search ratios yield a convergent simplex-weight\nsubsequence whose limit has strictly positive coordinates.",
+      "source_sha256": "09367aa2e337281e75b9b17a471ce46515494e1a8cbf1183bd5d92fe407409a6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.ClusterConvergence",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.InteriorWeightedSum",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.TrajectoryWeights",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0c17495d0168a5964a515b57",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/PartialSumsDivergence.lean",
+      "chapter": "Chap13",
+      "source_name": "Lemma_13_19_PartialSumsDivergence.boundary_optimizer_eq_weighted_sum_of_limit_weights",
+      "kind": "theorem",
+      "line": 81,
+      "original_header": "theorem boundary_optimizer_eq_weighted_sum_of_limit_weights\n    (hboundary :\n      IsBoundaryNonExtremeOptimalSolution\n        (polytope_quadratic_problem Q b a)\n        \u03a9 xStar)\n    (hinit :\n      IsStrictVertexSublevelInitialPoint\n        (polytope_quadratic_objective Q b) a (x 0 : Fin n \u2192 \u211d) v0)\n    (htraj :\n      is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory Q b a x i)\n    {wBar : stdSimplex \u211d (Fin l)} {\u03c8 : \u2115 \u2192 \u2115}\n    (h\u03c8mono : StrictMono \u03c8)\n    (h\u03c8tendsto :\n      Filter.Tendsto (fun m \u21a6 v[\u03c8 m]) Filter.atTop (nhds (wBar : Fin l \u2192 \u211d))) :\n    xStar = \u2211 j, wBar j \u2022 a j",
+      "natural_language_context": "Helper for Lemma 13.19: the limit simplex weights from the summable case still represent the\nboundary optimizer `xStar` as a barycentric combination of the vertices.",
+      "source_sha256": "09367aa2e337281e75b9b17a471ce46515494e1a8cbf1183bd5d92fe407409a6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.ClusterConvergence",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.InteriorWeightedSum",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.TrajectoryWeights",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4939c891c4503a8f5f51238d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/PartialSumsDivergence.lean",
+      "chapter": "Chap13",
+      "source_name": "Lemma_13_19_PartialSumsDivergence.polytope_quadratic_exact_line_search_ratio_not_summable",
+      "kind": "theorem",
+      "line": 125,
+      "original_header": "theorem polytope_quadratic_exact_line_search_ratio_not_summable\n    (hboundary :\n      IsBoundaryNonExtremeOptimalSolution\n        (polytope_quadratic_problem Q b a)\n        \u03a9 xStar)\n    (hinit :\n      IsStrictVertexSublevelInitialPoint\n        (polytope_quadratic_objective Q b) a (x 0 : Fin n \u2192 \u211d) v0)\n    (htraj :\n      is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory Q b a x i) :\n    \u00ac Summable (polytope_quadratic_exact_line_search_ratios Q b a x i)",
+      "natural_language_context": "Helper for Lemma 13.19: the exact-line-search ratios are not summable, because summability\nwould force the boundary optimizer into the interior of the polytope.",
+      "source_sha256": "09367aa2e337281e75b9b17a471ce46515494e1a8cbf1183bd5d92fe407409a6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.ClusterConvergence",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.InteriorWeightedSum",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.TrajectoryWeights",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ec12c66e7ec0fc4232154dd0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_19/PartialSumsDivergence.lean",
+      "chapter": "Chap13",
+      "source_name": "Lemma_13_19_PartialSumsDivergence.polytope_quadratic_exact_line_search_ratio_partialSums_tendsto_atTop",
+      "kind": "theorem",
+      "line": 162,
+      "original_header": "theorem polytope_quadratic_exact_line_search_ratio_partialSums_tendsto_atTop\n    (hboundary :\n      IsBoundaryNonExtremeOptimalSolution\n        (polytope_quadratic_problem Q b a)\n        \u03a9 xStar)\n    (hinit :\n      IsStrictVertexSublevelInitialPoint\n        (polytope_quadratic_objective Q b) a (x 0 : Fin n \u2192 \u211d) v0)\n    (htraj :\n      is_polytope_quadratic_conditional_gradient_exact_line_search_trajectory Q b a x i) :\n    Filter.Tendsto\n      (fun m : \u2115 \u21a6\n        Finset.sum (Finset.range (m + 1)) fun k \u21a6 \u03bb[k])\n      Filter.atTop Filter.atTop",
+      "natural_language_context": "Lemma 13.19 (5): the partial sums of the exact-line-search ratios `\u03bb_k` diverge to `+\u221e`.",
+      "source_sha256": "09367aa2e337281e75b9b17a471ce46515494e1a8cbf1183bd5d92fe407409a6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.ClusterConvergence",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.InteriorWeightedSum",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap13.Lemma_13_19.TrajectoryWeights",
+        "Mathlib"
+      ]
+    }
+  ]
+}

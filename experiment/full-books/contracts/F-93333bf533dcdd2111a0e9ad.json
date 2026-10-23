@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+  "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+  "units": [
+    {
+      "item_key": "C-403f15d5500fbdd3d7f3bdb4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "l1Norm_convexOn",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "private theorem l1Norm_convexOn : ConvexOn \u211d Set.univ (fun y : Em \u21a6 \u2016y\u2016\u2081)",
+      "natural_language_context": "Helper for Proposition 3.19: the Euclidean `\u2113\u2081` norm on `Em` is convex on all of `Em`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-1ddaeb3149897013c461a737",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "dualMap_riesz_eq_riesz_transpose",
+      "kind": "lemma",
+      "line": 48,
+      "original_header": "private lemma dualMap_riesz_eq_riesz_transpose\n    (A : Matrix (Fin m) (Fin n) \u211d) (w : Em) :\n    (A.toEuclideanLin.dualMap (toDualMap \u211d Em w) : Module.Dual \u211d En) =\n      toDualMap \u211d En (A.transpose.toEuclideanLin w)",
+      "natural_language_context": "Helper for Proposition 3.19: pulling back the Riesz functional of `w` along the Euclidean\nmatrix map `A.toEuclideanLin` gives the Riesz functional of the transpose image\n`A.transpose.toEuclideanLin w`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-2146ea3b5ad35d62d3cd2140",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferentialAt_l1_norm",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferentialAt_l1_norm\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Em) (x : En) :\n    euclideanSubdifferentialAt\n        (fun y : En \u21a6 \u2211 i : Fin m, |(A.toEuclideanLin y + b) i|) x =\n      A.transpose.toEuclideanLin ''\n        euclideanSubdifferentialAt (fun y : Em \u21a6 \u2016y\u2016\u2081) (A.toEuclideanLin x + b)",
+      "natural_language_context": "Pulling back the Euclidean `\u2113\u2081` subdifferential along the affine map\n`y \u21a6 A.toEuclideanLin y + b` gives the vector-form chain-rule description\n`A\u1d40 \u2202\u2016\u00b7\u2016\u2081 (A.toEuclideanLin x + b)`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-4d31dd9bc0e0bef6c20adcea",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "transposeImage_toLp_l1CoordinateSubgradientVectors_eq",
+      "kind": "lemma",
+      "line": 119,
+      "original_header": "private lemma transposeImage_toLp_l1CoordinateSubgradientVectors_eq\n    (A : Matrix (Fin m) (Fin n) \u211d) (r : Em) :\n    A.transpose.toEuclideanLin '' (toLp 2 '' l1CoordinateSubgradientVectors (ofLp r)) =\n      {z : En | \u2203 w : Fin m \u2192 \u211d,\n          z = A.transpose.toEuclideanLin (toLp 2 w) \u2227\n            w \u2208 l1CoordinateSubgradientVectors (ofLp r)}",
+      "natural_language_context": "Helper for Proposition 3.19: unpacking the transpose image of the residual sign-cube gives the\nexistential coordinate form used in the labeled statement.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-e65049cf43d57449c1f3fea7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints",
+      "kind": "theorem",
+      "line": 143,
+      "original_header": "theorem euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Em) (x : En) :\n    euclideanSubdifferentialAt\n        (fun y : En \u21a6 \u2211 i : Fin m, |(A.toEuclideanLin y + b) i|) x =\n      {z : En | \u2203 w : Fin m \u2192 \u211d,\n          z = A.transpose.toEuclideanLin (toLp 2 w) \u2227\n            w \u2208 l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b))}",
+      "natural_language_context": "Proposition 3.19 (1): for the affine `\u2113\u00b9` objective\n`x \u21a6 \u2211 i, |(A.toEuclideanLin x + b) i|`, the Euclidean/vector-side subdifferential consists\nexactly of the vectors `A\u1d40 w` whose coefficients `w i` match the residual signs on the nonzero\ncoordinates of `A.toEuclideanLin x + b` and satisfy `|w i| \u2264 1` on the zero coordinates, i.e.\nwhose coordinate representative belongs to\n`l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b))`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-6ee75ef2c02e93e080214005",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_affine_l1_eq_transpose_image_l1CoordinateSubgradientVectors",
+      "kind": "theorem",
+      "line": 183,
+      "original_header": "theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_l1CoordinateSubgradientVectors\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Em) (x : En) :\n    euclideanSubdifferentialAt\n        (fun y : En \u21a6 \u2211 i : Fin m, |(A.toEuclideanLin y + b) i|) x =\n      A.transpose.toEuclideanLin ''\n        (toLp 2 '' l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b)))",
+      "natural_language_context": "Companion affine-chain-rule form: the Euclidean/vector-side subdifferential of the affine\n`\u2113\u00b9` objective is the transpose image of the canonical coordinatewise `\u2113\u2081`\nsubgradient set at the residual `A.toEuclideanLin x + b`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-a53da3c3b926e9ae88e84979",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_euclidean_subdifferentialAt_affine_l1_iff",
+      "kind": "theorem",
+      "line": 207,
+      "original_header": "theorem mem_euclidean_subdifferentialAt_affine_l1_iff\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Em) (x z : En) :\n    z \u2208 euclideanSubdifferentialAt\n        (fun y : En \u21a6 \u2211 i : Fin m, |(A.toEuclideanLin y + b) i|) x \u2194\n      \u2203 w : Fin m \u2192 \u211d,\n        z = A.transpose.toEuclideanLin (toLp 2 w) \u2227\n          (\u2200 i, (A.toEuclideanLin x + b) i \u2260 0 \u2192\n            w i = Real.sign ((A.toEuclideanLin x + b) i)) \u2227\n          \u2200 i, (A.toEuclideanLin x + b) i = 0 \u2192 |w i| \u2264 1",
+      "natural_language_context": "Companion membership form of Proposition 3.19 (1): a vector belongs to the Euclidean\nsubdifferential of the affine `\u2113\u00b9` objective exactly when it is `A\u1d40 w` for some coordinate\nvector `w` satisfying the coordinatewise sign-or-interval constraints at the residual\n`A.toEuclideanLin x + b`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-c90ca986b98dee14ddfacac2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "chapter": "Chap03",
+      "source_name": "transpose_sgn_mem_subdifferentialAt_affine_l1",
+      "kind": "theorem",
+      "line": 227,
+      "original_header": "theorem transpose_sgn_mem_subdifferentialAt_affine_l1\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Em) (x : En) :\n    A.transpose.toEuclideanLin\n        (toLp 2 (sgn (fun i \u21a6 (A.toEuclideanLin x + b) i))) \u2208\n      euclideanSubdifferentialAt\n        (fun y : En \u21a6 \u2211 i : Fin m, |(A.toEuclideanLin y + b) i|) x",
+      "natural_language_context": "Proposition 3.19 (2): taking the coordinatewise sign vector from Definition 1.27, which uses\n`sgn 0 = 1`, yields a concrete element of the Euclidean/vector-side subdifferential of the affine\n`\u2113\u00b9` objective, namely `A\u1d40 *\u1d65 sgn (fun i \u21a6 (A.toEuclideanLin x + b) i)`.",
+      "source_sha256": "50c259f75336bb51f254953996273c5317803bf99e6449f6636a7863650f53a5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    }
+  ]
+}

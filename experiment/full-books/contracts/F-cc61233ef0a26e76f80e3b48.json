@@ -1,0 +1,138 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+  "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+  "units": [
+    {
+      "item_key": "C-0c84e59760c6250c0d541efc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "non_euclidean_proximal_gradient_trajectory_mem_interior_effective_domain",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma non_euclidean_proximal_gradient_trajectory_mem_interior_effective_domain\n    (hg_effective_domain_subset_interior_f_effective_domain :\n      effective_domain g \u2286 interior (effective_domain f))\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_non_euclidean_proximal_gradient_trajectory f g \u03c9 x L)\n    (k : \u2115) :\n    x k \u2208 interior (effective_domain f)",
+      "natural_language_context": "Helper for Definition 10.69: every iterate of a non-Euclidean proximal-gradient trajectory\nlies in `interior (effective_domain f)` once `effective_domain g` is contained there.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    },
+    {
+      "item_key": "C-02e0a184c5993ab9de40b112",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "non_euclidean_upper_model_of_toReal_le",
+      "kind": "lemma",
+      "line": 64,
+      "original_header": "lemma non_euclidean_upper_model_of_toReal_le\n    {xk xNext : E} {Lk : PosReal}\n    (hfxk : is_differentiable_at f xk)\n    (hxNext : xNext \u2208 interior (effective_domain f))\n    (hdescent :\n      (f xNext).toReal \u2264\n        (f xk).toReal +\n          inner \u211d (\u2207 (fun y \u21a6 (f y).toReal) xk) (xNext - xk) +\n          ((Lk : \u211d) / 2) * \u2016xNext - xk\u2016 ^ (2 : \u2115)) :\n    f xNext \u2264\n      f xk +\n        ((inner \u211d (\u2207 (fun y \u21a6 (f y).toReal) xk) (xNext - xk) +\n          ((Lk : \u211d) / 2) * \u2016xNext - xk\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Helper for Definition 10.69: a real-valued descent estimate upgrades to the `EReal`\nupper-model inequality once the current iterate lies in the finite domain and the next iterate\nstays in `interior (effective_domain f)`.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    },
+    {
+      "item_key": "C-730b3fe95d5b341c563ce0bb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "non_euclidean_proximal_gradient_constant_or_backtracking_B5_stepsize_accepts",
+      "kind": "theorem",
+      "line": 97,
+      "original_header": "theorem non_euclidean_proximal_gradient_constant_or_backtracking_B5_stepsize_accepts\n    (hf_effective_domain_convex : Convex \u211d (effective_domain f))\n    (hg_effective_domain_subset_interior_f_effective_domain :\n      effective_domain g \u2286 interior (effective_domain f))\n    (hf_toReal_smooth_on_interior_effective_domain :\n      is_l_smooth_on (fun y \u21a6 (f y).toReal) (interior (effective_domain f)) Lf)\n    [h\u03c9 : IsBregmanPotentialOn \u03c9 (effective_domain g) (1 : \u211d)]\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_non_euclidean_proximal_gradient_trajectory f g \u03c9 x L)\n    (hrule : constantOrBacktrackingB5StepsizeRule[h\u03c9; x; L])\n    (k : \u2115) :\n    non_euclidean_proximal_gradient_backtracking_B5_accepts f g \u03c9 (L k) (x k)",
+      "natural_language_context": "Bridge/view layer: under the standing smoothness and domain hypotheses, the canonical\nconstant-or-B5 stepsize owner implies that the chosen curvature estimate `L_k` satisfies the\ncanonical B5 acceptance predicate at iteration `k`.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    },
+    {
+      "item_key": "C-5084735e391ae540ecc0d7c5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "non_euclidean_proximal_gradient_step_mem_domains",
+      "kind": "lemma",
+      "line": 148,
+      "original_header": "lemma non_euclidean_proximal_gradient_step_mem_domains\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 (effective_domain g) (1 : \u211d))\n    (hqual : (intrinsicInterior \u211d (effective_domain g) \u2229\n      intrinsicInterior \u211d (effective_domain \u03c9)).Nonempty)\n    {xk xNext : E} {Lk : PosReal}\n    (hxk : xk \u2208 effective_domain g \u2229 subdifferential_domain \u03c9)\n    (hstep : non_euclidean_proximal_gradient_step f g \u03c9 xk Lk xNext) :\n    xNext \u2208 effective_domain g \u2229 subdifferential_domain \u03c9",
+      "natural_language_context": "Qualified domain companion for Definition 10.69: every admissible non-Euclidean\nproximal-gradient step at `(xk, Lk)` stays in\n`effective_domain g \u2229 subdifferential_domain \u03c9` once the current iterate does.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    },
+    {
+      "item_key": "C-41a5b2ec02493ba7e95df69b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "non_euclidean_proximal_gradient_upper_model_of_constant_or_backtracking_B5_rule",
+      "kind": "theorem",
+      "line": 175,
+      "original_header": "theorem non_euclidean_proximal_gradient_upper_model_of_constant_or_backtracking_B5_rule\n    (hf_effective_domain_convex : Convex \u211d (effective_domain f))\n    (hg_effective_domain_subset_interior_f_effective_domain :\n      effective_domain g \u2286 interior (effective_domain f))\n    (hf_toReal_smooth_on_interior_effective_domain :\n      is_l_smooth_on (fun y \u21a6 (f y).toReal) (interior (effective_domain f)) Lf)\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 (effective_domain g) (1 : \u211d))\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_non_euclidean_proximal_gradient_trajectory f g \u03c9 x L)\n    (hrule : constantOrBacktrackingB5StepsizeRule[h\u03c9; x; L])\n    (k : \u2115) :\n    f (x (k + 1)) \u2264\n      f (x k) +\n        ((inner \u211d (\u2207 (fun y \u21a6 (f y).toReal) (x k)) (x (k + 1) - x k) +\n          ((L k : \u211d) / 2) * \u2016x (k + 1) - x k\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Definition 10.69: if `effective_domain f` is convex,\n`effective_domain g \u2286 interior (effective_domain f)`, `(fun y \u21a6 (f y).toReal)` is `L_f`-smooth\non `interior (effective_domain f)`, and the\nnon-Euclidean proximal-gradient trajectory satisfies the canonical constant-or-B5 stepsize owner,\nthen at every iteration `k` the quadratic upper-model inequality\n`f(x^(k+1)) \u2264 f(x^k) + \u27ea\u2207 f(x^k), x^(k+1) - x^k\u27eb + (L_k / 2) \u2016x^(k+1) - x^k\u2016\u00b2` holds.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    },
+    {
+      "item_key": "C-29e7588fbd21e6940be89c9f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_69.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.upper_model_of_constantOrBacktrackingB5Rule",
+      "kind": "theorem",
+      "line": 264,
+      "original_header": "theorem upper_model_of_constantOrBacktrackingB5Rule\n    [hproblem : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf]\n    (h\u03c9 : IsBregmanPotentialOn \u03c9 (effective_domain g) (1 : \u211d))\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_non_euclidean_proximal_gradient_trajectory f g \u03c9 x L)\n    (hrule : hproblem.ConstantOrBacktrackingB5StepsizeRule h\u03c9 x L)\n    (k : \u2115) :\n    f (x (k + 1)) \u2264\n      f (x k) +\n        ((inner \u211d (\u2207 (fun y \u21a6 (f y).toReal) (x k)) (x (k + 1) - x k) +\n          ((L k : \u211d) / 2) * \u2016x (k + 1) - x k\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Bridge/view layer: Assumption 10.77 specializes the primitive Definition 10.69 upper-model\ntheorem to the source-facing constant-or-B5 stepsize rule from Theorem 10.72.",
+      "source_sha256": "9447671d340d3b371b5de1c40fd319dded477b5a92016aa344c7de26e860b156",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_69",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_72.StepsizeRules"
+      ]
+    }
+  ]
+}

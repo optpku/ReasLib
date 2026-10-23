@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/GradientCocoercivity.lean",
+  "source_sha256": "fe5143c668bd4a069655fcd3ba4c796da267f4a42d1e7994ec98a4da75c9687c",
+  "units": [
+    {
+      "item_key": "C-114927d461f51c18818adafd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/GradientCocoercivity.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_cocoercive_of_convex_l_smooth_posReal",
+      "kind": "theorem",
+      "line": 19,
+      "original_header": "theorem gradient_cocoercive_of_convex_l_smooth_posReal\n    (L : PosReal) {f : E \u2192 \u211d} (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L)) :\n    gradient_cocoercive f (PosReal.toNNReal L)",
+      "natural_language_context": "In a proper real inner-product space, convex global `L`-smoothness with `L : PosReal`\nspecializes Theorem 5.8's gradient cocoercivity clause without introducing a local wrapper.",
+      "source_sha256": "fe5143c668bd4a069655fcd3ba4c796da267f4a42d1e7994ec98a4da75c9687c",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7"
+      ]
+    }
+  ]
+}

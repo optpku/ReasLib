@@ -1,0 +1,121 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+  "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+  "units": [
+    {
+      "item_key": "C-ffbc7f081a949de1d6ed108a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_operator_eq_singleton_forward",
+      "kind": "lemma",
+      "line": 25,
+      "original_header": "private lemma prox_gradient_operator_eq_singleton_forward\n    (f : E \u2192 \u211d) (g : E \u2192 EReal) (L : PosReal)\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)] (x : E) :\n    prox[((((1 / L : PosReal) : EReal) \u2022 g))] (x - (1 / (L : \u211d)) \u2022 \u2207 f x) =\n      {T[L; f, g] x}",
+      "natural_language_context": "Helper for Lemma 10.12: the Chapter 10 prox-gradient point is the unique proximal point of\nthe scaled penalty at the forward-gradient input.",
+      "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2747db98121d4a06c69776ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "convex_smooth_gradient_difference_sq_le",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "lemma convex_smooth_gradient_difference_sq_le\n    (f : E \u2192 \u211d) (g : E \u2192 EReal) (L : PosReal)\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)] (x : E) :\n    \u2016\u2207 f (T[L; f, g] x) - \u2207 f x\u2016 ^ (2 : \u2115) \u2264\n      (L : \u211d) *\n        inner \u211d (\u2207 f (T[L; f, g] x) - \u2207 f x) (T[L; f, g] x - x)",
+      "natural_language_context": "Helper for Lemma 10.12: convex global `L`-smoothness controls the gradient difference at the\nprox-gradient pair `(x, T_L(x))` by the Chapter 5 cocoercivity inequality.",
+      "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9b0060e1eff4d7230a2d8425",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_forward_points_dist_le_step",
+      "kind": "lemma",
+      "line": 71,
+      "original_header": "lemma prox_gradient_forward_points_dist_le_step\n    (f : E \u2192 \u211d) (g : E \u2192 EReal) (L : PosReal)\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)] (x : E) :\n    \u2016(x - (1 / (L : \u211d)) \u2022 \u2207 f x) -\n        (T[L; f, g] x - (1 / (L : \u211d)) \u2022 \u2207 f (T[L; f, g] x))\u2016 \u2264\n      \u2016x - T[L; f, g] x\u2016",
+      "natural_language_context": "Helper for Lemma 10.12: the two forward-gradient points entering the consecutive prox steps\nare at most one prox-gradient step apart.",
+      "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b5b7fc815ec83ff164723de7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_step_distance_monotone",
+      "kind": "lemma",
+      "line": 153,
+      "original_header": "lemma prox_gradient_step_distance_monotone\n    (f : E \u2192 \u211d) (g : E \u2192 EReal) (L : PosReal)\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)] (x : E) :\n    \u2016T[L; f, g] x - T[L; f, g] (T[L; f, g] x)\u2016 \u2264 \u2016x - T[L; f, g] x\u2016",
+      "natural_language_context": "Helper for Lemma 10.12: nonexpansivity of the proximal map turns the forward-point estimate\ninto monotonicity of successive prox-gradient step lengths.",
+      "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9886236cd769f6b802db1347",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_12.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_grad_step_gradient_mapping_norm_monotone",
+      "kind": "theorem",
+      "line": 203,
+      "original_header": "theorem prox_grad_step_gradient_mapping_norm_monotone\n    (f : E \u2192 \u211d) (g : E \u2192 EReal) (L : PosReal)\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)] (x : E) :\n    \u2016G[L; f, g] (T[L; f, g] x)\u2016 \u2264 \u2016G[L; f, g] x\u2016",
+      "natural_language_context": "Lemma 10.12: if `f` is convex and globally `L`-smooth for a positive\nstepsize `L`, and `g` is proper closed convex, then one prox-gradient step\ndoes not increase the norm of the gradient mapping:\n`\u2016G_L(T_L(x))\u2016 \u2264 \u2016G_L(x)\u2016`.",
+      "source_sha256": "53032e0c69b95fcf73611818a54ab2a19438b2dc9700bbe9afe7932d266036e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    }
+  ]
+}

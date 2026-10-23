@@ -1,0 +1,213 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+  "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+  "units": [
+    {
+      "item_key": "C-056cc5d5b24869f5d91c7704",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_operator_eq_singleton_forward",
+      "kind": "lemma",
+      "line": 35,
+      "original_header": "private lemma prox_gradient_operator_eq_singleton_forward (x : E) :\n    prox[((((1 / L : PosReal) : EReal) \u2022 g))] (x - (1 / (L : \u211d)) \u2022 \u2207 f x) =\n      {T[L; f, g] x}",
+      "natural_language_context": "Helper for Lemma 10.11: the Chapter 10 prox-gradient operator is the unique proximal point of\nthe scaled penalty at the forward-gradient input.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-09f86aab4a87899f92546424",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_operator_eq_sub_gradient_mapping",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma prox_gradient_operator_eq_sub_gradient_mapping (x : E) :\n    T[L; f, g] x = x - (1 / (L : \u211d)) \u2022 G[L; f, g] x",
+      "natural_language_context": "Helper for Lemma 10.11: the prox-gradient update equals the identity minus the scaled gradient\nmapping residual.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3bd6f15228848779dead23c5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_forward_difference_eq_step_add_residual_gap",
+      "kind": "lemma",
+      "line": 73,
+      "original_header": "lemma prox_gradient_forward_difference_eq_step_add_residual_gap (x y : E) :\n    (x - (1 / (L : \u211d)) \u2022 \u2207 f x) - (y - (1 / (L : \u211d)) \u2022 \u2207 f y) =\n      (T[L; f, g] x - T[L; f, g] y) +\n        (1 / (L : \u211d)) \u2022\n          ((G[L; f, g] x - G[L; f, g] y) - (\u2207 f x - \u2207 f y))",
+      "natural_language_context": "Helper for Lemma 10.11: the difference of the two forward-gradient base points splits into the\nprox-gradient step difference plus the residual gap `G_L - \u2207f`.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bae5c7eeaacc8f18aca4fcc3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_cross_term_expansion",
+      "kind": "lemma",
+      "line": 86,
+      "original_header": "lemma prox_gradient_cross_term_expansion (x y : E) :\n    inner \u211d\n        ((x - y) - (1 / (L : \u211d)) \u2022 (G[L; f, g] x - G[L; f, g] y))\n        ((G[L; f, g] x - G[L; f, g] y) - (\u2207 f x - \u2207 f y)) =\n      inner \u211d (G[L; f, g] x - G[L; f, g] y) (x - y) -\n        inner \u211d (\u2207 f x - \u2207 f y) (x - y) -\n        (1 / (L : \u211d)) * \u2016G[L; f, g] x - G[L; f, g] y\u2016 ^ (2 : \u2115) +\n        (1 / (L : \u211d)) *\n          inner \u211d (G[L; f, g] x - G[L; f, g] y) (\u2207 f x - \u2207 f y)",
+      "natural_language_context": "Helper for Lemma 10.11: expanding the cross term from the firm-nonexpansive step gives the\nscalar inequality surface used in the textbook proof.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2fe2a1187b51b4bd35aca134",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "mixed_quadratic_lower_bound_three_quarters",
+      "kind": "lemma",
+      "line": 122,
+      "original_header": "lemma mixed_quadratic_lower_bound_three_quarters (a b : \u211d) :\n    (3 / 4 : \u211d) * a ^ (2 : \u2115) \u2264 a ^ (2 : \u2115) + b ^ (2 : \u2115) - a * b",
+      "natural_language_context": "Helper for Lemma 10.11: the mixed quadratic term from the source proof always dominates\nthree quarters of the first square.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6975204daaf6258d414cf782",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_cross_term_nonneg",
+      "kind": "lemma",
+      "line": 129,
+      "original_header": "lemma prox_gradient_cross_term_nonneg (x y : E) :\n    0 \u2264\n      inner \u211d\n        ((x - y) - (1 / (L : \u211d)) \u2022 (G[L; f, g] x - G[L; f, g] y))\n        ((G[L; f, g] x - G[L; f, g] y) - (\u2207 f x - \u2207 f y))",
+      "natural_language_context": "Helper for Lemma 10.11: firm nonexpansivity of the proximal map yields the nonnegative\ncross-term appearing in the source proof after rewriting `T_L = I - (1 / L) G_L`.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a5361c107a6263ec9880a1f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_mapping_cocoercive",
+      "kind": "theorem",
+      "line": 210,
+      "original_header": "theorem prox_gradient_mapping_cocoercive\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    (x y : E) :\n    inner \u211d (G[L; f, g] x - G[L; f, g] y) (x - y) \u2265\n      (3 / (4 * (L : \u211d))) *\n        \u2016G[L; f, g] x - G[L; f, g] y\u2016 ^ (2 : \u2115)",
+      "natural_language_context": "Lemma 10.11 (1): if `f` is convex and globally `L`-smooth and `g` is proper closed convex,\nthen the specialized Chapter 10 gradient mapping satisfies\n`\u27eaG[L; f, g] x - G[L; f, g] y, x - y\u27eb \u2265\n  (3 / (4L)) \u2016G[L; f, g] x - G[L; f, g] y\u2016\u00b2`.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dfb77e493c4a57d2212a8efc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_mapping_lipschitz",
+      "kind": "theorem",
+      "line": 287,
+      "original_header": "theorem prox_gradient_mapping_lipschitz\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    :\n    LipschitzWith (Real.toNNReal (((4 : \u211d) * (L : \u211d)) / 3))\n      (G[L; f, g])",
+      "natural_language_context": "Lemma 10.11 (2): under the same hypotheses, the proximal-gradient mapping is\n`(4L / 3)`-Lipschitz.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-12a066c7db029d355b617150",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Lemma_10_11.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_mapping_lipschitz_norm_sub_le",
+      "kind": "theorem",
+      "line": 354,
+      "original_header": "theorem prox_gradient_mapping_lipschitz_norm_sub_le\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ (PosReal.toNNReal L))\n    (x y : E) :\n    \u2016G[L; f, g] x - G[L; f, g] y\u2016 \u2264 ((4 : \u211d) * (L : \u211d) / 3) * \u2016x - y\u2016",
+      "natural_language_context": "The pointwise norm inequality form of Lemma 10.11 (2), derived from the canonical\n`LipschitzWith` statement above.",
+      "source_sha256": "92bc368e7202012da34e80ec50ea78a1fbca99846c2010620477246b3a601ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Definition_5_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.GradientCocoercivity",
+        "Mathlib"
+      ]
+    }
+  ]
+}

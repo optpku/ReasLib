@@ -1,0 +1,132 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+  "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+  "units": [
+    {
+      "item_key": "C-e8f2300c309d0f90624b1490",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_x_update_argmin_linear_composite_iff",
+      "kind": "theorem",
+      "line": 39,
+      "original_header": "@[simp] theorem mem_admm_x_update_argmin_linear_composite_iff\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y}\n    {zk yk : Y}\n    {xNext : X} :\n    xNext \u2208 admm_x_update_argmin \u03c1 f\u2081 A (-LinearMap.id) 0 zk yk \u2194\n      IsMinOn\n        (fun x : X \u21a6\n          f\u2081 x +\n            ((((\u03c1 : \u211d) / 2) * \u2016A x - zk + (1 / (\u03c1 : \u211d)) \u2022 yk\u2016 ^ (2 : \u2115) : \u211d) : EReal))\n        Set.univ\n        xNext",
+      "natural_language_context": "The `x`-update in Algorithm 15.6(a) is exactly the specialized alternating ADMM `x`-argmin\nset for `B = -I` and `c = 0`, written with the displayed linear-composite objective.",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f384f2f58ef51939bda3f650",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_z_update_argmin_linear_composite_iff",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "@[simp] theorem mem_admm_z_update_argmin_linear_composite_iff\n    [InnerProductSpace \u211d Y] [ProperSpace Y]\n    {\u03c1 : PosReal}\n    {f\u2082 : Y \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y}\n    {xNext : X}\n    {yk zNext : Y} :\n    zNext \u2208 admm_z_update_argmin \u03c1 f\u2082 A (-LinearMap.id) 0 xNext yk \u2194\n      zNext \u2208 prox[(((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2082)]\n        (A xNext + (1 / (\u03c1 : \u211d)) \u2022 yk)",
+      "natural_language_context": "The proximal `z`-update in Algorithm 15.6(b) is exactly the specialized alternating ADMM\n`z`-argmin set for `B = -I` and `c = 0`, written directly on the canonical proximal-set owner.",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4ba8e9a66edb071c6c9939c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_multiplier_update_linear_composite_eq",
+      "kind": "theorem",
+      "line": 116,
+      "original_header": "@[simp] theorem admm_multiplier_update_linear_composite_eq\n    (\u03c1 : PosReal)\n    (A : X \u2192\u2097[\u211d] Y)\n    (yk : Y)\n    (xNext : X)\n    (zNext : Y) :\n    admm_multiplier_update \u03c1 A (-LinearMap.id) 0 yk xNext zNext =\n      yk + (\u03c1 : \u211d) \u2022 (A xNext - zNext)",
+      "natural_language_context": "The affine dual recursion in Algorithm 15.6(c) is the generic ADMM multiplier update\nspecialized to `B = -I` and `c = 0`.",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c9bfa2820e64dd6cf172e7da",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMAlternatingTrajectory.x_step_linear_composite",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem x_step_linear_composite\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y}\n    {x : \u2115 \u2192 X} {z y : \u2115 \u2192 Y}\n    {x0 : X} {z0 y0 : Y}\n    (h : IsADMMAlternatingTrajectory \u03c1 f\u2081 f\u2082 A (-LinearMap.id) 0 x z y x0 z0 y0)\n    (k : \u2115) :\n    IsMinOn\n      (fun xNext : X \u21a6\n        f\u2081 xNext +\n          ((((\u03c1 : \u211d) / 2) * \u2016A xNext - z k + (1 / (\u03c1 : \u211d)) \u2022 y k\u2016 ^ (2 : \u2115) : \u211d) : EReal))\n      Set.univ\n      (x (k + 1))",
+      "natural_language_context": "In the linear-composite specialization of Algorithm 15.6, the generic alternating ADMM\n`x`-argmin clause is exactly the displayed step-(a) minimization problem.",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-25895f742312ed6ec32e0910",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMAlternatingTrajectory.z_step_linear_composite",
+      "kind": "theorem",
+      "line": 153,
+      "original_header": "theorem z_step_linear_composite\n    [InnerProductSpace \u211d Y] [ProperSpace Y]\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y}\n    {x : \u2115 \u2192 X} {z y : \u2115 \u2192 Y}\n    {x0 : X} {z0 y0 : Y}\n    (h : IsADMMAlternatingTrajectory \u03c1 f\u2081 f\u2082 A (-LinearMap.id) 0 x z y x0 z0 y0)\n    (k : \u2115) :\n    z (k + 1) \u2208 prox[(((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2082)]\n      (A (x (k + 1)) + (1 / (\u03c1 : \u211d)) \u2022 y k)",
+      "natural_language_context": "In the linear-composite specialization of Algorithm 15.6, the generic alternating ADMM\n`z`-argmin clause is exactly the proximal update from part (b).",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f87c5bd78d0d470701be6ef1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_6.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMAlternatingTrajectory.y_step_linear_composite",
+      "kind": "theorem",
+      "line": 168,
+      "original_header": "theorem y_step_linear_composite\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y}\n    {x : \u2115 \u2192 X} {z y : \u2115 \u2192 Y}\n    {x0 : X} {z0 y0 : Y}\n    (h : IsADMMAlternatingTrajectory \u03c1 f\u2081 f\u2082 A (-LinearMap.id) 0 x z y x0 z0 y0)\n    (k : \u2115) :\n    y (k + 1) = y k + (\u03c1 : \u211d) \u2022 (A (x (k + 1)) - z (k + 1))",
+      "natural_language_context": "In the linear-composite specialization of Algorithm 15.6, the generic alternating ADMM\nmultiplier update simplifies to `y^(k+1) = y^k + \u03c1 (A x^(k+1) - z^(k+1))`.",
+      "source_sha256": "90531d51d3af1ebf2495a856ed0f5b83f43bbdf015a860f713e60bd05776cd7d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_3",
+        "Mathlib"
+      ]
+    }
+  ]
+}

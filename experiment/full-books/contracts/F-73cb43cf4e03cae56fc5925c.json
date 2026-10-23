@@ -1,0 +1,386 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+  "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+  "units": [
+    {
+      "item_key": "C-6baa416a6725b8860d61adbb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "abs_le_pi_norm",
+      "kind": "lemma",
+      "line": 20,
+      "original_header": "lemma abs_le_pi_norm (a : \u03b9 \u2192 \u211d) (i : \u03b9) :\n    |a i| \u2264 \u2016a\u2016",
+      "natural_language_context": "Helper for Proposition 3.24: every coordinate of a finite real-valued function is bounded by\nits `\u2113\u221e` norm.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-23be7e3b55a80fceeb2b0086",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "piNorm_le_one_of_abs_le_one",
+      "kind": "lemma",
+      "line": 33,
+      "original_header": "lemma piNorm_le_one_of_abs_le_one\n    {a : \u03b9 \u2192 \u211d} (ha : \u2200 i, |a i| \u2264 1) :\n    \u2016a\u2016 \u2264 1",
+      "natural_language_context": "Helper for Proposition 3.24: coordinatewise bounds by `1` imply an `\u2113\u221e` norm bound by `1`.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-51d1101bce7fdbe175c7ce36",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "real_sign_mul_self",
+      "kind": "lemma",
+      "line": 48,
+      "original_header": "lemma real_sign_mul_self\n    (t : \u211d) :\n    Real.sign t * t = |t|",
+      "natural_language_context": "Helper for Proposition 3.24: in `\u211d`, multiplying by `Real.sign` recovers the absolute value.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-9ce1849302810ded634b8555",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "toDualMap_apply_eq_dotProduct",
+      "kind": "lemma",
+      "line": 58,
+      "original_header": "private lemma toDualMap_apply_eq_dotProduct (u v : E) :\n    ((toDualMap \u211d E v) u : \u211d) = dotProduct (ofLp u) (ofLp v)",
+      "natural_language_context": "Helper for Proposition 3.24: the Euclidean/Riesz pairing is the coordinate dot product.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-1473a62463662a2c749f6468",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "toDualMap_apply_sub_eq_dotProduct_sub",
+      "kind": "lemma",
+      "line": 66,
+      "original_header": "lemma toDualMap_apply_sub_eq_dotProduct_sub\n    (x z y : E) :\n    ((toDualMap \u211d E z) (y - x) : \u211d) =\n      dotProduct (ofLp y) (ofLp z) - dotProduct (ofLp x) (ofLp z)",
+      "natural_language_context": "Helper for Proposition 3.24: pairing against a translated point splits into a dot-product\ndifference.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-48df8a9b916757369e1d9f8e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "finiteSupNnnormEqOfCoordinateMaximizer",
+      "kind": "lemma",
+      "line": 76,
+      "original_header": "lemma finiteSupNnnormEqOfCoordinateMaximizer\n    (a : \u03b9 \u2192 \u211d) (i : \u03b9) (hmax : \u2200 j : \u03b9, |a j| \u2264 |a i|) :\n    Finset.univ.sup (fun j : \u03b9 \u21a6 \u2016a j\u2016\u208a) = \u2016a i\u2016\u208a",
+      "natural_language_context": "Helper for Proposition 3.24: in `\u211d\u22650`, a maximizing coordinate realizes the finite supremum\nof the coordinate norms.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-1139463ce70246738b5357ba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "piNorm_eq_abs_of_coordinateMaximizer",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma piNorm_eq_abs_of_coordinateMaximizer\n    (a : \u03b9 \u2192 \u211d) (i : \u03b9) (hmax : \u2200 j : \u03b9, |a j| \u2264 |a i|) :\n    \u2016a\u2016 = |a i|",
+      "natural_language_context": "Helper for Proposition 3.24: a coordinate maximizing `|a i|` realizes the `\u2113\u221e` norm of `a`.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-f5b1aa2452467a256c1f75f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "coordinatewiseMax_abs_eq_linf",
+      "kind": "lemma",
+      "line": 103,
+      "original_header": "lemma coordinatewiseMax_abs_eq_linf (x : E) :\n    coordinatewiseMax (fun i \u21a6 |ofLp x i|) = \u2016ofLp x\u2016",
+      "natural_language_context": "Helper for Proposition 3.24: `coordinatewiseMax (fun i \u21a6 |x i|)` is the ambient `\u2113\u221e` norm.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-f2d3729bd01a4cbfd1a916a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "dotProduct_le_linf_of_l1_norm_le_one",
+      "kind": "lemma",
+      "line": 134,
+      "original_header": "lemma dotProduct_le_linf_of_l1_norm_le_one\n    (z : E) (hz : \u2016z\u2016\u2081 \u2264 1) (v : \u03b9 \u2192 \u211d) :\n    dotProduct v (ofLp z) \u2264 \u2016v\u2016",
+      "natural_language_context": "Helper for Proposition 3.24: an `\u2113\u2081`-unit vector pairs with every `\u2113\u221e` vector by at most the\n`\u2113\u221e` norm.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-a636d5ca3dd2f8c0c9fa6ed8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "l1_norm_le_one_of_dotProduct_le_linf",
+      "kind": "lemma",
+      "line": 163,
+      "original_header": "lemma l1_norm_le_one_of_dotProduct_le_linf\n    (z : E) (hz : \u2200 v : \u03b9 \u2192 \u211d, dotProduct v (ofLp z) \u2264 \u2016v\u2016) :\n    \u2016z\u2016\u2081 \u2264 1",
+      "natural_language_context": "Helper for Proposition 3.24: a vector whose pairing is bounded by the `\u2113\u221e` norm has `\u2113\u2081`\nnorm at most `1`.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-b65bfc6f90dfa393ef3a01b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_euclideanSubdifferentialAt_linf_iff",
+      "kind": "lemma",
+      "line": 195,
+      "original_header": "lemma mem_euclideanSubdifferentialAt_linf_iff\n    {x z : E} :\n    z \u2208 euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x \u2194\n      \u2016z\u2016\u2081 \u2264 1 \u2227 (toDualMap \u211d E z) x = \u2016ofLp x\u2016",
+      "natural_language_context": "Helper for Proposition 3.24: Euclidean subgradients of `x \u21a6 \u2016ofLp x\u2016` are exactly the\n`\u2113\u2081`-unit vectors that attain the support value at the base point.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-1f66890e981bd2fbd8f91071",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_euclideanSubdifferentialAt_linf_zero_iff_l1_norm_le_one",
+      "kind": "lemma",
+      "line": 272,
+      "original_header": "lemma mem_euclideanSubdifferentialAt_linf_zero_iff_l1_norm_le_one\n    {z : E} :\n    z \u2208 euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) (0 : E) \u2194\n      \u2016z\u2016\u2081 \u2264 1",
+      "natural_language_context": "Helper for Proposition 3.24: at the origin, membership in the `\u2113\u221e` subdifferential is exactly\nthe `\u2113\u2081` unit-ball condition.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-89b969fb828874ad16506071",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "nonemptyIndex_of_ne_zero",
+      "kind": "lemma",
+      "line": 283,
+      "original_header": "lemma nonemptyIndex_of_ne_zero\n    {x : E} (hx : x \u2260 0) :\n    Nonempty \u03b9",
+      "natural_language_context": "Helper for Proposition 3.24: a nonzero coordinate vector forces the index type to be\nnonempty.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-f3a1c1808b9b61f5b113ec9d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "signedActiveVector_mem_euclideanSubdifferentialAt_linf_of_mem_activeCoordinateFace",
+      "kind": "lemma",
+      "line": 294,
+      "original_header": "lemma signedActiveVector_mem_euclideanSubdifferentialAt_linf_of_mem_activeCoordinateFace\n    {x : E} (hx : x \u2260 0) {coeff : \u03b9 \u2192 \u211d}\n    (hcoeff : coeff \u2208 activeCoordinateFace (fun i \u21a6 |ofLp x i|)) :\n    toLp 2 (fun i \u21a6 coeff i * Real.sign (ofLp x i)) \u2208\n      euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x",
+      "natural_language_context": "Helper for Proposition 3.24: any signed active-coordinate simplex vector is a valid Euclidean\nsubgradient of the `\u2113\u221e` norm.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-d6bd8390c18a064c93880e87",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf",
+      "kind": "lemma",
+      "line": 362,
+      "original_header": "lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf\n    {x z : E} (hx : x \u2260 0)\n    (hz : z \u2208 euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x) :\n    let coeff : \u03b9 \u2192 \u211d",
+      "natural_language_context": "Helper for Proposition 3.24: a nonzero Euclidean subgradient of the `\u2113\u221e` norm is obtained by\ntaking the absolute coefficients, which form the active-coordinate simplex face.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-4cc53273f0eb7d036dd23be9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_linf_eq_piecewise",
+      "kind": "theorem",
+      "line": 547,
+      "original_header": "theorem euclidean_subdifferentialAt_linf_eq_piecewise\n    (x : E) :\n    euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x =\n      if x = 0 then\n        {z : E | \u2016z\u2016\u2081 \u2264 1}\n      else\n        (fun coeff : \u03b9 \u2192 \u211d \u21a6 toLp 2 fun i \u21a6 coeff i * Real.sign (ofLp x i)) ''\n          activeCoordinateFace (fun i \u21a6 |ofLp x i|)",
+      "natural_language_context": "Proposition 3.24: for `f(x) = \u2016x\u2016\u221e = \u2016x\u2016` on `\u211d^n = Fin n \u2192 \u211d`, the Euclidean/vector-side\nsubdifferential is the `\u2113\u2081` unit ball `{z | \u2016z\u2016\u2081 \u2264 1}` at the origin, and away from the\norigin it is the set of convex\ncombinations `\u2211_{i \u2208 I(x)} \u03bb_i sign (x_i) e_i` supported on the active coordinates\n`I(x) = {i | |x i| = \u2016x\u2016\u221e}`.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-0068d15b85fba5a774efcd21",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "mem_euclideanSubdifferentialAt_linf_iff_exists_signed_activeCoordinateFace",
+      "kind": "theorem",
+      "line": 579,
+      "original_header": "theorem mem_euclideanSubdifferentialAt_linf_iff_exists_signed_activeCoordinateFace\n    {x z : E} (hx : x \u2260 0) :\n    z \u2208 euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x \u2194\n      \u2203 coeff : \u03b9 \u2192 \u211d,\n        coeff \u2208 activeCoordinateFace (fun i \u21a6 |ofLp x i|) \u2227\n          z = toLp 2 (fun i \u21a6 coeff i * Real.sign (ofLp x i))",
+      "natural_language_context": "Away from the origin, membership in the Euclidean/vector-side subdifferential of `x \u21a6 \u2016x\u2016\u221e`\nis exactly the signed active-coordinate parametrization from Proposition 3.23.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-f7477502e536e29cefe29081",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_linf_zero_eq_l1_unitBall",
+      "kind": "theorem",
+      "line": 594,
+      "original_header": "@[simp] theorem euclidean_subdifferentialAt_linf_zero_eq_l1_unitBall :\n    euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) (0 : E) =\n      {z : E | \u2016z\u2016\u2081 \u2264 1}",
+      "natural_language_context": "At the origin, the Euclidean/vector-side subdifferential of `x \u21a6 \u2016x\u2016\u221e` is the canonical\n`\u2113\u2081` unit ball in `EuclideanSpace \u211d \u03b9`.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    },
+    {
+      "item_key": "C-f1687ea8419958b344979cf2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_linf_eq_signed_activeCoordinateFace",
+      "kind": "theorem",
+      "line": 601,
+      "original_header": "theorem euclidean_subdifferentialAt_linf_eq_signed_activeCoordinateFace\n    (x : E) (hx : x \u2260 0) :\n    euclideanSubdifferentialAt (fun y : E \u21a6 \u2016ofLp y\u2016) x =\n      (fun coeff : \u03b9 \u2192 \u211d \u21a6 toLp 2 fun i \u21a6 coeff i * Real.sign (ofLp x i)) ''\n        activeCoordinateFace (fun i \u21a6 |ofLp x i|)",
+      "natural_language_context": "Away from the origin, the Euclidean/vector-side subdifferential of `x \u21a6 \u2016x\u2016\u221e` is the signed\nactive-coordinate face from Proposition 3.23.",
+      "source_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm"
+      ]
+    }
+  ]
+}

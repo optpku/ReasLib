@@ -1,0 +1,138 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+  "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+  "units": [
+    {
+      "item_key": "C-4516bf22dfa203ed625b780c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_dist_mono_of_polyak_stepsize",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma projected_subgradient_method_dist_mono_of_polyak_stepsize\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 n,\n        toDualMap \u211d E (g n (x[n])) \u2208 strongDualSubdifferential f (x[n] : E))\n    (h_polyak :\n      \u2200 n,\n        t n = polyak_stepsize f fOpt (x[n] : E) (g n (x[n])))\n    {xStar : E} (hxStar : xStar \u2208 XStar) (k : \u2115) :\n    dist (x[k + 1] : E) xStar \u2264 dist (x[k] : E) xStar",
+      "natural_language_context": "Helper for Theorem 8.17: Polyak's stepsize rule makes the distance from the projected\nsubgradient iterates to each optimal point nonincreasing.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-23b5c76b7b9bfb86d61d5b52",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_has_mapClusterPt_of_polyak_stepsize",
+      "kind": "lemma",
+      "line": 74,
+      "original_header": "lemma projected_subgradient_method_has_mapClusterPt_of_polyak_stepsize\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 n,\n        toDualMap \u211d E (g n (x[n])) \u2208 strongDualSubdifferential f (x[n] : E))\n    (h_polyak :\n      \u2200 n,\n        t n = polyak_stepsize f fOpt (x[n] : E) (g n (x[n]))) :\n    \u2203 y : E, MapClusterPt y Filter.atTop (fun n \u21a6 (x[n] : E))",
+      "natural_language_context": "Helper for Theorem 8.17: finite-dimensional compactness provides a sequential cluster point for\nthe Polyak trajectory.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-be89f1d056e99bd355ca8a2a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "toReal_continuousAt_of_mem_interior_effective_domain",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "lemma toReal_continuousAt_of_mem_interior_effective_domain\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E}\n    (hy : y \u2208 interior (effective_domain f)) :\n    ContinuousAt (fun z : E \u21a6 (f z).toReal) y",
+      "natural_language_context": "Helper for Theorem 8.17: interior feasibility makes `x \u21a6 (f x).toReal` continuous at that\npoint.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0027617bbd4b1d2fafafd135",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "mem_optimal_set_of_mem_C_of_toReal_eq_fOpt",
+      "kind": "lemma",
+      "line": 125,
+      "original_header": "lemma mem_optimal_set_of_mem_C_of_toReal_eq_fOpt\n    (h_problem : IsConstrainedConvexProblem f C XStar fOpt) {y : E}\n    (hyC : y \u2208 C) (hyOpt : (f y).toReal = fOpt) :\n    y \u2208 XStar",
+      "natural_language_context": "Helper for Theorem 8.17: a feasible point whose objective value equals `fOpt` belongs to the\noptimal set `XStar`.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cadc6ae265f77d676aa14633",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "cluster_point_mem_optimal_set_of_polyak_stepsize",
+      "kind": "lemma",
+      "line": 150,
+      "original_header": "lemma cluster_point_mem_optimal_set_of_polyak_stepsize {y : E}\n    (h_bound : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 n,\n        toDualMap \u211d E (g n (x[n])) \u2208 strongDualSubdifferential f (x[n] : E))\n    (h_polyak :\n      \u2200 n,\n        t n = polyak_stepsize f fOpt (x[n] : E) (g n (x[n])))\n    (hyCluster : MapClusterPt y Filter.atTop (fun n \u21a6 (x[n] : E))) :\n    y \u2208 XStar",
+      "natural_language_context": "Helper for Theorem 8.17: every sequential cluster point of the Polyak trajectory is an optimal\nsolution.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6b4709057e83a896f59fcca7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_17.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_tendsto_point_in_optimal_set_of_polyak_stepsize",
+      "kind": "theorem",
+      "line": 197,
+      "original_header": "theorem projected_subgradient_method_tendsto_point_in_optimal_set_of_polyak_stepsize\n    (h_subgrad :\n      \u2200 n,\n        toDualMap \u211d E (g n (x[n])) \u2208 strongDualSubdifferential f (x[n] : E))\n    (h_polyak :\n      \u2200 n,\n        t n = polyak_stepsize f fOpt (x[n] : E) (g n (x[n]))) :\n    \u2203 xStar : E,\n      xStar \u2208 XStar \u2227\n        Filter.Tendsto (fun n \u21a6 (x[n] : E)) Filter.atTop (nhds xStar)",
+      "natural_language_context": "Theorem 8.17: under Assumptions 8.7 and 8.12, the projected subgradient sequence generated\nwith Polyak's stepsize rule converges to a point of the optimal set `XStar = X^*`.",
+      "source_sha256": "fc9eebbd6138e82007d0fdd66bad32adae6574ee343a7cf4a47d7f284e2facc7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "Mathlib"
+      ]
+    }
+  ]
+}

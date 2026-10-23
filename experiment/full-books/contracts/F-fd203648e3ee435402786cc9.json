@@ -1,0 +1,190 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+  "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+  "units": [
+    {
+      "item_key": "C-c7889e8340a5dc8759dd5b2e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "zero_isProperExtendedRealFunction",
+      "kind": "instance",
+      "line": 37,
+      "original_header": "local instance zero_isProperExtendedRealFunction :\n    IsProperExtendedRealFunction (0 : E \u2192 EReal)",
+      "natural_language_context": "",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-8e38c8bb7d45d590c9120f09",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "zero_factLowerSemicontinuous",
+      "kind": "instance",
+      "line": 48,
+      "original_header": "local instance zero_factLowerSemicontinuous : Fact (LowerSemicontinuous (0 : E \u2192 EReal))",
+      "natural_language_context": "",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-585df3bc6c8e3d8697c73ada",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "zero_factIsConvexFunction",
+      "kind": "instance",
+      "line": 53,
+      "original_header": "local instance zero_factIsConvexFunction : Fact (is_convex_function (0 : E \u2192 EReal))",
+      "natural_language_context": "",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-ae582578d7b685203f93479d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_mapping_zero_penalty_eq_gradient",
+      "kind": "theorem",
+      "line": 67,
+      "original_header": "theorem gradient_mapping_zero_penalty_eq_gradient\n    (f : E \u2192 EReal) (L : PosReal) (x : interior (effective_domain f)) :\n    G[L, f, 0] x =\n      \u2207 (fun y \u21a6 (f y).toReal) (x : E)",
+      "natural_language_context": "Theorem 10.7 (1): specializing the Chapter 10 gradient mapping to the zero penalty `g\u2080 = 0`\nrecovers the ambient gradient of `f.toReal` on `interior (effective_domain f)`.",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-7196191df3312672d5730c73",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_mapping_eq_zero_iff_fixed_point",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "private lemma gradient_mapping_eq_zero_iff_fixed_point\n    (L : PosReal) (x : interior (effective_domain f)) :\n    G[L, f, g] x = 0 \u2194\n      T[L, f, g] x = (x : E)",
+      "natural_language_context": "Helper for Theorem 10.7: vanishing of the gradient mapping is exactly the fixed-point\nequation for the prox-grad operator.",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-49cc8d995bddc322c0d1909c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "scaled_neg_gradient_mem_scaled_subdifferential_iff",
+      "kind": "lemma",
+      "line": 127,
+      "original_header": "private lemma scaled_neg_gradient_mem_scaled_subdifferential_iff\n    (L : PosReal) (x : E) :\n    (((1 / L : \u211d) \u2022\n        (-toDual \u211d E (\u2207 (fun y \u21a6 (f y).toReal) x) : Module.Dual \u211d E)) :\n          Module.Dual \u211d E) \u2208\n      subdifferential ((((1 / L : PosReal) : EReal) \u2022 g)) x \u2194\n        (-toDual \u211d E (\u2207 (fun y \u21a6 (f y).toReal) x) : Module.Dual \u211d E) \u2208\n          subdifferential g x",
+      "natural_language_context": "Helper for Theorem 10.7: the scaled subgradient condition from the prox theorem is equivalent\nto the unscaled stationary-point subgradient condition.",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-afd6f55ebed6aa663cae105d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_step_eq_singleton_self_iff_neg_gradient_mem_subdifferential",
+      "kind": "lemma",
+      "line": 159,
+      "original_header": "private lemma proximal_gradient_step_eq_singleton_self_iff_neg_gradient_mem_subdifferential\n    (L : PosReal) (x : interior (effective_domain f)) :\n    proximal_gradient_step f g (x : E) L = {(x : E)} \u2194\n      (-toDual \u211d E (\u2207 (fun y \u21a6 (f y).toReal) (x : E)) : Module.Dual \u211d E) \u2208\n        subdifferential g (x : E)",
+      "natural_language_context": "Helper for Theorem 10.7: a singleton prox-grad step at `x` is equivalent to the negative\ngradient belonging to the subdifferential of `g` at `x`.",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    },
+    {
+      "item_key": "C-941e745bb065e154f2801910",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_7.lean",
+      "chapter": "Chap10",
+      "source_name": "gradient_mapping_eq_zero_iff_is_stationary_point",
+      "kind": "theorem",
+      "line": 208,
+      "original_header": "theorem gradient_mapping_eq_zero_iff_is_stationary_point\n    (L : PosReal) (xStar : interior (effective_domain f))\n    (hdiff : is_differentiable_at f (xStar : E)) :\n    G[L, f, g] xStar = 0 \u2194\n      is_stationary_point f g (xStar : E)",
+      "natural_language_context": "Theorem 10.7 (2): for a proper closed convex penalty `g` and a differentiable point\n`xStar \u2208 interior (effective_domain f)`, the gradient mapping vanishes at `xStar` if and only if\n`xStar` is a stationary point of the composite problem `f + g`.",
+      "source_sha256": "9e520dd1bc7d755d1f7f474b42a2458cd1d8614356b3ad0dc3aefdf55b275bf3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_17",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5"
+      ]
+    }
+  ]
+}

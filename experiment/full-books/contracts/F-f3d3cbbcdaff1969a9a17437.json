@@ -1,0 +1,106 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+  "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+  "units": [
+    {
+      "item_key": "C-337a728e181bc71be124a4b0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_alpha_mul_lf_eq_max_stepsize",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "lemma proximal_gradient_alpha_mul_lf_eq_max_stepsize\n    {s : PosReal} {\u03b7 : ProximalGradientBacktrackingGrowthFactor}\n    (hLf : 0 < (Lf : \u211d))\n    (h\u03b1 : \u03b1 = max (\u03b7 : \u211d) ((s : \u211d) / (Lf : \u211d))) :\n    max ((\u03b7 : \u211d) * (Lf : \u211d)) (s : \u211d) = \u03b1 * (Lf : \u211d)",
+      "natural_language_context": "Helper for Theorem 10.30: the textbook backtracking constant\n`\u03b1 = max {\u03b7, s / L_f}` is equivalent to the stepsize cap `\u03b1 L_f = max {\u03b7 L_f, s}`.",
+      "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_29",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-2a4c120cd4b3a870c3f8c5da",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_strongly_convex_objective_gap_le_at_pnat",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "lemma proximal_gradient_strongly_convex_objective_gap_le_at_pnat\n    (hstrong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun y \u21a6 (f y).toReal))\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SublinearRateStepsizeRule x L htraj \u03b1)\n    (hL_bound : \u2200 n, (L n : \u211d) \u2264 \u03b1 * (Lf : \u211d))\n    (hxStar : xStar \u2208 XStar)\n    (k : \u2115+) :\n    F (x k) - (FOpt : EReal) \u2264\n      ((((\u03b1 * (Lf : \u211d)) / 2) *\n          (1 - 1 / (\u03b1 * \u03ba)) ^ (k : \u2115) *\n          \u2016x 0 - xStar\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Helper for Theorem 10.30: reindexing Theorem 10.29(c) from `k + 1` to a positive natural\nindex yields the geometric objective-gap estimate at `x^k`.",
+      "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_29",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b12074537a9d9c7076b5c7bb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_contraction_factor_nonneg_of_initial_distance_ne_zero",
+      "kind": "lemma",
+      "line": 94,
+      "original_header": "lemma proximal_gradient_contraction_factor_nonneg_of_initial_distance_ne_zero\n    (hstrong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun y \u21a6 (f y).toReal))\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SublinearRateStepsizeRule x L htraj \u03b1)\n    (hL_bound : \u2200 n, (L n : \u211d) \u2264 \u03b1 * (Lf : \u211d))\n    (hxStar : xStar \u2208 XStar)\n    (hinit_ne : \u2016x 0 - xStar\u2016 ^ (2 : \u2115) \u2260 0) :\n    0 \u2264 1 - 1 / (\u03b1 * \u03ba)",
+      "natural_language_context": "Helper for Theorem 10.30: if the initial distance is nonzero, then the geometric contraction\nfactor from Theorem 10.29 is nonnegative.",
+      "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_29",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3b33a8c2e1bb982a48f558e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_strongly_convex_objective_gap_le_of_log_iteration_bound_of_stepsize_control",
+      "kind": "theorem",
+      "line": 129,
+      "original_header": "theorem proximal_gradient_strongly_convex_objective_gap_le_of_log_iteration_bound_of_stepsize_control\n    (hstrong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun y \u21a6 (f y).toReal))\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SublinearRateStepsizeRule x L htraj \u03b1)\n    (hL_bound : \u2200 n, (L n : \u211d) \u2264 \u03b1 * (Lf : \u211d))\n    (hxStar : xStar \u2208 XStar)\n    (\u03b5 : PosReal) (R : \u211d) (hR : \u2016x 0 - xStar\u2016 \u2264 R)\n    (k : \u2115+)\n    (hiter :\n      \u03b1 * \u03ba * Real.log (1 / (\u03b5 : \u211d)) +\n          \u03b1 * \u03ba * Real.log (\u03b1 * (Lf : \u211d) * R ^ (2 : \u2115) / 2) \u2264\n        (k : \u211d)) :\n    F (x k) - (FOpt : EReal) \u2264 ((\u03b5 : \u211d) : EReal)",
+      "natural_language_context": "Helper for Theorem 10.30: once the uniform stepsize control `L_k \u2264 \u03b1 L_f` is available, the\nlogarithmic lower bound on the positive iteration index implies the desired `\u03b5`-accuracy.",
+      "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_29",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-072215309cff6f1e3051c394",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_30.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_strongly_convex_objective_gap_le_of_log_iteration_bound",
+      "kind": "theorem",
+      "line": 283,
+      "original_header": "theorem proximal_gradient_strongly_convex_objective_gap_le_of_log_iteration_bound\n    (hstrong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun y \u21a6 (f y).toReal))\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SublinearRateStepsizeRule x L htraj \u03b1)\n    (hL_bound : \u2200 n, (L n : \u211d) \u2264 \u03b1 * (Lf : \u211d))\n    (hxStar : xStar \u2208 XStar)\n    (\u03b5 : PosReal) (R : \u211d) (hR : \u2016x 0 - xStar\u2016 \u2264 R)\n    (k : \u2115+)\n    (hiter :\n      \u03b1 * \u03ba * Real.log (1 / (\u03b5 : \u211d)) +\n          \u03b1 * \u03ba * Real.log (\u03b1 * (Lf : \u211d) * R ^ (2 : \u2115) / 2) \u2264\n        (k : \u211d)) :\n    F (x k) - (FOpt : EReal) \u2264 ((\u03b5 : \u211d) : EReal)",
+      "natural_language_context": "Theorem 10.30: in the strongly convex proximal-gradient setting of Theorem 10.29, if\nthe positive iteration index `k` satisfies the logarithmic iteration bound\n`\u03b1 \u03ba log (1 / \u03b5) + \u03b1 \u03ba log (\u03b1 L_f R^2 / 2) \u2264 k`, where `\u03ba = L_f / \u03c3` and `R` bounds\n`\u2016x^0 - x*\u2016`, then the `k`-th iterate satisfies `F(x^k) - F_opt \u2264 \u03b5`.",
+      "source_sha256": "e0ec645ec821a1b9df1476c33846f96c391d860bae62b6c3c2853e19d551af94",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_29",
+        "Mathlib"
+      ]
+    }
+  ]
+}

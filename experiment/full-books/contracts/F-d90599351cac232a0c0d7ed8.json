@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+  "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+  "units": [
+    {
+      "item_key": "C-5efd23657b1d1b56d39f8ea1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "block_coordinate_descent_lemma_of_slice_smooth",
+      "kind": "theorem",
+      "line": 44,
+      "original_header": "theorem block_coordinate_descent_lemma_of_slice_smooth\n    (f : ((i : \u03b9) \u2192 Ei i) \u2192 EReal)\n    (block_gradient : (i : \u03b9) \u2192 ((j : \u03b9) \u2192 Ei j) \u2192 Ei i)\n    (L : NNReal)\n    (i : \u03b9) [CompleteSpace (Ei i)]\n    {x : (j : \u03b9) \u2192 Ei j}\n    (h_slice_convex :\n      Convex \u211d {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)})\n    (h_slice_smooth :\n      is_l_smooth_on\n        (block_coordinate_slice f x i)\n        {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}\n        L)\n    (h_block_gradient_spec :\n      HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0)\n    {d : Ei i}\n    (hx : x \u2208 interior (effective_domain f))\n    (hxd : x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)) :\n    (f (x + \ud835\udcb0[i] d)).toReal \u2264\n      (f x).toReal + inner \u211d (block_gradient i x) d + ((L : \u211d) / 2) * \u2016d\u2016 ^ (2 : \u2115)",
+      "natural_language_context": "Bridge lemma for Lemma 11.2: fix a block index `i` and a base point `x`, and suppose the\nadmissible one-block slice domain\n`{d | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}` is convex. If the `i`-th\nslice `d \u21a6 f (x + \ud835\udcb0[i] d)` is `L`-smooth on that admissible slice domain and has gradient\n`block_gradient i x` at `d = 0`, then the block update satisfies the quadratic upper model\n`f (x + \ud835\udcb0[i] d) \u2264 f x + \u27eablock_gradient i x, d\u27eb + (L / 2) \u2016d\u2016\u00b2`\nwhenever both endpoints lie in `interior (effective_domain f)`.",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d7ceff4e5dba062424e398e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.block_coordinate_update_update_sub",
+      "kind": "theorem",
+      "line": 82,
+      "original_header": "private theorem block_coordinate_update_update_sub\n    (x : (j : \u03b9) \u2192 Ei j) (i : \u03b9) (d e : Ei i) :\n    block_coordinate_update (block_coordinate_update x i d) i (e - d) =\n      block_coordinate_update x i e",
+      "natural_language_context": "",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b5c13d6c84495ee29fc913bd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.block_coordinate_update_update",
+      "kind": "theorem",
+      "line": 93,
+      "original_header": "private theorem block_coordinate_update_update\n    (x : (j : \u03b9) \u2192 Ei j) (i : \u03b9) (d e : Ei i) :\n    block_coordinate_update (block_coordinate_update x i d) i e =\n      block_coordinate_update x i (d + e)",
+      "natural_language_context": "",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-246177b2cf0e1ab55aa1b45d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.block_coordinate_slice_hasGradientAt",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem block_coordinate_slice_hasGradientAt\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (i : \u03b9) [CompleteSpace (Ei i)] {x : (j : \u03b9) \u2192 Ei j} {d : Ei i}\n    (hxd : x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)) :\n    HasGradientAt\n      (block_coordinate_slice f x i)\n      (block_gradient i (x + \ud835\udcb0[i] d))\n      d",
+      "natural_language_context": "Re-centering the one-block slice at `d` identifies its gradient with the Chapter 11 block\ngradient at the updated point `x + \ud835\udcb0[i] d`.",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c519fe7c4f6a6d3d156069e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.block_coordinate_slice_is_l_smooth_on",
+      "kind": "theorem",
+      "line": 137,
+      "original_header": "theorem block_coordinate_slice_is_l_smooth_on\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (i : \u03b9) [CompleteSpace (Ei i)] {x : (j : \u03b9) \u2192 Ei j} :\n    is_l_smooth_on\n      (block_coordinate_slice f x i)\n      {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}\n      (PosReal.toNNReal (Li i))",
+      "natural_language_context": "The Chapter 11 block-Lipschitz owner implies that the frozen one-block slice is\n`L_i`-smooth on its natural admissible domain.",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f6573c41e531c3cdaeb2e4bc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "BlockProximalGradientAssumptions.block_coordinate_update_combo",
+      "kind": "theorem",
+      "line": 199,
+      "original_header": "private theorem block_coordinate_update_combo\n    (x : (j : \u03b9) \u2192 Ei j) (i : \u03b9) (d e : Ei i) {a b : \u211d} (hab : a + b = 1) :\n    a \u2022 block_coordinate_update x i d + b \u2022 block_coordinate_update x i e =\n      block_coordinate_update x i (a \u2022 d + b \u2022 e)",
+      "natural_language_context": "",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f1965bab7bd48b85a1d7a9a4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "BlockProximalGradientAssumptions.block_coordinate_slice_domain_convex",
+      "kind": "theorem",
+      "line": 223,
+      "original_header": "theorem block_coordinate_slice_domain_convex\n    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (i : \u03b9) {x : (j : \u03b9) \u2192 Ei j} :\n    Convex \u211d {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}",
+      "natural_language_context": "The admissible one-block slice domain is convex under the Chapter 11 standing assumptions.",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f77d625cb320d2b889806700",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_2.lean",
+      "chapter": "Chap11",
+      "source_name": "BlockProximalGradientAssumptions.block_coordinate_descent_lemma",
+      "kind": "theorem",
+      "line": 242,
+      "original_header": "theorem block_coordinate_descent_lemma\n    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (i : \u03b9) [CompleteSpace (Ei i)] {x : (j : \u03b9) \u2192 Ei j} {d : Ei i}\n    (hx : x \u2208 interior (effective_domain f))\n    (hxd : x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)) :\n    (f (x + \ud835\udcb0[i] d)).toReal \u2264\n      (f x).toReal + inner \u211d (block_gradient i x) d + ((Li i : \u211d) / 2) * \u2016d\u2016 ^ (2 : \u2115)",
+      "natural_language_context": "Lemma 11.2: under Definition 11.4, the textbook one-block update satisfies the quadratic\nupper model with the corresponding block Lipschitz constant `L_i`.",
+      "source_sha256": "bae7add390c5e8c96609f62e52c065588fca448ad139353efe6ee8bec04d0ec4",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Lemma_5_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

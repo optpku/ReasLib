@@ -1,0 +1,190 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+  "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+  "units": [
+    {
+      "item_key": "C-8891b8d899e5db98202da20c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "primalDualObjective_eq_dualOwner",
+      "kind": "lemma",
+      "line": 66,
+      "original_header": "lemma primalDualObjective_eq_dualOwner\n    (y : V) :\n    q y =\n      dual_based_proximal_gradient_lagrange_dual_objective f g A (toDualMap \u211d V y)",
+      "natural_language_context": "Helper for Theorem 12.4: the primal-space dual objective is the Chapter 12 dual owner\nevaluated at the Riesz image `toDualMap \u211d V y`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-c21baa3663c50a60be04941f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dualObjective_le_dualProblemValue",
+      "kind": "lemma",
+      "line": 86,
+      "original_header": "lemma dualObjective_le_dualProblemValue\n    (y : V) :\n    q y \u2264 qOpt",
+      "natural_language_context": "Helper for Theorem 12.4: every primal-space dual value is bounded above by `qOpt`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-2152fdc411f7c57fd14aeeb3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dualCompositeObjective_eq_negDualObjective",
+      "kind": "lemma",
+      "line": 103,
+      "original_header": "lemma dualCompositeObjective_eq_negDualObjective\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g)\n    (y : V) :\n    composite_model_objective F G y = -q y",
+      "natural_language_context": "Helper for Theorem 12.4: the Chapter 10 minimization surface `composite_model_objective F G`\nis exactly the negated Chapter 12 dual objective `-q`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-35bbd90027e44ac31c84a083",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dualObjective_ne_top",
+      "kind": "lemma",
+      "line": 150,
+      "original_header": "lemma dualObjective_ne_top\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g)\n    (y : V) :\n    q y \u2260 \u22a4",
+      "natural_language_context": "Helper for Theorem 12.4: the source dual objective never attains `\u22a4`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-22c36cde4b55e1f1e7233ba6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "exists_dualObjective_ne_bot",
+      "kind": "lemma",
+      "line": 184,
+      "original_header": "lemma exists_dualObjective_ne_bot\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g) :\n    \u2203 y : V, q y \u2260 \u22a5",
+      "natural_language_context": "Helper for Theorem 12.4: some primal-space dual value avoids `\u22a5`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-9f832ad4aa187530d9a0a9fb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "optimalDualPoint_mem_unconstrainedSolutionsMinimizationView",
+      "kind": "lemma",
+      "line": 222,
+      "original_header": "lemma optimalDualPoint_mem_unconstrainedSolutionsMinimizationView\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g)\n    {yStar : V}\n    (hyStar : q yStar = qOpt) :\n    yStar \u2208 unconstrained_problem_solutions (composite_model_objective F G)",
+      "natural_language_context": "Helper for Theorem 12.4: an optimal dual point minimizes the Chapter 10 minimization view\n`composite_model_objective F G = -q`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-27ce4a55bc257b465d3cb373",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dualMinimizationView_isConvexCompositeSmoothMinimizationProblem",
+      "kind": "lemma",
+      "line": 265,
+      "original_header": "lemma dualMinimizationView_isConvexCompositeSmoothMinimizationProblem\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g)\n    (L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap \u03c3)\n    {yStar : V}\n    (hyStar : q yStar = qOpt) :\n    IsConvexCompositeSmoothMinimizationProblem\n      F\n      G\n      (unconstrained_problem_solutions (composite_model_objective F G))\n      (-EReal.toReal qOpt)\n      (PosReal.toNNReal (L : PosReal))",
+      "natural_language_context": "Helper for Theorem 12.4: the minimization view `composite_model_objective F G = -q`\nsatisfies the Chapter 10 convex-composite-smooth assumptions with smoothness constant `L`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    },
+    {
+      "item_key": "C-b681265371167b281e0d65db",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_4.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_based_proximal_gradient_dual_objective_gap_le",
+      "kind": "theorem",
+      "line": 497,
+      "original_header": "theorem dual_based_proximal_gradient_dual_objective_gap_le\n    (\u03c3 : PosReal)\n    (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f)\n    (hf_strong : StrongConvexOn (effective_domain f) (\u03c3 : \u211d) (fun x \u21a6 (f x).toReal))\n    (hg_proper : IsProperExtendedRealFunction g)\n    (hg_convex : is_convex_function g)\n    (L : DualBasedProximalGradientDualStepsizeParameter A.toContinuousLinearMap \u03c3)\n    (y : \u2115 \u2192 V) (y0 yStar : V)\n    (htraj : is_dual_based_proximal_gradient_dual_trajectory F G L y y0)\n    (hyStar : q yStar = qOpt)\n    (k : \u2115) (hk : 1 \u2264 k) :\n    qOpt - q (y k) \u2264\n      (((L : \u211d) * \u2016y0 - yStar\u2016 ^ (2 : \u2115) / (2 * (k : \u211d)) : \u211d) : EReal)",
+      "natural_language_context": "Theorem 12.4: if the Chapter 12 dual split terms satisfy the primitive proper/convex\nand strong-convexity hypotheses needed for the Chapter 10 convex proximal-gradient rate theorem,\nthen every positive dual proximal-gradient iterate satisfies\n`qOpt - q(y^k) \u2264 L \u2016y^0 - y^*\u2016^2 / (2 k)` for any optimal dual solution `y^*`, where\n`q(y) = -f*(A\u1d40 y) - g*(-y)`.",
+      "source_sha256": "3a385bb83b97d0caae67dcd479859ab536ec8ca570ce20dc15e64512fa8ffaf8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Lemma_12_3"
+      ]
+    }
+  ]
+}

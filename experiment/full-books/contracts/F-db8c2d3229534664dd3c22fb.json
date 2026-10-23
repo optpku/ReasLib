@@ -1,0 +1,25 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Remark_8_29.lean",
+  "source_sha256": "d87c2f304dd0116ced13e2707a32c08ea9aa8bdb90fd481223f491d03e799aa3",
+  "units": [
+    {
+      "item_key": "C-b0ab8dac703666b1f0fbce51",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Remark_8_29.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_stepsize_average_iterate_succ",
+      "kind": "theorem",
+      "line": 42,
+      "original_header": "theorem projected_subgradient_stepsize_average_iterate_succ\n    (k : \u2115) (hTk : (T_ k) \u2260 0) (hTsucc : (T_(k + 1)) \u2260 0) :\n    x^(k + 1) = ((T_ k) / T_(k + 1)) \u2022 x^(k) +\n      (t (k + 1) / T_(k + 1)) \u2022 x\u0304[k + 1]",
+      "natural_language_context": "Remark 8.29: if the prefix sums `T_k = \u2211_{n=0}^k t_n` and `T_{k+1}` are nonzero, then the\nweighted averages from Theorem 8.28 satisfy the recursion\n`x^(k+1) = (T_k / T_{k+1}) x^(k) + (t_{k+1} / T_{k+1}) x\u0304[k+1]`, where `x\u0304[k+1]` is the canonical\nambient projected iterate. In the dynamic-stepsize regime of Theorem 8.28, these nonvanishing\nprefix-sum hypotheses hold automatically.",
+      "source_sha256": "d87c2f304dd0116ced13e2707a32c08ea9aa8bdb90fd481223f491d03e799aa3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_28"
+      ]
+    }
+  ]
+}

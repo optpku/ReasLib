@@ -1,0 +1,321 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+  "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+  "units": [
+    {
+      "item_key": "C-e1a357c7977fbd9acef8599a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "FiniteIntersectionFDPGState",
+      "kind": "structure",
+      "line": 49,
+      "original_header": "private structure FiniteIntersectionFDPGState (E : Type u) (p : \u2115) where\n  yCur : Fin p \u2192 E\n  wCur : Fin p \u2192 E\n  tCur : \u211d",
+      "natural_language_context": "",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-cc16f7ac35beb42dde676c91",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_initial_state",
+      "kind": "def",
+      "line": 54,
+      "original_header": "private def finite_intersection_fdpg_initial_state\n    (y0 : Fin p \u2192 E) : FiniteIntersectionFDPGState E p",
+      "natural_language_context": "",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-02adee7f7a89d6c7611d3466",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_state_update",
+      "kind": "def",
+      "line": 67,
+      "original_header": "private def finite_intersection_fdpg_state_update\n    (C : Fin p \u2192 Set E) (hC_nonempty : \u2200 i, (C i).Nonempty)\n    (hC_closed : \u2200 i, IsClosed (C i)) (hC_convex : \u2200 i, Convex \u211d (C i))\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1)\n    (d : E)\n    (state : FiniteIntersectionFDPGState E p) : FiniteIntersectionFDPGState E p",
+      "natural_language_context": "",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-4b7158d696c40a3cb2d91178",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_state",
+      "kind": "def",
+      "line": 82,
+      "original_header": "private def finite_intersection_fdpg_state\n    (C : Fin p \u2192 Set E) (hC_nonempty : \u2200 i, (C i).Nonempty)\n    (hC_closed : \u2200 i, IsClosed (C i)) (hC_convex : \u2200 i, Convex \u211d (C i))\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1)\n    (d : E) (y0 : Fin p \u2192 E) : \u2115 \u2192 FiniteIntersectionFDPGState E p\n  | 0 => finite_intersection_fdpg_initial_state y0\n  | k + 1 =>\n      finite_intersection_fdpg_state_update C hC_nonempty hC_closed hC_convex L d\n        (finite_intersection_fdpg_state C hC_nonempty hC_closed hC_convex L d y0 k)",
+      "natural_language_context": "",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-bd29f390d2a5d159da36ded6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_state_tCur_eq",
+      "kind": "theorem",
+      "line": 92,
+      "original_header": "private theorem finite_intersection_fdpg_state_tCur_eq\n    (C : Fin p \u2192 Set E) (hC_nonempty : \u2200 i, (C i).Nonempty)\n    (hC_closed : \u2200 i, IsClosed (C i)) (hC_convex : \u2200 i, Convex \u211d (C i))\n    (L : DualBasedProximalGradientDualStepsizeParameter (dual_block_duplication E p) 1)\n    (d : E) (y0 : Fin p \u2192 E)\n    (k : \u2115) :\n    (finite_intersection_fdpg_state C hC_nonempty hC_closed hC_convex L d y0 k).tCur =\n      fista_momentum_sequence k",
+      "natural_language_context": "",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-96182f3763647e7f310e0052",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_y",
+      "kind": "def",
+      "line": 116,
+      "original_header": "def finite_intersection_fdpg_y\n    : \u2115 \u2192 Fin p \u2192 E",
+      "natural_language_context": "Algorithm 12.8: for nonempty closed convex sets `C\u2081, \u2026, C_p`, an admissible constant\nparameter `L \u2265 p`, a point `d \u2208 E`, and an initialization `w\u2070 = y\u2070 = y0 \u2208 E^p`, the iterate\nfamilies below generate the finite-intersection FDPG recursion with\n`u^k = \u2211\u1d62 w\u1d62^k + d`,\n`y\u1d62^(k+1) = w\u1d62^k - (1 / L) u^k + (1 / L) P_{C\u1d62}(u^k - L w\u1d62^k)`,\n`t_(k+1) = (1 + \u221a(1 + 4 t_k^2)) / 2`,\nand the source momentum clause is exposed in the equivalent public form\n`w\u00b9 = y\u00b9` and\n`w^(k+2) = y^(k+2) + (((t_(k+1) - 1) / t_(k+2)) \u2022 (y^(k+2) - y^(k+1)))`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-53cb4e25122f7a5116e16904",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_w",
+      "kind": "def",
+      "line": 121,
+      "original_header": "def finite_intersection_fdpg_w\n    : \u2115 \u2192 Fin p \u2192 E",
+      "natural_language_context": "The finite-intersection FDPG extrapolated sequence `w^k \u2208 E^p`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-e626106115552a4ecbf3c4b0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_u",
+      "kind": "def",
+      "line": 126,
+      "original_header": "def finite_intersection_fdpg_u\n    : \u2115 \u2192 E",
+      "natural_language_context": "The finite-intersection FDPG primal sequence `u^k = \u2211\u1d62 w\u1d62^k + d`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-943d347e9dd750456d697d55",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_y_zero",
+      "kind": "theorem",
+      "line": 141,
+      "original_header": "@[simp] theorem finite_intersection_fdpg_y_zero :\n    finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 0 = y0",
+      "natural_language_context": "The finite-intersection FDPG sequence starts from `y\u2070 = y0`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-e5c1118420d6a5de1a8dcdf9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_w_zero",
+      "kind": "theorem",
+      "line": 146,
+      "original_header": "@[simp] theorem finite_intersection_fdpg_w_zero :\n    finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 0 = y0",
+      "natural_language_context": "The finite-intersection FDPG extrapolated sequence starts from `w\u2070 = y\u2070 = y0`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-0b44cd762f797f39002e6425",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_u_eq",
+      "kind": "theorem",
+      "line": 151,
+      "original_header": "theorem finite_intersection_fdpg_u_eq (k : \u2115) :\n    finite_intersection_fdpg_u C hC_nonempty hC_closed hC_convex L d y0 k =\n      (\u2211 i, finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 k i) + d",
+      "natural_language_context": "Each finite-intersection FDPG primal iterate satisfies `u^k = \u2211\u1d62 w\u1d62^k + d`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-cf34f52b6fa4a9dc63169bd6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_y_succ",
+      "kind": "theorem",
+      "line": 158,
+      "original_header": "theorem finite_intersection_fdpg_y_succ (k : \u2115) :\n    finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 (k + 1) =\n      finite_intersection_projection_dual_update\n        C hC_nonempty hC_closed hC_convex L\n        (finite_intersection_fdpg_u C hC_nonempty hC_closed hC_convex L d y0 k)\n        (finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 k)",
+      "natural_language_context": "Each successor iterate is obtained by applying the shared finite-intersection projection\nupdate owner to `u^k` and `w^k`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-43cb4d010bb0c36caa5ab15b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_y_succ_apply",
+      "kind": "theorem",
+      "line": 168,
+      "original_header": "theorem finite_intersection_fdpg_y_succ_apply (k : \u2115) (i : Fin p) :\n    finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 (k + 1) i =\n      finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 k i -\n        (1 / L : \u211d) \u2022 finite_intersection_fdpg_u C hC_nonempty hC_closed hC_convex L d y0 k +\n        (1 / L : \u211d) \u2022\n          Pp[C i, hC_nonempty i, hC_closed i, hC_convex i]\n            (finite_intersection_fdpg_u C hC_nonempty hC_closed hC_convex L d y0 k -\n              (L : \u211d) \u2022 finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 k i)",
+      "natural_language_context": "For each coordinate `i`, the successor iterate `y\u1d62^(k+1)` is given by the textbook FDPG\nprojection formula based on `u^k` and `w\u1d62^k`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-32256ae8cd62372d4fbbd2fc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_w_one",
+      "kind": "theorem",
+      "line": 181,
+      "original_header": "theorem finite_intersection_fdpg_w_one :\n    finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 1 =\n      finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 1",
+      "natural_language_context": "The first extrapolated iterate satisfies `w\u00b9 = y\u00b9`.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    },
+    {
+      "item_key": "C-8609c7f0ec27b61dfbf3679e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_8.lean",
+      "chapter": "Chap12",
+      "source_name": "finite_intersection_fdpg_w_succ_succ",
+      "kind": "theorem",
+      "line": 190,
+      "original_header": "theorem finite_intersection_fdpg_w_succ_succ (k : \u2115) :\n    finite_intersection_fdpg_w C hC_nonempty hC_closed hC_convex L d y0 (k + 2) =\n      finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 (k + 2) +\n        ((fista_momentum_sequence (k + 1) - 1) / fista_momentum_sequence (k + 2)) \u2022\n          (finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 (k + 2) -\n            finite_intersection_fdpg_y C hC_nonempty hC_closed hC_convex L d y0 (k + 1))",
+      "natural_language_context": "For every `k`, the later extrapolated iterates satisfy the shifted textbook recursion\n`w^(k+2) = y^(k+2) + (((t_(k+1) - 1) / t_(k+2)) \u2022 (y^(k+2) - y^(k+1)))`, where `t_k` is the\ncanonical Chapter 10 FISTA momentum sequence.",
+      "source_sha256": "26913ccb9a9317c1d8e861566a0a3622db2d609194c1316ee1560c55dd3560e7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_7.ProjectionStep",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Proposition_12_8.Duplication"
+      ]
+    }
+  ]
+}

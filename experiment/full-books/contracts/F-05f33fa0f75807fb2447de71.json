@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_18.lean",
+  "source_sha256": "43668eaf00c8c62e0116136c1f824a3e125651b69962d0bc61c94ad394ad1ef6",
+  "units": [
+    {
+      "item_key": "C-04725c2c57c18cd6d7229f4b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_18.lean",
+      "chapter": "Chap03",
+      "source_name": "sign_vector_mem_subdifferentialAt_l1_norm",
+      "kind": "theorem",
+      "line": 25,
+      "original_header": "theorem sign_vector_mem_subdifferentialAt_l1_norm\n    (x : E) :\n    toLp 2 (sgn (ofLp x)) \u2208 euclideanSubdifferentialAt (fun y : E \u21a6 \u2016toLp 1 (ofLp y)\u2016) x",
+      "natural_language_context": "Proposition 3.18: for `f(x) = \u2211 i, |x i|` on `\u211d^n`, the coordinatewise sign vector `sgn(x)`\nviewed in the dual via the Euclidean identification belongs to the subdifferential `\u2202 f(x)`.",
+      "source_sha256": "43668eaf00c8c62e0116136c1f824a3e125651b69962d0bc61c94ad394ad1ef6",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_27",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_17"
+      ]
+    }
+  ]
+}

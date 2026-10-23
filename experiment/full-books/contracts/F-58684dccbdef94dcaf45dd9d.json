@@ -1,0 +1,86 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_5.lean",
+  "source_sha256": "15791b9bb07b0788d5a8f39b76ef75ba3f535f0c5fd5bb8847be486139e99397",
+  "units": [
+    {
+      "item_key": "C-d6e0aab438562fb2d9ecb1ee",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "cbpg_outer_step_eq_of_no_blocks",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "private theorem cbpg_outer_step_eq_of_no_blocks\n    (hp : p = 0) (k : \u2115) :\n    x[k + 1] = x[k]",
+      "natural_language_context": "",
+      "source_sha256": "15791b9bb07b0788d5a8f39b76ef75ba3f535f0c5fd5bb8847be486139e99397",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5e918e51e31824af7e08ed78",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "cbpg_outer_step_descent_term_nonneg",
+      "kind": "theorem",
+      "line": 54,
+      "original_header": "private theorem cbpg_outer_step_descent_term_nonneg\n    [Nonempty (Fin p)] (k : \u2115) :\n    (0 : EReal) \u2264 \u0394[k]",
+      "natural_language_context": "",
+      "source_sha256": "15791b9bb07b0788d5a8f39b76ef75ba3f535f0c5fd5bb8847be486139e99397",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5a2a0a250333d9eba575152e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "cbpg_objective_step_monotone",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "theorem cbpg_objective_step_monotone\n    (k : \u2115) :\n    F x[k + 1] \u2264 F x[k]",
+      "natural_language_context": "Theorem 11.5: the outer-step sufficient-decrease estimate from Lemma 11.4 implies that each\nCBPG outer step weakly decreases the composite objective value `F(x^k)`.",
+      "source_sha256": "15791b9bb07b0788d5a8f39b76ef75ba3f535f0c5fd5bb8847be486139e99397",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9bcb1e685968c00dfc2a10eb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "cbpg_objective_step_eq_iff_eq",
+      "kind": "theorem",
+      "line": 91,
+      "original_header": "theorem cbpg_objective_step_eq_iff_eq\n    (k : \u2115) :\n    F x[k + 1] = F x[k] \u2194 x[k] = x[k + 1]",
+      "natural_language_context": "Under the same outer-step sufficient-decrease estimate, equality of two consecutive CBPG\nobjective values is equivalent to equality of the corresponding outer iterates.",
+      "source_sha256": "15791b9bb07b0788d5a8f39b76ef75ba3f535f0c5fd5bb8847be486139e99397",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

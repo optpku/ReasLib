@@ -1,0 +1,98 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_18.lean",
+  "source_sha256": "f17dffbac2525f444d5871138c0537cb050b0f95e46c980b9c393e360f5c4e98",
+  "units": [
+    {
+      "item_key": "C-032a550ad287595e92f2197d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_18.lean",
+      "chapter": "Chap10",
+      "source_name": "fundamental_prox_grad_inequality_at_base_point",
+      "kind": "lemma",
+      "line": 25,
+      "original_header": "lemma fundamental_prox_grad_inequality_at_base_point\n    (L : PosReal) (x : interior (effective_domain f))\n    (hupper : proximal_gradient_backtracking_B2_accepts f g L x) :\n    F x - F (T[L, f, g] x) \u2265\n      ((((L : \u211d) / 2) * \u2016(x : E) - T[L, f, g] x\u2016 ^ (2 : \u2115) : \u211d) : EReal) +\n        \u2113[f, (x : E), x]",
+      "natural_language_context": "Helper for Corollary 10.18: specializing the fundamental prox-gradient inequality at the base\npoint `x` removes the comparison-distance term.",
+      "source_sha256": "f17dffbac2525f444d5871138c0537cb050b0f95e46c980b9c393e360f5c4e98",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_16"
+      ]
+    },
+    {
+      "item_key": "C-2c82d7a30e55c878d5fc3965",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_18.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_gradient_linearization_defect_self",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma prox_gradient_linearization_defect_self\n    (hf_ne_bot : \u2200 y, f y \u2260 \u22a5)\n    (x : interior (effective_domain f)) :\n    \u2113[f, (x : E), x] = 0",
+      "natural_language_context": "Helper for Corollary 10.18: the first-order linearization defect vanishes at its own base\npoint.",
+      "source_sha256": "f17dffbac2525f444d5871138c0537cb050b0f95e46c980b9c393e360f5c4e98",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_16"
+      ]
+    },
+    {
+      "item_key": "C-d041e26a68b53874fdfb9199",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_18.lean",
+      "chapter": "Chap10",
+      "source_name": "half_step_norm_eq_gradient_mapping_term",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma half_step_norm_eq_gradient_mapping_term\n    (L : PosReal) (x : interior (effective_domain f)) :\n    ((((L : \u211d) / 2) * \u2016(x : E) - T[L, f, g] x\u2016 ^ (2 : \u2115) : \u211d) : EReal) =\n      (((1 : \u211d) / (2 * (L : \u211d)) * \u2016G[L, f, g] x\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Helper for Corollary 10.18: the quadratic step term equals the standard gradient-mapping\nlower-bound coefficient.",
+      "source_sha256": "f17dffbac2525f444d5871138c0537cb050b0f95e46c980b9c393e360f5c4e98",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_16"
+      ]
+    },
+    {
+      "item_key": "C-4a09029868a8b2115e037d8b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Corollary_10_18.lean",
+      "chapter": "Chap10",
+      "source_name": "prox_grad_sufficient_decrease_of_upper_model",
+      "kind": "theorem",
+      "line": 68,
+      "original_header": "theorem prox_grad_sufficient_decrease_of_upper_model\n    (hf_ne_bot : \u2200 y, f y \u2260 \u22a5)\n    (L : PosReal) (x : interior (effective_domain f))\n    (hupper : proximal_gradient_backtracking_B2_accepts f g L x) :\n    F x - F (T[L, f, g] x) \u2265\n      (((1 : \u211d) / (2 * (L : \u211d)) * \u2016G[L, f, g] x\u2016 ^ (2 : \u2115) : \u211d) : EReal)",
+      "natural_language_context": "Corollary 10.18: if the local quadratic upper model of `f` at the prox-grad step `T_L(x)`\nholds, then the composite objective decreases by at least\n`(1 / (2L)) \u2016G_L(x)\u2016\u00b2`. The standing composite-model hypothesis `f y \u2260 \u22a5` for all `y`\nis kept explicit here because it is part of the chapter setup used to interpret the displayed\nextended-real subtraction.",
+      "source_sha256": "f17dffbac2525f444d5871138c0537cb050b0f95e46c980b9c393e360f5c4e98",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_13",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_16"
+      ]
+    }
+  ]
+}

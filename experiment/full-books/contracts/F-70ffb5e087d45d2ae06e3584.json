@@ -1,0 +1,206 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+  "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+  "units": [
+    {
+      "item_key": "C-78f122d44f630d03f8879e72",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_x_update_objective",
+      "kind": "def",
+      "line": 38,
+      "original_header": "def admm_x_update_objective\n    (\u03c1 : PosReal)\n    (h\u2081 : X \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (zk : Z) (yk : Y) :\n    X \u2192 EReal",
+      "natural_language_context": "The `x`-subproblem objective in Algorithm 15.3(a), obtained by freezing the `z`-variable in\nthe joint ADMM primal update objective.",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68336e9c967f11bf82604838",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_x_update_objective_apply",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "@[simp] theorem admm_x_update_objective_apply\n    (\u03c1 : PosReal)\n    (h\u2081 : X \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (zk : Z) (yk : Y) (x : X) :\n    admm_x_update_objective \u03c1 h\u2081 A B c zk yk x =\n      admm_primal_update_objective \u03c1 h\u2081 (0 : Z \u2192 EReal) A B c yk (x, zk)",
+      "natural_language_context": "Evaluating the ADMM `x`-subproblem objective expands the one-block specialization of the joint\nprimal update objective.",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1a53f220dfaec16a8adda1e1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_x_update_argmin",
+      "kind": "abbrev",
+      "line": 58,
+      "original_header": "abbrev admm_x_update_argmin\n    (\u03c1 : PosReal)\n    (h\u2081 : X \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (zk : Z) (yk : Y) : Set X",
+      "natural_language_context": "The ADMM `arg min` set for the `x`-update in Algorithm 15.3(a).",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d91db15ea9ab3ebb351a791a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_x_update_argmin_iff",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "@[simp] theorem mem_admm_x_update_argmin_iff\n    {\u03c1 : PosReal}\n    {h\u2081 : X \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y}\n    {c : Y} {zk : Z} {yk : Y} {xNext : X} :\n    xNext \u2208 admm_x_update_argmin \u03c1 h\u2081 A B c zk yk \u2194\n      IsMinOn\n        (fun x \u21a6 admm_primal_update_objective \u03c1 h\u2081 (0 : Z \u2192 EReal) A B c yk (x, zk))\n        Set.univ\n        xNext",
+      "natural_language_context": "A point `x^(k+1)` belongs to the ADMM `x`-update set exactly when it globally minimizes the\nsubproblem from Algorithm 15.3(a).",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-bfae2757915b7e171f055318",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_z_update_objective",
+      "kind": "def",
+      "line": 83,
+      "original_header": "def admm_z_update_objective\n    (\u03c1 : PosReal)\n    (h\u2082 : Z \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (xNext : X) (yk : Y) :\n    Z \u2192 EReal",
+      "natural_language_context": "The `z`-subproblem objective in Algorithm 15.3(b), obtained by freezing the `x`-variable in\nthe joint ADMM primal update objective.",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1d7a720a828fc741cbe8b863",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_z_update_objective_apply",
+      "kind": "theorem",
+      "line": 93,
+      "original_header": "@[simp] theorem admm_z_update_objective_apply\n    (\u03c1 : PosReal)\n    (h\u2082 : Z \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (xNext : X) (yk : Y) (z : Z) :\n    admm_z_update_objective \u03c1 h\u2082 A B c xNext yk z =\n      admm_primal_update_objective \u03c1 (0 : X \u2192 EReal) h\u2082 A B c yk (xNext, z)",
+      "natural_language_context": "Evaluating the ADMM `z`-subproblem objective expands the one-block specialization of the joint\nprimal update objective.",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d00232d6cd53562bfa1dc594",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_z_update_argmin",
+      "kind": "abbrev",
+      "line": 103,
+      "original_header": "abbrev admm_z_update_argmin\n    (\u03c1 : PosReal)\n    (h\u2082 : Z \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (xNext : X) (yk : Y) : Set Z",
+      "natural_language_context": "The ADMM `arg min` set for the `z`-update in Algorithm 15.3(b).",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3649d96b9ebf346317a69a44",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_admm_z_update_argmin_iff",
+      "kind": "theorem",
+      "line": 114,
+      "original_header": "@[simp] theorem mem_admm_z_update_argmin_iff\n    {\u03c1 : PosReal}\n    {h\u2082 : Z \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y}\n    {c : Y} {xNext : X} {yk : Y} {zNext : Z} :\n    zNext \u2208 admm_z_update_argmin \u03c1 h\u2082 A B c xNext yk \u2194\n      IsMinOn\n        (fun z \u21a6 admm_primal_update_objective \u03c1 (0 : X \u2192 EReal) h\u2082 A B c yk (xNext, z))\n        Set.univ\n        zNext",
+      "natural_language_context": "A point `z^(k+1)` belongs to the ADMM `z`-update set exactly when it globally minimizes the\nsubproblem from Algorithm 15.3(b).",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-758ef380023dce2cad4af0ab",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMAlternatingTrajectory",
+      "kind": "class",
+      "line": 130,
+      "original_header": "class IsADMMAlternatingTrajectory\n    (\u03c1 : PosReal)\n    (h\u2081 : X \u2192 EReal) (h\u2082 : Z \u2192 EReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y) (c : Y)\n    (x : \u2115 \u2192 X) (z : \u2115 \u2192 Z) (y : \u2115 \u2192 Y)\n    (x0 : X) (z0 : Z) (y0 : Y) : Prop where\n  x_zero : x 0 = x0\n  z_zero : z 0 = z0\n  y_zero : y 0 = y0\n  x_step (k : \u2115) :\n    x (k + 1) \u2208 admm_x_update_argmin \u03c1 h\u2081 A B c (z k) (y k)\n  z_step (k : \u2115) :\n    z (k + 1) \u2208 admm_z_update_argmin \u03c1 h\u2082 A B c (x (k + 1)) (y k)\n  y_step (k : \u2115) :\n    y (k + 1) =\n      admm_multiplier_update \u03c1 A B c (y k) (x (k + 1)) (z (k + 1))\n\n/-- An Algorithm 15.3 alternating ADMM trajectory predicate is a proposition, hence\nsubsingleton. -/",
+      "natural_language_context": "Algorithm 15.3: given initial iterates `x^0 = x0`, `z^0 = z0`, `y^0 = y0` and a positive\npenalty parameter `\u03c1`, the sequences `x`, `z`, and `y` form an ADMM trajectory when, for every\niteration `k`, `x^(k+1)` lies in the `arg min` set from (a), `z^(k+1)` lies in the `arg min` set\nfrom (b), and `y^(k+1) = y^k + \u03c1 (A x^(k+1) + B z^(k+1) - c)` as in (c).",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c0376ee655dcf878e4f0334",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_3.lean",
+      "chapter": "Chap15",
+      "source_name": "instSubsingletonIsADMMAlternatingTrajectory",
+      "kind": "instance",
+      "line": 149,
+      "original_header": "instance instSubsingletonIsADMMAlternatingTrajectory\n    {\u03c1 : PosReal}\n    {h\u2081 : X \u2192 EReal} {h\u2082 : Z \u2192 EReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y} {c : Y}\n    {x : \u2115 \u2192 X} {z : \u2115 \u2192 Z} {y : \u2115 \u2192 Y}\n    {x0 : X} {z0 : Z} {y0 : Y} :\n    Subsingleton (IsADMMAlternatingTrajectory \u03c1 h\u2081 h\u2082 A B c x z y x0 z0 y0)",
+      "natural_language_context": "An Algorithm 15.3 alternating ADMM trajectory predicate is a proposition, hence\nsubsingleton.",
+      "source_sha256": "1fe1d4cbd2870be542496dd258c8469ce262618435a3d6de1fe64c8f15e5f10d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

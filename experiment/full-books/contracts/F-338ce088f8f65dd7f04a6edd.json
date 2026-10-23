@@ -1,0 +1,342 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+  "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+  "units": [
+    {
+      "item_key": "C-486a4363280f7857b397aec3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_function_apply",
+      "kind": "theorem",
+      "line": 18,
+      "original_header": "@[simp] theorem wolfe_example_function_apply (\u03b3 : \u211d) (x : EuclideanSpace \u211d (Fin 2)) :\n    wolfe_example_function \u03b3 x =\n      if |x 1| \u2264 x 0 then\n        Real.sqrt (x 0 ^ (2 : \u2115) + \u03b3 * x 1 ^ (2 : \u2115))\n      else\n        (x 0 + \u03b3 * |x 1|) / Real.sqrt (1 + \u03b3)",
+      "natural_language_context": "Unfolding `wolfe_example_function` gives the two branches from Wolfe's example.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-f5153a78f49f4752c3c442de",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_initial_point",
+      "kind": "def",
+      "line": 29,
+      "original_header": "def wolfe_initial_point (\u03b3 : \u211d) : EuclideanSpace \u211d (Fin 2)",
+      "natural_language_context": "The initial point `(gamma, 1)` from Lemma 8.6, expressed in the canonical coordinate model\n`EuclideanSpace \u211d (Fin 2)`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-8e586b7c94422f13a3e5f116",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_initial_point_apply_zero",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "@[simp] theorem wolfe_initial_point_apply_zero (\u03b3 : \u211d) :\n    wolfe_initial_point \u03b3 0 = \u03b3",
+      "natural_language_context": "The first coordinate of `wolfe_initial_point gamma` is `gamma`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-5343bf110776f6e74555590c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_initial_point_apply_one",
+      "kind": "theorem",
+      "line": 43,
+      "original_header": "@[simp] theorem wolfe_initial_point_apply_one (\u03b3 : \u211d) :\n    wolfe_initial_point \u03b3 1 = 1",
+      "natural_language_context": "The second coordinate of `wolfe_initial_point gamma` is `1`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-7a51f5674a2f31d3a2ef0e50",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "euclidean_toDual_vec2",
+      "kind": "lemma",
+      "line": 50,
+      "original_header": "lemma euclidean_toDual_vec2 (a b : \u211d) :\n    (InnerProductSpace.toDual \u211d (EuclideanSpace \u211d (Fin 2)))\n        (!\u2082[a, b] : EuclideanSpace \u211d (Fin 2)) =\n      a \u2022 EuclideanSpace.proj (\ud835\udd5c",
+      "natural_language_context": "Helper for Lemma 8.6: the Riesz-dual of a two-coordinate Euclidean vector is the matching\nlinear combination of the two coordinate projections.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-b0314320a6f7e623c6d18d38",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_quadratic_hasGradientAt",
+      "kind": "lemma",
+      "line": 78,
+      "original_header": "lemma wolfe_example_quadratic_hasGradientAt {\u03b3 : \u211d}\n    {x : EuclideanSpace \u211d (Fin 2)} :\n    HasGradientAt\n      (fun y : EuclideanSpace \u211d (Fin 2) \u21a6 y 0 ^ (2 : \u2115) + \u03b3 * y 1 ^ (2 : \u2115))\n      (!\u2082[(2 : \u211d) * x 0, 2 * \u03b3 * x 1]) x",
+      "natural_language_context": "Helper for Lemma 8.6: the quadratic form defining the smooth Wolfe branch has the expected\nEuclidean gradient `(2 x\u2081, 2 \u03b3 x\u2082)`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-3c589ea3494a00b342b1b284",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_function_hasGradientAt_on_ellipsoidal_region",
+      "kind": "lemma",
+      "line": 109,
+      "original_header": "lemma wolfe_example_function_hasGradientAt_on_ellipsoidal_region\n    {\u03b3 : \u211d} (h\u03b3 : 0 < \u03b3) {x : EuclideanSpace \u211d (Fin 2)}\n    (hx : |x 1| < x 0) (hx0 : x 0 \u2260 0) :\n    HasGradientAt (wolfe_example_function \u03b3)\n      (!\u2082[\n        x 0 / Real.sqrt (x 0 ^ (2 : \u2115) + \u03b3 * x 1 ^ (2 : \u2115)),\n        (\u03b3 * x 1) / Real.sqrt (x 0 ^ (2 : \u2115) + \u03b3 * x 1 ^ (2 : \u2115))]) x",
+      "natural_language_context": "Helper for Lemma 8.6: on the strict ellipsoidal branch `|x\u2082| < x\u2081`, the Wolfe example\nfunction is smooth with gradient `(x\u2081, \u03b3 x\u2082) / \u221a(x\u2081\u00b2 + \u03b3 x\u2082\u00b2)`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-87c1b29944df722797e4b88b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_ray_step_apply_zero",
+      "kind": "lemma",
+      "line": 156,
+      "original_header": "lemma wolfe_example_ray_step_apply_zero {\u03b3 : \u211d} {x : EuclideanSpace \u211d (Fin 2)} {u : \u211d} :\n    (x - u \u2022 (!\u2082[x 0, \u03b3 * x 1] : EuclideanSpace \u211d (Fin 2))) 0 = (1 - u) * x 0",
+      "natural_language_context": "Helper for Lemma 8.6: along the Wolfe search ray, the first coordinate after stepping by `u`\nin the direction `(x\u2081, \u03b3 x\u2082)` is `(1 - u) x\u2081`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-172d03612822167d5dec6ace",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_ray_step_apply_one",
+      "kind": "lemma",
+      "line": 164,
+      "original_header": "lemma wolfe_example_ray_step_apply_one {\u03b3 : \u211d} {x : EuclideanSpace \u211d (Fin 2)} {u : \u211d} :\n    (x - u \u2022 (!\u2082[x 0, \u03b3 * x 1] : EuclideanSpace \u211d (Fin 2))) 1 = (1 - \u03b3 * u) * x 1",
+      "natural_language_context": "Helper for Lemma 8.6: along the Wolfe search ray, the second coordinate after stepping by `u`\nin the direction `(x\u2081, \u03b3 x\u2082)` is `(1 - \u03b3 u) x\u2082`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-4ff56e9f77182e08ded753dc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_directional_objective_minimizer_on_ray",
+      "kind": "lemma",
+      "line": 172,
+      "original_header": "lemma wolfe_example_directional_objective_minimizer_on_ray\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {x : EuclideanSpace \u211d (Fin 2)}\n    (hray : x 0 = \u03b3 * |x 1|) (hx : |x 1| < x 0) :\n    let g : \u211d \u2192 \u211d",
+      "natural_language_context": "Helper for Lemma 8.6: on the Wolfe ray `x\u2081 = \u03b3 |x\u2082|`, the one-variable objective obtained by\nmoving in the direction `(x\u2081, \u03b3 x\u2082)` has the unique nonnegative minimizer `2 / (\u03b3 + 1)`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-d4a31c92ec2c97d88bf76225",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_exact_line_search_update_on_ray",
+      "kind": "lemma",
+      "line": 462,
+      "original_header": "lemma wolfe_example_exact_line_search_update_on_ray\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {x : EuclideanSpace \u211d (Fin 2)}\n    (hray : x 0 = \u03b3 * |x 1|) (hx : |x 1| < x 0) (hx0 : x 0 \u2260 0) {s : \u211d}\n    (hs : s \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3) x) :\n    x - s \u2022 \u2207 (wolfe_example_function \u03b3) x =\n      !\u2082[((\u03b3 - 1) / (\u03b3 + 1)) * x 0, -((\u03b3 - 1) / (\u03b3 + 1)) * x 1]",
+      "natural_language_context": "Helper for Lemma 8.6: on the Wolfe ray, every exact line-search step produces the geometric\nupdate from the source proof.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-6f31441ea7a095100034eaeb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_gradient_method_iterate_formula",
+      "kind": "theorem",
+      "line": 522,
+      "original_header": "theorem wolfe_example_gradient_method_iterate_formula\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {t : \u2115 \u2192 \u211d}\n    (ht :\n      \u2200 k,\n        t k \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3)\n          (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)) :\n    \u2200 k,\n      gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k =\n        !\u2082[\u03b3 * (((\u03b3 - 1) / (\u03b3 + 1)) ^ k), (-((\u03b3 - 1) / (\u03b3 + 1))) ^ k]",
+      "natural_language_context": "",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-a3440161de55c901b316fa90",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_gradient_method_iterate_differentiableAt",
+      "kind": "theorem",
+      "line": 601,
+      "original_header": "theorem wolfe_example_gradient_method_iterate_differentiableAt\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {t : \u2115 \u2192 \u211d}\n    (ht :\n      \u2200 k,\n        t k \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3)\n          (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)) :\n    \u2200 k,\n      DifferentiableAt \u211d (wolfe_example_function \u03b3)\n        (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)",
+      "natural_language_context": "Lemma 8.6 (1): source clause (a). The iterates generated by the gradient method with exact line\nsearch for Wolfe's example are differentiability points of the objective.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-1f083f3815da6e013891f921",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_gradient_method_iterate_abs_snd_le_fst",
+      "kind": "theorem",
+      "line": 641,
+      "original_header": "theorem wolfe_example_gradient_method_iterate_abs_snd_le_fst\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {t : \u2115 \u2192 \u211d}\n    (ht :\n      \u2200 k,\n        t k \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3)\n          (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)) :\n    \u2200 k,\n      |gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k 1| \u2264\n        gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k 0",
+      "natural_language_context": "Lemma 8.6 (2): source clause (b). Every iterate stays in the region `|x_2| <= x_1`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-dbcfdf4a9cbeec3cbdbabe94",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_gradient_method_iterate_fst_ne_zero",
+      "kind": "theorem",
+      "line": 681,
+      "original_header": "theorem wolfe_example_gradient_method_iterate_fst_ne_zero\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {t : \u2115 \u2192 \u211d}\n    (ht :\n      \u2200 k,\n        t k \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3)\n          (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)) :\n    \u2200 k,\n      gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k 0 \u2260 0",
+      "natural_language_context": "Lemma 8.6 (3): source clause (b). The first coordinate of every iterate is nonzero.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    },
+    {
+      "item_key": "C-127317e68fc43755e6fec770",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_6.lean",
+      "chapter": "Chap08",
+      "source_name": "wolfe_example_gradient_method_iterate_eq_closed_form",
+      "kind": "theorem",
+      "line": 715,
+      "original_header": "theorem wolfe_example_gradient_method_iterate_eq_closed_form\n    {\u03b3 : \u211d} (h\u03b3 : 1 < \u03b3) {t : \u2115 \u2192 \u211d}\n    (ht :\n      \u2200 k,\n        t k \u2208 exact_line_search_stepsizes (wolfe_example_function \u03b3)\n          (gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k)) :\n    \u2200 k,\n      gradient_method (wolfe_example_function \u03b3) t (wolfe_initial_point \u03b3) k =\n        !\u2082[\u03b3 * (((\u03b3 - 1) / (\u03b3 + 1)) ^ k), (-((\u03b3 - 1) / (\u03b3 + 1))) ^ k]",
+      "natural_language_context": "Lemma 8.6 (4): source clause (c). The gradient method with exact line search on Wolfe's\nexample has the explicit geometric iterate formula\n`x^(k) = (\u03b3 ((\u03b3 - 1) / (\u03b3 + 1))^k, (-(\u03b3 - 1) / (\u03b3 + 1))^k)`.",
+      "source_sha256": "743b0edcd44eb89b74a4121d3416cc15d10bee9728486ca6bbc57222cb79a009",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_5"
+      ]
+    }
+  ]
+}

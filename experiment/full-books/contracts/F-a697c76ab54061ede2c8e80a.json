@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+  "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+  "units": [
+    {
+      "item_key": "C-69c1722cb1bcecff2d3f17eb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_sum_composition_v2_x_resolvent_isInvertible",
+      "kind": "lemma",
+      "line": 38,
+      "original_header": "lemma admm_sum_composition_v2_x_resolvent_isInvertible (A : X \u2192L[\u211d] Y) :\n    (1 + A\u2020 \u2218L A).IsInvertible",
+      "natural_language_context": "The ADMM version-2 normal operator `I + A\u1d40 A` is invertible because `A\u1d40 A` is positive and\nits spectrum is contained in `[0, \u221e)`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-700997ed36b4c667a74c3549",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_sum_composition_v2_x_update",
+      "kind": "def",
+      "line": 45,
+      "original_header": "def admm_sum_composition_v2_x_update\n    (\u03c1 : PosReal) (A : X \u2192L[\u211d] Y) (zk y1k : Y) (wk y2k : X) : X",
+      "natural_language_context": "The explicit `x`-update in Algorithm 15.7:\n`x^(k+1) = (I + A\u1d40 A)\u207b\u00b9 (A\u1d40 (z^k - (1 / \u03c1) y\u2081^k) + w^k - (1 / \u03c1) y\u2082^k)`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-68d99bfedccdfead042db653",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "admm_sum_composition_v2_x_update_eq",
+      "kind": "theorem",
+      "line": 54,
+      "original_header": "@[simp] theorem admm_sum_composition_v2_x_update_eq\n    (\u03c1 : PosReal) (A : X \u2192L[\u211d] Y) (zk y1k : Y) (wk y2k : X) :\n    admm_sum_composition_v2_x_update \u03c1 A zk y1k wk y2k =\n      ((1 + A\u2020 \u2218L A).inverse)\n        (A.adjoint (zk - (1 / (\u03c1 : \u211d)) \u2022 y1k) + (wk - (1 / (\u03c1 : \u211d)) \u2022 y2k))",
+      "natural_language_context": "Expanding `admm_sum_composition_v2_x_update` gives the resolvent formula\n`(I + A\u1d40 A)\u207b\u00b9 (A\u1d40 (z^k - (1 / \u03c1) y\u2081^k) + w^k - (1 / \u03c1) y\u2082^k)`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-99e2825627aa5f407b2146aa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMSumCompositionTrajectoryV2",
+      "kind": "class",
+      "line": 77,
+      "original_header": "class IsADMMSumCompositionTrajectoryV2\n    (\u03c1 : PosReal) (f\u2081 : X \u2192 EReal) (f\u2082 : Y \u2192 EReal) (A : X \u2192L[\u211d] Y)\n    (x w y2 : \u2115 \u2192 X) (z y1 : \u2115 \u2192 Y)\n    (x0 w0 y20 : X) (z0 y10 : Y) : Prop where\n  x_zero : x 0 = x0\n  w_zero : w 0 = w0\n  y2_zero : y2 0 = y20\n  z_zero : z 0 = z0\n  y1_zero : y1 0 = y10\n  x_step (k : \u2115) :\n    x (k + 1) = admm_sum_composition_v2_x_update \u03c1 A (z k) (y1 k) (w k) (y2 k)\n  z_step (k : \u2115) :\n    z (k + 1) \u2208 prox[((((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2082))]\n      (A (x (k + 1)) + (1 / (\u03c1 : \u211d)) \u2022 y1 k)\n  w_step (k : \u2115) :\n    w (k + 1) \u2208 prox[((((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2081))]\n      (x (k + 1) + (1 / (\u03c1 : \u211d)) \u2022 y2 k)\n  y1_step (k : \u2115) :\n    y1 (k + 1) = y1 k + (\u03c1 : \u211d) \u2022 (A (x (k + 1)) - z (k + 1))\n  y2_step (k : \u2115) :\n    y2 (k + 1) = y2 k + (\u03c1 : \u211d) \u2022 (x (k + 1) - w (k + 1))\n\nrecall IsADMMSumCompositionTrajectoryV2\n\nnamespace IsADMMSumCompositionTrajectoryV2\n\n/-- An Algorithm 15.7 trajectory starts from the prescribed initial iterates\n`x^0 = x0`, `w^0 = w0`, `y\u2082^0 = y20`, `z^0 = z0`, and `y\u2081^0 = y10`. -/",
+      "natural_language_context": "Algorithm 15.7: given initial iterates `x^0`, `w^0`, `y\u2082^0` in `X`, `z^0`, `y\u2081^0` in `Y`,\nand a positive parameter `\u03c1`, the sequences `x`, `z`, `w`, `y\u2081`, and `y\u2082` follow ADMM version 2\nfor minimizing `f\u2081(x) + f\u2082(A x)` when each iteration satisfies the displayed linear `x`-solve,\nthe proximal updates\n`z^(k+1) \u2208 prox[((1 / \u03c1) f\u2082)] (A x^(k+1) + (1 / \u03c1) y\u2081^k)` and\n`w^(k+1) \u2208 prox[((1 / \u03c1) f\u2081)] (x^(k+1) + (1 / \u03c1) y\u2082^k)`,\nand the two affine multiplier recursions\n`y\u2081^(k+1) = y\u2081^k + \u03c1 (A x^(k+1) - z^(k+1))` and\n`y\u2082^(k+1) = y\u2082^k + \u03c1 (x^(k+1) - w^(k+1))`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f23138f0016d2cc852ca1e0a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMSumCompositionTrajectoryV2.zero",
+      "kind": "theorem",
+      "line": 105,
+      "original_header": "theorem zero\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal} {A : X \u2192L[\u211d] Y}\n    {x w y2 : \u2115 \u2192 X} {z y1 : \u2115 \u2192 Y}\n    {x0 w0 y20 : X} {z0 y10 : Y}\n    (h : IsADMMSumCompositionTrajectoryV2 \u03c1 f\u2081 f\u2082 A x w y2 z y1 x0 w0 y20 z0 y10) :\n    x 0 = x0 \u2227 w 0 = w0 \u2227 y2 0 = y20 \u2227 z 0 = z0 \u2227 y1 0 = y10",
+      "natural_language_context": "An Algorithm 15.7 trajectory starts from the prescribed initial iterates\n`x^0 = x0`, `w^0 = w0`, `y\u2082^0 = y20`, `z^0 = z0`, and `y\u2081^0 = y10`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5fbba2498e6d7dfb545d0c46",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMSumCompositionTrajectoryV2.step",
+      "kind": "theorem",
+      "line": 116,
+      "original_header": "theorem step\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal} {A : X \u2192L[\u211d] Y}\n    {x w y2 : \u2115 \u2192 X} {z y1 : \u2115 \u2192 Y}\n    {x0 w0 y20 : X} {z0 y10 : Y}\n    (h : IsADMMSumCompositionTrajectoryV2 \u03c1 f\u2081 f\u2082 A x w y2 z y1 x0 w0 y20 z0 y10)\n    (k : \u2115) :\n    x (k + 1) = admm_sum_composition_v2_x_update \u03c1 A (z k) (y1 k) (w k) (y2 k) \u2227\n      z (k + 1) \u2208 prox[((((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2082))]\n        (A (x (k + 1)) + (1 / (\u03c1 : \u211d)) \u2022 y1 k) \u2227\n      w (k + 1) \u2208 prox[((((1 / \u03c1 : PosReal) : EReal) \u2022 f\u2081))]\n        (x (k + 1) + (1 / (\u03c1 : \u211d)) \u2022 y2 k) \u2227\n      y1 (k + 1) = y1 k + (\u03c1 : \u211d) \u2022 (A (x (k + 1)) - z (k + 1)) \u2227\n      y2 (k + 1) = y2 k + (\u03c1 : \u211d) \u2022 (x (k + 1) - w (k + 1))",
+      "natural_language_context": "At every iteration `k`, an Algorithm 15.7 trajectory satisfies the displayed linear `x`-solve,\nthe two proximal updates, and the two affine multiplier recursions.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5cc0c9d3a926360dc223d30d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMSumCompositionTrajectoryV2.y1_step_admm_multiplier_update",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem y1_step_admm_multiplier_update\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal} {A : X \u2192L[\u211d] Y}\n    {x w y2 : \u2115 \u2192 X} {z y1 : \u2115 \u2192 Y}\n    {x0 w0 y20 : X} {z0 y10 : Y}\n    (h : IsADMMSumCompositionTrajectoryV2 \u03c1 f\u2081 f\u2082 A x w y2 z y1 x0 w0 y20 z0 y10)\n    (k : \u2115) :\n    y1 (k + 1) =\n      admm_multiplier_update \u03c1 A (-LinearMap.id) 0 (y1 k) (x (k + 1)) (z (k + 1))",
+      "natural_language_context": "The displayed first dual recursion in Algorithm 15.7 is the canonical ADMM multiplier update\nspecialized to `A x - z = 0`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b3d3ed8d1e216cb58b1b9174",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_7.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADMMSumCompositionTrajectoryV2.y2_step_admm_multiplier_update",
+      "kind": "theorem",
+      "line": 151,
+      "original_header": "theorem y2_step_admm_multiplier_update\n    {\u03c1 : PosReal}\n    {f\u2081 : X \u2192 EReal} {f\u2082 : Y \u2192 EReal} {A : X \u2192L[\u211d] Y}\n    {x w y2 : \u2115 \u2192 X} {z y1 : \u2115 \u2192 Y}\n    {x0 w0 y20 : X} {z0 y10 : Y}\n    (h : IsADMMSumCompositionTrajectoryV2 \u03c1 f\u2081 f\u2082 A x w y2 z y1 x0 w0 y20 z0 y10)\n    (k : \u2115) :\n    y2 (k + 1) =\n      admm_multiplier_update\n        \u03c1\n        (LinearMap.id : X \u2192\u2097[\u211d] X)\n        (-LinearMap.id)\n        0\n        (y2 k)\n        (x (k + 1))\n        (w (k + 1))",
+      "natural_language_context": "The displayed second dual recursion in Algorithm 15.7 is the canonical ADMM multiplier update\nspecialized to `x - w = 0`.",
+      "source_sha256": "256e688711838ca3749303db096e2ed6e26f9a7ea07c45531bf73dbdc8ec4ee2",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_68",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_6",
+        "Mathlib"
+      ]
+    }
+  ]
+}

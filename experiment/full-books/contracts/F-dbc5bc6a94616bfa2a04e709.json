@@ -1,0 +1,166 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+  "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+  "units": [
+    {
+      "item_key": "C-e10df3058311af8ba30f04e6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "fermatWeberBalanceTerm",
+      "kind": "def",
+      "line": 26,
+      "original_header": "def fermatWeberBalanceTerm (\u03c9 : Fin m \u2192 \u211d) (a : Fin m \u2192 E) (x : E) (i : Fin m) : E",
+      "natural_language_context": "The weighted normalized displacement vector from the site `a i` to `x` appearing in the\nFermat--Weber balance condition.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-aab8af3c50653ff10aae9608",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "fermatWeberResidualBalance",
+      "kind": "def",
+      "line": 31,
+      "original_header": "def fermatWeberResidualBalance (\u03c9 : Fin m \u2192 \u211d) (a : Fin m \u2192 E) (j : Fin m) : E",
+      "natural_language_context": "The residual balance vector at the site `a j`, obtained by summing the weighted normalized\ndisplacement vectors from the remaining sites to `a j`.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-8750565467ec66583e28c3dd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "fermatWeberBalanceTerm_apply",
+      "kind": "theorem",
+      "line": 34,
+      "original_header": "@[simp] theorem fermatWeberBalanceTerm_apply\n    (\u03c9 : Fin m \u2192 \u211d) (a : Fin m \u2192 E) (x : E) (i : Fin m) :\n    fermatWeberBalanceTerm \u03c9 a x i = \u03c9 i \u2022 ((\u2016x - a i\u2016)\u207b\u00b9 \u2022 (x - a i))",
+      "natural_language_context": "",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-95254919bb7036dc056e6356",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "fermatWeberResidualBalance_eq_sum_erase",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp] theorem fermatWeberResidualBalance_eq_sum_erase\n    (\u03c9 : Fin m \u2192 \u211d) (a : Fin m \u2192 E) (j : Fin m) :\n    fermatWeberResidualBalance \u03c9 a j =\n      (Finset.univ.erase j).sum (fermatWeberBalanceTerm \u03c9 a (a j))",
+      "natural_language_context": "",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-78026da7b6e19274713efd47",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "zero_mem_translateClosedBall_iff_norm_le",
+      "kind": "lemma",
+      "line": 45,
+      "original_header": "private lemma zero_mem_translateClosedBall_iff_norm_le\n    (s : E) (r : \u211d) :\n    (0 : E) \u2208 (fun v : E \u21a6 s + v) '' Metric.closedBall (0 : E) r \u2194 \u2016s\u2016 \u2264 r",
+      "natural_language_context": "Helper for Proposition 3.33: the zero vector lies in the translate of\n`closedBall (0 : E) r` by `s` exactly when `\u2016s\u2016 \u2264 r`.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-1bd6403733a673c906f7dbb2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "isMinOn_fermatWeberObjective_iff_balance_of_not_mem_range",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "theorem isMinOn_fermatWeberObjective_iff_balance_of_not_mem_range\n    (\u03c9 : Fin m \u2192 \u211d) (h\u03c9 : \u2200 i, 0 \u2264 \u03c9 i) (a : Fin m \u2192 E)\n    (x : E) (hx : x \u2209 Set.range a) :\n    IsMinOn (fermatWeberObjective \u03c9 a) Set.univ x \u2194\n      \u2211 i, fermatWeberBalanceTerm \u03c9 a x i = 0",
+      "natural_language_context": "Helper for Proposition 3.33: under nonnegative weights, a point `x` outside\n`Set.range a` globally minimizes the Fermat--Weber objective if and only if the weighted\nnormalized displacement vectors balance to zero.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-8a3a0a8a12320d7a4177d138",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "isMinOn_fermatWeberObjective_iff_residualBound_at_site",
+      "kind": "theorem",
+      "line": 82,
+      "original_header": "theorem isMinOn_fermatWeberObjective_iff_residualBound_at_site\n    (\u03c9 : Fin m \u2192 \u211d) (h\u03c9 : \u2200 i, 0 \u2264 \u03c9 i) (a : Fin m \u2192 E) (ha : Function.Injective a)\n    (j : Fin m) :\n    IsMinOn (fermatWeberObjective \u03c9 a) Set.univ (a j) \u2194\n      \u2016fermatWeberResidualBalance \u03c9 a j\u2016 \u2264 \u03c9 j",
+      "natural_language_context": "Helper for Proposition 3.33: under nonnegative weights and pairwise distinct sites,\n`a j` globally minimizes the Fermat--Weber objective if and only if the residual balance over the\nremaining sites has norm at most `\u03c9 j`.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    },
+    {
+      "item_key": "C-63c7111d5e4c973291392213",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "chapter": "Chap03",
+      "source_name": "isMinOn_fermatWeberObjective_iff_balance_or_site_bound",
+      "kind": "theorem",
+      "line": 106,
+      "original_header": "theorem isMinOn_fermatWeberObjective_iff_balance_or_site_bound\n    (\u03c9 : Fin m \u2192 \u211d) (a : Fin m \u2192 E) (ha : Function.Injective a)\n    (h\u03c9 : \u2200 i, 0 \u2264 \u03c9 i) (x : E) :\n    IsMinOn (fermatWeberObjective \u03c9 a) Set.univ x \u2194\n      (x \u2209 Set.range a \u2227 \u2211 i, fermatWeberBalanceTerm \u03c9 a x i = 0) \u2228\n        \u2203 j : Fin m, x = a j \u2227 \u2016fermatWeberResidualBalance \u03c9 a j\u2016 \u2264 \u03c9 j",
+      "natural_language_context": "Proposition 3.33: for pairwise distinct sites and nonnegative weights, a point globally\nminimizes the Fermat--Weber objective if and only if either it is not one of the sites and the\nweighted normalized displacement vectors sum to zero, or it equals a site `a_j` and the norm of\nthe corresponding residual sum over the remaining sites is at most `\u03c9_j`.",
+      "source_sha256": "dd31bd79c2b2bab1772ea8a944073ffa1901b60cf5ce2f164145c3526b97caab",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_32",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30"
+      ]
+    }
+  ]
+}

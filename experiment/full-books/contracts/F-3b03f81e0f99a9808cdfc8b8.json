@@ -1,0 +1,237 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+  "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+  "units": [
+    {
+      "item_key": "C-a6f19ea0ce060d9f383a96e5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.SourceConvergenceStepsizeRule",
+      "kind": "abbrev",
+      "line": 23,
+      "original_header": "abbrev SourceConvergenceStepsizeRule\n    {XStar : Set E} {FOpt : \u211d}\n    (hproblem : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf)\n    (x : \u2115 \u2192 E) (L : \u2115 \u2192 PosReal)\n    (htraj : is_proximal_gradient_trajectory f g x L) : Prop",
+      "natural_language_context": "Source-faithful stepsize owner for Theorem 10.24: either the exact constant stepsize rule\n`L_k = L_f`, or the genuine backtracking procedure B2 from Algorithm 10.3. Unlike the weaker\nRemark 10.19 bridge `ConstantOrBacktrackingB2StepsizeRule`, the B2 branch records the actual\naccepted-trial procedure rather than only the upper-model shadow it implies.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-c3fad0b5c5d109b68946ec81",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.isLSmoothOn_mono",
+      "kind": "lemma",
+      "line": 41,
+      "original_header": "private lemma isLSmoothOn_mono\n    {h : E \u2192 \u211d} {S : Set E} {L\u2081 L\u2082 : NNReal}\n    (hh : is_l_smooth_on h S L\u2081)\n    (hL : (L\u2081 : \u211d) \u2264 (L\u2082 : \u211d)) :\n    is_l_smooth_on h S L\u2082",
+      "natural_language_context": "Helper for Theorem 10.24: enlarging the smoothness constant preserves `is_l_smooth_on` on the\nsame set.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-f618d42ba77eb3614e1376a8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.compositeModelObjectiveLowerSemicontinuous",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "private lemma compositeModelObjectiveLowerSemicontinuous\n    {Lf : NNReal}\n    (hprob : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    LowerSemicontinuous (composite_model_objective f g)",
+      "natural_language_context": "Helper for Theorem 10.24: the composite objective `F = f + g` is lower semicontinuous.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-ff865d9927237154b6b26c75",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.lowerSemicontinuousValueLeLiminfAlongSequence",
+      "kind": "lemma",
+      "line": 71,
+      "original_header": "private lemma lowerSemicontinuousValueLeLiminfAlongSequence\n    {h : E \u2192 EReal} (hclosed : LowerSemicontinuous h) {z : \u2115 \u2192 E} {xBar : E}\n    (hz : Filter.Tendsto z Filter.atTop (nhds xBar)) :\n    h xBar \u2264 Filter.liminf (fun n \u21a6 h (z n)) Filter.atTop",
+      "natural_language_context": "Helper for Theorem 10.24: lower semicontinuity bounds the value at the limit point by the\n`liminf` along any convergent sequence.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-9dc179c214f43fa9efbd386a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.proximalGradientPositiveIterateObjectiveEqCoeToReal",
+      "kind": "lemma",
+      "line": 85,
+      "original_header": "private lemma proximalGradientPositiveIterateObjectiveEqCoeToReal\n    {Lf : NNReal}\n    [hprob : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf]\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (k : \u2115) :\n    composite_model_objective f g (x (k + 1)) =\n      ((((composite_model_objective f g (x (k + 1))).toReal : \u211d)) : EReal)",
+      "natural_language_context": "Helper for Theorem 10.24: every positive proximal-gradient iterate has a finite composite\nobjective value.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-8289d836541b23f4b12a8d84",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.proximalGradientPositiveIterateGapNonneg",
+      "kind": "lemma",
+      "line": 104,
+      "original_header": "private lemma proximalGradientPositiveIterateGapNonneg\n    {Lf : NNReal}\n    [hprob : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf]\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (k : \u2115) :\n    0 \u2264 (composite_model_objective f g (x (k + 1))).toReal - FOpt",
+      "natural_language_context": "Helper for Theorem 10.24: every positive proximal-gradient iterate has a nonnegative real\nobjective gap.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-ad565099d9c1694d9afd631b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.sourceConvergenceRule_constantOrBacktrackingB2",
+      "kind": "lemma",
+      "line": 131,
+      "original_header": "private lemma sourceConvergenceRule_constantOrBacktrackingB2\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SourceConvergenceStepsizeRule x L htraj) :\n    hproblem.ConstantOrBacktrackingB2StepsizeRule x L htraj",
+      "natural_language_context": "Helper for Theorem 10.24: the source-facing constant/B2 owner forgets to Remark 10.19's\ncanonical constant/B2 owner.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-fe7c55e484c0e9dd69cedcc7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.sourceConvergenceRule_existsSourceSublinearRateRuleOf_posLf",
+      "kind": "lemma",
+      "line": 151,
+      "original_header": "private lemma sourceConvergenceRule_existsSourceSublinearRateRuleOf_posLf\n    (hLf : 0 < (Lf : \u211d))\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SourceConvergenceStepsizeRule x L htraj) :\n    \u2203 \u03b1, hproblem.SourceSublinearRateStepsizeRule x L htraj \u03b1",
+      "natural_language_context": "Helper for Theorem 10.24: once `L_f` is known to be positive, the source-facing convergence\nowner refines to Theorem 10.21's source-facing sublinear-rate owner.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-5b2c4beaf963b8c8d1ece3b2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.sourceConvergenceRule_zeroLf_constantStepsize",
+      "kind": "lemma",
+      "line": 167,
+      "original_header": "private lemma sourceConvergenceRule_zeroLf_constantStepsize\n    (hLf0 : (Lf : \u211d) = 0)\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SourceConvergenceStepsizeRule x L htraj) :\n    \u2203 s : PosReal, \u2200 n, (L n : \u211d) = (s : \u211d)",
+      "natural_language_context": "Helper for Theorem 10.24: if `(Lf : \u211d) = 0`, then the source-facing convergence owner forces\nthe realized stepsizes to be constant with value equal to the B2 seed `s`.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-9e14ee4d1e0722a651a12ff7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.clusterPoint_mem_optimalSet_of_sourceSublinearRate",
+      "kind": "lemma",
+      "line": 204,
+      "original_header": "private lemma clusterPoint_mem_optimalSet_of_sourceSublinearRate\n    {Lf : NNReal}\n    [hprob : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf]\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal} {\u03b1 : \u211d} {xStar0 xBar : E}\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hprob.SourceSublinearRateStepsizeRule x L htraj \u03b1)\n    (hxStar0 : xStar0 \u2208 XStar)\n    (hxBar : MapClusterPt xBar Filter.atTop x) :\n    xBar \u2208 XStar",
+      "natural_language_context": "Helper for Theorem 10.24: every sequential cluster point is optimal once Theorem 10.21's\nsource-facing sublinear-rate owner is available.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    },
+    {
+      "item_key": "C-878f47144f8573b91f0eb212",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_24.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.proximal_gradient_tendsto_optimal_point",
+      "kind": "theorem",
+      "line": 352,
+      "original_header": "theorem proximal_gradient_tendsto_optimal_point\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SourceConvergenceStepsizeRule x L htraj) :\n    \u2203 xStar \u2208 XStar, Filter.Tendsto x Filter.atTop (nhds xStar)",
+      "natural_language_context": "Theorem 10.24: under Assumption 10.1, if `f` is convex and `x^k` is generated by the proximal\ngradient method with either the exact `L_f` rule or backtracking procedure B2, then\nthe sequence converges to an optimal solution `xStar \u2208 XStar = X^*`.",
+      "source_sha256": "31d6e2d1a3dee56d5edeac5f02172a140b9aabc0c2a65aaa29b194aedfca98c7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_23"
+      ]
+    }
+  ]
+}

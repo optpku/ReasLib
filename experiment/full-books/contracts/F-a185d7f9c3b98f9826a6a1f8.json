@@ -1,0 +1,174 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+  "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+  "units": [
+    {
+      "item_key": "C-5a1ad9c85d893d28e619ed37",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_proximal_gradient_primal_y_step",
+      "kind": "def",
+      "line": 37,
+      "original_header": "def dual_block_proximal_gradient_primal_y_step\n    (g : \u03b9 \u2192 E \u2192 EReal) (\u03c3 : PosReal) (x : E) (y : \u03b9 \u2192 E) (i : \u03b9) :\n    Set (\u03b9 \u2192 E)",
+      "natural_language_context": "The admissible block-vector updates in step (c) of the dual block proximal-gradient method:\nonly the selected block `i` is replaced, and its new value is obtained from the Chapter 12 primal\nproximal `y`-step specialized to the identity map and the reciprocal stepsize `\u03c3\u207b\u00b9`.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a22ff51b4b0fb2c9744390d7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "mem_dual_block_proximal_gradient_primal_y_step_iff",
+      "kind": "theorem",
+      "line": 49,
+      "original_header": "theorem mem_dual_block_proximal_gradient_primal_y_step_iff\n    {g : \u03b9 \u2192 E \u2192 EReal} {\u03c3 : PosReal} {x : E} {y yNext : \u03b9 \u2192 E} {i : \u03b9} :\n    yNext \u2208 dual_block_proximal_gradient_primal_y_step g \u03c3 x y i \u2194\n      \u2203 yiNext \u2208 dual_proximal_gradient_primal_y_step (g i) LinearMap.id x (y i) \u03c3\u207b\u00b9,\n        block_coordinate_update y i (yiNext - y i) = yNext",
+      "natural_language_context": "Membership in `dual_block_proximal_gradient_primal_y_step g \u03c3 x y i` is equivalent to choosing\nan updated active block `y_i^+` from the canonical one-block primal owner and replacing only the\nselected coordinate `i`.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6bff0b9e0b6defd884de996f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_block_proximal_gradient_primal_trajectory",
+      "kind": "class",
+      "line": 70,
+      "original_header": "class is_dual_block_proximal_gradient_primal_trajectory\n    (f : E \u2192 EReal) (g : \u03b9 \u2192 E \u2192 EReal) (\u03c3 : PosReal) (block : \u2115 \u2192 \u03b9)\n    (y0 : \u03b9 \u2192 E) (x : \u2115 \u2192 E) (y : \u2115 \u2192 \u03b9 \u2192 E) : Prop where\n  /-- The trajectory starts from the prescribed initialization `y\u2070 = y0`. -/\n  zero : y 0 = y0\n  /-- At each iteration, the primal point lies in the aggregated argmax set and the next block\n  vector is obtained by the selected one-block proximal update. -/\n  step :\n    \u2200 k : \u2115,\n      x k \u2208 dual_proximal_gradient_primal_x_argmax f LinearMap.id (\u2211 j, y k j) \u2227\n        y (k + 1) \u2208 dual_block_proximal_gradient_primal_y_step g \u03c3 (x k) (y k) (block k)\n\n/-- Coercion from an Algorithm 12.15 primal trajectory to its primitive per-iteration update\nclause. -/",
+      "natural_language_context": "Algorithm 12.15: given an initialization `y\u2070 = y0` in the finite block family `\u03b9 \u2192 E` and a\nblock-selection rule `block : \u2115 \u2192 \u03b9`, a pair of sequences `(x^k, y^k)` follows the dual block\nproximal-gradient method in primal representation when every iteration `k` satisfies\n`x^k \u2208 argmax_x {\u27eax, \u2211 j, y_j^k\u27eb - f(x)}` and the next block vector `y^(k+1)` is obtained by\nupdating only the selected coordinate `block k` through the proximal rule\n`y_i^k - \u03c3 x^k + \u03c3 prox_{g_i / \u03c3}(x^k - y_i^k / \u03c3)`.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0a44b3f8920c5e6befcff744",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_block_proximal_gradient_primal_trajectory.instCoeFun",
+      "kind": "instance",
+      "line": 84,
+      "original_header": "instance is_dual_block_proximal_gradient_primal_trajectory.instCoeFun\n    (f : E \u2192 EReal) (g : \u03b9 \u2192 E \u2192 EReal) (\u03c3 : PosReal) (block : \u2115 \u2192 \u03b9)\n    (y0 : \u03b9 \u2192 E) (x : \u2115 \u2192 E) (y : \u2115 \u2192 \u03b9 \u2192 E) :\n    CoeFun\n      (is_dual_block_proximal_gradient_primal_trajectory f g \u03c3 block y0 x y)\n      (fun _ \u21a6\n        \u2200 k : \u2115,\n          x k \u2208 dual_proximal_gradient_primal_x_argmax f LinearMap.id (\u2211 j, y k j) \u2227\n            y (k + 1) \u2208 dual_block_proximal_gradient_primal_y_step g \u03c3 (x k) (y k) (block k))\n    where\n  coe h",
+      "natural_language_context": "Coercion from an Algorithm 12.15 primal trajectory to its primitive per-iteration update\nclause.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5995f3cb2f93938bf0e9ca4c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_block_proximal_gradient_primal_trajectory_zero",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "theorem is_dual_block_proximal_gradient_primal_trajectory_zero\n    {f : E \u2192 EReal} {g : \u03b9 \u2192 E \u2192 EReal} {\u03c3 : PosReal} {block : \u2115 \u2192 \u03b9}\n    {y0 : \u03b9 \u2192 E} {x : \u2115 \u2192 E} {y : \u2115 \u2192 \u03b9 \u2192 E}\n    (h : is_dual_block_proximal_gradient_primal_trajectory f g \u03c3 block y0 x y) :\n    y 0 = y0",
+      "natural_language_context": "A dual block proximal-gradient primal trajectory starts from the prescribed initialization\n`y\u2070 = y0`.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-5f1f2d7ceb413af255fb16d5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "is_dual_block_proximal_gradient_primal_trajectory_step",
+      "kind": "theorem",
+      "line": 112,
+      "original_header": "theorem is_dual_block_proximal_gradient_primal_trajectory_step\n    {f : E \u2192 EReal} {g : \u03b9 \u2192 E \u2192 EReal} {\u03c3 : PosReal} {block : \u2115 \u2192 \u03b9}\n    {y0 : \u03b9 \u2192 E} {x : \u2115 \u2192 E} {y : \u2115 \u2192 \u03b9 \u2192 E}\n    (h : is_dual_block_proximal_gradient_primal_trajectory f g \u03c3 block y0 x y) (k : \u2115) :\n    x k \u2208 dual_proximal_gradient_primal_x_argmax f LinearMap.id (\u2211 j, y k j) \u2227\n      y (k + 1) \u2208 dual_block_proximal_gradient_primal_y_step g \u03c3 (x k) (y k) (block k)",
+      "natural_language_context": "At every iteration `k`, a dual block proximal-gradient primal trajectory chooses `x^k` from\nthe aggregated argmax set and updates only the selected block `block k` through the corresponding\none-block proximal step.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-dc5adf6945d1e6d7f88701ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_proximal_gradient_cyclic_block_index",
+      "kind": "def",
+      "line": 128,
+      "original_header": "def dual_block_proximal_gradient_cyclic_block_index (p : \u2115) [NeZero p] (k : \u2115) : Fin p",
+      "natural_language_context": "The cyclic block-selection rule corresponding to the textbook choice\n`i_k = (k mod p) + 1`, written in zero-based `Fin p` indexing.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-758c675aa91621b88c66840a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Algorithm_12_15.lean",
+      "chapter": "Chap12",
+      "source_name": "dual_block_proximal_gradient_cyclic_block_index_val",
+      "kind": "theorem",
+      "line": 134,
+      "original_header": "theorem dual_block_proximal_gradient_cyclic_block_index_val\n    (p : \u2115) [NeZero p] (k : \u2115) :\n    (dual_block_proximal_gradient_cyclic_block_index p k : \u2115) = k % p",
+      "natural_language_context": "The cyclic block-selection rule evaluates to the remainder class of `k` modulo `p`.",
+      "source_sha256": "df44a221282c06c28ed0494c6e2e38673a64c2ff0321658a23615b6e1444fc1a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

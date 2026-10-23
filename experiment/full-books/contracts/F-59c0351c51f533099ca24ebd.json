@@ -1,0 +1,237 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+  "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+  "units": [
+    {
+      "item_key": "C-b78f4dca4700776a15f2198d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "adlpmm_linearization_bound",
+      "kind": "def",
+      "line": 34,
+      "original_header": "def adlpmm_linearization_bound\n    (\u03c1 : PosReal) (L : X \u2192\u2097[\u211d] Y) : \u211d",
+      "natural_language_context": "The canonical operator-norm rendering of the AD-LPMM linearization lower bound\n`\u03c1 \u03bb_max(L\u1d40 L)` is `\u03c1 \u2016L\u2016\u00b2`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9b93ceb5abb4e0af97c73acc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "adlpmm_linearization_bound_neg_id_le",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem adlpmm_linearization_bound_neg_id_le\n    (\u03c1 : PosReal) :\n    adlpmm_linearization_bound \u03c1 (-LinearMap.id : Y \u2192\u2097[\u211d] Y) \u2264 (\u03c1 : \u211d)",
+      "natural_language_context": "For the linear-composite specialization `L = -I`, the canonical AD-LPMM linearization bound\nalways satisfies the textbook lower estimate `\u03c1 \u2016-I\u2016\u00b2 \u2264 \u03c1`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c8c87f544634ff8a4c41c017",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "adlpmm_linearization_bound_neg_id",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "@[simp] theorem adlpmm_linearization_bound_neg_id\n    [NontrivialTopology Y]\n    (\u03c1 : PosReal) :\n    adlpmm_linearization_bound \u03c1 (-LinearMap.id : Y \u2192\u2097[\u211d] Y) = \u03c1",
+      "natural_language_context": "For the linear-composite specialization `L = -I`, the canonical AD-LPMM linearization bound\nreduces to `\u03c1` as soon as the ambient space is nontrivial.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9a8b3fb642c0cc3f84c062e3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "ADLPMMLinearizationParameter",
+      "kind": "abbrev",
+      "line": 88,
+      "original_header": "abbrev ADLPMMLinearizationParameter\n    (\u03c1 : PosReal) (L : X \u2192\u2097[\u211d] Y)",
+      "natural_language_context": "An admissible AD-LPMM linearization parameter for a map `L` is a positive real `\u03c4`\nsatisfying the operator-norm lower bound `\u03c1 \u2016L\u2016\u00b2 \u2264 \u03c4`, equivalently\n`\u03c1 \u03bb_max(L\u1d40 L) \u2264 \u03c4`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3affcd85a301c958a1430c08",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "ADLPMMLinearizationParameter.lower_bound",
+      "kind": "theorem",
+      "line": 100,
+      "original_header": "theorem lower_bound\n    {\u03c1 : PosReal} {L : X \u2192\u2097[\u211d] Y}\n    (\u03c4 : ADLPMMLinearizationParameter \u03c1 L) :\n    adlpmm_linearization_bound \u03c1 L \u2264 (\u03c4 : \u211d)",
+      "natural_language_context": "Every admissible AD-LPMM linearization parameter satisfies the stored lower bound\n`\u03c1 \u2016L\u2016\u00b2 \u2264 \u03c4`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-074bffdd48e27f46736b0882",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "adlpmm_x_step",
+      "kind": "def",
+      "line": 122,
+      "original_header": "def adlpmm_x_step\n    (h\u2081 : X \u2192 EReal)\n    (\u03c1 \u03b1 : PosReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (xk : X) (zk : Z) (yk : Y) : Set X",
+      "natural_language_context": "The admissible next `x`-iterates in AD-LPMM are the proximal points of `(1 / \u03b1) h\u2081` at the\nlinearized augmented-Lagrangian point\n`x^k - (\u03c1 / \u03b1) A\u1d40 (A x^k + B z^k - c + (1 / \u03c1) y^k)`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-19c6e9297c62152556af8489",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_adlpmm_x_step_iff",
+      "kind": "theorem",
+      "line": 136,
+      "original_header": "@[simp] theorem mem_adlpmm_x_step_iff\n    {h\u2081 : X \u2192 EReal}\n    {\u03c1 \u03b1 : PosReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y}\n    {c : Y} {xk xNext : X} {zk : Z} {yk : Y} :\n    xNext \u2208 adlpmm_x_step h\u2081 \u03c1 \u03b1 A B c xk zk yk \u2194\n      xNext \u2208 prox[((((1 / \u03b1 : PosReal) : EReal) \u2022 h\u2081))]\n        (xk - ((\u03c1 / \u03b1 : PosReal) : \u211d) \u2022\n          A.adjoint (A xk + B zk - c + (1 / (\u03c1 : \u211d)) \u2022 yk))",
+      "natural_language_context": "A point belongs to `adlpmm_x_step` exactly when it satisfies the textbook proximal update from\nAlgorithm 15.5(a).",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b960ae80ba94a1e004f229a1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "adlpmm_z_step",
+      "kind": "def",
+      "line": 159,
+      "original_header": "def adlpmm_z_step\n    (h\u2082 : Z \u2192 EReal)\n    (\u03c1 \u03b2 : PosReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y)\n    (c : Y) (xNext : X) (zk : Z) (yk : Y) : Set Z",
+      "natural_language_context": "The admissible next `z`-iterates in AD-LPMM are the proximal points of `(1 / \u03b2) h\u2082` at the\nlinearized augmented-Lagrangian point\n`z^k - (\u03c1 / \u03b2) B\u1d40 (A x^(k+1) + B z^k - c + (1 / \u03c1) y^k)`.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8086c746204f782ca402be34",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "mem_adlpmm_z_step_iff",
+      "kind": "theorem",
+      "line": 173,
+      "original_header": "@[simp] theorem mem_adlpmm_z_step_iff\n    {h\u2082 : Z \u2192 EReal}\n    {\u03c1 \u03b2 : PosReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y}\n    {c : Y} {xNext : X} {zk zNext : Z} {yk : Y} :\n    zNext \u2208 adlpmm_z_step h\u2082 \u03c1 \u03b2 A B c xNext zk yk \u2194\n      zNext \u2208 prox[((((1 / \u03b2 : PosReal) : EReal) \u2022 h\u2082))]\n        (zk - ((\u03c1 / \u03b2 : PosReal) : \u211d) \u2022\n          B.adjoint (A xNext + B zk - c + (1 / (\u03c1 : \u211d)) \u2022 yk))",
+      "natural_language_context": "A point belongs to `adlpmm_z_step` exactly when it satisfies the textbook proximal update from\nAlgorithm 15.5(b).",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-890fb0c75ec7840fa162e9c0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADLPMMTrajectory",
+      "kind": "class",
+      "line": 199,
+      "original_header": "class IsADLPMMTrajectory\n    (\u03c1 : PosReal)\n    (A : X \u2192\u2097[\u211d] Y) (B : Z \u2192\u2097[\u211d] Y) (c : Y)\n    (\u03b1 : ADLPMMLinearizationParameter \u03c1 A)\n    (\u03b2 : ADLPMMLinearizationParameter \u03c1 B)\n    (h\u2081 : X \u2192 EReal) (h\u2082 : Z \u2192 EReal)\n    (x : \u2115 \u2192 X) (z : \u2115 \u2192 Z) (y : \u2115 \u2192 Y)\n    (x0 : X) (z0 : Z) (y0 : Y) : Prop where\n  x_zero : x 0 = x0\n  z_zero : z 0 = z0\n  y_zero : y 0 = y0\n  x_step (k : \u2115) :\n    x (k + 1) \u2208 adlpmm_x_step h\u2081 \u03c1 \u03b1 A B c (x k) (z k) (y k)\n  z_step (k : \u2115) :\n    z (k + 1) \u2208 adlpmm_z_step h\u2082 \u03c1 \u03b2 A B c (x (k + 1)) (z k) (y k)\n  y_step (k : \u2115) :\n    y (k + 1) = admm_multiplier_update \u03c1 A B c (y k) (x (k + 1)) (z (k + 1))\n\n/-- An Algorithm 15.5 AD-LPMM trajectory predicate is a proposition, hence subsingleton. -/",
+      "natural_language_context": "Algorithm 15.5: given initial points `x^0 = x0`, `z^0 = z0`, `y^0 = y0`, a positive penalty\nparameter `\u03c1`, and admissible linearization parameters `\u03b1` and `\u03b2` satisfying the operator-norm\nforms of `\u03c1 \u03bb_max(A\u1d40 A) \u2264 \u03b1` and `\u03c1 \u03bb_max(B\u1d40 B) \u2264 \u03b2`, the sequences `x`, `z`, and `y` form an\nAD-LPMM trajectory when, for every iteration `k`, `x^(k+1)` satisfies the proximal update in\n(a), `z^(k+1)` satisfies the proximal update in (b), and `y^(k+1)` satisfies the affine update in\n(c).",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b3d4a1ace3cc6f4bfdcceada",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_5.lean",
+      "chapter": "Chap15",
+      "source_name": "instSubsingletonIsADLPMMTrajectory",
+      "kind": "instance",
+      "line": 218,
+      "original_header": "instance instSubsingletonIsADLPMMTrajectory\n    {\u03c1 : PosReal}\n    {A : X \u2192\u2097[\u211d] Y} {B : Z \u2192\u2097[\u211d] Y} {c : Y}\n    {\u03b1 : ADLPMMLinearizationParameter \u03c1 A}\n    {\u03b2 : ADLPMMLinearizationParameter \u03c1 B}\n    {h\u2081 : X \u2192 EReal} {h\u2082 : Z \u2192 EReal}\n    {x : \u2115 \u2192 X} {z : \u2115 \u2192 Z} {y : \u2115 \u2192 Y}\n    {x0 : X} {z0 : Z} {y0 : Y} :\n    Subsingleton (IsADLPMMTrajectory \u03c1 A B c \u03b1 \u03b2 h\u2081 h\u2082 x z y x0 z0 y0)",
+      "natural_language_context": "An Algorithm 15.5 AD-LPMM trajectory predicate is a proposition, hence subsingleton.",
+      "source_sha256": "884957c04f74af803874235b677acbade380fca1fae70753778b46771c120615",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_2",
+        "Mathlib"
+      ]
+    }
+  ]
+}

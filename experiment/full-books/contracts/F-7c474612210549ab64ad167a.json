@@ -1,0 +1,510 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+  "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+  "units": [
+    {
+      "item_key": "C-14899fdada5b1a7a2c7e5070",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing",
+      "kind": "def",
+      "line": 24,
+      "original_header": "def absolute_value_log_sum_exp_smoothing (\u03bc : PosReal) : \u211d \u2192 \u211d",
+      "natural_language_context": "The two-term shifted log-sum-exp smoothing\n`x \u21a6 \u03bc log (e^{x / \u03bc} + e^{-x / \u03bc}) - \u03bc log 2` of the absolute value.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7c6c166eb11b3b1452ac5173",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_apply",
+      "kind": "theorem",
+      "line": 29,
+      "original_header": "@[simp] theorem absolute_value_log_sum_exp_smoothing_apply (\u03bc : PosReal) (x : \u211d) :\n    absolute_value_log_sum_exp_smoothing \u03bc x =\n      (\u03bc : \u211d) * Real.log (Real.exp (x / (\u03bc : \u211d)) + Real.exp (-x / (\u03bc : \u211d))) -\n        (\u03bc : \u211d) * Real.log 2",
+      "natural_language_context": "Evaluating `absolute_value_log_sum_exp_smoothing \u03bc` at `x` gives the shifted two-term\nlog-sum-exp formula from Example 10.50.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-799a2b7d03e50bc5634d5c31",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "coordinatewiseMax_pair_eq_abs",
+      "kind": "lemma",
+      "line": 37,
+      "original_header": "lemma coordinatewiseMax_pair_eq_abs (x : \u211d) :\n    coordinatewiseMax (toLp 2 ![x, -x] : E\u2082) = abs x",
+      "natural_language_context": "Helper for Example 10.50: the coordinatewise maximum of the pair `(x, -x)` is `|x|`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8981deee9ee96207995e3e05",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_eq_mul_log_cosh",
+      "kind": "lemma",
+      "line": 46,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_eq_mul_log_cosh\n    (\u03bc : PosReal) (x : \u211d) :\n    absolute_value_log_sum_exp_smoothing \u03bc x =\n      (\u03bc : \u211d) * Real.log (Real.cosh (x / (\u03bc : \u211d)))",
+      "natural_language_context": "Helper for Example 10.50: the scalar smoothing rewrites as `\u03bc log(cosh (x / \u03bc))`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe2969270f5cbd6b585f1bac",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_hasDerivAt",
+      "kind": "lemma",
+      "line": 61,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_hasDerivAt\n    (\u03bc : PosReal) (x : \u211d) :\n    HasDerivAt\n      (absolute_value_log_sum_exp_smoothing \u03bc)\n      (Real.tanh (x / (\u03bc : \u211d)))\n      x",
+      "natural_language_context": "Helper for Example 10.50: the derivative of the scalar smoothing is `tanh (x / \u03bc)`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-be5f63720d50ab33337fae16",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_deriv_eq",
+      "kind": "lemma",
+      "line": 99,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_deriv_eq\n    (\u03bc : PosReal) (x : \u211d) :\n    deriv (absolute_value_log_sum_exp_smoothing \u03bc) x =\n      Real.tanh (x / (\u03bc : \u211d))",
+      "natural_language_context": "Helper for Example 10.50: the derivative formula is the pointwise derivative of the smoothing.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a4ceb25dade499e40a416631",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_deriv_hasDerivAt",
+      "kind": "lemma",
+      "line": 107,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_deriv_hasDerivAt\n    (\u03bc : PosReal) (x : \u211d) :\n    HasDerivAt\n      (deriv (absolute_value_log_sum_exp_smoothing \u03bc))\n      ((\u03bc : \u211d)\u207b\u00b9 / Real.cosh (x / (\u03bc : \u211d)) ^ (2 : \u2115))\n      x",
+      "natural_language_context": "Helper for Example 10.50: the derivative field itself has derivative `\u03bc\u207b\u00b9 / cosh(x / \u03bc)^2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-076bea2baf29363d78a7ff3e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_second_deriv_eq",
+      "kind": "lemma",
+      "line": 151,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_second_deriv_eq\n    (\u03bc : PosReal) (x : \u211d) :\n    deriv (deriv (absolute_value_log_sum_exp_smoothing \u03bc)) x =\n      (\u03bc : \u211d)\u207b\u00b9 / Real.cosh (x / (\u03bc : \u211d)) ^ (2 : \u2115)",
+      "natural_language_context": "Helper for Example 10.50: the second derivative is `\u03bc\u207b\u00b9 / cosh(x / \u03bc)^2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-f0ad01e103177a103051462c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "lipschitzWith_deriv_of_is_l_smooth_on_real",
+      "kind": "lemma",
+      "line": 160,
+      "original_header": "lemma lipschitzWith_deriv_of_is_l_smooth_on_real\n    {f : \u211d \u2192 \u211d} {L : NNReal}\n    (hs : is_l_smooth_on f Set.univ L) :\n    LipschitzWith L (deriv f)",
+      "natural_language_context": "Helper for Example 10.50: on the real line, an `L`-smooth function has an `L`-Lipschitz\nordinary derivative.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-954772d643637386e344982b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "is_l_smooth_on_of_lipschitzWith_deriv_real",
+      "kind": "lemma",
+      "line": 182,
+      "original_header": "lemma is_l_smooth_on_of_lipschitzWith_deriv_real\n    {f : \u211d \u2192 \u211d} {L : NNReal}\n    (hdiff : Differentiable \u211d f)\n    (hlip : LipschitzWith L (deriv f)) :\n    is_l_smooth_on f Set.univ L",
+      "natural_language_context": "Helper for Example 10.50: if the derivative is `L`-Lipschitz on `\u211d`, then the original\nfunction is `L`-smooth in the Chapter 5 sense.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-198e1ac699a5ef3663381b26",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_linear_map_add",
+      "kind": "lemma",
+      "line": 207,
+      "original_header": "lemma pair_linear_map_linear_map_add (x y : \u211d) :\n    (toLp 2 ![x + y, -(x + y)] : E\u2082) =\n      (toLp 2 ![x, -x] : E\u2082) + (toLp 2 ![y, -y] : E\u2082)",
+      "natural_language_context": "Helper for Example 10.50: the affine pair map `x \u21a6 (x, -x)` as a linear map into `\u211d\u00b2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-7062739b56f83076217bbf19",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_linear_map_smul",
+      "kind": "lemma",
+      "line": 215,
+      "original_header": "lemma pair_linear_map_linear_map_smul (c x : \u211d) :\n    (toLp 2 ![c * x, -(c * x)] : E\u2082) = c \u2022 (toLp 2 ![x, -x] : E\u2082)",
+      "natural_language_context": "Helper for Example 10.50: the pair map is homogeneous.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90800253ad9eac8d591be713",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_norm_sq",
+      "kind": "lemma",
+      "line": 222,
+      "original_header": "lemma pair_linear_map_norm_sq (x : \u211d) :\n    \u2016(toLp 2 ![x, -x] : E\u2082)\u2016 ^ (2 : \u2115) = 2 * x ^ (2 : \u2115)",
+      "natural_language_context": "Helper for Example 10.50: the squared norm of the pair map is `2 x\u00b2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-0b0e4c4b15f6dc67b52fdbfc",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_bound",
+      "kind": "lemma",
+      "line": 230,
+      "original_header": "lemma pair_linear_map_bound (x : \u211d) :\n    \u2016(toLp 2 ![x, -x] : E\u2082)\u2016 \u2264 Real.sqrt 2 * \u2016x\u2016",
+      "natural_language_context": "Helper for Example 10.50: the pair map is bounded by `\u221a2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-504dd7a9ea3682449668df69",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_linear",
+      "kind": "def",
+      "line": 249,
+      "original_header": "def pair_linear_map_linear : \u211d \u2192\u2097[\u211d] E\u2082 where\n  toFun",
+      "natural_language_context": "Helper for Example 10.50: the linear part of the affine pair map.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d214a44978d7f9a9eb072f8e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map",
+      "kind": "def",
+      "line": 255,
+      "original_header": "def pair_linear_map : \u211d \u2192L[\u211d] E\u2082",
+      "natural_language_context": "Helper for Example 10.50: the continuous linear pair map `x \u21a6 (x, -x)`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-acfc5cfa915847d73ff5638f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_map_apply",
+      "kind": "theorem",
+      "line": 259,
+      "original_header": "@[simp] theorem pair_linear_map_apply (x : \u211d) :\n    pair_linear_map x = (toLp 2 ![x, -x] : E\u2082)",
+      "natural_language_context": "Helper for Example 10.50: evaluating the continuous pair map recovers `(x, -x)`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9a1a26981959691da0a74f6f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "pair_linear_opNorm_sq",
+      "kind": "lemma",
+      "line": 264,
+      "original_header": "lemma pair_linear_opNorm_sq :\n    \u2016pair_linear_map\u2016\u208a ^ (2 : \u2115) = 2",
+      "natural_language_context": "Helper for Example 10.50: the pair map has operator norm squared equal to `2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-cfd4e19c30203b32a5698360",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_has_loose_nonneg_bound",
+      "kind": "lemma",
+      "line": 291,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_has_loose_nonneg_bound\n    (\u03bc : PosReal) :\n    IsSmoothApproximationNonneg\n      (abs : \u211d \u2192 \u211d)\n      (absolute_value_log_sum_exp_smoothing \u03bc)\n      2\n      (log_cardinality_nonneg (show 0 < 2 by decide))\n      \u03bc",
+      "natural_language_context": "Helper for Example 10.50: Theorem 10.46 applied to the pair map yields the looser nonnegative\npair `(2, log 2)`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8f8019fc9713235d9269f224",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_has_exact_nonneg_bound",
+      "kind": "lemma",
+      "line": 323,
+      "original_header": "lemma absolute_value_log_sum_exp_smoothing_has_exact_nonneg_bound\n    (\u03bc : PosReal) :\n    IsSmoothApproximationNonneg\n      (abs : \u211d \u2192 \u211d)\n      (absolute_value_log_sum_exp_smoothing \u03bc)\n      1\n      (log_cardinality_nonneg (show 0 < 2 by decide))\n      \u03bc",
+      "natural_language_context": "Helper for Example 10.50: the direct one-dimensional second-derivative computation improves\nthe loose affine-precomposition bound to the exact nonnegative pair `(1, log 2)`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fe950fb110e479575a82cc2f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_beta_lower_at_scale",
+      "kind": "lemma",
+      "line": 378,
+      "original_header": "lemma absolute_value_log_sum_exp_beta_lower_at_scale\n    {\u03bc \u03b1 \u03b2 : PosReal}\n    (happrox :\n      IsSmoothApproximation\n        (abs : \u211d \u2192 \u211d)\n        (absolute_value_log_sum_exp_smoothing \u03bc)\n        \u03b1\n        \u03b2\n        \u03bc)\n    {t : \u211d} (ht : 0 \u2264 t) :\n    Real.log 2 - Real.log (1 + Real.exp (-2 * t)) \u2264 (\u03b2 : \u211d)",
+      "natural_language_context": "Helper for Example 10.50: every admissible error parameter dominates the exact scaled gap at\nthe nonnegative point `x = \u03bc t`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-89daf067167673408a3373c8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_is_smooth_approximation",
+      "kind": "theorem",
+      "line": 432,
+      "original_header": "theorem absolute_value_log_sum_exp_smoothing_is_smooth_approximation\n    (\u03bc : PosReal) :\n    IsSmoothApproximation\n      (abs : \u211d \u2192 \u211d)\n      (absolute_value_log_sum_exp_smoothing \u03bc)\n      1\n      (log_cardinality_posreal (show 1 < 2 by decide))\n      \u03bc",
+      "natural_language_context": "Example 10.50 (1): the shifted two-term log-sum-exp smoothing of `|x|` is a\n`1 / \u03bc`-smooth approximation with parameters `(1, log 2)`, encoded by the canonical chapter\nowner `log_cardinality_posreal` at `n = 2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c73d6693c3cf23705bb936e3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_parameter_lower_bounds",
+      "kind": "theorem",
+      "line": 449,
+      "original_header": "theorem absolute_value_log_sum_exp_smoothing_parameter_lower_bounds\n    (\u03bc \u03b1 \u03b2 : PosReal)\n    (happrox :\n      IsSmoothApproximation\n        (abs : \u211d \u2192 \u211d)\n        (absolute_value_log_sum_exp_smoothing \u03bc)\n        \u03b1\n        \u03b2\n        \u03bc) :\n    (1 : \u211d) \u2264 (\u03b1 : \u211d) \u2227 Real.log 2 \u2264 (\u03b2 : \u211d)",
+      "natural_language_context": "Example 10.50 (2): any positive parameter pair yielding this same chapter-level smooth\napproximation must satisfy `\u03b1 \u2265 1` and `\u03b2 \u2265 log 2`.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d4c98464e6a41d6276a9c33b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Example_10_50.lean",
+      "chapter": "Chap10",
+      "source_name": "absolute_value_log_sum_exp_smoothing_has_loose_two_log_two_bound",
+      "kind": "theorem",
+      "line": 521,
+      "original_header": "theorem absolute_value_log_sum_exp_smoothing_has_loose_two_log_two_bound\n    (\u03bc : PosReal) :\n    IsSmoothApproximationNonneg\n      (abs : \u211d \u2192 \u211d)\n      (absolute_value_log_sum_exp_smoothing \u03bc)\n      2\n      (log_cardinality_nonneg (show 0 < 2 by decide))\n      \u03bc",
+      "natural_language_context": "The affine-precomposition bound from Theorem 10.46(b) yields the looser nonnegative parameter\npair `(2, log 2)`, encoded by `log_cardinality_nonneg` at `n = 2`, for the same smoothing family.",
+      "source_sha256": "b5e22c0e8341d215eefe9e7310a5227a558da46a890e23cf1295e8f08790387e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Example_10_45",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_46",
+        "Mathlib"
+      ]
+    }
+  ]
+}

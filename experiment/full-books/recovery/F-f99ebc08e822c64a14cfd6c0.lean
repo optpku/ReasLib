@@ -1,10 +1,20 @@
 import Lean
 import Mathlib
 import Analysis2_Tao_2022.Chap01.section02
+import ReasLib.Analysis.MetricSpace.Boundary
+import ReasLib.Topology.Order.Interval
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_f99ebc08e822c64a14cfd6c0
+
+open Lean Elab Term in
+elab "recoveryPrivate% " key:str : term => do
+  let env ← getEnv
+  let requested := key.getString
+  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
+    | throwError "Private proof was not found"
+  Lean.Meta.mkConstWithFreshMVarLevels name
 
 
 
@@ -24,7 +34,7 @@ abbrev recovered_0 (X : Type*) [MetricSpace X] (x0 : X) (r : Real) : Set X :=
                                                                                    
                          
 
-example : @recovered_0 = (by first | exact @_root_.taoOpenBall | (apply _root_.taoOpenBall <;> assumption) | (intros; apply _root_.taoOpenBall <;> assumption)) := rfl
+example : @recovered_0 = (by first | exact @_root_.Metric.ball | (apply _root_.Metric.ball <;> assumption) | (intros; apply _root_.Metric.ball <;> assumption)) := rfl
 #print axioms recovered_0
 abbrev taoOpenBall (X : Type*) [MetricSpace X] (x0 : X) (r : Real) : Set X :=
   Metric.ball x0 r
@@ -128,10 +138,10 @@ alias «isBoundaryPoint_iff_mem_closure_inter_closure_compl» := recovered_7
 lemma recovered_8 {X : Type*} [MetricSpace X] (E : Set X) (x : X) :
     IsBoundaryPoint E x ↔ x ∈ frontier E := by
   first
-  | exact _root_.isBoundaryPoint_iff_mem_frontier
-  | exact _root_.isBoundaryPoint_iff_mem_frontier (X := X) (E := E) (x := x)
-  | solve | apply _root_.isBoundaryPoint_iff_mem_frontier <;> assumption
-  | solve | symm; apply _root_.isBoundaryPoint_iff_mem_frontier <;> assumption
+  | exact _root_.Metric.mem_frontier_iff_ball_intersects
+  | exact _root_.Metric.mem_frontier_iff_ball_intersects (X := X) (E := E) (x := x)
+  | solve | apply _root_.Metric.mem_frontier_iff_ball_intersects <;> assumption
+  | solve | symm; apply _root_.Metric.mem_frontier_iff_ball_intersects <;> assumption
 
 #print axioms recovered_8
 alias «isBoundaryPoint_iff_mem_frontier» := recovered_8
@@ -268,9 +278,9 @@ alias «helperForProposition_1_12_one_lt_two» := recovered_20
 lemma recovered_21 :
     interior (Set.Ico (1 : ℝ) 2) = Set.Ioo (1 : ℝ) 2 := by
   first
-  | exact _root_.helperForProposition_1_12_interior_Ico
-  | solve | apply _root_.helperForProposition_1_12_interior_Ico <;> assumption
-  | solve | symm; apply _root_.helperForProposition_1_12_interior_Ico <;> assumption
+  | exact _root_.interior_Ico
+  | solve | apply _root_.interior_Ico <;> assumption
+  | solve | symm; apply _root_.interior_Ico <;> assumption
 
 #print axioms recovered_21
 alias «helperForProposition_1_12_interior_Ico» := recovered_21
@@ -638,10 +648,10 @@ lemma recovered_42
     closureSet E = interiorSet E ∪ boundarySet E ∧
     closureSet E = (exteriorSet E)ᶜ := by
   first
-  | exact _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'
-  | exact _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet' (X := X) (E := E)
-  | solve | apply _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet' <;> assumption
-  | solve | symm; apply _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet' <;> assumption
+  | exact _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet
+  | exact _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet (X := X) (E := E)
+  | solve | apply _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet <;> assumption
+  | solve | symm; apply _root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet <;> assumption
 
 #print axioms recovered_42
 alias «closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'» := recovered_42
@@ -708,10 +718,10 @@ lemma recovered_48 {X : Type*} [MetricSpace X] :
     IsOpen (Set.univ : Set X) ∧ IsClosed (Set.univ : Set X) ∧
     IsOpen (∅ : Set X) ∧ IsClosed (∅ : Set X) := by
   first
-  | exact _root_.open_closed_univ_empty
-  | exact _root_.open_closed_univ_empty (X := X)
-  | solve | apply _root_.open_closed_univ_empty <;> assumption
-  | solve | symm; apply _root_.open_closed_univ_empty <;> assumption
+  | exact _root_.proposition_1_15
+  | exact _root_.proposition_1_15 (X := X)
+  | solve | apply _root_.proposition_1_15 <;> assumption
+  | solve | symm; apply _root_.proposition_1_15 <;> assumption
 
 #print axioms recovered_48
 alias «open_closed_univ_empty» := recovered_48
@@ -901,10 +911,10 @@ lemma recovered_55 {X : Type*} [MetricSpace X] :
         E ⊆ closure E ∧
         (∀ K, IsClosed K → E ⊆ K → closure E ⊆ K)) := by
   first
-  | exact _root_.proposition_1_17'
-  | exact _root_.proposition_1_17' (X := X)
-  | solve | apply _root_.proposition_1_17' <;> assumption
-  | solve | symm; apply _root_.proposition_1_17' <;> assumption
+  | exact _root_.proposition_1_17
+  | exact _root_.proposition_1_17 (X := X)
+  | solve | apply _root_.proposition_1_17 <;> assumption
+  | solve | symm; apply _root_.proposition_1_17 <;> assumption
 
 #print axioms recovered_55
 alias «proposition_1_17'» := recovered_55
@@ -953,9 +963,9 @@ alias «real_Ico_one_two_not_isClosed» := recovered_57
 lemma recovered_58 :
     ¬ IsOpen ((ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2) := by
   first
-  | exact _root_.ulift_Ico_one_two_not_isOpen
-  | solve | apply _root_.ulift_Ico_one_two_not_isOpen <;> assumption
-  | solve | symm; apply _root_.ulift_Ico_one_two_not_isOpen <;> assumption
+  | exact (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isOpen")
+  | solve | apply (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isOpen") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isOpen") <;> assumption
 
 #print axioms recovered_58
 alias «ulift_Ico_one_two_not_isOpen» := recovered_58
@@ -963,9 +973,9 @@ alias «ulift_Ico_one_two_not_isOpen» := recovered_58
 lemma recovered_59 :
     ¬ IsClosed ((ULift.down : ULift ℝ → ℝ) ⁻¹' Set.Ico (1 : ℝ) 2) := by
   first
-  | exact _root_.ulift_Ico_one_two_not_isClosed
-  | solve | apply _root_.ulift_Ico_one_two_not_isClosed <;> assumption
-  | solve | symm; apply _root_.ulift_Ico_one_two_not_isClosed <;> assumption
+  | exact (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isClosed")
+  | solve | apply (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isClosed") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isClosed") <;> assumption
 
 #print axioms recovered_59
 alias «ulift_Ico_one_two_not_isClosed» := recovered_59

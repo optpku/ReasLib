@@ -1,0 +1,146 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+  "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+  "units": [
+    {
+      "item_key": "C-78538f040447c5d138e9b8bb",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.blockCoordinateSliceDomainConvexOfConvexEffectiveDomain",
+      "kind": "theorem",
+      "line": 52,
+      "original_header": "theorem blockCoordinateSliceDomainConvexOfConvexEffectiveDomain\n    {x : (j : \u03b9) \u2192 Ei j} (i : \u03b9)\n    (hf_effective_domain_convex : Convex \u211d (effective_domain f)) :\n    Convex \u211d {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}",
+      "natural_language_context": "Helper for Lemma 11.3: convexity of `effective_domain f` makes the admissible one-block slice\ndomain convex.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-c94388d9e462931e91e1ba8a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.blockCoordinateSliceIsLSmoothOnOfBlockLipschitz",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem blockCoordinateSliceIsLSmoothOnOfBlockLipschitz\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (i : \u03b9) [CompleteSpace (Ei i)] (M : PosReal) {x : (j : \u03b9) \u2192 Ei j}\n    (h_block_gradient_lipschitz :\n      \u2200 (x : (i : \u03b9) \u2192 Ei i) (d : Ei i)\n        (_ : x \u2208 interior (effective_domain f))\n        (_ : block_coordinate_update x i d \u2208 interior (effective_domain f)),\n          \u2016block_gradient i x - block_gradient i (block_coordinate_update x i d)\u2016 \u2264\n            (M : \u211d) * \u2016d\u2016) :\n    is_l_smooth_on\n      (block_coordinate_slice f x i)\n      {d : Ei i | x + \ud835\udcb0[i] d \u2208 interior (effective_domain f)}\n      (PosReal.toNNReal M)",
+      "natural_language_context": "Helper for Lemma 11.3: the fixed-block Lipschitz hypothesis makes the frozen one-block slice\n`M`-smooth on its admissible update domain.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-a34a408ca4083353c17bf53f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.proxPointLinearTermLeToReal",
+      "kind": "theorem",
+      "line": 165,
+      "original_header": "theorem proxPointLinearTermLeToReal\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (i : \u03b9) [ProperSpace (Ei i)] (M : PosReal)\n    (x : effective_domain (separableSum g)) :\n    let x' : (j : \u03b9) \u2192 Ei j",
+      "natural_language_context": "Helper for Lemma 11.3: proximal optimality for the selected block controls the smooth linear\nterm by the block-penalty gap and the negative quadratic residual.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-fdda3b99150c8d29313e3513",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.separableSumEqCoeToRealSum",
+      "kind": "theorem",
+      "line": 264,
+      "original_header": "theorem separableSumEqCoeToRealSum\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    {x : (i : \u03b9) \u2192 Ei i} (hx : x \u2208 effective_domain (separableSum g)) :\n    separableSum g x = ((((\u2211 j, (g j (x j)).toReal : \u211d)) : \u211d) : EReal)",
+      "natural_language_context": "Helper for Lemma 11.3: at any finite point of the block-separable regularizer, the value is\nthe coerced real sum of its blockwise finite values.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-9c21e85ce38a68ce2b4eb25b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.fullObjectiveSufficientDecreaseOfActiveRealInequality",
+      "kind": "theorem",
+      "line": 301,
+      "original_header": "theorem fullObjectiveSufficientDecreaseOfActiveRealInequality\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    {i : \u03b9} {x : (j : \u03b9) \u2192 Ei j} {yi : Ei i} {c : \u211d}\n    (hxg : x \u2208 effective_domain (separableSum g))\n    (hyg : block_coordinate_update x i (yi - x i) \u2208 effective_domain (separableSum g))\n    (hx : x \u2208 interior (effective_domain f))\n    (hy : block_coordinate_update x i (yi - x i) \u2208 interior (effective_domain f))\n    (hreal :\n      c + (f (block_coordinate_update x i (yi - x i))).toReal + (g i yi).toReal \u2264\n        (f x).toReal + (g i (x i)).toReal) :\n    (((c : \u211d) : EReal)) + F (block_coordinate_update x i (yi - x i)) \u2264 F x",
+      "natural_language_context": "Helper for Lemma 11.3: a real inequality involving the active block and the smooth term at\nthe updated point upgrades to the corresponding `EReal` inequality for the full composite\nobjective.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-7c8f8b5a38b1298ca0c5de7a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "IsBlockProximalGradientProblem.block_partial_gradient_sufficient_decrease_of_block_lipschitz",
+      "kind": "theorem",
+      "line": 382,
+      "original_header": "theorem block_partial_gradient_sufficient_decrease_of_block_lipschitz\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (hf_effective_domain_convex : Convex \u211d (effective_domain f))\n    (i : \u03b9) [ProperSpace (Ei i)] (M : PosReal)\n    (h_block_gradient_lipschitz :\n      \u2200 (x : (i : \u03b9) \u2192 Ei i) (d : Ei i)\n        (_ : x \u2208 interior (effective_domain f))\n        (_ : block_coordinate_update x i d \u2208 interior (effective_domain f)),\n          \u2016block_gradient i x - block_gradient i (block_coordinate_update x i d)\u2016 \u2264\n            (M : \u211d) * \u2016d\u2016)\n    (x : effective_domain (separableSum g)) :\n    let x' : (j : \u03b9) \u2192 Ei j",
+      "natural_language_context": "Lemma 11.3: if the `i`-th block partial gradient is `M`-Lipschitz along block updates and\nthe block-separable effective domain lies in `interior (effective_domain f)`, then replacing the\n`i`-th block by its one-block proximal-gradient update decreases the composite objective by at\nleast `(1 / (2 M)) \u2016G_M^i(x)\u2016^2`.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    },
+    {
+      "item_key": "C-933eb800f029be95e2440e59",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_3.lean",
+      "chapter": "Chap11",
+      "source_name": "BlockProximalGradientAssumptions.block_partial_gradient_sufficient_decrease",
+      "kind": "theorem",
+      "line": 513,
+      "original_header": "theorem block_partial_gradient_sufficient_decrease\n    (hproblem : BlockProximalGradientAssumptions f g block_gradient XStar FOpt Lf Li)\n    (i : \u03b9) [ProperSpace (Ei i)] (x : effective_domain (separableSum g)) :\n    let hcore : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li",
+      "natural_language_context": "Under the Chapter 11 owner assumptions, the textbook one-block update with stepsize `L_i`\nsatisfies the sufficient-decrease estimate from Lemma 11.3.",
+      "source_sha256": "938f4b201024f7cab5fbc6c22726a647345fe2f512e4ff0cc690ea6282bb248d",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Lemma_11_2"
+      ]
+    }
+  ]
+}

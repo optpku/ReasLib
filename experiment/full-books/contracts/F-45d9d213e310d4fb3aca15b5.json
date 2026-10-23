@@ -1,0 +1,213 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+  "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+  "units": [
+    {
+      "item_key": "C-7d487bfbdf1e58b21b3d5f3a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "objective_gap",
+      "kind": "abbrev",
+      "line": 28,
+      "original_header": "abbrev objective_gap (k : \u2115) : \u211d",
+      "natural_language_context": "Helper for Theorem 8.13: the objective gap at the `k`-th projected-subgradient iterate.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-2f81e93e1c1a3b22c155caa6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "objective_gap_nonneg_at_iterate",
+      "kind": "lemma",
+      "line": 36,
+      "original_header": "lemma objective_gap_nonneg_at_iterate (k : \u2115) :\n    0 \u2264 gap k",
+      "natural_language_context": "Helper for Theorem 8.13: every projected-subgradient iterate has objective value at least the\nrecorded optimum `fOpt`.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-872b25b5e2a02efb8cb3cf42",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "objective_gap_eq_zero_of_zero_selected_subgradient",
+      "kind": "lemma",
+      "line": 54,
+      "original_header": "lemma objective_gap_eq_zero_of_zero_selected_subgradient\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (k : \u2115) (hg0 : g k (x[k]) = 0) :\n    gap k = 0",
+      "natural_language_context": "Helper for Theorem 8.13: if the selected subgradient vanishes, then the current objective gap\nalso vanishes.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-9e6300228944523f7ff95b72",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "polyak_sqdist_drop_le_squared_gap_div_Lf_sq",
+      "kind": "lemma",
+      "line": 80,
+      "original_header": "lemma polyak_sqdist_drop_le_squared_gap_div_Lf_sq\n    (h_norm : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (h_polyak :\n      \u2200 k,\n        t k = polyak_stepsize f fOpt (x[k] : E) (g k (x[k])))\n    {xStar : E} (hxStar : xStar \u2208 XStar) (k : \u2115) :\n    \u2016(x[k + 1] : E) - xStar\u2016 ^ (2 : \u2115) \u2264\n      \u2016(x[k] : E) - xStar\u2016 ^ (2 : \u2115) - gap k ^ (2 : \u2115) / h_norm.L_f ^ (2 : \u2115)",
+      "natural_language_context": "Helper for Theorem 8.13: one Polyak step decreases the squared distance to any optimal point\nby at least the squared objective gap divided by `L_f^2`.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-0bc1fc511eb84ce573d6bcf2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "polyak_squared_gap_prefix_sum_le_initial_sqdist",
+      "kind": "lemma",
+      "line": 253,
+      "original_header": "lemma polyak_squared_gap_prefix_sum_le_initial_sqdist\n    (h_norm : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (h_polyak :\n      \u2200 k,\n        t k = polyak_stepsize f fOpt (x[k] : E) (g k (x[k])))\n    {xStar : E} (hxStar : xStar \u2208 XStar) (k : \u2115) :\n    Finset.sum (Finset.range (k + 1)) (fun n \u21a6 gap n ^ (2 : \u2115)) \u2264\n      h_norm.L_f ^ (2 : \u2115) * \u2016(x0 : E) - xStar\u2016 ^ (2 : \u2115)",
+      "natural_language_context": "Helper for Theorem 8.13: the squared objective gaps have a telescoping prefix bound in terms\nof the initial squared distance to an optimal point.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-34bed4ec911f5fa8f7a5d87d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "best_value_gap_sq_mul_le_squared_gap_prefix_sum",
+      "kind": "lemma",
+      "line": 332,
+      "original_header": "lemma best_value_gap_sq_mul_le_squared_gap_prefix_sum\n    (k : \u2115) :\n    (k + 1 : \u211d) *\n        (best_achieved_function_value (fun y \u21a6 (f y).toReal) (fun n \u21a6 (x[n] : E)) k - fOpt) ^\n          (2 : \u2115) \u2264\n      Finset.sum (Finset.range (k + 1)) (fun n \u21a6 gap n ^ (2 : \u2115))",
+      "natural_language_context": "Helper for Theorem 8.13: the running-best objective gap controls every squared gap in the\nprefix from below.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-c5381992feac96481d8680be",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_sqdist_mono_of_polyak_stepsize",
+      "kind": "theorem",
+      "line": 384,
+      "original_header": "theorem projected_subgradient_method_sqdist_mono_of_polyak_stepsize\n    (h_norm : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (h_polyak :\n      \u2200 k,\n        t k = polyak_stepsize f fOpt (x[k] : E) (g k (x[k])))\n    {xStar : E} (hxStar : xStar \u2208 XStar) (k : \u2115) :\n    \u2016(x[k + 1] : E) - xStar\u2016 ^ 2 \u2264 \u2016(x[k] : E) - xStar\u2016 ^ 2",
+      "natural_language_context": "Theorem 8.13 (1): clause (a). Under Assumptions 8.7 and 8.12, the projected subgradient method\nwith Polyak's stepsize rule has nonincreasing squared distance to every optimal point\n`xStar \u2208 XStar`.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-892795ee8bb56c3ea67a74a1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_objective_tendsto_of_polyak_stepsize",
+      "kind": "theorem",
+      "line": 411,
+      "original_header": "theorem projected_subgradient_method_objective_tendsto_of_polyak_stepsize\n    (h_norm : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (h_polyak :\n      \u2200 k,\n        t k = polyak_stepsize f fOpt (x[k] : E) (g k (x[k])))\n    :\n    Filter.Tendsto (fun k \u21a6 (f (x[k] : E)).toReal) Filter.atTop (nhds fOpt)",
+      "natural_language_context": "Theorem 8.13 (2): clause (b). Under Assumptions 8.7 and 8.12, the objective values along the\nprojected subgradient method with Polyak's stepsize rule converge to the optimal value `fOpt`.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    },
+    {
+      "item_key": "C-6db5ba6c65688beec3edd80d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_method_best_value_gap_le_of_polyak_stepsize",
+      "kind": "theorem",
+      "line": 473,
+      "original_header": "theorem projected_subgradient_method_best_value_gap_le_of_polyak_stepsize\n    (h_norm : SubgradientNormBoundOn f C)\n    (h_subgrad :\n      \u2200 k,\n        (toDualMap \u211d E (g k (x[k])) : Module.Dual \u211d E) \u2208 subdifferential f (x[k] : E))\n    (h_polyak :\n      \u2200 k,\n        t k = polyak_stepsize f fOpt (x[k] : E) (g k (x[k])))\n    (k : \u2115) :\n    best_achieved_function_value (fun y \u21a6 (f y).toReal) (fun n \u21a6 (x[n] : E)) k - fOpt \u2264\n      h_norm.L_f * Metric.infDist (x0 : E) XStar / Real.sqrt (k + 1)",
+      "natural_language_context": "Theorem 8.13 (3): clause (c). Under Assumptions 8.7 and 8.12, the best objective value found\nby the first `k + 1` projected-subgradient iterates with Polyak's stepsize rule satisfies the\nrate bound `f_best^k - fOpt \u2264 L_f d_{X^*}(x^0) / \u221a(k + 1)`.",
+      "source_sha256": "85db034ecdedca8ca9ab0b2832be418c6b23376c6aa30f4e4cd123f4000c20e3",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_4",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11"
+      ]
+    }
+  ]
+}

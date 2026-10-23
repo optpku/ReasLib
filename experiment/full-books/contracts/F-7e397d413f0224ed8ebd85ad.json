@@ -1,0 +1,27 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_17.lean",
+  "source_sha256": "d1be4610d42e5355d61ab6bd0603ecdccebdeab5d2d9f1d38f2820a6c71e7d49",
+  "units": [
+    {
+      "item_key": "C-bd94ecc234259b3da6051fba",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_17.lean",
+      "chapter": "Chap03",
+      "source_name": "subdifferentialAt_finset_sum_eq_sum_subdifferentialAt",
+      "kind": "theorem",
+      "line": 29,
+      "original_header": "theorem subdifferentialAt_finset_sum_eq_sum_subdifferentialAt\n    {m : \u2115} (f : Fin m \u2192 E \u2192 \u211d) (x : E)\n    (hconvex : \u2200 i : Fin m, ConvexOn \u211d Set.univ (f i)) :\n    subdifferentialAt (fun y \u21a6 \u2211 i : Fin m, f i y) x =\n      \u2211 i : Fin m, subdifferentialAt (f i) x",
+      "natural_language_context": "Theorem 3.17: for a finite family of real-valued convex functions on `E`, the subdifferential\nat `x` of the pointwise sum is the pointwise sum of the individual subdifferentials at `x`.",
+      "source_sha256": "d1be4610d42e5355d61ab6bd0603ecdccebdeab5d2d9f1d38f2820a6c71e7d49",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_18",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4"
+      ]
+    }
+  ]
+}

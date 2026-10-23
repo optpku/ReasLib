@@ -6,7 +6,7 @@
     {
       "source_name": "taoOpenBall",
       "certificate": "recovered_0",
-      "public_reference": "_root_.taoOpenBall",
+      "public_reference": "_root_.Metric.ball",
       "method": "original_definition_rfl"
     },
     {
@@ -42,7 +42,7 @@
     {
       "source_name": "mem_closure_iff_forall_ball_inter_nonempty",
       "certificate": "recovered_6",
-      "public_reference": "_root_.mem_closure_iff_forall_ball_inter_nonempty",
+      "public_reference": "_root_.mem_closure_iff_nhds_basis'",
       "method": "original_type_proof"
     },
     {
@@ -54,7 +54,7 @@
     {
       "source_name": "isBoundaryPoint_iff_mem_frontier",
       "certificate": "recovered_8",
-      "public_reference": "_root_.isBoundaryPoint_iff_mem_frontier",
+      "public_reference": "_root_.Metric.mem_frontier_iff_ball_intersects",
       "method": "original_type_proof"
     },
     {
@@ -126,25 +126,25 @@
     {
       "source_name": "helperForProposition_1_12_one_lt_two",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_1_12_one_lt_two",
+      "public_reference": "_root_.one_lt_two",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_12_interior_Ico",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForProposition_1_12_interior_Ico",
+      "public_reference": "_root_.interior_Ico",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_12_interior_compl_Ico",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_1_12_interior_compl_Ico",
+      "public_reference": "_root_.interior_compl_Ico",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_1_12_frontier_Ico",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForProposition_1_12_frontier_Ico",
+      "public_reference": "_root_.frontier_Ico",
       "method": "original_type_proof"
     },
     {
@@ -156,7 +156,7 @@
     {
       "source_name": "helperForProposition_1_13_exists_ball_subset_singleton",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForProposition_1_13_exists_ball_subset_singleton",
+      "public_reference": "_root_.Metric.mem_nhds_iff",
       "method": "original_type_proof"
     },
     {
@@ -258,7 +258,7 @@
     {
       "source_name": "closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'",
       "certificate": "recovered_42",
-      "public_reference": "_root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet'",
+      "public_reference": "_root_.closureSet_eq_interiorSet_union_boundarySet_and_compl_exteriorSet",
       "method": "original_type_proof"
     },
     {
@@ -294,7 +294,7 @@
     {
       "source_name": "open_closed_univ_empty",
       "certificate": "recovered_48",
-      "public_reference": "_root_.open_closed_univ_empty",
+      "public_reference": "_root_.proposition_1_15",
       "method": "original_type_proof"
     },
     {
@@ -336,31 +336,31 @@
     {
       "source_name": "proposition_1_17'",
       "certificate": "recovered_55",
-      "public_reference": "_root_.proposition_1_17'",
+      "public_reference": "_root_.proposition_1_17",
       "method": "original_type_proof"
     },
     {
       "source_name": "real_Ico_one_two_not_isOpen",
       "certificate": "recovered_56",
-      "public_reference": "_root_.real_Ico_one_two_not_isOpen",
+      "public_reference": "_root_.not_isOpen_Ico",
       "method": "original_type_proof"
     },
     {
       "source_name": "real_Ico_one_two_not_isClosed",
       "certificate": "recovered_57",
-      "public_reference": "_root_.real_Ico_one_two_not_isClosed",
+      "public_reference": "_root_.isClosed_Ico_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "ulift_Ico_one_two_not_isOpen",
       "certificate": "recovered_58",
-      "public_reference": "_root_.ulift_Ico_one_two_not_isOpen",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isOpen\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ulift_Ico_one_two_not_isClosed",
       "certificate": "recovered_59",
-      "public_reference": "_root_.ulift_Ico_one_two_not_isClosed",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap01.section02.0.ulift_Ico_one_two_not_isClosed\")",
       "method": "original_type_proof"
     },
     {
@@ -381,7 +381,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1a447d6253d71ce5d8369524502471aaf7d14704c71748e18f7018cc95890626",
-  "source_target_sha256": "607c7598d965559374a65fb7cd815bd787e7e08558a18f85d752b031af89101d"
+  "certificate_sha256": "d3a3558137bf9b4ba09df029183f9d72b13c5c9a654eb9a67e398fa69b025e5e",
+  "source_target_sha256": "cabeb79f4ee67f3260872a4e868a2cc11d104f9be3d01ff4686fcd1e3f1cd55e"
 }

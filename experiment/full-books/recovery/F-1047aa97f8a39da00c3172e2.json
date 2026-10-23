@@ -6,13 +6,13 @@
     {
       "source_name": "IsContinuousAt",
       "certificate": "recovered_0",
-      "public_reference": "_root_.IsContinuousAt",
+      "public_reference": "_root_.ContinuousAt",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "IsContinuous",
       "certificate": "recovered_1",
-      "public_reference": "_root_.IsContinuous",
+      "public_reference": "_root_.Continuous",
       "method": "original_definition_rfl"
     },
     {
@@ -30,7 +30,7 @@
     {
       "source_name": "continuity_preserves_convergence",
       "certificate": "recovered_4",
-      "public_reference": "_root_.continuity_preserves_convergence",
+      "public_reference": "_root_.tendsto_nhds_iff_seq_tendsto",
       "method": "original_type_proof"
     },
     {
@@ -48,31 +48,31 @@
     {
       "source_name": "continuous_iff_sequential_iff_preimage_open_iff_preimage_closed",
       "certificate": "recovered_7",
-      "public_reference": "_root_.continuous_iff_sequential_iff_preimage_open_iff_preimage_closed",
+      "public_reference": "_root_.continuous_iff_seqContinuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_3_restrict_isContinuousAt",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForProposition_2_3_restrict_isContinuousAt",
+      "public_reference": "_root_.ContinuousAt.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_2_3_restrict_isContinuous",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForProposition_2_3_restrict_isContinuous",
+      "public_reference": "_root_.Pi.continuous_restrict_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuous_restrict_of_continuous",
       "certificate": "recovered_10",
-      "public_reference": "_root_.continuous_restrict_of_continuous",
+      "public_reference": "_root_.Pi.continuous_restrict_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuity_preserved_by_composition",
       "certificate": "recovered_11",
-      "public_reference": "_root_.continuity_preserved_by_composition",
+      "public_reference": "_root_.ContinuousAt.comp",
       "method": "original_type_proof"
     },
     {
@@ -95,6 +95,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8076d1aaed47bfd467bf02aba8ea758b59025f1041ff519b41b60e30fc638546",
-  "source_target_sha256": "be5aaa7a8bb5d6c4fd99477b999351010ca69946ce4333a894301d2552e04eda"
+  "certificate_sha256": "06d6c6733fda5c9203bd2d9ff7189a51fccfaec57912936f25d141729e85e377",
+  "source_target_sha256": "0035934c69521cc50f76fc5f21ea92817686761f884094f923f8cf3a420c2406"
 }

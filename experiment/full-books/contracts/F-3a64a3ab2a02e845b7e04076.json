@@ -1,0 +1,90 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_16.lean",
+  "source_sha256": "8edcee63f59f148b5c129f9c053dded0d33cc0e3acd7dc363370a1b34e5e2176",
+  "units": [
+    {
+      "item_key": "C-4c4d4682fe30b780f02a9dd2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_16.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADLPMMTrajectory.x_step_eq",
+      "kind": "theorem",
+      "line": 67,
+      "original_header": "theorem x_step_eq\n    (h : IsADLPMMTrajectory\n      \u03c1\n      (admm_finite_sum_linear_composite_stacked_map A)\n      (-LinearMap.id)\n      0\n      (ad_lpmm_alpha_parameter (admm_finite_sum_linear_composite_stacked_map A) \u03c1 hL)\n      (ad_lpmm_beta_parameter \u03c1)\n      (fun _ : X \u21a6 (0 : EReal))\n      (PiLp.separableSum g)\n      x\n      z\n      y\n      x0\n      z0\n      y0)\n    (k : \u2115) :\n    x (k + 1) =\n      x k - (1 / adlpmm_linearization_bound (1 : PosReal)\n        (admm_finite_sum_linear_composite_stacked_map A) : \u211d) \u2022\n        \u2211 i, (A i).adjoint (A i (x k) - z k i + (1 / (\u03c1 : \u211d)) \u2022 y k i)",
+      "natural_language_context": "In an Algorithm 15.16 trajectory, the local `x`-owner reduces to the displayed gradient-type\nmulti-block update\n`x^(k+1) = x^k - (1 / L) \u2211\u1d62 A\u1d62\u1d40 (A\u1d62 x^k - z\u1d62^k + (1 / \u03c1) y\u1d62^k)`.",
+      "source_sha256": "8edcee63f59f148b5c129f9c053dded0d33cc0e3acd7dc363370a1b34e5e2176",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-34795839d22b0947b46319b3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_16.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADLPMMTrajectory.z_step_mem",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem z_step_mem\n    (h : IsADLPMMTrajectory\n      \u03c1\n      (admm_finite_sum_linear_composite_stacked_map A)\n      (-LinearMap.id)\n      0\n      (ad_lpmm_alpha_parameter (admm_finite_sum_linear_composite_stacked_map A) \u03c1 hL)\n      (ad_lpmm_beta_parameter \u03c1)\n      (fun _ : X \u21a6 (0 : EReal))\n      (PiLp.separableSum g)\n      x\n      z\n      y\n      x0\n      z0\n      y0)\n    (k : \u2115) :\n    z (k + 1) \u2208 prox[(((1 / \u03c1 : PosReal) : EReal) \u2022 PiLp.separableSum g)]\n      (admm_finite_sum_linear_composite_v1_z_update_center \u03c1 A (x (k + 1)) (y k))",
+      "natural_language_context": "In an Algorithm 15.16 trajectory, the inherited canonical AD-LPMM `z`-step is exactly the\naggregate separable proximal update from Algorithm 15.15.",
+      "source_sha256": "8edcee63f59f148b5c129f9c053dded0d33cc0e3acd7dc363370a1b34e5e2176",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-90ed8c75f5d70cb3f75de731",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_16.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADLPMMTrajectory.z_step_prox",
+      "kind": "theorem",
+      "line": 138,
+      "original_header": "theorem z_step_prox\n    (hg_proper : \u2200 i, IsProperExtendedRealFunction (g i))\n    (h : IsADLPMMTrajectory\n      \u03c1\n      (admm_finite_sum_linear_composite_stacked_map A)\n      (-LinearMap.id)\n      0\n      (ad_lpmm_alpha_parameter (admm_finite_sum_linear_composite_stacked_map A) \u03c1 hL)\n      (ad_lpmm_beta_parameter \u03c1)\n      (fun _ : X \u21a6 (0 : EReal))\n      (PiLp.separableSum g)\n      x\n      z\n      y\n      x0\n      z0\n      y0)\n    (k : \u2115)\n    (i : \u03b9) :\n    z (k + 1) i \u2208 prox[((((1 / \u03c1 : PosReal) : EReal) \u2022 g i))]\n      (A i (x (k + 1)) + (1 / (\u03c1 : \u211d)) \u2022 y k i)",
+      "natural_language_context": "Under coordinatewise properness of the block penalties, the canonical finite-sum proximal\n`z`-step in an Algorithm 15.16 trajectory reduces coordinatewise to the displayed blockwise\nproximal formula.",
+      "source_sha256": "8edcee63f59f148b5c129f9c053dded0d33cc0e3acd7dc363370a1b34e5e2176",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_15",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d81d014f6d0295488c477944",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_16.lean",
+      "chapter": "Chap15",
+      "source_name": "IsADLPMMTrajectory.y_step_apply",
+      "kind": "theorem",
+      "line": 165,
+      "original_header": "theorem y_step_apply\n    (h : IsADLPMMTrajectory\n      \u03c1\n      (admm_finite_sum_linear_composite_stacked_map A)\n      (-LinearMap.id)\n      0\n      (ad_lpmm_alpha_parameter (admm_finite_sum_linear_composite_stacked_map A) \u03c1 hL)\n      (ad_lpmm_beta_parameter \u03c1)\n      (fun _ : X \u21a6 (0 : EReal))\n      (PiLp.separableSum g)\n      x\n      z\n      y\n      x0\n      z0\n      y0)\n    (k : \u2115)\n    (i : \u03b9) :\n    y (k + 1) i = y k i + (\u03c1 : \u211d) \u2022 (A i (x (k + 1)) - z (k + 1) i)",
+      "natural_language_context": "In an Algorithm 15.16 trajectory, the canonical stacked multiplier update reduces\ncoordinatewise to the displayed affine recursion\n`y\u1d62^(k+1) = y\u1d62^k + \u03c1 (A\u1d62 x^(k+1) - z\u1d62^(k+1))`.",
+      "source_sha256": "8edcee63f59f148b5c129f9c053dded0d33cc0e3acd7dc363370a1b34e5e2176",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_15",
+        "Mathlib"
+      ]
+    }
+  ]
+}

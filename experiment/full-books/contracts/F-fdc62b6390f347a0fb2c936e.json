@@ -1,0 +1,26 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_25.lean",
+  "source_sha256": "4b542b22b2264a90a4ea281613cd1c6b9abbbd924c982ab3501f30cc27410a2a",
+  "units": [
+    {
+      "item_key": "C-68b07aeb5c35d24eed626900",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_25.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_convex_objective_gap_le_of_ceiling_iteration_bound",
+      "kind": "theorem",
+      "line": 35,
+      "original_header": "theorem proximal_gradient_convex_objective_gap_le_of_ceiling_iteration_bound\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (hrule : hproblem.SourceSublinearRateStepsizeRule x L htraj \u03b1)\n    (hxStar : xStar \u2208 XStar)\n    (\u03b5 : PosReal) (R : \u211d) (hR : \u2016x 0 - xStar\u2016 \u2264 R)\n    (k : \u2115)\n    (hiter : Nat.ceil (\u03b1 * (Lf : \u211d) * R ^ (2 : \u2115) / (2 * (\u03b5 : \u211d))) \u2264 k) :\n    F (x k) - (FOpt : EReal) \u2264 ((\u03b5 : \u211d) : EReal)",
+      "natural_language_context": "Theorem 10.25: under Assumption 10.1, if `f` is convex and the proximal-gradient iterates use\neither the constant rule `L_k = L_f` or backtracking procedure B2, then any iterate index\n`k \u2265 \u2308\u03b1 L_f R^2 / (2 \u03b5)\u2309` satisfies `F(x^k) - F_opt \u2264 \u03b5`, where `R` bounds the distance from the\ninitial point `x^0` to some optimizer `xStar \u2208 X^*`.",
+      "source_sha256": "4b542b22b2264a90a4ea281613cd1c6b9abbbd924c982ab3501f30cc27410a2a",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_21",
+        "Mathlib"
+      ]
+    }
+  ]
+}

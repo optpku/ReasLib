@@ -1,0 +1,248 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+  "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+  "units": [
+    {
+      "item_key": "C-8578b004a53402c03f7bf95e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "piecewiseLinearMax",
+      "kind": "def",
+      "line": 37,
+      "original_header": "noncomputable def piecewiseLinearMax\n    (a : Fin m \u2192 (Fin n \u2192 \u211d)) (b : Fin m \u2192 \u211d) (x : Fin n \u2192 \u211d) : \u211d",
+      "natural_language_context": "The max-affine objective `x \u21a6 max_i (a_i^T x + b_i)` on `\u211d^n`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-bbd4f5d609c794050eb6583d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "piecewiseLinearMax_eq_coordinatewiseMax_affineValues",
+      "kind": "lemma",
+      "line": 43,
+      "original_header": "lemma piecewiseLinearMax_eq_coordinatewiseMax_affineValues\n    (A : Matrix (Fin m) (Fin n) \u211d) (b : Fin m \u2192 \u211d) (y : E) :\n    piecewiseLinearMax (fun i \u21a6 A i) b (ofLp y) =\n      coordinatewiseMax (ofLp (A.toEuclideanLin y + toLp 2 b))",
+      "natural_language_context": "Helper for Proposition 3.25: the max-affine objective is the coordinatewise maximum of the\naffine value vector `A x + b`, written in Euclidean coordinates.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-29953b2c74fe74abfb449024",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "coordinatewiseMax_convexOn",
+      "kind": "lemma",
+      "line": 51,
+      "original_header": "lemma coordinatewiseMax_convexOn [Nonempty (Fin m)] :\n    ConvexOn \u211d Set.univ (coordinatewiseMax : (Fin m \u2192 \u211d) \u2192 \u211d)",
+      "natural_language_context": "Helper for Proposition 3.25: the coordinatewise maximum is convex on `Fin m \u2192 \u211d`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-58785291759878144716e2fe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "coordinatewiseMax_isConvexFunction",
+      "kind": "lemma",
+      "line": 69,
+      "original_header": "lemma coordinatewiseMax_isConvexFunction [Nonempty (Fin m)] :\n    is_convex_function (fun z : Em \u21a6 (coordinatewiseMax (ofLp z) : EReal))",
+      "natural_language_context": "Helper for Proposition 3.25: the owner extended-real function\n`z \u21a6 (coordinatewiseMax (ofLp z) : EReal)` is convex.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-337dbddb9bb3443503e3b529",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "transposeSlopeMatrix_apply_weights",
+      "kind": "lemma",
+      "line": 81,
+      "original_header": "lemma transposeSlopeMatrix_apply_weights\n    (A : Matrix (Fin m) (Fin n) \u211d) (coeff : Fin m \u2192 \u211d) :\n    A.transpose.toEuclideanLin (toLp 2 coeff) = toLp 2 (\u2211 i : Fin m, coeff i \u2022 A i)",
+      "natural_language_context": "Helper for Proposition 3.25: applying `A\u1d40` to a simplex weight vector gives the Euclidean\nvector of weighted slopes `\u2211 i, coeff i \u2022 A i`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-8ad0bd54b40d4a460edcd33a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "dualMap_riesz_eq_riesz_transpose",
+      "kind": "lemma",
+      "line": 96,
+      "original_header": "private lemma dualMap_riesz_eq_riesz_transpose\n    (A : Matrix (Fin m) (Fin n) \u211d) (z : Em) :\n    (A.toEuclideanLin.dualMap (toDualMap \u211d Em z) : Module.Dual \u211d E) =\n      toDualMap \u211d E (A.transpose.toEuclideanLin z)",
+      "natural_language_context": "Helper for Proposition 3.25: pulling back a coordinate-space Riesz functional along\n`A.toEuclideanLin` is the Riesz functional of the transpose action `A\u1d40`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-1b553406c219bd6b32fd1332",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace",
+      "kind": "theorem",
+      "line": 111,
+      "original_header": "theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace\n    (hm : 0 < m) (a : Fin m \u2192 (Fin n \u2192 \u211d)) (b : Fin m \u2192 \u211d) (x : E) :\n    euclideanSubdifferentialAt\n        (fun y : E \u21a6 piecewiseLinearMax a b (ofLp y))\n        x =\n      toLp 2 ''\n        ((fun coeff : Fin m \u2192 \u211d \u21a6 (\u2211 i : Fin m, coeff i \u2022 a i : Fin n \u2192 \u211d)) ''\n          activeCoordinateFace (fun i : Fin m \u21a6 a i \u2b1d\u1d65 ofLp x + b i))",
+      "natural_language_context": "Helper for Proposition 3.25: the Euclidean/vector-side subdifferential of the max-affine\nobjective is the image of the active face of the standard simplex under the map sending a simplex\ncoefficient vector to the corresponding convex combination of the active slope vectors `a_i`,\nviewed in `EuclideanSpace \u211d (Fin n)` through `toLp`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-1d39395e6a365bc730cd113b",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "coordinateStrongDualOfEuclidean_apply",
+      "kind": "lemma",
+      "line": 200,
+      "original_header": "lemma coordinateStrongDualOfEuclidean_apply\n    (z : E) (y : Fin n \u2192 \u211d) :\n    (((dotProductEquiv \u211d (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z)) y =\n      (toDualMap \u211d E z) (toLp 2 y)",
+      "natural_language_context": "Helper for Proposition 3.25: evaluating the coordinate-space dual image of a Euclidean vector\n`z` on a coordinate vector `y` agrees with evaluating the Euclidean Riesz functional of `z` on\n`toLp 2 y`.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-2b16a75997af0e3d408b140f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt",
+      "kind": "lemma",
+      "line": 211,
+      "original_header": "lemma subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt\n    (h : E \u2192 \u211d) (x : Fin n \u2192 \u211d) :\n    subdifferentialAt (fun y : Fin n \u2192 \u211d \u21a6 h (toLp 2 y)) x =\n      (fun z : E \u21a6 ((dotProductEquiv \u211d (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z)) ''\n        euclideanSubdifferentialAt h (toLp 2 x)",
+      "natural_language_context": "Helper for Proposition 3.25: precomposing a real-valued function on `E` with `toLp 2`\ntransports its owner-side subdifferential to the Euclidean/vector-side subdifferential through the\ncoordinate dot-product equivalence.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-eb9f41271332a500eead21bd",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "coordinateStrongDualOfEuclidean_toLp",
+      "kind": "lemma",
+      "line": 276,
+      "original_header": "lemma coordinateStrongDualOfEuclidean_toLp\n    (coeff : Fin n \u2192 \u211d) :\n    (fun z : E \u21a6 ((dotProductEquiv \u211d (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z))\n        (toLp 2 coeff) =\n      ((dotProductEquiv \u211d (Fin n)).trans LinearMap.toContinuousLinearMap) coeff",
+      "natural_language_context": "Helper for Proposition 3.25: transporting a coordinate slope vector through `toLp 2` and then\nthe coordinate dual identification agrees with applying the dual identification directly to that\ncoordinate vector.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    },
+    {
+      "item_key": "C-f191fc5d64ff4562329893f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "chapter": "Chap03",
+      "source_name": "subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace",
+      "kind": "theorem",
+      "line": 289,
+      "original_header": "theorem subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace\n    (hm : 0 < m) (a : Fin m \u2192 (Fin n \u2192 \u211d)) (b : Fin m \u2192 \u211d) (x : Fin n \u2192 \u211d) :\n    subdifferentialAt (piecewiseLinearMax a b) x =\n      ((dotProductEquiv \u211d (Fin n)).trans LinearMap.toContinuousLinearMap) ''\n        ((fun coeff : Fin m \u2192 \u211d \u21a6 (\u2211 i : Fin m, coeff i \u2022 a i : Fin n \u2192 \u211d)) ''\n          activeCoordinateFace (fun i : Fin m \u21a6 a i \u2b1d\u1d65 x + b i))",
+      "natural_language_context": "Proposition 3.25: for the piecewise linear function\n`x \u21a6 max_i (a_i^T x + b_i)` on `\u211d^n`, the subdifferential at `x` is the image of the active face\nof the standard simplex under the map sending a simplex coefficient vector to the corresponding\nconvex combination of the active slope vectors `a_i`, viewed through the coordinate-space\ndot-product identification.",
+      "source_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_23",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19"
+      ]
+    }
+  ]
+}

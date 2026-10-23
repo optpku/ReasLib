@@ -1,0 +1,166 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+  "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+  "units": [
+    {
+      "item_key": "C-4d92e95432a94aa4d508774e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem",
+      "kind": "class",
+      "line": 26,
+      "original_header": "class IsAlternatingMinimizationConvexRateProblem\n    (f : ((i : Fin p) \u2192 Ei i) \u2192 \u211d) (g : \u2200 i : Fin p, Ei i \u2192 EReal)\n    (XStar : outParam (Set ((i : Fin p) \u2192 Ei i))) (FOpt : outParam \u211d)\n    (Lf : outParam NNReal) : Prop\n    extends IsFastProximalGradientProblem f (separableSum g) XStar FOpt Lf where\n  bounded_sublevel_distance_to_each_optimal_point (\u03b1 : PosReal) :\n    \u2203 R\u03b1 : PosReal, \u2200 {x xStar : (i : Fin p) \u2192 Ei i},\n      composite_model_objective f.toEReal (separableSum g) x \u2264 ((\u03b1 : \u211d) : EReal) \u2192\n      xStar \u2208 XStar \u2192\n      \u2016x - xStar\u2016 \u2264 (R\u03b1 : \u211d)\n\nnamespace IsAlternatingMinimizationConvexRateProblem\n\nopen Metric\n\nvariable {f : ((i : Fin p) \u2192 Ei i) \u2192 \u211d} {g : \u2200 i : Fin p, Ei i \u2192 EReal}\nvariable {XStar : Set ((i : Fin p) \u2192 Ei i)} {FOpt : \u211d} {Lf : NNReal}\n\nlocal notation \"F\" => composite_model_objective f.toEReal (separableSum g)\n\n/-- Assumption 14.10 canonically induces the Chapter 10 composite smooth minimization owner for\nthe aggregate regularizer `x \u21a6 \u2211 i, g_i(x_i)`. -/",
+      "natural_language_context": "Theorem 14.6 (Assumption 14.10). For the general `p`-block alternating-minimization problem,\n`(A)` each block penalty `g_i : E_i \u2192 (-\u221e, \u221e]` is proper, closed, and convex; `(B)` the smooth\nterm `f : E \u2192 \u211d` is convex and globally `L_f`-smooth; `(C)` for every `\u03b1 > 0` there exists\n`R\u03b1 > 0` such that every `x` with `F x \u2264 \u03b1` and every optimal point `xStar \u2208 XStar = X^*`\nsatisfy `\u2016x - xStar\u2016 \u2264 R\u03b1`, where `F(x) = f(x) + \u2211 i, g_i(x_i)`; and `(D)` `XStar` is the\nnonempty optimal set and `FOpt = F_opt` is the optimal value. The Chapter 10 composite smooth\nowners for `f.toEReal` are recovered canonically from the inherited Chapter 10 fast\nproximal-gradient owner rather than stored as duplicate primitive data.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-12fedd8a367769ce059406a0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.toIsCompositeSmoothMinimizationProblem",
+      "kind": "theorem",
+      "line": 48,
+      "original_header": "theorem toIsCompositeSmoothMinimizationProblem\n    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf) :\n    IsCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf",
+      "natural_language_context": "Assumption 14.10 canonically induces the Chapter 10 composite smooth minimization owner for\nthe aggregate regularizer `x \u21a6 \u2211 i, g_i(x_i)`.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-4220d4d52c49aa587f87f7e9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.instIsCompositeSmoothMinimizationProblemOfIsAlternatingMinimizationConvexRateProblem",
+      "kind": "instance",
+      "line": 55,
+      "original_header": "instance instIsCompositeSmoothMinimizationProblemOfIsAlternatingMinimizationConvexRateProblem\n    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :\n    IsCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf",
+      "natural_language_context": "Assumption 14.10 canonically provides the Chapter 10 composite smooth minimization owner for\n`f.toEReal` and `separableSum g` by typeclass inference.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-1e165848f8781b9d020e7512",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.toIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "theorem",
+      "line": 62,
+      "original_header": "theorem toIsConvexCompositeSmoothMinimizationProblem\n    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf) :\n    IsConvexCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf",
+      "natural_language_context": "Assumption 14.10 canonically induces the Chapter 10 convex composite smooth minimization owner\nfor the aggregate regularizer `x \u21a6 \u2211 i, g_i(x_i)`.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-a120667fae1daca2920577ef",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.instIsConvexCompositeSmoothMinimizationProblemOfIsAlternatingMinimizationConvexRateProblem",
+      "kind": "instance",
+      "line": 69,
+      "original_header": "instance instIsConvexCompositeSmoothMinimizationProblemOfIsAlternatingMinimizationConvexRateProblem\n    [h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf] :\n    IsConvexCompositeSmoothMinimizationProblem f.toEReal (separableSum g) XStar FOpt Lf",
+      "natural_language_context": "Assumption 14.10 canonically provides the Chapter 10 convex composite smooth minimization\nowner for `f.toEReal` and `separableSum g` by typeclass inference.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-e6ad5f0dbfa64a7504ea7aae",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.bounded_sublevel_distance_to_optimal_set",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "theorem bounded_sublevel_distance_to_optimal_set\n    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf)\n    (\u03b1 : PosReal) :\n    \u2203 R\u03b1 : PosReal,\n      \u2200 \u2983x : (i : Fin p) \u2192 Ei i\u2984, F x \u2264 ((\u03b1 : \u211d) : EReal) \u2192 infDist x XStar \u2264 R\u03b1",
+      "natural_language_context": "The source-facing pairwise sublevel-radius bound in Assumption 14.10 implies the weaker\ndistance-to-optimal-set estimate on the same composite objective.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-0b4a9017c854221f6fccf4b6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.bounded_initial_sublevel_distance_to_each_optimal_point",
+      "kind": "theorem",
+      "line": 91,
+      "original_header": "theorem bounded_initial_sublevel_distance_to_each_optimal_point\n    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf)\n    {x0 : (i : Fin p) \u2192 Ei i} {\u03b1 : PosReal}\n    (hx0 : F x0 \u2264 ((\u03b1 : \u211d) : EReal)) :\n    \u2203 R\u03b1 : PosReal,\n      \u2200 {x xStar : (i : Fin p) \u2192 Ei i},\n        F x \u2264 F x0 \u2192\n        xStar \u2208 XStar \u2192\n        \u2016x - xStar\u2016 \u2264 (R\u03b1 : \u211d)",
+      "natural_language_context": "The source-facing pairwise sublevel-radius clause in Assumption 14.10 yields a radius that\ncontrols the whole initial sublevel set `{y | F y \u2264 F x0}`.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    },
+    {
+      "item_key": "C-f46821e793cb2b372da99343",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_6.lean",
+      "chapter": "Chap14",
+      "source_name": "IsAlternatingMinimizationConvexRateProblem.bounded_initial_sublevel_distance_to_optimal_set",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem bounded_initial_sublevel_distance_to_optimal_set\n    (h : IsAlternatingMinimizationConvexRateProblem f g XStar FOpt Lf)\n    {x0 : (i : Fin p) \u2192 Ei i} {\u03b1 : PosReal}\n    (hx0 : F x0 \u2264 ((\u03b1 : \u211d) : EReal)) :\n    \u2203 R\u03b1 : PosReal,\n      \u2200 \u2983x : (i : Fin p) \u2192 Ei i\u2984, F x \u2264 F x0 \u2192 infDist x XStar \u2264 R\u03b1",
+      "natural_language_context": "If the initial objective value is bounded by a positive level `\u03b1`, then the same Assumption\n14.10 radius controls the whole initial sublevel set in the weaker distance-to-optimal-set form\nused by the rate analysis.",
+      "source_sha256": "53e05ec0add67ee415bd64ea28216d0de2f23da6598f9965d40b65d5f4d48405",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Assumption_10_31"
+      ]
+    }
+  ]
+}

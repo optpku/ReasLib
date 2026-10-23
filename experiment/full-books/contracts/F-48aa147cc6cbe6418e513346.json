@@ -1,0 +1,226 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+  "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+  "units": [
+    {
+      "item_key": "C-bc6fe072d6b02b9b70cd65c0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem",
+      "kind": "class",
+      "line": 30,
+      "original_header": "class IsConvexCompositeSmoothMinimizationProblem\n    (f g : E \u2192 EReal) (XStar : outParam (Set E)) (FOpt : outParam \u211d) (Lf : NNReal) : Prop\n    where\n  f_ne_bot : \u2200 x, f x \u2260 \u22a5\n  g_proper : IsProperExtendedRealFunction g\n  f_closed : LowerSemicontinuous f\n  g_closed : LowerSemicontinuous g\n  f_convex : is_convex_function f\n  g_convex : is_convex_function g\n  g_effective_domain_subset_interior_f_effective_domain :\n    effective_domain g \u2286 interior (effective_domain f)\n  f_toReal_smooth_on_interior_effective_domain :\n    is_l_smooth_on (fun x \u21a6 (f x).toReal) (interior (effective_domain f)) Lf\n  optimal_set_eq :\n    XStar = unconstrained_problem_solutions (composite_model_objective f g)\n  optimal_set_nonempty : XStar.Nonempty\n  optimal_value_isGLB :\n    IsGLB (Set.range (composite_model_objective f g)) (FOpt : EReal)\n\n/-- In Definition 10.67, convexity of `effective_domain f` is derived from convexity of `f`. -/",
+      "natural_language_context": "Definition 10.67: Assumption 10.77 for the non-Euclidean proximal gradient method means that\n`g : E \u2192 (-\u221e, \u221e]` is proper, closed, and convex; `f : E \u2192 (-\u221e, \u221e]` is proper, closed, and convex\nwith `effective_domain g \u2286 interior (effective_domain f)` and\n`(fun x \u21a6 (f x).toReal)` `L_f`-smooth on `interior (effective_domain f)`; and\n`XStar = X^*` is the nonempty optimal solution set of `min_x (f x + g x)` with optimal value\n`FOpt = F_opt`.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e5d536b5a4a6319180f26756",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.f_effective_domain_convex",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem IsConvexCompositeSmoothMinimizationProblem.f_effective_domain_convex\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    Convex \u211d (effective_domain f)",
+      "natural_language_context": "In Definition 10.67, convexity of `effective_domain f` is derived from convexity of `f`.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4d1a53710b88a3976deebabe",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizationProblem",
+      "kind": "theorem",
+      "line": 58,
+      "original_header": "theorem IsConvexCompositeSmoothMinimizationProblem.toIsCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    IsCompositeSmoothMinimizationProblem f g XStar FOpt Lf",
+      "natural_language_context": "Definition 10.67 canonically induces the Chapter 10 composite smooth minimization owner, with\nthe convexity of `effective_domain f` recovered from `f_convex`.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-95b15f299ff0a1bd1e5db59e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "instIsProperExtendedRealFunctionRightOfIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "instance",
+      "line": 78,
+      "original_header": "instance instIsProperExtendedRealFunctionRightOfIsConvexCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    IsProperExtendedRealFunction g",
+      "natural_language_context": "The nonsmooth term of a convex composite smooth minimization problem is proper.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8b1418693afcc7a27c6e0733",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "instFactLowerSemicontinuousRightOfIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "instance",
+      "line": 86,
+      "original_header": "instance instFactLowerSemicontinuousRightOfIsConvexCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    Fact (LowerSemicontinuous g)",
+      "natural_language_context": "The nonsmooth term of a convex composite smooth minimization problem yields a `Fact` witness\nfor lower semicontinuity.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1b90fa3cd037368a0c0fcd41",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "instFactIsConvexFunctionRightOfIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "instance",
+      "line": 94,
+      "original_header": "instance instFactIsConvexFunctionRightOfIsConvexCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    Fact (is_convex_function g)",
+      "natural_language_context": "The nonsmooth term of a convex composite smooth minimization problem yields a `Fact` witness\nfor convexity.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4e4fe8f82483bb0f9e4fe946",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "instIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "instance",
+      "line": 102,
+      "original_header": "instance instIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    is_convex_function f",
+      "natural_language_context": "The smooth term of a convex composite smooth minimization problem yields a `Fact` witness for\nconvexity.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b7345bf6816c45575fce8879",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "instFactIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem",
+      "kind": "instance",
+      "line": 110,
+      "original_header": "instance instFactIsConvexFunctionLeftOfIsConvexCompositeSmoothMinimizationProblem\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf) :\n    Fact (is_convex_function f)",
+      "natural_language_context": "The smooth term of a convex composite smooth minimization problem yields a `Fact` witness for\nconvexity.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c0fba340780d4d4464df471c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.objective_eq_optimalValue_of_mem_optimalSet",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem IsConvexCompositeSmoothMinimizationProblem.objective_eq_optimalValue_of_mem_optimalSet\n    {f g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (h : IsConvexCompositeSmoothMinimizationProblem f g XStar FOpt Lf)\n    {x : E} (hx : x \u2208 XStar) :\n    composite_model_objective f g x = (FOpt : EReal)",
+      "natural_language_context": "Any point in the optimal set `XStar` attains the optimal value `FOpt` for the composite\nobjective.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fab95b3c28c4ad1490b51131",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Definition_10_67.lean",
+      "chapter": "Chap10",
+      "source_name": "IsConvexCompositeSmoothMinimizationProblem.gradientMapping",
+      "kind": "abbrev",
+      "line": 144,
+      "original_header": "abbrev gradientMapping\n    {f : E \u2192 \u211d} {g : E \u2192 EReal} {XStar : Set E} {FOpt : \u211d} {Lf : NNReal}\n    (hproblem : IsConvexCompositeSmoothMinimizationProblem f.toEReal g XStar FOpt Lf)\n    (L : PosReal) : E \u2192 E",
+      "natural_language_context": "Bridge/view layer: a convex composite smooth minimization problem for `f.toEReal` canonically\nsupplies the Chapter 10 prox-gradient residual at parameter `L` without repeating the regularity\ndata for `g` on the theorem surface.",
+      "source_sha256": "f9ff5c601561ebe85946e25e3efae19e907fa25c3ff3d5500fdae0111a28d2d7",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5",
+        "Mathlib"
+      ]
+    }
+  ]
+}

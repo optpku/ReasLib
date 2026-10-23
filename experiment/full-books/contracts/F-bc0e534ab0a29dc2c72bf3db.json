@@ -1,0 +1,167 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+  "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+  "units": [
+    {
+      "item_key": "C-4031c436579d57f44935ba8c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_mapping_norm_nonincreasing_of_constant_stepsize",
+      "kind": "theorem",
+      "line": 64,
+      "original_header": "theorem proximal_gradient_mapping_norm_nonincreasing_of_constant_stepsize\n    [IsProperExtendedRealFunction g] [Fact (LowerSemicontinuous g)]\n    [Fact (is_convex_function g)]\n    (hf_convex : ConvexOn \u211d Set.univ f)\n    (hf_smooth : is_l_smooth_on f Set.univ Lf)\n    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)\n    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L) (k : \u2115) :\n    \u2016G[hLconst.stepsize; f, g] (x (k + 1))\u2016 \u2264 \u2016G[hLconst.stepsize; f, g] (x k)\u2016",
+      "natural_language_context": "Theorem 10.27 (1): clause (a). If `g` is proper, closed, and convex, `f` is convex and\nglobally `L_f`-smooth, and the proximal-gradient trajectory uses the constant stepsize rule\n`L_k = L_f`, then the gradient-mapping norms are nonincreasing:\n`\u2016G_(L_f)(x^(k+1))\u2016 \u2264 \u2016G_(L_f)(x^k)\u2016`.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-85c019a87b617d083899f641",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "antitone_le_bestAchievedFunctionValue",
+      "kind": "lemma",
+      "line": 102,
+      "original_header": "lemma antitone_le_bestAchievedFunctionValue\n    {\u03c6 : E \u2192 \u211d} (hanti : Antitone (fun n \u21a6 \u03c6 (x n))) (k : \u2115) :\n    \u03c6 (x k) \u2264 best_achieved_function_value \u03c6 x k",
+      "natural_language_context": "Helper for Theorem 10 27: an antitone sequence along `x` is bounded above by its running\nminimum owner `best_achieved_function_value` at every prefix.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4798346a66f91708fec1e5f8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "antitone_eq_bestAchievedFunctionValue",
+      "kind": "lemma",
+      "line": 115,
+      "original_header": "lemma antitone_eq_bestAchievedFunctionValue\n    {\u03c6 : E \u2192 \u211d} (hanti : Antitone (fun n \u21a6 \u03c6 (x n))) (k : \u2115) :\n    \u03c6 (x k) = best_achieved_function_value \u03c6 x k",
+      "natural_language_context": "Helper for Theorem 10 27: an antitone sequence coincides with its running minimum at every\nprefix.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-6d3ca86c069d2141e7a90d41",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "constantStepsizeResidualAntitone",
+      "kind": "lemma",
+      "line": 136,
+      "original_header": "lemma constantStepsizeResidualAntitone\n    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)\n    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L) :\n    Antitone (fun n \u21a6 \u2016G[hLconst.stepsize; f, g] (x n)\u2016)",
+      "natural_language_context": "Helper for Theorem 10 27: clause (a) packages the constant-stepsize residual sequence as an\nantitone sequence on `\u2115`.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-4c3e71d00b9d5f86e9398fe6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "constantRuleSublinearRateResidualStepsize_eq_stepsize",
+      "kind": "lemma",
+      "line": 162,
+      "original_header": "lemma constantRuleSublinearRateResidualStepsize_eq_stepsize\n    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)\n    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L)\n    (hruleConst : hproblem.SublinearRateStepsizeRule x L htraj 1) :\n    hproblem.sublinearRateResidualStepsize htraj 1 hruleConst = hLconst.stepsize",
+      "natural_language_context": "Helper for Theorem 10 27: in the constant-rule branch `\u03b1 = 1`, the residual parameter from\nTheorem 10.26 is exactly the source-facing constant stepsize `hLconst.stepsize`.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-24e59fc99e4257874425e12d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "constantStepsizeBestAchievedGradientMappingNorm_le_sublinearRate",
+      "kind": "lemma",
+      "line": 174,
+      "original_header": "lemma constantStepsizeBestAchievedGradientMappingNorm_le_sublinearRate\n    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)\n    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L)\n    (xStar : E) (hxStar : xStar \u2208 XStar) {k : \u2115} (hk : 1 \u2264 k) :\n    best_achieved_function_value\n      (fun y \u21a6 \u2016G[hLconst.stepsize; f, g] y\u2016) x k \u2264\n        Real.sqrt ((Lf : \u211d) ^ (2 : \u2115) * \u2016x 0 - xStar\u2016 ^ (2 : \u2115) / (k : \u211d))",
+      "natural_language_context": "Helper for Theorem 10 27: Theorem 10.26 specialized to the constant-stepsize branch gives the\nrunning-minimum gradient-mapping estimate on the source-facing residual surface\n`G[hLconst.stepsize; f, g]`.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-da98f3a698853b3b01cc0da1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Theorem_10_27.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_mapping_norm_sq_le_one_div_k_of_constant_stepsize",
+      "kind": "theorem",
+      "line": 211,
+      "original_header": "theorem proximal_gradient_mapping_norm_sq_le_one_div_k_of_constant_stepsize\n    (htraj : is_proximal_gradient_trajectory f.toEReal g x L)\n    (hLconst : uses_proximal_gradient_Lf_stepsize_rule Lf L)\n    (xStar : E) (hxStar : xStar \u2208 XStar) (k : \u2115) :\n    \u2016G[hLconst.stepsize; f, g] (x (k + 1))\u2016 ^ (2 : \u2115) \u2264\n      (Lf : \u211d) ^ (2 : \u2115) * \u2016x 0 - xStar\u2016 ^ (2 : \u2115) / (k + 1 : \u211d)",
+      "natural_language_context": "Theorem 10.27 (2): clause (b). Under the convex composite problem hypotheses used by\nTheorem 10.26 and the same constant stepsize rule, every optimizer `xStar \u2208 X^*` gives the\npointwise `O(1 / k)` estimate on the squared residual norm\n`\u2016G_(L_f)(x^(k+1))\u2016\u00b2 \u2264 L_f\u00b2 \u2016x^0 - xStar\u2016\u00b2 / (k + 1)`, stated on the source-facing residual\nnotation `G[hLconst.stepsize; f, g]`.",
+      "source_sha256": "c94b5d306f95399c14599eeb8ab7d4c3bc1205e9af90d7a275e20c9616da00e8",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Remark_10_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Theorem_10_26",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_18.lean",
+  "source_sha256": "d1c068236d899fe6247f608282bb92fa2559923b4ac5a712a6798cfe2e8fc008",
+  "units": [
+    {
+      "item_key": "C-ca6f952419749082345794ac",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_18.lean",
+      "chapter": "Chap08",
+      "source_name": "projected_subgradient_best_value_gap_le_epsilon_of_polyak_stepsize",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem projected_subgradient_best_value_gap_le_epsilon_of_polyak_stepsize\n    (\u03b5 : \u211d) (k : \u2115) (h\u03b5 : 0 < \u03b5)\n    (h_subgrad :\n      \u2200 n,\n        toDualMap \u211d E (g n (x[n])) \u2208 strongDualSubdifferential f (x[n] : E))\n    (h_polyak :\n      \u2200 n,\n        t n = polyak_stepsize f fOpt (x[n] : E) (g n (x[n])))\n    (hk :\n      h_bound.L_f ^ (2 : \u2115) * infDist (x0 : E) XStar ^ (2 : \u2115) / \u03b5 ^ (2 : \u2115) - 1 \u2264 (k : \u211d)) :\n    best_achieved_function_value (fun x : E \u21a6 (f x).toReal) (fun n \u21a6 (x[n] : E)) k - fOpt \u2264 \u03b5",
+      "natural_language_context": "Theorem 8.18: under Assumptions 8.7 and 8.12, if the projected subgradient method uses\nPolyak's stepsize rule along the generated trajectory, then every index `k` with\n`h_bound.L_f^2 d_{X^*}(x^0)^2 / \u03b5^2 - 1 \u2264 k` guarantees that the best objective value attained up\nto iteration `k` differs from the optimum by at most `\u03b5`.",
+      "source_sha256": "d1c068236d899fe6247f608282bb92fa2559923b4ac5a712a6798cfe2e8fc008",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_10",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_13"
+      ]
+    }
+  ]
+}

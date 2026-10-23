@@ -12,7 +12,7 @@
     {
       "source_name": "tendsto_subseq_of_tendsto",
       "certificate": "recovered_1",
-      "public_reference": "_root_.tendsto_subseq_of_tendsto",
+      "public_reference": "_root_.Function.IsSubsequence.tendsto",
       "method": "original_type_proof"
     },
     {
@@ -156,13 +156,13 @@
     {
       "source_name": "cauchySeq_limit_unique",
       "certificate": "recovered_25",
-      "public_reference": "_root_.cauchySeq_limit_unique",
+      "public_reference": "_root_.tendsto_nhds_unique",
       "method": "original_type_proof"
     },
     {
       "source_name": "cauchySeq_limit_unique'",
       "certificate": "recovered_26",
-      "public_reference": "_root_.cauchySeq_limit_unique",
+      "public_reference": "_root_.tendsto_nhds_unique",
       "method": "original_type_proof"
     },
     {
@@ -372,7 +372,7 @@
     {
       "source_name": "helperForTheorem_1_4_reindex_cauchy",
       "certificate": "recovered_61",
-      "public_reference": "_root_.helperForTheorem_1_4_reindex_cauchy",
+      "public_reference": "_root_.CauchySeq.comp_tendsto",
       "method": "original_type_proof"
     },
     {
@@ -431,6 +431,6 @@
   ],
   "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "7a6d9d72d428df81d199376dbb97e10d12e7834dbcf8af175aa3d4f29aeb2ba8",
-  "source_target_sha256": "e185513bada57fb23095f4f65ef9a65e710d3754aab37c7485493d0c46474dd3"
+  "certificate_sha256": "dccc653c1ba84899ca0f141c63526b287799a65d1a4d83d7abccac4b3c14617c",
+  "source_target_sha256": "bef170efe63328f3d99c7e72277d19ce79e53ebb3068bb389c51d4d95616ef5e"
 }
