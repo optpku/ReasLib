@@ -227,3 +227,41 @@ lemma lowerSemicontinuous_value_le_liminf_along_sequence
       rfl
 
 end
+
+/-- A finite sum of extended-real-valued lower semicontinuous functions is lower semicontinuous. -/
+lemma lowerSemicontinuous_finset_sum_ereal
+    {κ α : Type*} [TopologicalSpace α] (a : Finset κ) (f : κ → α → EReal)
+    (ha : ∀ i ∈ a, LowerSemicontinuous (f i)) :
+    LowerSemicontinuous (fun x : α ↦ Finset.sum a (fun i ↦ f i x)) := by
+  classical
+  revert ha
+  refine Finset.induction_on a ?_ ?_
+  · intro _ha
+    -- The empty sum is the constant zero function.
+    simpa using (lowerSemicontinuous_const : LowerSemicontinuous (fun _ : α ↦ (0 : EReal)))
+  · intro i s hi ih hs
+    have hi_lsc : LowerSemicontinuous (f i) := hs i (by simp)
+    have hs_lsc : LowerSemicontinuous (fun x : α ↦ Finset.sum s (fun j ↦ f j x)) := by
+      -- Restrict the family hypothesis to the tail of the finite sum.
+      refine ih ?_
+      intro j hj
+      exact hs j (by simp [hj])
+    refine (lowerSemicontinuous_iff_le_liminf).2 ?_
+    intro x
+    have hi_le : f i x ≤ Filter.liminf (f i) (nhds x) := hi_lsc.le_liminf x
+    have hs_le :
+        Finset.sum s (fun j ↦ f j x) ≤
+          Filter.liminf (fun y ↦ Finset.sum s (fun j ↦ f j y)) (nhds x) := hs_lsc.le_liminf x
+    -- Rewrite the inserted sum as a head-plus-tail decomposition, then combine the liminf bounds.
+    calc
+      Finset.sum (insert i s) (fun j ↦ f j x) = f i x + Finset.sum s (fun j ↦ f j x) := by
+        simp [Finset.sum_insert, hi]
+      _ ≤
+          Filter.liminf (f i) (nhds x) +
+            Filter.liminf (fun y ↦ Finset.sum s (fun j ↦ f j y)) (nhds x) :=
+        add_le_add hi_le hs_le
+      _ ≤ Filter.liminf (fun y ↦ f i y + Finset.sum s (fun j ↦ f j y)) (nhds x) :=
+        EReal.le_liminf_add
+      _ = Filter.liminf (fun y ↦ Finset.sum (insert i s) (fun j ↦ f j y)) (nhds x) := by
+        simp [hi]
+

@@ -1,4 +1,5 @@
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import ReasLib.Analysis.Optimization.Proximal
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
 
@@ -21,9 +22,6 @@ variable
     (hg_closed : ∀ i, LowerSemicontinuous (g i))
     (hg_convex : ∀ i, is_convex_function (g i))
 
-set_option quotPrecheck false in
-local notation "BlockSpace" => (j : ι) → Ei j
-
 /- Theorem 11.2 is `source-facing` for a fixed Chapter 11 block. Its `core/canonical` owner is
 Chapter 10's prox-gradient mapping for the frozen one-block slice `block_coordinate_slice f x i`
 against the single penalty `g i`, while the family-valued Chapter 11 mapping `G^i_L(x)` is the
@@ -35,15 +33,21 @@ section
 
 variable (i : ι) [ProperSpace (Ei i)]
 
--- `hg_proper i` supplies the properness instance required by the proximal API.
+-- Local instance justification (proof-local temporary data): `hg_proper i` supplies the
+-- properness instance required by the existing class-based proximal and gradient-mapping API
+-- in this fixed-block section.
 local instance : IsProperExtendedRealFunction (g i) :=
   hg_proper i
 
--- `hg_closed i` supplies the lower-semicontinuity fact required by the class-based API.
+-- Local instance justification (proof-local temporary data): `hg_closed i` supplies the
+-- lower-semicontinuity Fact instance required by the existing class-based proximal and
+-- gradient-mapping API in this fixed-block section.
 local instance : Fact (LowerSemicontinuous (g i)) :=
   ⟨hg_closed i⟩
 
--- `hg_convex i` supplies the convexity fact required by the class-based API.
+-- Local instance justification (proof-local temporary data): `hg_convex i` supplies the
+-- convexity Fact instance required by the existing class-based proximal and gradient-mapping
+-- API in this fixed-block section.
 local instance : Fact (is_convex_function (g i)) :=
   ⟨hg_convex i⟩
 
@@ -51,7 +55,7 @@ local instance : Fact (is_convex_function (g i)) :=
 to the coordinate variable `y = x_i + d` moves the gradient statement from `0` to `x_i`
 without changing the block gradient. -/
 lemma translated_block_coordinate_slice_hasGradientAt
-    (x : BlockSpace)
+    (x : ((j : ι) → Ei j))
     (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :
     HasGradientAt
       (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i))
@@ -76,7 +80,7 @@ lemma translated_block_coordinate_slice_hasGradientAt
 /-- Helper for Theorem 11.2: the Chapter 11 one-block prox point is the unique proximal point of
 `(1 / L) g_i` at the forward block-gradient point. -/
 lemma block_partial_prox_grad_point_eq_prox_singleton
-    (L : PosReal) (x : BlockSpace) :
+    (L : PosReal) (x : ((j : ι) → Ei j)) :
     prox[((((1 / L : PosReal) : EReal) • g i))]
       (x i - (1 / L : ℝ) • block_gradient i x) =
         {T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i} := by
@@ -104,7 +108,7 @@ lemma translated_prox_point_eq_block_prox_point
     [IsProperExtendedRealFunction (g i)]
     [Fact (LowerSemicontinuous (g i))]
     [Fact (is_convex_function (g i))]
-    (L : PosReal) (x : BlockSpace)
+    (L : PosReal) (x : ((j : ι) → Ei j))
     (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :
     T[L; (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i)), g i] (x i) =
       T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i := by
@@ -166,7 +170,7 @@ lemma translated_gradient_mapping_eq_block_mapping
     [IsProperExtendedRealFunction (g i)]
     [Fact (LowerSemicontinuous (g i))]
     [Fact (is_convex_function (g i))]
-    (L : PosReal) (x : BlockSpace)
+    (L : PosReal) (x : ((j : ι) → Ei j))
     (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :
     G[L; (fun y : Ei i ↦ block_coordinate_slice f x i (y - x i)), g i] (x i) =
       G[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i := by
@@ -190,7 +194,7 @@ end BlockProximalGradientAssumptions
 /-- Helper for Theorem 11.2: the Chapter 11 one-block prox point is the current block minus the
 scaled block partial gradient mapping residual. -/
 lemma block_partial_prox_grad_point_eq_sub_gradient_mapping
-    (L : PosReal) (x : BlockSpace) :
+    (L : PosReal) (x : ((j : ι) → Ei j)) :
     T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i =
       x i - (1 / (L : ℝ)) • G[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i := by
   have hL_ne : (L : ℝ) ≠ 0 := ne_of_gt L.2
@@ -212,7 +216,7 @@ lemma block_partial_prox_grad_point_eq_sub_gradient_mapping
 yields the real-valued affine support inequality for the residual
 `G_L^i(x) - block_gradient i x`. -/
 lemma block_partial_gradient_mapping_support_ineq_real
-    (L : PosReal) (x : BlockSpace) :
+    (L : PosReal) (x : ((j : ι) → Ei j)) :
     T[L; g, block_gradient, hg_proper, hg_closed, hg_convex] x i ∈ effective_domain (g i) ∧
       ∀ y ∈ effective_domain (g i),
         inner ℝ
@@ -241,7 +245,7 @@ lemma block_partial_gradient_mapping_support_ineq_real
         (i := i)
         L
         x
-  rcases prox_singleton_implies_effective_domain_and_inner_support
+  rcases proximal_singleton_support
       (((μ : EReal) • g i))
       hscaled.1
       hscaled.2.2
@@ -387,7 +391,7 @@ lemma block_partial_gradient_mapping_support_ineq_real
 /-- Helper for Theorem 11.2: the two one-block support inequalities imply the quadratic norm
 bound for the Chapter 11 block partial gradient mappings. -/
 lemma block_partial_gradient_mapping_quadratic_bound
-    (L₁ L₂ : PosReal) (x : BlockSpace) :
+    (L₁ L₂ : PosReal) (x : ((j : ι) → Ei j)) :
     (1 / (L₁ : ℝ)) *
           ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ^ (2 : ℕ) +
         (1 / (L₂ : ℝ)) *
@@ -504,7 +508,7 @@ lemma block_partial_gradient_mapping_quadratic_bound
 lemma block_partial_gradient_mapping_norm_ratio_bounds
     {L₁ L₂ : PosReal}
     (hL : L₂ ≤ L₁)
-    (x : BlockSpace) :
+    (x : ((j : ι) → Ei j)) :
     ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ≤
         ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ∧
       ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₁ : ℝ) ≤
@@ -586,7 +590,7 @@ lemma block_partial_gradient_mapping_norm_ratio_bounds
 `G_L^i(x)` is monotone nondecreasing in the positive parameter `L`. Thus if `L₁ ≥ L₂ > 0`, then
 `‖G^i_{L₂}(x)‖ ≤ ‖G^i_{L₁}(x)‖`. -/
 theorem block_partial_gradient_mapping_norm_monotone
-    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : BlockSpace)
+    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : ((j : ι) → Ei j))
     (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :
     ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ ≤
       ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ :=
@@ -608,7 +612,7 @@ theorem block_partial_gradient_mapping_norm_monotone
 mapping `G_L^i(x)` is monotone nonincreasing in `L`. Thus if `L₁ ≥ L₂ > 0`, then
 `‖G^i_{L₁}(x)‖ / L₁ ≤ ‖G^i_{L₂}(x)‖ / L₂`. -/
 theorem block_partial_gradient_mapping_norm_div_stepsize_antitone
-    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : BlockSpace)
+    (L₁ L₂ : PosReal) (hL : L₂ ≤ L₁) (x : ((j : ι) → Ei j))
     (hblock : HasGradientAt (block_coordinate_slice f x i) (block_gradient i x) 0) :
     ‖G[L₁; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₁ : ℝ) ≤
       ‖G[L₂; g, block_gradient, hg_proper, hg_closed, hg_convex] x i‖ / (L₂ : ℝ) :=

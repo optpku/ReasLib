@@ -1,0 +1,117 @@
+{
+  "item_key": "F-c3e0f84c010390eaa35c603f",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/DualBlockMinimizationView.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "DualBlockMinimizationView.smoothTerm",
+      "certificate": "DualBlockMinimizationView.recovered_0",
+      "public_reference": "_root_.DualBlockMinimizationView.smoothTerm",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.regularizer",
+      "certificate": "DualBlockMinimizationView.recovered_1",
+      "public_reference": "_root_.DualBlockMinimizationView.regularizer",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.objective",
+      "certificate": "DualBlockMinimizationView.recovered_2",
+      "public_reference": "_root_.DualBlockMinimizationView.objective",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.smoothTerm_apply",
+      "certificate": "DualBlockMinimizationView.recovered_3",
+      "public_reference": "_root_.DualBlockMinimizationView.smoothTerm_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.regularizer_apply",
+      "certificate": "DualBlockMinimizationView.recovered_4",
+      "public_reference": "_root_.DualBlockMinimizationView.regularizer_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.objective_apply",
+      "certificate": "DualBlockMinimizationView.recovered_5",
+      "public_reference": "_root_.DualBlockMinimizationView.objective_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_dual_minimization_view_apply",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.dual_block_dual_minimization_view_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_minimization_view_gap_toReal_eq_dual_gap",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.dual_block_minimization_view_gap_toReal_eq_dual_gap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "DualBlockMinimizationView.mem_effective_domain_regularizer_iff",
+      "certificate": "DualBlockMinimizationView.recovered_8",
+      "public_reference": "_root_.DualBlockMinimizationView.mem_effective_domain_regularizer_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_value_mem_finite_domain_of_smooth_conjugate_mem_effective_domain",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.dual_value_mem_finite_domain_of_smooth_conjugate_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_value_mem_finite_domain_of_coordinatewise_dual_term",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.dual_value_mem_finite_domain_of_coordinatewise_dual_term",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_dual_term_mem_effective_domain_of_mem_finite_domain",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.block_dual_term_mem_effective_domain_of_mem_finite_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "initial_dual_point_mem_effective_domain_minimization_view",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.initial_dual_point_mem_effective_domain_minimization_view",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "memProx_implies_effectiveDomain_and_innerSupport",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.DualBlockMinimizationView.0.memProx_implies_effectiveDomain_and_innerSupport\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "memScaledProx_implies_effectiveDomain_and_innerSupport",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap12.DualBlockMinimizationView.0.memScaledProx_implies_effectiveDomain_and_innerSupport\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "dual_block_primal_y_step_mem_finite_domain",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.dual_block_primal_y_step_mem_finite_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "73d6f040bb0506790bf881b64b93ced696fa2b1f56e3c89d3f665f8726a3cd78",
+  "source_target_sha256": "f40ec1a7868aa972b2126b181ba00fc5e0b0d1a1e5165f623b9ef2d122378f9a"
+}

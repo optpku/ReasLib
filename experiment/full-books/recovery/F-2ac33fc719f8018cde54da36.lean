@@ -5,7 +5,6 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
-import ReasLib.Analysis.Convex.EffectiveDomain
 import ReasLib.Analysis.Convex.SeparableSum
 import ReasLib.Analysis.Optimization.SeparableProximal
 import ReasLib.Data.EReal.FiniteSum

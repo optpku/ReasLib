@@ -1,0 +1,129 @@
+{
+  "item_key": "F-ebd4d572512b0b9abb254dbc",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "cbpg_min_block_stepsize",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.cbpg_min_block_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cbpg_max_block_stepsize",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.cbpg_max_block_stepsize",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "cbpg_max_block_stepsize_def",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.cbpg_max_block_stepsize_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_stage_difference_single",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.cbpg_stage_difference_single",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_auxiliary_step_norm_eq_block_norm",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.cbpg_auxiliary_step_norm_eq_block_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_stage_difference_toPiLp_single",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.cbpg_stage_difference_toPiLp_single",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_auxiliary_iterate_mem_effective_domain_of_outer_iterate",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.cbpg_auxiliary_iterate_mem_effective_domain_of_outer_iterate",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_auxiliary_iterate_mem_effective_domain",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.cbpg_auxiliary_iterate_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_step_toPiLp_eq_sum_stage_differences",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.cbpg_outer_step_toPiLp_eq_sum_stage_differences",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_step_sq_norm_eq_sum_auxiliary_sq_norm",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.cbpg_outer_step_sq_norm_eq_sum_auxiliary_sq_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_auxiliary_sufficient_decrease_gradient_mapping",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.cbpg_auxiliary_sufficient_decrease_gradient_mapping",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_auxiliary_sufficient_decrease_step_norm",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.cbpg_auxiliary_sufficient_decrease_step_norm",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_objective_value_finite",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.cbpg_objective_value_finite",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_cycle_partial_additive_telescope",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.cbpg_outer_cycle_partial_additive_telescope",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_cycle_additive_telescope",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.cbpg_outer_cycle_additive_telescope",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_cycle_real_coefficient_bound",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.cbpg_outer_cycle_real_coefficient_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_outer_cycle_ereal_coefficient_bound",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.cbpg_outer_cycle_ereal_coefficient_bound",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "cbpg_sufficient_decrease_outer_step",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.cbpg_sufficient_decrease_outer_step",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a62b5b44fd500b2d1ba2b8cc796fc44c74863cfb7f301680dbe4e26a1f84d667",
+  "source_target_sha256": "0557129f284b3ae150bd3556f3fb1405890a47dc84fbbfcf79c6fc5b02647d80"
+}

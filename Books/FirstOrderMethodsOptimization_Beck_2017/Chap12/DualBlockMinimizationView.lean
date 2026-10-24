@@ -1,3 +1,6 @@
+import ReasLib.Analysis.Optimization.Proximal
+import ReasLib.Analysis.InnerProductSpace.Quadratic
+import ReasLib.Analysis.Convex.StrongDualSubdifferential
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Theorem_5_26
@@ -366,7 +369,7 @@ private lemma memProx_implies_effectiveDomain_and_innerSupport
       ∀ y ∈ effective_domain f, ((inner ℝ (x - u) (y - u) : ℝ) : EReal) ≤ f y - f u := by
   -- Route correction: use the original convex-perturbation proof directly from proximal
   -- membership, rather than trying to recover a singleton description first.
-  have hu_eff : u ∈ effective_domain f := mem_effective_domain_of_mem_prox f hf_proper x hu
+  have hu_eff : u ∈ effective_domain f := proximal_point_mem_effective_domain f hf_proper x hu
   refine ⟨hu_eff, ?_⟩
   intro y hy_eff
   by_cases hyu : y = u
@@ -457,7 +460,8 @@ private lemma memProx_implies_effectiveDomain_and_innerSupport
         calc
           (1 / 2 : ℝ) * ‖z - x‖ ^ (2 : ℕ) =
               (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) + inner ℝ (u - x) (z - u) +
-                (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) := quadratic_translate_identity x u z
+                (1 / 2 : ℝ) * ‖z - u‖ ^ (2 : ℕ) :=
+                  InnerProductSpace.half_norm_sub_sq_translate x u z
           _ = (1 / 2 : ℝ) * ‖u - x‖ ^ (2 : ℕ) - t * inner ℝ (x - u) (y - u) +
                 t ^ (2 : ℕ) * B := by
             rw [hz_sub, hinner_smul, hnorm_smul]
@@ -739,12 +743,17 @@ lemma dual_block_primal_y_step_mem_finite_domain
         have hstrong_raw :
             InnerProductSpace.toDualMap ℝ E ((u - yiNext) - u) ∈
               strongDualSubdifferential (g i) u := by
-          exact
-            (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
-              (g i)
-              (h_problem.g_proper i)
-              (u - yiNext)
-              u).2 hsupport_shift
+          refine
+            (mem_strongDualSubdifferential_iff_forall_mem_effective_domain
+              (g i) u (InnerProductSpace.toDualMap ℝ E ((u - yiNext) - u))).2
+              ⟨hsupport_shift.1, ?_⟩
+          intro y hy
+          have hsupport_add :
+              ((inner ℝ ((u - yiNext) - u) (y - u) : ℝ) : EReal) + g i u ≤ g i y :=
+            (EReal.le_sub_iff_add_le (.inl ((h_problem.g_proper i).ne_bot u))
+              (.inl (mem_effective_domain.mp hsupport_shift.1).ne)).1 (hsupport_shift.2 y hy)
+          change g i y ≥ g i u + (((inner ℝ ((u - yiNext) - u) (y - u) : ℝ) : EReal))
+          simpa [ge_iff_le, add_comm, add_left_comm, add_assoc] using hsupport_add
         have hstrong :
             InnerProductSpace.toDualMap ℝ E (-yiNext) ∈ strongDualSubdifferential (g i) u := by
           simpa [sub_eq_add_neg] using hstrong_raw

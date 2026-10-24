@@ -1,0 +1,304 @@
+{
+  "item_key": "F-6958686d75cd0dc7e5ea09c1",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_4.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "block_mem_effective_domain_of_mem_separableSum_effective_domain",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.block_mem_effective_domain_of_mem_separableSum_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "coordinate_eval_lowerSemicontinuous",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.LowerSemicontinuous.comp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "lowerSemicontinuous_finset_sum_ereal",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.lowerSemicontinuous_finset_sum_ereal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "separableSum_closed",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.separableSum_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "instFactLowerSemicontinuousSeparableSum",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.instFactLowerSemicontinuousSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "separableSum_convex",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.separableSum_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "instFactIsConvexFunctionSeparableSum",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.instFactIsConvexFunctionSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": null,
+      "certificate": "recovered_7",
+      "method": "original_removed_local_instance_payload_and_kernel_axiom_audit"
+    },
+    {
+      "source_name": "block_coordinate_update",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.block_coordinate_update",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_coordinate_update_apply_same",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.block_coordinate_update_apply_same",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_coordinate_update_apply_ne",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.block_coordinate_update_apply_ne",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_coordinate_update_eq_update",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.block_coordinate_update_eq_update",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_coordinate_slice",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.block_coordinate_slice",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_coordinate_slice_apply",
+      "certificate": "recovered_13",
+      "public_reference": "_root_.block_coordinate_slice_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "scaled_function_pcc_of_pos",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.scaled_function_pcc_of_pos",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_partial_prox_grad_point",
+      "certificate": "recovered_15",
+      "public_reference": "_root_.block_partial_prox_grad_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_partial_gradient_mapping",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.block_partial_gradient_mapping",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "block_partial_gradient_mapping_def",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.block_partial_gradient_mapping_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "block_partial_prox_grad_point_eq_singleton",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.block_partial_prox_grad_point_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem",
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions",
+      "method": "complete_original_structure_payload_and_canonical_proposition_equivalence"
+    },
+    {
+      "source_name": "instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.instIsBlockProximalGradientProblemOfBlockProximalGradientAssumptions",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.prox_point",
+      "certificate": "IsBlockProximalGradientProblem.recovered_22",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.prox_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.gradient_mapping",
+      "certificate": "IsBlockProximalGradientProblem.recovered_23",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.gradient_mapping",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.gradient_mapping_def",
+      "certificate": "IsBlockProximalGradientProblem.recovered_24",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.gradient_mapping_def",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.prox_point_eq_singleton",
+      "certificate": "IsBlockProximalGradientProblem.recovered_25",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.prox_point_eq_singleton",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.prox_point_mem_effective_domain",
+      "certificate": "IsBlockProximalGradientProblem.recovered_26",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.prox_point_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.block_coordinate_update_prox_point_mem_effective_domain",
+      "certificate": "IsBlockProximalGradientProblem.recovered_27",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.block_coordinate_update_prox_point_mem_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.block_partial_gradient_hasGradientAt",
+      "certificate": "IsBlockProximalGradientProblem.recovered_28",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.block_partial_gradient_hasGradientAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.f_effective_domain_nonempty",
+      "certificate": "IsBlockProximalGradientProblem.recovered_29",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.f_effective_domain_nonempty",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.mem_interior_effective_domain_of_mem_g_effective_domain",
+      "certificate": "IsBlockProximalGradientProblem.recovered_30",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.mem_interior_effective_domain_of_mem_g_effective_domain",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.interior_effective_domain_point",
+      "certificate": "IsBlockProximalGradientProblem.recovered_31",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.interior_effective_domain_point",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.interior_effective_domain_point_coe",
+      "certificate": "IsBlockProximalGradientProblem.recovered_32",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.interior_effective_domain_point_coe",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.f_proper",
+      "certificate": "IsBlockProximalGradientProblem.recovered_33",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.f_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "IsBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsBlockProximalGradientProblem",
+      "certificate": "IsBlockProximalGradientProblem.recovered_34",
+      "public_reference": "_root_.IsBlockProximalGradientProblem.instIsProperExtendedRealFunctionOfIsBlockProximalGradientProblem",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.toIsCompositeSmoothMinimizationProblem",
+      "certificate": "BlockProximalGradientAssumptions.recovered_35",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.toIsCompositeSmoothMinimizationProblem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.separableSum_proper",
+      "certificate": "BlockProximalGradientAssumptions.recovered_36",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.separableSum_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.instIsProperExtendedRealFunctionSeparableSumOfBlockProximalGradientAssumptions",
+      "certificate": "BlockProximalGradientAssumptions.recovered_37",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.instProperSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.separableSum_closed",
+      "certificate": "BlockProximalGradientAssumptions.recovered_38",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.separableSum_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.instFactLowerSemicontinuousSeparableSumOfBlockProximalGradientAssumptions",
+      "certificate": "BlockProximalGradientAssumptions.recovered_39",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.instFactLowerSemicontinuousSeparableSum",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.separableSum_convex",
+      "certificate": "BlockProximalGradientAssumptions.recovered_40",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.separableSum_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.instFactIsConvexFunctionSeparableSumOfBlockProximalGradientAssumptions",
+      "certificate": "BlockProximalGradientAssumptions.recovered_41",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.instFactIsConvexFunctionSeparableSumOfBlockProximalGradientAssumptions",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.piLp_separableSum_proper",
+      "certificate": "BlockProximalGradientAssumptions.recovered_42",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.piLp_separableSum_proper",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.piLp_separableSum_closed",
+      "certificate": "BlockProximalGradientAssumptions.recovered_43",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.piLp_separableSum_closed",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.piLp_separableSum_convex",
+      "certificate": "BlockProximalGradientAssumptions.recovered_44",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.piLp_separableSum_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.aggregate_prox_grad_operator",
+      "certificate": "BlockProximalGradientAssumptions.recovered_45",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.aggregate_prox_grad_operator",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.aggregate_gradient_mapping",
+      "certificate": "BlockProximalGradientAssumptions.recovered_46",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.aggregate_gradient_mapping",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "BlockProximalGradientAssumptions.f_toReal_differentiableOn_interior_effective_domain",
+      "certificate": "BlockProximalGradientAssumptions.recovered_47",
+      "public_reference": "_root_.BlockProximalGradientAssumptions.f_toReal_differentiableOn_interior_effective_domain",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8230749142d9be99f91e25b20848b334782177c218b3a98f6721882e33a7d9e7",
+  "source_target_sha256": "aaa58e20e4ea911974d3d581602e451dffa98548817da4bb0f747edde140b0d8"
+}

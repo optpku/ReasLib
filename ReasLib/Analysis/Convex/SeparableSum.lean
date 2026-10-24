@@ -5,6 +5,7 @@ public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Topology.Semicontinuity.Defs
 public import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Analysis.Convex.Function
+public import ReasLib.Topology.Semicontinuity.EReal
 
 @[expose] public section
 
@@ -124,3 +125,145 @@ instance instIsProperExtendedRealFunctionSeparableSum
   separableSum_proper f (fun i ↦ inferInstance)
 
 end SeparableSumProper
+
+section
+
+variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
+
+/-- A finite value of the block-separable regularizer forces each coordinate penalty to be finite.
+-/
+theorem block_mem_effective_domain_of_mem_separableSum_effective_domain
+    (g : (i : ι) → Ei i → EReal)
+    (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+    {x : (i : ι) → Ei i} (hx : x ∈ effective_domain (separableSum g)) (i : ι) :
+    x i ∈ effective_domain (g i) := by
+  classical
+  refine mem_effective_domain.mpr <| lt_top_iff_ne_top.mpr ?_
+  intro hgi_top
+  have hrest_ne_bot :
+      Finset.sum (Finset.univ.erase i) (fun j ↦ g j (x j)) ≠ ⊥ := by
+    exact finset_sum_ne_bot_of_forall_neBot
+      (fun j (_ : Unit) ↦ g j (x j)) (Finset.univ.erase i)
+      (fun j _ _ ↦ (hg_proper j).ne_bot (x j)) ()
+  have hsum :
+      Finset.sum Finset.univ (fun j ↦ g j (x j)) =
+        g i (x i) + Finset.sum (Finset.univ.erase i) (fun j ↦ g j (x j)) := by
+    symm
+    exact Finset.add_sum_erase Finset.univ (fun j ↦ g j (x j)) (Finset.mem_univ i)
+  have hsum_eq_top : separableSum g x = ⊤ := by
+    rw [separableSum_apply, hsum, hgi_top, EReal.top_add_of_ne_bot hrest_ne_bot]
+  exact (lt_top_iff_ne_top.mp (mem_effective_domain.mp hx)) hsum_eq_top
+
+end
+
+section
+
+variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
+variable [∀ i, TopologicalSpace (Ei i)]
+
+/-- The block-separable regularizer `x ↦ ∑ i, g_i(x_i)` is lower semicontinuous when every block
+penalty `g_i` is lower semicontinuous. -/
+theorem separableSum_closed
+    (g : (i : ι) → Ei i → EReal)
+    (hg_closed : ∀ i, LowerSemicontinuous (g i)) :
+    LowerSemicontinuous (separableSum g) := by
+  classical
+  have hcoord :
+      ∀ i, LowerSemicontinuous (fun x : ((j : ι) → Ei j) ↦ g i (x i)) := by
+    intro i
+    -- Each summand is the pullback of a block penalty along the `i`-th coordinate evaluation map.
+    exact (hg_closed i).comp (continuous_apply i)
+  -- Apply the `EReal`-specific finite-sum lemma to the coordinate summands.
+  simpa [separableSum] using
+    lowerSemicontinuous_finset_sum_ereal
+      (a := Finset.univ)
+      (f := fun i ↦ fun x : ((j : ι) → Ei j) ↦ g i (x i))
+      (fun i _ ↦ hcoord i)
+
+/-- Coordinatewise lower semicontinuity induces lower semicontinuity of the separable sum. -/
+instance instFactLowerSemicontinuousSeparableSum
+    (g : (i : ι) → Ei i → EReal) [∀ i, Fact (LowerSemicontinuous (g i))] :
+    Fact (LowerSemicontinuous (separableSum g)) :=
+  ⟨separableSum_closed g (fun i ↦ (Fact.out : LowerSemicontinuous (g i)))⟩
+
+end
+
+section
+
+variable {ι : Type u} [Fintype ι] {Ei : ι → Type v}
+variable [∀ i, AddCommMonoid (Ei i)] [∀ i, Module ℝ (Ei i)]
+
+/-- The block-separable regularizer `x ↦ ∑ i, g_i(x_i)` is convex when every block penalty `g_i`
+is proper and convex. -/
+theorem separableSum_convex
+    (g : (i : ι) → Ei i → EReal)
+    (hg_proper : ∀ i, IsProperExtendedRealFunction (g i))
+    (hg_convex : ∀ i, is_convex_function (g i)) :
+    is_convex_function (separableSum g) := by
+  classical
+  let e : ι ≃ Fin (Fintype.card ι) := Fintype.equivFin ι
+  let G : Fin (Fintype.card ι) → ((i : ι) → Ei i) → EReal :=
+    fun k x ↦ g (e.symm k) (x (e.symm k))
+  let x0 : (i : ι) → Ei i := fun i ↦ Classical.choose (hg_proper i).effective_domain_nonempty
+  have hx0 : ∀ i, x0 i ∈ effective_domain (g i) := by
+    intro i
+    exact Classical.choose_spec (hg_proper i).effective_domain_nonempty
+  have hG_proper : ∀ k : Fin (Fintype.card ι), IsProperExtendedRealFunction (G k) := by
+    intro k
+    refine ⟨?_, ?_⟩
+    · intro x
+      simpa [G] using (hg_proper (e.symm k)).ne_bot (x (e.symm k))
+    · refine ⟨x0, ?_⟩
+      simpa [G] using hx0 (e.symm k)
+  have hG : ∀ k : Fin (Fintype.card ι), is_convex_function (G k) := by
+    intro k
+    -- Each coordinate summand inherits convexity directly from the corresponding block penalty.
+    -- Local instance justification (proof-local temporary data): hG_proper k provides properness of G k for the target use of is_convex_function_iff_segment_ineq.
+    letI : IsProperExtendedRealFunction (G k) := hG_proper k
+    -- Local instance justification (proof-local temporary data): hg_proper (e.symm k) provides coordinate properness for the source use of is_convex_function_iff_segment_ineq.
+    letI : IsProperExtendedRealFunction (g (e.symm k)) := hg_proper (e.symm k)
+    rw [is_convex_function_iff_segment_ineq]
+    intro x hx y hy t ht
+    simpa [G] using
+      (is_convex_function_iff_segment_ineq (f := g (e.symm k))).1
+        (hg_convex (e.symm k))
+        (x (e.symm k))
+        hx
+        (y (e.symm k))
+        hy
+        ht
+  have hsum :
+      is_convex_function
+        (fun x : ((i : ι) → Ei i) ↦
+          ∑ k : Fin (Fintype.card ι), G k x) := by
+    simpa using
+      is_convex_function_finset_nonneg_weighted_sum
+        (s := Finset.univ)
+        (f := G)
+        (fun k _ ↦ hG k)
+        (fun k _ x ↦ (hG_proper k).ne_bot x)
+        (fun _ ↦ (1 : NNReal))
+  have hsum_eq :
+      (fun x : ((i : ι) → Ei i) ↦
+        ∑ k : Fin (Fintype.card ι), G k x) = separableSum g := by
+    funext x
+    -- Reindex the finite sum from `Fin (card ι)` back to the original block index type.
+    simpa [G, e, separableSum] using
+      (Fintype.sum_equiv e
+        (fun i ↦ g i (x i))
+        (fun k ↦ G k x)
+        (fun i ↦ by
+          simpa [G] using congrArg (fun j : ι ↦ g j (x j)) (e.left_inv i).symm)).symm
+  simpa [hsum_eq] using hsum
+
+/-- Proper convex coordinate functions induce convexity of the separable sum. -/
+instance instFactIsConvexFunctionSeparableSum
+    (g : (i : ι) → Ei i → EReal)
+    [∀ i, IsProperExtendedRealFunction (g i)] [∀ i, Fact (is_convex_function (g i))] :
+    Fact (is_convex_function (separableSum g)) :=
+  ⟨separableSum_convex g
+      (fun i ↦ (inferInstance : IsProperExtendedRealFunction (g i)))
+      (fun i ↦ (Fact.out : is_convex_function (g i)))⟩
+
+end
+
