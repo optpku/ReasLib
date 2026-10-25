@@ -1,0 +1,561 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+  "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+  "units": [
+    {
+      "item_key": "C-4dd3e58d5223f8eb7adfaa1e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_update",
+      "kind": "abbrev",
+      "line": 38,
+      "original_header": "abbrev ad_lpmm_basis_pursuit_x_update\n    (A : E \u2192\u2097[\u211d] Y) (\u03c1 : PosReal)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (xk : E) (b yk : Y) : E",
+      "natural_language_context": "The basis-pursuit specialization of the explicit soft-thresholded AD-LPMM `x`-update is the\nAlgorithm 15.10 formula with `\u03bb = 1` and `z^k = b`, under the standing positivity condition\n`0 < adlpmm_linearization_bound (1 : PosReal) A`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-ff2820cbedda46000575aea6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_alpha_parameter",
+      "kind": "abbrev",
+      "line": 46,
+      "original_header": "abbrev ad_lpmm_basis_pursuit_alpha_parameter\n    (A : E \u2192\u2097[\u211d] Y) (\u03c1 : PosReal)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A) :\n    ADLPMMLinearizationParameter \u03c1 A",
+      "natural_language_context": "The basis-pursuit `x`-linearization parameter is the canonical Chapter 15 owner\n`ad_lpmm_alpha_parameter` specialized to `\u03bb = 1` and `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-e6acb92b2bd240f3e78678b4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_alpha_parameter_coe",
+      "kind": "theorem",
+      "line": 54,
+      "original_header": "@[simp] theorem ad_lpmm_basis_pursuit_alpha_parameter_coe\n    (A : E \u2192\u2097[\u211d] Y) (\u03c1 : PosReal)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A) :\n    ((ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL : PosReal) : \u211d) =\n      (\u03c1 : \u211d) * adlpmm_linearization_bound (1 : PosReal) A",
+      "natural_language_context": "Coercing the basis-pursuit `x`-linearization parameter to `\u211d` returns `\u03b1 = \u03c1 L`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-128bdcf39ed75c7fdb030424",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_beta_parameter",
+      "kind": "abbrev",
+      "line": 63,
+      "original_header": "abbrev ad_lpmm_basis_pursuit_beta_parameter\n    (\u03c1 : PosReal) :\n    ADLPMMLinearizationParameter \u03c1 (-LinearMap.id : Y \u2192\u2097[\u211d] Y)",
+      "natural_language_context": "The basis-pursuit `z`-linearization parameter is the canonical Chapter 15 owner\n`ad_lpmm_beta_parameter` specialized to the fixed constraint `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-7559cd3b5462e5bdc4bb4c32",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_beta_parameter_coe",
+      "kind": "theorem",
+      "line": 69,
+      "original_header": "@[simp] theorem ad_lpmm_basis_pursuit_beta_parameter_coe\n    (\u03c1 : PosReal) :\n    ((ad_lpmm_basis_pursuit_beta_parameter \u03c1 :\n        ADLPMMLinearizationParameter \u03c1 (-LinearMap.id : Y \u2192\u2097[\u211d] Y)) : PosReal) = \u03c1",
+      "natural_language_context": "Coercing the basis-pursuit `z`-linearization parameter to `PosReal` returns `\u03b2 = \u03c1`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-a85fc1178e10bcd7ad67b3c4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "basisPursuitState",
+      "kind": "def",
+      "line": 77,
+      "original_header": "private def basisPursuitState\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) :\n    \u2115 \u2192 E \u00d7 Y\n  | 0 => (x0, y0)\n  | k + 1 =>\n      let statek",
+      "natural_language_context": "Internal recursive state for the basis-pursuit specialization of Algorithm 15.14, storing\nthe pair `(x^k, y^k)` with the fixed branch `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-e1973b1ec3383f3fc2254949",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x",
+      "kind": "def",
+      "line": 90,
+      "original_header": "def ad_lpmm_basis_pursuit_x\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) :\n    \u2115 \u2192 E",
+      "natural_language_context": "The basis-pursuit `x`-iterates from Algorithm 15.14, obtained by recursively applying the\nsoft-thresholded Chapter 15 `x`-update with `\u03bb = 1` and `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-0651f2ce09e36aa84fcdf61c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_y",
+      "kind": "def",
+      "line": 99,
+      "original_header": "def ad_lpmm_basis_pursuit_y\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) :\n    \u2115 \u2192 Y",
+      "natural_language_context": "The basis-pursuit multiplier iterates from Algorithm 15.14, obtained by recursively applying\nthe canonical affine multiplier update with `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-e4e67259f87a6a98dca3444d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_zero",
+      "kind": "theorem",
+      "line": 109,
+      "original_header": "theorem ad_lpmm_basis_pursuit_x_zero\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) :\n    ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 0 = x0",
+      "natural_language_context": "The basis-pursuit `x`-sequence starts from `x^0 = x0`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_update"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_alpha_parameter"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_alpha_parameter_coe"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_beta_parameter"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_beta_parameter_coe"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_y"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_y_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "basisPursuitScaledL1Regularizer_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "basisPursuitXUpdate_eq_ownerCenterSoftThreshold"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_update_mem_adlpmm_x_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_succ_mem_adlpmm_x_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_x_succ_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_y_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_y_succ_eq"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "singletonIndicator_point_mem_adlpmm_z_step"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "ad_lpmm_basis_pursuit_trajectory"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-cbb60ab0fdcd3900e4cabbd3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_y_zero",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem ad_lpmm_basis_pursuit_y_zero\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) :\n    ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 0 = y0",
+      "natural_language_context": "The basis-pursuit multiplier sequence starts from `y^0 = y0`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-702e41256afc26191f79547c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_succ",
+      "kind": "theorem",
+      "line": 128,
+      "original_header": "theorem ad_lpmm_basis_pursuit_x_succ\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) (k : \u2115) :\n    ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 (k + 1) =\n      ad_lpmm_basis_pursuit_x_update A \u03c1 hL\n        (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 k)\n        b\n        (ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 k)",
+      "natural_language_context": "At every iteration `k`, the next basis-pursuit `x`-iterate is the canonical Chapter 15\nsoft-thresholding update specialized to `\u03bb = 1` and `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-e4758feed08df228eef6715f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "basisPursuitScaledL1Regularizer_eq",
+      "kind": "theorem",
+      "line": 142,
+      "original_header": "theorem basisPursuitScaledL1Regularizer_eq\n    (\u03b1 : PosReal) :\n    ((((1 / \u03b1 : PosReal) : EReal) \u2022 ad_lpmm_l1_regularizer (1 : NNReal)) : E \u2192 EReal) =\n      fun x : E \u21a6 ((((1 : \u211d) / (\u03b1 : \u211d)) * \u2016x\u2016\u2081 : \u211d) : EReal)",
+      "natural_language_context": "Helper for Algorithm 15.14: scaling the basis-pursuit `\u2113\u00b9` regularizer by `(1 / \u03b1)`\nspecializes the generic Chapter 15 `\u2113\u00b9` scaling formula to the case `\u03bb = 1`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-7023025c2cd3cbbd5c08b39c",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "basisPursuitXUpdate_eq_ownerCenterSoftThreshold",
+      "kind": "theorem",
+      "line": 152,
+      "original_header": "theorem basisPursuitXUpdate_eq_ownerCenterSoftThreshold\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y) (b : Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (xk : E) (yk : Y) :\n    ad_lpmm_basis_pursuit_x_update A \u03c1 hL xk b yk =\n      T_[((1 : \u211d) / ((ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL : PosReal) : \u211d))]\n        (xk - (((\u03c1 / (ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL : PosReal)) : PosReal) : \u211d) \u2022\n          A.adjoint (A xk + (-LinearMap.id : Y \u2192\u2097[\u211d] Y) b - (0 : Y) + (1 / (\u03c1 : \u211d)) \u2022 yk))",
+      "natural_language_context": "Helper for Algorithm 15.14: the basis-pursuit `x`-update matches the owner soft-threshold\nformula when the residual is written in the unsimplified `Algorithm 15.5` normal form.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-79112079c4d0df05d3e35978",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_update_mem_adlpmm_x_step",
+      "kind": "theorem",
+      "line": 174,
+      "original_header": "theorem ad_lpmm_basis_pursuit_x_update_mem_adlpmm_x_step\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y) (b : Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (xk : E) (yk : Y) :\n    ad_lpmm_basis_pursuit_x_update A \u03c1 hL xk b yk \u2208\n      adlpmm_x_step (ad_lpmm_l1_regularizer (1 : NNReal)) \u03c1\n        (ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL) A (-LinearMap.id) 0\n        xk\n        b\n        yk",
+      "natural_language_context": "Helper for Algorithm 15.14: the basis-pursuit one-step `x`-update is the generic\nAlgorithm 15.10 `x`-step specialized to `\u03bb = 1` and `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-aeae16e62648af4223ec53fa",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_succ_mem_adlpmm_x_step",
+      "kind": "theorem",
+      "line": 197,
+      "original_header": "theorem ad_lpmm_basis_pursuit_x_succ_mem_adlpmm_x_step\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y) (b : Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (x0 : E) (y0 : Y) (k : \u2115) :\n    ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 (k + 1) \u2208\n      adlpmm_x_step (ad_lpmm_l1_regularizer (1 : NNReal)) \u03c1\n        (ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL) A (-LinearMap.id) 0\n        (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 k)\n        b\n        (ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 k)",
+      "natural_language_context": "The next basis-pursuit `x`-iterate belongs to the canonical Chapter 15 linear-composite\nAD-LPMM `x`-step set specialized to the `\u2113\u00b9` term and the fixed value `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-9551d319f9b94350646824cf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_x_succ_eq",
+      "kind": "theorem",
+      "line": 217,
+      "original_header": "theorem ad_lpmm_basis_pursuit_x_succ_eq\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) (k : \u2115) :\n    ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 (k + 1) =\n      T_[((1 : \u211d) / (adlpmm_linearization_bound (1 : PosReal) A * (\u03c1 : \u211d)))]\n        (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 k -\n          (1 / adlpmm_linearization_bound (1 : PosReal) A : \u211d) \u2022\n            A.adjoint\n              (A (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 k) - b +\n                (1 / (\u03c1 : \u211d)) \u2022 ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 k))",
+      "natural_language_context": "Expanding the recursive basis-pursuit `x`-step gives the textbook soft-thresholding formula\nfrom Algorithm 15.14.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-c3f93d1414bd8c03c1961fb7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_y_succ",
+      "kind": "theorem",
+      "line": 241,
+      "original_header": "theorem ad_lpmm_basis_pursuit_y_succ\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) (k : \u2115) :\n    ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 (k + 1) =\n      admm_multiplier_update \u03c1 A (-LinearMap.id) 0\n        (ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 k)\n        (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 (k + 1))\n        b",
+      "natural_language_context": "At every iteration `k`, the next basis-pursuit multiplier iterate is the canonical affine\nmultiplier update specialized to `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-2e25b9db97614052e4f40b4a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_y_succ_eq",
+      "kind": "theorem",
+      "line": 255,
+      "original_header": "theorem ad_lpmm_basis_pursuit_y_succ_eq\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (b : Y) (x0 : E) (y0 : Y) (k : \u2115) :\n    ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 (k + 1) =\n      ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0 k +\n        (\u03c1 : \u211d) \u2022 (A (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0 (k + 1)) - b)",
+      "natural_language_context": "Expanding the recursive basis-pursuit multiplier step gives the textbook affine formula\n`y^(k+1) = y^k + \u03c1 (A x^(k+1) - b)`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-bfdbddf2fc0723fcdf20fac4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "singletonIndicator_point_mem_adlpmm_z_step",
+      "kind": "theorem",
+      "line": 269,
+      "original_header": "theorem singletonIndicator_point_mem_adlpmm_z_step\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y) (b : Y)\n    (xNext : E) (yk : Y) :\n    b \u2208 adlpmm_z_step (\u03b4_ ({b} : Set Y)) \u03c1\n      ((ad_lpmm_basis_pursuit_beta_parameter \u03c1 :\n          ADLPMMLinearizationParameter \u03c1 (-LinearMap.id : Y \u2192\u2097[\u211d] Y)) : PosReal)\n      A (-LinearMap.id) 0 xNext b yk",
+      "natural_language_context": "Helper for Algorithm 15.14: the fixed singleton constraint `\u03b4_ ({b})` forces the next\n`z`-iterate to stay equal to `b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    },
+    {
+      "item_key": "C-76f232ac78f695437e50f7c9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Algorithm_15_14.lean",
+      "chapter": "Chap15",
+      "source_name": "ad_lpmm_basis_pursuit_trajectory",
+      "kind": "theorem",
+      "line": 320,
+      "original_header": "theorem ad_lpmm_basis_pursuit_trajectory\n    (\u03c1 : PosReal) (A : E \u2192\u2097[\u211d] Y) (b : Y)\n    (hL : 0 < adlpmm_linearization_bound (1 : PosReal) A)\n    (x0 : E) (y0 : Y) :\n    IsADLPMMTrajectory \u03c1 A (-LinearMap.id) 0\n      (ad_lpmm_basis_pursuit_alpha_parameter A \u03c1 hL) (ad_lpmm_basis_pursuit_beta_parameter \u03c1)\n      (ad_lpmm_l1_regularizer (1 : NNReal)) (\u03b4_ ({b} : Set Y))\n      (ad_lpmm_basis_pursuit_x \u03c1 A hL b x0 y0) (fun _ \u21a6 b)\n      (ad_lpmm_basis_pursuit_y \u03c1 A hL b x0 y0) x0 b y0",
+      "natural_language_context": "Algorithm 15.14: the explicit basis-pursuit iterates form the canonical linear-composite\nAD-LPMM trajectory with `h\u2081 x = \u2016x\u2016\u2081`, `h\u2082 = \u03b4_ ({b} : Set Y)`, `\u03b1 = \u03c1 L`,\n`\u03b2 = \u03c1`, and the fixed `z^k = b`.",
+      "source_sha256": "37c99389f1be315cc018e681eea610d9e3394b4977f1331e0e1011273f3a226b",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_53",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap15.Algorithm_15_10"
+      ]
+    }
+  ]
+}

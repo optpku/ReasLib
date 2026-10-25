@@ -1,0 +1,72 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_18.lean",
+  "source_sha256": "54075cd7f0816d44760eb774da94b9cd9b270532e17831b3eee848a442f59b26",
+  "units": [
+    {
+      "item_key": "C-9e2db12ce7db1a033c37e010",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_18.lean",
+      "chapter": "Chap12",
+      "source_name": "DualBlockProximalGradient.IsSuperlevelRadius",
+      "kind": "def",
+      "line": 39,
+      "original_header": "def IsSuperlevelRadius\n    {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) (α R : PosReal) : Prop",
+      "natural_language_context": "A positive real `R` is a radius for the `α`-superlevel set of the block dual objective when\nevery point of that superlevel set is within Euclidean product distance `R` of every optimal dual\npoint.",
+      "source_sha256": "54075cd7f0816d44760eb774da94b9cd9b270532e17831b3eee848a442f59b26",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_17",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-e469e1718b7c281be55b40d7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_18.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem",
+      "kind": "class",
+      "line": 55,
+      "original_header": "class IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem\n    {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) (σ : PosReal) : Prop\n    extends IsDualBlockProximalGradientProblem f g σ where\n  dual_optimal_set_nonempty :\n    (Λ*(f, g)).Nonempty\n  bounded_dual_superlevel_distance_to_each_optimal_point (α : PosReal) :\n    ∃ Rα : PosReal,\n      DualBlockProximalGradient.IsSuperlevelRadius f g α Rα\n\nnamespace IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem\n\nvariable {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}\n\n/-- The source-facing pairwise superlevel bound from Definition 12.18 implies the weaker canonical\ndistance-to-optimal-set estimate used downstream. -/",
+      "natural_language_context": "Definition 12.18 is `source-facing`: under Assumption 12.14, the block dual optimal set `Λ*`\nis nonempty and, for every `α > 0`, every dual point `y` with `q(y) ≥ α` lies within a uniformly\nbounded Euclidean product distance of every optimal dual solution `y* ∈ Λ*`, where\n`q(y) = -f*(∑ i, y_i) - ∑ i, g_i*(-y_i)`.\n\nThe stronger pairwise bound is primitive source data. The weaker canonical\n`infDist y Λ* ≤ Rα` reformulation is derived API below.",
+      "source_sha256": "54075cd7f0816d44760eb774da94b9cd9b270532e17831b3eee848a442f59b26",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_17",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-054ce646497f11c9ae553dd1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Definition_12_18.lean",
+      "chapter": "Chap12",
+      "source_name": "IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem.bounded_dual_superlevel_distance_to_optimal_set",
+      "kind": "theorem",
+      "line": 70,
+      "original_header": "theorem bounded_dual_superlevel_distance_to_optimal_set\n    (h : IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem f g σ) (α : PosReal) :\n    ∃ Rα : PosReal,\n      ∀ (y : PiLp (2 : ENNReal) (fun _ : Fin p ↦ E))\n        (_ : ((α : ℝ) : EReal) ≤ q(f, g) y.ofLp),\n        infDist y {yStar | yStar.ofLp ∈ Λ*(f, g)} ≤ Rα",
+      "natural_language_context": "The source-facing pairwise superlevel bound from Definition 12.18 implies the weaker canonical\ndistance-to-optimal-set estimate used downstream.",
+      "source_sha256": "54075cd7f0816d44760eb774da94b9cd9b270532e17831b3eee848a442f59b26",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_15",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_17",
+        "Mathlib"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Complex.Exponential
-public import Mathlib.Analysis.InnerProductSpace.Convex
-public import Mathlib.Analysis.Convex.StrictConvexSpace
+public import Mathlib.Analysis.SpecialFunctions.Exponential
+public import ReasLib.Analysis.Complex.Partial
+public import ReasLib.Analysis.Complex.Triangle
+public import ReasLib.Algebra.Complex.Order
 
 @[expose] public section
 
@@ -14,45 +16,29 @@ section Section06
 In Lean, this is identified with the existing type `ℂ`. -/
 abbrev complexNumbers : Type := ℂ
 
-/- Every complex number can be written in the form `a + b i` with `a b : ℝ`.
-(Source declaration: `complexNumbers_exists_real_imag`.) -/
+/- complexNumbers_exists_real_imag: every complex number can be written in the form
+`a + b i` with `a b : ℝ`, using its real and imaginary parts. -/
 #check (Complex.re_add_im : ∀ z : ℂ, (z.re : ℂ) + z.im * Complex.I = z)
 
-/-- Helper for Lemma 4.6.2: every complex number admits a real-imaginary pair
+/- helperForLemma_4_6_2_canonicalDecompositionExists: Helper for Lemma 4.6.2: every complex number admits a real-imaginary pair
 representation `z = a + bi`. -/
-lemma helperForLemma_4_6_2_canonicalDecompositionExists (z : ℂ) :
-    ∃ p : ℝ × ℝ, z = (p.1 : ℂ) + (p.2 : ℂ) * Complex.I := by
-  refine ⟨(z.re, z.im), ?_⟩
-  simpa using (Complex.re_add_im z).symm
+#check (Complex.re_add_im : ∀ z : ℂ, (z.re : ℂ) + z.im * Complex.I = z)
 
-/-- Helper for Lemma 4.6.2: any representation `z = a + bi` must use
+/- helperForLemma_4_6_2_coordinatesFromRepresentation: Helper for Lemma 4.6.2: any representation `z = a + bi` must use
 `a = Re(z)` and `b = Im(z)`. -/
-lemma helperForLemma_4_6_2_coordinatesFromRepresentation {z : ℂ} {p : ℝ × ℝ}
-    (h : z = (p.1 : ℂ) + (p.2 : ℂ) * Complex.I) :
-    p.1 = z.re ∧ p.2 = z.im := by
-  have hRe : z.re = p.1 := by
-    exact (congrArg Complex.re h).trans (by simp)
-  have hIm : z.im = p.2 := by
-    exact (congrArg Complex.im h).trans (by simp)
-  exact ⟨hRe.symm, hIm.symm⟩
+#check (Equiv.eq_symm_apply Complex.equivRealProd : ∀ {p : ℝ × ℝ} {z : ℂ},
+  z = Complex.equivRealProd.symm p ↔ Complex.equivRealProd z = p)
 
-/-- Helper for Lemma 4.6.2: the pair `(Re z, Im z)` is the unique coefficient
+/- helperForLemma_4_6_2_uniqueDecompositionPair: Helper for Lemma 4.6.2: the pair `(Re z, Im z)` is the unique coefficient
 pair in a decomposition `z = a + bi`. -/
-lemma helperForLemma_4_6_2_uniqueDecompositionPair (z : ℂ) (p : ℝ × ℝ)
-    (h : z = (p.1 : ℂ) + (p.2 : ℂ) * Complex.I) :
-    p = (z.re, z.im) := by
-  rcases helperForLemma_4_6_2_coordinatesFromRepresentation h with ⟨h1, h2⟩
-  exact Prod.ext h1 h2
+#check (Equiv.eq_symm_apply Complex.equivRealProd : ∀ {p : ℝ × ℝ} {z : ℂ},
+  z = Complex.equivRealProd.symm p ↔ Complex.equivRealProd z = p)
 
-/-- Helper for Lemma 4.6.2: the imaginary unit squares to `-1`. -/
-lemma helperForLemma_4_6_2_iSquared :
-    Complex.I ^ 2 = (-1 : ℂ) := by
-  simpa using Complex.I_sq
+/- helperForLemma_4_6_2_iSquared: Helper for Lemma 4.6.2: the imaginary unit squares to `-1`. -/
+#check (Complex.I_sq : Complex.I ^ 2 = (-1 : ℂ))
 
-/-- Helper for Lemma 4.6.2: negation agrees with multiplication by `-1`. -/
-lemma helperForLemma_4_6_2_negEqualsNegOneMul (z : ℂ) :
-    -z = ((-1 : ℂ) * z) := by
-  simpa using (neg_one_mul z).symm
+/- helperForLemma_4_6_2_negEqualsNegOneMul: Helper for Lemma 4.6.2: negation agrees with multiplication by `-1`. -/
+#check (neg_one_mul : ∀ z : ℂ, (-1 : ℂ) * z = -z)
 
 /-- Lemma 4.6.2: every `z : ℂ` has a unique decomposition `z = a + b i` with
 `a, b : ℝ`; moreover `i^2 = -1` and `-z = (-1)z` for all `z : ℂ`. -/
@@ -62,18 +48,13 @@ theorem complex_unique_decomposition_i_sq_and_neg_mul :
     (∀ z : ℂ, -z = ((-1 : ℂ) * z)) := by
   constructor
   · intro z
-    rcases helperForLemma_4_6_2_canonicalDecompositionExists z with ⟨p, hp⟩
-    refine ⟨p, hp, ?_⟩
-    intro q hq
-    have hp' : p = (z.re, z.im) :=
-      helperForLemma_4_6_2_uniqueDecompositionPair z p hp
-    have hq' : q = (z.re, z.im) :=
-      helperForLemma_4_6_2_uniqueDecompositionPair z q hq
-    exact hq'.trans hp'.symm
-  constructor
-  · exact helperForLemma_4_6_2_iSquared
-  · intro z
-    exact helperForLemma_4_6_2_negEqualsNegOneMul z
+    refine ⟨(z.re, z.im), (Complex.re_add_im z).symm, ?_⟩
+    intro p hp
+    have hpair : Complex.equivRealProd z = p :=
+      (Complex.equivRealProd.eq_symm_apply).mp (by
+        simpa only [Complex.equivRealProd_symm_apply] using hp)
+    exact hpair.symm
+  exact ⟨Complex.I_sq, fun z => (neg_one_mul z).symm⟩
 
 /-- Definition 4.6.2 (Complex numbers): (i) a complex number is an ordered pair
 `(a, b)` with `a, b ∈ ℝ`; (ii) equality is componentwise, i.e. `(a, b) = (c, d)`
@@ -134,38 +115,36 @@ def complexPairMulOneData :
       complexNumbersAsPairs :=
   (fun z w => (z.1 * w.1 - z.2 * w.2, z.1 * w.2 + z.2 * w.1), (1, 0))
 
-/-- Definition 4.6.5 (Embedding of real numbers into complex numbers): define
+/- Definition 4.6.5 (Embedding of real numbers into complex numbers): define
 `ι : ℝ → ℂ` by identifying `x : ℝ` with `(x, 0)` in `ℂ`. -/
-def realToComplexEmbedding : ℝ → ℂ :=
-  fun x => (x : ℂ)
+#check (Complex.ofReal : ℝ → ℂ)
 
 /-- The embedding of real numbers into complex numbers preserves equality,
 addition, negation, and multiplication. -/
 theorem realToComplexEmbedding_respects_operations :
-    (∀ x y : ℝ, x = y ↔ realToComplexEmbedding x = realToComplexEmbedding y) ∧
+    (∀ x y : ℝ, x = y ↔ Complex.ofReal x = Complex.ofReal y) ∧
     (∀ x₁ x₂ : ℝ,
-      realToComplexEmbedding (x₁ + x₂) =
-        realToComplexEmbedding x₁ + realToComplexEmbedding x₂) ∧
-    (∀ x : ℝ, realToComplexEmbedding (-x) = -realToComplexEmbedding x) ∧
+      Complex.ofReal (x₁ + x₂) =
+        Complex.ofReal x₁ + Complex.ofReal x₂) ∧
+    (∀ x : ℝ, Complex.ofReal (-x) = -Complex.ofReal x) ∧
     (∀ x₁ x₂ : ℝ,
-      realToComplexEmbedding (x₁ * x₂) =
-        realToComplexEmbedding x₁ * realToComplexEmbedding x₂) := by
+      Complex.ofReal (x₁ * x₂) =
+        Complex.ofReal x₁ * Complex.ofReal x₂) := by
   constructor
   · intro x y
-    simpa [realToComplexEmbedding]
+    simpa only [Complex.ofReal_inj, Complex.ofReal_add, Complex.ofReal_neg, Complex.ofReal_mul]
   constructor
   · intro x₁ x₂
-    simpa [realToComplexEmbedding]
+    simpa only [Complex.ofReal_inj, Complex.ofReal_add, Complex.ofReal_neg, Complex.ofReal_mul]
   constructor
   · intro x
-    simpa [realToComplexEmbedding]
+    simpa only [Complex.ofReal_inj, Complex.ofReal_add, Complex.ofReal_neg, Complex.ofReal_mul]
   · intro x₁ x₂
-    simpa [realToComplexEmbedding]
+    simpa only [Complex.ofReal_inj, Complex.ofReal_add, Complex.ofReal_neg, Complex.ofReal_mul]
 
-/-- Definition 4.6.6 (Imaginary unit): the imaginary unit is the complex number
+/- Definition 4.6.6 (Imaginary unit): the imaginary unit is the complex number
 `i ∈ ℂ` defined by `i := (0, 1)`. -/
-def imaginaryUnit : ℂ :=
-  ⟨0, 1⟩
+#check (Complex.I : ℂ)
 
 /-- A complex number is real when its imaginary part vanishes. -/
 def IsRealComplex (z : ℂ) : Prop :=
@@ -192,54 +171,30 @@ theorem complex_real_imaginary_parts_and_conjugate (z : ℂ) :
   · simp [IsPurelyImaginaryComplex]
   · simpa [sub_eq_add_neg, mul_comm] using (Complex.re_add_im (star z)).symm
 
-/-- Helper for Proposition 4.6.2: `Re(z)` equals `(z + \bar z)/2` written with
+/- helperForProposition_4_6_2_re_eq_add_star: Helper for Proposition 4.6.2: `Re(z)` equals `(z + \bar z)/2` written with
 `star`. -/
-lemma helperForProposition_4_6_2_re_eq_add_star (z : ℂ) :
-    (z.re : ℂ) = (z + star z) / (2 : ℂ) := by
-  simpa using (Complex.re_eq_add_conj z)
+#check (Complex.re_eq_add_conj : ∀ z : ℂ, (z.re : ℂ) = (z + star z) / (2 : ℂ))
 
-/-- Helper for Proposition 4.6.2: `Im(z)` equals `(z - \bar z)/(2i)` written
+/- helperForProposition_4_6_2_im_eq_sub_star: Helper for Proposition 4.6.2: `Im(z)` equals `(z - \bar z)/(2i)` written
 with `star`. -/
-lemma helperForProposition_4_6_2_im_eq_sub_star (z : ℂ) :
-    (z.im : ℂ) = (z - star z) / ((2 : ℂ) * Complex.I) := by
-  simpa using (Complex.im_eq_sub_conj z)
+#check (Complex.im_eq_sub_conj : ∀ z : ℂ, (z.im : ℂ) = (z - star z) / ((2 : ℂ) * Complex.I))
 
 /-- Proposition 4.6.2: for every complex number `z ∈ ℂ`,
 `Re(z) = (z + \overline{z}) / 2` and `Im(z) = (z - \overline{z}) / (2i)`. -/
 theorem complex_re_and_im_eq_conjugate_formulas (z : ℂ) :
     ((z.re : ℂ) = (z + star z) / (2 : ℂ)) ∧
     ((z.im : ℂ) = (z - star z) / ((2 : ℂ) * Complex.I)) := by
-  constructor
-  · exact helperForProposition_4_6_2_re_eq_add_star z
-  · exact helperForProposition_4_6_2_im_eq_sub_star z
+  exact ⟨Complex.re_eq_add_conj z, Complex.im_eq_sub_conj z⟩
 
-/-- Helper for Lemma 4.6.3: complex conjugation preserves addition,
-negation, and multiplication. -/
-lemma helperForLemma_4_6_3_conj_add_neg_mul (z w : ℂ) :
-    star (z + w) = star z + star w ∧
-    star (-z) = -star z ∧
-    star (z * w) = star z * star w := by
-  constructor
-  · simpa using (starRingEnd ℂ).map_add z w
-  constructor
-  · simpa using (starRingEnd ℂ).map_neg z
-  · simpa using (starRingEnd ℂ).map_mul z w
+/- helperForLemma_4_6_3_conj_involutive: Helper for Lemma 4.6.3: complex conjugation is involutive. -/
+#check (star_star : ∀ z : ℂ, star (star z) = z)
 
-/-- Helper for Lemma 4.6.3: complex conjugation is involutive. -/
-lemma helperForLemma_4_6_3_conj_involutive (z : ℂ) :
-    star (star z) = z := by
-  simpa using (star_star z)
+/- helperForLemma_4_6_3_conj_eq_iff_eq: Helper for Lemma 4.6.3: complex conjugation is injective. -/
+#check (star_inj : ∀ {z w : ℂ}, star z = star w ↔ z = w)
 
-/-- Helper for Lemma 4.6.3: complex conjugation is injective. -/
-lemma helperForLemma_4_6_3_conj_eq_iff_eq (z w : ℂ) :
-    star z = star w ↔ z = w := by
-  simpa using (star_injective.eq_iff (a := z) (b := w))
-
-/-- Helper for Lemma 4.6.3: fixed points of conjugation are exactly the real
+/- helperForLemma_4_6_3_conj_fixed_iff_isReal: Helper for Lemma 4.6.3: fixed points of conjugation are exactly the real
 complex numbers. -/
-lemma helperForLemma_4_6_3_conj_fixed_iff_isReal (z : ℂ) :
-    star z = z ↔ IsRealComplex z := by
-  simpa [IsRealComplex] using (Complex.conj_eq_iff_im (z := z))
+#check (Complex.conj_eq_iff_im : ∀ {z : ℂ}, star z = z ↔ IsRealComplex z)
 
 /-- Lemma 4.6.3 (Complex conjugation is an involution): for `z w : ℂ`,
 complex conjugation satisfies
@@ -258,18 +213,9 @@ theorem complex_conjugation_involution (z w : ℂ) :
     star (star z) = z ∧
     (star z = star w ↔ z = w) ∧
     (star z = z ↔ IsRealComplex z) := by
-  rcases helperForLemma_4_6_3_conj_add_neg_mul z w with ⟨hAdd, hNeg, hMul⟩
-  constructor
-  · exact hAdd
-  constructor
-  · exact hNeg
-  constructor
-  · exact hMul
-  constructor
-  · exact helperForLemma_4_6_3_conj_involutive z
-  constructor
-  · exact helperForLemma_4_6_3_conj_eq_iff_eq z w
-  · exact helperForLemma_4_6_3_conj_fixed_iff_isReal z
+  refine ⟨(starRingEnd ℂ).map_add z w, (starRingEnd ℂ).map_neg z,
+    (starRingEnd ℂ).map_mul z w, star_star z, star_inj, ?_⟩
+  exact Complex.conj_eq_iff_im
 
 /-- Definition 4.6.8 (Complex absolute value): for `z = a + bi` with
 `a b : ℝ`, the complex absolute value is the nonnegative real number
@@ -278,46 +224,19 @@ the complex norm `‖z‖`. -/
 noncomputable abbrev complexAbsoluteValue (z : ℂ) : ℝ :=
   ‖z‖
 
-/-- Lemma 4.6.4: for every `z ∈ ℂ`, the complex absolute value `|z|` is a
+/- Lemma 4.6.4: for every `z ∈ ℂ`, the complex absolute value `|z|` is a
 non-negative real number. -/
-theorem complexAbsoluteValue_nonnegative (z : ℂ) :
-    0 ≤ complexAbsoluteValue z := by
-  simpa [complexAbsoluteValue] using norm_nonneg z
+#check (norm_nonneg : ∀ z : ℂ, 0 ≤ complexAbsoluteValue z)
 
-/-- Lemma 4.6.5: for every `z ∈ ℂ`, we have `|z| = 0` if and only if `z = 0`. -/
-theorem complexAbsoluteValue_eq_zero_iff (z : ℂ) :
-    complexAbsoluteValue z = 0 ↔ z = 0 := by
-  simpa [complexAbsoluteValue] using (norm_eq_zero : ‖z‖ = 0 ↔ z = 0)
+/- Lemma 4.6.5: for every `z ∈ ℂ`, we have `|z| = 0` if and only if `z = 0`. -/
+#check (norm_eq_zero : ∀ {z : ℂ}, complexAbsoluteValue z = 0 ↔ z = 0)
 
-/-- Helper for Lemma 4.6.6: `z * conjugate(z)` is the real scalar
+/- helperForLemma_4_6_6_mulConj_eq_normSqCast: Helper for Lemma 4.6.6: `z * conjugate(z)` is the real scalar
 `Complex.normSq z`, viewed in `ℂ`. -/
-lemma helperForLemma_4_6_6_mulConj_eq_normSqCast (z : ℂ) :
-    z * star z = (Complex.normSq z : ℂ) := by
-  simpa using (Complex.mul_conj z)
+#check (Complex.mul_conj : ∀ z : ℂ, z * star z = (Complex.normSq z : ℂ))
 
-/-- Helper for Lemma 4.6.6: the real part of `z * conjugate(z)` is
-`Complex.normSq z`. -/
-lemma helperForLemma_4_6_6_mulConj_re_eq_normSq (z : ℂ) :
-    (z * star z).re = Complex.normSq z := by
-  simpa using congrArg Complex.re (helperForLemma_4_6_6_mulConj_eq_normSqCast z)
-
-/-- Helper for Lemma 4.6.6: `(z * conjugate(z)).re` equals `|z|^2`. -/
-lemma helperForLemma_4_6_6_mulConj_re_eq_absSq (z : ℂ) :
-    (z * star z).re = (complexAbsoluteValue z) ^ 2 := by
-  calc
-    (z * star z).re = Complex.normSq z :=
-      helperForLemma_4_6_6_mulConj_re_eq_normSq z
-    _ = (complexAbsoluteValue z) ^ 2 := by
-      simpa [complexAbsoluteValue] using (Complex.normSq_eq_norm_sq z)
-
-/-- Helper for Lemma 4.6.6: `√(|z|^2) = |z|`. -/
-lemma helperForLemma_4_6_6_sqrt_absSq_eq_absValue (z : ℂ) :
-    Real.sqrt ((complexAbsoluteValue z) ^ 2) = complexAbsoluteValue z := by
-  calc
-    Real.sqrt ((complexAbsoluteValue z) ^ 2) = |complexAbsoluteValue z| := by
-      simpa using (Real.sqrt_sq_eq_abs (complexAbsoluteValue z))
-    _ = complexAbsoluteValue z := by
-      exact abs_of_nonneg (complexAbsoluteValue_nonnegative z)
+/- helperForLemma_4_6_6_sqrt_absSq_eq_absValue: Helper for Lemma 4.6.6: `√(|z|^2) = |z|`. -/
+#check (Real.sqrt_sq : ∀ {x : ℝ}, 0 ≤ x → Real.sqrt (x ^ 2) = x)
 
 /-- Lemma 4.6.6: for every `z ∈ ℂ`, we have `z * \overline{z} = |z|^2`.
 In particular, `|z| = sqrt (z * \overline{z})`, interpreted in Lean as
@@ -326,29 +245,19 @@ theorem complex_mul_conj_eq_abs_sq_and_abs_eq_sqrt (z : ℂ) :
     z * star z = ((complexAbsoluteValue z) ^ 2 : ℂ) ∧
     complexAbsoluteValue z = Real.sqrt ((z * star z).re) := by
   constructor
-  · calc
-      z * star z = (Complex.normSq z : ℂ) :=
-        helperForLemma_4_6_6_mulConj_eq_normSqCast z
-      _ = ((complexAbsoluteValue z) ^ 2 : ℂ) := by
-        simpa [complexAbsoluteValue] using
-          congrArg (fun x : ℝ => (x : ℂ)) (Complex.normSq_eq_norm_sq z)
-  · calc
-      complexAbsoluteValue z = Real.sqrt ((complexAbsoluteValue z) ^ 2) :=
-        (helperForLemma_4_6_6_sqrt_absSq_eq_absValue z).symm
-      _ = Real.sqrt ((z * star z).re) := by
-        rw [helperForLemma_4_6_6_mulConj_re_eq_absSq z]
+  · exact Complex.mul_conj' z
+  · rw [show z * star z = (Complex.normSq z : ℂ) from Complex.mul_conj z,
+      Complex.ofReal_re]
+    exact Complex.norm_def z
 
-/-- Lemma 4.6.7: for all `z, w ∈ ℂ`, the complex absolute value is
+/- Lemma 4.6.7: for all `z, w ∈ ℂ`, the complex absolute value is
 multiplicative: `|zw| = |z| |w|`. -/
-lemma complexAbsoluteValue_mul (z w : ℂ) :
-    complexAbsoluteValue (z * w) = complexAbsoluteValue z * complexAbsoluteValue w := by
-  simpa [complexAbsoluteValue] using (norm_mul z w)
+#check (norm_mul : ∀ z w : ℂ,
+  complexAbsoluteValue (z * w) = complexAbsoluteValue z * complexAbsoluteValue w)
 
-/-- Lemma 4.6.8: for every `z ∈ ℂ`, the complex absolute value is invariant
+/- Lemma 4.6.8: for every `z ∈ ℂ`, the complex absolute value is invariant
 under complex conjugation: `|\overline{z}| = |z|`. -/
-lemma complexAbsoluteValue_conj (z : ℂ) :
-    complexAbsoluteValue (star z) = complexAbsoluteValue z := by
-  simpa [complexAbsoluteValue] using (norm_star z)
+#check (norm_star : ∀ z : ℂ, complexAbsoluteValue (star z) = complexAbsoluteValue z)
 
 /-- Proposition 4.6.3: if `z, w ∈ ℂ` and `w ≠ 0`, then
 `|z / w| = |z| / |w|`. -/
@@ -362,23 +271,15 @@ reciprocal is undefined at `0` and is `|z|^{-2} \overline{z}` otherwise; for
 `z w : ℂ`, the quotient `z / w` is defined when `w ≠ 0` by `z * w^{-1}`. -/
 noncomputable def complexReciprocalQuotientPartialData :
     (ℂ → Option ℂ) × (ℂ → ℂ → Option ℂ) :=
-  let reciprocal : ℂ → Option ℂ :=
-    fun z =>
-      if z = 0 then
-        none
-      else
-        some (((((complexAbsoluteValue z) ^ (2 : ℕ))⁻¹ : ℝ) : ℂ) * star z)
-  (reciprocal, fun z w => (reciprocal w).map (fun wInv => z * wInv))
+  (Complex.reciprocalPartial, Complex.quotientPartial)
 
-/-- Partial complex reciprocal: undefined at `0`, and otherwise given by
+/- complexReciprocalPartial: Partial complex reciprocal: undefined at `0`, and otherwise given by
 `|z|^{-2} \overline{z}`. -/
-noncomputable def complexReciprocalPartial (z : ℂ) : Option ℂ :=
-  complexReciprocalQuotientPartialData.1 z
+#check (Complex.reciprocalPartial : ℂ → Option ℂ)
 
-/-- Partial complex quotient: for `z w : ℂ`, this is defined by mapping
+/- complexQuotientPartial: Partial complex quotient: for `z w : ℂ`, this is defined by mapping
 `w` to its partial reciprocal and multiplying by `z`. -/
-noncomputable def complexQuotientPartial (z w : ℂ) : Option ℂ :=
-  complexReciprocalQuotientPartialData.2 z w
+#check (Complex.quotientPartial : ℂ → ℂ → Option ℂ)
 
 /-- Definition 4.6.10 (Complex exponential): for each `z ∈ ℂ`, the complex
 exponential is defined by the power series
@@ -386,210 +287,96 @@ exponential is defined by the power series
 noncomputable def complexExponential (z : ℂ) : ℂ :=
   ∑' n : ℕ, z ^ n / (Nat.factorial n : ℂ)
 
-/-- Theorem 4.6.1: for all `z, w ∈ ℂ`, one has
+/-- The factorial power series defining the complex exponential equals the canonical exponential. -/
+theorem complexExponential_eq_exp (z : ℂ) : complexExponential z = Complex.exp z := by
+  rw [Complex.exp_eq_exp_ℂ, NormedSpace.exp_eq_tsum_div]
+  rfl
+
+/- Theorem 4.6.1: for all `z, w ∈ ℂ`, one has
 `exp(z + w) = exp(z) exp(w)`. -/
-theorem complex_exp_add (z w : ℂ) :
-    Complex.exp (z + w) = Complex.exp z * Complex.exp w := by
-  simpa using (Complex.exp_add z w)
+#check (Complex.exp_add : ∀ z w : ℂ, Complex.exp (z + w) = Complex.exp z * Complex.exp w)
 
-/-- Proposition 4.6.1: for every `z ∈ ℂ`, the complex exponential commutes with
+/- Proposition 4.6.1: for every `z ∈ ℂ`, the complex exponential commutes with
 complex conjugation, i.e. `exp(conj z) = conj (exp z)`. -/
-theorem complex_exp_conj (z : ℂ) :
-    Complex.exp (star z) = star (Complex.exp z) := by
-  simpa using (Complex.exp_conj z)
+#check (Complex.exp_conj : ∀ z : ℂ, Complex.exp (star z) = star (Complex.exp z))
 
-/-- Helper for Lemma 4.6.9: the absolute value of the real part is bounded by
+/- helperForLemma_4_6_9_absRe_le_complexAbs: Helper for Lemma 4.6.9: the absolute value of the real part is bounded by
 the complex absolute value. -/
-lemma helperForLemma_4_6_9_absRe_le_complexAbs (z : ℂ) :
-    |z.re| ≤ complexAbsoluteValue z := by
-  simpa [complexAbsoluteValue] using (Complex.abs_re_le_norm z)
+#check (Complex.abs_re_le_norm : ∀ z : ℂ, |z.re| ≤ complexAbsoluteValue z)
 
-/-- Helper for Lemma 4.6.9: the real part is bounded below by the negated
+/- helperForLemma_4_6_9_negComplexAbs_le_re: Helper for Lemma 4.6.9: the real part is bounded below by the negated
 complex absolute value. -/
-lemma helperForLemma_4_6_9_negComplexAbs_le_re (z : ℂ) :
-    -complexAbsoluteValue z ≤ z.re := by
-  exact (abs_le.mp (helperForLemma_4_6_9_absRe_le_complexAbs z)).1
+#check (Complex.re_le_norm : ∀ z : ℂ, z.re ≤ complexAbsoluteValue z)
 
-/-- Helper for Lemma 4.6.9: the real part is bounded above by the complex
+/- helperForLemma_4_6_9_re_le_complexAbs: Helper for Lemma 4.6.9: the real part is bounded above by the complex
 absolute value. -/
-lemma helperForLemma_4_6_9_re_le_complexAbs (z : ℂ) :
-    z.re ≤ complexAbsoluteValue z := by
-  exact (abs_le.mp (helperForLemma_4_6_9_absRe_le_complexAbs z)).2
+#check (Complex.re_le_norm : ∀ z : ℂ, z.re ≤ complexAbsoluteValue z)
 
 /-- Lemma 4.6.9: for every complex number `z`, its real part is bounded by its
 complex absolute value: `-|z| ≤ Re(z) ≤ |z|`. -/
 theorem realPart_le_complexAbsoluteValue (z : ℂ) :
     -complexAbsoluteValue z ≤ z.re ∧ z.re ≤ complexAbsoluteValue z := by
-  constructor
-  · exact helperForLemma_4_6_9_negComplexAbs_le_re z
-  · exact helperForLemma_4_6_9_re_le_complexAbs z
+  exact abs_le.mp (Complex.abs_re_le_norm z)
 
-/-- Helper for Lemma 4.6.10: the absolute value of the imaginary part is bounded
+/- helperForLemma_4_6_10_absIm_le_complexAbs: Helper for Lemma 4.6.10: the absolute value of the imaginary part is bounded
 by the complex absolute value. -/
-lemma helperForLemma_4_6_10_absIm_le_complexAbs (z : ℂ) :
-    |z.im| ≤ complexAbsoluteValue z := by
-  simpa [complexAbsoluteValue] using (Complex.abs_im_le_norm z)
+#check (Complex.abs_im_le_norm : ∀ z : ℂ, |z.im| ≤ complexAbsoluteValue z)
 
-/-- Helper for Lemma 4.6.10: the imaginary part is bounded below by the negated
+/- helperForLemma_4_6_10_negComplexAbs_le_im: Helper for Lemma 4.6.10: the imaginary part is bounded below by the negated
 complex absolute value. -/
-lemma helperForLemma_4_6_10_negComplexAbs_le_im (z : ℂ) :
-    -complexAbsoluteValue z ≤ z.im := by
-  exact (abs_le.mp (helperForLemma_4_6_10_absIm_le_complexAbs z)).1
+#check (Complex.im_le_norm : ∀ z : ℂ, z.im ≤ complexAbsoluteValue z)
 
-/-- Helper for Lemma 4.6.10: the imaginary part is bounded above by the complex
+/- helperForLemma_4_6_10_im_le_complexAbs: Helper for Lemma 4.6.10: the imaginary part is bounded above by the complex
 absolute value. -/
-lemma helperForLemma_4_6_10_im_le_complexAbs (z : ℂ) :
-    z.im ≤ complexAbsoluteValue z := by
-  exact (abs_le.mp (helperForLemma_4_6_10_absIm_le_complexAbs z)).2
+#check (Complex.im_le_norm : ∀ z : ℂ, z.im ≤ complexAbsoluteValue z)
 
 /-- Lemma 4.6.10: for every `z ∈ ℂ`, the imaginary part is bounded by the complex
 absolute value: `-|z| ≤ Im(z) ≤ |z|`. -/
 lemma imagPart_le_complexAbsoluteValue (z : ℂ) :
     -complexAbsoluteValue z ≤ z.im ∧ z.im ≤ complexAbsoluteValue z := by
-  constructor
-  · exact helperForLemma_4_6_10_negComplexAbs_le_im z
-  · exact helperForLemma_4_6_10_im_le_complexAbs z
+  exact abs_le.mp (Complex.abs_im_le_norm z)
 
-/-- Lemma 4.6.11: for every `z ∈ ℂ`, the complex absolute value is bounded by
+/- Lemma 4.6.11: for every `z ∈ ℂ`, the complex absolute value is bounded by
 the sum of the absolute values of its real and imaginary parts:
 `|z| ≤ |Re(z)| + |Im(z)|`. -/
-lemma complexAbsoluteValue_le_abs_re_add_abs_im (z : ℂ) :
-    complexAbsoluteValue z ≤ |z.re| + |z.im| := by
-  simpa [complexAbsoluteValue] using (Complex.norm_le_abs_re_add_abs_im z)
+#check (Complex.norm_le_abs_re_add_abs_im : ∀ z : ℂ, complexAbsoluteValue z ≤ |z.re| + |z.im|)
 
-/-- Lemma 4.6.12: for all `z, w ∈ ℂ`, the complex absolute value satisfies the
+/- Lemma 4.6.12: for all `z, w ∈ ℂ`, the complex absolute value satisfies the
 triangle inequality `|z + w| ≤ |z| + |w|`. -/
-lemma complexAbsoluteValue_add_le (z w : ℂ) :
-    complexAbsoluteValue (z + w) ≤ complexAbsoluteValue z + complexAbsoluteValue w := by
-  simpa [complexAbsoluteValue] using (norm_add_le z w)
+#check (norm_add_le : ∀ z w : ℂ,
+  complexAbsoluteValue (z + w) ≤ complexAbsoluteValue z + complexAbsoluteValue w)
 
-/-- Helper for Proposition 4.6.4: equality in the triangle inequality for complex
+/- helperForProposition_4_6_4_normEq_iff_sameRay: Helper for Proposition 4.6.4: equality in the triangle inequality for complex
 norm is equivalent to the two numbers lying on the same real ray. -/
-lemma helperForProposition_4_6_4_normEq_iff_sameRay (z w : ℂ) :
-    complexAbsoluteValue (z + w) = complexAbsoluteValue z + complexAbsoluteValue w ↔
-      SameRay ℝ z w := by
-  simpa [complexAbsoluteValue] using (sameRay_iff_norm_add (x := z) (y := w)).symm
+#check (sameRay_iff_norm_add : ∀ {z w : ℂ},
+  SameRay ℝ z w ↔ complexAbsoluteValue (z + w) = complexAbsoluteValue z + complexAbsoluteValue w)
 
-/-- Helper for Proposition 4.6.4: two nonzero complex numbers on the same real
+/- helperForProposition_4_6_4_sameRay_to_existsPosMul: Helper for Proposition 4.6.4: two nonzero complex numbers on the same real
 ray differ by multiplication by a positive real scalar. -/
-lemma helperForProposition_4_6_4_sameRay_to_existsPosMul (z w : ℂ)
-    (hz : z ≠ 0) (hw : w ≠ 0) (hzw : SameRay ℝ z w) :
-    ∃ c : ℝ, 0 < c ∧ z = (c : ℂ) * w := by
-  rcases hzw.exists_pos_right hz hw with ⟨c, hc, hcw⟩
-  refine ⟨c, hc, ?_⟩
-  simpa [Algebra.smul_def] using hcw
+#check (SameRay.exists_pos_right : ∀ {z w : ℂ}, SameRay ℝ z w →
+  z ≠ 0 → w ≠ 0 → ∃ c : ℝ, 0 < c ∧ z = c • w)
 
-/-- Helper for Proposition 4.6.4: if one complex number is a positive real
-multiple of another, then equality holds in the triangle inequality. -/
-lemma helperForProposition_4_6_4_existsPosMul_to_normEq (z w : ℂ) :
-    (∃ c : ℝ, 0 < c ∧ z = (c : ℂ) * w) →
-      complexAbsoluteValue (z + w) = complexAbsoluteValue z + complexAbsoluteValue w := by
-  intro h
-  rcases h with ⟨c, hc, hz⟩
-  have hz' : z = c • w := by
-    simpa [Algebra.smul_def] using hz
-  have hRay : SameRay ℝ z w := by
-    rw [hz']
-    exact SameRay.sameRay_pos_smul_left w hc
-  exact (helperForProposition_4_6_4_normEq_iff_sameRay z w).2 hRay
-
-/-- Proposition 4.6.4: for nonzero complex numbers `z` and `w`,
+/- Proposition 4.6.4: for nonzero complex numbers `z` and `w`,
 `|z + w| = |z| + |w|` if and only if there exists a real number `c > 0`
 such that `z = c w`. -/
-theorem complexAbsoluteValue_add_eq_add_iff_exists_pos_real_mul (z w : ℂ)
-    (hz : z ≠ 0) (hw : w ≠ 0) :
-    complexAbsoluteValue (z + w) = complexAbsoluteValue z + complexAbsoluteValue w ↔
-      ∃ c : ℝ, 0 < c ∧ z = (c : ℂ) * w := by
-  constructor
-  · intro hEq
-    have hRay : SameRay ℝ z w :=
-      (helperForProposition_4_6_4_normEq_iff_sameRay z w).1 hEq
-    exact helperForProposition_4_6_4_sameRay_to_existsPosMul z w hz hw hRay
-  · intro hMul
-    exact helperForProposition_4_6_4_existsPosMul_to_normEq z w hMul
+#check (Complex.norm_add_eq_iff_exists_pos_real_mul : ∀ (z w : ℂ), z ≠ 0 → w ≠ 0 →
+  (complexAbsoluteValue (z + w) = complexAbsoluteValue z + complexAbsoluteValue w ↔
+    ∃ c : ℝ, 0 < c ∧ z = (c : ℂ) * w))
 
-/-- Helper for Proposition 4.6.5: if `i` is positive and positivity is closed
-under multiplication, then `-1` is positive. -/
-lemma helperForProposition_4_6_5_posNegOne_from_posI
-    (Pos : ℂ → Prop)
-    (hMulPos : ∀ z w : ℂ, Pos z → Pos w → Pos (z * w))
-    (hPosI : Pos Complex.I) :
-    Pos (-(1 : ℂ)) := by
-  have hPosISq : Pos (Complex.I * Complex.I) :=
-    hMulPos Complex.I Complex.I hPosI hPosI
-  simpa [Complex.I_sq] using hPosISq
-
-/-- Helper for Proposition 4.6.5: if `i` is negative, negation sends negatives
-to positives, and positivity is multiplicatively closed, then `-1` is positive. -/
-lemma helperForProposition_4_6_5_posNegOne_from_negI
-    (Pos Neg : ℂ → Prop)
-    (hNegToPos : ∀ z : ℂ, Neg z → Pos (-z))
-    (hMulPos : ∀ z w : ℂ, Pos z → Pos w → Pos (z * w))
-    (hNegI : Neg Complex.I) :
-    Pos (-(1 : ℂ)) := by
-  have hPosNegI : Pos (-Complex.I) := hNegToPos Complex.I hNegI
-  have hPosNegISq : Pos ((-Complex.I) * (-Complex.I)) :=
-    hMulPos (-Complex.I) (-Complex.I) hPosNegI hPosNegI
-  simpa [Complex.I_sq] using hPosNegISq
-
-/-- Helper for Proposition 4.6.5: trichotomy at `i`, together with the
-negation rule `Neg z → Pos (-z)` and multiplicative closure of positivity,
-forces `-1` to be positive. -/
-lemma helperForProposition_4_6_5_posNegOne
-    (Pos Neg : ℂ → Prop)
-    (hTrichotomy : ∀ z : ℂ, Pos z ∨ Neg z ∨ z = 0)
-    (hNegToPos : ∀ z : ℂ, Neg z → Pos (-z))
-    (hMulPos : ∀ z w : ℂ, Pos z → Pos w → Pos (z * w)) :
-    Pos (-(1 : ℂ)) := by
-  rcases hTrichotomy Complex.I with hPosI | hNegI | hIeqZero
-  · exact helperForProposition_4_6_5_posNegOne_from_posI Pos hMulPos hPosI
-  · exact helperForProposition_4_6_5_posNegOne_from_negI Pos Neg hNegToPos hMulPos hNegI
-  · exact False.elim (Complex.I_ne_zero hIeqZero)
-
-/-- Helper for Proposition 4.6.5: if `-1` is positive, positivity is closed
-under multiplication, and positives negate to negatives, then exclusivity of
-positive/negative classes yields a contradiction. -/
-lemma helperForProposition_4_6_5_contradiction_from_posNegOne
-    (Pos Neg : ℂ → Prop)
-    (hPosNegExclusive : ∀ z : ℂ, ¬ (Pos z ∧ Neg z))
-    (hPosToNeg : ∀ z : ℂ, Pos z → Neg (-z))
-    (hMulPos : ∀ z w : ℂ, Pos z → Pos w → Pos (z * w))
-    (hPosNegOne : Pos (-(1 : ℂ))) :
-    False := by
-  have hPosOneMul : Pos ((-(1 : ℂ)) * (-(1 : ℂ))) :=
-    hMulPos (-(1 : ℂ)) (-(1 : ℂ)) hPosNegOne hPosNegOne
-  have hPosOne : Pos (1 : ℂ) := by
-    simpa using hPosOneMul
-  have hNegNegOne : Neg (-(1 : ℂ)) := by
-    simpa using hPosToNeg (1 : ℂ) hPosOne
-  exact hPosNegExclusive (-(1 : ℂ)) ⟨hPosNegOne, hNegNegOne⟩
-
-/-- Proposition 4.6.5: there does not exist a partition of `ℂ` into positive,
+/- Proposition 4.6.5: there does not exist a partition of `ℂ` into positive,
 negative, and zero classes such that for every `z, w : ℂ`: (i) exactly one of
 `Pos z`, `Neg z`, or `z = 0` holds, (ii) positivity/negativity are exchanged by
 negation, (iii) positive numbers are closed under addition, and
 (iv) positive numbers are closed under multiplication. -/
-theorem no_complex_positive_negative_zero_partition :
-    ¬ ∃ Pos Neg : ℂ → Prop,
-      (∀ z : ℂ,
-        (Pos z ∨ Neg z ∨ z = 0) ∧
-          ¬ (Pos z ∧ Neg z) ∧ ¬ (Pos z ∧ z = 0) ∧ ¬ (Neg z ∧ z = 0)) ∧
-      (∀ z : ℂ, Pos z → Neg (-z)) ∧
-      (∀ z : ℂ, Neg z → Pos (-z)) ∧
-      (∀ z w : ℂ, Pos z → Pos w → Pos (z + w)) ∧
-      (∀ z w : ℂ, Pos z → Pos w → Pos (z * w)) := by
-  intro hExists
-  rcases hExists with ⟨Pos, Neg, hPartition, hPosToNeg, hNegToPos, hAddPos, hMulPos⟩
-  have hTrichotomy : ∀ z : ℂ, Pos z ∨ Neg z ∨ z = 0 := by
-    intro z
-    exact (hPartition z).1
-  have hPosNegExclusive : ∀ z : ℂ, ¬ (Pos z ∧ Neg z) := by
-    intro z
-    exact (hPartition z).2.1
-  have hPosNegOne : Pos (-(1 : ℂ)) :=
-    helperForProposition_4_6_5_posNegOne Pos Neg hTrichotomy hNegToPos hMulPos
-  exact helperForProposition_4_6_5_contradiction_from_posNegOne
-    Pos Neg hPosNegExclusive hPosToNeg hMulPos hPosNegOne
+#check (Complex.not_exists_positive_negative_zero_partition :
+  ¬ ∃ Pos Neg : ℂ → Prop,
+    (∀ z : ℂ,
+      (Pos z ∨ Neg z ∨ z = 0) ∧
+        ¬ (Pos z ∧ Neg z) ∧ ¬ (Pos z ∧ z = 0) ∧ ¬ (Neg z ∧ z = 0)) ∧
+    (∀ z : ℂ, Pos z → Neg (-z)) ∧
+    (∀ z : ℂ, Neg z → Pos (-z)) ∧
+    (∀ z w : ℂ, Pos z → Pos w → Pos (z + w)) ∧
+    (∀ z w : ℂ, Pos z → Pos w → Pos (z * w)))
 
 /-- Lemma 4.6.13: with `d(z,w) = |z - w|` on `ℂ`, this gives the usual metric on
 `ℂ`; moreover, a sequence `z_n` converges to `z` in this metric iff both real
@@ -642,37 +429,10 @@ lemma complex_tendsto_iff_re_im_tendsto (zSeq : ℕ → ℂ) (z : ℂ) :
         simpa [Complex.equivRealProdCLM_symm_apply, Complex.re_add_im] using hz
       simpa [dist_eq_norm] using Metric.tendsto_atTop.1 hz'
 
-/-- Helper for Lemma 4.6.14: bundled arithmetic limit laws in `ℂ`
-for sum, difference, scalar multiplication, and product. -/
-lemma helperForLemma_4_6_14_arith_tendsto_bundle (zSeq wSeq : ℕ → ℂ) (z w c : ℂ)
-    (hz : Filter.Tendsto zSeq Filter.atTop (nhds z))
-    (hw : Filter.Tendsto wSeq Filter.atTop (nhds w)) :
-    Filter.Tendsto (fun n => zSeq n + wSeq n) Filter.atTop (nhds (z + w)) ∧
-    Filter.Tendsto (fun n => zSeq n - wSeq n) Filter.atTop (nhds (z - w)) ∧
-    Filter.Tendsto (fun n => c * zSeq n) Filter.atTop (nhds (c * z)) ∧
-    Filter.Tendsto (fun n => zSeq n * wSeq n) Filter.atTop (nhds (z * w)) := by
-  constructor
-  · exact hz.add hw
-  constructor
-  · exact hz.sub hw
-  constructor
-  · exact hz.const_mul c
-  · exact hz.mul hw
-
-/-- Helper for Lemma 4.6.14: conjugation preserves sequence limits in `ℂ`. -/
-lemma helperForLemma_4_6_14_star_tendsto (zSeq : ℕ → ℂ) (z : ℂ)
-    (hz : Filter.Tendsto zSeq Filter.atTop (nhds z)) :
-    Filter.Tendsto (fun n => star (zSeq n)) Filter.atTop (nhds (star z)) := by
-  simpa using hz.star
-
-/-- Helper for Lemma 4.6.14: quotient limit law in `ℂ` under nonzero limit. -/
-lemma helperForLemma_4_6_14_div_tendsto (zSeq wSeq : ℕ → ℂ) (z w : ℂ)
-    (hz : Filter.Tendsto zSeq Filter.atTop (nhds z))
-    (hw : Filter.Tendsto wSeq Filter.atTop (nhds w)) :
-    (∀ n : ℕ, wSeq n ≠ 0) → w ≠ 0 →
-      Filter.Tendsto (fun n => zSeq n / wSeq n) Filter.atTop (nhds (z / w)) := by
-  intro _ hw0
-  exact hz.div hw hw0
+/- helperForLemma_4_6_14_star_tendsto: Helper for Lemma 4.6.14: conjugation preserves sequence limits in `ℂ`. -/
+#check (Filter.Tendsto.star : ∀ {zSeq : ℕ → ℂ} {z : ℂ},
+  Filter.Tendsto zSeq Filter.atTop (nhds z) →
+    Filter.Tendsto (fun n => star (zSeq n)) Filter.atTop (nhds (star z)))
 
 /-- Lemma 4.6.14 (Complex limit laws): if `zₙ → z` and `wₙ → w` in `ℂ`, then
 `zₙ + wₙ → z + w`, `zₙ - wₙ → z - w`, `c zₙ → c z`, `zₙ wₙ → z w`, and
@@ -688,19 +448,9 @@ lemma complex_limit_laws (zSeq wSeq : ℕ → ℂ) (z w c : ℂ)
     Filter.Tendsto (fun n => star (zSeq n)) Filter.atTop (nhds (star z)) ∧
     ((∀ n : ℕ, wSeq n ≠ 0) → w ≠ 0 →
       Filter.Tendsto (fun n => zSeq n / wSeq n) Filter.atTop (nhds (z / w))) := by
-  rcases helperForLemma_4_6_14_arith_tendsto_bundle zSeq wSeq z w c hz hw with
-    ⟨hAdd, hSub, hConstMul, hMul⟩
-  constructor
-  · exact hAdd
-  constructor
-  · exact hSub
-  constructor
-  · exact hConstMul
-  constructor
-  · exact hMul
-  constructor
-  · exact helperForLemma_4_6_14_star_tendsto zSeq z hz
-  · exact helperForLemma_4_6_14_div_tendsto zSeq wSeq z w hz hw
+  refine ⟨hz.add hw, hz.sub hw, hz.const_mul c, hz.mul hw, hz.star, ?_⟩
+  intro _ hw0
+  exact hz.div hw hw0
 
 end Section06
 end Chap04

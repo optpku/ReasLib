@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0331",
+    "OPTLIB-0332",
+    "OPTLIB-0333"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/nesterovsmooth-source-4.13-contracts.json",
+      "sha256": "eae1355f2b163187aab7bbcb3f9eb23a78460fcbfb4902a36fc5c45262d75f85"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/ns-plan.json",
+      "sha256": "0ddd9bccbc0dbfc628eef37aad9b2f92de9447ff9832e1fd35ed1d5eb6977abf"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/ns-validation.json",
+      "sha256": "db1bcbd554eedc72f9bb942870e96ac0035a63f0cfa7f96740d6db33e451f9e0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovSmoothDataRecovery.lean",
+      "sha256": "832f1643ab585d0f3b10da3f92ee3e01cc747e22fe356d2f512549328209d94b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovSmoothRecovery.lean",
+      "sha256": "e293d1083679550778115aeba5712050cf47cc1e48a84615ab96c511105644c1"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovSmoothSmoke.lean",
+      "sha256": "b72ac5cd3c4a98054bcc2d685513898cb3d21e61a714c9463782745eead063b5"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ns-full-audit.lean",
+      "sha256": "02c64ca4f131b564ace4a9af6329ab5cd7335b325937f8c3df663d7397de9ae9"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_ns-full-audit.log",
+      "sha256": "44755e39c95d0ca4b41d240cc87fa4c71c1de6f003e8384c4cad9acb22849f74"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NesterovSmooth.lean",
+      "sha256": "97329ade177129929fdc5dba3caf2432f236736c07643c112426fcd07397fb00"
+    }
+  ],
+  "findings": [
+    "Exact12fields includingPNaty and inverseupdate3 preserved forzero gamma; affine derived onlyunderhgpositive.",
+    "No x0 initialization strengthening; Complete/noProper maintained.",
+    "0332 arbitraryxm no min;0333 sourcehg/min/con retained; NatandPNat saturated predecessors distinct andfirststepcovered.",
+    "433fulltypes31data no ellipsis; currentowner/source/certificate/Books/log hashes match; exactRecovery auditprefix."
+  ],
+  "implementation_commit": "7a5b6938ceaeaf7e0c4cec08e07eee1a081d204d"
+}

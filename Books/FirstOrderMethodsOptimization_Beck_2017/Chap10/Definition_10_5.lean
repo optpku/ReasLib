@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Calculus.Gradient.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Topology.MetricSpace.ProperSpace
+import Mathlib.Topology.Semicontinuity.Defs
 import FirstOrderMethodsOptimization_Beck_2017.Chap09.Definition_9_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9
 

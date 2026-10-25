@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "kind": "lossless_derived_validation_receipts",
+  "archive": {
+    "path": "experiment/optlib-merge/docs/history/validation-snapshots.tar.gz",
+    "sha256": "d88b4ce73bb769b63027bba3a3cdb2003529b38b7e4cc88e43ee9db31e1cee3a"
+  },
+  "archive_bytes": 47940518,
+  "total_raw_bytes": 1088323592,
+  "entries": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-001-validation.json",
+      "sha256": "21db444d32d42b3159fe5784560c8ee68f14a21bcb2301a21fe84220755ea11c",
+      "bytes": 11593966
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-002-validation.json",
+      "sha256": "201ae83e983e97cac861a45099f2eb2b64f84fe4875e7f7de2dd6b0a57e4018c",
+      "bytes": 11865697
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-003-validation.json",
+      "sha256": "5e04ff7c9fec8d4959681f245af7070a6b2b64c50ccfab2aab83042d9397dce3",
+      "bytes": 12023656
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-004-validation.json",
+      "sha256": "fe4ee13f8dd7acc0256defe3aec8c9877a84b30db830f506180004d589cb0ce1",
+      "bytes": 12089620
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-005-validation.json",
+      "sha256": "cc5fb3945b83b87a022c1748889176923cce2ab6e00633ae14c78077b369def3",
+      "bytes": 12455645
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-006-validation.json",
+      "sha256": "076a3f075b0f8902ab71958bbfe2a56d5afcd7497b1c0b62d78db2de48422ca6",
+      "bytes": 12606194
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-007-validation.json",
+      "sha256": "97ada7566c213fb39bf89e08a874029bf2bb3fbfa8534909325c12cdfee9dabe",
+      "bytes": 13708993
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-008-validation.json",
+      "sha256": "3d08e8193510fdfa3a1aa81c75ae6a7e603c1ed0730e0d435667359ab66f8802",
+      "bytes": 13843502
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-009-validation.json",
+      "sha256": "032e7e0abb932c105fd175c5ea93090283ee21a91c4978962ac0dbfd2714809b",
+      "bytes": 14040904
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-010-validation.json",
+      "sha256": "07d005b0a195f21d9b6263d6d8a5c68d0c03c62e6e9c4b8d9895e9cabf875a22",
+      "bytes": 14361046
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-011-validation.json",
+      "sha256": "6af0d9e19f59f51227cd98da5ecf36127a930a6f746debe80e885546bdaa023b",
+      "bytes": 17571699
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-012-acceptance-validation.json",
+      "sha256": "e0101a9bcbe60f365b32d1f10ad7bfe822fdc5024668640c4e57dedfebacb537",
+      "bytes": 25347978
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-012-accepted-validation.json",
+      "sha256": "20a560ee53108313618efbc49a5bcb7a1979ad3edb5da198266bd3853eb9658c",
+      "bytes": 25347976
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-012-validation.json",
+      "sha256": "faa28ad2bb4d8e1d0faebd4c27207af46934cb05b80f44e3d25721245aeac08b",
+      "bytes": 25347967
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-013-validation.json",
+      "sha256": "f46917464f078cf0ba0237c02eab7a1ca2038706035cba2691961652b56ca710",
+      "bytes": 27344406
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-014-validation.json",
+      "sha256": "c815f6c980046b2ee49d06a9f626314a408809b60ea1f93834bcf04f6af3d919",
+      "bytes": 28725309
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-015-validation.json",
+      "sha256": "537919ae1a94029adc32d7b38567a7d103a397e84b7222c0d3ccd2b666190f35",
+      "bytes": 28808607
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-016-validation.json",
+      "sha256": "89fd8a338d59959acc39aa013ffb63e8fa93d6ddc543a53d5aa424d7b622274d",
+      "bytes": 28833427
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-017-validation.json",
+      "sha256": "5609b41e3445ea917a380798a80f7ae7684eff51bc5f66f915c07a9b81001b8e",
+      "bytes": 32113804
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-018-validation.json",
+      "sha256": "fa3726746c16f29aa2793f07e13ff8ef4407536c1b60fe0640c2d851664d34d7",
+      "bytes": 39757410
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-019-validation.json",
+      "sha256": "c43c708734df9b543c80f15d056227e43ec7ac5f6924684462f8854567e1d21a",
+      "bytes": 39755721
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-020-validation.json",
+      "sha256": "ea2821e2a7c32f4c6caa1fbe901b65d77e7b4999b7fb98bc536fc89cc30f5511",
+      "bytes": 46422814
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-021-validation.json",
+      "sha256": "b0d626b67bca9f4e262fa22602c903f2598101f1a552e17e74fb635d92f0f5fc",
+      "bytes": 156704311
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-022-validation.json",
+      "sha256": "087d536d0968cd371aa3f7eba35339dcf24287a0003dda8da65fdae2e2378aab",
+      "bytes": 158541604
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/closed-cone-validation.json",
+      "sha256": "35c7d01d05ebb437ac610df26766c868744df9d53cef58a006eadb90ca28eb99",
+      "bytes": 8204746
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/conic-validation.json",
+      "sha256": "4d44f975aa4cd1fdb85e7fae635a845120394aad5a53cfe392750324dc550d13",
+      "bytes": 8165732
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/desingularizer-validation.json",
+      "sha256": "00ba20a97774a906ec6ce54af01ae0af55e1ba0ea7758772e35eee3113837eb8",
+      "bytes": 8977717
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-aux-validation.json",
+      "sha256": "577eb186034f916d411d50cc293c55702cca512290b438e8907c3f31505ca01e",
+      "bytes": 8225267
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-final-validation.json",
+      "sha256": "e2649e0822634cd220307610f8b57146c2fd1af7f1067af45a10efac85e488fa",
+      "bytes": 8285347
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-mixed-validation.json",
+      "sha256": "83df41f5344d3b9edf37ec7eb70e58c0daada53c3f48786251e2e927d01837d9",
+      "bytes": 8256828
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-basic-validation.json",
+      "sha256": "6289e6557617c6274cf4fba646f617c4fc944f213bf57e0d87851d75e31f0fd8",
+      "bytes": 8756639
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-convex-validation.json",
+      "sha256": "e72ec6efaf55799a75a62d64313e1339a4ef5aa28f75f00ff3161a0836fbfea3",
+      "bytes": 8781345
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-foundation-validation.json",
+      "sha256": "924975931db8fcb0581cdc9f3586a9139e04e63696b0256758da052a239777f0",
+      "bytes": 8701639
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-smooth-validation.json",
+      "sha256": "21b633d0818d7db26c3f175f4b6e7bfdb11deb71e43fa2e45c41ac7ef9b711f4",
+      "bytes": 8824272
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/gradient-div-validation.json",
+      "sha256": "d8f22558c37a32941ea3e7eb54cecc2144e8ef779df4335ce8997dbf8b85d1ce",
+      "bytes": 8650911
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-graph-validation.json",
+      "sha256": "2dc954186e3a8b04baf4db6b8102db32b902472816c7fa1a7260a6c9badf7fbd",
+      "bytes": 8364377
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-liminf-validation.json",
+      "sha256": "2a6a91fd643d83a79b8d592a70a5ff76ce4ff90efc7a3289914c0099f561fc54",
+      "bytes": 8316401
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-limits-validation.json",
+      "sha256": "98feec28f578e7c841470283259282ae5fae96139037e2a0be28501c012abd37",
+      "bytes": 8457257
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-operations-validation.json",
+      "sha256": "62711598a62d99c71d9b11fe204a638c02f7010b03fa255601bc6f14dfa92bde",
+      "bytes": 8394466
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-subsequence-validation.json",
+      "sha256": "3dd33a54b4cab46d9e540627a90eb288e56e3ff2f0bec0420f91c26f91021f40",
+      "bytes": 8426791
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-tail-validation.json",
+      "sha256": "957924312ae517556a68998601543ab6b266cd7747c599e1f2f2d9bc57311709",
+      "bytes": 8497727
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/inv-validation.json",
+      "sha256": "58ee2b1284bc33d14ac04ed5d7facc89eabc0982657737918751406124896373",
+      "bytes": 5507861
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-foundation-validation.json",
+      "sha256": "0e69beff81f0b54ffcfe1dc357531745e5f4895dc283afc55f339c4a63047389",
+      "bytes": 8961104
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-noncritical-validation.json",
+      "sha256": "89cc2ed914c8f8eaaf036cfada04957e9a69adae73b3efdfbb30bd675127971d",
+      "bytes": 9014893
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-uniform-validation.json",
+      "sha256": "d87349d8a465d0d503808e766b34c1159ff72c0dcce368170aa73da604c1e199",
+      "bytes": 9036437
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/l1space-validation.json",
+      "sha256": "9a191cb408e8cb05140ebfc3403ba529209034f347ccad9e2edb3e6f3e16f64c",
+      "bytes": 9560152
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-algebra-validation.json",
+      "sha256": "9c89a267363e597b0abb1e21f3f1fadb9f9b10fec649fdc7e12efd13b154c001",
+      "bytes": 7361951
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-analysis-validation.json",
+      "sha256": "1b956e46c7cd0df4470ea29d27e567ac1fedcb8e06fc69bd97d92c1a6cce7f48",
+      "bytes": 7544631
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-data-validation.json",
+      "sha256": "c5a564081ed603cc6ad64d87866decbd9d4b4bdda063aef93f761e8fabe70cae",
+      "bytes": 8042089
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-prox-validation.json",
+      "sha256": "bd748f2eaab0499a06174cbb19ed4354c29fbfc002d44e3720518fc6e185badf",
+      "bytes": 7558164
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/limiting-smooth-validation.json",
+      "sha256": "7a2a27b98948d1a87263f3ca317787afeef782a292e30728e1f64f4736d98d05",
+      "bytes": 8924547
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/nas-validation.json",
+      "sha256": "0f03e223cf9fbc038df8e8d76afd94636b68ba99f1a721dcd6c51eb107b683ef",
+      "bytes": 4197143
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/nonconvex-proximal-validation.json",
+      "sha256": "3840a3d921a87044a9c29ba2e454d9a6e3944d9a7485cfbe191251b88d0226fc",
+      "bytes": 8935179
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/quasiconvex-validation.json",
+      "sha256": "fb42f5310df3711a1c1c91ddcf952c834fb241f48b6f16b498df713bad786d06",
+      "bytes": 8516899
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/scheme-validation.json",
+      "sha256": "7ec52fb97b8f117eaa2ada5315d179e4b31a07dfac431cfc18539e9cc997838f",
+      "bytes": 7331509
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sgm-convergence-validation.json",
+      "sha256": "cdc22ad2bc3333f25b1e45fecbca213bb42d6a074823bfff0aef8503e9dec1f4",
+      "bytes": 8136035
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sgm-finite-validation.json",
+      "sha256": "44767b10e9bc651086fb590a2e5e136ababdb2683757d0a1ffbdf0de6c788ec0",
+      "bytes": 8124136
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sgm-lipschitz-validation.json",
+      "sha256": "6a4fdf4dc415fe645fcfcac830cbaf892865368c3a7820dab396f3b58a736fd1",
+      "bytes": 8071144
+    }
+  ],
+  "raw_local_copies_retained": true,
+  "original_source_contracts_not_removed": true,
+  "restore_command": "python3 experiment/optlib-merge/tools/restore_evidence.py",
+  "historical_replay_requires": "Recorded Git objects and ignored runtime inputs; restore does not fabricate them."
+}

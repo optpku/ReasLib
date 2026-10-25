@@ -1,0 +1,94 @@
+{
+  "item_key": "F-c8b22dc700c300a1425fea13",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_22.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "halfSqPosPart",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.halfSqPosPart\")",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "convexOn_halfSqPosPart",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.convexOn_halfSqPosPart\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "monotone_halfSqPosPart",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.monotone_halfSqPosPart\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "differentiableAt_halfSqPosPart_of_pos",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.differentiableAt_halfSqPosPart_of_pos\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "deriv_halfSqPosPart_of_pos",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.deriv_halfSqPosPart_of_pos\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclideanSubdifferentialAt_comp_eq_smul",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.euclideanSubdifferentialAt_comp_eq_smul\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclideanSubdifferentialAt_halfSqInfDist_eq_singleton",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.euclideanSubdifferentialAt_halfSqInfDist_eq_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_euclideanSubdifferentialAt_infDist_of_mem_iff",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.mem_euclideanSubdifferentialAt_infDist_of_mem_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_infDistNormalConeClosedBall_iff",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_22.0.mem_infDistNormalConeClosedBall_iff\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem",
+      "certificate": "recovered_9",
+      "public_reference": "_root_.euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_subdifferentialAt_infDist_eq_feasibleDisplacement_inter_closedBall_of_mem",
+      "certificate": "recovered_10",
+      "public_reference": "_root_.euclidean_subdifferentialAt_infDist_eq_feasible_of_mem",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_subdifferentialAt_infDist_eq_normalCone_inter_closedBall_of_mem",
+      "certificate": "recovered_11",
+      "public_reference": "_root_.euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "7af15f81219c0551cd6343e80191496cd9ddc958e4030131f8e9d74b213470ac",
+  "source_target_sha256": "978c89472efec2a3e71e80a7217066f23c0321177e8ef60ec8ed20ce49893297"
+}

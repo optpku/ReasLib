@@ -1,0 +1,319 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+  "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+  "units": [
+    {
+      "item_key": "C-6a45e753c52a5ca28b6965c7",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_history",
+      "kind": "def",
+      "line": 20,
+      "original_header": "def randomized_block_history (sampled_block : \u2115 \u2192 \u03b9) (k : \u2115) : Fin k \u2192 \u03b9",
+      "natural_language_context": "The realized block-index history `\u03be_{k-1}` encoded as the first `k` sampled indices.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-a6bd4014eb7db0154baa3ab9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_history_apply",
+      "kind": "theorem",
+      "line": 27,
+      "original_header": "@[simp] theorem randomized_block_history_apply\n    (sampled_block : \u2115 \u2192 \u03b9) (k : \u2115) (t : Fin k) :\n    randomized_block_history sampled_block k t = sampled_block t",
+      "natural_language_context": "Evaluating the realized history `\u03be_{k-1}` at the time `t < k` returns the sampled block\n`i_t`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-97d2467a3c6dc00c2b59975d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "historyFromRangeTuple",
+      "kind": "def",
+      "line": 39,
+      "original_header": "def historyFromRangeTuple (n : \u2115) :\n    ((i : (Finset.range n : Finset \u2115)) \u2192 \u03b9) \u2192 (Fin n \u2192 \u03b9)",
+      "natural_language_context": "Helper for Definition 11.14: reindexing a tuple over `Finset.range n` gives the canonical\nhistory type `Fin n \u2192 \u03b9`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-923c1b3d1f00b647c8c7a080",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "currentFromSingletonTuple",
+      "kind": "def",
+      "line": 45,
+      "original_header": "def currentFromSingletonTuple (n : \u2115) :\n    ((i : ({n} : Finset \u2115)) \u2192 \u03b9) \u2192 \u03b9",
+      "natural_language_context": "Helper for Definition 11.14: projecting the singleton tuple over `{n}` recovers its only\ncoordinate.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-b8d544388651b6941c8f50f1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomizedBlockHistoryIndepCurrent",
+      "kind": "lemma",
+      "line": 55,
+      "original_header": "lemma randomizedBlockHistoryIndepCurrent\n    (n : \u2115)\n    (h_sampled_block_meas : \u2200 k, Measurable (sampled_block k))\n    (h_sampled_block_indep : iIndepFun sampled_block \u03bc) :\n    IndepFun\n      (fun \u03c9 \u21a6 randomized_block_history (fun m \u21a6 sampled_block m \u03c9) n)\n      (sampled_block n)\n      \u03bc",
+      "natural_language_context": "Helper for Definition 11.14: the finite history `\u03be_{n-1}` is independent of the current sampled\nblock `i_n`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "randomizedBlockHistoryIndepCurrent"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "historyFromRangeTuple"
+        },
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "currentFromSingletonTuple"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-cb70334828f7c6d492ef53d0",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "sampledBlockMarginalIntegral_eq_average",
+      "kind": "lemma",
+      "line": 98,
+      "original_header": "lemma sampledBlockMarginalIntegral_eq_average\n    [Fintype \u03b9]\n    (n : \u2115)\n    (\u03c6 : \u03b9 \u2192 \u211d)\n    (h_sampled_block_meas : \u2200 k, Measurable (sampled_block k))\n    (h_sampled_block_uniform :\n      \u2200 k (i : \u03b9), \u03bc ((sampled_block k) \u207b\u00b9' {i}) = 1 / (Fintype.card \u03b9 : \u211d\u22650\u221e)) :\n    MeasureTheory.integral (\u03bc.map (sampled_block n)) \u03c6 =\n      ((Fintype.card \u03b9 : \u211d)\u207b\u00b9) * (\u2211 i, \u03c6 i)",
+      "natural_language_context": "Helper for Definition 11.14: integrating a real function against the uniform marginal law of\n`sampled_block n` yields the arithmetic average over the finite block set.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-7964870f68e3658e42fdb2d3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_history_current_block_jointlaw",
+      "kind": "theorem",
+      "line": 141,
+      "original_header": "theorem randomized_block_history_current_block_jointlaw\n    (n : \u2115)\n    (h_sampled_block_meas : \u2200 k, Measurable (sampled_block k))\n    (h_sampled_block_indep : iIndepFun sampled_block \u03bc) :\n    \u03bc.map\n        (fun \u03c9 \u21a6\n          (randomized_block_history (fun m \u21a6 sampled_block m \u03c9) n, sampled_block n \u03c9)) =\n      (\u03bc.map (fun \u03c9 \u21a6 randomized_block_history (fun m \u21a6 sampled_block m \u03c9) n)).prod\n        (\u03bc.map (sampled_block n))",
+      "natural_language_context": "The finite sampled-block history up to time `n - 1` is independent of the current sampled\nblock `i_n`, so their joint law splits as a product measure.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-7ffb7a2329cfc54692860516",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_history_current_block_average",
+      "kind": "theorem",
+      "line": 167,
+      "original_header": "theorem randomized_block_history_current_block_average\n    [Fintype \u03b9]\n    (n : \u2115)\n    (\u03c8 : (Fin n \u2192 \u03b9) \u2192 \u03b9 \u2192 \u211d)\n    (h_sampled_block_meas : \u2200 k, Measurable (sampled_block k))\n    (h_sampled_block_indep : iIndepFun sampled_block \u03bc)\n    (h_sampled_block_uniform :\n      \u2200 k (i : \u03b9), \u03bc ((sampled_block k) \u207b\u00b9' {i}) = 1 / (Fintype.card \u03b9 : \u211d\u22650\u221e)) :\n    \u03bc[fun \u03c9 \u21a6 \u03c8 (randomized_block_history (fun m \u21a6 sampled_block m \u03c9) n) (sampled_block n \u03c9)] =\n      \u03bc[fun \u03c9 \u21a6 ((Fintype.card \u03b9 : \u211d)\u207b\u00b9) *\n        (\u2211 i, \u03c8 (randomized_block_history (fun m \u21a6 sampled_block m \u03c9) n) i)]",
+      "natural_language_context": "Averaging over the current sampled block after freezing the finite history `\u03be_{n-1}` gives the\nuniform block average from the source proof.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-e9d0b23baf0ffecd1ea6e9b1",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_history_observable_integrable",
+      "kind": "theorem",
+      "line": 251,
+      "original_header": "theorem randomized_block_history_observable_integrable\n    [Finite \u03b9]\n    (k : \u2115) (\u03c8 : (Fin k \u2192 \u03b9) \u2192 \u211d)\n    (h_sampled_block_meas : \u2200 n, Measurable (sampled_block n)) :\n    Integrable (fun \u03c9 \u21a6 \u03c8 (randomized_block_history (fun n \u21a6 sampled_block n \u03c9) k)) \u03bc",
+      "natural_language_context": "A real observable depending only on a finite block history is integrable because that history\ntakes values in the finite discrete type `Fin k \u2192 \u03b9`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-d8eb008ac9a609ac3cd554e4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_weighted_norm_def",
+      "kind": "theorem",
+      "line": 283,
+      "original_header": "theorem randomized_block_weighted_norm_def\n    (L : \u03b9 \u2192 PosReal) (x : (i : \u03b9) \u2192 Ei i) :\n    \u2016x\u2016_[L] = \u221a(\u2211 i, (L i : \u211d) * \u2016x i\u2016 ^ (2 : \u2115))",
+      "natural_language_context": "The weighted block norm has the textbook formula `\u221a(\u2211 i, L_i \u2016x_i\u2016\u00b2)`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-86be31cead57b1868680d7b3",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_weighted_dual_norm_def",
+      "kind": "theorem",
+      "line": 292,
+      "original_header": "theorem randomized_block_weighted_dual_norm_def\n    (L : \u03b9 \u2192 PosReal) (x : (i : \u03b9) \u2192 Ei i) :\n    \u2016x\u2016_[L,*] = \u221a(\u2211 i, ((L i : \u211d)\u207b\u00b9) * \u2016x i\u2016 ^ (2 : \u2115))",
+      "natural_language_context": "The dual weighted block norm has the textbook formula\n`\u221a(\u2211 i, (1 / L_i) \u2016x_i\u2016\u00b2)`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-df0bb006b9bd2bd859026d88",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_gradient_mapping",
+      "kind": "abbrev",
+      "line": 328,
+      "original_header": "abbrev randomized_block_gradient_mapping\n    (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (x : (i : \u03b9) \u2192 Ei i) : (i : \u03b9) \u2192 Ei i",
+      "natural_language_context": "Definition 11.14: the randomized block gradient mapping packages the block residuals\n`G^i_{L_i}(x)` into a single block vector.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-ea0c29266547ef3b98db8c95",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_gradient_mapping_apply",
+      "kind": "theorem",
+      "line": 348,
+      "original_header": "@[simp] theorem randomized_block_gradient_mapping_apply\n    (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (x : (i : \u03b9) \u2192 Ei i) (i : \u03b9) :\n    (Gtilde[h] x) i = G[Li i; h] x i",
+      "natural_language_context": "Evaluating the randomized block gradient mapping at block `i` recovers the one-block residual\n`G^i_{L_i}(x)`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    },
+    {
+      "item_key": "C-4c97c023596438c6bf64e13d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Definition_11_14.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_gradient_mapping_apply_def",
+      "kind": "theorem",
+      "line": 355,
+      "original_header": "@[simp] theorem randomized_block_gradient_mapping_apply_def\n    (h : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (x : (i : \u03b9) \u2192 Ei i) (i : \u03b9) :\n    (Gtilde[h] x) i = (Li i : \u211d) \u2022 (x i - h.prox_point (Li i) i x)",
+      "natural_language_context": "Evaluating `Gtilde[h] x` at block `i` gives the stepsize-scaled residual\n`L_i \u2022 (x_i - T^i_{L_i}(x))`.",
+      "source_sha256": "6931c860941913de50da1f2876279bc1d733ed27f4b9a981a2d9e49ec68a8a7e",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib.Probability.Independence.Kernel.IndepFun"
+      ]
+    }
+  ]
+}

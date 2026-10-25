@@ -1,0 +1,15 @@
+{
+  "revision_id": "architecture-009",
+  "plan_version": 1,
+  "verdict": "blocked_before_candidate_commit",
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/runtime/constrained-completion/v1-frozen-plan.json",
+    "sha256": "e1fb8ea62a9f1c437c1be323e277c7ed0d44fbf92488ea5d5d433e34091acef3"
+  },
+  "source_reviewer": "/root/source_contract_audit",
+  "reason": "Statement dependency table omitted exact legacy sequence cone owner and KKT Lagrangian data; incorrectly included affine-specific data for LICQ. Mathematical statements/proofs unchanged.",
+  "actual_core_compiles_passed": 7,
+  "consumer_compile_stopped_before_acceptance": true,
+  "last_accepted_sources": 507,
+  "retained_runtime": "experiment/optlib-merge/runtime/constrained-completion"
+}

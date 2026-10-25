@@ -1,0 +1,77 @@
+{
+  "revision_id": "architecture-006",
+  "plan_version": 1,
+  "verdict": "blocked_dependency_metadata",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual reviewer final response",
+  "implementation_commit": "78be010553f2626422551a24efb434aae12f97d6",
+  "reviewed_plan_sha256": "48ffe830a697dd6444570f8998cf33009a211ae495bdd77b7283febb7a3e0d6a",
+  "blocking_findings": [
+    "All six statement dependencies missing.",
+    "KKT CALC-ADD/CALC-SMUL and affine equality CNSTR-ACTIVE-SUBSET proof resources omitted."
+  ],
+  "required_new_unit_dependencies": {
+    "CNSTR-INVERSE-NORM": [
+      [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA"
+      ],
+      []
+    ],
+    "CNSTR-GIVEN-CQ-DESCENT": [
+      [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      [
+        "CNSTR-TANGENT-NECESSARY"
+      ]
+    ],
+    "CNSTR-SUBTYPE-SUM": [
+      [],
+      []
+    ],
+    "CNSTR-AFFINE-REPRESENTATION": [
+      [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-AFFINE-DATA"
+      ],
+      [
+        "CNSTR-ACTIVE-SUBSET",
+        "CNSTR-AFFINE-SYMMETRY"
+      ]
+    ],
+    "CNSTR-AFFINE-GRADIENT": [
+      [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-AFFINE-DATA"
+      ],
+      [
+        "CNSTR-AFFINE-REPRESENTATION",
+        "CALC-ADD"
+      ]
+    ],
+    "CNSTR-GIVEN-CQ-KKT": [
+      [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-LAGRANGE-DATA",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      [
+        "CNSTR-GIVEN-CQ-DESCENT",
+        "CNSTR-SUBTYPE-SUM",
+        "CNSTR-C1-DIFFERENTIABLE",
+        "FARKAS-CONTINUOUS-DUAL",
+        "CALC-ADD",
+        "CALC-SMUL"
+      ]
+    ]
+  },
+  "mathematical_contract_block": false,
+  "resolution": "v2 refreeze and actual three-node serial rerun before new receipts; no old accepted state altered.",
+  "reviewed_at_utc": "2026-10-22T16:23:05.388550+00:00"
+}

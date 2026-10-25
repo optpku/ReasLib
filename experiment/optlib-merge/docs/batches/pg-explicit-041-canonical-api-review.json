@@ -1,0 +1,38 @@
+{
+  "verdict": "approved",
+  "revision_id": "pg-explicit-041",
+  "plan_version": 2,
+  "base_commit": "302d15f4967efbdc4da5a4b62e56195ae9e7af18",
+  "reviewer": "canonical_api_audit",
+  "review_scope": "Frozen mathematical strengthening,complete old contract recovery,consumer,and plan",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/Convergence.lean",
+      "sha256": "80a798f48d2737f4d50904bf4c00d45b6596eb55c596413f9bae9d258f15b6fd"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGSqrtRateSmoke.lean",
+      "sha256": "573d5cc4c3f9c457f581c33b58b00b196f425ceaad786a5fdeb7a9eea9b23fd0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGExplicitRateRecovery.lean",
+      "sha256": "3095448af6714baae93930aa6a264abacc073c4ecc3d1a25c1d594923755eaa1"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/pg-explicit-041-plan.json",
+      "sha256": "fa4918c0acb28edd2d8dced94bb3b4cb4e7ac27e5c8785abd6fe3f1f24b6682f"
+    }
+  ],
+  "review_notes": [
+    "All4 final source/test/recovery/plan hashes match.",
+    "Formal source equalsbase afterprecisely3plannedtransformations; private slope and2earlier public declarations/proofs unchanged.",
+    "T>0 follows from positive step0 andupperbound. TL<1 yields L<1/T, soexplicitmu=(1/T-L)/2>0.",
+    "Orbitenergycoefficient(1/t_n-L)/2 dominatescommonmu bypositiveinversemonotonicity andsquared displacement nonnegativity.",
+    "Conclusion strengthens existentialmu without addedhyp orchangeofnormdual/index/rate/samepoint proof.",
+    "Recoveryheader equalscomplete oldpublicheader afteronly declaration-name change; actualproof restores oldexistential with explicitmu witness.",
+    "Quadraticconsumerstatement/allhyp preserved;solechange mu1/2 witness forT1/2,L1.",
+    "No newname/definition/helper/module, no F(p)=ell/criticality/arbitraryKL rate claim.",
+    "This approvesfrozenmath/API/recoverydesign.57closure andfinalfullexpression audit pendingatreviewtime,separatefinalacceptance. Reviewer did notrunLean orwrite."
+  ]
+}

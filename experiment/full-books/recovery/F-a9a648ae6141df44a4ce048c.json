@@ -6,7 +6,7 @@
     {
       "source_name": "rankOneMatrix_mem_symmetricMatrices",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_4.0.rankOneMatrix_mem_symmetricMatrices\")",
+      "public_reference": "_root_.rankOneMatrix_mem_symmetricMatrices",
       "method": "original_type_proof"
     },
     {
@@ -36,19 +36,19 @@
     {
       "source_name": "symmetricRankOneDualPairing_sub_eq",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_4.0.symmetricRankOneDualPairing_sub_eq\")",
+      "public_reference": "_root_.symmetricRankOneDualPairing_sub_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadraticForm_eq_symmetricMaxEigenvalue_of_eigenvector",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_4.0.quadraticForm_eq_symmetricMaxEigenvalue_of_eigenvector\")",
+      "public_reference": "_root_.quadraticForm_eq_symmetricMaxEigenvalue_of_eigenvector",
       "method": "original_type_proof"
     },
     {
       "source_name": "quadraticForm_le_symmetricMaxEigenvalue_of_unit",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_4.0.quadraticForm_le_symmetricMaxEigenvalue_of_unit\")",
+      "public_reference": "_root_.quadraticForm_le_symmetricMaxEigenvalue_of_unit",
       "method": "original_type_proof"
     },
     {
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "702456cf52f53f1040d28e00ead32f768da4ca05b3f985c67ba658e336ee6bc6",
-  "source_target_sha256": "5323f9172af4ac0171d681c0fe75042a1b32a514aeb81ca53a38f36f9738a2cb"
+  "certificate_sha256": "0d89fe243abd9727fb6ea44d3840335707abfac765ac6c1df1874cb264aa527b",
+  "source_target_sha256": "ed1fd3b1a2b706e5996ceea171a0664293d0828c59d41d9a01a26f73d297c58e"
 }

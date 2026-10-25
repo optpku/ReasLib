@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-019",
+  "base_commit": "a51de5ea766301c8baee9392144156afbd2f73aa",
+  "implementation_commit": "920f659459412b0b0b8646136cd1db2cc8e48fae",
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-019-plan.json",
+      "sha256": "24aecf2c36d82b571a627b37996c7efcbb73dc1406dfa50eb5d0d7825f77c93a"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-019-candidate.json",
+      "sha256": "3a363d10f1cf481d2276f54a8fb1a6bdc25747c84275c970ebc300c6d591fe67"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-019-validation.json",
+      "sha256": "c43c708734df9b543c80f15d056227e43ec7ac5f6924684462f8854567e1d21a"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/audit_refinement_owners.py",
+      "sha256": "58a189c5068ce6bff627c0bbd8dec829261811a7e1d2558af46f443b049596fd"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/render_merge_reports.py",
+      "sha256": "f551d742099a483f3e1035ecbfdba4cd53670f6dceb0e97b6e8a5c46138809b0"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "ceba8ca29f3e706469318dbbb7a74f8708e14a4e55f996a6c70ba25e41c80984"
+    },
+    {
+      "path": "experiment/optlib-merge/AGENTS.md",
+      "sha256": "dc17dee113f8cc946d0ee05d67fec165744a1b558cdd0c07e13a7786911c4a98"
+    }
+  ],
+  "independent_receipt": {
+    "verdict": "approved",
+    "implementation_commit": "920f659459412b0b0b8646136cd1db2cc8e48fae",
+    "reviewed_files": [
+      {
+        "path": "experiment/optlib-merge/docs/architecture-019-plan.json",
+        "sha256": "24aecf2c36d82b571a627b37996c7efcbb73dc1406dfa50eb5d0d7825f77c93a"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-019-candidate.json",
+        "sha256": "3a363d10f1cf481d2276f54a8fb1a6bdc25747c84275c970ebc300c6d591fe67"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-019-validation.json",
+        "sha256": "c43c708734df9b543c80f15d056227e43ec7ac5f6924684462f8854567e1d21a"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/audit_refinement_owners.py",
+        "sha256": "58a189c5068ce6bff627c0bbd8dec829261811a7e1d2558af46f443b049596fd"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/render_merge_reports.py",
+        "sha256": "f551d742099a483f3e1035ecbfdba4cd53670f6dceb0e97b6e8a5c46138809b0"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/merge-effects.json",
+        "sha256": "ceba8ca29f3e706469318dbbb7a74f8708e14a4e55f996a6c70ba25e41c80984"
+      },
+      {
+        "path": "experiment/optlib-merge/AGENTS.md",
+        "sha256": "dc17dee113f8cc946d0ee05d67fec165744a1b558cdd0c07e13a7786911c4a98"
+      }
+    ],
+    "review_notes": [
+      "Actual candidate files match live bytes and the implementation commit. Its six-file committed write set matches the candidate exactly. No Lean source or existing validator was changed.",
+      "The 815 source rows and 439 units remain byte-identical to the baseline. Historical effect batches, targets, refinement records and the existing expanded-owner catalog are unchanged.",
+      "Only the two obsolete whole-file catalog scopes are retired. Their previous scope is retained in history, with an explicit replacement catalog frozen identically in plan, validation and merge-effects.",
+      "Independently re-derived all seven declaration anchors: three historical declarations retain their original unit commits; the four later declarations use the strictly accepted architecture-018 implementation. The current source declarations and actual 606 export contain exactly the expected two-plus-five theorem sets.",
+      "The additional auditor checks source hashes, actual exported owner membership, complete declaration sets, allowed axioms, accepted refinement provenance and independently derived anchors before calling the original historical-owner checker.",
+      "The unified renderer executes the unchanged six-owner audit, the new two-owner audit and the original renderer sequentially with failure propagation.",
+      "All Lean inventory and consumer-context input hashes match. Execution records, contexts and prior audit data are retained exactly from architecture-018; no fresh Lean execution is claimed. The same actual 606 export is used before and after, with zero API, mathematical or source-acceptance delta.",
+      "Approval is for this exact candidate's strict registration. Successful post-registration owner audits and report rendering remain required before saving a completed report checkpoint. This review did not execute those scripts, modify files or run Lean."
+    ]
+  },
+  "scope": "Metadata-only complete refined-owner catalogs at actual declaration anchors; no Lean inputs, existing guard or historical mathematical graph changes. Actual post-registration audits/rendering required before completed checkpoint."
+}

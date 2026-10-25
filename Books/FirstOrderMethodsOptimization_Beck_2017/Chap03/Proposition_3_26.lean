@@ -18,14 +18,14 @@ local notation "En" => EuclideanSpace ℝ (Fin n)
 /- Proposition 3.26 is a `bridge/view` item in the chapter's coordinate `ℓ∞` subdifferential
 API. The owner abstractions already live upstream: Theorem 3.19 gives the affine-map pullback
 rule on `subdifferential`, and Proposition 3.24 gives the vector-side owner formula through
-`euclideanSubdifferentialAt` for the residual `ℓ∞` norm on `Fin m → ℝ`. The only primitive data
+`innerProductSubdifferentialAt` for the residual `ℓ∞` norm on `Fin m → ℝ`. The only primitive data
 here are the affine matrix map `A.toEuclideanLin` and the offset `b`; the transpose-image formula is
 derived from those owners. -/
 -- Semantic recall note: `lean_leansearch` did not return a more specific affine `ℓ∞`
 -- subdifferential theorem, so this item stays chapter-local and reuses Theorem 3.19 together
 -- with Proposition 3.24.
 
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 #check subdifferential_precompose_affineMap_eq
 #check euclidean_subdifferentialAt_linf_eq_piecewise
 
@@ -50,9 +50,9 @@ private lemma dualMap_riesz_eq_riesz_transpose
 vector-form chain-rule description `Aᵀ ∂‖·‖∞(A x + b)`. -/
 theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferentialAt_linf
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
-    euclideanSubdifferentialAt (fun y : En ↦ ‖ofLp (A.toEuclideanLin y + b)‖) x =
+    innerProductSubdifferentialAt (fun y : En ↦ ‖ofLp (A.toEuclideanLin y + b)‖) x =
       A.transpose.toEuclideanLin ''
-        euclideanSubdifferentialAt (fun y : Em ↦ ‖ofLp y‖) (A.toEuclideanLin x + b) :=
+        innerProductSubdifferentialAt (fun y : Em ↦ ‖ofLp y‖) (A.toEuclideanLin x + b) :=
   by
     let φ : En →ᵃ[ℝ] Em := A.toEuclideanLin.toAffineMap + AffineMap.const ℝ En b
     let g : Em → ℝ := fun y ↦ ‖ofLp y‖
@@ -78,7 +78,7 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
     constructor
     · intro hz
       -- Rewrite Euclidean membership to the owner subdifferential and pull the witness back.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose] at hz
       rcases hz with ⟨g', hg', hz'⟩
       let w : Em := (InnerProductSpace.toDual ℝ Em).symm (LinearMap.toContinuousLinearMap g')
@@ -87,9 +87,9 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
         ext u
         simp [w, InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_symm_apply]
       have hw :
-          w ∈ euclideanSubdifferentialAt (fun y : Em ↦ ‖ofLp y‖) (A.toEuclideanLin x + b) := by
+          w ∈ innerProductSubdifferentialAt (fun y : Em ↦ ‖ofLp y‖) (A.toEuclideanLin x + b) := by
         -- Transport the owner witness back to the Euclidean-side subdifferential.
-        rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+        rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
         simpa [hw_dual] using hg'
       refine ⟨w, hw, ?_⟩
       -- Identify the pulled-back Riesz functional with the transpose image of `w`.
@@ -104,9 +104,9 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
         _ = (toDualMap ℝ En z : Module.Dual ℝ En) := hz'
     · rintro ⟨w, hw, rfl⟩
       -- Push the Euclidean residual witness to the owner side, then apply the affine chain rule.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose]
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential] at hw
       refine ⟨(toDualMap ℝ Em w : Module.Dual ℝ Em), hw, ?_⟩
       simpa using dualMap_riesz_eq_riesz_transpose A w
@@ -126,7 +126,7 @@ Proposition 3.24, evaluated at the residual `A x + b`. This is the concrete spec
 residual-side `ℓ∞` formula from Proposition 3.24. -/
 theorem euclidean_subdifferentialAt_affine_linf_eq_piecewise
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
-    euclideanSubdifferentialAt (fun y : En ↦ ‖ofLp (A.toEuclideanLin y + b)‖) x =
+    innerProductSubdifferentialAt (fun y : En ↦ ‖ofLp (A.toEuclideanLin y + b)‖) x =
       if A.toEuclideanLin x + b = 0 then
         A.transpose.toEuclideanLin '' {z : Em | ‖z‖₁ ≤ 1}
       else

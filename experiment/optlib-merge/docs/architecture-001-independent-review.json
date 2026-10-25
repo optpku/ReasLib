@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "revision_id": "architecture-001",
+  "base_commit": "8e6c36cf8d862bac79c1ac36ea4847f25b0f1707",
+  "implementation_commit": "add175ad3d80b4a5505cb6dfca801f519237070c",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from the read-only reviewer final response",
+  "reviewed_at_utc": "2026-10-22T09:23:31.238146+00:00",
+  "findings": [],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-001-plan.json",
+      "sha256": "0b744c5e326e4700f983354f7a3a3d3a094def999b0639a29a490805b9da8cb8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-001-candidate.json",
+      "sha256": "0d1fcb8e29b56f1a7e7f4aec1da0492c96780111fa7b4e1cdb762bfe1863b420"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-001-validation.json",
+      "sha256": "21db444d32d42b3159fe5784560c8ee68f14a21bcb2301a21fe84220755ea11c"
+    }
+  ],
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true,
+  "verified_counts": {
+    "file_changes": 251,
+    "checked_records": 803,
+    "immutable_artifacts": 866,
+    "current_lean_files": 1509,
+    "consumer_context_inputs": 10761,
+    "owner_mappings": 709,
+    "exported_owners": 541,
+    "original_anchor_checks": 206,
+    "full_types": 541,
+    "data_bodies": 115,
+    "kernel_transports": 15,
+    "source_ids": 815,
+    "accepted_sources": 447,
+    "accepted_units": 263,
+    "new_source_acceptances": 0
+  },
+  "accuracy_note": "KLFoundationRecovery.lean and KLFoundationSmoke.lean gained a previously missing EOF newline. Other original certificate/legacy transport follows import rewriting. No mathematical change.",
+  "limits": "Frozen migration scope; not a full Books build. Final integrity checks run separately after publication.",
+  "static_review": {
+    "reviewer": "/root/canonical_api_audit",
+    "verdict": "approved_static",
+    "implementation_commit": "add175ad3d80b4a5505cb6dfca801f519237070c",
+    "plan_sha256": "0b744c5e326e4700f983354f7a3a3d3a094def999b0639a29a490805b9da8cb8",
+    "lexical_declarations_before_and_after": 2078,
+    "existing_Books_and_tests_import_or_whitespace_only": 95,
+    "new_architecture_smoke_files": 3,
+    "old_optimization_imports_or_cycles_or_reverse_edges": 0,
+    "Frobenius_scoped_body_preserved": true
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+  "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+  "units": [
+    {
+      "item_key": "C-39a53524ae56e2e122c579f4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_inner_iterate",
+      "kind": "def",
+      "line": 23,
+      "original_header": "def incremental_projected_subgradient_inner_iterate {m : ℕ} (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (t : ℕ → ℝ) (g : ℕ → C → Fin m → E) (k : ℕ) (x : C) (i : ℕ) : C",
+      "natural_language_context": "The inner iterate `x^{k,i}` of the incremental projected subgradient method is obtained by\nstarting from the outer iterate `x^k` and successively applying the projected updates for the\nfirst `i` components, truncated at `m`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-97577c8475d5c9111233ff5f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_inner_iterate_zero",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "theorem incremental_projected_subgradient_inner_iterate_zero {m : ℕ} (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (t : ℕ → ℝ) (g : ℕ → C → Fin m → E) (k : ℕ) (x : C) :\n    incremental_projected_subgradient_inner_iterate C hC_nonempty hC_closed hC_convex t g k x 0 =\n      x",
+      "natural_language_context": "Evaluating the incremental projected inner iterate at stage `0` returns the supplied outer\niterate.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_inner_iterate"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_inner_iterate_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_inner_iterate_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_is_admissible"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_inner_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_inner_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_stepsize_pos"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "incremental_projected_subgradient_method_component_mem"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-fe13f4ed4e28b3289ab375c6",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_inner_iterate_succ",
+      "kind": "theorem",
+      "line": 56,
+      "original_header": "theorem incremental_projected_subgradient_inner_iterate_succ {m : ℕ} (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (t : ℕ → ℝ) (g : ℕ → C → Fin m → E) (k : ℕ) (x : C) {i : ℕ} (hi : i < m) :\n    incremental_projected_subgradient_inner_iterate C hC_nonempty hC_closed hC_convex t g k x\n        (i + 1) =\n      metricProjection C hC_nonempty hC_closed hC_convex\n        ((incremental_projected_subgradient_inner_iterate\n            C hC_nonempty hC_closed hC_convex t g k x i : E) -\n          t k •\n            g k\n              (incremental_projected_subgradient_inner_iterate\n                C hC_nonempty hC_closed hC_convex t g k x i)\n              ⟨i, hi⟩)",
+      "natural_language_context": "Advancing from inner stage `i` to `i + 1` applies the metric projection onto `C` after\nstepping along the chosen subgradient of the `i`-th component with stepsize `t_k`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-f4e09738f3fb74326ea842b8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method",
+      "kind": "def",
+      "line": 137,
+      "original_header": "def incremental_projected_subgradient_method {m : ℕ} (C : Set E)\n    (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)\n    (t : ℕ → ℝ) (g : ℕ → C → Fin m → E) (x0 : C) : ℕ → C\n  | 0 => x0\n  | k + 1 =>\n      let xk",
+      "natural_language_context": "Algorithm 8.13: for a nonempty closed convex feasible set `C`, a feasible initial point `x0`,\npositive stepsizes `t_k`, and chosen component subgradients `g^{k,i}`, the incremental projected\nsubgradient method generates outer iterates `x^{k+1} = x^{k,m}` where\n`x^{k,i+1} = P_C (x^{k,i} - t_k g^{k,i})` and `x^{k,0} = x^k`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-0a16a6d405a48723e4fe9dbf",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_is_admissible",
+      "kind": "def",
+      "line": 150,
+      "original_header": "def incremental_projected_subgradient_method_is_admissible {m : ℕ}\n    (f : Fin m → E → ℝ) (C : Set E) (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C)\n    (hC_convex : Convex ℝ C) (t : ℕ → ℝ) (g : ℕ → C → Fin m → E) (x0 : C) : Prop",
+      "natural_language_context": "A component-selection rule is admissible for the incremental projected subgradient method when\nevery stepsize is positive and each chosen direction at the `i`-th inner stage belongs to the\nEuclidean subdifferential of the `i`-th summand at the current inner iterate.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-1e56585d091aa87b0edda4a2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_zero",
+      "kind": "theorem",
+      "line": 185,
+      "original_header": "@[simp] theorem incremental_projected_subgradient_method_zero :\n    x[0] = x0",
+      "natural_language_context": "The incremental projected-subgradient sequence starts at the prescribed feasible initial\npoint.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-1165a63c76f1037d7bc0b383",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_inner_zero",
+      "kind": "theorem",
+      "line": 194,
+      "original_header": "theorem incremental_projected_subgradient_method_inner_zero (k : ℕ) :\n    x[k, 0] = x[k]",
+      "natural_language_context": "At each outer iteration `k`, the initial inner stage `x^{k,0}` agrees with the current outer\niterate `x^k`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-0f7ac5c4b490322f176cb428",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_inner_succ",
+      "kind": "theorem",
+      "line": 206,
+      "original_header": "theorem incremental_projected_subgradient_method_inner_succ (k : ℕ) {i : ℕ} (hi : i < m) :\n    x[k, i + 1] =\n      metricProjection C hC_nonempty hC_closed hC_convex\n        ((x[k, i] : E) - t k • g k x[k, i] ⟨i, hi⟩)",
+      "natural_language_context": "At each inner stage `i < m`, the next stage is obtained by projecting\n`x^{k,i} - t_k g^{k,i}` back onto `C`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-7cd516a409b9f51f39b81748",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_succ",
+      "kind": "theorem",
+      "line": 218,
+      "original_header": "theorem incremental_projected_subgradient_method_succ (k : ℕ) :\n    x[k + 1] = x[k, m]",
+      "natural_language_context": "One outer step of Algorithm 8.13 sets `x^{k+1}` equal to the final inner stage `x^{k,m}`.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-98efedebc0a29acbfa0c0450",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_stepsize_pos",
+      "kind": "theorem",
+      "line": 227,
+      "original_header": "theorem incremental_projected_subgradient_method_stepsize_pos\n    {f : Fin m → E → ℝ}\n    (h :\n      incremental_projected_subgradient_method_is_admissible\n        f C hC_nonempty hC_closed hC_convex t g x0)\n    (k : ℕ) :\n    0 < t k",
+      "natural_language_context": "Under the admissibility condition, the stepsize chosen at iteration `k` is strictly positive.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    },
+    {
+      "item_key": "C-cd03fc6e1d2abad8dbacdc3d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "chapter": "Chap08",
+      "source_name": "incremental_projected_subgradient_method_component_mem",
+      "kind": "theorem",
+      "line": 241,
+      "original_header": "theorem incremental_projected_subgradient_method_component_mem\n    {f : Fin m → E → ℝ}\n    (h :\n      incremental_projected_subgradient_method_is_admissible\n        f C hC_nonempty hC_closed hC_convex t g x0)\n    (k : ℕ) (i : Fin m) :\n    g k x[k, (i : ℕ)] i ∈\n      euclideanSubdifferentialAt (f i) (x[k, (i : ℕ)] : E)",
+      "natural_language_context": "Under the admissibility condition, the chosen component direction at inner stage `i` of outer\niteration `k` is a Euclidean subgradient of the `i`-th summand at the current inner iterate.",
+      "source_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap08.Algorithm_8_3"
+      ]
+    }
+  ]
+}

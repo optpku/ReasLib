@@ -1,0 +1,1342 @@
+{
+  "schema_version": 1,
+  "status": "architecture_review_only_no_public_migration",
+  "implementation_checkpoint": "507fb64187e7023ddd39f2efab8e647a6735acb3",
+  "branch": "optlib-merge",
+  "automation_status": "PAUSED",
+  "accepted_sources": 447,
+  "total_source_ids": 815,
+  "lean_files_under_reaslib": 338,
+  "core_root_records": 339,
+  "m2f_commit": "35565ffb95dcd0c4ead20bc5b602c38488365bd2",
+  "inventory_scope": "All 56 Optimization,14 Analysis/Matrix and4 LinearAlgebra/Matrix files; exact ownership and write-set not yet frozen.",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/Optimization/AbsoluteSymmetry.lean",
+      "sha256": "8618bf92221de6959bfcc98fa4f487ae50a1b9966096a7b714354e8bd83286aa",
+      "lines": 114,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.NNReal.Defs",
+        "Mathlib.Data.EReal.Basic",
+        "ReasLib.Data.Fin.Rearrangement",
+        "ReasLib.Analysis.Convex.ProperFunction"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/FunctionSymmetry",
+      "proposal": "rehome",
+      "reason": "不变性、因子分解与径向表示，具体canonical owner需再审查，不要求凸性。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AcceleratedProximalGradient.lean",
+      "sha256": "e995dfa7c7caa3042b3ef14446aae459f59763d5713ea33660a864a9c6f17742",
+      "lines": 78,
+      "imports": [
+        "ReasLib.Analysis.Optimization.ProximalGradient",
+        "ReasLib.Algebra.Order.WeightedPotential"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/ProximalGradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AffineProximal.lean",
+      "sha256": "bb11ef9ea5d55b6a713c06bcce3f141a96270233a6c969c98479c39c74d3b97a",
+      "lines": 300,
+      "imports": [
+        "ReasLib.Analysis.InnerProductSpace.AffineAdjoint",
+        "ReasLib.Analysis.Optimization.Proximal",
+        "ReasLib.Analysis.Convex.ProperFunction",
+        "Mathlib.Data.EReal.Operations",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AugmentedLagrangian.lean",
+      "sha256": "c7b32b60d54aeb2318e4fcaf2a60c46e3666731a74faff386787913b46670103",
+      "lines": 16,
+      "imports": [
+        "Mathlib.Analysis.Normed.Operator.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Duality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AveragedProximalGradient.lean",
+      "sha256": "7991e7a7cb2d414b283abf32a6266342cc644f93c4eeee090ef19fe20627c3c8",
+      "lines": 112,
+      "imports": [
+        "ReasLib.Analysis.Optimization.RealProximalOptimality",
+        "ReasLib.Analysis.Calculus.LSmooth.UpperBound",
+        "ReasLib.Analysis.Convex.FirstOrder",
+        "ReasLib.Algebra.Order.WeightedPotential"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/ProximalGradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Coercive.lean",
+      "sha256": "f105ad56b315069e49c580ea98a42e75c18db0f613e02113842a3b386943c171",
+      "lines": 78,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Bounded",
+        "Mathlib.Topology.Order.Real",
+        "Mathlib.Topology.Instances.EReal.Lemmas",
+        "ReasLib.Analysis.Convex.ProperFunction"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "Topology/Semicontinuity + Analysis/Normed",
+      "proposal": "split_review",
+      "reason": "拓扑极值与范数强制性分层，复用已有CompactMinimizers。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/CompositeProblem.lean",
+      "sha256": "1c5cbd709dee5d97cc24adf44c52f51330c41c316d44a383af3e7b520907473f",
+      "lines": 70,
+      "imports": [
+        "ReasLib.Analysis.Convex.SubgradientNormBound",
+        "Mathlib.Topology.Semicontinuity.Basic",
+        "Mathlib.Order.Filter.Extr"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Problems",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ConstraintBoundary.lean",
+      "sha256": "e02a2a3baffc0d6c0b678f6075159a1c2722291d563f048e79a9359362265fe1",
+      "lines": 237,
+      "imports": [
+        "ReasLib.Order.Minimizer",
+        "Mathlib.Analysis.Convex.Continuous",
+        "Mathlib.Analysis.Convex.Function",
+        "Mathlib.LinearAlgebra.AffineSpace.AffineMap",
+        "Mathlib.Topology.Order.IntermediateValue",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Optimality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ConvexProgram.lean",
+      "sha256": "abb3e5e6353085a705f2c24ca8a2cd9f6b781197ab11d322554b4f19b7983281",
+      "lines": 46,
+      "imports": [
+        "ReasLib.Analysis.Optimization.FeasibleSet",
+        "ReasLib.Analysis.Optimization.Lagrangian",
+        "Mathlib.Analysis.Convex.Function"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Problems",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DescentDirection.lean",
+      "sha256": "6b306d87df280a038604faa98c063a5ebf709f9b3feffe6d519675fec83186f0",
+      "lines": 107,
+      "imports": [
+        "Mathlib.Data.EReal.Inv",
+        "Mathlib.Algebra.Module.Defs",
+        "Mathlib.Topology.MetricSpace.Basic",
+        "Mathlib.Topology.Order.Real",
+        "Mathlib.Analysis.Normed.Module.Basic",
+        "Mathlib.Topology.Order.LeftRightNhds",
+        "ReasLib.Analysis.Convex.EffectiveDomain"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Optimality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DualProjectedSubgradientLP.lean",
+      "sha256": "4d51c2eea7dcd49a5c928b7c063bffaa0ed149b647c095e9905fd9c344055df0",
+      "lines": 151,
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Data.Matrix.Basic",
+        "Mathlib.Data.NNReal.Defs"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Feasibility",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DualSuperlevelSet.lean",
+      "sha256": "635db12af505db151e80f8dd9b57a9814ceaa4b29f23895a7295c4a0287de1e0",
+      "lines": 112,
+      "imports": [
+        "ReasLib.Analysis.Optimization.Lagrangian",
+        "ReasLib.Analysis.Optimization.StrictFeasibilityMargin",
+        "ReasLib.Analysis.InnerProductSpace.EuclideanSpace",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Duality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FeasibleSet.lean",
+      "sha256": "6a25d666ccf0f55bbda7ff9e4ebe88d3620584071e7084b745f21b6521e488cd",
+      "lines": 121,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Analysis.Convex.StdSimplex",
+        "Mathlib.Order.Filter.Extr"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Problems",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FermatWeber.lean",
+      "sha256": "26b6649a2836aeb2cf012b49cdb7fbc9a64cdfb92f80e041d96233f05d4d3c82",
+      "lines": 50,
+      "imports": [
+        "Mathlib.Analysis.Normed.Field.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Applications",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FixedIteration.lean",
+      "sha256": "070c50aa7c2496842d48ea9c9435fa7e03d4e9e7bff16ecd7961184bd3b25a90",
+      "lines": 185,
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.BigOperators.Ring.Finset",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+        "Mathlib.Data.Real.Sqrt",
+        "Mathlib.Data.Fintype.Card",
+        "Mathlib.Order.Filter.Extr"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Stepsize",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientDescent.lean",
+      "sha256": "6445f969467bb95d07535c93ee2d44998020a33fb8a779b41930396ae3a7f90c",
+      "lines": 108,
+      "imports": [
+        "ReasLib.Analysis.Calculus.LSmooth.UpperBound",
+        "ReasLib.Analysis.Convex.FirstOrder",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/GradientDescent",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean",
+      "sha256": "bc4b662997cb929c079259c1d71826b7e81fa1ac35b88f20cb0726d19b4265e4",
+      "lines": 143,
+      "imports": [
+        "ReasLib.Analysis.Convex.StrongConvex",
+        "ReasLib.Analysis.Calculus.LSmooth.Cocoercive",
+        "ReasLib.Analysis.Calculus.Gradient.Quadratic",
+        "ReasLib.Analysis.Calculus.Gradient.Add",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/GradientDescent + Analysis/Convex/LSmooth bridge",
+      "proposal": "split_review",
+      "reason": "gradient pairing下沉；step contraction和轨道率留算法。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientMethod.lean",
+      "sha256": "80622d097a1a802d322325643e8d630cde53c713dcbe3eccc8558f50a998c2d8",
+      "lines": 36,
+      "imports": [
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Analysis.Calculus.Gradient.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/GradientDescent",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GreedyLinearFeasibility.lean",
+      "sha256": "b6425f317a5615dca4206acefc4b6a4d6f0429596c7556bed90ffbab151b744c",
+      "lines": 86,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Constructions",
+        "Mathlib.Analysis.Normed.Group.Real",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.Algebra.Order.Group.PosPart"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Feasibility",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GreedyProjection.lean",
+      "sha256": "e8c91e418338d2a57ce3f16e39abe110af829d4736482f66ad1a229cc31ab0a9",
+      "lines": 73,
+      "imports": [
+        "ReasLib.Analysis.InnerProductSpace.MetricProjection"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Feasibility",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/HardThresholding.lean",
+      "sha256": "a68233c81f573bd78295908029ffaafbaa40cd9a3dce483b93d993ad0b547546",
+      "lines": 41,
+      "imports": [
+        "Mathlib.Data.Set.Basic",
+        "Mathlib.Algebra.Order.Group.Abs"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Huber.lean",
+      "sha256": "c84628f2fc10cc9c29d45340f85bc57e6f48ec58b1c540f70861e9dd507350a1",
+      "lines": 38,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/SpecialFunctions",
+      "proposal": "rehome_review",
+      "reason": "具体函数数学；创建新owner前需检查mathlib及相邻模块。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Basic.lean",
+      "sha256": "eff9fd9007f02947c606c2627568c303ee545accb64ece0691e69be7f5bb8649",
+      "lines": 12,
+      "imports": [
+        "ReasLib.Analysis.Optimization.KurdykaLojasiewicz.Desingularizer",
+        "Mathlib.Data.ENNReal.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/KurdykaLojasiewicz",
+      "proposal": "rehome",
+      "reason": "一般KL分析及次微分桥，非算法。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Desingularizer.lean",
+      "sha256": "6faa332e95f7817fcf79a6d1733022a925b9cd4b414062a9c5b85ffd88ddf7b7",
+      "lines": 40,
+      "imports": [
+        "Mathlib.Analysis.Calculus.ContDiff.Operations",
+        "Mathlib.Analysis.Calculus.Deriv.MeanValue",
+        "Mathlib.Analysis.Convex.Function"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/KurdykaLojasiewicz",
+      "proposal": "rehome",
+      "reason": "一般KL分析及次微分桥，非算法。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Noncritical.lean",
+      "sha256": "797efe3318078268fc276528a37aaebe8d913b7a2af7169b9feef6308d01dca2",
+      "lines": 47,
+      "imports": [
+        "ReasLib.Analysis.Optimization.KurdykaLojasiewicz.Basic",
+        "ReasLib.Analysis.Calculus.EuclideanLimitingSubdifferential.ClosedGraph",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/KurdykaLojasiewicz",
+      "proposal": "rehome",
+      "reason": "一般KL分析及次微分桥，非算法。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Uniform.lean",
+      "sha256": "c5b45f0cdd60eb312a6dde0a5aa1928f7a460b48c0afadc04787546da7a1ba25",
+      "lines": 75,
+      "imports": [
+        "ReasLib.Analysis.Optimization.KurdykaLojasiewicz.Basic",
+        "Mathlib.Topology.MetricSpace.Thickening",
+        "Mathlib.Data.Finset.Lattice.Fold",
+        "Mathlib.Analysis.Calculus.Deriv.Add"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/KurdykaLojasiewicz",
+      "proposal": "rehome",
+      "reason": "一般KL分析及次微分桥，非算法。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Lagrangian.lean",
+      "sha256": "b7f38473472fecd500009c5983808170e67717f94c56ea6190516d7b77fae411",
+      "lines": 284,
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.LinearAlgebra.Matrix.DotProduct",
+        "Mathlib.Data.NNReal.Defs",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "ReasLib.Analysis.Convex.EffectiveDomain",
+        "ReasLib.Analysis.Convex.StrongDualSubdifferential",
+        "ReasLib.Analysis.Optimization.FeasibleSet",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Duality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/LineSearch.lean",
+      "sha256": "bcc4c479248a82be056b9651decff0aeecdfd688787ebdb1cbcdca88aa198f50",
+      "lines": 47,
+      "imports": [
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension",
+        "Mathlib.Order.Filter.Extr",
+        "Mathlib.Order.Interval.Set.Defs"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Stepsize",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/MirrorDescent.lean",
+      "sha256": "5aa770058615bd83cbf03e48615e6b43bb53ccb17b49da29e32cb176d9aa740d",
+      "lines": 113,
+      "imports": [
+        "Mathlib.Analysis.Calculus.FDeriv.Basic",
+        "Mathlib.Order.Filter.Extr",
+        "ReasLib.Analysis.Convex.StrongDualSubdifferential"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/MirrorDescent",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/MirrorDescentStepsize.lean",
+      "sha256": "33e1fec4ab802db38328cb6625c3c764e9c39f9dcb583722218f4905a07329c1",
+      "lines": 61,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Data.Real.Sqrt"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/MirrorDescent",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NesterovSmooth.lean",
+      "sha256": "97329ade177129929fdc5dba3caf2432f236736c07643c112426fcd07397fb00",
+      "lines": 82,
+      "imports": [
+        "ReasLib.Analysis.Optimization.GradientDescent"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/ProximalGradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NetworkUtility.lean",
+      "sha256": "23a8c717b5b5e8134f60849655bb21877e34dded27e985409e63b57b1ffed189",
+      "lines": 93,
+      "imports": [
+        "ReasLib.Algebra.BigOperators.FiniteSum",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Order.Interval.Set.Defs"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Applications",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonEuclideanGradientMethod.lean",
+      "sha256": "698e0819f1ab1eab43d565f3afbab042aa4ddbfd566721ee56a46973cf9706bf",
+      "lines": 92,
+      "imports": [
+        "Mathlib.Analysis.Calculus.FDeriv.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/MirrorDescent",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+      "sha256": "218bc69d1bcfe35ff1336d08cbc471a802cbb73995dfefe00c02f594b0c8c1b5",
+      "lines": 31,
+      "imports": [
+        "ReasLib.Analysis.Optimization.RealProximal",
+        "ReasLib.Analysis.Calculus.FrechetSubdifferential.Smooth",
+        "Mathlib.Analysis.InnerProductSpace.Calculus"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonnegativeAffineFeasibility.lean",
+      "sha256": "cb12902b8a4a8002d581f0ff27617c47505f16c9163f735a22a805cdf044818d",
+      "lines": 47,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Algebra.Order.Group.PosPart",
+        "Mathlib.Order.Interval.Set.Defs"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Feasibility",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NormDependent.lean",
+      "sha256": "d460c369ab91bc70d676c66681b01070d343d1d30edd2119c6ffc95f8fd16dd8",
+      "lines": 197,
+      "imports": [
+        "ReasLib.Analysis.InnerProductSpace.OrthogonalGroup",
+        "ReasLib.Analysis.Optimization.SymmetricFunction",
+        "Mathlib.Analysis.Normed.Module.RCLike.Real"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/FunctionSymmetry",
+      "proposal": "rehome",
+      "reason": "不变性、因子分解与径向表示，具体canonical owner需再审查，不要求凸性。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/PartialAveraging.lean",
+      "sha256": "d982ec78aee09f1414e3739e2063d242c872082408a3a28fbea038d7dc501f70",
+      "lines": 43,
+      "imports": [
+        "ReasLib.Analysis.Normed.Average",
+        "ReasLib.Analysis.Optimization.FeasibleSet",
+        "ReasLib.Analysis.Real.Sqrt",
+        "Mathlib.Data.EReal.Basic",
+        "Mathlib.Order.Interval.Set.Defs",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Feasibility",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/PermutationSymmetry.lean",
+      "sha256": "dd717db658f0dabeb164f968745bf6c27f8f24bde34e0fee89cf135b1c08f4fb",
+      "lines": 55,
+      "imports": [
+        "ReasLib.LinearAlgebra.Matrix.Permutation",
+        "ReasLib.Order.Rearrangement",
+        "ReasLib.Analysis.Optimization.SymmetricFunction"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/FunctionSymmetry",
+      "proposal": "rehome",
+      "reason": "不变性、因子分解与径向表示，具体canonical owner需再审查，不要求凸性。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Proximal.lean",
+      "sha256": "bd413fcb278639352dc14c3aa7ea192c2687197a13a903c5552425069a1c1c8b",
+      "lines": 625,
+      "imports": [
+        "Mathlib.Analysis.Normed.Group.Basic",
+        "Mathlib.Analysis.Normed.Group.Continuity",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Geometry.Euclidean.Triangle",
+        "Mathlib.Data.EReal.Inv",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Linarith",
+        "ReasLib.Order.Minimizer",
+        "ReasLib.Topology.Semicontinuity.EReal",
+        "ReasLib.Analysis.Optimization.Coercive",
+        "ReasLib.Analysis.Normed.Projection",
+        "ReasLib.Analysis.Convex.ExtendedIndicator",
+        "ReasLib.Analysis.Convex.SubdifferentialExistence"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ProximalGradient.lean",
+      "sha256": "d62b679ab533f7b3894a598dd28b8ff997ba2c4258fb02c60b8ec43ef6c24134",
+      "lines": 85,
+      "imports": [
+        "ReasLib.Analysis.Optimization.RealProximalOptimality",
+        "ReasLib.Analysis.Calculus.LSmooth.UpperBound",
+        "ReasLib.Analysis.Convex.FirstOrder",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/ProximalGradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticProximal.lean",
+      "sha256": "612d667c7522a21395e53c575b1b896546489d87bac557a9f1e39783e15a7d78",
+      "lines": 167,
+      "imports": [
+        "ReasLib.Analysis.Optimization.Proximal",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Analysis.Normed.Lp.Matrix",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.NonsingularInverse",
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.Analysis.Matrix.Hermitian",
+        "Mathlib.Analysis.InnerProductSpace.Positive",
+        "Mathlib.Tactic.Abel",
+        "Mathlib.Tactic.Linarith"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticStepRecurrence.lean",
+      "sha256": "93eb20ee2532f5dcc100db32d2b90b9aa31f3bf341786c4678b82e7272b3a8cf",
+      "lines": 338,
+      "imports": [
+        "Mathlib.Order.Monotone.Basic",
+        "Mathlib.Data.Finset.Basic",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Finset.Range",
+        "Mathlib.Algebra.Order.Field.Basic",
+        "Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic",
+        "Mathlib.Algebra.Order.Ring.Unbundled.Basic",
+        "Mathlib.Data.Int.Cast.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Real",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.GCongr",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/SpecificLimits",
+      "proposal": "rehome",
+      "reason": "一般实序列递推和倒数/折半估计。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean",
+      "sha256": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90",
+      "lines": 35,
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Topology.Order.LocalExtr",
+        "Mathlib.Tactic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/InnerProductSpace",
+      "proposal": "rehome",
+      "reason": "一般向量场上模型；消除LSmooth对Optimization导入。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RadialProximal.lean",
+      "sha256": "b962515d3b5f266959f9eb19c79321a04217528855ee184e64259a74e1a6b4ba",
+      "lines": 292,
+      "imports": [
+        "ReasLib.Analysis.Optimization.Proximal",
+        "ReasLib.Analysis.Convex.Function",
+        "Mathlib.Analysis.InnerProductSpace.Convex",
+        "Mathlib.Analysis.Convex.StrictConvexSpace",
+        "Mathlib.Analysis.Normed.Module.RCLike.Real",
+        "Mathlib.Topology.Semicontinuity.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximal.lean",
+      "sha256": "e1c37b9e4834de2dcea20496449e45c244f11edf194192e63f88737c1f04f2a8",
+      "lines": 11,
+      "imports": [
+        "ReasLib.Analysis.Optimization.Proximal"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalExistence.lean",
+      "sha256": "907a6ec05da20e15cacbb9847fe2e3be85e0b2b0dca6c58af1cd7cc5229bd0c1",
+      "lines": 31,
+      "imports": [
+        "ReasLib.Analysis.Optimization.RealProximal",
+        "ReasLib.Topology.Semicontinuity.CompactMinimizers"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean",
+      "sha256": "008a10943ccd464780daeb0d279dd1d9a4c6100029d06f441db09553d0b2d63f",
+      "lines": 67,
+      "imports": [
+        "ReasLib.Analysis.Optimization.RealProximal",
+        "ReasLib.Analysis.Convex.ContinuousSubdifferentialSum",
+        "ReasLib.Analysis.Convex.SubdifferentialWithin.Singleton",
+        "ReasLib.Analysis.Convex.SubdifferentialWithin.Basic",
+        "Mathlib.Analysis.InnerProductSpace.Calculus",
+        "Mathlib.Analysis.Normed.Module.Convex",
+        "Mathlib.Analysis.Convex.Mul"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ScalarProximal.lean",
+      "sha256": "3c597e762028936ad55c0188e9f1dd4a8999aee99f925dbadb695edf5975ad9b",
+      "lines": 917,
+      "imports": [
+        "ReasLib.Analysis.Optimization.Proximal",
+        "ReasLib.Analysis.Optimization.SoftThresholding",
+        "ReasLib.Analysis.Convex.ExtendedIndicator",
+        "ReasLib.Analysis.Convex.NegativeLog",
+        "ReasLib.Analysis.Real.Sqrt",
+        "ReasLib.Analysis.Real.Interval",
+        "Mathlib.Analysis.Normed.Group.Real"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "split_review",
+      "reason": "按稳定计算族审查917行文件；统一prox，不逐公式建文件。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SeparableProximal.lean",
+      "sha256": "99313f4cbf99a152e81cff4148714f60ba2903cf1a9c76cacccbf2e0d25bfd8a",
+      "lines": 202,
+      "imports": [
+        "ReasLib.Analysis.Convex.SeparableSum",
+        "ReasLib.Analysis.Optimization.Proximal"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SoftThresholding.lean",
+      "sha256": "51bc9ae3a2146d872ef53f8f286bd84380d06835fb986694edc8431926abe216",
+      "lines": 66,
+      "imports": [
+        "Mathlib.Algebra.Order.Group.PosPart",
+        "Mathlib.Data.Sign.Defs",
+        "Mathlib.Algebra.Order.Ring.Basic",
+        "Mathlib.Tactic.Abel"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Proximal",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/StationaryPoint.lean",
+      "sha256": "e54ccc3a1b697f8af4d0967fca0a44d487eb18504a9b96f4bfb5e4e2e4b21f9f",
+      "lines": 321,
+      "imports": [
+        "ReasLib.Analysis.Calculus.ERealDifferentiability",
+        "ReasLib.Analysis.Convex.Subdifferential",
+        "Mathlib.Analysis.Calculus.Gradient.Basic",
+        "ReasLib.Analysis.Convex.SubdifferentialGradient",
+        "ReasLib.Analysis.Convex.Function",
+        "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+        "Mathlib.Topology.Order.LocalExtr",
+        "Mathlib.Tactic.FunProp"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Optimality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/StrictFeasibilityMargin.lean",
+      "sha256": "16f1cab94f6c5279c4810103fb43ac9ef35ec56bb64acf0ce05c2a794c437630",
+      "lines": 61,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Finset.Image",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Constraints",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SubgradientMethod.lean",
+      "sha256": "ef43dc17585c68d77573634c8fe504812a3b2044dbcc3f0acf1a9835376ad9ab",
+      "lines": 51,
+      "imports": [
+        "ReasLib.Analysis.Convex.EuclideanSubdifferentialWithin",
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Subgradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean",
+      "sha256": "03f1d3bb284c0063def995fdf425d1bd4917ced503a9963c96d8808dd1245b18",
+      "lines": 67,
+      "imports": [
+        "ReasLib.Analysis.Optimization.SubgradientMethod",
+        "Mathlib.Analysis.Asymptotics.SpecificAsymptotics",
+        "Mathlib.Topology.MetricSpace.Pseudo.Lemmas"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Algorithms/Subgradient",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SymmetricFunction.lean",
+      "sha256": "199b70b4a9acff269eb1d68428171346d136a81af9c4a08770d785d2dfa650a4",
+      "lines": 50,
+      "imports": [
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Data.Matrix.Action",
+        "ReasLib.Analysis.Convex.ProperFunction"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/FunctionSymmetry",
+      "proposal": "rehome",
+      "reason": "不变性、因子分解与径向表示，具体canonical owner需再审查，不要求凸性。"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ValueFunction.lean",
+      "sha256": "f2c518da525d4510d2eec6158cc1afd803e41f58192b87cf74dcdcf4cc619c86",
+      "lines": 247,
+      "imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "ReasLib.Analysis.Convex.PartialInfimum",
+        "ReasLib.LinearAlgebra.LinearMap"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Optimization/Duality",
+      "proposal": "regroup",
+      "reason": "按稳定数学主题归组；具体文件边界须声明级规划。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Diag.lean",
+      "sha256": "68bf13d342018716c00f7f714e894a76513302af16a8f33c554109f6ea484e81",
+      "lines": 109,
+      "imports": [
+        "ReasLib.Order.Rearrangement",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.LinearAlgebra.Matrix.IsDiag"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/LinearAlgebra/Matrix",
+      "proposal": "rehome",
+      "reason": "纯代数及有限有序索引。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/DoublyStochastic.lean",
+      "sha256": "d63aecfecd5bb172f4449753bb1eea16f94289257d97f9620078651bf98a97e9",
+      "lines": 296,
+      "imports": [
+        "ReasLib.Order.Rearrangement",
+        "ReasLib.LinearAlgebra.Matrix.OrthogonalGroup",
+        "Mathlib.Analysis.Convex.Birkhoff",
+        "Mathlib.Analysis.Convex.DoublyStochasticMatrix",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/Matrix + Geometry/Convex/Matrix + Order",
+      "proposal": "split_review",
+      "reason": "代数等式、凸几何和重排各归自然owner。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Fan.lean",
+      "sha256": "71a713efde4399974052f96f6c8ce8fc105f15711bd645ce1e17d5fed12e444b",
+      "lines": 947,
+      "imports": [
+        "ReasLib.Analysis.Matrix.Spectrum",
+        "ReasLib.Analysis.Matrix.DoublyStochastic",
+        "ReasLib.LinearAlgebra.Matrix.Permutation",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "sha256": "964c5014471eb52325635db4660846de718dbc736619aec537bd30091abb5560",
+      "lines": 99,
+      "imports": [
+        "Mathlib.Analysis.Matrix.Normed",
+        "Mathlib.LinearAlgebra.Matrix.Trace"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/Matrix + Analysis/Matrix",
+      "proposal": "split_review",
+      "reason": "trace双和/平方和下沉；范数、内积和scoped instance留分析。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/KyFan.lean",
+      "sha256": "d765b97a765205176b3df0746730872d4b16d78cb6b65805318c90909ca543ad",
+      "lines": 55,
+      "imports": [
+        "ReasLib.Analysis.Normed.KyFan",
+        "ReasLib.Analysis.Matrix.SingularValues"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/OperatorNorm.lean",
+      "sha256": "fae874634bfab7ac7b5f7af1d2335ec8e7e7ea2fa571cde350183183d49378bd",
+      "lines": 98,
+      "imports": [
+        "Mathlib.Analysis.Normed.Lp.Matrix",
+        "Mathlib.Analysis.Normed.Module.FiniteDimension"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "sha256": "ced3bc0eab48ab235d11ac97864facfac03b36ef4595e2b0b179cd693dd6cd3b",
+      "lines": 173,
+      "imports": [
+        "Mathlib.Analysis.Matrix.PosDef",
+        "Mathlib.Algebra.Star.Module",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional",
+        "Mathlib.Analysis.InnerProductSpace.Symmetric"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/Matrix + Analysis/Matrix",
+      "proposal": "split_review",
+      "reason": "集合/代数成员关系与qNorm/投影分析分离。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/QuadraticAffine.lean",
+      "sha256": "74be6d75c8d2820153fb02d98a79f0bf905ee0665f98e70e3211c061fbe23419",
+      "lines": 127,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Data.Matrix.Mul",
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/QuadraticForm + Analysis/Matrix",
+      "proposal": "split_review",
+      "reason": "配方等代数公式与Euclidean表示桥分离。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Schatten.lean",
+      "sha256": "01816e14e6188f5e7019c23cefcf960f78468453052ef3760af15b15285ccf41",
+      "lines": 126,
+      "imports": [
+        "ReasLib.Analysis.Matrix.SingularValues",
+        "ReasLib.Analysis.Normed.Lp.PiLp"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/SingularValues.lean",
+      "sha256": "f2dc554e8c9d0bc7b5b4f28871a4e0f94edfd1cbb67b168e6790c058d17d901a",
+      "lines": 256,
+      "imports": [
+        "ReasLib.Analysis.InnerProductSpace.SingularValues",
+        "Mathlib.Analysis.CStarAlgebra.Matrix",
+        "Mathlib.Analysis.Matrix.Spectrum",
+        "Mathlib.Analysis.InnerProductSpace.Trace",
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Logic.Equiv.Fin.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Spectahedron.lean",
+      "sha256": "c1facdea4b2115e869ba17e530d4230f2f7ea86b2d743a44541b084995b65c77",
+      "lines": 15,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.PosDef",
+        "Mathlib.LinearAlgebra.Matrix.Trace"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Geometry/Convex/Matrix",
+      "proposal": "rehome",
+      "reason": "PSD与trace超平面之交，无算法或范数依赖。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Spectrum.lean",
+      "sha256": "98f0b0cc1675b7eee34262c972a19eedbf2ab0eba62c219e373e4910f43a8961",
+      "lines": 619,
+      "imports": [
+        "ReasLib.Order.Rearrangement",
+        "ReasLib.Analysis.Matrix.Diag",
+        "ReasLib.LinearAlgebra.Matrix.OrthogonalGroup",
+        "ReasLib.Analysis.InnerProductSpace.Symmetric",
+        "Mathlib.Analysis.InnerProductSpace.Positive",
+        "Mathlib.Order.Monotone.Monovary",
+        "ReasLib.Analysis.Matrix.Symmetric",
+        "Mathlib.Analysis.Matrix.Spectrum",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/Analysis/Matrix",
+      "proposal": "retain",
+      "reason": "矩阵分析：谱/奇异值/范数，尚未逐条规划内部代数辅助。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Symmetric.lean",
+      "sha256": "20f78d0573a899ea4d76f229d86942b3904151ad7444d7dc8290d293c0632be2",
+      "lines": 110,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        "Mathlib.LinearAlgebra.Matrix.Symmetric",
+        "Mathlib.Analysis.InnerProductSpace.Dual",
+        "Mathlib.Analysis.InnerProductSpace.Subspace",
+        "ReasLib.Analysis.Matrix.Frobenius"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/Matrix + Analysis/Matrix",
+      "proposal": "split_review",
+      "reason": "对称矩阵代数与Euclidean/Riesz桥分离。"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/TraceRepresentation.lean",
+      "sha256": "719ee9e01dc872f4df63b18113a2798d6d3111fbc8dfbb3bf70df93d0b6cc903",
+      "lines": 131,
+      "imports": [
+        "ReasLib.Analysis.Matrix.Frobenius",
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        "Mathlib.LinearAlgebra.Matrix.FiniteDimensional"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "LinearAlgebra/Matrix/Representation + Analysis/Matrix",
+      "proposal": "split_review",
+      "reason": "线性trace表示与Frobenius adjoint/inner桥分离。"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Dual.lean",
+      "sha256": "02f76af9106e0e85456a4c6cf8ff36d6eb752be0dc3a6fe5e3c1b8e2bfcd1e9b",
+      "lines": 22,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.LinearAlgebra.Pi",
+        "Mathlib.LinearAlgebra.Matrix.Dual"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/LinearAlgebra/Matrix",
+      "proposal": "retain",
+      "reason": "当前不导入Analysis，基本层级合理。"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "sha256": "71c148a4e1f7d525e430f9c60ad467e7df19f52cef93d26fffc95e9c13596045",
+      "lines": 145,
+      "imports": [
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.Charpoly.Basic",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.LinearAlgebra.UnitaryGroup"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/LinearAlgebra/Matrix",
+      "proposal": "retain",
+      "reason": "当前不导入Analysis，基本层级合理。"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Permutation.lean",
+      "sha256": "eb89ecfef5d8f466df0fdcee1e3faeab70d900d8a92a864ff44ae122dcfa7ff2",
+      "lines": 260,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.Permutation",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.LinearAlgebra.UnitaryGroup",
+        "Mathlib.Data.Matrix.Action"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/LinearAlgebra/Matrix",
+      "proposal": "retain",
+      "reason": "当前不导入Analysis，基本层级合理。"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Representation.lean",
+      "sha256": "b8f7568dce9b468294e7af5f7d29e7c9b7072f01ef1097929aa1b45f8fbaa60a",
+      "lines": 70,
+      "imports": [
+        "Mathlib.LinearAlgebra.Matrix.ToLin",
+        "Mathlib.LinearAlgebra.Matrix.Trace",
+        "Mathlib.Data.Real.Basic"
+      ],
+      "review_status": "proposed_not_frozen",
+      "proposed_owner_topics": "ReasLib/LinearAlgebra/Matrix",
+      "proposal": "retain",
+      "reason": "当前不导入Analysis，基本层级合理。"
+    }
+  ],
+  "direct_consumers": {
+    "Analysis/Optimization": {
+      "ReasLib": {
+        "count": 25,
+        "paths": [
+          "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+          "ReasLib/Analysis/Optimization/AcceleratedProximalGradient.lean",
+          "ReasLib/Analysis/Optimization/AffineProximal.lean",
+          "ReasLib/Analysis/Optimization/AveragedProximalGradient.lean",
+          "ReasLib/Analysis/Optimization/ConvexProgram.lean",
+          "ReasLib/Analysis/Optimization/DualSuperlevelSet.lean",
+          "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Basic.lean",
+          "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Noncritical.lean",
+          "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Uniform.lean",
+          "ReasLib/Analysis/Optimization/Lagrangian.lean",
+          "ReasLib/Analysis/Optimization/NesterovSmooth.lean",
+          "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+          "ReasLib/Analysis/Optimization/NormDependent.lean",
+          "ReasLib/Analysis/Optimization/PartialAveraging.lean",
+          "ReasLib/Analysis/Optimization/PermutationSymmetry.lean",
+          "ReasLib/Analysis/Optimization/Proximal.lean",
+          "ReasLib/Analysis/Optimization/ProximalGradient.lean",
+          "ReasLib/Analysis/Optimization/QuadraticProximal.lean",
+          "ReasLib/Analysis/Optimization/RadialProximal.lean",
+          "ReasLib/Analysis/Optimization/RealProximal.lean",
+          "ReasLib/Analysis/Optimization/RealProximalExistence.lean",
+          "ReasLib/Analysis/Optimization/RealProximalOptimality.lean",
+          "ReasLib/Analysis/Optimization/ScalarProximal.lean",
+          "ReasLib/Analysis/Optimization/SeparableProximal.lean",
+          "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean"
+        ]
+      },
+      "Books": {
+        "count": 55,
+        "paths": [
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_5.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_14.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_5_feasible_set.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_35.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_5.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_18.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_6.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_8.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_9.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_15.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_6.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_9.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_41.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_43.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_25.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_2.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_47.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_11.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_42.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_6.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_15.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/MirrorDescentStepsize.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_61.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_7.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_17.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_8.lean"
+        ]
+      },
+      "merge_tests": {
+        "count": 26,
+        "paths": [
+          "experiment/optlib-merge/tests/ADMMSchemeRecovery.lean",
+          "experiment/optlib-merge/tests/CalculationAddSmoke.lean",
+          "experiment/optlib-merge/tests/CalculationCompletionSmoke.lean",
+          "experiment/optlib-merge/tests/CalculationSMulSmoke.lean",
+          "experiment/optlib-merge/tests/DesingularizerRecovery.lean",
+          "experiment/optlib-merge/tests/GDLegacyOrbitRecovery.lean",
+          "experiment/optlib-merge/tests/GDRecovery.lean",
+          "experiment/optlib-merge/tests/GDSmoke.lean",
+          "experiment/optlib-merge/tests/GDStrongRecovery.lean",
+          "experiment/optlib-merge/tests/GDStrongSmoke.lean",
+          "experiment/optlib-merge/tests/KLNoncriticalRecovery.lean",
+          "experiment/optlib-merge/tests/KLUniformRecovery.lean",
+          "experiment/optlib-merge/tests/LassoProxRecovery.lean",
+          "experiment/optlib-merge/tests/NesterovFirstDataRecovery.lean",
+          "experiment/optlib-merge/tests/NesterovSecondDataRecovery.lean",
+          "experiment/optlib-merge/tests/NesterovSmoothDataRecovery.lean",
+          "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+          "experiment/optlib-merge/tests/PGDataRecovery.lean",
+          "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+          "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+          "experiment/optlib-merge/tests/ProxViewsDataRecovery.lean",
+          "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+          "experiment/optlib-merge/tests/SGMConvergenceRecovery.lean",
+          "experiment/optlib-merge/tests/SGMConvergenceSmoke.lean",
+          "experiment/optlib-merge/tests/SGMFiniteRecovery.lean",
+          "experiment/optlib-merge/tests/SGMFiniteSmoke.lean"
+        ]
+      }
+    },
+    "Analysis/Matrix": {
+      "ReasLib": {
+        "count": 8,
+        "paths": [
+          "ReasLib/Analysis/Convex/QuadraticConjugate.lean",
+          "ReasLib/Analysis/Convex/SpectralSubdifferential.lean",
+          "ReasLib/Analysis/Matrix/Fan.lean",
+          "ReasLib/Analysis/Matrix/KyFan.lean",
+          "ReasLib/Analysis/Matrix/Schatten.lean",
+          "ReasLib/Analysis/Matrix/Spectrum.lean",
+          "ReasLib/Analysis/Matrix/Symmetric.lean",
+          "ReasLib/Analysis/Matrix/TraceRepresentation.lean"
+        ]
+      },
+      "Books": {
+        "count": 20,
+        "paths": [
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_30.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_31.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_33.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_13.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_2.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_4.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_10.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_12.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_13.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_15.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_20.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_21.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Proposition_7_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_2.lean"
+        ]
+      },
+      "merge_tests": {
+        "count": 0,
+        "paths": []
+      }
+    },
+    "LinearAlgebra/Matrix": {
+      "ReasLib": {
+        "count": 4,
+        "paths": [
+          "ReasLib/Analysis/Matrix/DoublyStochastic.lean",
+          "ReasLib/Analysis/Matrix/Fan.lean",
+          "ReasLib/Analysis/Matrix/Spectrum.lean",
+          "ReasLib/Analysis/Optimization/PermutationSymmetry.lean"
+        ]
+      },
+      "Books": {
+        "count": 9,
+        "paths": [
+          "Books/Analysis2_Tao_2022/Chap06/section01.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_32.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Proposition_1_6.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Theorem_4_3.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_6.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_7.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_8.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_1.lean",
+          "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_2.lean"
+        ]
+      },
+      "merge_tests": {
+        "count": 0,
+        "paths": []
+      }
+    }
+  },
+  "consumer_count_note": "Deduplicated per family and scope; overlaps across families, not additive. Excludes root ReasLib.lean. Direct edges only, not transitive closure.",
+  "new_proofs_started_after_pause": false,
+  "public_files_changed_in_review": false
+}

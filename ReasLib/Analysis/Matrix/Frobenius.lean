@@ -1,7 +1,13 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import Mathlib.Analysis.Matrix.Normed
-public import Mathlib.LinearAlgebra.Matrix.Trace
+public import ReasLib.LinearAlgebra.Matrix.Trace
 
 /-!
 # Frobenius inner product on matrices
@@ -55,13 +61,14 @@ end Norms.Frobenius
 
 end Matrix
 
-/-- The Frobenius pairing on real matrices is the trace formula `Tr(Aᵀ B)`, equivalently the sum
-of the entrywise products. -/
-public theorem trace_transpose_mul_eq_sum_entrywise_mul (A B : Matrix (Fin m) (Fin n) ℝ) :
-    Matrix.trace (Aᵀ * B) = ∑ i, ∑ j, A i j * B i j := by
-  rw [show Matrix.trace (Aᵀ * B) = ∑ j, ∑ i, A i j * B i j by
-    simp [Matrix.trace, Matrix.mul_apply]]
-  rw [Finset.sum_comm]
+/-- The Frobenius norm of a real matrix is the square root of the trace of its transpose
+multiplied by itself. -/
+public theorem frobenius_norm_eq_sqrt_trace_transpose_mul (A : Matrix (Fin m) (Fin n) ℝ) :
+    ‖A‖ = √(Matrix.trace (Aᵀ * A)) := by
+  rw [Matrix.frobenius_norm_def, trace_transpose_mul_eq_sum_entrywise_mul, Real.sqrt_eq_rpow]
+  congr 1
+  simp [pow_two]
+
 
 namespace Matrix
 

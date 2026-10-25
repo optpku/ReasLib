@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "historical_owner_registry": {
+    "path": "experiment/optlib-merge/docs/owner-revisions.json",
+    "sha256": "77b1d950af3636cf181012147d7e24e32bf41d0709b1933fb9b7ba530db941e7"
+  },
+  "policy": "Append-only explicit canonical API transactions; original name-preserving owner history remains immutable.",
+  "revisions": [
+    {
+      "revision_id": "architecture-023",
+      "kind": "canonical_api_cleanup",
+      "status": "accepted",
+      "base_commit": "5a67390bca52378b12c5dfa1d2dec9629b5c24e9",
+      "implementation_commit": "431e7cc9e80e8ddf0377f7880149e217e355dd15",
+      "plan": {
+        "path": "experiment/optlib-merge/docs/architecture-023-plan.json",
+        "sha256": "2c4f10b26f608092d817571bf18d92d12ab92067f33d94bfb025ae63f4f175fd"
+      },
+      "candidate": {
+        "path": "experiment/optlib-merge/docs/architecture-023-candidate.json",
+        "sha256": "aaec225029da89900ef2bcbbf673996a00278de2aea3b4d96df83d12290d3ca7"
+      },
+      "validation": {
+        "path": "experiment/optlib-merge/docs/architecture-023-validation.json",
+        "sha256": "a31cf6b3354ebd6b2300daf9d42d486cac20d3a264369de0085e6335df7579a4"
+      },
+      "acceptance_plan": {
+        "path": "experiment/optlib-merge/docs/architecture-023-acceptance-plan.json",
+        "sha256": "c9aac67fc2c834aa3118582e0d29bc40cef3060d50fd95a663fb5571d8d53f5e"
+      },
+      "source_contract_review": {
+        "path": "experiment/optlib-merge/docs/batches/canonical-023-source-contract-review.json",
+        "sha256": "3c19106f02a4179eee847557825c145e7442cb3857380599920cd049620b55af"
+      },
+      "canonical_api_review": {
+        "path": "experiment/optlib-merge/docs/batches/canonical-023-canonical-api-review.json",
+        "sha256": "2320fadcca002792e6cd2f22c2f1598dc1b29d6fcaf256a8664f0c41861cf6cf"
+      },
+      "new_source_acceptances": 0,
+      "new_mathematical_theorems": 0,
+      "renamed_subdifferential_public_members": 21,
+      "removed_deprecated_proposition_aliases": 2,
+      "coalesced_alias_pairs": 7,
+      "deleted_old_paths": 34,
+      "original_sources": 815,
+      "original_conclusions": 695,
+      "original_units": 439
+    }
+  ]
+}

@@ -210,7 +210,7 @@
     {
       "source_name": "sum_sq_singular_values_eq_trace_transpose_mul",
       "certificate": "recovered_34",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_4.0.sum_sq_singular_values_eq_trace_transpose_mul\")",
+      "public_reference": "_root_.sum_sq_singular_values_eq_trace_transpose_mul",
       "method": "original_type_proof"
     },
     {
@@ -657,7 +657,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1c5bded096f50ade4e5e1603212663fa46ed90c1333971abcc2d29fc14c0b179",
-  "source_target_sha256": "d3d2d5fd9a0e68da84f0e4fef1b70a3f524f0d917b927ad2aa41281684a54763"
+  "certificate_sha256": "04f37a8af37cb12e7a8fab74a0f5db410a47299f6f3f55a604309a839017dcba",
+  "source_target_sha256": "74220ae02a815042b4e5c153384fc856efce20ebb1516b19879ce189b7c91dd2"
 }

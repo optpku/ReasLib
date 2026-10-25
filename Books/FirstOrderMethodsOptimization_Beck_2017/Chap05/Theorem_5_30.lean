@@ -85,16 +85,16 @@ lemma convexOn_eq_affine_of_is_l_smooth_on_zero
     intro x y
     -- Identify the unique Euclidean subgradient with the gradient.
     have hsingleton :
-        euclideanSubdifferentialAt ω x = {∇ ω x} :=
+        innerProductSubdifferentialAt ω x = {∇ ω x} :=
       euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
         hω_convex (hω_diff x)
     have hsub :
-        ∇ ω x ∈ euclideanSubdifferentialAt ω x := by
+        ∇ ω x ∈ innerProductSubdifferentialAt ω x := by
       rw [hsingleton]
       simp
     have hsub' :
         InnerProductSpace.toDualMap ℝ E (∇ ω x) ∈ subdifferentialAt ω x :=
-      mem_euclideanSubdifferentialAt_iff.mp hsub
+      mem_innerProductSubdifferentialAt_iff.mp hsub
     rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff] at hsub'
     simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hsub' y
@@ -127,16 +127,16 @@ lemma convexGradientFirstOrderLowerBoundLocal
   intro x y
   -- Identify the unique Euclidean subgradient with the ambient gradient and unpack it.
   have hsingleton :
-      euclideanSubdifferentialAt φ x = {∇ φ x} :=
+      innerProductSubdifferentialAt φ x = {∇ φ x} :=
     euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
       hφ_convex (hφ_diff x)
   have hsub :
-      ∇ φ x ∈ euclideanSubdifferentialAt φ x := by
+      ∇ φ x ∈ innerProductSubdifferentialAt φ x := by
     rw [hsingleton]
     simp
   have hsub' :
       InnerProductSpace.toDualMap ℝ E (∇ φ x) ∈ subdifferentialAt φ x :=
-    mem_euclideanSubdifferentialAt_iff.mp hsub
+    mem_innerProductSubdifferentialAt_iff.mp hsub
   rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
     is_subgradient_at_coe_iff] at hsub'
   simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hsub' y
@@ -343,10 +343,10 @@ Euclidean subgradient `∇ ω (x - u)` of the real-valued infimal convolution at
 lemma gradientSub_mem_euclideanSubdifferentialAt_infimalConvolution_toReal_of_isMinOn
     (x u : E)
     (hu : IsMinOn (fun v : E ↦ f v + ω.toEReal (x - v)) Set.univ u) :
-    ∇ ω (x - u) ∈ euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x := by
+    ∇ ω (x - u) ∈ innerProductSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x := by
   -- Combine the slice subgradient of `f` with the tangent-plane bound for `ω`, and only then
   -- take the infimum over the free comparison point `v`.
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff]
   intro y
   let g : E := ∇ ω (x - u)
@@ -528,14 +528,14 @@ model yields a test-direction error bound. -/
 lemma subgradient_testDirection_le_epsSliceError
     {x p uε d : E} {ε : ℝ}
     (hp :
-      p ∈ euclideanSubdifferentialAt
+      p ∈ innerProductSubdifferentialAt
         (fun y ↦ ((f □ ω.toEReal) y).toReal) x)
     (hε : 0 < ε)
     (huε : f uε + ω.toEReal (x - uε) <
       ((((f □ ω.toEReal) x).toReal + ε : ℝ) : EReal)) :
     inner ℝ (p - ∇ ω (x - uε)) d ≤ ε + ((L : ℝ) / 2) * ‖d‖ ^ (2 : ℕ) := by
   have hp_support := hp
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hp_support
   -- Evaluate the exact support inequality at the displaced point `x + d`.
   have hsupport :
@@ -576,7 +576,7 @@ lemma norm_sub_sq_le_two_mul_L_eps_of_subgradient_and_epsSlice
     (hL_pos : 0 < L)
     {x p uε : E} {ε : ℝ}
     (hp :
-      p ∈ euclideanSubdifferentialAt
+      p ∈ innerProductSubdifferentialAt
         (fun y ↦ ((f □ ω.toEReal) y).toReal) x)
     (hε : 0 < ε)
     (huε : f uε + ω.toEReal (x - uε) <
@@ -629,10 +629,10 @@ lemma norm_sub_sq_le_eight_mul_L_eps_of_twoSubgradients_and_epsSlice
     (hL_pos : 0 < L)
     {x p q uε : E} {ε : ℝ}
     (hp :
-      p ∈ euclideanSubdifferentialAt
+      p ∈ innerProductSubdifferentialAt
         (fun y ↦ ((f □ ω.toEReal) y).toReal) x)
     (hq :
-      q ∈ euclideanSubdifferentialAt
+      q ∈ innerProductSubdifferentialAt
         (fun y ↦ ((f □ ω.toEReal) y).toReal) x)
     (hε : 0 < ε)
     (huε : f uε + ω.toEReal (x - uε) <
@@ -671,7 +671,7 @@ real-valued infimal convolution is a singleton at every point. -/
 lemma euclideanSubdifferentialAt_infimalConvolution_toReal_eq_singleton
     (hL_pos : 0 < L) (x : E) :
     ∃ g : E,
-      euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x = {g} := by
+      innerProductSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x = {g} := by
   have hLreal : 0 < (L : ℝ) := by
     exact_mod_cast hL_pos
   have hconv :
@@ -681,8 +681,8 @@ lemma euclideanSubdifferentialAt_infimalConvolution_toReal_eq_singleton
   obtain ⟨φ, hφ⟩ := subdifferentialAt_nonempty_of_convexOn hconv x
   rcases (InnerProductSpace.toDual ℝ E).surjective φ with ⟨g, rfl⟩
   have hg :
-      g ∈ euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x := by
-    simpa [mem_euclideanSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
+      g ∈ innerProductSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x := by
+    simpa [mem_innerProductSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
       using hφ
   refine ⟨g, ?_⟩
   ext q
@@ -743,7 +743,7 @@ lemma quadraticUpperModel_infimalConvolution_toReal
         (hω_smooth := hω_smooth) (hreal := hreal) hL_pos x with
       ⟨g, hgset⟩
     have hg_mem :
-        g ∈ euclideanSubdifferentialAt (fun z ↦ ((f □ ω.toEReal) z).toReal) x := by
+        g ∈ innerProductSubdifferentialAt (fun z ↦ ((f □ ω.toEReal) z).toReal) x := by
       simp [hgset]
     have hgrad_data :=
       differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton
@@ -898,7 +898,7 @@ theorem hasGradientAt_infimal_convolution_toReal_of_isMinOn
     hsmooth.1 x (by simp)
   have hsub :
       ∇ ω (x - u) ∈
-        euclideanSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x :=
+        innerProductSubdifferentialAt (fun y ↦ ((f □ ω.toEReal) y).toReal) x :=
     gradientSub_mem_euclideanSubdifferentialAt_infimalConvolution_toReal_of_isMinOn
       (f := f) (ω := ω) (L := L) (hf_proper := hf_proper) (hf_convex := hf_convex)
       (hω_convex := hω_convex) (hω_smooth := hω_smooth) (hreal := hreal) (x := x) (u := u) hu

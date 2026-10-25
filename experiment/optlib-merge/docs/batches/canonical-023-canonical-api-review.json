@@ -1,0 +1,75 @@
+{
+  "verdict": "approved",
+  "revision_id": "architecture-023",
+  "base_commit": "5a67390bca52378b12c5dfa1d2dec9629b5c24e9",
+  "implementation_commit": "431e7cc9e80e8ddf0377f7880149e217e355dd15",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-023-plan.json",
+      "sha256": "2c4f10b26f608092d817571bf18d92d12ab92067f33d94bfb025ae63f4f175fd"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-023-candidate.json",
+      "sha256": "aaec225029da89900ef2bcbbf673996a00278de2aea3b4d96df83d12290d3ca7"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-023-validation.json",
+      "sha256": "a31cf6b3354ebd6b2300daf9d42d486cac20d3a264369de0085e6335df7579a4"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-023-acceptance-plan.json",
+      "sha256": "c9aac67fc2c834aa3118582e0d29bc40cef3060d50fd95a663fb5571d8d53f5e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/canonical-023/candidate-canonical-audit.json",
+      "sha256": "b76f6f586dd5559cd31dbe3d4ed2ead465f9abad79468368b45998187a8f368f"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_canonical_api.py",
+      "sha256": "dde0f2e4b045df3ddb559a92e53bac9897da55ddb26f38b7aaf1ee93e8bff347"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/canonical_api_model.py",
+      "sha256": "7383df2b2fa9b5f4f88cfed1a0554fd65064543c9e5224806191eef522c74a9c"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/replay_canonical_history.py",
+      "sha256": "53e6e965ce795aff98144567b2e28397901bb62c83afb7e835d891c18c1b311e"
+    }
+  ],
+  "counts": {
+    "committed_file_changes": 200,
+    "frozen_plan_files": 178,
+    "authorized_auxiliary_files": 22,
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_dispositions": 120,
+    "original_units": 439,
+    "public_exports_before": 847,
+    "public_exports_after": 840,
+    "alias_pairs_coalesced": 7,
+    "exact_expression_transports": 1016,
+    "kernel_expression_transports": 10,
+    "complete_owner_checks": 847,
+    "core_records": 370,
+    "fresh_core_records": 23,
+    "main_consumer_records": 566,
+    "additional_consumer_records": 88,
+    "total_consumer_records": 654,
+    "new_mathematical_theorems": 0
+  },
+  "review_notes": [
+    "实际只读运行validate(require_acceptance=False)成功，返回结果与保存的candidate-canonical-audit完全一致；没有运行Lean或修改文件。",
+    "200项Git净写集恰为178项冻结计划与22项互不重叠的授权辅助文件。候选提交、当前稳定文件、完整Lean库存及冻结验收工具哈希通过。",
+    "原有87个工具文件及owner-revisions.json与基线Git字节完全一致。旧守卫在4448个精确Git blob构成的历史快照上实际重放；历史审计与当前迁移验收明确分开。",
+    "当前验收独立核验主、追加消费者上下文和完整旧执行义务；370条核心记录及654条消费者记录均有匹配源码和日志证据。",
+    "公共导出847→840仅包含显式改名及七项授权归并。1016项精确表达式运输和10项真实内核Eq.refl运输完整覆盖；12项编译器证明辅助名另列并核验，不算公共数学收益。",
+    "31个旧兼容shim、两个纯别名模块和旧Lipschitz实现路径已删除；规范Lipschitz owner拥有实际证明。旧lake兼容target及旧模块olean不存在，合理umbrella保留。",
+    "原815来源、695结论、120辅助处置、439单元、历史target、gate及语义图保留；当前canonical投影按冻结映射逐项核验。",
+    "独立读取实际Git发行归档：1584项条目、1438个普通文件，不含experiment或AGENTS，旧兼容路径不存在，当前公共模块齐全，三份许可证及provenance副本与基线原文逐字一致。",
+    "前次指出的写集、稳定文件集合、auxiliary输入哈希及历史审计嵌套引用缺口已补齐。未发现阻断。",
+    "本receipt批准精确候选及当前迁移验证；不提前宣称canonical registry登记、接受模式验证或最终检查点已完成，须由根agent随后实际执行。"
+  ],
+  "reviewer_task": "/root/canonical_api_audit",
+  "recorded_from_actual_agent_response": true
+}

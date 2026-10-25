@@ -1,0 +1,327 @@
+{
+  "schema_version": 3,
+  "revision_id": "architecture-005",
+  "kind": "source_only_canonical_integration",
+  "plan_version": 1,
+  "status": "frozen",
+  "base_commit": "8bd3fd02ec2a6b1b82228e835dc679f22faeedfc",
+  "scope": "Eight inactive/dimension/matrix source contracts; no Complete for758–760, preserveNonempty759, explicitEuclidean-coordinate transport762/764, finite0square765/766. All canonical reuse, zero new public API;763notselected.",
+  "prior_validation": {
+    "path": "experiment/optlib-merge/docs/architecture-004-validation.json",
+    "sha256": "fe4ee13f8dd7acc0256defe3aec8c9877a84b30db830f506180004d589cb0ce1"
+  },
+  "parent_revision": {
+    "revision_id": "architecture-004",
+    "sha256": "1a6ac4a2bc5aeb359148e699a933120ac0da15d9816fc0eeccdd313d286139be"
+  },
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Optimality/Constrained_Problem.lean",
+  "source_sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+  "selected_source_ids": [
+    "OPTLIB-0758",
+    "OPTLIB-0759",
+    "OPTLIB-0760",
+    "OPTLIB-0761",
+    "OPTLIB-0762",
+    "OPTLIB-0764",
+    "OPTLIB-0765",
+    "OPTLIB-0766"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0758",
+      "source_name": "inactive_constraint_one",
+      "source_kind": "theorem",
+      "recovery_declaration": "OptlibRecovery.Constrained.inactive_constraint_one",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "Filter.Tendsto.eventually_const_lt",
+        "file": ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0759",
+      "source_name": "exist_forall_forall_exist",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.exist_forall_forall_exist",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "Filter.eventually_all_finset",
+        "file": ".lake/packages/mathlib/Mathlib/Order/Filter/Finite.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0760",
+      "source_name": "inactive_constraint",
+      "source_kind": "theorem",
+      "recovery_declaration": "OptlibRecovery.Constrained.inactive_constraint",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "Filter.Tendsto.eventually_const_lt",
+        "file": ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0761",
+      "source_name": "LICQ_mlen",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.LICQ_mlen",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "LinearIndependent.fintype_card_le_finrank",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0762",
+      "source_name": "LICQ_Axfullrank",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.LICQ_Axfullrank",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "LinearIndependent.rank_matrix",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Rank.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0764",
+      "source_name": "mulVec_eq_toEuclidean",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.mulVec_eq_toEuclidean",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "Matrix.ofLp_toLpLin",
+        "file": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/Matrix.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0765",
+      "source_name": "inj_iff_full_finrank",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.inj_iff_full_finrank",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0766",
+      "source_name": "inj_transpose_iff_inj_of_sq",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.inj_transpose_iff_inj_of_sq",
+      "action": "reuse_existing",
+      "target": {
+        "declaration": "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    }
+  ],
+  "units": [
+    {
+      "id": "CNSTR-INACTIVE-DIRECTION",
+      "source_ids": [
+        "OPTLIB-0758"
+      ],
+      "dependencies": [],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "Filter.Tendsto.eventually_const_lt",
+        "file": ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean"
+      }
+    },
+    {
+      "id": "CNSTR-FINITE-CLOSED-INTERVAL",
+      "source_ids": [
+        "OPTLIB-0759"
+      ],
+      "dependencies": [],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "Filter.eventually_all_finset",
+        "file": ".lake/packages/mathlib/Mathlib/Order/Filter/Finite.lean"
+      }
+    },
+    {
+      "id": "CNSTR-ALL-INACTIVE-DIRECTION",
+      "source_ids": [
+        "OPTLIB-0760"
+      ],
+      "dependencies": [
+        "CNSTR-INACTIVE-DIRECTION",
+        "CNSTR-FINITE-CLOSED-INTERVAL"
+      ],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "Filter.Tendsto.eventually_const_lt",
+        "file": ".lake/packages/mathlib/Mathlib/Topology/Order/OrderClosed.lean"
+      }
+    },
+    {
+      "id": "CNSTR-LICQ-DIMENSION",
+      "source_ids": [
+        "OPTLIB-0761"
+      ],
+      "dependencies": [
+        "CNSTR-ACTIVE-DATA"
+      ],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "LinearIndependent.fintype_card_le_finrank",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Dimension/Finite.lean"
+      }
+    },
+    {
+      "id": "CNSTR-LICQ-ROW-RANK",
+      "source_ids": [
+        "OPTLIB-0762"
+      ],
+      "dependencies": [
+        "CNSTR-ACTIVE-DATA"
+      ],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "LinearIndependent.rank_matrix",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Matrix/Rank.lean"
+      }
+    },
+    {
+      "id": "CNSTR-MATRIX-COORDINATES",
+      "source_ids": [
+        "OPTLIB-0764"
+      ],
+      "dependencies": [],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "Matrix.ofLp_toLpLin",
+        "file": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/Matrix.lean"
+      }
+    },
+    {
+      "id": "CNSTR-SQUARE-KERNEL-RANK",
+      "source_ids": [
+        "OPTLIB-0765",
+        "OPTLIB-0766"
+      ],
+      "dependencies": [],
+      "status": "proposed",
+      "primary_target": {
+        "declaration": "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank",
+        "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.lean"
+      }
+    }
+  ],
+  "public_new": {},
+  "public_new_definitions": {},
+  "new_public_declarations": [],
+  "new_public_helpers": [],
+  "declaration_moves": {},
+  "recovery": "experiment/optlib-merge/tests/ConstrainedLinearRecovery.lean",
+  "smoke": "experiment/optlib-merge/tests/ConstrainedLinearSmoke.lean",
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "new_lean_files": [
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedLinearRecovery.lean",
+      "sha256": "3685323c0ff714b71385ba6396ed394d9190b323efbb9ff89564c2db0d26dcb9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedLinearSmoke.lean",
+      "sha256": "3525f324df6916d4bf58f93e24c1cc4bafa579003746290d0c1cd1fc07fb907a"
+    }
+  ],
+  "validation": {
+    "audit_names": [
+      "OptlibRecovery.Constrained.inactive_constraint_one",
+      "OptlibRecovery.Constrained.exist_forall_forall_exist",
+      "OptlibRecovery.Constrained.inactive_constraint",
+      "OptlibRecovery.Constrained.LICQ_mlen",
+      "OptlibRecovery.Constrained.LICQ_Axfullrank",
+      "OptlibRecovery.Constrained.mulVec_eq_toEuclidean",
+      "OptlibRecovery.Constrained.inj_iff_full_finrank",
+      "OptlibRecovery.Constrained.inj_transpose_iff_inj_of_sq",
+      "Filter.Tendsto.eventually_const_lt",
+      "Filter.eventually_all_finset",
+      "LinearIndependent.fintype_card_le_finrank",
+      "LinearIndependent.rank_matrix",
+      "Matrix.ofLp_toLpLin",
+      "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank",
+      "Matrix.rank_transpose"
+    ],
+    "data_names": []
+  },
+  "proof_declaration_dependencies": {
+    "OptlibRecovery.Constrained.inactive_constraint_one": [
+      "Filter.Tendsto.eventually_const_lt",
+      "Metric.nhds_basis_closedBall"
+    ],
+    "OptlibRecovery.Constrained.exist_forall_forall_exist": [
+      "Filter.eventually_all_finset",
+      "Metric.mem_nhds_iff"
+    ],
+    "OptlibRecovery.Constrained.inactive_constraint": [
+      "OptlibRecovery.Constrained.inactive_constraint_one",
+      "OptlibRecovery.Constrained.exist_forall_forall_exist"
+    ],
+    "OptlibRecovery.Constrained.LICQ_Axfullrank": [
+      "LinearIndependent.rank_matrix",
+      "WithLp.linearEquiv",
+      "LinearIndependent.map'"
+    ],
+    "OptlibRecovery.Constrained.mulVec_eq_toEuclidean": [
+      "Matrix.ofLp_toLpLin"
+    ],
+    "OptlibRecovery.Constrained.inj_transpose_iff_inj_of_sq": [
+      "OptlibRecovery.Constrained.inj_iff_full_finrank",
+      "Matrix.rank_transpose"
+    ]
+  },
+  "semantic_invariants": [
+    "758/760originalomittedComplete,759purefinite/scalarandoriginalNonemptybinderretained.",
+    "759proofusesfiniteeventualquantifierthenpositiveballpoint,notanewpublicfinitelemma.",
+    "762/764explicitofLpcoordinateversiontransport;764hasarbitraryrowtypeswithoutFintype.",
+    "765/766separateuniversefiniteindices,onlycardequality,allowFin0.",
+    "766requiresrank_transposeasrecordedauxiliary;notclaimedker/rangeifftoaloneprovethewholetransposeconclusion.",
+    "763kernelbasisnotselected;all815sourceidentitiespreserved.",
+    "ReusepriorTendsto positivityandfiniteeventuallyownerwithoutrecountingnewpublic."
+  ],
+  "generated_audit_sources": {
+    "experiment/optlib-merge/runtime/constrained-linear/full-audit.lean": "9a30f905955927f79361e7cdc30b2e4911cf54d640d55e6a97ffd01da952529b"
+  },
+  "file_changes": [
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedLinearRecovery.lean",
+      "before_sha256": null,
+      "candidate_sha256": "3685323c0ff714b71385ba6396ed394d9190b323efbb9ff89564c2db0d26dcb9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedLinearSmoke.lean",
+      "before_sha256": null,
+      "candidate_sha256": "3525f324df6916d4bf58f93e24c1cc4bafa579003746290d0c1cd1fc07fb907a"
+    }
+  ],
+  "auxiliary_write_set": [
+    "experiment/optlib-merge/docs/architecture-005-*.json",
+    "experiment/optlib-merge/docs/batches/constrained-linear-*",
+    "experiment/optlib-merge/docs/owner-revisions.json",
+    "experiment/optlib-merge/docs/merge-list.json",
+    "experiment/optlib-merge/docs/integration-units.json",
+    "experiment/optlib-merge/docs/merge-effects.json",
+    "experiment/optlib-merge/docs/merge-statistics.json",
+    "experiment/optlib-merge/docs/continuous-execution.json",
+    "experiment/optlib-merge/docs/CONSTRAINED_LINEAR*.md",
+    "experiment/optlib-merge/README.md",
+    "experiment/optlib-merge/CONTINUOUS_MERGE.md",
+    "experiment/optlib-merge/MERGE*.md"
+  ]
+}

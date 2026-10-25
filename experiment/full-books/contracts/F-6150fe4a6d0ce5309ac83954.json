@@ -1,0 +1,85 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean",
+  "source_sha256": "aa81996ccd222d6bc797790b4380674fd9f186027b102590b2fa6029a700715d",
+  "units": [
+    {
+      "item_key": "C-779c77710ec242f97286e6ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_proximal_gradient_method",
+      "kind": "def",
+      "line": 44,
+      "original_header": "def randomized_block_proximal_gradient_method\n    (hproblem : IsBlockProximalGradientProblem f g block_gradient XStar FOpt Li)\n    (x0 : (i : \u03b9) \u2192 Ei i) (sampled_block : \u2115 \u2192 \u03b9) :\n    \u2115 \u2192 ((i : \u03b9) \u2192 Ei i)\n  | 0 => x0\n  | k + 1 =>\n      let xk",
+      "natural_language_context": "Algorithm 11.5, as a pathwise recursion: from an initial point `x0` and a realized sequence\n`sampled_block k = i_k` of block indices, the randomized block proximal-gradient iterates satisfy\n`x^0 = x0` and\n`x^{k+1} = block_coordinate_update x^k i_k (T_{L_{i_k}}^{i_k}(x^k) - x^k_{i_k})`.\n\nLater Chapter 11 results apply this owner to initial data known to lie in `int(dom f)`, but that\nadmissibility is not primitive data of the recursion itself.",
+      "source_sha256": "aa81996ccd222d6bc797790b4380674fd9f186027b102590b2fa6029a700715d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b3e7ffbba86104499f37231e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_proximal_gradient_method_zero",
+      "kind": "theorem",
+      "line": 67,
+      "original_header": "@[simp] theorem randomized_block_proximal_gradient_method_zero :\n    randomized_block_proximal_gradient_method hproblem x0 sampled_block 0 = x0",
+      "natural_language_context": "The RBPG iterate sequence starts at the prescribed initial point `x^0`.",
+      "source_sha256": "aa81996ccd222d6bc797790b4380674fd9f186027b102590b2fa6029a700715d",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-fcae37b3bfae49216beddf08",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Algorithm_11_5.lean",
+      "chapter": "Chap11",
+      "source_name": "randomized_block_proximal_gradient_method_succ",
+      "kind": "theorem",
+      "line": 75,
+      "original_header": "theorem randomized_block_proximal_gradient_method_succ (k : \u2115) :\n    randomized_block_proximal_gradient_method hproblem x0 sampled_block (k + 1) =\n      block_coordinate_update\n        (randomized_block_proximal_gradient_method hproblem x0 sampled_block k)\n        (sampled_block k)\n        (hproblem.prox_point\n            (Li (sampled_block k))\n            (sampled_block k)\n            (randomized_block_proximal_gradient_method hproblem x0 sampled_block k) -\n          (randomized_block_proximal_gradient_method hproblem x0 sampled_block k)\n            (sampled_block k))",
+      "natural_language_context": "At step `k`, the next RBPG iterate is obtained by applying the realized one-block update in\nthe sampled block `i_k = sampled_block k`.",
+      "source_sha256": "aa81996ccd222d6bc797790b4380674fd9f186027b102590b2fa6029a700715d",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "randomized_block_proximal_gradient_method"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "randomized_block_proximal_gradient_method_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "randomized_block_proximal_gradient_method_succ"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4",
+        "Mathlib"
+      ]
+    }
+  ]
+}

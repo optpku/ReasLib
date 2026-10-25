@@ -19,7 +19,7 @@ local notation "E" => EuclideanSpace ℝ (Fin 2)
 
 /- Lemma 8.5 is `source-facing` in the chapter's two-dimensional Wolfe example. Domain sampling
 uses the Chapter 2 support-function owner `support_function`, its Euclidean specialization from
-`Lemma_2_1`, and the Chapter 3 vector-side owner `euclideanSubdifferentialAt`. The textbook's
+`Lemma_2_1`, and the Chapter 3 vector-side owner `innerProductSubdifferentialAt`. The textbook's
 objects are already concrete, so this file keeps that concrete `ℝ × ℝ` model: an explicit support
 set `C`, the explicit piecewise function from (8.5), and three atomic theorem statements for
 parts (a), (b), and (c). -/
@@ -670,7 +670,7 @@ lemma wolfe_example_pairing_comm (x z : E) :
 points where the pairing with `x` attains the support value. -/
 lemma mem_euclideanSubdifferentialAt_wolfe_example_function_iff
     (γ : ℝ) (hγ : 0 < γ) (x z : E) :
-    z ∈ euclideanSubdifferentialAt (wolfe_example_function γ) x ↔
+    z ∈ innerProductSubdifferentialAt (wolfe_example_function γ) x ↔
       z ∈ wolfe_example_support_set γ ∧
         (((toDualMap ℝ E x) z : ℝ) : EReal) =
           support_function (wolfe_example_support_set γ) (toDualMap ℝ E x) := by
@@ -686,7 +686,7 @@ lemma mem_euclideanSubdifferentialAt_wolfe_example_function_iff
         (toDualMap ℝ E w : Module.Dual ℝ E)
   constructor
   · intro hz
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hz
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hz
     have hz_support :
         ((toDualMap ℝ E z : StrongDual ℝ E) : Module.Dual ℝ E) ∈
           subdifferential
@@ -722,7 +722,7 @@ lemma mem_euclideanSubdifferentialAt_wolfe_example_function_iff
       exfalso
       simp at hfenchel
   · rintro ⟨hzC, hpair⟩
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
     have hfenchel :
         (((toDualMap ℝ E z) x : ℝ) : EReal) =
           support_function (wolfe_example_support_set γ) (toDualMap ℝ E x) +
@@ -756,7 +756,7 @@ lemma mem_euclideanSubdifferentialAt_wolfe_example_function_iff
 function at the origin is the support set `C`. -/
 theorem euclidean_subdifferentialAt_wolfe_example_function_at_zero
     (γ : ℝ) (hγ : 0 < γ) :
-    euclideanSubdifferentialAt (wolfe_example_function γ) (0 : E) =
+    innerProductSubdifferentialAt (wolfe_example_function γ) (0 : E) =
       wolfe_example_support_set γ := by
   ext z
   constructor
@@ -907,7 +907,7 @@ subdifferential is the singleton normalized boundary point
 `(x₁, γ x₂) / √(x₁^2 + γ x₂^2)`. -/
 theorem euclidean_subdifferentialAt_wolfe_example_function_on_ellipsoidal_region
     (γ : ℝ) (hγ : 0 < γ) (x : E) (hx_region : |x 1| ≤ x 0) (hx0 : x 0 ≠ 0) :
-    euclideanSubdifferentialAt (wolfe_example_function γ) x =
+    innerProductSubdifferentialAt (wolfe_example_function γ) x =
       {toLp 2 ![(x 0 / Real.sqrt (x 0 ^ 2 + γ * x 1 ^ 2)),
         ((γ * x 1) / Real.sqrt (x 0 ^ 2 + γ * x 1 ^ 2))]} := by
   have hx_ne : x ≠ 0 := by
@@ -1140,7 +1140,7 @@ subdifferential is the singleton boundary point
 `(1 / √(1 + γ), γ sign(x₂) / √(1 + γ))`. -/
 theorem euclidean_subdifferentialAt_wolfe_example_function_on_truncation_boundary
     (γ : ℝ) (hγ : 0 < γ) (x : E) (hx_region : x 0 < |x 1|) (hx1 : x 1 ≠ 0) :
-    euclideanSubdifferentialAt (wolfe_example_function γ) x =
+    innerProductSubdifferentialAt (wolfe_example_function γ) x =
       {toLp 2 ![(1 / Real.sqrt (1 + γ)),
         ((γ * Real.sign (x 1)) / Real.sqrt (1 + γ))]} :=
 by
@@ -1194,7 +1194,7 @@ by
 vertical segment `{1 / √(1 + γ)} × [-γ / √(1 + γ), γ / √(1 + γ)]`. -/
 theorem euclidean_subdifferentialAt_wolfe_example_function_on_negative_axis
     (γ : ℝ) (hγ : 0 < γ) (x : E) (hx0 : x 0 < 0) (hx1 : x 1 = 0) :
-    euclideanSubdifferentialAt (wolfe_example_function γ) x =
+    innerProductSubdifferentialAt (wolfe_example_function γ) x =
       {z : E |
         z 0 = 1 / Real.sqrt (1 + γ) ∧
           z 1 ∈ Set.Icc (-(γ / Real.sqrt (1 + γ))) (γ / Real.sqrt (1 + γ))} :=

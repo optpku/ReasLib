@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0654",
+    "OPTLIB-0655",
+    "OPTLIB-0657",
+    "OPTLIB-0659"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+      "sha256": "2dbef4ffd68e4ae0ae21011f922430e7133310a71e44fb83ae38fb0ec6c46cd6"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-smooth-plan.json",
+      "sha256": "b14574fb116a4628c66d993fef96c293a3493434cec817fc3b865a5a07a43cfc"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-smooth-validation.json",
+      "sha256": "21b633d0818d7db26c3f175f4b6e7bfdb11deb71e43fa2e45c41ac7ef9b711f4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "sha256": "3d187545f6ec960db2a4c145044ec02e0e5c42780763d4166344450a704b9936"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetSmoothSmoke.lean",
+      "sha256": "e64d3d471e3eebdb18ab6d46e38e644c5c07d1a3bfec65de5650170c6a00a71b"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/frechet-smooth-full-audit.lean",
+      "sha256": "ce02b8cc49790ed41dd7c20f3dac08108879f7dbfcce07d24521b44b9ddaab82"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_frechet-smooth-full-audit.log",
+      "sha256": "33e4e40e6b68ed3d32ceda8059597b966e859be445988d06450cb7e7a17f0e04"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Smooth.lean",
+      "sha256": "0c27785b40f5aaa0a3395ed1c426e394ac76abc65fd329b9390c56e6e8513121"
+    }
+  ],
+  "dependency_review": {
+    "closure_nodes": 13,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "1bdd15762b233a0085d879804ec80de9bc0ad061d9698fbb830931e33dbf56e0"
+  },
+  "findings": [
+    "4fulltypesincludingoriginalComplete/globalgradientfamilies exact.",
+    "PublicpointNormedSpaceiff/singleton/translation correct;659decompositionuses654+650,3units13nodescomplete.",
+    "944types96bodies unelided;8typesfresh and936types96bodiesexactprior.",
+    "3meaningfulconsumers exit0emptylogs;331core329retained,newowner/root37oldumbrella5Bookslegacyfresh,117oldcerts retained."
+  ],
+  "implementation_commit": "78bc9176fcbafd17cf3ff4171405dc61ed6df899"
+}

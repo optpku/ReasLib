@@ -6,37 +6,37 @@
     {
       "source_name": "exists_notMeasurableSet_real",
       "certificate": "recovered_0",
-      "public_reference": "_root_.exists_notMeasurableSet_real",
+      "public_reference": "_root_.MeasurableSpace.exists_notMeasurableSet_real",
       "method": "original_type_proof"
     },
     {
       "source_name": "exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
       "certificate": "recovered_1",
-      "public_reference": "_root_.exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
+      "public_reference": "_root_.MeasureTheory.Measure.exists_zeroMeasure_notMeasurableSet_of_not_isComplete",
       "method": "original_type_proof"
     },
     {
       "source_name": "isCaratheodory_of_measure_eq_zero",
       "certificate": "recovered_2",
-      "public_reference": "_root_.isCaratheodory_of_measure_eq_zero",
+      "public_reference": "_root_.MeasureTheory.Measure.isCaratheodory_of_measure_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "isCaratheodory_implies_nullMeasurable_for_volume",
       "certificate": "recovered_3",
-      "public_reference": "_root_.isCaratheodory_implies_nullMeasurable_for_volume",
+      "public_reference": "_root_.MeasureTheory.Lebesgue.nullMeasurableSet_of_isCaratheodory",
       "method": "original_type_proof"
     },
     {
       "source_name": "nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
       "certificate": "recovered_4",
-      "public_reference": "_root_.nonNullMeasurable_of_notAEEq_any_measurable_for_volume",
+      "public_reference": "_root_.MeasureTheory.not_nullMeasurableSet_of_not_ae_eq_measurableSet",
       "method": "original_type_proof"
     },
     {
       "source_name": "exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq",
       "certificate": "recovered_5",
-      "public_reference": "_root_.exists_nonNullMeasurableSet_for_volume_of_exists_notAEEq",
+      "public_reference": "_root_.MeasureTheory.exists_not_nullMeasurableSet_of_exists_not_ae_eq_measurableSet",
       "method": "original_type_proof"
     },
     {
@@ -51,7 +51,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "9836198a9e2a732fa021f172571a1d92880342987e0fd14497985a24c6afe1ad",
-  "source_target_sha256": "2f50743d1ec0ad4da5a7f49194ee06cac17a8ef2b933c83eacff76bfbf8fb001"
+  "certificate_sha256": "9534d0f88afd55a4a65b65d8436b35fd59b1fd5159d435ddb142d268cbb0d0bc",
+  "source_target_sha256": "7cded1e134972fd30d134e169322787c8457580bd719a00c3e21b163d8449621"
 }

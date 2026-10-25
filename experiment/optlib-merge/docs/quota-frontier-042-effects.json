@@ -1,0 +1,35 @@
+{
+  "revision_id": "quota-frontier-042",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "new_public_theorems": 0,
+  "new_private_mathematical_helpers": 0,
+  "new_definitions": 0,
+  "new_compiler_helpers": 0,
+  "new_modules": 0,
+  "mathematical_changes": 0,
+  "all377formal_modules_byte_exact": true,
+  "compile_checks": 0,
+  "verification_scope": "No mathematical code changed. Inherit exact accepted041 mathematical baseline, do not claim fresh Lean/history replay.",
+  "source_entries_gates_graphs_unchanged": true,
+  "policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+  },
+  "plan": {
+    "path": "experiment/optlib-merge/docs/quota-frontier-042-plan.json",
+    "sha256": "caa186c0f5f41aeef6eadd73348d839556681e8f65a33c2b6de8976abfc060ac"
+  },
+  "frontier_order": [
+    "ADMM shared proof layers with all source conclusions retained",
+    "Local KL assumptions to tail rates and BCD reuse",
+    "Subdifferential calculus and readable Lean usage examples"
+  ],
+  "readme_unchanged": true,
+  "local_only": true,
+  "pushed": false
+}

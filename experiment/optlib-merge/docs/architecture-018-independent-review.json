@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-018",
+  "base_commit": "abd9b270bb6f89a22e2b0a7d2847e80eb8028227",
+  "implementation_commit": "4cd8e2577312dc1f4842d122541460a2d5eb4453",
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-018-plan.json",
+      "sha256": "16af73452870325c2cba9e9bffb231e454af89ca78adf48887327036f6038e3c"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-018-candidate.json",
+      "sha256": "9cbf165578684ed58ceb9f5af79d3e96d96cc85f1d176e7489df3d2ed15b9642"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-018-validation.json",
+      "sha256": "fa3726746c16f29aa2793f07e13ff8ef4407536c1b60fe0640c2d851664d34d7"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/admm-public-independent-contract-review.json",
+      "sha256": "0e041e4d21ac8bff61394a7e9b3465b9257f2b512b9afa851b48bcb75137b240"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+      "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/owner_revisions.py",
+      "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+    }
+  ],
+  "independent_receipt": {
+    "verdict": "approved",
+    "implementation_commit": "4cd8e2577312dc1f4842d122541460a2d5eb4453",
+    "reviewed_files": [
+      {
+        "path": "experiment/optlib-merge/docs/architecture-018-plan.json",
+        "sha256": "16af73452870325c2cba9e9bffb231e454af89ca78adf48887327036f6038e3c"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-018-candidate.json",
+        "sha256": "9cbf165578684ed58ceb9f5af79d3e96d96cc85f1d176e7489df3d2ed15b9642"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-018-validation.json",
+        "sha256": "fa3726746c16f29aa2793f07e13ff8ef4407536c1b60fe0640c2d851664d34d7"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/admm-public-independent-contract-review.json",
+        "sha256": "0e041e4d21ac8bff61394a7e9b3465b9257f2b512b9afa851b48bcb75137b240"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+        "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/owner_revisions.py",
+        "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+      }
+    ],
+    "review_notes": [
+      "Read-only review of actual files and evidence completed. The actual verify_public_refinement invocation returned true.",
+      "All 28 candidate files match live bytes and the implementation commit. All 933 recorded executions have matching source/log hashes and successful exits; all 4341 immutable artifacts and 1560 current Lean source hashes match.",
+      "Evidence includes 360 core records, 554 consumer records and 271 full-type/axiom audits. The independent source-contract approval binds the exact implementation, plan, manifest, original contracts, recoveries and raw audit.",
+      "All 815 historical source rows, 439 units, gates, historical targets and effect entries are preserved; only the refinement reference is appended. This transaction admits zero new sources.",
+      "The original ADMM/Convergence module is byte-identical to the baseline. The specialized convex ADMM chain has its natural Convex owner and no recovery-layer imports.",
+      "The original 593 exported types and 117 data bodies remain identical under binder-name alpha comparison. The additional existing inverse theorem is traced to its actual baseline Git blob and isolated compilation. Its sole instance-expression difference is covered by the successful kernel Eq.refl/addDecl transport; twelve genuine additions remain correctly counted as eight mathematical theorems, three definitions and one generated auxiliary.",
+      "Approval covers this exact candidate for strict registration. It does not claim that strict architecture-018 registration has already completed or that every remaining mathematical conclusion has a formal public interface. No files were changed and no Lean process was run by this reviewer."
+    ]
+  },
+  "scope": "Final formal ADMM and SGM transaction with normal full consumer verification and strict additional original-source refinement guard. No historical source gate or old check waived."
+}

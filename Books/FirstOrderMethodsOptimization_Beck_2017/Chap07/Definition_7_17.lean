@@ -1,5 +1,5 @@
 module
-public import ReasLib.Analysis.Matrix.Diag
+public import ReasLib.LinearAlgebra.Matrix.Diag
 
 @[expose] public section
 

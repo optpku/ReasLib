@@ -1,0 +1,49 @@
+{
+  "verdict": "rejected",
+  "revision_id": "ereal-length-036",
+  "base_commit": "25776bf5c0ea4475b00345b9c5159abbd86ed504",
+  "reviewer": "source_contract_audit",
+  "blocking_findings": [
+    {
+      "path": "experiment/optlib-merge/tools/validate_ereal_length.py",
+      "line": 51,
+      "issue": "Mechanical transport assertion fails only on redundant parentheses.",
+      "expected_fragment": "EReal.coe_injective (hb.symm.trans (hx))",
+      "actual_fragment": "EReal.coe_injective (hb.symm.trans hx)",
+      "suggested_fix": "Narrowly replace (hlevel x hx) with hx before the rest of the exact transport comparison; no Lean input changes."
+    }
+  ],
+  "otherwise_verified": {
+    "compilation_records": 83,
+    "core_records": 9,
+    "consumer_records": 74,
+    "all_exit_codes_zero": true,
+    "all_source_compiled_source_and_log_hashes_match": true,
+    "old_complete_types_alpha_identical": 19,
+    "old_definition_bodies_alpha_identical": 2,
+    "new_public_theorems": 5,
+    "new_definitions": 0,
+    "axioms_restricted_to_standard_three": true,
+    "pg_descent_and_square_sum_mechanical_checks_pass": true,
+    "old_formal_modules_byte_identical": 369,
+    "old_guards_and_recovery_tests_unchanged": true,
+    "readme_unchanged": true,
+    "all_ledger_changes_are_root_markers_only": true,
+    "historical_baseline_and_artifact_hashes_match": true,
+    "original_obligations_preserved": [
+      815,
+      695,
+      120,
+      439,
+      168
+    ],
+    "terminal_same_point_norm_value_and_criticality": true
+  },
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/tools/validate_ereal_length.py",
+      "sha256": "94bd8dc8e7a49fea36882216d27ae4c7df4611fc38518aa0ac650dc2270d71bd"
+    }
+  ],
+  "resolution": "New036guard adds exactly one explicit parenthesized-term transportation, requiring original occurrencecount1; remaining comparison stays exact. Original guards/formal/test unchanged, no Lean rerun."
+}

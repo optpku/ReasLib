@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "plan_version": 3,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/ConicCaratheodory.lean",
+  "source_sha256": "6570bc14a89f576924c57b830109b2505cde053f5a9833e9d0e1c192ce288d1f",
+  "target_baseline": "705f4fed756bcd1ccc726297d5b107ec3d08fc57",
+  "selected_source_ids": [
+    "OPTLIB-0360",
+    "OPTLIB-0361",
+    "OPTLIB-0362",
+    "OPTLIB-0363",
+    "OPTLIB-0364"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0360",
+      "source_name": "quadrant",
+      "source_kind": "def",
+      "target_name": "Set.Ici",
+      "target_file": "Mathlib/Order/Interval/Set/Defs.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0361",
+      "source_name": "coe",
+      "source_kind": "def",
+      "target_name": "Subtype.val",
+      "target_file": "Init/Prelude.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0362",
+      "source_name": "cone",
+      "source_kind": "def",
+      "target_name": "PointedCone.hull",
+      "target_file": "Mathlib/Geometry/Convex/Cone/Pointed.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0363",
+      "source_name": "mem_conic_erase",
+      "source_kind": "lemma",
+      "target_name": "PointedCone.exists_minimal_linearIndependent",
+      "target_file": "ReasLib/Geometry/Convex/Cone/Caratheodory.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0364",
+      "source_name": "conic_Caratheodory",
+      "source_kind": "theorem",
+      "target_name": "PointedCone.exists_minimal_linearIndependent",
+      "target_file": "ReasLib/Geometry/Convex/Cone/Caratheodory.lean",
+      "decision": "promote_or_abstract"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Geometry/Convex/Cone/Caratheodory.lean": [
+      "PointedCone.exists_minimal_linearIndependent"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "Submodule.mem_span_image_finset_iff_exists_fun'"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "原无限坐标quadrant/Ici0、coe/Subtype.val、有限非负系数cone/PointedCone.hull通过NNReal span表示统一，不新增平行公开定义。主定理推广任意索引及纯实模，保留最小基数和线性独立；原private删项来源由主接口恢复。空集生成零锥、重复索引、零向量和n=0均保持；公共证明内部删项助手保持private，避免来源恢复反向循环。"
+  ],
+  "frozen_public_interface": "{ι E}[AddCommGroup E][Module ℝ E](s:Finset ι)(v:ι→E){x:E}(hx:x∈PointedCone.hull ℝ(v''(s:Setι))):∃τ⊆s,x∈hull(v''τ)∧LinearIndependent ℝ(fun i:τ=>v i)∧∀σ⊆s,x∈hull(v''σ)→τ.card≤σ.card",
+  "write_set": [
+    "ReasLib/Geometry/Convex/Cone/Caratheodory.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Geometry/Convex/Cone/Caratheodory.lean": "d797a3d50d842f0fa03a479d44b11a5dd7cae21ea2122ae0d0f44bc72d93689a"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "CONIC-CARATHEODORY",
+      "source_ids": [
+        "OPTLIB-0363",
+        "OPTLIB-0364"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "原无限坐标quadrant/Ici0、coe/Subtype.val、有限非负系数cone/PointedCone.hull通过NNReal span表示统一，不新增平行公开定义。主定理推广任意索引及纯实模，保留最小基数和线性独立；原private删项来源由主接口恢复。空集生成零锥、重复索引、零向量和n=0均保持；公共证明内部删项助手保持private，避免来源恢复反向循环。",
+      "preservation": "主定理同时保留独立性和最小基数。来源私有删项由最小独立τ≠s选s\\τ并用hull_mono恢复，公共owner内部独立证明删项与极小化，不调用来源恢复；2源1主接口、内部private助手成本说明，不造公开erase副本。",
+      "targets": [
+        {
+          "declaration": "PointedCone.exists_minimal_linearIndependent",
+          "file": "ReasLib/Geometry/Convex/Cone/Caratheodory.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ],
+      "group_notes": {
+        "OPTLIB-0363+OPTLIB-0364": "原私有删项由同一最小独立子族主接口恢复；公共证明保持内部私有删项，不与来源恢复循环。"
+      }
+    }
+  ],
+  "definition_annotations": [
+    {
+      "unit_id": "CONIC-REPRESENTATION",
+      "source_ids": [
+        "OPTLIB-0360",
+        "OPTLIB-0361",
+        "OPTLIB-0362"
+      ],
+      "meaning": "三个原定义逐项打印体保留于来源层；数学使用canonicalIci0、Subtype.val、PointedCone.hull，NNReal有限系数桥保全零锥和重复向量，不新增公共定义。",
+      "targets": [
+        {
+          "declaration": "Set.Ici",
+          "file": "Mathlib/Order/Interval/Set/Defs.lean",
+          "origin": "existing_public",
+          "role": "public_definition",
+          "owner_evidence": {
+            "provider": "mathlib",
+            "revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+            "sha256": "86decf32f02ca83aff4bc5ad0e5897fc630ee0693fcda06540ccb7be6104a4e8"
+          }
+        },
+        {
+          "declaration": "Subtype.val",
+          "file": "Init/Prelude.lean",
+          "origin": "existing_public",
+          "role": "public_definition",
+          "owner_evidence": {
+            "provider": "lean",
+            "toolchain": "leanprover/lean4:v4.30.0",
+            "source_root": "/Users/chenyi/.elan/toolchains/leanprover--lean4---v4.30.0/src/lean",
+            "sha256": "8f7cb4fa6dd34299944ad2b083b8a4b205e69c50893df3b199d130a2fbf0280b"
+          }
+        },
+        {
+          "declaration": "PointedCone.hull",
+          "file": "Mathlib/Geometry/Convex/Cone/Pointed.lean",
+          "origin": "existing_public",
+          "role": "public_definition",
+          "owner_evidence": {
+            "provider": "mathlib",
+            "revision": "c5ea00351c28e24afc9f0f84379aa41082b1188f",
+            "sha256": "7852a744ca5c4ff78780f6f79f3240cd1b6e8df8a9fe9225361ce20e718a4836"
+          }
+        }
+      ]
+    }
+  ],
+  "interface_refinement": "验收前v2移除公共DecidableEqι binder，classical仅在证明内部提供删除/最小化所需判定；数学接口无需索引判定实例。",
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/sgm-convergence-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/coniccaratheodory-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/ConicCaratheodory.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/ConicRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/ConicSmoke.lean",
+    "namespace": "OptlibRecovery.Conic",
+    "new_smoke_examples": 4,
+    "private_audit_names": [
+      "OptlibRecovery.Conic.mem_conic_erase"
+    ],
+    "data_names": [
+      "OptlibRecovery.Conic.quadrant",
+      "OptlibRecovery.Conic.coe",
+      "OptlibRecovery.Conic.cone"
+    ],
+    "extra_audit_names": [
+      "OptlibRecovery.Conic.quadrant_eq_Ici",
+      "OptlibRecovery.Conic.coe_eq_val",
+      "OptlibRecovery.Conic.cone_eq_hull"
+    ],
+    "expected": {
+      "recovered_source_candidates": 283,
+      "recovered_theorem_lemma_candidates": 243,
+      "axiom_audits": 703,
+      "smoke_examples": 262,
+      "new_public_theorems_cumulative": 117
+    },
+    "regression_scope": "323core/root;278 prior recoveries exact source/log/coreowner orroot consumersrerun;5 originalConic contracts inclprivateerase and3exactdata bodies recovered.3canonicaldefinitioninterfacesIci/Subtype.val/PointedCone.hull,2originalprops→1newpure-real-module arbitrary-index minimalindependentsupport.OriginalEuclidean/n0,emptys→zero,repeated/zerogenerators andallσminimalcard preserved;noNorm/Inner/Complete/FiniteDim/DecidableEq public.4boundarysmokes and3representationequalities;5Books+legacy rerun;privatecoefficientcoordinates/erase implementation cost disclosed, no circularsourceproof."
+  },
+  "accounting_refinement": "v3仅补canonical数据owner的固定提供方/版本/源码SHA证据；公共v2接口及Lean证明、恢复、所有数学输入未变。mathlib/Lean内建定义不冒充ReasLib新定义，独立审查对比完整原数据体及表示桥。"
+}

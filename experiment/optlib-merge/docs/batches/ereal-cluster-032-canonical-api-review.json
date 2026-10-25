@@ -1,0 +1,27 @@
+{
+  "verdict": "approved",
+  "scope": "ereal-cluster-032 corrected frozen source and consumer review",
+  "base_commit": "f2b300c3ee50b0f8bf596dfffad8bd44d155c2c1",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "sha256": "38577b5fd516a7d2cdd3b2561f59d844654bbaad3b99e109a40bd7d3b6882c7b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealClusterSmoke.lean",
+      "sha256": "e554ad42eee4b91d8dd57dee5c0bbcd59ef0f1e6ecea7712af38c29a20468ebd"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-cluster-032-plan.json",
+      "sha256": "2f020cf47aa3cfa9acedde8832cea91672232b8f0c257517f2fd05c4986077bc"
+    }
+  ],
+  "review_notes": [
+    "正式数学源码SHA未变，先前同点、函数值尾段、子列索引、假设边界和旧接口保留审查结论继续有效。",
+    "实际读取修复后的singleton负分支：仅显式归一化EReal.coe_add和EReal.coe_one，再使用正标量乘top定理；没有改变测试陈述、假设或数学内容。",
+    "当前源码与测试SHA均与刷新后的计划匹配。本receipt取代旧测试和旧计划哈希的receipt。",
+    "批准范围限于稳定源码、数学接口和消费者证明；完整回归及最终严格验收仍须完成，不绑定正在变化的runtime。",
+    "本次未运行Lean、编辑文件或减少任何核心内容。"
+  ]
+}

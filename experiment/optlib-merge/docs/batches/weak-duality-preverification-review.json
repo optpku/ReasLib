@@ -1,0 +1,16 @@
+{
+  "reviewer": "/root/canonical_api_audit",
+  "uncompiled_prior_plan": {
+    "path": "experiment/optlib-merge/runtime/weak-duality/v1-frozen-before-preverification-review.json",
+    "sha256": "f2b6921083166bb1b963195072917e0eec6e210efb8016cee84503c85f865678"
+  },
+  "finding": "Definition bodies use FeasSet fromCNSTR-PROBLEM-DATA, so both dataunits need that direct proofedge as well as statementedge. No compiler ran under priorplan.",
+  "draft_inputs_sha256": {
+    "WeakDualityPublicDraft.lean": "cd0da045ce80fb03fabf814204ae98f19acf6f09c1ddde38ae2cb50480a94beb",
+    "ConcaveSumDraft.lean": "58d65f741de111940d2d8e9a8399c55101f327bcb7c543db55fdc6008dfef65e",
+    "WeakDualityRecoveryDraft.lean": "91a3304d5ce16b15e0da6e85f1e9e515635d281b6e486a696d77a4f2b4ee420e",
+    "WeakDualitySmokeDraft.lean": "57fef29bb3ec17b3916b1eb16309eeb461ff5f0ed0e03856af5b22faed7a5d3c"
+  },
+  "rebuilt_preview_byte_equal": true,
+  "actual_preview_sha256": "30c8e7691b62bd512592cda1e29135ea1c0078a9b137cb0503466ee666dc763f"
+}

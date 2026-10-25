@@ -6,7 +6,7 @@
     {
       "source_name": "finiteSumRealFunctions",
       "certificate": "recovered_0",
-      "public_reference": "_root_.finiteSumRealFunctions",
+      "public_reference": "_root_.finite_sum_objective",
       "method": "original_definition_rfl"
     },
     {
@@ -30,7 +30,7 @@
     {
       "source_name": "helperForText_3_5_2_chooseData",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForText_3_5_2_chooseData",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Normed.BoundedFunction.0.ReasLib.chooseCentersAndBounds\")",
       "method": "original_type_proof"
     },
     {
@@ -54,13 +54,13 @@
     {
       "source_name": "finiteSum_boundedFunctions",
       "certificate": "recovered_8",
-      "public_reference": "_root_.finiteSum_boundedFunctions",
+      "public_reference": "_root_.ReasLib.finiteSum_boundedFunctions",
       "method": "original_type_proof"
     },
     {
       "source_name": "finiteSum_continuousFunctions",
       "certificate": "recovered_9",
-      "public_reference": "_root_.finiteSum_continuousFunctions",
+      "public_reference": "_root_.continuous_finsetSum",
       "method": "original_type_proof"
     },
     {
@@ -70,49 +70,49 @@
     {
       "source_name": "seriesPartialSum",
       "certificate": "recovered_11",
-      "public_reference": "_root_.seriesPartialSum",
+      "public_reference": "_root_.ReasLib.seriesPartialSum",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "seriesConverges",
       "certificate": "recovered_12",
-      "public_reference": "_root_.seriesConverges",
+      "public_reference": "_root_.ReasLib.seriesConverges",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "IsBoundedRealFunction",
       "certificate": "recovered_13",
-      "public_reference": "_root_.IsBoundedRealFunction",
+      "public_reference": "_root_.ReasLib.IsBoundedRealFunction",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "supNorm",
       "certificate": "recovered_14",
-      "public_reference": "_root_.supNorm",
+      "public_reference": "_root_.ReasLib.supNorm",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForText_3_5_4_bddAbove_range_abs",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForText_3_5_4_bddAbove_range_abs",
+      "public_reference": "_root_.ReasLib.bddAbove_range_abs",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForText_3_5_4_abs_le_supNorm",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForText_3_5_4_abs_le_supNorm",
+      "public_reference": "_root_.ReasLib.abs_le_supNorm",
       "method": "original_type_proof"
     },
     {
       "source_name": "supNorm_nonneg",
       "certificate": "recovered_17",
-      "public_reference": "_root_.supNorm_nonneg",
+      "public_reference": "_root_.ReasLib.supNorm_nonneg",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_5_seriesPartialSum_eq_sum_range_succ",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForTheorem_3_5_seriesPartialSum_eq_sum_range_succ",
+      "public_reference": "_root_.ReasLib.seriesPartialSum_eq_sum_range_succ",
       "method": "original_type_proof"
     },
     {
@@ -124,85 +124,85 @@
     {
       "source_name": "helperForTheorem_3_5_tendstoUniformly_seriesPartialSum_tsum",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForTheorem_3_5_tendstoUniformly_seriesPartialSum_tsum",
+      "public_reference": "_root_.ReasLib.tendstoUniformly_seriesPartialSum_tsum",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_5_seriesPartialSum_continuous",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForTheorem_3_5_seriesPartialSum_continuous",
+      "public_reference": "_root_.ReasLib.seriesPartialSum_continuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "weierstrass_M_test",
       "certificate": "recovered_22",
-      "public_reference": "_root_.weierstrass_M_test",
+      "public_reference": "_root_.ReasLib.weierstrass_M_test",
       "method": "original_type_proof"
     },
     {
       "source_name": "geometricSeriesTermOnIoo",
       "certificate": "recovered_23",
-      "public_reference": "_root_.geometricSeriesTermOnIoo",
+      "public_reference": "_root_.ReasLib.geometricSeriesTermOnIoo",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "geometricSeriesSumOnIoo",
       "certificate": "recovered_24",
-      "public_reference": "_root_.geometricSeriesSumOnIoo",
+      "public_reference": "_root_.ReasLib.geometricSeriesSumOnIoo",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForExample_3_5_2_seriesPartialSum_closedForm",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForExample_3_5_2_seriesPartialSum_closedForm",
+      "public_reference": "_root_.ReasLib.geometricSeriesPartialSum_closedForm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_2_dist_to_limit_closedForm",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForExample_3_5_2_dist_to_limit_closedForm",
+      "public_reference": "_root_.ReasLib.geometricSeries_dist_to_limit",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_2_pointwiseConvergence",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForExample_3_5_2_pointwiseConvergence",
+      "public_reference": "_root_.ReasLib.geometricSeries_pointwise",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_2_xNValue",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForExample_3_5_2_xNValue",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.geometricSeries_xNValue\")",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForExample_3_5_2_xN_ge_half",
       "certificate": "recovered_29",
-      "public_reference": "_root_.helperForExample_3_5_2_xN_ge_half",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.geometricSeries_xN_ge_half\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_2_xN_mem",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForExample_3_5_2_xN_mem",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.geometricSeries_xN_mem\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_2_counterexample_large_error",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForExample_3_5_2_counterexample_large_error",
+      "public_reference": "_root_.ReasLib.geometricSeries_exists_large_error",
       "method": "original_type_proof"
     },
     {
       "source_name": "example352_pointwise_not_uniform",
       "certificate": "recovered_32",
-      "public_reference": "_root_.example352_pointwise_not_uniform",
+      "public_reference": "_root_.ReasLib.geometricSeries_pointwise_not_uniform",
       "method": "original_type_proof"
     },
     {
       "source_name": "seriesConverges_pointwise_of_uniform",
       "certificate": "recovered_33",
-      "public_reference": "_root_.seriesConverges_pointwise_of_uniform",
+      "public_reference": "_root_.TendstoUniformly.tendsto_at",
       "method": "original_type_proof"
     },
     {
@@ -232,25 +232,25 @@
     {
       "source_name": "example356_abs_value_le_four",
       "certificate": "recovered_38",
-      "public_reference": "_root_.example356_abs_value_le_four",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section05.0.example356_abs_value_le_four\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example356_delta_point_mem_Ioo",
       "certificate": "recovered_39",
-      "public_reference": "_root_.example356_delta_point_mem_Ioo",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section05.0.example356_delta_point_mem_Ioo\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example356_exists_abs_gt_of_lt_four",
       "certificate": "recovered_40",
-      "public_reference": "_root_.example356_exists_abs_gt_of_lt_four",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section05.0.example356_exists_abs_gt_of_lt_four\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "example356_supNorm_le_four",
       "certificate": "recovered_41",
-      "public_reference": "_root_.example356_supNorm_le_four",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap03.section05.0.example356_supNorm_le_four\")",
       "method": "original_type_proof"
     },
     {
@@ -262,13 +262,13 @@
     {
       "source_name": "geometricSeriesTermOnIcc",
       "certificate": "recovered_43",
-      "public_reference": "_root_.geometricSeriesTermOnIcc",
+      "public_reference": "_root_.ReasLib.geometricSeriesTermOnIcc",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "geometricSeriesSumOnIcc",
       "certificate": "recovered_44",
-      "public_reference": "_root_.geometricSeriesSumOnIcc",
+      "public_reference": "_root_.ReasLib.geometricSeriesSumOnIcc",
       "method": "original_definition_rfl"
     },
     {
@@ -280,19 +280,19 @@
     {
       "source_name": "helperForExample_3_5_8_abs_pow_le_r_pow",
       "certificate": "recovered_46",
-      "public_reference": "_root_.helperForExample_3_5_8_abs_pow_le_r_pow",
+      "public_reference": "_root_.ReasLib.geometricSeriesTermOnIcc_abs_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_8_supNorm_term_eq_r_pow",
       "certificate": "recovered_47",
-      "public_reference": "_root_.helperForExample_3_5_8_supNorm_term_eq_r_pow",
+      "public_reference": "_root_.ReasLib.geometricSeriesTermOnIcc_supNorm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_3_5_8_tsum_pow_succ_eq_div",
       "certificate": "recovered_48",
-      "public_reference": "_root_.helperForExample_3_5_8_tsum_pow_succ_eq_div",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.geometricSeries_tsum_pow_succ_eq_div\")",
       "method": "original_type_proof"
     },
     {
@@ -302,12 +302,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "7707bf525ae21b34689c2458e009851722bd7e29442f8337802459fc187cdfd4",
-  "source_target_sha256": "de7ac302762d386c422be3c975d1a5bebca1e3645e8fe964ce4668acc9d3f6b6",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1f3d5ef62a9641d688e6e443c3bdba1bbde913ee5c578e1d8e424842489fc797",
+  "source_target_sha256": "afe4ebf55316a11e498a6db39b9969b2aec4a5aab787e8535038f0cb61553a8a"
 }

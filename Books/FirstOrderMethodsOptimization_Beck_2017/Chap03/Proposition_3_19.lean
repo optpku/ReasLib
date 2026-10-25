@@ -18,14 +18,14 @@ local notation "En" => EuclideanSpace ℝ (Fin n)
 
 /- Proposition 3.19 is a `bridge/view` item in the chapter real-valued subdifferential API. The
 core owner abstraction is `subdifferentialAt`, and the canonical vector-side bridge owner is
-`euclideanSubdifferentialAt`. The affine pullback is already owned upstream by
+`innerProductSubdifferentialAt`. The affine pullback is already owned upstream by
 `subdifferential_precompose_affineMap_eq`, while the source-facing `ℓ₁` subgradient set is
 already packaged by `l1CoordinateSubgradientVectors` together with
 `subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints`. This file exposes the book's
 coordinate sign-cube description as the labeled statement and keeps the affine-chain-rule image
 formula as a companion. -/
 
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 #check l1CoordinateSubgradientVectors
 #check subdifferential_precompose_affineMap_eq
 #check subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints
@@ -62,10 +62,10 @@ private lemma dualMap_riesz_eq_riesz_transpose
 `Aᵀ ∂‖·‖₁ (A.toEuclideanLin x + b)`. -/
 theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferentialAt_l1_norm
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x =
       A.transpose.toEuclideanLin ''
-        euclideanSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
+        innerProductSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
   let φ : En →ᵃ[ℝ] Em := A.toEuclideanLin.toAffineMap + AffineMap.const ℝ En b
   let g : Em → ℝ := fun y ↦ ‖y‖₁
   have hprecompose :
@@ -83,7 +83,7 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferential
   constructor
   · intro hz
     -- Convert the Euclidean witness to an owner-side dual witness and pull it back.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
       mem_strongDualSubdifferential, hprecompose] at hz
     rcases hz with ⟨g', hg', hz'⟩
     let w : Em := (toDual ℝ Em).symm (LinearMap.toContinuousLinearMap g')
@@ -92,9 +92,9 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferential
       ext u
       simp [w, InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_symm_apply]
     have hw :
-        w ∈ euclideanSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
+        w ∈ innerProductSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
       -- Rewrite the owner witness back to the Euclidean residual subdifferential.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
       simpa [hw_dual] using hg'
     refine ⟨w, hw, ?_⟩
     -- Identify the pulled-back Riesz functional with the transpose image of `w`.
@@ -109,9 +109,9 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferential
       _ = (toDualMap ℝ En z : Module.Dual ℝ En) := hz'
   · rintro ⟨w, hw, rfl⟩
     -- Push the Euclidean residual witness to the owner side and apply the affine chain rule.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
       mem_strongDualSubdifferential, hprecompose]
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hw
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hw
     refine ⟨(toDualMap ℝ Em w : Module.Dual ℝ Em), hw, ?_⟩
     simpa using dualMap_riesz_eq_riesz_transpose A w
 
@@ -143,18 +143,18 @@ whose coordinate representative belongs to
 `l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b))`. -/
 theorem euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x =
       {z : En | ∃ w : Fin m → ℝ,
           z = A.transpose.toEuclideanLin (toLp 2 w) ∧
             w ∈ l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b))} := by
   -- Route correction: prove the affine pullback once, then rewrite the residual owner formula.
   calc
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x
         =
           A.transpose.toEuclideanLin ''
-            euclideanSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
+            innerProductSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
               -- The affine chain rule reduces the problem to the residual `ℓ₁` norm.
               simpa using
                 euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferentialAt_l1_norm
@@ -175,7 +175,7 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints
 
 -- Proof sketch: apply the affine chain rule from Theorem 3.19 to the `ℓ₁` norm
 -- `z ↦ ∑ i, |z i|`, then transport the resulting pullback through the Euclidean bridge
--- `euclideanSubdifferentialAt`. Proposition 3.17 already identifies the target-side
+-- `innerProductSubdifferentialAt`. Proposition 3.17 already identifies the target-side
 -- subdifferential with `l1CoordinateSubgradientVectors`, so the affine formula is exactly
 -- the transpose image of that canonical source-facing set.
 /-- Companion affine-chain-rule form: the Euclidean/vector-side subdifferential of the affine
@@ -183,16 +183,16 @@ theorem euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints
 subgradient set at the residual `A.toEuclideanLin x + b`. -/
 theorem euclidean_subdifferentialAt_affine_l1_eq_transpose_image_l1CoordinateSubgradientVectors
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x =
       A.transpose.toEuclideanLin ''
         (toLp 2 '' l1CoordinateSubgradientVectors (ofLp (A.toEuclideanLin x + b))) := by
   calc
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x
         =
           A.transpose.toEuclideanLin ''
-            euclideanSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
+            innerProductSubdifferentialAt (fun y : Em ↦ ‖y‖₁) (A.toEuclideanLin x + b) := by
               simpa using
                 euclidean_subdifferentialAt_affine_l1_eq_transpose_image_subdifferentialAt_l1_norm
                   A b x
@@ -207,7 +207,7 @@ vector `w` satisfying the coordinatewise sign-or-interval constraints at the res
 `A.toEuclideanLin x + b`. -/
 theorem mem_euclidean_subdifferentialAt_affine_l1_iff
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x z : En) :
-    z ∈ euclideanSubdifferentialAt
+    z ∈ innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x ↔
       ∃ w : Fin m → ℝ,
         z = A.transpose.toEuclideanLin (toLp 2 w) ∧
@@ -229,7 +229,7 @@ theorem transpose_sgn_mem_subdifferentialAt_affine_l1
     (A : Matrix (Fin m) (Fin n) ℝ) (b : Em) (x : En) :
     A.transpose.toEuclideanLin
         (toLp 2 (sgn (fun i ↦ (A.toEuclideanLin x + b) i))) ∈
-      euclideanSubdifferentialAt
+      innerProductSubdifferentialAt
         (fun y : En ↦ ∑ i : Fin m, |(A.toEuclideanLin y + b) i|) x := by
   rw [euclidean_subdifferentialAt_affine_l1_eq_coordinate_sign_constraints]
   refine ⟨sgn (fun i ↦ (A.toEuclideanLin x + b) i), rfl, ?_⟩

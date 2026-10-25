@@ -1,0 +1,254 @@
+{
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/StronglyConvex.lean",
+  "source_sha256": "dd19a535294c599a4ac828326c4b74b284fd6af686e526e28e7d41b4f2592a4e",
+  "lean_version": "Lean (version 4.13.0, arm64-apple-darwin23.6.0, commit 6d22e0e5cc5a, Release)",
+  "export_strategy": "import_original_module",
+  "mathematical_dependency_pins": [
+    {
+      "name": "batteries",
+      "rev": "31a10a332858d6981dbcf55d54ee51680dd75f18"
+    },
+    {
+      "name": "Qq",
+      "rev": "1357f4f49450abb9dfd4783e38219f4ce84f9785"
+    },
+    {
+      "name": "aesop",
+      "rev": "5f934891e11d70a1b86e302fdf9cecfc21e8de46"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "23268f52d3505955de3c26a42032702c25cfcbf8"
+    },
+    {
+      "name": "Cli",
+      "rev": "2cf1030dc2ae6b3632c84a09350b675ef3e347d0"
+    },
+    {
+      "name": "importGraph",
+      "rev": "984d7ee170b75d6b03c0903e0b750ee2c6d1e3fb"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "7bedaed1ef024add1e171cc17706b012a9a37802"
+    },
+    {
+      "name": "plausible",
+      "rev": "d212dd74414e997653cd3484921f4159c955ccca"
+    },
+    {
+      "name": "mathlib",
+      "rev": "d7317655e2826dc1f1de9a0c138db2775c4bb841"
+    }
+  ],
+  "resolved_source_names": {
+    "OPTLIB-0486": "Strongly_Convex_Bound",
+    "OPTLIB-0487": "stronglyConvexOn_def",
+    "OPTLIB-0488": "Strongly_Convex_Unique_Minima",
+    "OPTLIB-0489": "strongconvex_of_convex_add_sq",
+    "OPTLIB-0490": "Strong_Convex_lower",
+    "OPTLIB-0491": "Lower_Strong_Convex",
+    "OPTLIB-0492": "Strong_Convex_iff_lower",
+    "OPTLIB-0493": "Strong_Convex_second_lower"
+  },
+  "data_declarations": [],
+  "name_map_sha256": null,
+  "compiled_original_closure": [
+    "Optlib/Differential/Calculation.lean",
+    "Optlib/Differential/Lemmas.lean",
+    "Optlib/Convex/ConvexFunction.lean",
+    "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean",
+    "Optlib/Function/Lsmooth.lean",
+    "Optlib/Convex/StronglyConvex.lean"
+  ],
+  "checks": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Differential/Calculation.olean",
+        "Optlib/Differential/Calculation.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.567,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/Calculation-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Differential/Lemmas.olean",
+        "Optlib/Differential/Lemmas.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.692,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/Lemmas-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/ConvexFunction.olean",
+        "Optlib/Convex/ConvexFunction.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.517,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/ConvexFunction-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.olean",
+        "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.182,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/OptimalityConditionOfUnconstrainedProblem-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Function/Lsmooth.olean",
+        "Optlib/Function/Lsmooth.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.765,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/Lsmooth-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/StronglyConvex.olean",
+        "Optlib/Convex/StronglyConvex.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.068,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/StronglyConvex-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ExportOriginal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.826,
+      "log": "experiment/optlib-merge/runtime/source-4.13/StronglyConvex/export.log",
+      "log_sha256": "6a5ce289b529c8ec752a9867c5e2e9f6f62e6aac048d8c82def5e3e203f2b96a"
+    }
+  ],
+  "contracts": [
+    {
+      "source_id": "OPTLIB-0486",
+      "name": "Strongly_Convex_Bound",
+      "kind": "theorem",
+      "elaborated_type_display": "@Strongly_Convex_Bound.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} (m : Real),\n  @StrongConvexOn.{u_1} E inst\n      (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      s m f →\n    ∀ ⦃x : E⦄,\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n        ∀ ⦃y : E⦄,\n          @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n            ∀ ⦃a : Real⦄,\n              @LT.lt.{0} Real Real.instLT 0 a →\n                ∀ ⦃b : Real⦄,\n                  @LT.lt.{0} Real Real.instLT 0 b →\n                    @Eq.{1} Real (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b) 1 →\n                      @LE.le.{0} Real Real.instLE\n                        (f\n                          (@HAdd.hAdd.{u_1, u_1, u_1} E E E\n                            (@instHAdd.{u_1} E\n                              (@AddCommMagma.toAdd.{u_1} E\n                                (@AddCommSemigroup.toAddCommMagma.{u_1} E\n                                  (@AddCommMonoid.toAddCommSemigroup.{u_1} E\n                                    (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                      (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))))\n                            (@HSMul.hSMul.{0, u_1, u_1} Real E E\n                              (@instHSMul.{0, u_1} Real E\n                                (@SMulZeroClass.toSMul.{0, u_1} Real E\n                                  (@AddMonoid.toZero.{u_1} E\n                                    (@AddCommMonoid.toAddMonoid.{u_1} E\n                                      (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                        (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                  (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E\n                                    (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n                                    (@AddMonoid.toZero.{u_1} E\n                                      (@AddCommMonoid.toAddMonoid.{u_1} E\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                    (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n                                      (@AddMonoid.toZero.{u_1} E\n                                        (@AddCommMonoid.toAddMonoid.{u_1} E\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                      (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                                        (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                                          (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)))))))\n                              a x)\n                            (@HSMul.hSMul.{0, u_1, u_1} Real E E\n                              (@instHSMul.{0, u_1} Real E\n                                (@SMulZeroClass.toSMul.{0, u_1} Real E\n                                  (@AddMonoid.toZero.{u_1} E\n                                    (@AddCommMonoid.toAddMonoid.{u_1} E\n                                      (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                        (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                  (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E\n                                    (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n                                    (@AddMonoid.toZero.{u_1} E\n                                      (@AddCommMonoid.toAddMonoid.{u_1} E\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                    (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n                                      (@AddMonoid.toZero.{u_1} E\n                                        (@AddCommMonoid.toAddMonoid.{u_1} E\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                      (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                                        (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                                          (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)))))))\n                              b y)))\n                        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a (f x))\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b (f y)))\n                          (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                                  (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField))\n                                  m 2)\n                                a)\n                              b)\n                            (@HPow.hPow.{0, 0, 0} Real Nat Real\n                              (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                              (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                                (@HSub.hSub.{u_1, u_1, u_1} E E E\n                                  (@instHSub.{u_1} E\n                                    (@SubNegMonoid.toSub.{u_1} E\n                                      (@AddGroup.toSubNegMonoid.{u_1} E\n                                        (@NormedAddGroup.toAddGroup.{u_1} E\n                                          (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                                  x y))\n                              2)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0487",
+      "name": "stronglyConvexOn_def",
+      "kind": "theorem",
+      "elaborated_type_display": "@stronglyConvexOn_def.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real},\n  @Convex.{0, u_1} Real E Real.orderedSemiring\n      (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n      (@SMulZeroClass.toSMul.{0, u_1} Real E\n        (@AddMonoid.toZero.{u_1} E\n          (@AddCommMonoid.toAddMonoid.{u_1} E\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n        (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n          (@AddMonoid.toZero.{u_1} E\n            (@AddCommMonoid.toAddMonoid.{u_1} E\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n          (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n            (@AddMonoid.toZero.{u_1} E\n              (@AddCommMonoid.toAddMonoid.{u_1} E\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n            (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n              (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1))))))\n      s →\n    (∀ ⦃x : E⦄,\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n          ∀ ⦃y : E⦄,\n            @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n              ∀ ⦃a : Real⦄,\n                @LE.le.{0} Real Real.instLE 0 a →\n                  ∀ ⦃b : Real⦄,\n                    @LE.le.{0} Real Real.instLE 0 b →\n                      @Eq.{1} Real (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) a b) 1 →\n                        @LE.le.{0} Real Real.instLE\n                          (f\n                            (@HAdd.hAdd.{u_1, u_1, u_1} E E E\n                              (@instHAdd.{u_1} E\n                                (@AddCommMagma.toAdd.{u_1} E\n                                  (@AddCommSemigroup.toAddCommMagma.{u_1} E\n                                    (@AddCommMonoid.toAddCommSemigroup.{u_1} E\n                                      (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                        (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))))\n                              (@HSMul.hSMul.{0, u_1, u_1} Real E E\n                                (@instHSMul.{0, u_1} Real E\n                                  (@SMulZeroClass.toSMul.{0, u_1} Real E\n                                    (@AddMonoid.toZero.{u_1} E\n                                      (@AddCommMonoid.toAddMonoid.{u_1} E\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                    (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E\n                                      (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n                                      (@AddMonoid.toZero.{u_1} E\n                                        (@AddCommMonoid.toAddMonoid.{u_1} E\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                      (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n                                        (@AddMonoid.toZero.{u_1} E\n                                          (@AddCommMonoid.toAddMonoid.{u_1} E\n                                            (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                              (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                        (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                                          (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                                            (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)))))))\n                                a x)\n                              (@HSMul.hSMul.{0, u_1, u_1} Real E E\n                                (@instHSMul.{0, u_1} Real E\n                                  (@SMulZeroClass.toSMul.{0, u_1} Real E\n                                    (@AddMonoid.toZero.{u_1} E\n                                      (@AddCommMonoid.toAddMonoid.{u_1} E\n                                        (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                          (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                    (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E\n                                      (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n                                      (@AddMonoid.toZero.{u_1} E\n                                        (@AddCommMonoid.toAddMonoid.{u_1} E\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                      (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n                                        (@AddMonoid.toZero.{u_1} E\n                                          (@AddCommMonoid.toAddMonoid.{u_1} E\n                                            (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                              (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n                                        (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                                          (@AddCommGroup.toAddCommMonoid.{u_1} E\n                                            (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                                          (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                                            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                                            (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)))))))\n                                b y)))\n                          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub)\n                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) a (f x))\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) b (f y)))\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                                    (@instHDiv.{0} Real\n                                      (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField))\n                                    m 2)\n                                  a)\n                                b)\n                              (@HPow.hPow.{0, 0, 0} Real Nat Real\n                                (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                                (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                                  (@HSub.hSub.{u_1, u_1, u_1} E E E\n                                    (@instHSub.{u_1} E\n                                      (@SubNegMonoid.toSub.{u_1} E\n                                        (@AddGroup.toSubNegMonoid.{u_1} E\n                                          (@NormedAddGroup.toAddGroup.{u_1} E\n                                            (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                                    x y))\n                                2)))) →\n      @StrongConvexOn.{u_1} E inst\n        (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n        s m f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0488",
+      "name": "Strongly_Convex_Unique_Minima",
+      "kind": "theorem",
+      "elaborated_type_display": "@Strongly_Convex_Unique_Minima.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real} {xm xm' : E},\n  @StrongConvexOn.{u_1} E inst\n      (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      s m f →\n    ∀ {mp : @GT.gt.{0} Real Real.instLT m 0},\n      @IsMinOn.{u_1, 0} E Real Real.instPreorder f s xm →\n        @IsMinOn.{u_1, 0} E Real Real.instPreorder f s xm' →\n          @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s xm →\n            @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s xm' → @Eq.{u_1 + 1} E xm xm'",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0489",
+      "name": "strongconvex_of_convex_add_sq",
+      "kind": "lemma",
+      "elaborated_type_display": "@strongconvex_of_convex_add_sq.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  (f : E → Real) (x : E),\n  @ConvexOn.{0, u_1, 0} Real E Real Real.orderedSemiring\n      (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n      Real.orderedAddCommMonoid\n      (@SMulZeroClass.toSMul.{0, u_1} Real E\n        (@AddMonoid.toZero.{u_1} E\n          (@AddCommMonoid.toAddMonoid.{u_1} E\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n        (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n          (@AddMonoid.toZero.{u_1} E\n            (@AddCommMonoid.toAddMonoid.{u_1} E\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n          (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n            (@AddMonoid.toZero.{u_1} E\n              (@AddCommMonoid.toAddMonoid.{u_1} E\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n            (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n              (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1))))))\n      (@Algebra.toSMul.{0, 0} Real Real Real.instCommSemiring (@CommSemiring.toSemiring.{0} Real Real.instCommSemiring)\n        (@Algebra.id.{0} Real Real.instCommSemiring))\n      (@Set.univ.{u_1} E) f →\n    @StrongConvexOn.{u_1} E inst\n      (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      (@Set.univ.{u_1} E) 1 fun u =>\n      @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f u)\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n          (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField))\n          (@HPow.hPow.{0, 0, 0} Real Nat Real (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n            (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n              (@HSub.hSub.{u_1, u_1, u_1} E E E\n                (@instHSub.{u_1} E\n                  (@SubNegMonoid.toSub.{u_1} E\n                    (@AddGroup.toSubNegMonoid.{u_1} E\n                      (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                u x))\n            2)\n          2)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0490",
+      "name": "Strong_Convex_lower",
+      "kind": "theorem",
+      "elaborated_type_display": "@Strong_Convex_lower.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real} {f' : E → E}\n  [inst_2 :\n    @CompleteSpace.{u_1} E\n      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)))],\n  @StrongConvexOn.{u_1} E inst\n      (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      s m f →\n    (∀ (x : E),\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n          @HasGradientAt.{0, u_1} Real E Real.instRCLike inst inst_1 inst_2 f (f' x) x) →\n      ∀ (x : E),\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n          ∀ (y : E),\n            @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n              @GE.ge.{0} Real Real.instLE\n                (@Inner.inner.{0, u_1} Real E\n                  (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n                  (@HSub.hSub.{u_1, u_1, u_1} E E E\n                    (@instHSub.{u_1} E\n                      (@SubNegMonoid.toSub.{u_1} E\n                        (@AddGroup.toSubNegMonoid.{u_1} E\n                          (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                    (f' x) (f' y))\n                  (@HSub.hSub.{u_1, u_1, u_1} E E E\n                    (@instHSub.{u_1} E\n                      (@SubNegMonoid.toSub.{u_1} E\n                        (@AddGroup.toSubNegMonoid.{u_1} E\n                          (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                    x y))\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m\n                  (@HPow.hPow.{0, 0, 0} Real Nat Real\n                    (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                    (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                      (@HSub.hSub.{u_1, u_1, u_1} E E E\n                        (@instHSub.{u_1} E\n                          (@SubNegMonoid.toSub.{u_1} E\n                            (@AddGroup.toSubNegMonoid.{u_1} E\n                              (@NormedAddGroup.toAddGroup.{u_1} E\n                                (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                        x y))\n                    2))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0491",
+      "name": "Lower_Strong_Convex",
+      "kind": "theorem",
+      "elaborated_type_display": "@Lower_Strong_Convex.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real} {f' : E → E}\n  [inst_2 :\n    @CompleteSpace.{u_1} E\n      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)))],\n  (∀ (x : E),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n        @HasGradientAt.{0, u_1} Real E Real.instRCLike inst inst_1 inst_2 f (f' x) x) →\n    @Convex.{0, u_1} Real E Real.orderedSemiring\n        (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n        (@SMulZeroClass.toSMul.{0, u_1} Real E\n          (@AddMonoid.toZero.{u_1} E\n            (@AddCommMonoid.toAddMonoid.{u_1} E\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n          (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n            (@AddMonoid.toZero.{u_1} E\n              (@AddCommMonoid.toAddMonoid.{u_1} E\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n            (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n              (@AddMonoid.toZero.{u_1} E\n                (@AddCommMonoid.toAddMonoid.{u_1} E\n                  (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n              (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                  (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1))))))\n        s →\n      (∀ (x : E),\n          @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n            ∀ (y : E),\n              @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n                @GE.ge.{0} Real Real.instLE\n                  (@Inner.inner.{0, u_1} Real E\n                    (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n                    (@HSub.hSub.{u_1, u_1, u_1} E E E\n                      (@instHSub.{u_1} E\n                        (@SubNegMonoid.toSub.{u_1} E\n                          (@AddGroup.toSubNegMonoid.{u_1} E\n                            (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                      (f' x) (f' y))\n                    (@HSub.hSub.{u_1, u_1, u_1} E E E\n                      (@instHSub.{u_1} E\n                        (@SubNegMonoid.toSub.{u_1} E\n                          (@AddGroup.toSubNegMonoid.{u_1} E\n                            (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                      x y))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                      (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                        (@HSub.hSub.{u_1, u_1, u_1} E E E\n                          (@instHSub.{u_1} E\n                            (@SubNegMonoid.toSub.{u_1} E\n                              (@AddGroup.toSubNegMonoid.{u_1} E\n                                (@NormedAddGroup.toAddGroup.{u_1} E\n                                  (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                          x y))\n                      2))) →\n        @StrongConvexOn.{u_1} E inst\n          (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n          s m f",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0492",
+      "name": "Strong_Convex_iff_lower",
+      "kind": "theorem",
+      "elaborated_type_display": "@Strong_Convex_iff_lower.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real} {f' : E → E}\n  [inst_2 :\n    @CompleteSpace.{u_1} E\n      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)))],\n  (∀ (x : E),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n        @HasGradientAt.{0, u_1} Real E Real.instRCLike inst inst_1 inst_2 f (f' x) x) →\n    @Convex.{0, u_1} Real E Real.orderedSemiring\n        (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n        (@SMulZeroClass.toSMul.{0, u_1} Real E\n          (@AddMonoid.toZero.{u_1} E\n            (@AddCommMonoid.toAddMonoid.{u_1} E\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n          (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n            (@AddMonoid.toZero.{u_1} E\n              (@AddCommMonoid.toAddMonoid.{u_1} E\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n            (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n              (@AddMonoid.toZero.{u_1} E\n                (@AddCommMonoid.toAddMonoid.{u_1} E\n                  (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n              (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@NormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n                (@NormedSpace.toModule.{0, u_1} Real E Real.normedField\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)\n                  (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1))))))\n        s →\n      Iff\n        (@StrongConvexOn.{u_1} E inst\n          (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n          s m f)\n        (∀ (x : E),\n          @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n            ∀ (y : E),\n              @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n                @GE.ge.{0} Real Real.instLE\n                  (@Inner.inner.{0, u_1} Real E\n                    (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n                    (@HSub.hSub.{u_1, u_1, u_1} E E E\n                      (@instHSub.{u_1} E\n                        (@SubNegMonoid.toSub.{u_1} E\n                          (@AddGroup.toSubNegMonoid.{u_1} E\n                            (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                      (f' x) (f' y))\n                    (@HSub.hSub.{u_1, u_1, u_1} E E E\n                      (@instHSub.{u_1} E\n                        (@SubNegMonoid.toSub.{u_1} E\n                          (@AddGroup.toSubNegMonoid.{u_1} E\n                            (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                      x y))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) m\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                      (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                        (@HSub.hSub.{u_1, u_1, u_1} E E E\n                          (@instHSub.{u_1} E\n                            (@SubNegMonoid.toSub.{u_1} E\n                              (@AddGroup.toSubNegMonoid.{u_1} E\n                                (@NormedAddGroup.toAddGroup.{u_1} E\n                                  (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                          x y))\n                      2)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0493",
+      "name": "Strong_Convex_second_lower",
+      "kind": "theorem",
+      "elaborated_type_display": "@Strong_Convex_second_lower.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {s : Set.{u_1} E} {f : E → Real} {m : Real} {f' : E → E}\n  [inst_2 :\n    @CompleteSpace.{u_1} E\n      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)))],\n  @StrongConvexOn.{u_1} E inst\n      (@InnerProductSpace.toNormedSpace.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      s m f →\n    (∀ (x : E),\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n          @HasGradientAt.{0, u_1} Real E Real.instRCLike inst inst_1 inst_2 f (f' x) x) →\n      ∀ (x : E),\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s x →\n          ∀ (y : E),\n            @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n              @GE.ge.{0} Real Real.instLE (f y)\n                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x)\n                    (@Inner.inner.{0, u_1} Real E\n                      (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n                      (f' x)\n                      (@HSub.hSub.{u_1, u_1, u_1} E E E\n                        (@instHSub.{u_1} E\n                          (@SubNegMonoid.toSub.{u_1} E\n                            (@AddGroup.toSubNegMonoid.{u_1} E\n                              (@NormedAddGroup.toAddGroup.{u_1} E\n                                (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                        y x)))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) m 2)\n                    (@HPow.hPow.{0, 0, 0} Real Nat Real\n                      (@instHPow.{0, 0} Real Nat (@Monoid.toNatPow.{0} Real Real.instMonoid))\n                      (@Norm.norm.{u_1} E (@NormedAddCommGroup.toNorm.{u_1} E inst)\n                        (@HSub.hSub.{u_1, u_1, u_1} E E E\n                          (@instHSub.{u_1} E\n                            (@SubNegMonoid.toSub.{u_1} E\n                              (@AddGroup.toSubNegMonoid.{u_1} E\n                                (@NormedAddGroup.toAddGroup.{u_1} E\n                                  (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                          y x))\n                      2)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "Original source closure compiled under pinned Lean 4.13; this is not target recovery or independent cross-version acceptance."
+}

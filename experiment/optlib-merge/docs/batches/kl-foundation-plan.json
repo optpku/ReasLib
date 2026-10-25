@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Function/KL.lean",
+  "source_sha256": "5e09f0ef2ef7e906052e12a14dee54614f2b90d4c816b66e749c193de3a9a134",
+  "target_baseline": "f08f6f345eb53f3b93f204ce2b61df4ac9a9586f",
+  "selected_source_ids": [
+    "OPTLIB-0663",
+    "OPTLIB-0664",
+    "OPTLIB-0665",
+    "OPTLIB-0666",
+    "OPTLIB-0673",
+    "OPTLIB-0675",
+    "OPTLIB-0676",
+    "OPTLIB-0679",
+    "OPTLIB-0680",
+    "OPTLIB-0681"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0663",
+      "source_name": "limsubdifferential_Graph",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.KL.limsubdifferential_Graph",
+      "target_file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0664",
+      "source_name": "subdifferential_Graph",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.KL.subdifferential_Graph",
+      "target_file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0665",
+      "source_name": "subdifferential_Graph'",
+      "source_kind": "lemma",
+      "target_name": "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure",
+      "target_file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0666",
+      "source_name": "GraphOfSubgradientIsClosed",
+      "source_kind": "theorem",
+      "target_name": "IsClosed.mem_of_tendsto",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Neighborhoods.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0673",
+      "source_name": "deriv_of_const_mul_func",
+      "source_kind": "lemma",
+      "target_name": "deriv_const_mul_id",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0675",
+      "source_name": "one_div_type_trans",
+      "source_kind": "lemma",
+      "target_name": "ENNReal.ofReal_div_of_pos",
+      "target_file": ".lake/packages/mathlib/Mathlib/Data/ENNReal/Inv.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0676",
+      "source_name": "const_mul_edist_ge_one",
+      "source_kind": "lemma",
+      "target_name": "mul_le_mul'",
+      "target_file": ".lake/packages/mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0679",
+      "source_name": "real_geq_ennreal_ofreal_geq",
+      "source_kind": "lemma",
+      "target_name": "mul_le_mul'",
+      "target_file": ".lake/packages/mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0680",
+      "source_name": "is_constant_on",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.KL.is_constant_on",
+      "target_file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0681",
+      "source_name": "exist_constant_value",
+      "source_kind": "lemma",
+      "target_name": "Set.exists_eq_singleton_iff_nonempty_subsingleton",
+      "target_file": ".lake/packages/mathlib/Mathlib/Data/Set/Subsingleton.lean",
+      "decision": "reuse_existing"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean": [
+      "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "mem_closure_iff_seq_limit"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean": "13e21fb24ad61605b2fc45901a9b168fe9903caef2268f6b2a5d867a100ccd6f"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "KL-VALUE-GRAPH-CLOSURE",
+      "source_ids": [
+        "OPTLIB-0665"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure",
+          "file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-VALUE-GRAPH-SEQUENTIAL",
+      "source_ids": [
+        "OPTLIB-0666"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "IsClosed.mem_of_tendsto",
+          "file": ".lake/packages/mathlib/Mathlib/Topology/Neighborhoods.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-LINEAR-DERIVATIVE",
+      "source_ids": [
+        "OPTLIB-0673"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "deriv_const_mul_id",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Mul.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-ENNREAL-RECIPROCAL",
+      "source_ids": [
+        "OPTLIB-0675"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "ENNReal.ofReal_div_of_pos",
+          "file": ".lake/packages/mathlib/Mathlib/Data/ENNReal/Inv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-ENNREAL-PRODUCT-ORDER",
+      "source_ids": [
+        "OPTLIB-0676",
+        "OPTLIB-0679"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {
+        "OPTLIB-0676+OPTLIB-0679": "Bothproductinequalities usecanonical multiplication monotonicity;676 additionally inversepositivec cancellation,679ofRealmonotonicity. Infinityrequiresnofinitenessassumption.Originalapos remains."
+      },
+      "targets": [
+        {
+          "declaration": "mul_le_mul'",
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/Order/Monoid/Unbundled/Basic.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-CONSTANT-VALUE",
+      "source_ids": [
+        "OPTLIB-0681"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "preservation": "Fullsourceexact.666valueconvergenceexplicit;allfiniteandinfiniteENNRealcases;aposretained.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "Set.exists_eq_singleton_iff_nonempty_subsingleton",
+          "file": ".lake/packages/mathlib/Mathlib/Data/Set/Subsingleton.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "cross_batch_group_notes": {},
+  "declaration_dependencies_by_unit": {
+    "KL-FRECHET-VALUE-GRAPH-DATA": {
+      "statement": [
+        "FRECHET-LOCAL-SUPPORT-DATA"
+      ],
+      "proof": []
+    },
+    "KL-LIMITING-GRAPH-DATA": {
+      "statement": [
+        "VECTOR-LIMITING-DATA"
+      ],
+      "proof": []
+    },
+    "KL-VALUE-GRAPH-CLOSURE": {
+      "statement": [
+        "KL-FRECHET-VALUE-GRAPH-DATA",
+        "KL-LIMITING-GRAPH-DATA"
+      ],
+      "proof": [
+        "VECTOR-LIMITING-SOURCE-BRIDGE",
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    },
+    "KL-VALUE-GRAPH-SEQUENTIAL": {
+      "statement": [
+        "KL-LIMITING-GRAPH-DATA"
+      ],
+      "proof": [
+        "KL-VALUE-GRAPH-CLOSURE"
+      ]
+    },
+    "KL-LINEAR-DERIVATIVE": {
+      "statement": [],
+      "proof": []
+    },
+    "KL-ENNREAL-RECIPROCAL": {
+      "statement": [],
+      "proof": []
+    },
+    "KL-ENNREAL-PRODUCT-ORDER": {
+      "statement": [],
+      "proof": []
+    },
+    "KL-CONSTANT-PREDICATE": {
+      "statement": [],
+      "proof": []
+    },
+    "KL-CONSTANT-VALUE": {
+      "statement": [
+        "KL-CONSTANT-PREDICATE"
+      ],
+      "proof": []
+    }
+  },
+  "public_declaration_dependencies": {
+    "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure": [
+      "mem_closure_iff_seq_limit",
+      "euclideanLimitingSubdifferentialAt",
+      "euclideanFrechetSubdifferentialAt"
+    ]
+  },
+  "private_helpers": [],
+  "private_helper_audit_policy": "No new private proof helpers;privatepeak testfunction only.",
+  "definition_annotations": [
+    {
+      "unit_id": "KL-FRECHET-VALUE-GRAPH-DATA",
+      "source_ids": [
+        "OPTLIB-0663"
+      ],
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.KL.limsubdifferential_Graph",
+          "file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-LIMITING-GRAPH-DATA",
+      "source_ids": [
+        "OPTLIB-0664"
+      ],
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.KL.subdifferential_Graph",
+          "file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    },
+    {
+      "unit_id": "KL-CONSTANT-PREDICATE",
+      "source_ids": [
+        "OPTLIB-0680"
+      ],
+      "meaning": "KLfoundation keeps exactFrechet/value/limiting graph source data,adds one public noComplete value-matched closure iff.666 uses canonical closedclosure membership with explicit value convergence,not unconditionalordinary closedgraph.673/675 use derivative/ENNReal conversion,676679 share generalorder multiplication evenat infinity,680 originalconstantpredicate data retained,681 canonicalsingleton image. No publicparallelgraphdefs/helpers. Originalapos andallfulltypes retained.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.KL.is_constant_on",
+          "file": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/nonconvex-proximal-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/kl-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/KL.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/KLFoundationSmoke.lean",
+    "namespace": "OptlibRecovery.KL",
+    "new_smoke_examples": 6,
+    "data_names": [
+      "OptlibRecovery.KL.limsubdifferential_Graph",
+      "OptlibRecovery.KL.subdifferential_Graph",
+      "OptlibRecovery.KL.is_constant_on"
+    ],
+    "expected": {
+      "recovered_source_candidates": 425,
+      "recovered_theorem_lemma_candidates": 363,
+      "recovered_definition_candidates": 42,
+      "axiom_audits": 969,
+      "smoke_examples": 329,
+      "new_public_theorems_cumulative": 134
+    },
+    "regression_scope": "One newpublic vectorvaluegraph closureiff,othercore/certs exacthashretained.7propositions3originaldata6mixedconsumers freshlychecked;rootalloldumbrella5Bookslegacyfreshserial.Originalvalueconvergence preserved;wrongvaluecoordinateclosurecounterexample smoke,not fullordinarygraphcounterexampleclaim. Productorder at∞,c=0,n=0 andunstructuredconstantdomain covered."
+  }
+}

@@ -60,25 +60,25 @@
     {
       "source_name": "helperForExample_5_2_3_integrand_rewrite",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForExample_5_2_3_integrand_rewrite",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.exp_integrand_rewrite\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_5_2_3_coeff_ne_zero",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForExample_5_2_3_coeff_ne_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.neg_two_pi_I_ne_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_5_2_3_exp_neg_twoPiI_eq_one",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForExample_5_2_3_exp_neg_twoPiI_eq_one",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.exp_neg_two_pi_I_eq_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_5_2_3_interval_integral_exp_neg_twoPiI",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForExample_5_2_3_interval_integral_exp_neg_twoPiI",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.integral_exp_neg_two_pi_I_eq_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -96,19 +96,19 @@
     {
       "source_name": "helperForExample_5_2_6_pointwise_selfInner_integrand_eq_one",
       "certificate": "recovered_15",
-      "public_reference": "_root_.helperForExample_5_2_6_pointwise_selfInner_integrand_eq_one",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.exp_mul_conj_exp_eq_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_5_2_6_innerProduct_self_eq_one",
       "certificate": "recovered_16",
-      "public_reference": "_root_.helperForExample_5_2_6_innerProduct_self_eq_one",
+      "public_reference": "_root_.periodicInnerProduct_expTwoPiI_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForExample_5_2_6_realpart_selfInner_eq_one",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForExample_5_2_6_realpart_selfInner_eq_one",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.exp_self_inner_re_eq_one\")",
       "method": "original_type_proof"
     },
     {
@@ -120,31 +120,31 @@
     {
       "source_name": "helperForLemma_5_2_7a_re_eq_intervalIntegral_normSq",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForLemma_5_2_7a_re_eq_intervalIntegral_normSq",
+      "public_reference": "_root_.helperForLemma_5_2_5b_re_eq_intervalIntegral_normSq",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7a_exists_nonzero_in_unit_interval",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForLemma_5_2_7a_exists_nonzero_in_unit_interval",
+      "public_reference": "_root_.periodicFunction_exists_nonzero_in_unit_interval",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7a_re_pos_of_nonzero",
       "certificate": "recovered_21",
-      "public_reference": "_root_.helperForLemma_5_2_7a_re_pos_of_nonzero",
+      "public_reference": "_root_.periodicInnerProduct_re_pos_of_nonzero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7a_re_eq_zero_iff_fun_zero",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForLemma_5_2_7a_re_eq_zero_iff_fun_zero",
+      "public_reference": "_root_.periodicInnerProduct_re_eq_zero_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7a_l2_eq_zero_iff_re_eq_zero",
       "certificate": "recovered_23",
-      "public_reference": "_root_.helperForLemma_5_2_7a_l2_eq_zero_iff_re_eq_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.norm_eq_zero_iff_re_self_eq_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -156,25 +156,25 @@
     {
       "source_name": "helperForLemma_5_2_7b_memLp_two_restrict_Icc",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForLemma_5_2_7b_memLp_two_restrict_Icc",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.memLp_two_restrict_unit_interval\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7b_pointwise_norm_mul_star",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForLemma_5_2_7b_pointwise_norm_mul_star",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.norm_integrand_eq_mul_norm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7b_holder_norm_on_Icc",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForLemma_5_2_7b_holder_norm_on_Icc",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.integral_mul_norm_le_l2_factors\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7b_rhs_factor_eq_periodicL2Norm",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForLemma_5_2_7b_rhs_factor_eq_periodicL2Norm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.integral_rpow_factor_eq_norm\")",
       "method": "original_type_proof"
     },
     {
@@ -186,13 +186,13 @@
     {
       "source_name": "helperForLemma_5_2_5a_pointwise_swap_to_conj",
       "certificate": "recovered_30",
-      "public_reference": "_root_.helperForLemma_5_2_5a_pointwise_swap_to_conj",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.swap_integrand_eq_conj\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_5a_conj_of_setIntegral_Icc",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForLemma_5_2_5a_conj_of_setIntegral_Icc",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.integral_conj_integrand\")",
       "method": "original_type_proof"
     },
     {
@@ -204,7 +204,7 @@
     {
       "source_name": "helperForLemma_5_2_5b_self_eq_setIntegral_normSq",
       "certificate": "recovered_33",
-      "public_reference": "_root_.helperForLemma_5_2_5b_self_eq_setIntegral_normSq",
+      "public_reference": "_root_.periodicInnerProduct_self_eq_setIntegral_normSq",
       "method": "original_type_proof"
     },
     {
@@ -216,19 +216,19 @@
     {
       "source_name": "helperForLemma_5_2_5b_exists_nonzero_in_unit_interval",
       "certificate": "recovered_35",
-      "public_reference": "_root_.helperForLemma_5_2_5b_exists_nonzero_in_unit_interval",
+      "public_reference": "_root_.periodicFunction_exists_nonzero_in_unit_interval",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_5b_re_pos_of_exists_nonzero_in_unit_interval",
       "certificate": "recovered_36",
-      "public_reference": "_root_.helperForLemma_5_2_5b_re_pos_of_exists_nonzero_in_unit_interval",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.re_self_pos_of_exists_nonzero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_5b_self_im_eq_zero",
       "certificate": "recovered_37",
-      "public_reference": "_root_.helperForLemma_5_2_5b_self_im_eq_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.self_inner_im_eq_zero\")",
       "method": "original_type_proof"
     },
     {
@@ -264,13 +264,13 @@
     {
       "source_name": "helperForLemma_5_2_7c_pointwise_add_self_integrand_expand",
       "certificate": "recovered_43",
-      "public_reference": "_root_.helperForLemma_5_2_7c_pointwise_add_self_integrand_expand",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.add_self_integrand_expand\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7c_inner_add_self_expand",
       "certificate": "recovered_44",
-      "public_reference": "_root_.helperForLemma_5_2_7c_inner_add_self_expand",
+      "public_reference": "_root_.periodicInnerProduct_add_self",
       "method": "original_type_proof"
     },
     {
@@ -282,13 +282,13 @@
     {
       "source_name": "helperForLemma_5_2_7c_cross_re_sum_le_two_mul",
       "certificate": "recovered_46",
-      "public_reference": "_root_.helperForLemma_5_2_7c_cross_re_sum_le_two_mul",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.cross_re_sum_le_two_mul_norm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7c_re_addSelf_le_sq_sum",
       "certificate": "recovered_47",
-      "public_reference": "_root_.helperForLemma_5_2_7c_re_addSelf_le_sq_sum",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.re_add_self_le_sq_sum_norm\")",
       "method": "original_type_proof"
     },
     {
@@ -300,19 +300,19 @@
     {
       "source_name": "helperForLemma_5_2_7d_swap_inner_eq_zero_of_orthogonal",
       "certificate": "recovered_49",
-      "public_reference": "_root_.helperForLemma_5_2_7d_swap_inner_eq_zero_of_orthogonal",
+      "public_reference": "_root_.periodicInnerProduct_swap_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7d_cross_re_sum_eq_zero_of_orthogonal",
       "certificate": "recovered_50",
-      "public_reference": "_root_.helperForLemma_5_2_7d_cross_re_sum_eq_zero_of_orthogonal",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.cross_re_sum_eq_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7d_re_addSelf_eq_sq_sum_of_orthogonal",
       "certificate": "recovered_51",
-      "public_reference": "_root_.helperForLemma_5_2_7d_re_addSelf_eq_sq_sum_of_orthogonal",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.re_add_self_eq_sum_sq_of_orthogonal\")",
       "method": "original_type_proof"
     },
     {
@@ -324,25 +324,25 @@
     {
       "source_name": "helperForLemma_5_2_7e_pointwise_normSq_smul",
       "certificate": "recovered_53",
-      "public_reference": "_root_.helperForLemma_5_2_7e_pointwise_normSq_smul",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.normSq_smul_apply\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7e_re_self_nonneg",
       "certificate": "recovered_54",
-      "public_reference": "_root_.helperForLemma_5_2_7e_re_self_nonneg",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.re_self_nonneg\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7e_re_inner_self_smul",
       "certificate": "recovered_55",
-      "public_reference": "_root_.helperForLemma_5_2_7e_re_inner_self_smul",
+      "public_reference": "_root_.periodicInnerProduct_re_smul_self",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_2_7e_sqrt_mul_sq_norm",
       "certificate": "recovered_56",
-      "public_reference": "_root_.helperForLemma_5_2_7e_sqrt_mul_sq_norm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Fourier.PeriodicL2.0.PeriodicL2.sqrt_norm_sq_mul\")",
       "method": "original_type_proof"
     },
     {
@@ -375,7 +375,13 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "1dfaffdd5284f05268d61c6282b8cf4f28f1c33a8099a28826d22cdbab83df2f",
-  "source_target_sha256": "896257a088b72883c5e0d161948aa77689a59ba3e80fe65cc13379e79f754844"
+  "certificate_sha256": "9bf7af0b75e73f0bb0b97d7e0a3c245d82806020774075f576887f30769cca19",
+  "source_target_sha256": "150e560ebaccd536d9a4b9270ed92b3829a0966b3da5dab4a4be97b83a4e8892"
 }

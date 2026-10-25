@@ -24,13 +24,13 @@
     {
       "source_name": "integerPart",
       "certificate": "recovered_3",
-      "public_reference": "_root_.integerPart",
+      "public_reference": "_root_.Int.floor",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "fractionalPart",
       "certificate": "recovered_4",
-      "public_reference": "_root_.fractionalPart",
+      "public_reference": "_root_.Int.fract",
       "method": "original_definition_rfl"
     },
     {
@@ -48,7 +48,7 @@
     {
       "source_name": "helperForExample_5_1_2_periodic_mul_int_right",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForExample_5_1_2_periodic_mul_int_right",
+      "public_reference": "_root_.Function.Periodic.int_mul",
       "method": "original_type_proof"
     },
     {
@@ -72,7 +72,7 @@
     {
       "source_name": "helperForCorollary_5_1_1_intShift_ofPeriodic",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForCorollary_5_1_1_intShift_ofPeriodic",
+      "public_reference": "_root_.Function.Periodic.int_mul",
       "method": "original_type_proof"
     },
     {
@@ -96,7 +96,7 @@
     {
       "source_name": "squareWave",
       "certificate": "recovered_15",
-      "public_reference": "_root_.squareWave",
+      "public_reference": "_root_.Complex.squareWave",
       "method": "original_definition_rfl"
     },
     {
@@ -108,13 +108,13 @@
     {
       "source_name": "helperForLemma_5_1_5a_boundedRange_of_continuous_periodic",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForLemma_5_1_5a_boundedRange_of_continuous_periodic",
+      "public_reference": "_root_.Function.Periodic.isBounded_of_continuous",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForLemma_5_1_5a_exists_uniform_norm_bound_of_boundedRange",
+      "public_reference": "_root_.Bornology.IsBounded.exists_norm_le",
       "method": "original_type_proof"
     },
     {
@@ -156,7 +156,7 @@
     {
       "source_name": "helperForLemma_5_1_5c_continuous_of_uniform_limit",
       "certificate": "recovered_25",
-      "public_reference": "_root_.helperForLemma_5_1_5c_continuous_of_uniform_limit",
+      "public_reference": "_root_.TendstoUniformly.continuous",
       "method": "original_type_proof"
     },
     {
@@ -174,7 +174,7 @@
     {
       "source_name": "helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForLemma_5_1_5c_isZPeriodic_of_uniform_limit",
+      "public_reference": "_root_.Function.periodic_of_tendsto",
       "method": "original_type_proof"
     },
     {
@@ -189,7 +189,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1bf29d6e909497c70fe256dbb6616331199f93b1df4bd666d677adc08c14594d",
-  "source_target_sha256": "59d0948250049dd9c150cc6354c359889313ffc0258c43c060acd7c04ac56f79"
+  "certificate_sha256": "261629ca3918ca2e43d8422c283fea4964abd4006d8a9c8d0ea73fd1c99002a1",
+  "source_target_sha256": "39e87994814af5e30c6ce0bc52a641571052098aa5b7c7279f17b2a63a372580"
 }

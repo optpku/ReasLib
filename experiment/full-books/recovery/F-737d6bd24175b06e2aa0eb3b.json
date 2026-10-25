@@ -6,43 +6,43 @@
     {
       "source_name": "normalized_row_residual",
       "certificate": "recovered_0",
-      "public_reference": "_root_.normalized_row_residual",
+      "public_reference": "_root_.GreedyLinearFeasibility.normalizedRowResidual",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "normalized_row_residual_eq",
       "certificate": "recovered_1",
-      "public_reference": "_root_.normalized_row_residual_eq",
+      "public_reference": "_root_.GreedyLinearFeasibility.normalizedRowResidual_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "greedy_linear_feasibility_projection_method",
       "certificate": "recovered_2",
-      "public_reference": "_root_.greedy_linear_feasibility_projection_method",
+      "public_reference": "_root_.GreedyLinearFeasibility.iterate",
       "method": "original_definition_equality"
     },
     {
       "source_name": "greedy_linear_feasibility_projection_method_is_admissible",
       "certificate": "recovered_3",
-      "public_reference": "_root_.greedy_linear_feasibility_projection_method_is_admissible",
+      "public_reference": "_root_.GreedyLinearFeasibility.IsAdmissible",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "greedy_linear_feasibility_projection_method_zero",
       "certificate": "recovered_4",
-      "public_reference": "_root_.greedy_linear_feasibility_projection_method_zero",
+      "public_reference": "_root_.GreedyLinearFeasibility.iterate_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "greedy_linear_feasibility_projection_method_succ",
       "certificate": "recovered_5",
-      "public_reference": "_root_.greedy_linear_feasibility_projection_method_succ",
+      "public_reference": "_root_.GreedyLinearFeasibility.iterate_succ",
       "method": "original_type_proof"
     },
     {
       "source_name": "greedy_linear_feasibility_projection_method_selected_row_maximizes",
       "certificate": "recovered_6",
-      "public_reference": "_root_.greedy_linear_feasibility_projection_method_selected_row_maximizes",
+      "public_reference": "_root_.GreedyLinearFeasibility.selected_row_maximizes",
       "method": "original_type_proof"
     }
   ],
@@ -51,7 +51,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "8a8340a7e57186c21d4259d20344271dbb95e4679b7eb7c6b0db75ac62a7c3a9",
-  "source_target_sha256": "8290cb960757e9d0898a440375e53e189277ef1772d8ac9e6787cb279f8b4817"
+  "certificate_sha256": "6f5ec16eeecec7a721366ec9377c960aa9b3c4878febca0fb76e0093eb006986",
+  "source_target_sha256": "9d7b38374f34f1ede544a5de90e9d77e79b23a371219692a793be4926a087a7a"
 }

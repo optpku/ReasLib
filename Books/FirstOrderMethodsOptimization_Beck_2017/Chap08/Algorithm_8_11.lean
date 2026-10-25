@@ -64,7 +64,7 @@ def finite_sum_projected_subgradient_method_is_admissible {m : ℕ}
   ∀ k,
     (∀ i : Fin m,
       g k (finite_sum_projected_subgradient_method C hC_nonempty hC_closed hC_convex Θ g x0 k) i ∈
-        euclideanSubdifferentialAt (f i)
+        innerProductSubdifferentialAt (f i)
           (finite_sum_projected_subgradient_method C hC_nonempty hC_closed hC_convex Θ g x0 k :
             E)) ∧
     finite_sum_selected_subgradient g k
@@ -113,7 +113,7 @@ theorem finite_sum_projected_subgradient_method_component_mem
       finite_sum_projected_subgradient_method_is_admissible
         f C hC_nonempty hC_closed hC_convex Θ g x0)
     (k : ℕ) (i : Fin m) :
-    g k (x[k]) i ∈ euclideanSubdifferentialAt (f i) (x[k] : E) := by
+    g k (x[k]) i ∈ innerProductSubdifferentialAt (f i) (x[k] : E) := by
   -- The admissibility predicate stores componentwise subgradient membership in its first clause.
   exact (h k).1 i
 

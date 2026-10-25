@@ -1,0 +1,1254 @@
+{
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/ImageSubgradientClosed.lean",
+  "source_sha256": "7c88969c0bd6cbff1b60039df349922ab9cc5538c45d549cac3123258780edb4",
+  "lean_version": "Lean (version 4.13.0, arm64-apple-darwin23.6.0, commit 6d22e0e5cc5a, Release)",
+  "export_strategy": "import_original_module",
+  "mathematical_dependency_pins": [
+    {
+      "name": "batteries",
+      "rev": "31a10a332858d6981dbcf55d54ee51680dd75f18"
+    },
+    {
+      "name": "Qq",
+      "rev": "1357f4f49450abb9dfd4783e38219f4ce84f9785"
+    },
+    {
+      "name": "aesop",
+      "rev": "5f934891e11d70a1b86e302fdf9cecfc21e8de46"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "23268f52d3505955de3c26a42032702c25cfcbf8"
+    },
+    {
+      "name": "Cli",
+      "rev": "2cf1030dc2ae6b3632c84a09350b675ef3e347d0"
+    },
+    {
+      "name": "importGraph",
+      "rev": "984d7ee170b75d6b03c0903e0b750ee2c6d1e3fb"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "7bedaed1ef024add1e171cc17706b012a9a37802"
+    },
+    {
+      "name": "plausible",
+      "rev": "d212dd74414e997653cd3484921f4159c955ccca"
+    },
+    {
+      "name": "mathlib",
+      "rev": "d7317655e2826dc1f1de9a0c138db2775c4bb841"
+    }
+  ],
+  "resolved_source_names": {
+    "OPTLIB-0405": "Real_liminf.real_liminf",
+    "OPTLIB-0406": "Real_liminf.sub_self",
+    "OPTLIB-0407": "Real_liminf.f_sub",
+    "OPTLIB-0408": "Real_liminf.f_BddBelow",
+    "OPTLIB-0409": "Real_liminf.infle_of_le",
+    "OPTLIB-0410": "Real_liminf.BddAbove_inf_BddAbove",
+    "OPTLIB-0411": "Real_liminf.bounded_liminf",
+    "OPTLIB-0412": "Real_liminf.real_liminf.α",
+    "OPTLIB-0413": "Real_liminf.A_sub",
+    "OPTLIB-0414": "Real_liminf.A_BddBelow",
+    "OPTLIB-0415": "Real_liminf.A_nonempty",
+    "OPTLIB-0416": "Real_liminf.A_setisMono",
+    "OPTLIB-0417": "Real_liminf.α_isMono",
+    "OPTLIB-0418": "Real_liminf.A_converge",
+    "OPTLIB-0419": "Real_liminf.lim_inf",
+    "OPTLIB-0420": "Real_liminf.lim_inf_def",
+    "OPTLIB-0421": "Real_liminf.liminf_sup",
+    "OPTLIB-0422": "Real_liminf.liminf_ge",
+    "OPTLIB-0423": "Real_liminf.succ_ge_zero",
+    "OPTLIB-0424": "Real_liminf.α_Ioc",
+    "OPTLIB-0425": "Real_liminf.x_Ioo",
+    "OPTLIB-0426": "Real_liminf.nat_converge_zero",
+    "OPTLIB-0427": "Real_liminf.α_left_converge",
+    "OPTLIB-0428": "Real_liminf.α_right_converge",
+    "OPTLIB-0429": "Real_liminf.α_subseq_converge",
+    "OPTLIB-0430": "Real_liminf.Aφ_n",
+    "OPTLIB-0431": "Real_liminf.Aφ",
+    "OPTLIB-0432": "Real_liminf.Aφ_sub",
+    "OPTLIB-0433": "Real_liminf.Aφ_mono",
+    "OPTLIB-0434": "Real_liminf.seq_tendsto_of_liminf",
+    "OPTLIB-0435": "Real_liminf.α_inequ''",
+    "OPTLIB-0436": "Real_liminf.α_inequ'",
+    "OPTLIB-0437": "Real_liminf.α_inequ",
+    "OPTLIB-0438": "Real_liminf.ge_of_liminf",
+    "OPTLIB-0439": "Real_liminf.add_BddBelow",
+    "OPTLIB-0440": "Real_liminf.add_BddAbove'",
+    "OPTLIB-0441": "Real_liminf.add_real_liminf",
+    "OPTLIB-0442": "Real_liminf.add_eq_add",
+    "OPTLIB-0443": "Real_liminf.sinf_le_mem",
+    "OPTLIB-0444": "Real_liminf.add_le_sinf",
+    "OPTLIB-0445": "Real_liminf.inf_ge_add",
+    "OPTLIB-0446": "Real_liminf.tendsto_add",
+    "OPTLIB-0447": "Real_liminf.add_liminf_ge_liminf_add",
+    "OPTLIB-0448": "Real_liminf.point_eventually",
+    "OPTLIB-0449": "Real_liminf.point_tendsto",
+    "OPTLIB-0450": "Real_liminf.f_IsBoundedUnder",
+    "OPTLIB-0451": "Real_liminf.comp_real_liminf",
+    "OPTLIB-0452": "Real_liminf.comp_point_tendsto_eq",
+    "OPTLIB-0453": "Real_liminf.comp_point_tendsto",
+    "OPTLIB-0454": "Real_liminf.le_liminf_of_lowerSemicontinuous",
+    "OPTLIB-0455": "Real_liminf.f_converge_BddBelow",
+    "OPTLIB-0456": "Real_liminf.f_converge_BddAbove",
+    "OPTLIB-0457": "Real_liminf.tendsto_real_liminf",
+    "OPTLIB-0458": "Real_liminf.liminf_eq",
+    "OPTLIB-0459": "Real_liminf.fx",
+    "OPTLIB-0460": "Real_liminf.tendsto_cosnt_real_liminf",
+    "OPTLIB-0461": "Real_liminf.const_real_liminf",
+    "OPTLIB-0462": "Real_liminf.liminf_const_eq",
+    "OPTLIB-0463": "inequ₁",
+    "OPTLIB-0464": "inequ₃2'",
+    "OPTLIB-0465": "fx_BddAbove_tendsto",
+    "OPTLIB-0466": "fx_BddAbove'",
+    "OPTLIB-0467": "fx_BddAbove''",
+    "OPTLIB-0468": "fx_BddAbove",
+    "OPTLIB-0469": "fx",
+    "OPTLIB-0470": "gy",
+    "OPTLIB-0471": "hax'",
+    "OPTLIB-0472": "hax",
+    "OPTLIB-0473": "hag'",
+    "OPTLIB-0474": "hag",
+    "OPTLIB-0475": "inequ₂'",
+    "OPTLIB-0476": "inequ₂",
+    "OPTLIB-0477": "inequ₃1",
+    "OPTLIB-0478": "inequ₃2",
+    "OPTLIB-0479": "inequ₃3",
+    "OPTLIB-0480": "inequ₃3'",
+    "OPTLIB-0481": "inequ₃'''",
+    "OPTLIB-0482": "inequ₃",
+    "OPTLIB-0483": "inequ₄",
+    "OPTLIB-0484": "Image_subgradient_closed"
+  },
+  "data_declarations": [
+    {
+      "source_id": "OPTLIB-0405",
+      "declaration": "Real_liminf.real_liminf",
+      "body_display": "structure Real_liminf.real_liminf : Type\nnumber of parameters: 0\nconstructor:\nReal_liminf.real_liminf.mk : (x : Nat → Real) →\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat x) →\n    @BddAbove.{0} Real Real.instLE\n        (@Set.range.{0, 1} Real Nat fun k =>\n          @InfSet.sInf.{0} Real Real.instInfSet\n            (@setOf.{0} Real fun x_1 => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (x n) x_1))) →\n      Real_liminf.real_liminf\nfields:\nx : Nat → Real\nhx : @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat self.x)\nhxα : @BddAbove.{0} Real Real.instLE\n  (@Set.range.{0, 1} Real Nat fun k =>\n    @InfSet.sInf.{0} Real Real.instInfSet\n      (@setOf.{0} Real fun x => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (self.x n) x)))"
+    },
+    {
+      "source_id": "OPTLIB-0411",
+      "declaration": "Real_liminf.bounded_liminf",
+      "body_display": "def Real_liminf.bounded_liminf : {f : Nat → Real} →\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) → Real_liminf.real_liminf :=\nfun {f} hf₁ hf₂ => Real_liminf.real_liminf.mk f hf₁ (@Real_liminf.BddAbove_inf_BddAbove f hf₁ hf₂)"
+    },
+    {
+      "source_id": "OPTLIB-0412",
+      "declaration": "Real_liminf.real_liminf.α",
+      "body_display": "def Real_liminf.real_liminf.α : {self : Real_liminf.real_liminf} → Nat → Real :=\nfun {self} k =>\n  @InfSet.sInf.{0} Real Real.instInfSet\n    (@setOf.{0} Real fun x => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (self.x n) x))"
+    },
+    {
+      "source_id": "OPTLIB-0419",
+      "declaration": "Real_liminf.lim_inf",
+      "body_display": "def Real_liminf.lim_inf : Real_liminf.real_liminf → Real :=\nfun A =>\n  @Exists.choose.{1} Real\n    (fun a =>\n      And (@Eq.{1} Real a (⨆ i, @Real_liminf.real_liminf.α A i))\n        (@Filter.Tendsto.{0, 0} Nat Real (@Real_liminf.real_liminf.α A)\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{0} Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            a)))\n    (@Real_liminf.A_converge A)"
+    },
+    {
+      "source_id": "OPTLIB-0431",
+      "declaration": "Real_liminf.Aφ",
+      "body_display": "def Real_liminf.Aφ : {A : Real_liminf.real_liminf} → {x : Real} → @Eq.{1} Real (Real_liminf.lim_inf A) x → Nat → Nat :=\nfun {A} {x} H x_1 =>\n  @Nat.brecOn.{1} (fun x => Nat) x_1 fun x_2 f =>\n    Real_liminf.Aφ.match_1.{1} (fun x => @Nat.below.{1} (fun x => Nat) x → Nat) x_2 (fun a x => 0)\n      (fun n x_3 =>\n        @Exists.choose.{1} Nat\n          (fun m =>\n            And (@GE.ge.{0} Nat instLENat m (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) 1 x_3.1))\n              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n                (@Set.Ioo.{0} Real Real.instPreorder\n                  (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑n.succ))\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x\n                    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                      (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑n.succ)))\n                (A.x m)))\n          (@Real_liminf.Aφ.proof_1 A x H n x_3))\n      f"
+    },
+    {
+      "source_id": "OPTLIB-0441",
+      "declaration": "Real_liminf.add_real_liminf",
+      "body_display": "def Real_liminf.add_real_liminf : (A B : Real_liminf.real_liminf) →\n  @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x) → Real_liminf.real_liminf :=\nfun A B hAa hBa =>\n  @Real_liminf.bounded_liminf\n    (@HAdd.hAdd.{0, 0, 0} (Nat → Real) (Nat → Real) (Nat → Real)\n      (@instHAdd.{0} (Nat → Real) (@Pi.instAdd.{0, 0} Nat (fun a => Real) fun i => Real.instAdd)) A.x B.x)\n    (@Real_liminf.add_BddBelow A B) (@Real_liminf.add_BddAbove' A B hAa hBa)"
+    },
+    {
+      "source_id": "OPTLIB-0451",
+      "declaration": "Real_liminf.comp_real_liminf",
+      "body_display": "def Real_liminf.comp_real_liminf.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    (f : E → Real) →\n      @LowerSemicontinuous.{u_1, 0} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          Real Real.instPreorder f →\n        (x' : E) →\n          (x : Nat → E) →\n            @Filter.Tendsto.{0, u_1} Nat E x\n                (@Filter.atTop.{0} Nat\n                  (@PartialOrder.toPreorder.{0} Nat\n                    (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                (@nhds.{u_1} E\n                  (@UniformSpace.toTopologicalSpace.{u_1} E\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                  x') →\n              @BddAbove.{0} Real Real.instLE\n                  (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)) →\n                Real_liminf.real_liminf :=\nfun {E} [inst : NormedAddCommGroup.{u_1} E] f lscf x' x x_converge hfa =>\n  @Real_liminf.bounded_liminf (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)\n    (@Real_liminf.comp_real_liminf.proof_1.{u_1} E inst f lscf x' x x_converge) hfa"
+    },
+    {
+      "source_id": "OPTLIB-0457",
+      "declaration": "Real_liminf.tendsto_real_liminf",
+      "body_display": "def Real_liminf.tendsto_real_liminf : (x' : Real) →\n  (f : Nat → Real) →\n    @Filter.Tendsto.{0, 0} Nat Real f\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{0} Real\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          x') →\n      Real_liminf.real_liminf :=\nfun x' f x_converge =>\n  Real_liminf.real_liminf.mk f (Real_liminf.f_converge_BddBelow x' f x_converge)\n    (Real_liminf.tendsto_real_liminf.proof_1 x' f x_converge)"
+    },
+    {
+      "source_id": "OPTLIB-0459",
+      "declaration": "Real_liminf.fx",
+      "body_display": "def Real_liminf.fx : Real → Nat → Real :=\nfun x x_1 => x"
+    },
+    {
+      "source_id": "OPTLIB-0461",
+      "declaration": "Real_liminf.const_real_liminf",
+      "body_display": "def Real_liminf.const_real_liminf : Real → Real_liminf.real_liminf :=\nfun x => Real_liminf.tendsto_real_liminf x (Real_liminf.fx x) (Real_liminf.tendsto_cosnt_real_liminf x)"
+    },
+    {
+      "source_id": "OPTLIB-0469",
+      "declaration": "fx",
+      "body_display": "def fx.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    [inst_1 :\n        @InnerProductSpace.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)] →\n      {f : E → Real} →\n        {x' g' : E} →\n          {x g : Nat → E} →\n            @LowerSemicontinuous.{u_1, 0} E\n                (@UniformSpace.toTopologicalSpace.{u_1} E\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                Real Real.instPreorder f →\n              E →\n                (∀ (n : Nat),\n                    @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n                      (@SubderivAt.{u_1} E inst inst_1 f (x n)) (g n)) →\n                  @Filter.Tendsto.{0, u_1} Nat E x\n                      (@Filter.atTop.{0} Nat\n                        (@PartialOrder.toPreorder.{0} Nat\n                          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                      (@nhds.{u_1} E\n                        (@UniformSpace.toTopologicalSpace.{u_1} E\n                          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                        x') →\n                    @Filter.Tendsto.{0, u_1} Nat E g\n                        (@Filter.atTop.{0} Nat\n                          (@PartialOrder.toPreorder.{0} Nat\n                            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                        (@nhds.{u_1} E\n                          (@UniformSpace.toTopologicalSpace.{u_1} E\n                            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                          g') →\n                      Real_liminf.real_liminf :=\nfun {E} [inst : NormedAddCommGroup.{u_1} E]\n    [inst_1 :\n      @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n    {f} {x' g'} {x g} lscf y nonempty x_converge g_converge =>\n  @Real_liminf.comp_real_liminf.{u_1} E inst f lscf x' x x_converge\n    (@fx_BddAbove.{u_1} E inst inst_1 f x' g' x g y nonempty x_converge g_converge)"
+    },
+    {
+      "source_id": "OPTLIB-0470",
+      "declaration": "gy",
+      "body_display": "def gy.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    [inst_1 :\n        @InnerProductSpace.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)] →\n      {x' g' : E} →\n        {x g : Nat → E} →\n          E →\n            @Filter.Tendsto.{0, u_1} Nat E x\n                (@Filter.atTop.{0} Nat\n                  (@PartialOrder.toPreorder.{0} Nat\n                    (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                (@nhds.{u_1} E\n                  (@UniformSpace.toTopologicalSpace.{u_1} E\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                  x') →\n              @Filter.Tendsto.{0, u_1} Nat E g\n                  (@Filter.atTop.{0} Nat\n                    (@PartialOrder.toPreorder.{0} Nat\n                      (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                  (@nhds.{u_1} E\n                    (@UniformSpace.toTopologicalSpace.{u_1} E\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                    g') →\n                Real_liminf.real_liminf :=\nfun {E} [inst : NormedAddCommGroup.{u_1} E]\n    [inst_1 :\n      @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n    {x' g'} {x g} y x_converge g_converge =>\n  Real_liminf.tendsto_real_liminf\n    (@Inner.inner.{0, u_1} Real E\n      (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      g'\n      (@HSub.hSub.{u_1, u_1, u_1} E E E\n        (@instHSub.{u_1} E\n          (@SubNegMonoid.toSub.{u_1} E\n            (@AddGroup.toSubNegMonoid.{u_1} E\n              (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n        y x'))\n    (fun n =>\n      @Inner.inner.{0, u_1} Real E\n        (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n        (g n)\n        (@HSub.hSub.{u_1, u_1, u_1} E E E\n          (@instHSub.{u_1} E\n            (@SubNegMonoid.toSub.{u_1} E\n              (@AddGroup.toSubNegMonoid.{u_1} E\n                (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n          y (x n)))\n    (@inequ₃2'.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)"
+    }
+  ],
+  "name_map_sha256": "b3a9f2c56854ed98687f0c0a6bb60df621cc137eab6e704d5d3d13195173e415",
+  "compiled_original_closure": [
+    "Optlib/Convex/BanachSubgradient.lean",
+    "Optlib/Differential/Calculation.lean",
+    "Optlib/Differential/Lemmas.lean",
+    "Optlib/Convex/ConvexFunction.lean",
+    "Optlib/Convex/Subgradient.lean",
+    "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean",
+    "Optlib/Function/Lsmooth.lean",
+    "Optlib/Convex/StronglyConvex.lean",
+    "Optlib/Function/MinimaClosedFunction.lean",
+    "Optlib/Function/Proximal.lean",
+    "Optlib/Convex/ImageSubgradientClosed.lean"
+  ],
+  "checks": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/BanachSubgradient.olean",
+        "Optlib/Convex/BanachSubgradient.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.201,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/BanachSubgradient-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Differential/Calculation.olean",
+        "Optlib/Differential/Calculation.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.763,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/Calculation-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Differential/Lemmas.olean",
+        "Optlib/Differential/Lemmas.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.444,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/Lemmas-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/ConvexFunction.olean",
+        "Optlib/Convex/ConvexFunction.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.899,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/ConvexFunction-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/Subgradient.olean",
+        "Optlib/Convex/Subgradient.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.396,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/Subgradient-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.olean",
+        "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.226,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/OptimalityConditionOfUnconstrainedProblem-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Function/Lsmooth.olean",
+        "Optlib/Function/Lsmooth.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.752,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/Lsmooth-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/StronglyConvex.olean",
+        "Optlib/Convex/StronglyConvex.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.201,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/StronglyConvex-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Function/MinimaClosedFunction.olean",
+        "Optlib/Function/MinimaClosedFunction.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 1.401,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/MinimaClosedFunction-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Function/Proximal.olean",
+        "Optlib/Function/Proximal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 8.374,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/Proximal-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/ImageSubgradientClosed.olean",
+        "Optlib/Convex/ImageSubgradientClosed.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.615,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/ImageSubgradientClosed-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ExportOriginal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 10.387,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ImageSubgradientClosed/export.log",
+      "log_sha256": "59d8a21a15b5300cb71c6d939923c7a16ab2307dd92b4dff21af5b996370bb27"
+    }
+  ],
+  "contracts": [
+    {
+      "source_id": "OPTLIB-0405",
+      "name": "Real_liminf.real_liminf",
+      "kind": "structure",
+      "elaborated_type_display": "Real_liminf.real_liminf : Type",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0406",
+      "name": "Real_liminf.sub_self",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.sub_self : ∀ (f : Nat → Real) (k n : Nat),\n  @GE.ge.{0} Nat instLENat n k →\n    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n      (@setOf.{0} Real fun x => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (f n) x)) (f n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0407",
+      "name": "Real_liminf.f_sub",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.f_sub : ∀ {f : Nat → Real} (k : Nat),\n  @HasSubset.Subset.{0} (Set.{0} Real) (@Set.instHasSubset.{0} Real)\n    (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (f n) y))\n    (@Set.range.{0, 1} Real Nat f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0408",
+      "name": "Real_liminf.f_BddBelow",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.f_BddBelow : ∀ {f : Nat → Real},\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n    ∀ (k : Nat),\n      @BddBelow.{0} Real Real.instLE\n        (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (f n) y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0409",
+      "name": "Real_liminf.infle_of_le",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.infle_of_le : ∀ {f : Nat → Real} {y : Real},\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n    (∀ (a : Real),\n        @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real) (@Set.range.{0, 1} Real Nat f) a →\n          @LE.le.{0} Real Real.instLE a y) →\n      ∀ (k : Nat),\n        @LE.le.{0} Real Real.instLE\n          (@InfSet.sInf.{0} Real Real.instInfSet\n            (@setOf.{0} Real fun x => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (f n) x)))\n          y",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0410",
+      "name": "Real_liminf.BddAbove_inf_BddAbove",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.BddAbove_inf_BddAbove : ∀ {f : Nat → Real},\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n      @BddAbove.{0} Real Real.instLE\n        (@Set.range.{0, 1} Real Nat fun k =>\n          @InfSet.sInf.{0} Real Real.instInfSet\n            (@setOf.{0} Real fun x => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (f n) x)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0411",
+      "name": "Real_liminf.bounded_liminf",
+      "kind": "def",
+      "elaborated_type_display": "@Real_liminf.bounded_liminf : {f : Nat → Real} →\n  @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f) → Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0412",
+      "name": "Real_liminf.real_liminf.α",
+      "kind": "def",
+      "elaborated_type_display": "@Real_liminf.real_liminf.α : {self : Real_liminf.real_liminf} → Nat → Real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0413",
+      "name": "Real_liminf.A_sub",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.A_sub : ∀ {A : Real_liminf.real_liminf} (k : Nat),\n  @HasSubset.Subset.{0} (Set.{0} Real) (@Set.instHasSubset.{0} Real)\n    (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (A.x n) y))\n    (@Set.range.{0, 1} Real Nat A.x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0414",
+      "name": "Real_liminf.A_BddBelow",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.A_BddBelow : ∀ {A : Real_liminf.real_liminf} (k : Nat),\n  @BddBelow.{0} Real Real.instLE\n    (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (A.x n) y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0415",
+      "name": "Real_liminf.A_nonempty",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.A_nonempty : ∀ {A : Real_liminf.real_liminf} (k : Nat),\n  @Set.Nonempty.{0} Real (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n k) (@Eq.{1} Real (A.x n) y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0416",
+      "name": "Real_liminf.A_setisMono",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.A_setisMono : ∀ {A : Real_liminf.real_liminf} {b₁ b₂ : Nat},\n  @LE.le.{0} Nat instLENat b₁ b₂ →\n    @HasSubset.Subset.{0} (Set.{0} Real) (@Set.instHasSubset.{0} Real)\n      (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n b₂) (@Eq.{1} Real (A.x n) y))\n      (@setOf.{0} Real fun y => ∃ n, And (@GE.ge.{0} Nat instLENat n b₁) (@Eq.{1} Real (A.x n) y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0417",
+      "name": "Real_liminf.α_isMono",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_isMono : ∀ {A : Real_liminf.real_liminf},\n  @Monotone.{0, 0} Nat Real\n    (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n    Real.instPreorder (@Real_liminf.real_liminf.α A)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0418",
+      "name": "Real_liminf.A_converge",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.A_converge : ∀ {A : Real_liminf.real_liminf},\n  ∃ y,\n    And (@Eq.{1} Real y (⨆ i, @Real_liminf.real_liminf.α A i))\n      (@Filter.Tendsto.{0, 0} Nat Real (@Real_liminf.real_liminf.α A)\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{0} Real\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0419",
+      "name": "Real_liminf.lim_inf",
+      "kind": "def",
+      "elaborated_type_display": "Real_liminf.lim_inf : Real_liminf.real_liminf → Real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0420",
+      "name": "Real_liminf.lim_inf_def",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.lim_inf_def : ∀ (A : Real_liminf.real_liminf),\n  @Filter.Tendsto.{0, 0} Nat Real (@Real_liminf.real_liminf.α A)\n    (@Filter.atTop.{0} Nat\n      (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n    (@nhds.{0} Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      (Real_liminf.lim_inf A))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0421",
+      "name": "Real_liminf.liminf_sup",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.liminf_sup : ∀ (A : Real_liminf.real_liminf),\n  @Eq.{1} Real (Real_liminf.lim_inf A) (@iSup.{0, 1} Real Nat Real.instSupSet (@Real_liminf.real_liminf.α A))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0422",
+      "name": "Real_liminf.liminf_ge",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.liminf_ge : ∀ (A : Real_liminf.real_liminf) (n : Nat),\n  @GE.ge.{0} Real Real.instLE (Real_liminf.lim_inf A) (@Real_liminf.real_liminf.α A n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0423",
+      "name": "Real_liminf.succ_ge_zero",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.succ_ge_zero : ∀ (k : Nat),\n  @GT.gt.{0} Real Real.instLT\n    (@HDiv.hDiv.{0, 0, 0} Real Real Real\n      (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ)\n    0",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0424",
+      "name": "Real_liminf.α_Ioc",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_Ioc : ∀ {A : Real_liminf.real_liminf} {x : Real},\n  @Eq.{1} Real (Real_liminf.lim_inf A) x →\n    ∀ (k : Nat),\n      ∃ N,\n        ∀ (n : Nat),\n          @GE.ge.{0} Nat instLENat n N →\n            @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n              (@Set.Ioc.{0} Real Real.instPreorder\n                (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n                  (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                    (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ))\n                x)\n              (@Real_liminf.real_liminf.α A n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0425",
+      "name": "Real_liminf.x_Ioo",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.x_Ioo : ∀ {A : Real_liminf.real_liminf} {x ε : Real} {k : Nat},\n  @GT.gt.{0} Real Real.instLT ε 0 →\n    @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n        (@Set.Ioc.{0} Real Real.instPreorder (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x ε)\n          x)\n        (@Real_liminf.real_liminf.α A k) →\n      ∃ n,\n        And (@GE.ge.{0} Nat instLENat n k)\n          (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n            (@Set.Ioo.{0} Real Real.instPreorder\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x ε)\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x ε))\n            (A.x n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0426",
+      "name": "Real_liminf.nat_converge_zero",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.nat_converge_zero : @Filter.Tendsto.{0, 0} Nat Real\n  (fun k =>\n    @HDiv.hDiv.{0, 0, 0} Real Real Real\n      (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ)\n  (@Filter.atTop.{0} Nat\n    (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n  (@nhds.{0} Real\n    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) 0)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0427",
+      "name": "Real_liminf.α_left_converge",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_left_converge : ∀ {x : Real},\n  @Filter.Tendsto.{0, 0} Nat Real\n    (fun k =>\n      @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n          (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ))\n    (@Filter.atTop.{0} Nat\n      (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n    (@nhds.{0} Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0428",
+      "name": "Real_liminf.α_right_converge",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_right_converge : ∀ {x : Real},\n  @Filter.Tendsto.{0, 0} Nat Real\n    (fun k =>\n      @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n          (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ))\n    (@Filter.atTop.{0} Nat\n      (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n    (@nhds.{0} Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0429",
+      "name": "Real_liminf.α_subseq_converge",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_subseq_converge : ∀ {x : Real} {φ : Nat → Real},\n  (∀ (k : Nat),\n      @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n        (@Set.Ioo.{0} Real Real.instPreorder\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n            (@HDiv.hDiv.{0, 0, 0} Real Real Real\n              (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ))\n          (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x\n            (@HDiv.hDiv.{0, 0, 0} Real Real Real\n              (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ)))\n        (φ k.succ)) →\n    @Filter.Tendsto.{0, 0} Nat Real φ\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{0} Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0430",
+      "name": "Real_liminf.Aφ_n",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.Aφ_n : ∀ {A : Real_liminf.real_liminf} {x : Real},\n  @Eq.{1} Real (Real_liminf.lim_inf A) x →\n    ∀ (n Aφn : Nat),\n      ∃ m,\n        And (@GE.ge.{0} Nat instLENat m (@HAdd.hAdd.{0, 0, 0} Nat Nat Nat (@instHAdd.{0} Nat instAddNat) 1 Aφn))\n          (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n            (@Set.Ioo.{0} Real Real.instPreorder\n              (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑n.succ))\n              (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x\n                (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                  (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑n.succ)))\n            (A.x m))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0431",
+      "name": "Real_liminf.Aφ",
+      "kind": "def",
+      "elaborated_type_display": "@Real_liminf.Aφ : {A : Real_liminf.real_liminf} → {x : Real} → @Eq.{1} Real (Real_liminf.lim_inf A) x → Nat → Nat",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0432",
+      "name": "Real_liminf.Aφ_sub",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.Aφ_sub : ∀ {A : Real_liminf.real_liminf} {x : Real} (H : @Eq.{1} Real (Real_liminf.lim_inf A) x) (k : Nat),\n  @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real)\n    (@Set.Ioo.{0} Real Real.instPreorder\n      (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) x\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n          (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ))\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) x\n        (@HDiv.hDiv.{0, 0, 0} Real Real Real\n          (@instHDiv.{0} Real (@LinearOrderedField.toDiv.{0} Real Real.instLinearOrderedField)) 1 ↑k.succ)))\n    (@Function.comp.{1, 1, 1} Nat Nat Real A.x (@Real_liminf.Aφ A x H) k.succ)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0433",
+      "name": "Real_liminf.Aφ_mono",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.Aφ_mono : ∀ {A : Real_liminf.real_liminf} {x : Real} (H : @Eq.{1} Real (Real_liminf.lim_inf A) x),\n  @StrictMono.{0, 0} Nat Nat\n    (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n    (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n    (@Real_liminf.Aφ A x H)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0434",
+      "name": "Real_liminf.seq_tendsto_of_liminf",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.seq_tendsto_of_liminf : ∀ {A : Real_liminf.real_liminf} {x : Real},\n  @Eq.{1} Real (Real_liminf.lim_inf A) x →\n    ∃ φ,\n      And\n        (@StrictMono.{0, 0} Nat Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n          φ)\n        (@Filter.Tendsto.{0, 0} Nat Real (@Function.comp.{1, 1, 1} Nat Nat Real A.x φ)\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{0} Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0435",
+      "name": "Real_liminf.α_inequ''",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_inequ'' : ∀ {B : Real_liminf.real_liminf} (k n : Nat),\n  @GE.ge.{0} Nat instLENat n k → @GE.ge.{0} Real Real.instLE (B.x n) (@Real_liminf.real_liminf.α B k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0436",
+      "name": "Real_liminf.α_inequ'",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_inequ' : ∀ {A B : Real_liminf.real_liminf},\n  (∀ (n : Nat), @GE.ge.{0} Real Real.instLE (A.x n) (B.x n)) →\n    ∀ (k n : Nat), @GE.ge.{0} Nat instLENat n k → @GE.ge.{0} Real Real.instLE (A.x n) (@Real_liminf.real_liminf.α B k)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0437",
+      "name": "Real_liminf.α_inequ",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.α_inequ : ∀ {A B : Real_liminf.real_liminf},\n  (∀ (n : Nat), @GE.ge.{0} Real Real.instLE (A.x n) (B.x n)) →\n    ∀ (n : Nat), @GE.ge.{0} Real Real.instLE (@Real_liminf.real_liminf.α A n) (@Real_liminf.real_liminf.α B n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0438",
+      "name": "Real_liminf.ge_of_liminf",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.ge_of_liminf : ∀ (A B : Real_liminf.real_liminf),\n  (∀ (n : Nat), @GE.ge.{0} Real Real.instLE (A.x n) (B.x n)) →\n    @GE.ge.{0} Real Real.instLE (Real_liminf.lim_inf A) (Real_liminf.lim_inf B)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0439",
+      "name": "Real_liminf.add_BddBelow",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.add_BddBelow : ∀ {A B : Real_liminf.real_liminf},\n  @BddBelow.{0} Real Real.instLE\n    (@Set.range.{0, 1} Real Nat\n      (@HAdd.hAdd.{0, 0, 0} (Nat → Real) (Nat → Real) (Nat → Real)\n        (@instHAdd.{0} (Nat → Real) (@Pi.instAdd.{0, 0} Nat (fun a => Real) fun i => Real.instAdd)) A.x B.x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0440",
+      "name": "Real_liminf.add_BddAbove'",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.add_BddAbove' : ∀ {A B : Real_liminf.real_liminf},\n  @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x) →\n      @BddAbove.{0} Real Real.instLE\n        (@Set.range.{0, 1} Real Nat\n          (@HAdd.hAdd.{0, 0, 0} (Nat → Real) (Nat → Real) (Nat → Real)\n            (@instHAdd.{0} (Nat → Real) (@Pi.instAdd.{0, 0} Nat (fun a => Real) fun i => Real.instAdd)) A.x B.x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0441",
+      "name": "Real_liminf.add_real_liminf",
+      "kind": "def",
+      "elaborated_type_display": "Real_liminf.add_real_liminf : (A B : Real_liminf.real_liminf) →\n  @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x) →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x) → Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0442",
+      "name": "Real_liminf.add_eq_add",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.add_eq_add : ∀ {A B : Real_liminf.real_liminf}\n  (hAa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x))\n  (hBa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x)),\n  @Eq.{1} (Nat → Real) (Real_liminf.add_real_liminf A B hAa hBa).x\n    (@HAdd.hAdd.{0, 0, 0} (Nat → Real) (Nat → Real) (Nat → Real)\n      (@instHAdd.{0} (Nat → Real) (@Pi.instAdd.{0, 0} Nat (fun a => Real) fun i => Real.instAdd)) A.x B.x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0443",
+      "name": "Real_liminf.sinf_le_mem",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.sinf_le_mem : ∀ {A : Real_liminf.real_liminf} (k n : Nat),\n  @GE.ge.{0} Nat instLENat n k →\n    @LE.le.{0} Real Real.instLE\n      (@InfSet.sInf.{0} Real Real.instInfSet\n        (@setOf.{0} Real fun x => ∃ n, And (@LE.le.{0} Nat instLENat k n) (@Eq.{1} Real (A.x n) x)))\n      (A.x n)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0444",
+      "name": "Real_liminf.add_le_sinf",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.add_le_sinf : ∀ {A B : Real_liminf.real_liminf}\n  (hAa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x))\n  (hBa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x)) (k : Nat),\n  @LE.le.{0} Real Real.instLE\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (@InfSet.sInf.{0} Real Real.instInfSet\n        (@setOf.{0} Real fun x => ∃ n, And (@LE.le.{0} Nat instLENat k n) (@Eq.{1} Real (A.x n) x)))\n      (@InfSet.sInf.{0} Real Real.instInfSet\n        (@setOf.{0} Real fun x => ∃ n, And (@LE.le.{0} Nat instLENat k n) (@Eq.{1} Real (B.x n) x))))\n    (@InfSet.sInf.{0} Real Real.instInfSet\n      (@setOf.{0} Real fun x =>\n        ∃ n, And (@LE.le.{0} Nat instLENat k n) (@Eq.{1} Real ((Real_liminf.add_real_liminf A B hAa hBa).x n) x)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0445",
+      "name": "Real_liminf.inf_ge_add",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.inf_ge_add : ∀ {A B : Real_liminf.real_liminf}\n  (hAa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x))\n  (hBa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x)) (k : Nat),\n  @GE.ge.{0} Real Real.instLE (@Real_liminf.real_liminf.α (Real_liminf.add_real_liminf A B hAa hBa) k)\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (@Real_liminf.real_liminf.α A k)\n      (@Real_liminf.real_liminf.α B k))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0446",
+      "name": "Real_liminf.tendsto_add",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.tendsto_add : ∀ {A B : Real_liminf.real_liminf},\n  @Filter.Tendsto.{0, 0} Nat Real\n    (@HAdd.hAdd.{0, 0, 0} (Nat → Real) (Nat → Real) (Nat → Real)\n      (@instHAdd.{0} (Nat → Real) (@Pi.instAdd.{0, 0} Nat (fun k => Real) fun i => Real.instAdd))\n      (@Real_liminf.real_liminf.α A) (@Real_liminf.real_liminf.α B))\n    (@Filter.atTop.{0} Nat\n      (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n    (@nhds.{0} Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (Real_liminf.lim_inf A)\n        (Real_liminf.lim_inf B)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0447",
+      "name": "Real_liminf.add_liminf_ge_liminf_add",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.add_liminf_ge_liminf_add : ∀ {A B : Real_liminf.real_liminf}\n  (hAa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat A.x))\n  (hBa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat B.x)),\n  @GE.ge.{0} Real Real.instLE (Real_liminf.lim_inf (Real_liminf.add_real_liminf A B hAa hBa))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (Real_liminf.lim_inf A)\n      (Real_liminf.lim_inf B))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0448",
+      "name": "Real_liminf.point_eventually",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.point_eventually.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] (f : E → Real) (x' : E)\n  {b : Real} {φ : Nat → E},\n  (∀ᶠ (a : E) in\n      @nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x',\n      @GT.gt.{0} Real Real.instLT (f a) b) →\n    @Filter.Tendsto.{0, u_1} Nat E φ\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          x') →\n      ∀ᶠ (n : Nat) in\n        @Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)),\n        @GT.gt.{0} Real Real.instLT (f (φ n)) b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0449",
+      "name": "Real_liminf.point_tendsto",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.point_tendsto.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] (f : E → Real) (x' : E)\n  (x : Nat → E) {b : Real},\n  @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x') →\n    (∀ᶠ (a : E) in\n        @nhds.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          x',\n        @GT.gt.{0} Real Real.instLT (f a) b) →\n      ∀ᶠ (a : Nat) in\n        @Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)),\n        @GE.ge.{0} Real Real.instLE (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x a) b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0450",
+      "name": "Real_liminf.f_IsBoundedUnder",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.f_IsBoundedUnder.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] (f : E → Real),\n  @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f →\n    ∀ (x' : E) (x : Nat → E),\n      @Filter.Tendsto.{0, u_1} Nat E x\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{u_1} E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n            x') →\n        @Filter.IsBoundedUnder.{0, 0} Real Nat (fun x x_1 => @GE.ge.{0} Real Real.instLE x x_1)\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0451",
+      "name": "Real_liminf.comp_real_liminf",
+      "kind": "def",
+      "elaborated_type_display": "@Real_liminf.comp_real_liminf.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    (f : E → Real) →\n      @LowerSemicontinuous.{u_1, 0} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          Real Real.instPreorder f →\n        (x' : E) →\n          (x : Nat → E) →\n            @Filter.Tendsto.{0, u_1} Nat E x\n                (@Filter.atTop.{0} Nat\n                  (@PartialOrder.toPreorder.{0} Nat\n                    (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                (@nhds.{u_1} E\n                  (@UniformSpace.toTopologicalSpace.{u_1} E\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                  x') →\n              @BddAbove.{0} Real Real.instLE\n                  (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)) →\n                Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0452",
+      "name": "Real_liminf.comp_point_tendsto_eq",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.comp_point_tendsto_eq.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] (f : E → Real)\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x' : E) (x : Nat → E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (hfa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)))\n  (φ : Nat → Nat) (n : Nat),\n  @Eq.{1} Real\n    (@Function.comp.{1, 1, 1} Nat Nat Real (@Real_liminf.comp_real_liminf.{u_1} E inst f lscf x' x x_converge hfa).x φ\n      n)\n    (f (@Function.comp.{1, 1, u_1 + 1} Nat Nat E x φ n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0453",
+      "name": "Real_liminf.comp_point_tendsto",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.comp_point_tendsto.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E] (f : E → Real)\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x' : E) (x : Nat → E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (hfa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)))\n  {b : Real} {φ : Nat → Nat},\n  (∀ᶠ (a : E) in\n      @nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x',\n      @GT.gt.{0} Real Real.instLT (f a) b) →\n    @StrictMono.{0, 0} Nat Nat\n        (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n        (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring))\n        φ →\n      ∀ᶠ (a : Nat) in\n        @Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)),\n        @GT.gt.{0} Real Real.instLT\n          (@Function.comp.{1, 1, 1} Nat Nat Real\n            (@Real_liminf.comp_real_liminf.{u_1} E inst f lscf x' x x_converge hfa).x φ a)\n          b",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0454",
+      "name": "Real_liminf.le_liminf_of_lowerSemicontinuous",
+      "kind": "lemma",
+      "elaborated_type_display": "@Real_liminf.le_liminf_of_lowerSemicontinuous.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  (f : E → Real)\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x' : E) (x : Nat → E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (hfa : @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x))),\n  @GE.ge.{0} Real Real.instLE\n    (Real_liminf.lim_inf (@Real_liminf.comp_real_liminf.{u_1} E inst f lscf x' x x_converge hfa)) (f x')",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0455",
+      "name": "Real_liminf.f_converge_BddBelow",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.f_converge_BddBelow : ∀ (x' : Real) (f : Nat → Real),\n  @Filter.Tendsto.{0, 0} Nat Real f\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{0} Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        x') →\n    @BddBelow.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0456",
+      "name": "Real_liminf.f_converge_BddAbove",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.f_converge_BddAbove : ∀ (x' : Real) (f : Nat → Real),\n  @Filter.Tendsto.{0, 0} Nat Real f\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{0} Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        x') →\n    @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat f)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0457",
+      "name": "Real_liminf.tendsto_real_liminf",
+      "kind": "def",
+      "elaborated_type_display": "Real_liminf.tendsto_real_liminf : (x' : Real) →\n  (f : Nat → Real) →\n    @Filter.Tendsto.{0, 0} Nat Real f\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{0} Real\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          x') →\n      Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0458",
+      "name": "Real_liminf.liminf_eq",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.liminf_eq : ∀ (x' : Real) (f : Nat → Real)\n  (x_converge :\n    @Filter.Tendsto.{0, 0} Nat Real f\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{0} Real\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        x')),\n  @Eq.{1} Real (Real_liminf.lim_inf (Real_liminf.tendsto_real_liminf x' f x_converge)) x'",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0459",
+      "name": "Real_liminf.fx",
+      "kind": "def",
+      "elaborated_type_display": "Real_liminf.fx : Real → Nat → Real",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0460",
+      "name": "Real_liminf.tendsto_cosnt_real_liminf",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.tendsto_cosnt_real_liminf : ∀ (x : Real),\n  @Filter.Tendsto.{0, 0} Nat Real (Real_liminf.fx x)\n    (@Filter.atTop.{0} Nat\n      (@PartialOrder.toPreorder.{0} Nat (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n    (@nhds.{0} Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0461",
+      "name": "Real_liminf.const_real_liminf",
+      "kind": "def",
+      "elaborated_type_display": "Real_liminf.const_real_liminf : Real → Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0462",
+      "name": "Real_liminf.liminf_const_eq",
+      "kind": "lemma",
+      "elaborated_type_display": "Real_liminf.liminf_const_eq : ∀ (x : Real), @Eq.{1} Real (Real_liminf.lim_inf (Real_liminf.const_real_liminf x)) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0463",
+      "name": "inequ₁",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₁.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x g : Nat → E} (y : E),\n  (∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n)) →\n    ∀ (n : Nat),\n      @GE.ge.{0} Real Real.instLE (f y)\n        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f (x n))\n          (@Inner.inner.{0, u_1} Real E\n            (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n            (g n)\n            (@HSub.hSub.{u_1, u_1, u_1} E E E\n              (@instHSub.{u_1} E\n                (@SubNegMonoid.toSub.{u_1} E\n                  (@AddGroup.toSubNegMonoid.{u_1} E\n                    (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n              y (x n))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0464",
+      "name": "inequ₃2'",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃2'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {x' g' : E} {x g : Nat → E} (y : E),\n  @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x') →\n    @Filter.Tendsto.{0, u_1} Nat E g\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          g') →\n      @Filter.Tendsto.{0, 0} Nat Real\n        (fun n =>\n          @Inner.inner.{0, u_1} Real E\n            (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n            (g n)\n            (@HSub.hSub.{u_1, u_1, u_1} E E E\n              (@instHSub.{u_1} E\n                (@SubNegMonoid.toSub.{u_1} E\n                  (@AddGroup.toSubNegMonoid.{u_1} E\n                    (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n              y (x n)))\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{0} Real\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          (@Inner.inner.{0, u_1} Real E\n            (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n            g'\n            (@HSub.hSub.{u_1, u_1, u_1} E E E\n              (@instHSub.{u_1} E\n                (@SubNegMonoid.toSub.{u_1} E\n                  (@AddGroup.toSubNegMonoid.{u_1} E\n                    (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n              y x')))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0465",
+      "name": "fx_BddAbove_tendsto",
+      "kind": "lemma",
+      "elaborated_type_display": "@fx_BddAbove_tendsto.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E),\n  @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x') →\n    @Filter.Tendsto.{0, u_1} Nat E g\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          g') →\n      @Filter.Tendsto.{0, 0} Nat Real\n        (fun n =>\n          @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f y)\n            (@Inner.inner.{0, u_1} Real E\n              (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n              (g n)\n              (@HSub.hSub.{u_1, u_1, u_1} E E E\n                (@instHSub.{u_1} E\n                  (@SubNegMonoid.toSub.{u_1} E\n                    (@AddGroup.toSubNegMonoid.{u_1} E\n                      (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                y (x n))))\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{0} Real\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n          (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f y)\n            (@Inner.inner.{0, u_1} Real E\n              (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n              g'\n              (@HSub.hSub.{u_1, u_1, u_1} E E E\n                (@instHSub.{u_1} E\n                  (@SubNegMonoid.toSub.{u_1} E\n                    (@AddGroup.toSubNegMonoid.{u_1} E\n                      (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                y x'))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0466",
+      "name": "fx_BddAbove'",
+      "kind": "lemma",
+      "elaborated_type_display": "@fx_BddAbove'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E),\n  @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x') →\n    @Filter.Tendsto.{0, u_1} Nat E g\n        (@Filter.atTop.{0} Nat\n          (@PartialOrder.toPreorder.{0} Nat\n            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n        (@nhds.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n          g') →\n      @BddAbove.{0} Real Real.instLE\n        (@Set.range.{0, 1} Real Nat fun n =>\n          @HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f y)\n            (@Inner.inner.{0, u_1} Real E\n              (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n              (g n)\n              (@HSub.hSub.{u_1, u_1, u_1} E E E\n                (@instHSub.{u_1} E\n                  (@SubNegMonoid.toSub.{u_1} E\n                    (@AddGroup.toSubNegMonoid.{u_1} E\n                      (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                y (x n))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0467",
+      "name": "fx_BddAbove''",
+      "kind": "lemma",
+      "elaborated_type_display": "@fx_BddAbove''.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x g : Nat → E} (y : E),\n  (∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n)) →\n    ∀ (a : Nat),\n      @LE.le.{0} Real Real.instLE (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x a)\n        (@HSub.hSub.{0, 0, 0} Real Real Real (@instHSub.{0} Real Real.instSub) (f y)\n          (@Inner.inner.{0, u_1} Real E\n            (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n            (g a)\n            (@HSub.hSub.{u_1, u_1, u_1} E E E\n              (@instHSub.{u_1} E\n                (@SubNegMonoid.toSub.{u_1} E\n                  (@AddGroup.toSubNegMonoid.{u_1} E\n                    (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n              y (x a))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0468",
+      "name": "fx_BddAbove",
+      "kind": "lemma",
+      "elaborated_type_display": "@fx_BddAbove.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E},\n  E →\n    (∀ (n : Nat),\n        @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n          (@SubderivAt.{u_1} E inst inst_1 f (x n)) (g n)) →\n      @Filter.Tendsto.{0, u_1} Nat E x\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{u_1} E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n            x') →\n        @Filter.Tendsto.{0, u_1} Nat E g\n            (@Filter.atTop.{0} Nat\n              (@PartialOrder.toPreorder.{0} Nat\n                (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n            (@nhds.{u_1} E\n              (@UniformSpace.toTopologicalSpace.{u_1} E\n                (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n              g') →\n          @BddAbove.{0} Real Real.instLE (@Set.range.{0, 1} Real Nat (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0469",
+      "name": "fx",
+      "kind": "def",
+      "elaborated_type_display": "@fx.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    [inst_1 :\n        @InnerProductSpace.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)] →\n      {f : E → Real} →\n        {x' g' : E} →\n          {x g : Nat → E} →\n            @LowerSemicontinuous.{u_1, 0} E\n                (@UniformSpace.toTopologicalSpace.{u_1} E\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                      (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                Real Real.instPreorder f →\n              E →\n                (∀ (n : Nat),\n                    @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n                      (@SubderivAt.{u_1} E inst inst_1 f (x n)) (g n)) →\n                  @Filter.Tendsto.{0, u_1} Nat E x\n                      (@Filter.atTop.{0} Nat\n                        (@PartialOrder.toPreorder.{0} Nat\n                          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                      (@nhds.{u_1} E\n                        (@UniformSpace.toTopologicalSpace.{u_1} E\n                          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                        x') →\n                    @Filter.Tendsto.{0, u_1} Nat E g\n                        (@Filter.atTop.{0} Nat\n                          (@PartialOrder.toPreorder.{0} Nat\n                            (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                        (@nhds.{u_1} E\n                          (@UniformSpace.toTopologicalSpace.{u_1} E\n                            (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                              (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                                (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                          g') →\n                      Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0470",
+      "name": "gy",
+      "kind": "def",
+      "elaborated_type_display": "@gy.{u_1} : {E : Type u_1} →\n  [inst : NormedAddCommGroup.{u_1} E] →\n    [inst_1 :\n        @InnerProductSpace.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)] →\n      {x' g' : E} →\n        {x g : Nat → E} →\n          E →\n            @Filter.Tendsto.{0, u_1} Nat E x\n                (@Filter.atTop.{0} Nat\n                  (@PartialOrder.toPreorder.{0} Nat\n                    (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                (@nhds.{u_1} E\n                  (@UniformSpace.toTopologicalSpace.{u_1} E\n                    (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                      (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                  x') →\n              @Filter.Tendsto.{0, u_1} Nat E g\n                  (@Filter.atTop.{0} Nat\n                    (@PartialOrder.toPreorder.{0} Nat\n                      (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n                  (@nhds.{u_1} E\n                    (@UniformSpace.toTopologicalSpace.{u_1} E\n                      (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                        (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n                    g') →\n                Real_liminf.real_liminf",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0471",
+      "name": "hax'",
+      "kind": "lemma",
+      "elaborated_type_display": "@hax'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @Eq.{1} (Nat → Real) (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge).x\n    (@Function.comp.{1, u_1 + 1, 1} Nat E Real f x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0472",
+      "name": "hax",
+      "kind": "lemma",
+      "elaborated_type_display": "@hax.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @BddAbove.{0} Real Real.instLE\n    (@Set.range.{0, 1} Real Nat (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge).x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0473",
+      "name": "hag'",
+      "kind": "lemma",
+      "elaborated_type_display": "@hag'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {x' g' : E} {x g : Nat → E} (y : E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @Eq.{1} (Nat → Real) (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge).x fun n =>\n    @Inner.inner.{0, u_1} Real E\n      (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      (g n)\n      (@HSub.hSub.{u_1, u_1, u_1} E E E\n        (@instHSub.{u_1} E\n          (@SubNegMonoid.toSub.{u_1} E\n            (@AddGroup.toSubNegMonoid.{u_1} E\n              (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n        y (x n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0474",
+      "name": "hag",
+      "kind": "lemma",
+      "elaborated_type_display": "@hag.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {x' g' : E} {x g : Nat → E} (y : E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @BddAbove.{0} Real Real.instLE\n    (@Set.range.{0, 1} Real Nat (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge).x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0475",
+      "name": "inequ₂'",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₂'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE (Real_liminf.lim_inf (Real_liminf.const_real_liminf (f y)))\n    (Real_liminf.lim_inf\n      (Real_liminf.add_real_liminf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge)\n        (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)\n        (@hax.{u_1} E inst inst_1 f x' g' x g y nonempty lscf x_converge g_converge)\n        (@hag.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0476",
+      "name": "inequ₂",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₂.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE (f y)\n    (Real_liminf.lim_inf\n      (Real_liminf.add_real_liminf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge)\n        (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)\n        (@hax.{u_1} E inst inst_1 f x' g' x g y nonempty lscf x_converge g_converge)\n        (@hag.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0477",
+      "name": "inequ₃1",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃1.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE\n    (Real_liminf.lim_inf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge)) (f x')",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0478",
+      "name": "inequ₃2",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃2.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {x' g' : E} {x g : Nat → E} (y : E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @Eq.{1} Real (Real_liminf.lim_inf (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge))\n    (@Inner.inner.{0, u_1} Real E\n      (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      g'\n      (@HSub.hSub.{u_1, u_1, u_1} E E E\n        (@instHSub.{u_1} E\n          (@SubNegMonoid.toSub.{u_1} E\n            (@AddGroup.toSubNegMonoid.{u_1} E\n              (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n        y x'))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0479",
+      "name": "inequ₃3",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃3.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (Real_liminf.lim_inf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge))\n      (Real_liminf.lim_inf (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x')\n      (@Inner.inner.{0, u_1} Real E\n        (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n        g'\n        (@HSub.hSub.{u_1, u_1, u_1} E E E\n          (@instHSub.{u_1} E\n            (@SubNegMonoid.toSub.{u_1} E\n              (@AddGroup.toSubNegMonoid.{u_1} E\n                (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n          y x')))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0480",
+      "name": "inequ₃3'",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃3'.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {x' g' : E} {x g : Nat → E} (y : E)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE (Real_liminf.lim_inf (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge))\n    (@Inner.inner.{0, u_1} Real E\n      (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n        (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n      g'\n      (@HSub.hSub.{u_1, u_1, u_1} E E E\n        (@instHSub.{u_1} E\n          (@SubNegMonoid.toSub.{u_1} E\n            (@AddGroup.toSubNegMonoid.{u_1} E\n              (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n        y x'))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0481",
+      "name": "inequ₃'''",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃'''.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE\n    (Real_liminf.lim_inf\n      (Real_liminf.add_real_liminf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge)\n        (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)\n        (@hax.{u_1} E inst inst_1 f x' g' x g y nonempty lscf x_converge g_converge)\n        (@hag.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n      (Real_liminf.lim_inf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge))\n      (Real_liminf.lim_inf (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0482",
+      "name": "inequ₃",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₃.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E)\n  (nonempty :\n    ∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n))\n  (lscf :\n    @LowerSemicontinuous.{u_1, 0} E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E\n          (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n            (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n      Real Real.instPreorder f)\n  (x_converge :\n    @Filter.Tendsto.{0, u_1} Nat E x\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        x'))\n  (g_converge :\n    @Filter.Tendsto.{0, u_1} Nat E g\n      (@Filter.atTop.{0} Nat\n        (@PartialOrder.toPreorder.{0} Nat\n          (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n      (@nhds.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        g')),\n  @GE.ge.{0} Real Real.instLE\n    (Real_liminf.lim_inf\n      (Real_liminf.add_real_liminf (@fx.{u_1} E inst inst_1 f x' g' x g lscf y nonempty x_converge g_converge)\n        (@gy.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)\n        (@hax.{u_1} E inst inst_1 f x' g' x g y nonempty lscf x_converge g_converge)\n        (@hag.{u_1} E inst inst_1 x' g' x g y x_converge g_converge)))\n    (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x')\n      (@Inner.inner.{0, u_1} Real E\n        (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n          (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n        g'\n        (@HSub.hSub.{u_1, u_1, u_1} E E E\n          (@instHSub.{u_1} E\n            (@SubNegMonoid.toSub.{u_1} E\n              (@AddGroup.toSubNegMonoid.{u_1} E\n                (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n          y x')))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0483",
+      "name": "inequ₄",
+      "kind": "lemma",
+      "elaborated_type_display": "@inequ₄.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E} (y : E),\n  (∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n)) →\n    @LowerSemicontinuous.{u_1, 0} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        Real Real.instPreorder f →\n      @Filter.Tendsto.{0, u_1} Nat E x\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{u_1} E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n            x') →\n        @Filter.Tendsto.{0, u_1} Nat E g\n            (@Filter.atTop.{0} Nat\n              (@PartialOrder.toPreorder.{0} Nat\n                (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n            (@nhds.{u_1} E\n              (@UniformSpace.toTopologicalSpace.{u_1} E\n                (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n              g') →\n          @GE.ge.{0} Real Real.instLE (f y)\n            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x')\n              (@Inner.inner.{0, u_1} Real E\n                (@InnerProductSpace.toInner.{0, u_1} Real E Real.instRCLike\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst) inst_1)\n                g'\n                (@HSub.hSub.{u_1, u_1, u_1} E E E\n                  (@instHSub.{u_1} E\n                    (@SubNegMonoid.toSub.{u_1} E\n                      (@AddGroup.toSubNegMonoid.{u_1} E\n                        (@NormedAddGroup.toAddGroup.{u_1} E (@NormedAddCommGroup.toNormedAddGroup.{u_1} E inst)))))\n                  y x')))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0484",
+      "name": "Image_subgradient_closed",
+      "kind": "theorem",
+      "elaborated_type_display": "@Image_subgradient_closed.{u_1} : ∀ {E : Type u_1} [inst : NormedAddCommGroup.{u_1} E]\n  [inst_1 :\n    @InnerProductSpace.{0, u_1} Real E Real.instRCLike (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst)]\n  {f : E → Real} {x' g' : E} {x g : Nat → E},\n  (∀ (n : Nat),\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) (@SubderivAt.{u_1} E inst inst_1 f (x n))\n        (g n)) →\n    @LowerSemicontinuous.{u_1, 0} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E\n            (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n              (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n        Real Real.instPreorder f →\n      @Filter.Tendsto.{0, u_1} Nat E x\n          (@Filter.atTop.{0} Nat\n            (@PartialOrder.toPreorder.{0} Nat\n              (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n          (@nhds.{u_1} E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                  (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n            x') →\n        @Filter.Tendsto.{0, u_1} Nat E g\n            (@Filter.atTop.{0} Nat\n              (@PartialOrder.toPreorder.{0} Nat\n                (@StrictOrderedSemiring.toPartialOrder.{0} Nat Nat.instStrictOrderedSemiring)))\n            (@nhds.{u_1} E\n              (@UniformSpace.toTopologicalSpace.{u_1} E\n                (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                  (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{u_1} E inst))))\n              g') →\n          @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n            (@SubderivAt.{u_1} E inst inst_1 f x') g'",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "Original source closure compiled under pinned Lean 4.13; this is not target recovery or independent cross-version acceptance."
+}

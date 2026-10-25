@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0100",
+    "OPTLIB-0101",
+    "OPTLIB-0102",
+    "OPTLIB-0103",
+    "OPTLIB-0104"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/scheme-source-4.13-contracts.json",
+      "sha256": "221554712cd9559d025c8a531abd9f3ad87b646b477d0412442fa2b83fcd28a0"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/scheme-plan.json",
+      "sha256": "6519ba3dc3ee7035570f9f052167914ce8cd5b6a947b9bfb0b9a26488028b6ff"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/scheme-validation.json",
+      "sha256": "7ec52fb97b8f117eaa2ada5315d179e4b31a07dfac431cfc18539e9cc997838f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMSchemeRecovery.lean",
+      "sha256": "03f7f1d8689f0094a1f3d9b01cd213fab88ce2f3018337fc75972266e0f5762a"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMSchemeSmoke.lean",
+      "sha256": "479c3a8a3ae786cf4043fb33819621974d6c870a11f46c25446438228856d96e"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AugmentedLagrangian.lean",
+      "sha256": "c7b32b60d54aeb2318e4fcaf2a60c46e3666731a74faff386787913b46670103"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/scheme-full-audit.lean",
+      "sha256": "31f2c8b5504e0135e2d99d35fab06f3331e14d78550227f6de7b624151538ce3"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_scheme-full-audit.log",
+      "sha256": "1b732f471dd6d72759e2dfc247d78e5309fbe88e87c8ca04e7c876f82cd71940"
+    }
+  ],
+  "findings": [
+    "SourceOptProblem10/ADMM13includingparent/KKT3 fields faithful.",
+    "Strongexistence preserved,sourceweakUniqueexactbody;onlytrueproofs erased/restored bytwoEquiv rfl,dataprojections andsequentialupdates intact.",
+    "GenericpublicAugLagr definitionfunctionmeaning recovered atalltriples, KKTcontinuousdualnegativepairing exact.",
+    "Source3FiniteDim/nobareComplete andpureTypeunique predicate binder scope faithful.",
+    "611types59bodies andsource noellipsis; allowner/cert/Books/log hashes includingrelocation match; exactRecoveryauditprefix."
+  ],
+  "implementation_commit": "6179def1eab7118864d81deebc95aa289c2ed9e9"
+}

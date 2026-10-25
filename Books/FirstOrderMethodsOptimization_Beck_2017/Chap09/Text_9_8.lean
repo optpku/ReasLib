@@ -254,7 +254,7 @@ theorem projected_subgradient_method_is_mirror_descent_trajectory
             (projected_subgradient_method Δ h_problem.feasible_nonempty
               h_problem.feasible_closed h_problem.feasible_convex g t
               (uniform_simplex_point (n := n) hn) k) ∈
-          euclideanSubdifferentialAt (fun y ↦ (f y).toReal)
+          innerProductSubdifferentialAt (fun y ↦ (f y).toReal)
             (projected_subgradient_method_iterate Δ h_problem.feasible_nonempty
               h_problem.feasible_closed h_problem.feasible_convex g t
               (uniform_simplex_point (n := n) hn) k))
@@ -287,7 +287,7 @@ theorem projected_subgradient_method_is_mirror_descent_trajectory
     -- The next iterate is again simplex-valued for the same subtype reason.
     simp [xBar, projected_subgradient_method_iterate]
   have hgk_mem :
-      g k (xSeq k) ∈ euclideanSubdifferentialAt (fun y ↦ (f y).toReal) (xBar k) := by
+      g k (xSeq k) ∈ innerProductSubdifferentialAt (fun y ↦ (f y).toReal) (xBar k) := by
     simpa [xSeq, xBar] using h_subgrad k
   have hstep_eq :
       xBar (k + 1) =

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0001",
+    "OPTLIB-0002",
+    "OPTLIB-0003",
+    "OPTLIB-0004",
+    "OPTLIB-0005",
+    "OPTLIB-0006",
+    "OPTLIB-0007",
+    "OPTLIB-0008"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/inv_bounded-source-4.13-contracts.json",
+      "sha256": "e512ed1c9d25e9290a553577825af2a5805237d1f0cab1f3406649d0c5a524e8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/inv-plan.json",
+      "sha256": "4cb48ef527e2dc8902127488c4701e0a7cd499cd26477b5614ce61c782777297"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/inv-validation.json",
+      "sha256": "58ee2b1284bc33d14ac04ed5d7facc89eabc0982657737918751406124896373"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/InvBoundedRecovery.lean",
+      "sha256": "ae1c6ff1025d8e740ad62b429e22ebc338f6945ac7cb1dced7391807eca8eaf9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/InvBoundedSmoke.lean",
+      "sha256": "677241bc52912d5d5986a505c5f0ec3b3817e332aa34d62613bd35c2af169e0e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/inv-full-audit.lean",
+      "sha256": "a3206ede6e51c57f3fc87789a7bade284577ea7d92754c5f81a39780f9d50482"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_inv-full-audit.log",
+      "sha256": "4faeec487a1a8459f1fe8a53b55096fe7d1cf04e1872cb0e04b259fb2e72152d"
+    }
+  ],
+  "findings": [
+    "0001 noComplete;0002..8bothCompleteX/Yexplicit including0008proof-only; binderorder preserved.",
+    "ExplicittoLinearMap ker equalsoldcoercion, adjointsameCompleteinstances.",
+    "StrictpositiveconstantandzeroHilbertcase;two normboundsamecanonical Antilipschitz.",
+    "557fulltypes andsource noellipsis; allcurrentowner/cert/Books/log hashes includingrelocatedrecords match; exactRecoveryauditprefix."
+  ],
+  "implementation_commit": "9f0618e079c2a8999034d25a7719be52020201ba"
+}

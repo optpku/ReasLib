@@ -16,7 +16,7 @@ local notation "E" => EuclideanSpace ℝ ι
 
 /- Proposition 3.23 is `source-facing`: the textbook formula is a vector-side description of the
 subdifferential of the coordinatewise maximum on `ℝ^n`. The chapter owner bridge for that
-vector-side view is already `euclideanSubdifferentialAt` from Theorem 3.4, so the main
+vector-side view is already `innerProductSubdifferentialAt` from Theorem 3.4, so the main
 declarations below use that owner directly. The continuous-dual image equalities are kept only as
 thin companion reformulations. -/
 -- Semantic recall note: `lean_leansearch` returned only generic simplex APIs, so this
@@ -90,9 +90,9 @@ subgradient of the coordinatewise maximum. -/
 private lemma toLp_mem_euclideanSubdifferentialAt_coordinatewiseMax_of_mem_activeCoordinateFace
     {x lam : ι → ℝ}
     (hlam : lam ∈ activeCoordinateFace x) :
-    toLp 2 lam ∈ euclideanSubdifferentialAt
+    toLp 2 lam ∈ innerProductSubdifferentialAt
       (fun y : E ↦ coordinatewiseMax (ofLp y)) (toLp 2 x) := by
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff]
   rcases mem_activeCoordinateFace_iff.mp hlam with ⟨hSimplex, hInactive⟩
   intro y
@@ -147,11 +147,11 @@ private lemma toLp_mem_euclideanSubdifferentialAt_coordinatewiseMax_of_mem_activ
 nonnegative coefficients summing to `1`, and inactive coordinates carry zero mass. -/
 private lemma ofLp_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_coordinatewiseMax
     {x z : E}
-    (hz : z ∈ euclideanSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x) :
+    (hz : z ∈ innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x) :
     ofLp z ∈ activeCoordinateFace (ofLp x) := by
   classical
   rw [mem_activeCoordinateFace_iff]
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hz
   have hsum_le : ∑ i, ofLp z i ≤ 1 := by
     -- Test the subgradient inequality on the uniform shift `x + 1`.
@@ -337,7 +337,7 @@ subdifferential of the coordinatewise maximum on `ℝ^n` is exactly the face of 
 supported on the active coordinates. -/
 theorem euclidean_subdifferentialAt_coordinatewiseMax_eq_activeCoordinateFace
     (x : E) :
-    euclideanSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x =
+    innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x =
       toLp 2 '' activeCoordinateFace (ofLp x) := by
   ext z
   constructor
@@ -356,7 +356,7 @@ source-facing statement: a Euclidean vector `z` is a subgradient of `y ↦ max_i
 exactly when its coordinate vector lies in the active face of the simplex at `x`. -/
 theorem mem_euclideanSubdifferentialAt_coordinatewiseMax_toLp_iff
     {x : ι → ℝ} {z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) (toLp 2 x) ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) (toLp 2 x) ↔
       ofLp z ∈ activeCoordinateFace x := by
   constructor
   · intro hz
@@ -377,17 +377,17 @@ theorem subdifferentialAt_coordinatewiseMax_eq_image_activeCoordinateFace
   · intro hg
     obtain ⟨z, rfl⟩ := (InnerProductSpace.toDual ℝ E).surjective g
     have hz :
-        z ∈ euclideanSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x := by
-      simpa [mem_euclideanSubdifferentialAt_iff] using hg
+        z ∈ innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x := by
+      simpa [mem_innerProductSubdifferentialAt_iff] using hg
     rw [euclidean_subdifferentialAt_coordinatewiseMax_eq_activeCoordinateFace] at hz
     rcases hz with ⟨w, hw, rfl⟩
     exact ⟨toLp 2 w, ⟨w, hw, rfl⟩, rfl⟩
   · rintro ⟨z, hz, rfl⟩
     have hz' :
-        z ∈ euclideanSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x := by
+        z ∈ innerProductSubdifferentialAt (fun y : E ↦ coordinatewiseMax (ofLp y)) x := by
       rw [euclidean_subdifferentialAt_coordinatewiseMax_eq_activeCoordinateFace]
       exact hz
-    simpa [mem_euclideanSubdifferentialAt_iff] using hz'
+    simpa [mem_innerProductSubdifferentialAt_iff] using hz'
 
 -- Proof sketch: if `x = fun _ ↦ α`, then every coordinate is active, so
 -- `activeCoordinateFace x` is the whole standard simplex. Substitute this into the preceding
@@ -396,7 +396,7 @@ theorem subdifferentialAt_coordinatewiseMax_eq_image_activeCoordinateFace
 the max function is the whole standard simplex. -/
 theorem euclidean_subdifferentialAt_coordinatewiseMax_const_eq_stdSimplex
     (α : ℝ) :
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : E ↦ coordinatewiseMax (ofLp y))
         (toLp 2 fun _ : ι ↦ α) =
       toLp 2 '' (stdSimplex ℝ ι : Set (ι → ℝ)) := by

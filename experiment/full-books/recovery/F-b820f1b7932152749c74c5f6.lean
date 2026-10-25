@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8
+import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
+import ReasLib.Analysis.Convex.NegativeLog
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -8,26 +10,26 @@ namespace Recovery_F_b820f1b7932152749c74c5f6
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 noncomputable section
 
-/- Proposition 4.8 is `source-facing` in the Chapter 4 conjugacy API. The chapter owner
-abstraction for Fenchel conjugates is already `conjugate_function` from Definition 4.1, so this
-file keeps only the negative-log barrier and its conjugacy formulas rather than a parallel local
-copy of the owner definition. -/
+                                                                                       
+                                                                                               
+                                                                                                
+                                
 recall conjugate_function_primal
 recall conjugate_function_primal_apply
 
-/-  The negative-log barrier, equal to `-log x` on the positive ray and `∞` on the nonpositive
-half-line. -/
+                                                                                              
+             
 
 def recovered_0 : ℝ → EReal :=
   fun x ↦ if 0 < x then ((-Real.log x : ℝ) : EReal) else ⊤
 
-/-  On the positive ray, `negative_log_barrier` equals `-log x`. -/
+                                                                   
 
-example : @recovered_0 = @_root_.negative_log_barrier := rfl
+example : @recovered_0 = (by first | exact @_root_.negative_log_barrier | (apply _root_.negative_log_barrier <;> assumption) | (intros; apply _root_.negative_log_barrier <;> assumption)) := rfl
 #print axioms recovered_0
 
 @[simp] theorem recovered_1 {x : ℝ} (hx : 0 < x) :
@@ -36,6 +38,7 @@ example : @recovered_0 = @_root_.negative_log_barrier := rfl
   | exact _root_.negative_log_barrier_of_pos
   | exact _root_.negative_log_barrier_of_pos (x := x) (hx := hx)
   | solve | apply _root_.negative_log_barrier_of_pos <;> assumption
+  | solve | symm; apply _root_.negative_log_barrier_of_pos <;> assumption
 
 #print axioms recovered_1
 
@@ -45,6 +48,7 @@ example : @recovered_0 = @_root_.negative_log_barrier := rfl
   | exact _root_.negative_log_barrier_of_nonpos
   | exact _root_.negative_log_barrier_of_nonpos (x := x) (hx := hx)
   | solve | apply _root_.negative_log_barrier_of_nonpos <;> assumption
+  | solve | symm; apply _root_.negative_log_barrier_of_nonpos <;> assumption
 
 #print axioms recovered_2
 
@@ -58,6 +62,7 @@ lemma recovered_3
   | exact _root_.negativeLogBarrierPairingRange_eq_insertBotImage
   | exact _root_.negativeLogBarrierPairingRange_eq_insertBotImage (y := y)
   | solve | apply _root_.negativeLogBarrierPairingRange_eq_insertBotImage <;> assumption
+  | solve | symm; apply _root_.negativeLogBarrierPairingRange_eq_insertBotImage <;> assumption
 
 #print axioms recovered_3
 
@@ -68,6 +73,7 @@ theorem recovered_4 (y : ℝ) :
   | exact _root_.negative_log_barrier_conjugate_eq_sSup_Ioi
   | exact _root_.negative_log_barrier_conjugate_eq_sSup_Ioi (y := y)
   | solve | apply _root_.negative_log_barrier_conjugate_eq_sSup_Ioi <;> assumption
+  | solve | symm; apply _root_.negative_log_barrier_conjugate_eq_sSup_Ioi <;> assumption
 
 #print axioms recovered_4
 
@@ -79,6 +85,7 @@ lemma recovered_5
   | exact _root_.negativeLogBarrierObjectiveAtCriticalPoint
   | exact _root_.negativeLogBarrierObjectiveAtCriticalPoint (y := y) (hy := hy)
   | solve | apply _root_.negativeLogBarrierObjectiveAtCriticalPoint <;> assumption
+  | solve | symm; apply _root_.negativeLogBarrierObjectiveAtCriticalPoint <;> assumption
 
 #print axioms recovered_5
 
@@ -89,6 +96,7 @@ lemma recovered_6
   | exact _root_.negativeLogBarrierObjective_le_conjugateValue_of_neg
   | exact _root_.negativeLogBarrierObjective_le_conjugateValue_of_neg (y := y) (x := x) (hy := hy) (hx := hx)
   | solve | apply _root_.negativeLogBarrierObjective_le_conjugateValue_of_neg <;> assumption
+  | solve | symm; apply _root_.negativeLogBarrierObjective_le_conjugateValue_of_neg <;> assumption
 
 #print axioms recovered_6
 
@@ -101,6 +109,7 @@ lemma recovered_7
   | exact _root_.negativeLogBarrierObjectiveEReal_isGreatest_of_neg
   | exact _root_.negativeLogBarrierObjectiveEReal_isGreatest_of_neg (y := y) (hy := hy)
   | solve | apply _root_.negativeLogBarrierObjectiveEReal_isGreatest_of_neg <;> assumption
+  | solve | symm; apply _root_.negativeLogBarrierObjectiveEReal_isGreatest_of_neg <;> assumption
 
 #print axioms recovered_7
 
@@ -111,6 +120,7 @@ lemma recovered_8
   | exact _root_.negativeLogBarrierObjectiveAboveAnyReal_of_nonneg
   | exact _root_.negativeLogBarrierObjectiveAboveAnyReal_of_nonneg (y := y) (hy0 := hy0)
   | solve | apply _root_.negativeLogBarrierObjectiveAboveAnyReal_of_nonneg <;> assumption
+  | solve | symm; apply _root_.negativeLogBarrierObjectiveAboveAnyReal_of_nonneg <;> assumption
 
 #print axioms recovered_8
 
@@ -121,6 +131,7 @@ theorem recovered_9 (y : ℝ) :
   | exact _root_.negative_log_barrier_conjugate_eq
   | exact _root_.negative_log_barrier_conjugate_eq (y := y)
   | solve | apply _root_.negative_log_barrier_conjugate_eq <;> assumption
+  | solve | symm; apply _root_.negative_log_barrier_conjugate_eq <;> assumption
 
 #print axioms recovered_9
 end

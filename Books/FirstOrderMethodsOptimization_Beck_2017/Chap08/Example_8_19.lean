@@ -275,12 +275,12 @@ theorem example_8_19_subgradient_norm_le
     ‖g‖ ≤ (7.2112 : ℝ) := by
   rcases (InnerProductSpace.toDual ℝ E).surjective g with ⟨z, rfl⟩
   have hz :
-      z ∈ euclideanSubdifferentialAt example_8_19_objective x := by
+      z ∈ innerProductSubdifferentialAt example_8_19_objective x := by
     -- Transport the strong-dual witness back to the Euclidean-side subdifferential.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt]
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt]
     simpa using hg
   have hz_affine :
-      z ∈ euclideanSubdifferentialAt
+      z ∈ innerProductSubdifferentialAt
         (fun y : E ↦ ∑ i : Fin 2, |(example_8_19_matrix.toEuclideanLin y + 0) i|) x := by
     -- Rewrite the objective into the affine `ℓ¹` normal form with zero offset.
     simpa [example_8_19_objective, example_8_19_matrix, Matrix.toLpLin_apply,
@@ -360,7 +360,7 @@ theorem example_8_19_subgradient_direction_eq_sign_combination (x : E) :
 `∂ f(x)`. -/
 theorem example_8_19_subgradient_direction_mem (x : E) :
     example_8_19_subgradient_direction x ∈
-      euclideanSubdifferentialAt example_8_19_objective x := by
+      innerProductSubdifferentialAt example_8_19_objective x := by
   -- Proposition 3.19 provides the sign-vector subgradient for the affine `ℓ¹` representation.
   simpa [example_8_19_subgradient_direction, example_8_19_objective, example_8_19_matrix,
     Matrix.toLpLin_apply, Fin.sum_univ_two] using

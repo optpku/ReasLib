@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "implementation_commit": "fc7d8c662a295eeb63b38a4bfb55b06c1a60a07e",
+  "source_ids": [
+    "OPTLIB-0748",
+    "OPTLIB-0749",
+    "OPTLIB-0750",
+    "OPTLIB-0751",
+    "OPTLIB-0752",
+    "OPTLIB-0753",
+    "OPTLIB-0754",
+    "OPTLIB-0755",
+    "OPTLIB-0756",
+    "OPTLIB-0757"
+  ],
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/docs/architecture-004-plan.json",
+    "sha256": "a40d5e1116241f936f1958db141c2ea10f07268c298c63652e97f6e69f05a8f7"
+  },
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "recovery": {
+    "path": "experiment/optlib-merge/tests/ConstrainedLocalRecovery.lean",
+    "sha256": "0f161c4b32e046fe2b0e429eadd6e8b711b5890a9bea53353d571899cee878e1"
+  },
+  "smoke": {
+    "path": "experiment/optlib-merge/tests/ConstrainedLocalSmoke.lean",
+    "sha256": "118474a7cb04261bcf6eecf9d513995bd438ff1be8172e5570230c399c88cfcc"
+  },
+  "original_dependency_definition": {
+    "path": "experiment/optlib-merge/docs/contracts/Constrained_PosTangentCone_4.13.source.lean.txt",
+    "sha256": "8b76edb51aa9240a207797628e1eb6e2f661b55a25ba0eafaea3752123a00cbd"
+  },
+  "fulltype_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/constrained-local/compile/experiment_optlib-merge_runtime_constrained-local_full-audit.lean.log",
+    "sha256": "c905764277c4aa9d32262b3faa8256762a0f9adad49247cfeed9c617b7a8a3c4"
+  },
+  "proof_source_manifest": {
+    "path": "experiment/optlib-merge/runtime/constrained-local/proof-source-manifest.json",
+    "sha256": "82a763fcd4d35b507529a6d7401f28fb03a7e18d56305e28c6e2ff9b91747973"
+  },
+  "reviewed_at_utc": "2026-10-22T14:06:34.222505+00:00",
+  "findings": [],
+  "verified_counts": {
+    "source_contracts": 10,
+    "fresh_full_types_and_axioms": 19,
+    "source_compatibility_data_bodies": 1,
+    "new_public": 0,
+    "usage_examples": 5
+  },
+  "semantic_notes": [
+    "All10originalCompletepreserved;750/751globalDifferentiableretained.",
+    "Old4.13sequencecone exactbody preserved through source-onlylegacydefinition;explicitforwardinclusion sufficientforfour oldstatements,notsilentlymodernconstant.",
+    "749bothsignsofequalityandactiveinequality correct;inactiveexcluded.",
+    "752reusesalreadyacceptedgradientcontinuityowner,zero newpublic."
+  ],
+  "scope": "Ten source contracts only; finaltransactionreview still required.",
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true
+}

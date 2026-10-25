@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0528",
+    "OPTLIB-0529",
+    "OPTLIB-0530",
+    "OPTLIB-0531",
+    "OPTLIB-0532",
+    "OPTLIB-0533",
+    "OPTLIB-0534"
+  ],
+  "implementation_commit": "83cd2d06bfb6031db966681afd11a2a8ca870df2",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-source-4.13-contracts.json",
+      "sha256": "9b7e921d99b99e22042d518b527ecc6c7beea0a1449f220b6b7cc7886da824fe"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-computation-validation.json",
+      "sha256": "cf41519d8b76b11ed25feed9475262688a405b67a4a0b23fc6751ad3d6939535"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientComputationRecovery.lean",
+      "sha256": "d18ab4cada6e05aa52ad0f86068f4fdf25dd18009259642810a6fc2d0056e61a"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientComputationSmoke.lean",
+      "sha256": "86f6352a511cc440c4d1e98a4fce0d14cd0ba8cc16eb7a88379131155d2e7484"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean",
+      "sha256": "c8d1917656879ad72e0fdf538ad7e0d37e92f18c0789a51f1f530ee712feeb49"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SupportContinuous.lean",
+      "sha256": "4cfb5ffed425f1dbdcef3f7f9781a9cb264305a8036e87a751aac54dacfc7ddf"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean",
+      "sha256": "4806765e8b194be53be8d3593941abe88037cc662b16ab9a3f12c768c9c45476"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean",
+      "sha256": "d04edca577efc2ca87b7db0f33008d5cdf55df6045a7aab57cd7e2bb10c13009"
+    }
+  ],
+  "findings": [
+    "Final7 source contracts0528..0534 approved; previous34 separately accepted, whole Subgradient41 now covered.",
+    "Only universe labels renamed and source532 Complete instance name not printed; hypotheses preserved.",
+    "Source531 remains private; audit source uses exact recovery bytes as prefix, followed by check directives; private internal name explicitly matched.",
+    "Strict positive scalar, sum inclusion direction, norm/abs representations correct.",
+    "Sum core general normed with only f1 point continuity; noFiniteDim/noComplete. Source532 originalComplete kept for inverse Riesz.",
+    "Independent squeeze helper continuous proof has no sum dependence; second component is continuous as g minus first, f2 need not be continuous.",
+    "Current owner/contract/core/certificate/Books source hashes match; fullsource41 and target346 have no ellipsis."
+  ]
+}

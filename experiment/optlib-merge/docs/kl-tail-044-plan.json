@@ -1,0 +1,75 @@
+{
+  "revision_id": "kl-tail-044",
+  "plan_version": 3,
+  "base_commit": "b86488c23d88e08e80d33b9d78bee70f20e55309",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Convergence",
+      "before_sha256": "996ee5033623936b6ac6f58b7e88af7e2cd6376395803f5c4b59203f998e0804",
+      "addition": "\n/-- A square-root KL estimate valid only after `N` gives quantitative bounds\nfrom the energy at `N`. The finite prefix need satisfy no descent condition. -/\ntheorem tendsto_geometric_of_sqrt_kl_descent_tail {X : Type*}\n    [MetricSpace X] [CompleteSpace X]\n    {z : ℕ → X} {e : ℕ → ℝ} {slope : ℕ → ENNReal} {μ β A : ℝ} (N : ℕ)\n    (hμ : 0 < μ) (hβ : 0 ≤ β) (hA : 0 < A)\n    (he : ∀ n, N ≤ n → 0 ≤ e n)\n    (hdescent : ∀ n, N ≤ n → μ*dist (z (n+1)) (z n)^2 ≤ e n-e (n+1))\n    (hslope : ∀ n, N ≤ n →\n      slope (n+1) ≤ ENNReal.ofReal (β*dist (z (n+1)) (z n)))\n    (hKL : ∀ n, N ≤ n → 0 < e (n+1) →\n      1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (e (n+1))))*slope (n+1)) :\n    let r := A^2*β^2/(4*μ+A^2*β^2)\n    0 ≤ r ∧ r < 1 ∧ (∀ n, e (N+n) ≤ e N*r^n) ∧\n      ∃ p, Tendsto z atTop (𝓝 p) ∧\n        ∀ n, dist (z (N+n)) p ≤\n          Real.sqrt (e N/μ)*(Real.sqrt r)^n/(1-Real.sqrt r) := by\n  obtain ⟨hr0,hr1,henergy,p,hp,hdist⟩ := tendsto_geometric_of_sqrt_kl_descent\n    (z := fun n => z (n+N)) (e := fun n => e (n+N))\n    (slope := fun n => slope (n+N)) hμ hβ hA\n    (fun n => he (n+N) (by omega))\n    (fun n => by simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]\n      using hdescent (n+N) (by omega))\n    (fun n => by simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]\n      using hslope (n+N) (by omega))\n    (fun n hn => by\n      have hk := hKL (n+N) (by omega) (by\n        simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hn)\n      simpa only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm] using hk)\n  exact ⟨hr0,hr1,fun n => by simpa only [Nat.zero_add,Nat.add_comm] using henergy n,\n    p,(tendsto_add_atTop_iff_nat N).mp hp,\n    fun n => by simpa only [Nat.zero_add,Nat.add_comm] using hdist n⟩\n",
+      "transform": "append",
+      "candidate_sha256": "84c8a26591ab345b1f0a65695fc46f722843f98dccb9a0a19e700985186f99c2"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "owner": "ReasLib.Optimization.Algorithms.BCD.Convergence",
+      "before_sha256": "cf6b125a4346aee78f6c7fe7d674d8ecce88e6927343a0c7798b0d5773cd72f2",
+      "addition": "\n/-- Local square-root KL control upgrades convergence of a variable block-step\norbit to a geometric tail rate at the same limit. Value convergence is derived\nfrom the proximal updates and lower semicontinuity at that limit. The rate uses\nthe positive descent and relative-error constants supplied by the existing BCD\nestimates; the finite prefix is not required to lie in the KL neighbourhood. -/\ntheorem IsOrbit.geometric_tail_of_tendsto_of_block_steps\n    {c d : ℕ → ℝ} {m T A η : ℝ} {p : WithLp 2 (E × F)} {U : Set (WithLp 2 (E × F))}\n    (horbit : IsOrbit f g H c d z)\n    (hH : Differentiable ℝ H) (hLip : LipschitzWith L (gradient H))\n    (hm : 0 < m) (hc : ∀ k, m ≤ c k) (hd : ∀ k, m ≤ d k)\n    (hcT : ∀ k, c k ≤ T) (hdT : ∀ k, d k ≤ T) (hT : T*L < 1)\n    (hf : LowerSemicontinuousAt f p.fst) (hg : LowerSemicontinuousAt g p.snd)\n    (hp : Tendsto z atTop (𝓝 p)) (hU : U ∈ 𝓝 p) (hη : 0 < η) (hA : 0 < A)\n    (hKL : ∀ w ∈ U, objective f g H p < objective f g H w →\n      objective f g H w < objective f g H p+η →\n      1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (objective f g H w-objective f g H p)))*\n        Metric.infEDist 0 (innerProductLimitingSubdifferentialAt (objective f g H) w)) :\n    ∃ μ β : ℝ, 0 < μ ∧ 0 < β ∧\n      let r := A^2*β^2/(4*μ+A^2*β^2)\n      0 ≤ r ∧ r < 1 ∧ ∃ N : ℕ,\n        (∀ n, objective f g H (z (N+n))-objective f g H p ≤\n          (objective f g H (z N)-objective f g H p)*r^n) ∧\n        ∀ n, ‖z (N+n)-p‖ ≤\n          Real.sqrt ((objective f g H (z N)-objective f g H p)/μ)*\n            (Real.sqrt r)^n/(1-Real.sqrt r) := by\n  obtain ⟨μ,hμ,hdescent⟩ := horbit.sufficient_descent_of_block_steps hH hLip\n    (fun k => lt_of_lt_of_le hm (hc k)) (fun k => lt_of_lt_of_le hm (hd k)) hcT hdT hT\n  obtain ⟨β,hβ,hbound⟩ := horbit.exists_frechet_subgradient_bound_of_block_steps hH hLip hm hc hd\n  have hstep : Tendsto (fun k => ‖z (k+1)-z k‖) atTop (𝓝 0) := by\n    have hh := (hp.comp (tendsto_add_atTop_nat 1)).sub hp\n    simpa only [sub_self,norm_zero] using hh.norm\n  have hvalue : Tendsto (fun n => objective f g H (z n)) atTop (𝓝 (objective f g H p)) := by\n    simpa only [Function.comp_def,Function.id_def] using\n      (horbit.tendsto_values_subseq_of_block_steps hH hLip hm hc hd hf hg hstep\n        (show StrictMono (fun n : ℕ => n) from strictMono_id) hp).2.2\n  have hmono : Antitone (fun n => objective f g H (z n)) := antitone_nat_of_succ_le (fun n => by\n    have hh := hdescent n\n    have hn := mul_nonneg hμ.le (sq_nonneg ‖z (n+1)-z n‖)\n    linarith)\n  have hge (n : ℕ) : objective f g H p ≤ objective f g H (z n) :=\n    hmono.le_of_tendsto hvalue n\n  have hslope (n : ℕ) : Metric.infEDist 0\n      (innerProductLimitingSubdifferentialAt (objective f g H) (z (n+1))) ≤\n      ENNReal.ofReal (β*dist (z (n+1)) (z n)) := by\n    obtain ⟨v,hv,hn⟩ := hbound n\n    have hh := Metric.infEDist_le_edist_of_mem (x := (0 : WithLp 2 (E × F)))\n      (innerProductFrechetSubdifferentialAt_subset_limiting (objective f g H) (z (n+1)) hv)\n    rw [edist_dist,dist_zero_left] at hh\n    exact hh.trans (ENNReal.ofReal_le_ofReal (by simpa only [dist_eq_norm] using hn))\n  obtain ⟨N,hN⟩ := eventually_atTop.mp ((hp.eventually hU).and\n    (hvalue.eventually_lt_const (by linarith : objective f g H p < objective f g H p+η)))\n  obtain ⟨hr0,hr1,henergy,q,hq,hqdist⟩ := tendsto_geometric_of_sqrt_kl_descent_tail\n    (z := z) (e := fun n => objective f g H (z n)-objective f g H p)\n    (slope := fun n => Metric.infEDist 0\n      (innerProductLimitingSubdifferentialAt (objective f g H) (z n))) N hμ hβ.le hA\n    (fun n _ => sub_nonneg.mpr (hge n))\n    (fun n _ => by simpa only [dist_eq_norm,sub_sub_sub_cancel_right] using hdescent n)\n    (fun n _ => hslope n)\n    (fun n hn hpos => hKL (z (n+1)) (hN (n+1) (by omega)).1\n      (by linarith) (hN (n+1) (by omega)).2)\n  have heq : q=p := tendsto_nhds_unique hq hp\n  subst q\n  exact ⟨μ,β,hμ,hβ,hr0,hr1,N,henergy,fun n => by\n    simpa only [dist_eq_norm] using hqdist n⟩\n",
+      "transform": "insert_before_section_end",
+      "suffix": "\nend\nend BCD\n",
+      "candidate_sha256": "dbaf94f9b8a92c5e9c7237d2432672abeeacf19be16ff0af417894e35e626aa1"
+    }
+  ],
+  "new_public_theorems": [
+    "tendsto_geometric_of_sqrt_kl_descent_tail",
+    "BCD.IsOrbit.geometric_tail_of_tendsto_of_block_steps"
+  ],
+  "new_definitions": [],
+  "new_private_helpers": [],
+  "active_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+  },
+  "parent_checkpoint": {
+    "path": "experiment/optlib-merge/docs/admm-shared-043-checkpoint.json",
+    "sha256": "631468a3079f507d510b22bc675ec72f21b46d52c1d0aeb5da71039183d8e481"
+  },
+  "parent_validation": {
+    "path": "experiment/optlib-merge/docs/admm-shared-043-validation.json",
+    "sha256": "4d5102187d0264d067b5dc42fce7b042538c46b0b19e62cc0cc96074c9643f1e"
+  },
+  "trusted_exporter": {
+    "path": "experiment/optlib-merge/runtime/admm-shared-043/after-exports.lean",
+    "sha256": "22cc0ebf7bc0ebba5dee67a3f5494a12e4f75f8c928dd103b3e070dffd98bc1b"
+  },
+  "quota_at_start": {
+    "used_percent": 51,
+    "window_duration_minutes": 10080,
+    "resets_at": 1793382106
+  },
+  "invariants": [
+    "No old formal declaration/proof/data bytes changed; append-only two existing owners.",
+    "All815/695/120/439/168 source obligations retained.",
+    "Tail rate constant uses energy atN; no finite prefix descent or KL requirement.",
+    "BCD uses WithLp2 and sequential true updates; no stepsize convergence required.",
+    "Local value convergence is derived at the same given limit from existing proximal transport; no compactness assumed for rate upgrade.",
+    "Only uniform sqrtKL locally, no arbitrary KL exponent claim.",
+    "Keep original public/full private complete types and data bodies, standard axioms only."
+  ],
+  "preflight_repair": "Explicitly bind positive-energy antecedent before normalizing shifted index; previous error and draft archived, no mathematical change.",
+  "new_test": {
+    "path": "experiment/optlib-merge/tests/LocalKLRateSmoke.lean",
+    "sha256": "20053343dc5497d8070a5a607dcb97141403e4fb78c6919580ebb434cb2c136e"
+  },
+  "new_compiler_helpers": [
+    "_private.ReasLib.Analysis.KurdykaLojasiewicz.Convergence.0.tendsto_geometric_of_sqrt_kl_descent_tail._proof_1_1",
+    "_private.ReasLib.Optimization.Algorithms.BCD.Convergence.0.BCD.IsOrbit.geometric_tail_of_tendsto_of_block_steps._proof_1_1"
+  ],
+  "mathematical_plan_v2": {
+    "path": "experiment/optlib-merge/runtime/kl-tail-044/mathematical-plan-v2.json",
+    "sha256": "cba5968cb3aad88cb591a591557d8c2ad61c14f20680036613e36658dd0ba67b"
+  },
+  "post_compile_plan_delta": "Only final usage-example manifest and actual2 compiler-generated proof constant names added; both frozen mathematical additions unchanged.",
+  "preflight_model_repairs": "Archived3 test-only elaboration repairs: function coercions, scalar contradiction target and numeral annotation; final all hypotheses proved."
+}

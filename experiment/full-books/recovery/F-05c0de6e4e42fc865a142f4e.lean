@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_16
+import ReasLib.Analysis.MetricSpace.Fejer
+import ReasLib.Analysis.MetricSpace.Sequence
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -8,7 +10,7 @@ namespace Recovery_F_05c0de6e4e42fc865a142f4e
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 universe u
 
@@ -16,30 +18,32 @@ section
 
 variable {α : Type u} [PseudoMetricSpace α]
 
-/- Theorem 8.16 is `source-facing`: it is about convergence of a sequence under the Chapter 8
-Fejér-monotonicity condition, while the canonical mathlib notion for a "limit point of a
-sequence" is `MapClusterPt _ atTop x`. The source proof uses an already existing limit point, so
-that hidden dependency is made explicit rather than being buried in a surrogate boundedness
-package. -/
+                                                                                             
+                                                                                        
+                                                                                                
+                                                                                           
+           
 
--- Proof sketch: choose a sequential cluster point `y` of `x`; the subset hypothesis puts `y` in
--- `S`, so Fejér monotonicity makes `n ↦ dist (x n) y` antitone. Extract a subsequence converging to
--- `y` from the cluster-point hypothesis; along that subsequence the distance to `y` tends to `0`.
--- An antitone nonnegative real sequence with a subsequence tending to `0` must itself tend to `0`,
--- hence `x` tends to `y`.
-/-  Helper for Theorem 8.16: fixing a point of `S` turns the Fejér inequalities into an antitone
-distance profile. -/
+                                                                                                
+                                                                                                    
+                                                                                                  
+                                                                                                   
+                          
+                                                                                                
+                    
 
 lemma recovered_0
     {x : ℕ → α} {S : Set α} {y : α}
     (hFejer : ∀ z ∈ S, ∀ k : ℕ, dist (x (k + 1)) z ≤ dist (x k) z)
     (hyS : y ∈ S) :
     Antitone (fun k ↦ dist (x k) y) := by
-  first
-  | exact _root_.dist_antitone_of_fejer_point
-  | solve | apply _root_.dist_antitone_of_fejer_point <;> assumption
-
+                                                                                               
+                                                             
+  refine antitone_nat_of_succ_le ?_
+  intro k
+  exact hFejer y hyS k
 #print axioms recovered_0
+alias «dist_antitone_of_fejer_point» := recovered_0
 
 lemma recovered_1
     {x : ℕ → α} {y : α}
@@ -48,9 +52,12 @@ lemma recovered_1
       Filter.Tendsto (fun n ↦ dist (x (ψ n)) y) Filter.atTop (nhds 0) := by
   first
   | exact _root_.subseq_dist_tendsto_zero_of_mapClusterPt
+  | exact _root_.subseq_dist_tendsto_zero_of_mapClusterPt (x := x) (y := y) (hy := hy)
   | solve | apply _root_.subseq_dist_tendsto_zero_of_mapClusterPt <;> assumption
+  | solve | symm; apply _root_.subseq_dist_tendsto_zero_of_mapClusterPt <;> assumption
 
 #print axioms recovered_1
+alias «subseq_dist_tendsto_zero_of_mapClusterPt» := recovered_1
 
 lemma recovered_2
     {x : ℕ → α} {y : α}
@@ -60,9 +67,12 @@ lemma recovered_2
     Filter.Tendsto x Filter.atTop (nhds y) := by
   first
   | exact _root_.tendsto_of_antitone_dist_subseq_tendsto_zero
+  | exact _root_.tendsto_of_antitone_dist_subseq_tendsto_zero (x := x) (y := y) (hAnti := hAnti) (hSubseq := hSubseq)
   | solve | apply _root_.tendsto_of_antitone_dist_subseq_tendsto_zero <;> assumption
+  | solve | symm; apply _root_.tendsto_of_antitone_dist_subseq_tendsto_zero <;> assumption
 
 #print axioms recovered_2
+alias «tendsto_of_antitone_dist_subseq_tendsto_zero» := recovered_2
 
 theorem recovered_3
     {x : ℕ → α} {S : Set α}
@@ -72,9 +82,12 @@ theorem recovered_3
     ∃ y : α, MapClusterPt y Filter.atTop x ∧ Filter.Tendsto x Filter.atTop (nhds y) := by
   first
   | exact _root_.tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo
+  | exact _root_.tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo (x := x) (S := S) (hFejer := hFejer) (hlimitPoints_subset := hlimitPoints_subset) (hlimitPoint := hlimitPoint)
   | solve | apply _root_.tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo <;> assumption
+  | solve | symm; apply _root_.tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo <;> assumption
 
 #print axioms recovered_3
+alias «tendsto_to_limitPoint_of_isFejerMonotoneWithRespectTo» := recovered_3
 end
 
 

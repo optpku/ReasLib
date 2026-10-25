@@ -13,11 +13,8 @@ lean_lib IntroductiontoRealAnalysisVolumeI_JiriLebl_2025 where
 lean_lib FirstOrderMethodsOptimization_Beck_2017 where
   srcDir := "Books"
 
-lean_lib ReasLib where
-
 @[default_target]
-lean_lib ReasLibExperiment where
-  roots := #[`ReasLib]
+lean_lib ReasLib where
 
 lean_lib Analysis2_Tao_2022 where
   srcDir := "Books"

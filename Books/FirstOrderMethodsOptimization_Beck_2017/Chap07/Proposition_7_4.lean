@@ -1,3 +1,4 @@
+import ReasLib.Optimization.Proximal.Indicator
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_4
@@ -72,7 +73,7 @@ Chapter 7 owner `orthogonalDiagonalMapEuclidean U x`. -/
 /-- Helper for Proposition 7.4: a permutation-symmetric indicator cannot distinguish the Chapter 7
 owner `symmetricEigenvalues` from the local ordered-eigenvalue owner
 `symmetric_eigenvalue_function`. -/
-lemma extendedIndicator_symmetricEigenvalues_eq_extendedIndicator_symmetric_eigenvalue_function
+lemma extendedIndicator_symmetricEigenvalues_eq
     {C : Set (Fin n → ℝ)} (hC_perm : IsPermutationSymmetricFunction (extendedIndicator C))
     (Y : 𝕊) :
     extendedIndicator C (_root_.symmetricEigenvalues_7_23 Y) =
@@ -104,7 +105,7 @@ lemma mem_associatedSymmetricSpectralSet_iff
         simpa [Function.comp] using congrArg (fun g : 𝕊 → EReal => g Y) hTC.2
       _ = extendedIndicator C (symmetric_eigenvalue_function Y) := by
         exact
-          extendedIndicator_symmetricEigenvalues_eq_extendedIndicator_symmetric_eigenvalue_function
+          extendedIndicator_symmetricEigenvalues_eq
             hTC.1 Y
   -- Read membership off from the indicator values on each side.
   by_cases hYT : Y ∈ T
@@ -261,7 +262,7 @@ Definition 7.14. If `C` is closed and convex, then the projection set of `X` ont
 is obtained by conjugating the Euclidean projection set of the ordered eigenvalue vector
 `λ(X)` onto the canonical Euclidean realization of `C` by the same orthogonal diagonalizer
 `U`. This is the chapter's set-valued form of equation `(7.6)`. -/
-theorem projection_mapping_eq_image_projection_mapping_eigenvalues_of_associatedSet
+theorem projection_mapping_eq_image_projection_mapping
     {T : Set 𝕊} {C : Set (Fin n → ℝ)} (hTC : IsAssociatedSymmetricSpectralSet T C)
     (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)
     (X : 𝕊) (U : Matrix.orthogonalGroup (Fin n) ℝ)
@@ -294,7 +295,7 @@ theorem projection_mapping_eq_image_projection_mapping_eigenvalues_of_associated
           simpa [Function.comp] using congrArg (fun g : 𝕊 → EReal => g Y) hTC.2
         _ = extendedIndicator C (symmetricEigenvalues Y) := by
           exact
-            extendedIndicator_symmetricEigenvalues_eq_extendedIndicator_symmetric_eigenvalue_function
+            extendedIndicator_symmetricEigenvalues_eq
               hTC.1 Y
     -- Convert both projection mappings to proximal mappings, then apply the subtype spectral
     -- proximal formula for `extendedIndicator C`.

@@ -1,4 +1,4 @@
-import Mathlib
+import ReasLib.Optimization.Proximal.Indicator
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23
@@ -212,7 +212,7 @@ lemma weighted_l1_box_penalty_eq_weighted_sum_of_mem_effective_domain
 
 /-- Helper for Example 6.34: at zero weights, the weighted box penalty is just the indicator of
 the effective domain of `weighted_l1_box_penalty ω α`, i.e. of the symmetric box. -/
-lemma weighted_l1_box_penalty_zero_weights_eq_extendedIndicator_effective_domain
+lemma weighted_l1_box_penalty_zero_weights
     (ω : ι → NNReal) (α : ι → ENNReal) :
     weighted_l1_box_penalty (fun _ ↦ (0 : NNReal)) α =
       extendedIndicator (effective_domain (weighted_l1_box_penalty ω α)) := by
@@ -393,7 +393,7 @@ lemma smul_weighted_l1_box_penalty_eq_scaled_weights_of_pos
 -- (weighted_l1_box_penalty ω α)`.
 /-- On the positive-multiplier branch, the explicit root function agrees with the generic
 level-set residual for the weighted box penalty owner. -/
-theorem weightedL1BoxProjectionRootFunction_eq_level_set_projection_residual_of_pos
+theorem weightedL1BoxProjectionRootFunction_eq_residual_of_pos
     (x : E) (lam : NNReal) (hlam : 0 < lam) :
     level_set_projection_residual (weighted_l1_box_penalty ω α) β x lam =
       (weightedL1BoxProjectionRootFunction ω α β x lam : EReal) := by
@@ -472,7 +472,7 @@ theorem weightedL1BoxProjectionRootFunction_antitone
 -- `effective_domain (weighted_l1_box_penalty ω α)`.
 /-- Example 6.34, feasible branch: if the residual at `λ = 0` is nonpositive, then the clipped
 box projection already satisfies the weighted `ℓ¹` constraint and is the unique projected point. -/
-theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residual_nonpos
+theorem projection_mapping_eq_singleton_of_residual_nonpos
     (x : E) (hres : weightedL1BoxProjectionRootFunction ω α β x 0 ≤ 0) :
     P[C] x =
       {𝓢[(fun _ ↦ 0), α] x} := by
@@ -493,7 +493,7 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residu
             exact prox_extendedIndicator_eq_projection_mapping
               (effective_domain (weighted_l1_box_penalty ω α)) hdom_nonempty x
       _ = prox[weighted_l1_box_penalty (fun _ ↦ (0 : NNReal)) α] x := by
-            rw [weighted_l1_box_penalty_zero_weights_eq_extendedIndicator_effective_domain
+            rw [weighted_l1_box_penalty_zero_weights
               (ω := ω) (α := α)]
       _ = {y} := by
             simpa [y] using
@@ -535,13 +535,13 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residu
 
 -- Proof sketch: if `φ 0 > 0`, then the clipped box projection violates the active weighted `ℓ¹`
 -- constraint. If `φ lam = 0`, then `lam ≠ 0`, hence `0 < lam` in `NNReal`. The positive-branch
--- bridge `weightedL1BoxProjectionRootFunction_eq_level_set_projection_residual_of_pos` converts
+-- bridge `weightedL1BoxProjectionRootFunction_eq_residual_of_pos` converts
 -- the source-facing root equation to the generic residual equation from Theorem 6.30, and the
 -- projected point is the thresholded point `S_{λω, α}(x)`.
 /-- Example 6.34, active branch: if the residual at `λ = 0` is positive and `λ` is a root of
 `φ(λ) = ωᵀ |S_{λω, α}(x)| - β`, then `λ` is automatically positive and the set-valued projection
 onto the weighted box-constrained set is the singleton `{S_{λω, α}(x)}`. Together with
-`projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residual_nonpos`, this gives
+`projection_mapping_eq_singleton_of_residual_nonpos`, this gives
 the textbook piecewise formula for `P_C(x)`. -/
 theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root
     (x : E) (lam : NNReal)
@@ -561,7 +561,7 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root
     calc
       level_set_projection_residual (weighted_l1_box_penalty ω α) β x lam =
           (weightedL1BoxProjectionRootFunction ω α β x lam : EReal) :=
-            weightedL1BoxProjectionRootFunction_eq_level_set_projection_residual_of_pos
+            weightedL1BoxProjectionRootFunction_eq_residual_of_pos
               (ω := ω) (α := α) (β := β) x lam hlam
       _ = 0 := by
         exact_mod_cast hroot
@@ -584,7 +584,7 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root
 
 -- Proof sketch: split on whether the clipped box projection already satisfies the weighted `ℓ¹`
 -- constraint, detected by the sign of `φ 0`. In the feasible branch use
--- `projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residual_nonpos`; otherwise
+-- `projection_mapping_eq_singleton_of_residual_nonpos`; otherwise
 -- use `projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_root` with the supplied
 -- root of `φ`.
 /-- Example 6.34: the projection onto the weighted `ℓ¹`-plus-box set is given by the textbook
@@ -603,7 +603,7 @@ theorem projection_mapping_weighted_l1_box_constraint_set_eq_singleton_piecewise
   by_cases hres : weightedL1BoxProjectionRootFunction ω α β x 0 ≤ 0
   · -- In the feasible branch, the box projection already lies in the weighted `ℓ¹` sublevel.
     simpa [hres] using
-      projection_mapping_weighted_l1_box_constraint_set_eq_singleton_of_residual_nonpos
+      projection_mapping_eq_singleton_of_residual_nonpos
         (ω := ω) (α := α) (β := β) x hres
   · -- Otherwise the supplied root triggers the active branch of Theorem 6.30.
     have hactive : 0 < weightedL1BoxProjectionRootFunction ω α β x 0 := lt_of_not_ge hres

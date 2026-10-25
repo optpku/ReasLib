@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0712",
+    "OPTLIB-0713",
+    "OPTLIB-0714",
+    "OPTLIB-0715",
+    "OPTLIB-0716",
+    "OPTLIB-0717",
+    "OPTLIB-0718",
+    "OPTLIB-0726",
+    "OPTLIB-0727",
+    "OPTLIB-0728",
+    "OPTLIB-0729"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/proximal-source-4.13-contracts.json",
+      "sha256": "499becec34156ade383f431fece9798a92d2b89d1b4a36936746812ca7a94bf5"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/prox-final-plan.json",
+      "sha256": "20afe5d48e3f62d07e5d0e009576e30405a8afdb328e3d7e1e834b91be76dc8c"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/prox-final-validation.json",
+      "sha256": "26f5a5a1a0e1ad572ad31aec8a89912a7230bb98409015d7c108d6b4edf2e915"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "sha256": "e78090808ca3b1b3304dbdf5bd1d67cbb0a5b5e2c009ce9e6e46e08fb91ea339"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxChoiceRecovery.lean",
+      "sha256": "4b141cf8dc80b7c82575617eb980d59aadeccf1b51e0b7308b5bc49a84eb84c9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "sha256": "87f15f5da22cc388e2c60ba12d0646258e63affb50986da6e69dd0bb35350c2c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxFinalSmoke.lean",
+      "sha256": "5aec16c750cedad2e9d04b927633296f27c83480d4259932a2fd992fdc7e631e"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalExistence.lean",
+      "sha256": "907a6ec05da20e15cacbb9847fe2e3be85e0b2b0dca6c58af1cd7cc5229bd0c1"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean",
+      "sha256": "008a10943ccd464780daeb0d279dd1d9a4c6100029d06f441db09553d0b2d63f"
+    }
+  ],
+  "findings": [
+    "Only0712..0718/0726..0729 approved; whole20 now covered with prior9.",
+    "0712 onlyNormed;0713..18 retainInner+Complete+Proper;0726..29 retainComplete withoutProper.",
+    "Three exact source choose bodies retain original prox_set and same existential predicate. Each choose_spec proves its own canonical membership; no arbitrary selector equality.",
+    "Original binder order retained; unused instance names anonymous and let_fun/have printing differ only.",
+    "Generalized KKT no f continuity/Complete/Proper,728 includes t=0.",
+    "384 full types and23 data bodies no ellipsis; source/core/certificate/Books hashes match."
+  ],
+  "implementation_commit": "70ffd207027ba9f7795134c98220f7b5196ca2b5"
+}

@@ -3,7 +3,7 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import Mathlib.LinearAlgebra.Matrix.Trace
 
 
-public import ReasLib.Analysis.Matrix.Spectahedron
+public import ReasLib.Geometry.Convex.Matrix.Spectahedron
 
 @[expose] public section
 

@@ -1,0 +1,70 @@
+{
+  "reason": "Preserve every tracked audit/history byte under already authorized auxiliary write set. Git renames only, no evidence deletion or index removal; original embedded paths refer to the historical Git snapshot and are resolved through this manifest.",
+  "records": [
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-staging/README.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-staging-history/README.json",
+      "sha256": "44b2d00bb37a19ef28f832f64ba12ef8fdfa19d4d8e84c97bb1ac2978ca4ad59"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-staging/continuous-execution.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-staging-history/continuous-execution.json",
+      "sha256": "7f435cb9b23b72f85f6732c7119355704c91c5fe30779a1ef6c48125e362d11d"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-staging/integration-units.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-staging-history/integration-units.json",
+      "sha256": "4971c495ef60bdeb550694c78108dccf172718d1b4e258ea9f69639db19f8777"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-staging/merge-effects.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-staging-history/merge-effects.json",
+      "sha256": "62d75c3786444a1026e835c4a747bfa1a4066c2a6203c344eb1ada7e7fa1675f"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-staging/merge-list.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-staging-history/merge-list.json",
+      "sha256": "a7ecb2b95405538c44250b77433b8741f9138f6f0e49ea05846d00ec2fd63df1"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/CONTINUOUS_MERGE.md",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/CONTINUOUS_MERGE.md",
+      "sha256": "d064b2f6f85a619764df3a0372526026f5f2597fb5dbe6187d4e512eda2cc2cc"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/MERGE_LIST.md",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/MERGE_LIST.md",
+      "sha256": "0142978fe54b8d09c9464194db7a077a76f8481a3b8b256162aceda0a3056581"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/MERGE_STATISTICS.md",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/MERGE_STATISTICS.md",
+      "sha256": "57d2c04ff6c0b4b07eadba91943c7357724816213cabdc8a5080321c27d41d61"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/MERGE_UNITS.md",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/MERGE_UNITS.md",
+      "sha256": "bb76cf735963116567a44a02e493b51f9cde76c36944bffedb38777791fc02a0"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/README.md",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/README.md",
+      "sha256": "2db0bdc2044c7ffefb9668f26d2e590fdf6c4005e0070ace073b80ec8bb94e61"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/docs/merge-statistics.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/docs/merge-statistics.json",
+      "sha256": "49c49485909e6f17a5f1303b7c4f63cda6d2bdbf8923c2ba70e14a43c5e9e75f"
+    },
+    {
+      "old_path": "experiment/optlib-merge/docs/checkpoints/architecture-012-generated-reports/manifest.json",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-generated-report-history/manifest.json",
+      "sha256": "6899037be67d71df3ef7ffe873a065b013a4e1f7667861a6194dc2aa4eb0a41c"
+    },
+    {
+      "old_path": "experiment/optlib-merge/QUOTA_STOP_CHECKPOINT.txt",
+      "new_path": "experiment/optlib-merge/docs/batches/optlib-final-quota-stop-checkpoint.txt",
+      "sha256": "19467fd478a797b8b4f6d2b0ab6a07e8e41c28ec66a6fccffe5412526710a9dd"
+    }
+  ]
+}

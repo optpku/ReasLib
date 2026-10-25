@@ -6,7 +6,7 @@
     {
       "source_name": "derivWithin_comp_right_endpoint",
       "certificate": "recovered_0",
-      "public_reference": "_root_.derivWithin_comp_right_endpoint",
+      "public_reference": "_root_.ReasLib.derivWithin_comp_right_endpoint",
       "method": "original_type_proof"
     }
   ],
@@ -15,7 +15,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "345bf2c6b165dda33e5e4b260ac8677d143ae16d4dae183060a361c6f1470a18",
-  "source_target_sha256": "5ca4bb1935fc9ae4129f2d8614c4cc6f30d354841c305043e39dedc25af05d52"
+  "certificate_sha256": "47ac693ccc16349e9c8557176a1880abfe509eac3464e9f78060424f95ef2ca5",
+  "source_target_sha256": "6ae35c4da038093160b99e337d710c71c735c1ada71103c18588e6444d6bb411"
 }

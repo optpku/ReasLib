@@ -1,0 +1,64 @@
+{
+  "result": "passed",
+  "revision_id": "ereal-value-034",
+  "base_commit": "8d8681b4438b2eab60950a0c82cbcc1b3a59671d",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/ereal-value-034-plan.json",
+    "sha256": "721ce59134eccdc6732c134b72f649a257c583a42b7b22ed97f6c2a1e8038da3"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "no_core_content_reduction": true,
+  "source_map_entries_unchanged": true,
+  "old_public_scope": 9,
+  "new_public_scope": 12,
+  "existing_full_types_alpha_exact": 9,
+  "existing_definition_bodies_preserved": 0,
+  "new_public_theorems": 3,
+  "new_public_definitions": 0,
+  "public_modules": 374,
+  "unchanged_formal_modules_byte_exact": 373,
+  "fresh_core_modules": 3,
+  "consumers": 55,
+  "compile": {
+    "path": "experiment/optlib-merge/runtime/ereal-value-034/compile-results.json",
+    "sha256": "184e4e3c53b38fc512dad7ec4944f52e10455d012091ecc53f91571fb96e494c"
+  },
+  "exports": {
+    "path": "experiment/optlib-merge/runtime/ereal-value-034/after-exports.json",
+    "sha256": "e108d76ec2ddfae48cd6220cffb32044010ca7d05c1d44a6e8ed9c3a6657e1e8"
+  },
+  "history": {
+    "path": "experiment/optlib-merge/runtime/ereal-value-034/historical-validation.json",
+    "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-value-034-effects.json",
+    "sha256": "6c6501be6f79d07000f3f72e4c4e64d0c677312b655b85650536819893e4ba17"
+  },
+  "reviews": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/ereal-value-034-source-contract-review.json",
+      "sha256": "252eb8e01f1003b2048450ff8f1c913aa2070f18f7803e71e9bd98f1cbe4bf8f"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/ereal-value-034-canonical-api-review.json",
+      "sha256": "bb5c4ac4b0e1b699024aae3eb5078b84d1a6e9d899eb1b0d55ed9db6a23d84d6"
+    }
+  ],
+  "continuous_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "trajectory_convergence_established": false,
+  "cluster_existence_established": false,
+  "one_old_proof_faithfully_shared": true,
+  "finite_energy_limit_established": true,
+  "same_cluster_value_identified": true,
+  "finite_length_established": false,
+  "readme_unchanged": true,
+  "historical_contracts_gates_and_guards_unchanged": true,
+  "local_only": true,
+  "pushed": false
+}

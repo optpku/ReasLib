@@ -1,0 +1,473 @@
+{
+  "schema_version": 3,
+  "revision_id": "architecture-009",
+  "kind": "public_content_canonical_integration",
+  "plan_version": 2,
+  "status": "frozen",
+  "base_commit": "b903b0518d784ada8f67d2828353454561f14e22",
+  "scope": "Complete the remaining five Constrained_Problem sources through Mathlib local inverse, one generic affine feasible ray in the existing FeasibleSet module, and existing mixed Farkas. Full public consumer recertification; local only.",
+  "prior_validation": {
+    "path": "experiment/optlib-merge/docs/architecture-008-validation.json",
+    "sha256": "3d08e8193510fdfa3a1aa81c75ae6a7e603c1ed0730e0d435667359ab66f8802"
+  },
+  "parent_revision": {
+    "revision_id": "architecture-008",
+    "sha256": "d7b4c812afe5a45089d404ad3750ae5ea72618750e3856801b0d5869e97900e7"
+  },
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Optimality/Constrained_Problem.lean",
+  "source_sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+  "selected_source_ids": [
+    "OPTLIB-0774",
+    "OPTLIB-0775",
+    "OPTLIB-0780",
+    "OPTLIB-0785",
+    "OPTLIB-0786"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0774",
+      "source_name": "LICQ_linearized_feasible_directions_sub_posTangentCone",
+      "source_kind": "theorem",
+      "action": "reuse_existing",
+      "recovery_declaration": "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_sub_posTangentCone",
+      "targets": [
+        {
+          "declaration": "HasStrictFDerivAt.localInverse_apply_image",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.eventually_right_inverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.to_localInverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasDerivAt.tendsto_slope_zero_right",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "unit_ids": [
+        "CNSTR-LICQ-CQ"
+      ],
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0775",
+      "source_name": "LICQ_linearized_feasible_directions_eq_posTangentCone",
+      "source_kind": "theorem",
+      "action": "reuse_existing",
+      "recovery_declaration": "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_eq_posTangentCone",
+      "targets": [
+        {
+          "declaration": "HasStrictFDerivAt.localInverse_apply_image",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.eventually_right_inverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.to_localInverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasDerivAt.tendsto_slope_zero_right",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "unit_ids": [
+        "CNSTR-LICQ-CQ"
+      ],
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0780",
+      "source_name": "first_order_neccessary_LICQ",
+      "source_kind": "theorem",
+      "action": "reuse_existing",
+      "recovery_declaration": "OptlibRecovery.Constrained.first_order_neccessary_LICQ",
+      "targets": [
+        {
+          "declaration": "farkas_lemma_mixed",
+          "file": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "unit_ids": [
+        "CNSTR-LICQ-KKT"
+      ],
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0785",
+      "source_name": "Linear_linearized_feasible_directions_eq_posTangentCone",
+      "source_kind": "theorem",
+      "action": "promote_or_abstract",
+      "recovery_declaration": "OptlibRecovery.Constrained.Linear_linearized_feasible_directions_eq_posTangentCone",
+      "targets": [
+        {
+          "declaration": "exists_pos_forall_mem_feasible_ray",
+          "file": "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ],
+      "unit_ids": [
+        "CNSTR-AFFINE-CQ"
+      ],
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0786",
+      "source_name": "first_order_neccessary_LinearCQ",
+      "source_kind": "theorem",
+      "action": "reuse_existing",
+      "recovery_declaration": "OptlibRecovery.Constrained.first_order_neccessary_LinearCQ",
+      "targets": [
+        {
+          "declaration": "farkas_lemma_mixed",
+          "file": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "unit_ids": [
+        "CNSTR-AFFINE-CQ-KKT"
+      ],
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    }
+  ],
+  "units": [
+    {
+      "id": "CNSTR-LICQ-CQ",
+      "source_ids": [
+        "OPTLIB-0774",
+        "OPTLIB-0775"
+      ],
+      "statement_dependencies": [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      "proof_dependencies": [
+        "CNSTR-LICQ-DIMENSION",
+        "CNSTR-LICQ-ROW-RANK",
+        "CNSTR-KERNEL-BASIS",
+        "CNSTR-ORTHOGONAL-BLOCK",
+        "CNSTR-ROW-STRICT-DERIVATIVE",
+        "CNSTR-INACTIVE-POSITIVE",
+        "CNSTR-ACTIVE-SUBSET",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      "targets": [
+        {
+          "declaration": "HasStrictFDerivAt.localInverse_apply_image",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.eventually_right_inverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasStrictFDerivAt.to_localInverse",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "HasDerivAt.tendsto_slope_zero_right",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "meaning": "LICQ补核后用canonical局部逆的取值、右逆、逆导数和斜率极限完整构造4.13序列切锥见证；子集和相等两来源共用四接口组合，不能记为二合一。反向用已验收必要条件，无v非零新假设。",
+      "status": "proposed",
+      "interface_status": "frozen"
+    },
+    {
+      "id": "CNSTR-LICQ-KKT",
+      "source_ids": [
+        "OPTLIB-0780"
+      ],
+      "statement_dependencies": [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-LAGRANGE-DATA"
+      ],
+      "proof_dependencies": [
+        "CNSTR-LICQ-CQ",
+        "CNSTR-GIVEN-CQ-KKT"
+      ],
+      "targets": [
+        {
+          "declaration": "farkas_lemma_mixed",
+          "file": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "meaning": "LICQ先给旧序列CQ，再由已验收给定CQ的混合Farkas证书恢复KKT；保留global目标可微、正负号及互补。",
+      "status": "proposed",
+      "interface_status": "frozen"
+    },
+    {
+      "id": "CNSTR-AFFINE-CQ",
+      "source_ids": [
+        "OPTLIB-0785"
+      ],
+      "statement_dependencies": [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-AFFINE-DATA",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      "proof_dependencies": [
+        "CNSTR-AFFINE-GRADIENT",
+        "CNSTR-TANGENT-NECESSARY"
+      ],
+      "targets": [
+        {
+          "declaration": "exists_pos_forall_mem_feasible_ray",
+          "file": "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ],
+      "meaning": "一般赋范空间仿射射线共享公共接口：无限等式/活动族、有限非活动族、点上连续/严格正和domain邻域；来源经仿射梯度表示构造δ/(k+1)序列，反向用必要条件。无新Complete/有限维/非零方向假设。",
+      "status": "proposed",
+      "interface_status": "frozen"
+    },
+    {
+      "id": "CNSTR-AFFINE-CQ-KKT",
+      "source_ids": [
+        "OPTLIB-0786"
+      ],
+      "statement_dependencies": [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA",
+        "CNSTR-AFFINE-DATA",
+        "CNSTR-LAGRANGE-DATA"
+      ],
+      "proof_dependencies": [
+        "CNSTR-AFFINE-CQ",
+        "CNSTR-GIVEN-CQ-KKT"
+      ],
+      "targets": [
+        {
+          "declaration": "farkas_lemma_mixed",
+          "file": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ],
+      "meaning": "仿射CQ和已验收给定CQ/KKT组合，复用同一个mixed Farkas主接口；不新增平行KKT包装。",
+      "status": "proposed",
+      "interface_status": "frozen"
+    }
+  ],
+  "new_public_declarations": [
+    "exists_pos_forall_mem_feasible_ray"
+  ],
+  "new_public_helpers": [],
+  "new_public_definitions": [],
+  "declaration_moves": {},
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "recovery": "experiment/optlib-merge/tests/ConstrainedCompletionRecovery.lean",
+  "smoke": "experiment/optlib-merge/tests/ConstrainedCompletionSmoke.lean",
+  "validation": {
+    "audit_names": [
+      "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_sub_posTangentCone",
+      "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_eq_posTangentCone",
+      "OptlibRecovery.Constrained.first_order_neccessary_LICQ",
+      "OptlibRecovery.Constrained.Linear_linearized_feasible_directions_eq_posTangentCone",
+      "OptlibRecovery.Constrained.first_order_neccessary_LinearCQ",
+      "exists_pos_forall_mem_feasible_ray",
+      "HasStrictFDerivAt.localInverse_apply_image",
+      "HasStrictFDerivAt.eventually_right_inverse",
+      "HasStrictFDerivAt.to_localInverse",
+      "HasDerivAt.tendsto_slope_zero_right",
+      "farkas_lemma_mixed"
+    ],
+    "data_names": []
+  },
+  "file_changes": [
+    {
+      "path": "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+      "before_sha256": "6a25d666ccf0f55bbda7ff9e4ebe88d3620584071e7084b745f21b6521e488cd",
+      "candidate_sha256": "93931fb28b324d050f9b054f6215708e2736b43ebe30172b06e20f7c1e6afb9c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedCompletionRecovery.lean",
+      "before_sha256": null,
+      "candidate_sha256": "6eff1c81b3249eb0f8948420231fdffb48b5d2b05299e39a4917b6f54c0c84ff"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedCompletionSmoke.lean",
+      "before_sha256": null,
+      "candidate_sha256": "ced6ab7300bb0d1c639b40d9ae6b58b98dd94dba96ed4cff67de69df4dd3d2fd"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/compile_public_transaction.py",
+      "before_sha256": null,
+      "candidate_sha256": "1847d5304026ae99d878b7dea76cecd9f13e1d19f8f85261161b7b31bbfb9123"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/git_reader.py",
+      "before_sha256": null,
+      "candidate_sha256": "d8d5ebbb112abddb1844d3d8459d03805ec1fe0ed73f24db123be8199f068804"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/owner_revisions.py",
+      "before_sha256": "f88c449bf0552e275b50ee1c4f17c1d7e2e503570f0f1c1342879d913a95a2c9",
+      "candidate_sha256": "183e53789e76a811b744f027d14773948179c706c3b1b40e4cf1db7a79a322d2"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_git_reader.py",
+      "before_sha256": null,
+      "candidate_sha256": "cbb2f9eaa4fa2ce1eefac739fa1b938b2e8f4750a73e79b77e96b01b80d8ff7e"
+    }
+  ],
+  "full_audit_source": "experiment/optlib-merge/runtime/constrained-completion-v2/full-audit.lean",
+  "generated_audit_sources": {
+    "experiment/optlib-merge/runtime/constrained-completion-v2/full-audit.lean": "de07cf564a2f051c50f7def5f21390f341aa9cb156ddd2f7ee85ad9254751015"
+  },
+  "compiler_path": "experiment/optlib-merge/tools/compile_public_transaction.py",
+  "new_consumer_nodes": [
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedCompletionRecovery.lean",
+      "sha256": "6eff1c81b3249eb0f8948420231fdffb48b5d2b05299e39a4917b6f54c0c84ff",
+      "kind": "source_certificate"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedCompletionSmoke.lean",
+      "sha256": "ced6ab7300bb0d1c639b40d9ae6b58b98dd94dba96ed4cff67de69df4dd3d2fd",
+      "kind": "architecture_smoke"
+    }
+  ],
+  "proof_declaration_dependencies": {
+    "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_sub_posTangentCone": [
+      "OptlibRecovery.Constrained.LICQ_mlen",
+      "OptlibRecovery.Constrained.LICQ_Axfullrank",
+      "OptlibRecovery.Constrained.LICQ_existZ",
+      "OptlibRecovery.Constrained.LICQ_injM",
+      "OptlibRecovery.Constrained.LICQ_strictfderiv_Ax_elem",
+      "OptlibRecovery.Constrained.LICQ_inactive_nhds",
+      "OptlibRecovery.Constrained.equality_constraint_active_set",
+      "HasStrictFDerivAt.localInverse_apply_image",
+      "HasStrictFDerivAt.eventually_right_inverse",
+      "HasStrictFDerivAt.to_localInverse",
+      "HasDerivAt.tendsto_slope_zero_right"
+    ],
+    "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_eq_posTangentCone": [
+      "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_sub_posTangentCone",
+      "OptlibRecovery.Constrained.linearized_feasible_directions_contain_tagent_cone"
+    ],
+    "OptlibRecovery.Constrained.first_order_neccessary_LICQ": [
+      "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_eq_posTangentCone",
+      "OptlibRecovery.Constrained.first_order_neccessary_general"
+    ],
+    "OptlibRecovery.Constrained.Linear_linearized_feasible_directions_eq_posTangentCone": [
+      "exists_pos_forall_mem_feasible_ray",
+      "OptlibRecovery.Constrained.LinearCQ_linear_constraint_gradient_eq",
+      "OptlibRecovery.Constrained.LinearCQ_linear_constraint_gradient_ineq",
+      "OptlibRecovery.Constrained.linearized_feasible_directions_contain_tagent_cone"
+    ],
+    "OptlibRecovery.Constrained.first_order_neccessary_LinearCQ": [
+      "OptlibRecovery.Constrained.Linear_linearized_feasible_directions_eq_posTangentCone",
+      "OptlibRecovery.Constrained.first_order_neccessary_general"
+    ],
+    "exists_pos_forall_mem_feasible_ray": []
+  },
+  "semantic_invariants": [
+    "Preserve every original full binder, C1 and global objective Differentiable, domain=univ, nonnegative inequality sign and negative Lagrangian sums.",
+    "Source old sequence tangent cone is not silently replaced by the modern same-named cone. Construct explicit scale/displacement witnesses and include v=0.",
+    "Public affine ray assumes only general normed real space, ordinary AffineMap infinite equality/active families and finite inactive family, ambient neighborhood and point continuity/positivity.",
+    "No new problem class, no new file for the public ray, no parallel public CQ/KKT wrappers.",
+    "No source imports from public modules; all815 source identities and prior507 full gates retained.",
+    "Source resources770/772/773 remain historical separately audited named source certificates and are not counted as public interfaces.",
+    "No sorry/admit/newaxiom, fixed Lean4.30/mathlib, serial lake env lean only; never lake build or remote writes.",
+    "Git batching caches only immutable full40hex blobs during one validation; no live/evidence/context or cross-round cache. Replacement refs/custom namespace disable batching; environment and default refs rechecked on close; failure cleanup and exact acceptance logic preserved."
+  ],
+  "auxiliary_write_set": [
+    "experiment/optlib-merge/docs/architecture-009-*.json",
+    "experiment/optlib-merge/docs/batches/constrained-completion-*",
+    "experiment/optlib-merge/docs/owner-revisions.json",
+    "experiment/optlib-merge/docs/merge-list.json",
+    "experiment/optlib-merge/docs/integration-units.json",
+    "experiment/optlib-merge/docs/merge-effects.json",
+    "experiment/optlib-merge/docs/merge-statistics.json",
+    "experiment/optlib-merge/docs/continuous-execution.json",
+    "experiment/optlib-merge/docs/CONSTRAINED_COMPLETION*.md",
+    "experiment/optlib-merge/README.md",
+    "experiment/optlib-merge/CONTINUOUS_MERGE.md",
+    "experiment/optlib-merge/MERGE*.md"
+  ],
+  "statement_declaration_dependencies": {
+    "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_sub_posTangentCone": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA",
+      "CNSTR-TANGENT-NECESSARY"
+    ],
+    "OptlibRecovery.Constrained.LICQ_linearized_feasible_directions_eq_posTangentCone": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA",
+      "CNSTR-TANGENT-NECESSARY"
+    ],
+    "OptlibRecovery.Constrained.first_order_neccessary_LICQ": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA",
+      "CNSTR-LAGRANGE-DATA"
+    ],
+    "OptlibRecovery.Constrained.Linear_linearized_feasible_directions_eq_posTangentCone": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA",
+      "CNSTR-AFFINE-DATA",
+      "CNSTR-TANGENT-NECESSARY"
+    ],
+    "OptlibRecovery.Constrained.first_order_neccessary_LinearCQ": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA",
+      "CNSTR-AFFINE-DATA",
+      "CNSTR-LAGRANGE-DATA"
+    ],
+    "exists_pos_forall_mem_feasible_ray": []
+  },
+  "retained_before_public_export": {
+    "path": "experiment/optlib-merge/runtime/indicator/after-full-expressions.json",
+    "sha256": "5b501dc3af48669bf42dec57286d13e57b2628821e9ea57f9e4cbd1d30f82907"
+  },
+  "amendments": [
+    {
+      "version": 2,
+      "reason": "Read-only full dependency review: distinguish LICQ from affine data, bind legacy sequence tangent cone in statement dependencies, include active and Lagrangian data in KKT. No mathematical source changes; v1 stopped before candidate, v2 serial verification uses a fresh runtime."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0318",
+    "OPTLIB-0319",
+    "OPTLIB-0320"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-source-4.13-contracts.json",
+      "sha256": "bc23e6ecf3b0142ec97c60810798840627e6ca97cec71e50a0e648382699cd0b"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-data-plan.json",
+      "sha256": "3d2b825d95564feedbc1c9590f2adb3821398a8012c3cd53d5f583cedff27e58"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/lasso-data-validation.json",
+      "sha256": "c5a564081ed603cc6ad64d87866decbd9d4b4bdda063aef93f761e8fabe70cae"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LassoDataRecovery.lean",
+      "sha256": "cf1ae759b1ab59f0b6a05e5b6f479f5fa595c2a83f86a57089f1176f5995c011"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LassoDataSmoke.lean",
+      "sha256": "3606ac121d72e4788d6188a0d941611c6408fff2e69d1694d21876782fb12636"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/lasso-data-full-audit.lean",
+      "sha256": "85ab177faaf5c372456e556b577d0f26afed247d9def287f6a47d20afb8cca8a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_lasso-data-full-audit.log",
+      "sha256": "3e2e95fd7ba2fd71739d0ddfea2a853c033bca2c3622970350f4546a5a59904a"
+    }
+  ],
+  "findings": [
+    "Only0318..20approved here;all15 LASSOsourcecontracts independently reviewed in4batches.",
+    "17to7fullEquiv;GramL2CLMnorm/reciprocalstep/μpos/Aneq/explicitp/fourPGprojection/PNatrate preserveoriginal.",
+    "666types69bodies noellipsis;exactRecoveryprefix,allcurrentowner/cert/Books/loghashesverified."
+  ],
+  "implementation_commit": "7bd5a2b7d7f27705d2a6ea8edccde90a9693e7cb"
+}

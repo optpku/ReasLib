@@ -1,0 +1,48 @@
+{
+  "result": "passed",
+  "revision_id": "docs-publication-049",
+  "mathematical_batch_finalized": "sqrt-uniform-046",
+  "base_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "formal_modules": 377,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "auxiliary_sources": 120,
+  "original_units": 439,
+  "admm_private_source_obligations": 168,
+  "old_complete_types_retained": 16,
+  "owner_constants_after": 21,
+  "new_mathematical_theorems": 3,
+  "new_compiler_helpers": 2,
+  "new_definitions": 0,
+  "old_serial_checks_verified": 80,
+  "fresh_serial_checks": 4,
+  "fresh_kernel_export_byte_exact": true,
+  "all_comment_overlays_code_exact": true,
+  "source_entries_gates_and_graphs_exact": true,
+  "source_ids_in_current_MD": 815,
+  "unit_ids_in_current_MD": 439,
+  "old_explanatory_files_archived_exact": 14,
+  "current_explanatory_files": 7,
+  "docs_plan": {
+    "path": "experiment/optlib-merge/docs/docs-slim-049-plan.json",
+    "sha256": "371d225671f6244da48985c6bdbbde7d28c2235f6251f9aa78227db09388418b"
+  },
+  "old_compile": {
+    "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/compile-results.json",
+    "sha256": "48241be204ebcd5933d6b6146febc318cf3de298ecf65a99c8ca9c178a194f3d"
+  },
+  "current_compile": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/current-compiles.json",
+    "sha256": "9dbfd9ca4f9617d421c4e2fdacafacab271aa27c53c618c04dde213377e6e143"
+  },
+  "current_exports": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/current-after-exports.json",
+    "sha256": "6ca8c1580a26a25e9889fd97fd0950c7cbe2c1a637947dcb1dc105bb85bc584b"
+  },
+  "comment_plan": {
+    "path": "experiment/optlib-merge/docs/comment-cleanup-047-plan.json",
+    "sha256": "f6e9581b306424190bd82f711e2bbd645eab52b23dd97f1327af7b01927a71bb"
+  },
+  "automation_status": "PAUSED",
+  "push_scope": "optlib-merge only"
+}

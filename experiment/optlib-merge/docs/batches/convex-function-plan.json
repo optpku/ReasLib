@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "frozen_for_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/ConvexFunction.lean",
+  "source_sha256": "9392d4084833fe2ed0f380096d06f61c6c875d71bb7e34aafdf51fc31993e7ef",
+  "target_baseline": "db7e6aa57cfbeee3f686949872dc15d518b88d52",
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0365",
+      "source_name": "point_proportion",
+      "source_kind": "lemma",
+      "source_header": "private lemma point_proportion {a b: ℝ} (_ : 0 ≤ a) (_ : 0 ≤ b) (sumab: a + b = 1)\n  (hpoint : x' = a • x + b • y) :  x - x' =  b • (x - y)",
+      "target_name": "AffineMap.left_vsub_lineMap",
+      "target_file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean"
+    },
+    {
+      "source_id": "OPTLIB-0366",
+      "source_name": "Convex_first_order_condition",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition {s : Set E}\n    (h : HasFDerivAt f (f' x) x) (hf : ConvexOn ℝ s f) (xs : x ∈ s) :\n    ∀ y ∈ s, f x + f' x (y - x) ≤ f y",
+      "target_name": "ConvexOn.firstOrder_of_hasFDerivAt",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0367",
+      "source_name": "Convex_first_order_condition_inverse",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition_inverse {f : E → ℝ} {f' : E → (E →L[ℝ] ℝ)}\n    {s : Set E} (h : ∀ x ∈ s, HasFDerivAt f (f' x) x) (h₁: Convex ℝ s)\n    (h₂ : ∀ (x : E), x ∈ s → ∀ (y : E), y ∈ s → f x + f' x (y - x) ≤ f y) : ConvexOn ℝ s f",
+      "target_name": "convexOn_of_forall_linear_support",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0368",
+      "source_name": "Convex_first_order_condition_iff",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition_iff (h₁ : Convex ℝ s) (h : ∀ x ∈ s, HasFDerivAt f (f' x) x) :\n    ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, f x + f' x (y - x) ≤ f y",
+      "target_name": "convexOn_iff_forall_fderiv_support",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0369",
+      "source_name": "Convex_monotone_gradient",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_monotone_gradient (hfun: ConvexOn ℝ s f) (h : ∀ x ∈ s , HasFDerivAt f (f' x) x) :\n    ∀ x ∈ s, ∀ y ∈ s, (f' x - f' y) (x - y) ≥ 0",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0370",
+      "source_name": "Convex_first_order_condition'",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition' (h : HasGradientAt f (f' x) x) (hf : ConvexOn ℝ s f)\n    (xs : x ∈ s) : ∀ (y : E), y ∈ s → f x + inner (f' x) (y - x) ≤ f y",
+      "target_name": "ConvexOn.firstOrder_of_hasFDerivAt",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0371",
+      "source_name": "Convex_first_order_condition_inverse'",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition_inverse'  (h : ∀ x ∈ s , HasGradientAt f (f' x) x)\n    (h₁ : Convex ℝ s) (h₂ : ∀ x : E, x ∈ s → ∀ y : E, y ∈ s → f x + inner (f' x) (y - x) ≤ f y) :\n    ConvexOn ℝ s f",
+      "target_name": "convexOn_of_forall_linear_support",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0372",
+      "source_name": "Convex_first_order_condition_iff'",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_first_order_condition_iff' (h₁ : Convex ℝ s) (h : ∀ x ∈ s, HasGradientAt f (f' x) x) :\n    ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, f x + inner (f' x) (y - x) ≤ f y",
+      "target_name": "convexOn_iff_forall_fderiv_support",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0373",
+      "source_name": "Convex_monotone_gradient'",
+      "source_kind": "theorem",
+      "source_header": "theorem Convex_monotone_gradient' (hfun: ConvexOn ℝ s f) (h : ∀ x ∈ s, HasGradientAt f (f' x) x) :\n    ∀ x ∈ s, ∀ y ∈ s, inner (f' x - f' y) (x - y) ≥ (0 : ℝ)",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0374",
+      "source_name": "monotone_gradient_convex'",
+      "source_kind": "theorem",
+      "source_header": "theorem monotone_gradient_convex' (h₁ : Convex ℝ s) (hf : ∀ x ∈ s, HasGradientAt f (f' x) x)\n    (mono: ∀ x ∈ s, ∀ y ∈ s, inner (f' x - f' y) (x - y) ≥ (0 : ℝ)) : ConvexOn ℝ s f",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0375",
+      "source_name": "monotone_gradient_iff_convex'",
+      "source_kind": "theorem",
+      "source_header": "theorem monotone_gradient_iff_convex' (h₁ : Convex ℝ s) (hf : ∀ x ∈ s, HasGradientAt f (f' x) x):\n    ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, inner (f' x - f' y) (x - y) ≥ (0 : ℝ)",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0376",
+      "source_name": "monotone_gradient_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem monotone_gradient_convex {f' : E → (E →L[ℝ] ℝ)} (h₁ : Convex ℝ s)\n    (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x)\n    (mono : ∀ x ∈ s, ∀ y ∈ s, (f' x - f' y) (x - y) ≥ 0) : ConvexOn ℝ s f",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0377",
+      "source_name": "montone_gradient_iff_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem montone_gradient_iff_convex {f' : E → (E →L[ℝ] ℝ)}\n    (h₁ : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x):\n    ConvexOn ℝ s f ↔  ∀ x ∈ s, ∀ y ∈ s, (f' x - f' y) (x - y) ≥ (0 : ℝ)",
+      "target_name": "convexOn_iff_monotone_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0378",
+      "source_name": "monotone_gradient_strict_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem monotone_gradient_strict_convex (hs : Convex ℝ s)\n    (hf : ∀ x ∈ s, HasGradientAt f (f' x) x)\n    (mono: ∀ x ∈ s, ∀ y ∈ s, x ≠ y → inner (f' x - f' y) (x - y) > (0 : ℝ)) :\n    StrictConvexOn ℝ s f",
+      "target_name": "strictConvexOn_iff_strictMono_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0379",
+      "source_name": "strict_convex_monotone_gradient",
+      "source_kind": "theorem",
+      "source_header": "theorem strict_convex_monotone_gradient (hf : ∀ x ∈ s, HasGradientAt f (f' x) x)\n    (h₁ : StrictConvexOn ℝ s f ) :\n    ∀ x ∈ s, ∀ y ∈ s, x ≠ y → inner (f' x - f' y) (x - y) > (0 : ℝ)",
+      "target_name": "strictConvexOn_iff_strictMono_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    },
+    {
+      "source_id": "OPTLIB-0380",
+      "source_name": "strict_convex_iff_monotone_gradient",
+      "source_kind": "theorem",
+      "source_header": "theorem strict_convex_iff_monotone_gradient\n    (hs: Convex ℝ s) (h : ∀ x ∈ s, HasGradientAt f (f' x) x) :\n    (∀ x ∈ s, ∀ y ∈ s, x ≠ y → inner (f' x - f' y) (x - y) > (0 : ℝ))\n    ↔ StrictConvexOn ℝ s f",
+      "target_name": "strictConvexOn_iff_strictMono_fderiv",
+      "target_file": "ReasLib/Analysis/Convex/FirstOrder.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/FirstOrder.lean": [
+      "convexOn_of_forall_linear_support",
+      "ConvexOn.firstOrder_of_hasFDerivAt",
+      "convexOn_iff_forall_fderiv_support",
+      "convexOn_iff_monotone_fderiv",
+      "strictConvexOn_iff_strictMono_fderiv"
+    ]
+  },
+  "public_interface_headers": {
+    "convexOn_of_forall_linear_support": "theorem convexOn_of_forall_linear_support {E : Type*} [AddCommGroup E] [Module ℝ E] {f : E → ℝ} {g : E → Module.Dual ℝ E} {s : Set E} (hs : Convex ℝ s) (h : ∀ x ∈ s, ∀ y ∈ s, f x + g x (y - x) ≤ f y) : ConvexOn ℝ s f",
+    "ConvexOn.firstOrder_of_hasFDerivAt": "theorem ConvexOn.firstOrder_of_hasFDerivAt {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {s : Set E} {x y : E} {f' : E →L[ℝ] ℝ} (hf : ConvexOn ℝ s f) (hfx : HasFDerivAt f f' x) (hx : x ∈ s) (hy : y ∈ s) : f x + f' (y - x) ≤ f y",
+    "convexOn_iff_forall_fderiv_support": "theorem convexOn_iff_forall_fderiv_support {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {f' : E → E →L[ℝ] ℝ} {s : Set E} (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) : ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, f x + f' x (y - x) ≤ f y",
+    "convexOn_iff_monotone_fderiv": "theorem convexOn_iff_monotone_fderiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {f' : E → E →L[ℝ] ℝ} {s : Set E} (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) : ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, 0 ≤ (f' x - f' y) (x - y)",
+    "strictConvexOn_iff_strictMono_fderiv": "theorem strictConvexOn_iff_strictMono_fderiv {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {f' : E → E →L[ℝ] ℝ} {s : Set E} (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) : StrictConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → 0 < (f' x - f' y) (x - y)"
+  },
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "canonical_review": "No same-contract multivariate API found; existing EReal/finite dimensional subdifferential API does not recover boundary/infinite-dimensional source. Reuse scalar Convex/Deriv along lineMap. Pure support inverse removes source unused differentiability.",
+  "public_helpers": [],
+  "private_helpers": "Affine path differentiability, difference identity and strict convex pullback may remain private.",
+  "write_set": [
+    "ReasLib/Analysis/Convex/FirstOrder.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/FirstOrder.lean": "6aae83d217a01a9f0a29187ac561f56676a3219edf8cb14254cb7fae55e99f7e"
+  }
+}

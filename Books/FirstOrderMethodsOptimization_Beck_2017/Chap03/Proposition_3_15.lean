@@ -19,7 +19,7 @@ local notation "E" => EuclideanSpace ℝ (Fin n)
 /-
 Proposition 3.15 is `source-facing`: the book states the Euclidean subdifferential as a subset of
 `ℝ^n`, so the main declaration should use the chapter Euclidean bridge/view owner
-`euclideanSubdifferentialAt`. The continuous-dual owner `subdifferentialAt` remains upstream in
+`innerProductSubdifferentialAt`. The continuous-dual owner `subdifferentialAt` remains upstream in
 Theorem 3.4 and should only appear through derived bridge lemmas, not as the main public surface
 of this proposition.
 -/
@@ -32,9 +32,9 @@ of this proposition.
 equivalent to the Euclidean norm bound `‖z‖ ≤ 1`. -/
 lemma mem_euclideanSubdifferentialAt_l2_norm_zero_iff_norm_le_one
     {z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖) (0 : E) ↔ ‖z‖ ≤ 1 := by
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖) (0 : E) ↔ ‖z‖ ≤ 1 := by
   -- Transport the owner-side norm criterion from Proposition 3.1 across the Euclidean bridge.
-  rw [mem_euclideanSubdifferentialAt_iff]
+  rw [mem_innerProductSubdifferentialAt_iff]
   simpa [subdifferentialAt] using
     (mem_strongDualSubdifferential_norm_zero_iff (g := toDualMap ℝ E z))
 
@@ -102,7 +102,7 @@ lemma gradient_l2_norm_eq_inv_smul {x : E} (hx : x ≠ 0) :
 subdifferential is the singleton containing the normalized vector `(1 / ‖x‖) • x` away from the
 origin, and it is the closed Euclidean unit ball at the origin. -/
 theorem euclidean_subdifferentialAt_l2_norm_eq_piecewise (x : E) :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖y‖) x =
+    innerProductSubdifferentialAt (fun y : E ↦ ‖y‖) x =
       if x = 0 then
         closedBall (0 : E) 1
       else
@@ -125,14 +125,14 @@ theorem euclidean_subdifferentialAt_l2_norm_eq_piecewise (x : E) :
 /-- At the origin, Proposition 3.15 identifies the Euclidean/vector-side norm subdifferential
 with the closed Euclidean unit ball. -/
 @[simp] theorem euclidean_subdifferentialAt_l2_norm_zero_eq_closedBall :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖y‖) (0 : E) = closedBall (0 : E) 1 := by
+    innerProductSubdifferentialAt (fun y : E ↦ ‖y‖) (0 : E) = closedBall (0 : E) 1 := by
   simpa using euclidean_subdifferentialAt_l2_norm_eq_piecewise (0 : E)
 
 /-- Away from the origin, Proposition 3.15 identifies the Euclidean/vector-side norm
 subdifferential with the singleton containing the normalized vector. -/
 theorem euclidean_subdifferentialAt_l2_norm_eq_singleton_of_ne_zero
     {x : E} (hx : x ≠ 0) :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖y‖) x = {‖x‖⁻¹ • x} := by
+    innerProductSubdifferentialAt (fun y : E ↦ ‖y‖) x = {‖x‖⁻¹ • x} := by
   simpa [hx] using euclidean_subdifferentialAt_l2_norm_eq_piecewise x
 
 end

@@ -69,9 +69,9 @@ theorem isMinOn_fermatWeberObjective_iff_balance_of_not_mem_range
   rw [isMinOn_univ_iff_zero_mem_subdifferentialAt]
   have hzero :
       ((0 : StrongDual ℝ E) ∈ subdifferentialAt (fermatWeberObjective ω a) x) ↔
-        (0 : E) ∈ euclideanSubdifferentialAt (fermatWeberObjective ω a) x := by
+        (0 : E) ∈ innerProductSubdifferentialAt (fermatWeberObjective ω a) x := by
     rw [← (InnerProductSpace.toDualMap ℝ E).map_zero]
-    exact (mem_euclideanSubdifferentialAt_iff).symm
+    exact (mem_innerProductSubdifferentialAt_iff).symm
   rw [hzero,
     euclidean_subdifferentialAt_fermatWeberObjective_eq_singleton_of_not_mem_range ω hω a x hx]
   simp [Set.mem_singleton_iff, fermatWeberBalanceTerm, eq_comm]
@@ -87,9 +87,9 @@ theorem isMinOn_fermatWeberObjective_iff_residualBound_at_site
   rw [isMinOn_univ_iff_zero_mem_subdifferentialAt]
   have hzero :
       ((0 : StrongDual ℝ E) ∈ subdifferentialAt (fermatWeberObjective ω a) (a j)) ↔
-        (0 : E) ∈ euclideanSubdifferentialAt (fermatWeberObjective ω a) (a j) := by
+        (0 : E) ∈ innerProductSubdifferentialAt (fermatWeberObjective ω a) (a j) := by
     rw [← (InnerProductSpace.toDualMap ℝ E).map_zero]
-    exact (mem_euclideanSubdifferentialAt_iff).symm
+    exact (mem_innerProductSubdifferentialAt_iff).symm
   rw [hzero,
     euclidean_subdifferentialAt_fermatWeberObjective_eq_image_closedBall_at_site ω hω a ha j]
   rw [zero_mem_translateClosedBall_iff_norm_le]

@@ -13,7 +13,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Complete
 
 /- Algorithm 8.3 is `source-facing` in the constrained first-order API. The canonical owner data
 for the projection step is the chapter map `metricProjection`, and the canonical owner for a chosen
-Euclidean subgradient is `euclideanSubdifferentialAt`. Since the iterate is projected back onto the
+Euclidean subgradient is `innerProductSubdifferentialAt`. Since the iterate is projected back onto the
 feasible set at every step, the recursive sequence is most naturally valued in the subtype `C`. -/
 
 /-- Algorithm 8.3: for a nonempty closed convex feasible set `C`, a feasible initial point `x0`,
@@ -47,7 +47,7 @@ def projected_subgradient_method_is_admissible
     (hC_convex : Convex ℝ C) (g : ℕ → C → E) (t : ℕ → ℝ) (x0 : C) : Prop :=
   ∀ k,
     g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k) ∈
-        euclideanSubdifferentialAt f
+        innerProductSubdifferentialAt f
           (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k) ∧
       0 < t k
 
@@ -104,7 +104,7 @@ theorem projected_subgradient_method_subgradient_mem
     (h : projected_subgradient_method_is_admissible f C hC_nonempty hC_closed hC_convex g t x0)
     (k : ℕ) :
     g k (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k) ∈
-      euclideanSubdifferentialAt f
+      innerProductSubdifferentialAt f
         (projected_subgradient_method C hC_nonempty hC_closed hC_convex g t x0 k) := by
   -- The admissibility predicate stores subgradient membership as its first component.
   exact (h k).1

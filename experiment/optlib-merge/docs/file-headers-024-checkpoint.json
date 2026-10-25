@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "revision_id": "file-headers-024",
+  "status": "accepted",
+  "kind": "leading_comment_only",
+  "base_commit": "9ea13ed593f594bbccfe2b3fafd84a3c277ab201",
+  "manifest": {
+    "path": "experiment/optlib-merge/docs/file-headers-024.json",
+    "sha256": "b4a2f57d37be78ae181f46551f8a51fd1cd6eca369824cdebf9d793523ee9498"
+  },
+  "validation": {
+    "path": "experiment/optlib-merge/runtime/file-headers-024/validation.json",
+    "sha256": "e546409fe1d466fd0f0a59829a9ac2fd22f15d97b65776ed4534d5758bd43896"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_file_headers.py",
+    "sha256": "126248a9c94781808f21ef92ab1bb5f588c834d35f737106ee3c315caf15fe8e"
+  },
+  "public_lean_modules": 370,
+  "chenyi_li_added": 323,
+  "existing_chenyi_li_attribution_retained": 47,
+  "preexisting_copyright_notices_retained": 55,
+  "original_module_bytes_retained_as_exact_suffix": true,
+  "original_source_ids": 815,
+  "new_mathematics": 0,
+  "lean_verification": "All370moduleheaders parsed with Lean;3representative modules elaborated; prior accepted mathematical validator passed on exact9ea13ed pre-header Git subject.",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "accepted_at_utc": "2026-10-24T11:54:14.493332+00:00"
+}

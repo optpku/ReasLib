@@ -1,0 +1,132 @@
+{
+  "verdict": "approved",
+  "revision_id": "ereal-power-037",
+  "base_commit": "2f6ee6bba89b2f7e60ef1cf8b150f8cb0824c0df",
+  "reviewer": "source_contract_audit",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_source_obligations_preserved": 168,
+    "new_source_acceptances": 0,
+    "old_complete_exports": 5,
+    "current_complete_exports": 9,
+    "old_full_types_alpha_identical": 5,
+    "old_definition_bodies_alpha_identical": 1,
+    "new_public_theorems": 4,
+    "new_definitions": 0,
+    "new_private_mathematical_helpers": 1,
+    "formal_modules": 377,
+    "old_formal_modules_byte_identical": 372,
+    "core_compilation_records": 13,
+    "consumer_compilation_records": 72,
+    "total_compilation_records": 85
+  },
+  "reviewed_files": [
+    {
+      "path": "ReasLib.lean",
+      "sha256": "ecb2b817d95c44f30b57c34490ef7ac4a803feba9c07c84a99e2c3516da18615"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Desingularizer.lean",
+      "sha256": "5772a39ab4565e35084ac1b32a8bb2e4f76f6169feef1d75e54d578d203e6978"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Quadratic.lean",
+      "sha256": "687e51ea1c2a56ee171b349a265136723d57b30fcc73c1e45872117e91329543"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Smooth.lean",
+      "sha256": "691f656402786677157a5e0044ec6eefce043029dda371e6decc62213198dfed"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Smooth.lean",
+      "sha256": "d336067893cce1d456ccc1fdc0a68f793bbd4c8537147f899bc1cb2d9def00c7"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/QuadraticKLSmoke.lean",
+      "sha256": "949c4f61dbf2759c509b6d5faa0cf6a8459d03dd6e141cab4f2510e6977cea2a"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-power-037-plan.json",
+      "sha256": "32eb483de51e510dc3f6118c82f1214ec7f02468f1564e6b93a0bea83334cb2f"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-power-037-effects.json",
+      "sha256": "0de9be47b2f3b4b6bb7ba7c3c8f0dd94869c33d58c4acf3bc74431219f2e746b"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_ereal_power.py",
+      "sha256": "d92e5e79215211968d8a81e42d389e4f4f1093486dbb55341d6954cb41ca7d4d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/compile-results.json",
+      "sha256": "58ee069a4d6513a86f4618843a2e91113074f1711830eca0db5331d9d67b03b7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/before-exports.json",
+      "sha256": "3345ae601ee2a48ff96f364f57737e08175aa8fbb5be7145ed185e4a99a19adb"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/before-export-check.json",
+      "sha256": "68f7c7a80910c00f429d57141d11d5335847e6a6b8dcb154e3e22f96cb80bca1"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/after-exports.json",
+      "sha256": "bbac9327e3d806db2487e83d43e5c2c78f6b7db8624d52be087a5b98bc0d7ba0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/export-check.json",
+      "sha256": "addbef199a401657abaa9f8c067dea6d1efd6940a1421f6bdc440f29aae3ed73"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/baseline-receipt.json",
+      "sha256": "8c22602a9c822547ed5a49ab035bb59c1c7e7901ce907b80090039a213153b8a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "17c51a2777d9646f4ffe30be34b01f7423b7a83a1f1744948d6ffff606904bc3"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "f7ed2cab036b4fdc8d0304b51e948e4aaf0654093e121aa9aa1f737d2a65c125"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "816ba4aa5bebfe363c649bb0f93747a5daca5be32d05e6bd38b353c064dc00c5"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "d199bc792400691667467dc75518341d4c2b6eafdfcb8be0fb26100d50d9de8e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "3508cee8dcdf66a318d29b6387b113024406ef86696e1b0d3c79cc70dd21c747"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "0cfc3809b8a78444091c5d39a06267a235f5fab1267dba13f61fca05de28ecf4"
+    }
+  ],
+  "findings": [
+    "All85compile andbefore/afterexports0,matching source/compiledsource/loghashes.5oldfulltypes/1IsKLDescbodyalphaidentical;4newpublictheorems;standard3axioms only.",
+    "Actualexporttypes localdualSmooth noInner/Complete/FiniteDim,quadraticmodels noComplete/FiniteDim.",
+    "OldvectorONLYforwardblockmodified;oldheader/privates/reverse/nexttheoremexact after2imports;forwarddualbridge+injectivity,noinverseRiesz.",
+    "OldDesigliteralprefix after2imports,rootonly2imports,372otherformal/oldguards/recoverytests/READMEbyteexact;reportsAGENTSappendonly.",
+    "PrivatequadraticFDhelper1 actual2publicconsumers,separatefrom4publicadditions.",
+    "Powera>0,0<q<=1,etaany;quadKLnormDualStrong/sqrtφ.",
+    "ActualREALgeometrictrajectory every stepmoves/everyenergypositiveband,allpremises independentlyprovedbefore036interfaces;thisisinfiniteSEQUENCE,notinfinite-dimensionaltest.",
+    "Freshbeforeexporter/baseownerSHA/historyanchors match. Ledgers/sourceMap onlynewrootmarker,alloriginal815identities/contracts/gates/targets/anchors/effectgraphs unchanged."
+  ],
+  "limits": [
+    "Reviewer didnotwrite/runLean.",
+    "Approvalbindsstablebytes/actualevidence.",
+    "Finalvalidator/checkpoint separate."
+  ]
+}

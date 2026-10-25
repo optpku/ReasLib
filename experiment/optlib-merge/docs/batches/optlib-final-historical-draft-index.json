@@ -1,0 +1,35 @@
+{
+  "reason": "Preserve all working records; these drafts are not current acceptance evidence. Use owner-revisions and architecture-016 final report.",
+  "records": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-012-acceptance-candidate.json",
+      "sha256": "86fea9b9f1ae3a09e730e2c471e11ee2011f2a09e1be6742c5b309d255d1a241",
+      "status": "historical_unaccepted_or_superseded_preparation",
+      "authoritative_final_revision": "architecture-016"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-012-acceptance-validation.json",
+      "sha256": "e0101a9bcbe60f365b32d1f10ad7bfe822fdc5024668640c4e57dedfebacb537",
+      "status": "historical_unaccepted_or_superseded_preparation",
+      "authoritative_final_revision": "architecture-016"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/admm-block-independent-contract-review.json",
+      "sha256": "fab0bc1595c64fb6cca492d992b32734bec2fbf8d25a70c42f2629b3e30dabfa",
+      "status": "historical_unaccepted_or_superseded_preparation",
+      "authoritative_final_revision": "architecture-016"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/admm-block-source-attribution.json",
+      "sha256": "376fd52b5dae2d148ed31f783974f5d7a59d4d8d6a9cf0df3fac2c0ca952f5a0",
+      "status": "historical_unaccepted_or_superseded_preparation",
+      "authoritative_final_revision": "architecture-016"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/plans/admm-descent.json",
+      "sha256": "baacf2ab7079fb70bc2714247c9618118d002761c08bf7fe4ac02256e961f1cf",
+      "status": "historical_unaccepted_or_superseded_preparation",
+      "authoritative_final_revision": "architecture-016"
+    }
+  ]
+}

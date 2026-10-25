@@ -1,0 +1,283 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
+module
+
+public import Mathlib.Data.EReal.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.LinearAlgebra.Dual.Defs
+public import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+public import Mathlib.Analysis.Normed.Module.Basic
+public import Mathlib.Topology.Instances.EReal.Lemmas
+public import Mathlib.Topology.Sequences
+public import Mathlib.Topology.ContinuousOn
+public import Mathlib.Topology.Constructions
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Positivity
+
+@[expose] public section
+
+universe u v
+
+section
+
+variable {E : Type u}
+
+/-- The effective domain of an extended real-valued function is the set of points where its
+value is strictly below `+∞`. -/
+def effective_domain (f : E → EReal) : Set E := {x | f x < ⊤}
+
+/-- A point belongs to the effective domain exactly when the function value is strictly less than
+`∞`. -/
+@[simp] lemma mem_effective_domain {f : E → EReal} {x : E} :
+    x ∈ effective_domain f ↔ f x < ⊤ :=
+  Iff.rfl
+
+/-- An extended-real-valued function with empty effective domain is constantly `⊤`. -/
+lemma forall_eq_top_of_not_effectiveDomain_nonempty (h₁ : E → EReal)
+    (h_empty : ¬ (effective_domain h₁).Nonempty) :
+    ∀ x, h₁ x = ⊤ := by
+  intro x
+  by_cases hx : h₁ x = ⊤
+  · exact hx
+  -- Any finite point would contradict emptiness of the effective domain.
+  · have hx_mem : x ∈ effective_domain h₁ := by
+      rw [mem_effective_domain]
+      exact lt_top_iff_ne_top.mpr hx
+    exact False.elim (h_empty ⟨x, hx_mem⟩)
+
+/-- The finite domain of an extended-real-valued function consists of the points in its
+effective domain whose value is not `⊥`. -/
+def finite_domain (f : E → EReal) : Set E :=
+  {x | x ∈ effective_domain f ∧ f x ≠ ⊥}
+
+/-- A point belongs to the finite domain exactly when it belongs to the effective domain and
+the function value is not `⊥`. -/
+@[simp] theorem mem_finite_domain {f : E → EReal} {x : E} :
+    x ∈ finite_domain f ↔ x ∈ effective_domain f ∧ f x ≠ ⊥ :=
+  Iff.rfl
+
+/-- If a function never takes the value `⊥`, its finite domain equals its effective domain. -/
+theorem finite_domain_eq_effective_domain {f : E → EReal} (h_ne_bot : ∀ x, f x ≠ ⊥) :
+    finite_domain f = effective_domain f := by
+  ext x
+  simp [finite_domain, h_ne_bot x]
+
+end
+
+section
+
+variable {V : Type u} {E : Type v}
+variable [NormedAddCommGroup V] [NormedSpace ℝ V]
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- The finite domain of an affine precomposition is the preimage of the finite domain. -/
+@[simp] lemma finite_domain_precompose_affineMap_eq_preimage
+    (f : E → EReal) (φ : V →ᵃ[ℝ] E) :
+    finite_domain (fun y ↦ f (φ y)) = φ ⁻¹' finite_domain f := by
+  ext y
+  simp [finite_domain, effective_domain]
+
+end
+
+section
+
+variable {E : Type u} {ι : Type v} [Fintype ι]
+
+open scoped BigOperators
+
+omit [Fintype ι] in
+/-- A finite sum of extended real values is not bottom if every summand is not bottom. -/
+theorem finset_sum_ne_bot_of_forall_neBot
+    (f : ι → E → EReal) (s : Finset ι)
+    (h_ne_bot : ∀ i ∈ s, ∀ y : E, f i y ≠ ⊥) (x : E) :
+    s.sum (fun i ↦ f i x) ≠ ⊥ := by
+  classical
+  revert h_ne_bot
+  refine Finset.induction_on s ?_ ?_
+  · intro h_ne_bot
+    simp
+  · intro i s hi ih h_ne_bot
+    have hi_ne_bot : f i x ≠ ⊥ := h_ne_bot i (Finset.mem_insert_self i s) x
+    have hs_ne_bot :
+        s.sum (fun j ↦ f j x) ≠ ⊥ := by
+      apply ih
+      intro j hj y
+      exact h_ne_bot j (Finset.mem_insert_of_mem hj) y
+    simp [Finset.sum_insert, hi, hi_ne_bot, hs_ne_bot]
+
+omit [Fintype ι] in
+/-- For a finite family of functions that avoid bottom, a point belongs to the effective domain of
+their sum exactly when it belongs to every summand’s effective domain. -/
+theorem mem_effectiveDomain_finset_sumOn_iff_forall
+    (f : ι → E → EReal) (s : Finset ι)
+    (h_ne_bot : ∀ i ∈ s, ∀ y : E, f i y ≠ ⊥) (x : E) :
+    x ∈ effective_domain (fun y ↦ s.sum (fun i ↦ f i y)) ↔
+      ∀ i ∈ s, x ∈ effective_domain (f i) := by
+  classical
+  revert h_ne_bot
+  refine Finset.induction_on s ?_ ?_
+  · intro h_ne_bot
+    simp [effective_domain]
+  · intro i s hi ih h_ne_bot
+    have hi_ne_bot : f i x ≠ ⊥ := h_ne_bot i (Finset.mem_insert_self i s) x
+    have hs_ne_bot :
+        s.sum (fun j ↦ f j x) ≠ ⊥ :=
+      finset_sum_ne_bot_of_forall_neBot f s
+        (fun j hj y ↦ h_ne_bot j (Finset.mem_insert_of_mem hj) y) x
+    constructor
+    · intro hx
+      have hx_insert : f i x + s.sum (fun j ↦ f j x) < ⊤ := by
+        simpa [effective_domain, Finset.sum_insert, hi] using hx
+      have hx_ne_top : f i x + s.sum (fun j ↦ f j x) ≠ ⊤ := by
+        exact lt_top_iff_ne_top.mp hx_insert
+      have hsplit :
+          f i x ≠ ⊤ ∧ s.sum (fun j ↦ f j x) ≠ ⊤ :=
+        (EReal.add_ne_top_iff_ne_top₂ hi_ne_bot hs_ne_bot).mp hx_ne_top
+      intro j hj
+      rcases Finset.mem_insert.mp hj with rfl | hj'
+      · exact lt_top_iff_ne_top.mpr hsplit.1
+      · exact
+          (ih (fun k hk y ↦ h_ne_bot k (Finset.mem_insert_of_mem hk) y)).mp
+            (lt_top_iff_ne_top.mpr hsplit.2) j hj'
+    · intro hx
+      have hix : f i x ≠ ⊤ :=
+        lt_top_iff_ne_top.mp (hx i (Finset.mem_insert_self i s))
+      have hsx :
+          s.sum (fun j ↦ f j x) ≠ ⊤ := by
+        apply lt_top_iff_ne_top.mp
+        exact
+          (ih (fun k hk y ↦ h_ne_bot k (Finset.mem_insert_of_mem hk) y)).mpr
+            (fun j hj ↦ hx j (Finset.mem_insert_of_mem hj))
+      simpa [effective_domain, Finset.sum_insert, hi] using
+        (lt_top_iff_ne_top.mpr <|
+          (EReal.add_ne_top_iff_ne_top₂ hi_ne_bot hs_ne_bot).mpr ⟨hix, hsx⟩)
+
+/-- The effective domain of a finite sum of functions that avoid bottom is the intersection of
+their effective domains. -/
+theorem effectiveDomain_fintype_sum_eq_iInter_of_forall_neBot
+    (f : ι → E → EReal) (h_ne_bot : ∀ i, ∀ y : E, f i y ≠ ⊥) :
+    effective_domain (fun y ↦ ∑ i, f i y) = ⋂ i, effective_domain (f i) := by
+  classical
+  ext x
+  rw [Set.mem_iInter]
+  simpa using
+    mem_effectiveDomain_finset_sumOn_iff_forall
+      f Finset.univ (fun i _ y ↦ h_ne_bot i y) x
+
+omit [Fintype ι] in
+/-- The effective domain of a sum over a finite set of functions that avoid bottom is the
+intersection of the corresponding effective domains. -/
+theorem effectiveDomain_finset_sumOn_eq_iInter_of_forall_neBot
+    (f : ι → E → EReal) (s : Finset ι)
+    (h_ne_bot : ∀ i ∈ s, ∀ y : E, f i y ≠ ⊥) :
+    effective_domain (fun y ↦ s.sum (fun i ↦ f i y)) = ⋂ i ∈ s, effective_domain (f i) := by
+  classical
+  ext x
+  simpa [Set.mem_iInter] using
+    mem_effectiveDomain_finset_sumOn_iff_forall f s h_ne_bot x
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- Subtracting a real linear functional leaves the effective domain of an extended-real-valued
+function unchanged. -/
+theorem effectiveDomain_sub_pairing_eq
+    (h : E → EReal) (η : Module.Dual ℝ E) :
+    effective_domain (fun z ↦ h z - (η z : EReal)) = effective_domain h := by
+  ext x
+  rw [mem_effective_domain, mem_effective_domain]
+  constructor
+  · intro hx
+    by_contra htop
+    have htop' : h x = ⊤ := le_antisymm le_top (not_lt.mp htop)
+    have hnotlt : ¬ h x - (η x : EReal) < ⊤ := by
+      simp [htop', sub_eq_add_neg]
+    exact hnotlt hx
+  · intro hx
+    by_cases hbot : h x = ⊥
+    · -- If `h x = ⊥`, subtracting a finite value keeps the value below `⊤`.
+      simp [hbot, sub_eq_add_neg]
+    · have htop : h x ≠ ⊤ := (lt_top_iff_ne_top.mp hx)
+      have hshift_ne_top : h x + (-(η x : EReal)) ≠ ⊤ := by
+        exact (EReal.add_ne_top_iff_ne_top₂ hbot (by simp)).2 ⟨htop, by simp⟩
+      simpa [sub_eq_add_neg] using lt_top_iff_ne_top.mpr hshift_ne_top
+
+/-- Subtracting a real linear functional from a function that avoids bottom preserves avoidance of
+bottom. -/
+theorem sub_pairing_neBot
+    (h : E → EReal) (η : Module.Dual ℝ E)
+    (h_ne_bot : ∀ z : E, h z ≠ ⊥) :
+    ∀ z : E, (fun y ↦ h y - (η y : EReal)) z ≠ ⊥ := by
+  intro z
+  change h z + (-(η z : EReal)) ≠ ⊥
+  intro hbot
+  rcases EReal.add_eq_bot_iff.mp hbot with hh | hη
+  · exact h_ne_bot z hh
+  · exact EReal.coe_ne_top _ (EReal.neg_eq_bot_iff.mp hη)
+
+end
+
+section
+
+open Filter
+open scoped Topology
+
+variable {E : Type u} [TopologicalSpace E] [FirstCountableTopology E] {g : E → EReal}
+
+/-- In a first-countable domain, continuity of an extended-real-valued function on its effective
+domain is equivalent to preservation of limits of sequences valued in that domain. -/
+public theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
+    ContinuousOn g (effective_domain g) ↔
+      ∀ x : ℕ → effective_domain g, ∀ xstar : effective_domain g,
+        Tendsto (fun n ↦ (x n : E)) atTop (𝓝 (xstar : E)) →
+          Tendsto (fun n ↦ g (x n : E)) atTop (𝓝 (g (xstar : E))) := by
+  rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous, SeqContinuous]
+  constructor
+  · intro hg x xstar hx
+    simpa using hg ((tendsto_subtype_rng).2 hx)
+  · intro hg x xstar hx
+    simpa using hg x xstar ((tendsto_subtype_rng).1 hx)
+
+end
+
+section
+
+variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/-- A sufficiently short positive ray from an interior point of the effective domain remains
+in the effective domain. -/
+lemma exists_smallRightInterval_ray_subset_effectiveDomain
+    (f : E → EReal) {x d : E} (hx : x ∈ interior (effective_domain f)) (hd : d ≠ 0) :
+    ∃ ε > 0, ∀ t : ℝ, t ∈ Set.Ioc (0 : ℝ) ε → x + t • d ∈ effective_domain f := by
+  -- Choose a ball around `x` inside the effective domain, then shrink the ray so the whole
+  -- interval `t ∈ (0, ε]` stays strictly inside that ball.
+  rcases Metric.mem_nhds_iff.1 (isOpen_interior.mem_nhds hx) with ⟨R, hR_pos, hR_subset⟩
+  have hnorm : 0 < ‖d‖ := norm_pos_iff.mpr hd
+  let ε : ℝ := R / (2 * ‖d‖)
+  have hε_pos : 0 < ε := by
+    dsimp [ε]
+    positivity
+  refine ⟨ε, hε_pos, ?_⟩
+  intro t ht
+  have ht_mul : t * ‖d‖ ≤ ε * ‖d‖ := by
+    exact mul_le_mul_of_nonneg_right ht.2 hnorm.le
+  have htwo_norm : 2 * ‖d‖ ≠ 0 := by
+    positivity
+  have hε_mul : ε * ‖d‖ = R / 2 := by
+    dsimp [ε]
+    field_simp [htwo_norm]
+  have hdist : dist (x + t • d) x < R := by
+    rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg ht.1.le]
+    nlinarith [ht_mul, hR_pos]
+  exact interior_subset (hR_subset (by simpa [Metric.mem_ball] using hdist))
+
+end

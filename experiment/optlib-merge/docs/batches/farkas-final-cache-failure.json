@@ -1,0 +1,9 @@
+{
+  "status": "resolved_by_compiling_existing_import_closure",
+  "failure_kind": "missing_existing_book_import_olean",
+  "source_unchanged": true,
+  "log": "experiment/optlib-merge/runtime/farkas-final-first-example-missing-cache.log",
+  "log_sha256": "5b24e64ac25393f9790c69710a406796a1a21ac91af6fe91a5c012cda8f1e15b",
+  "resolution_evidence": "experiment/optlib-merge/docs/batches/farkas-book-prerequisites.json",
+  "not_a_mathematical_proof_failure": true
+}

@@ -27,7 +27,7 @@ the surrounding `ℓ∞/ℓ¹` pair identifies:
   coordinate functional represented by an `ℓ¹` vector on `WithLp (⊤ : ENNReal)`;
 - `LinearMap.toContinuousLinearMap` as the canonical bridge from that finite-dimensional linear
   functional to the continuous-dual owner used by `Λ[·]`;
-- `euclideanSubdifferentialAt` as the Chapter 3 owner on the Euclidean coordinate model, with
+- `innerProductSubdifferentialAt` as the Chapter 3 owner on the Euclidean coordinate model, with
   `subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints` and
   `l1CoordinateSubgradientVectors` giving its coordinatewise `ℓ¹` sign-cube companion;
 - `primalCounterparts_eq_preimage_subdifferentialAt_norm` from Definition 10.64 as the chapter
@@ -37,7 +37,7 @@ The primitive data are only the coefficient vector `a : E*`, so the public state
 on `Λ[LinearMap.toContinuousLinearMap (lpPairingDual (⊤ : ENNReal) (ofLp a))]` rather than
 introducing a second local name for the same functional. The Euclidean point `toLp 2 (ofLp a)` and
 the coordinate transport `coordToLinf` are derived bridge data. The first theorem therefore uses
-the Chapter 3 owner `euclideanSubdifferentialAt`, and the coordinatewise sign-cube description is
+the Chapter 3 owner `innerProductSubdifferentialAt`, and the coordinatewise sign-cube description is
 kept as a companion theorem. -/
 
 -- Proof sketch: use `primalCounterparts_eq_preimage_subdifferentialAt_norm` to identify
@@ -202,7 +202,7 @@ theorem primalCounterparts_lpPairingDual_top_eq_image_euclideanSubdifferentialAt
     (a : E*) :
     Λ[LinearMap.toContinuousLinearMap (lpPairingDual (⊤ : ENNReal) (ofLp a))] =
       coordToLinf ''
-        euclideanSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) := by
+        innerProductSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) := by
   ext z
   -- Compare both sides through the same coordinatewise sign constraints.
   calc
@@ -211,22 +211,22 @@ theorem primalCounterparts_lpPairingDual_top_eq_image_euclideanSubdifferentialAt
           ∀ i, a i = 0 → |z i| ≤ 1 :=
       mem_primalCounterparts_lpPairingDual_top_iff a
     _ ↔ toLp 2 (ofLp z) ∈
-        euclideanSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) := by
+        innerProductSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) := by
           simpa using
             (mem_euclideanSubdifferentialAt_l1_norm_iff
               (x := toLp 2 (ofLp a)) (z := toLp 2 (ofLp z))).symm
     _ ↔ z ∈
         coordToLinf ''
-          euclideanSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) :=
+          innerProductSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)) :=
       (mem_image_coordToLinf_iff
-        (euclideanSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)))).symm
+        (innerProductSubdifferentialAt (fun y : E₂ ↦ ‖toLp 1 (ofLp y)‖) (toLp 2 (ofLp a)))).symm
 
 -- Proof sketch: combine the transported-owner theorem above with
 -- `subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints`. Under the `coordToLinf`
 -- transport, Euclidean coordinates are exactly the original `Fin n → ℝ` coordinates, so the
 -- right-hand side becomes the familiar coordinatewise sign-cube formula.
 /-- Proposition 10.61: after unpacking the transported Chapter 3 owner
-`euclideanSubdifferentialAt`, the source set `Λ_a` is the coordinatewise sign cube
+`innerProductSubdifferentialAt`, the source set `Λ_a` is the coordinatewise sign cube
 `{z : ℝ^n | z_i = sgn(a_i)` on the nonzero coordinates of `a`, and `|z_j| ≤ 1` on the zero
 coordinates}. In the textbook nonzero case, this is the usual description of
 `∂ h(a)` for `h(x) = ‖x‖₁`. -/

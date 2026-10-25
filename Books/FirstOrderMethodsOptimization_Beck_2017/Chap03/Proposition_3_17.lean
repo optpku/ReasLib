@@ -15,12 +15,12 @@ variable {ι : Type u}
 
 /- This item is a `bridge/view` statement in the chapter Euclidean subdifferential API. The
 owner abstraction is `subdifferentialAt` from Theorem 3.4, and its canonical vector-side bridge is
-`euclideanSubdifferentialAt`. The only source-facing content here is the coordinate sign-cube
+`innerProductSubdifferentialAt`. The only source-facing content here is the coordinate sign-cube
 description of that owner set for the `ℓ₁` norm, now written through mathlib's canonical
 `WithLp 1` norm on finite products, so the theorem should use the bridge directly rather than
 re-expand the `toDualMap` preimage by hand. -/
 
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 
 -- Semantic recall note: `lean_leansearch` produced only generic absolute-value derivative facts,
 -- not a reusable local `ℓ₁` subgradient formula, so this item stays source-facing.
@@ -76,7 +76,7 @@ that every coordinate belongs to the scalar subdifferential of `t ↦ |t|`. -/
 lemma mem_l1CoordinateSubgradientVectors_iff_forall_coordinateScalarSubgradient
     {x w : ι → ℝ} :
     w ∈ l1CoordinateSubgradientVectors x ↔
-      ∀ i, w i ∈ euclideanSubdifferentialAt (fun t : ℝ ↦ |t|) (x i) := by
+      ∀ i, w i ∈ innerProductSubdifferentialAt (fun t : ℝ ↦ |t|) (x i) := by
   rw [mem_l1CoordinateSubgradientVectors_iff]
   constructor
   · rintro ⟨hsign, hzero⟩ i
@@ -108,7 +108,7 @@ local notation "E" => EuclideanSpace ℝ ι
 -- callable scalar companion `mem_euclideanSubdifferentialAt_abs_iff_sign_or_bound` from
 -- Proposition 3.16 on each coordinate. The resulting statement is expressed directly through the
 -- chapter bridge
--- `euclideanSubdifferentialAt`, with the objective written via the canonical Chapter 6 owner
+-- `innerProductSubdifferentialAt`, with the objective written via the canonical Chapter 6 owner
 -- `EuclideanSpace.l1Norm`, i.e. `‖·‖₁`, on finite products.
 
 /-- Helper for Proposition 3.17: the Euclidean/Riesz pairing with `toLp 2 w` is the coordinate
@@ -131,12 +131,12 @@ lemma coordinatePairing_toLp_sub
 /-- Helper for Proposition 3.17: every global Euclidean subgradient of the
 `ℓ₁` norm restricts to a scalar subgradient of `t ↦ |t|` on each coordinate. -/
 lemma coordinateScalarSubgradientOfL1Subgradient
-    {x z : E} (hz : z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x) (i : ι) :
-    ofLp z i ∈ euclideanSubdifferentialAt (fun t : ℝ ↦ |t|) (ofLp x i) := by
+    {x z : E} (hz : z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x) (i : ι) :
+    ofLp z i ∈ innerProductSubdifferentialAt (fun t : ℝ ↦ |t|) (ofLp x i) := by
   classical
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff]
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hz
   intro s
   -- Test the global supporting inequality on vectors that vary only at coordinate `i`.
@@ -229,16 +229,16 @@ at the corresponding coordinate of `x`, then `toLp 2 w` is a Euclidean subgradie
 norm at `x`. -/
 lemma toLp_mem_euclideanSubdifferentialAt_l1Norm_of_forall_coordinateScalarSubgradient
     {x : E} {w : ι → ℝ}
-    (hw : ∀ i, w i ∈ euclideanSubdifferentialAt (fun t : ℝ ↦ |t|) (ofLp x i)) :
-    toLp 2 w ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    (hw : ∀ i, w i ∈ innerProductSubdifferentialAt (fun t : ℝ ↦ |t|) (ofLp x i)) :
+    toLp 2 w ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff]
   intro y
   have hcoord :
       ∀ i, |ofLp x i| + w i * (ofLp y i - ofLp x i) ≤ |ofLp y i| := by
     intro i
     have hwi := hw i
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff] at hwi
     -- Specialize the scalar supporting inequality at the `i`-th coordinate of `y`.
     have hinner : inner ℝ (w i) (ofLp y i - ofLp x i) =
@@ -273,7 +273,7 @@ representatives equal `Real.sign (ofLp x i)` on the nonzero coordinates of `x` a
 `[-1, 1]` on the zero coordinates. -/
 theorem subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints
     (x : E) :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x =
+    innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x =
       toLp 2 '' l1CoordinateSubgradientVectors (ofLp x) := by
   ext z
   constructor
@@ -295,7 +295,7 @@ representative. -/
 @[simp] theorem
     mem_euclideanSubdifferentialAt_l1_norm_iff_ofLp_mem_l1CoordinateSubgradientVectors
     {x z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x ↔
       ofLp z ∈ l1CoordinateSubgradientVectors (ofLp x) := by
   rw [subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints]
   constructor
@@ -309,7 +309,7 @@ coordinatewise sign-cube condition. This is the callable companion form of
 `subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints`. -/
 @[simp] theorem mem_euclideanSubdifferentialAt_l1_norm_iff
     {x z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x ↔
       (∀ i, ofLp x i ≠ 0 → ofLp z i = Real.sign (ofLp x i)) ∧
         ∀ i, ofLp x i = 0 → |ofLp z i| ≤ 1 := by
   rw [mem_euclideanSubdifferentialAt_l1_norm_iff_ofLp_mem_l1CoordinateSubgradientVectors,

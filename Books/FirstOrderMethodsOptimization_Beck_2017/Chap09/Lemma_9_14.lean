@@ -44,10 +44,10 @@ induces a strong-dual subgradient of the original extended-real-valued objective
 private lemma toDualMap_mem_subdifferential_of_mem_euclideanSubdifferentialAt_toReal
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
     {y v : E} (hy : y ∈ effective_domain f)
-    (hv : v ∈ euclideanSubdifferentialAt (fun z ↦ (f z).toReal) y) :
+    (hv : v ∈ innerProductSubdifferentialAt (fun z ↦ (f z).toReal) y) :
     (toDualMap ℝ E v : Module.Dual ℝ E) ∈ subdifferential f y := by
   -- Rewrite Euclidean membership into the owner subgradient inequality on `f.toReal`.
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hv
   rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
   refine ⟨hy, ?_⟩

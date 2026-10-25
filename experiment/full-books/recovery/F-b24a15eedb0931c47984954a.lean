@@ -1,6 +1,9 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_13
+import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_16
+import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+import ReasLib.Analysis.Matrix.TraceRepresentation
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -17,7 +20,7 @@ elab "recoveryPrivate% " key:str : term => do
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius RealInnerProductSpace
 
@@ -27,7 +30,7 @@ section
 
 variable {m n k : ℕ}
 
-/-  The canonical linear map `X ↦ (Tr(Aᵢᵀ X))ᵢ` from `ℝ^{m × n}` to `ℝ^k`. -/
+                                                                             
 
 def recovered_0 (A : Fin k → Matrix (Fin m) (Fin n) ℝ) :
     Matrix (Fin m) (Fin n) ℝ →ₗ[ℝ] EuclideanSpace ℝ (Fin k) where
@@ -39,10 +42,10 @@ def recovered_0 (A : Fin k → Matrix (Fin m) (Fin n) ℝ) :
     ext i
     simp [Matrix.mul_smul, Matrix.trace_smul]
 
-/-  Evaluating `matrixTraceRepresentation A` at `X` gives the coordinate family
-`i ↦ Tr(Aᵢᵀ X)`. -/
+                                                                               
+                   
 
-example : @recovered_0 = @_root_.matrixTraceRepresentation := rfl
+example : @recovered_0 = (by first | exact @_root_.matrixTraceRepresentation | (apply _root_.matrixTraceRepresentation <;> assumption) | (intros; apply _root_.matrixTraceRepresentation <;> assumption)) := rfl
 #print axioms recovered_0
 
 @[simp] theorem recovered_1
@@ -54,6 +57,7 @@ example : @recovered_0 = @_root_.matrixTraceRepresentation := rfl
   | exact _root_.matrixTraceRepresentation_apply
   | exact _root_.matrixTraceRepresentation_apply (A := A) (X := X) (i := i)
   | solve | apply _root_.matrixTraceRepresentation_apply <;> assumption
+  | solve | symm; apply _root_.matrixTraceRepresentation_apply <;> assumption
 
 #print axioms recovered_1
 
@@ -64,9 +68,10 @@ private theorem recovered_2
     Matrix.trace (((∑ i, y i • A i)ᵀ) * X) =
       ∑ i, y i * Matrix.trace ((A i)ᵀ * X) := by
   first
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_13.0.trace_sum_smul_transpose_mul")
-  | exact (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_13.0.trace_sum_smul_transpose_mul") (A := A) (X := X) (y := y)
-  | solve | apply (recoveryPrivate% "_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_13.0.trace_sum_smul_transpose_mul") <;> assumption
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Matrix.TraceRepresentation.0.trace_sum_smul_transpose_mul")
+  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Matrix.TraceRepresentation.0.trace_sum_smul_transpose_mul") (A := A) (X := X) (y := y)
+  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Matrix.TraceRepresentation.0.trace_sum_smul_transpose_mul") <;> assumption
+  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Matrix.TraceRepresentation.0.trace_sum_smul_transpose_mul") <;> assumption
 
 #print axioms recovered_2
 
@@ -79,6 +84,7 @@ theorem recovered_3
   | exact _root_.eq_matrixTraceRepresentation
   | exact _root_.eq_matrixTraceRepresentation (𝒜 := 𝒜) (A := A) (h𝒜 := h𝒜)
   | solve | apply _root_.eq_matrixTraceRepresentation <;> assumption
+  | solve | symm; apply _root_.eq_matrixTraceRepresentation <;> assumption
 
 #print axioms recovered_3
 
@@ -92,6 +98,7 @@ theorem recovered_4
   | exact _root_.matrixTraceRepresentation_adjoint
   | exact _root_.matrixTraceRepresentation_adjoint (A := A) (X := X) (y := y)
   | solve | apply _root_.matrixTraceRepresentation_adjoint <;> assumption
+  | solve | symm; apply _root_.matrixTraceRepresentation_adjoint <;> assumption
 
 #print axioms recovered_4
 
@@ -103,6 +110,7 @@ theorem recovered_5
   | exact _root_.matrixTraceRepresentation_adjoint_eq
   | exact _root_.matrixTraceRepresentation_adjoint_eq (A := A) (y := y)
   | solve | apply _root_.matrixTraceRepresentation_adjoint_eq <;> assumption
+  | solve | symm; apply _root_.matrixTraceRepresentation_adjoint_eq <;> assumption
 
 #print axioms recovered_5
 
@@ -117,6 +125,7 @@ theorem recovered_6
   | exact _root_.matrix_trace_representation_adjoint
   | exact _root_.matrix_trace_representation_adjoint (𝒜 := 𝒜) (A := A) (h𝒜 := h𝒜) (X := X) (y := y)
   | solve | apply _root_.matrix_trace_representation_adjoint <;> assumption
+  | solve | symm; apply _root_.matrix_trace_representation_adjoint <;> assumption
 
 #print axioms recovered_6
 
@@ -131,6 +140,7 @@ theorem recovered_7
   | exact _root_.matrix_trace_representation_adjoint_spec
   | exact _root_.matrix_trace_representation_adjoint_spec (𝒜 := 𝒜) (A := A) (h𝒜 := h𝒜) (X := X) (y := y)
   | solve | apply _root_.matrix_trace_representation_adjoint_spec <;> assumption
+  | solve | symm; apply _root_.matrix_trace_representation_adjoint_spec <;> assumption
 
 #print axioms recovered_7
 
@@ -144,6 +154,7 @@ theorem recovered_8
   | exact _root_.matrix_trace_representation_adjoint_eq
   | exact _root_.matrix_trace_representation_adjoint_eq (𝒜 := 𝒜) (A := A) (h𝒜 := h𝒜) (y := y)
   | solve | apply _root_.matrix_trace_representation_adjoint_eq <;> assumption
+  | solve | symm; apply _root_.matrix_trace_representation_adjoint_eq <;> assumption
 
 #print axioms recovered_8
 end

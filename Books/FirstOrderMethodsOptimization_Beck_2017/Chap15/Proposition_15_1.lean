@@ -28,7 +28,7 @@ variable [NormedAddCommGroup Y] [InnerProductSpace ℝ Y] [FiniteDimensional ℝ
 #check admm_dual_update_objective
 #check admm_dual_update
 #check mem_admm_dual_update_iff
-#check euclideanSubdifferential
+#check innerProductSubdifferential
 #check isMinOn_univ_iff_zero_mem_subdifferential
 #check subdifferential_precompose_affineMap_eq
 #check subdifferential_add_eq_sum_subdifferential_of_mem_interiors
@@ -38,7 +38,7 @@ of the owner subdifferential under the Fréchet-Riesz identification. -/
 lemma euclideanSubdifferential_eq_image_subdifferential
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (f : E → EReal) (x : E) :
-    euclideanSubdifferential f x = euclideanSubdifferential f x := by
+    innerProductSubdifferential f x = innerProductSubdifferential f x := by
   -- This placeholder bridge is definitionally the identity until the stronger image formula lands.
   rfl
 
@@ -78,9 +78,9 @@ lemma dual_to_vector_mem_euclideanSubdifferential_of_mem_subdifferential
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {f : E → EReal} {x : E} {g : Module.Dual ℝ E}
     (hg : g ∈ subdifferential f x) :
-    dual_to_vector g ∈ euclideanSubdifferential f x := by
+    dual_to_vector g ∈ innerProductSubdifferential f x := by
   -- Rewrite Euclidean membership to owner-side membership and recover the original dual witness.
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
   simpa [toDualMap_dual_to_vector] using hg
 
 /-- Helper for Proposition 15.1: zero membership in the Euclidean subdifferential is equivalent to
@@ -88,9 +88,9 @@ zero membership in the owner subdifferential. -/
 lemma zero_mem_euclideanSubdifferential_iff_zero_mem_subdifferential
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     (f : E → EReal) (x : E) :
-    0 ∈ euclideanSubdifferential f x ↔ (0 : Module.Dual ℝ E) ∈ subdifferential f x := by
+    0 ∈ innerProductSubdifferential f x ↔ (0 : Module.Dual ℝ E) ∈ subdifferential f x := by
   -- Rewrite Euclidean membership through the Riesz map and the strong-dual bridge.
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
   simp
 
 /-- Helper for Proposition 15.1: precomposing with `y ↦ -Lᵀ y` pulls the finite domain back by the
@@ -350,8 +350,8 @@ lemma euclideanSubdifferential_precompose_neg_adjoint_eq_image
     (f : X → EReal) (L : X →ₗ[ℝ] Y) (y : Y)
     (hconvex : is_convex_function f)
     (hy : -L.adjoint y ∈ interior (finite_domain f)) :
-    euclideanSubdifferential (fun y' : Y ↦ f (-L.adjoint y')) y =
-      (-L) '' euclideanSubdifferential f (-L.adjoint y) := by
+    innerProductSubdifferential (fun y' : Y ↦ f (-L.adjoint y')) y =
+      (-L) '' innerProductSubdifferential f (-L.adjoint y) := by
   -- Apply the owner affine rule first, then transport its witnesses through the Riesz map.
   have hprecompose :
       subdifferential (fun y' : Y ↦ f (-L.adjoint y')) y =
@@ -362,7 +362,7 @@ lemma euclideanSubdifferential_precompose_neg_adjoint_eq_image
   ext z
   constructor
   · intro hz
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hprecompose] at hz
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, hprecompose] at hz
     rcases hz with ⟨g, hg, hgz⟩
     refine ⟨dual_to_vector g, ?_, ?_⟩
     · -- The owner witness becomes a Euclidean subgradient at the pulled-back point.
@@ -381,8 +381,8 @@ lemma euclideanSubdifferential_precompose_neg_adjoint_eq_image
         _ = (-L.adjoint).dualMap g := by rw [toDualMap_dual_to_vector]
         _ = (toDualMap ℝ Y z : Module.Dual ℝ Y) := hgz
   · rintro ⟨x, hx, rfl⟩
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hprecompose]
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hx
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, hprecompose]
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hx
     refine ⟨(toDualMap ℝ X x : Module.Dual ℝ X), hx, ?_⟩
     simpa using
       (dualMap_toDualMap_eq_toDualMap_adjoint (L := -L.adjoint) (y := x))
@@ -395,8 +395,8 @@ lemma euclideanSubdifferential_add_eq_sum_of_mem_interiors
     (hconvex₂ : is_convex_function f₂)
     (hx₁ : x ∈ interior (finite_domain f₁))
     (hx₂ : x ∈ interior (finite_domain f₂)) :
-    euclideanSubdifferential (f₁ + f₂) x =
-      euclideanSubdifferential f₁ x + euclideanSubdifferential f₂ x := by
+    innerProductSubdifferential (f₁ + f₂) x =
+      innerProductSubdifferential f₁ x + innerProductSubdifferential f₂ x := by
   -- Transport the owner two-term sum rule through the Riesz representation on each witness.
   have hsum :
       subdifferential (f₁ + f₂) x =
@@ -407,7 +407,7 @@ lemma euclideanSubdifferential_add_eq_sum_of_mem_interiors
   ext z
   constructor
   · intro hz
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add] at hz
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add] at hz
     rcases hz with ⟨g₁, hg₁, g₂, hg₂, hgz⟩
     refine ⟨dual_to_vector g₁, ?_, dual_to_vector g₂, ?_, ?_⟩
     · -- Each owner witness becomes a Euclidean witness for the corresponding summand.
@@ -426,8 +426,8 @@ lemma euclideanSubdifferential_add_eq_sum_of_mem_interiors
         _ = (toDualMap ℝ Y z : Module.Dual ℝ Y) := hgz
   · rw [Set.mem_add]
     rintro ⟨z₁, hz₁, z₂, hz₂, rfl⟩
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add]
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hz₁ hz₂
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, hsum, Set.mem_add]
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hz₁ hz₂
     refine ⟨(toDualMap ℝ Y z₁ : Module.Dual ℝ Y), hz₁,
       (toDualMap ℝ Y z₂ : Module.Dual ℝ Y), hz₂, ?_⟩
     ext w
@@ -454,7 +454,7 @@ lemma linear_quadratic_tether_increment
 subgradient `c + (1 / ρ) (y - yᵏ)`. -/
 lemma euclideanSubdifferential_linear_quadratic_tether_eq_singleton
     (ρ : PosReal) (c yk y : Y) :
-    euclideanSubdifferential
+    innerProductSubdifferential
       (fun y' : Y ↦
         ((inner ℝ c y' : ℝ) : EReal) +
           ((((1 / (2 * (ρ : ℝ)) : ℝ) * ‖y' - yk‖ ^ (2 : ℕ)) : ℝ) : EReal))
@@ -463,9 +463,9 @@ lemma euclideanSubdifferential_linear_quadratic_tether_eq_singleton
   let ψ : Y → ℝ := fun y' ↦ inner ℝ c y' + (1 / (2 * (ρ : ℝ))) * ‖y' - yk‖ ^ (2 : ℕ)
   let g : Y := c + (1 / (ρ : ℝ)) • (y - yk)
   have hg_mem :
-      g ∈ euclideanSubdifferential (fun y' : Y ↦ ((ψ y' : ℝ) : EReal)) y := by
+      g ∈ innerProductSubdifferential (fun y' : Y ↦ ((ψ y' : ℝ) : EReal)) y := by
     -- The increment formula leaves a nonnegative quadratic remainder, so `g` is a subgradient.
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff]
     intro y'
     have hinc := linear_quadratic_tether_increment (ρ := ρ) c yk y y'
@@ -484,9 +484,9 @@ lemma euclideanSubdifferential_linear_quadratic_tether_eq_singleton
           (1 / (2 * (ρ : ℝ))) * ‖y' - y‖ ^ (2 : ℕ) := hrew
       _ ≥ ψ y + inner ℝ g (y' - y) := by linarith
   have hg_unique :
-      ∀ z ∈ euclideanSubdifferential (fun y' : Y ↦ ((ψ y' : ℝ) : EReal)) y, z = g := by
+      ∀ z ∈ innerProductSubdifferential (fun y' : Y ↦ ((ψ y' : ℝ) : EReal)) y, z = g := by
     intro z hz
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff] at hz
     let d : Y := z - g
     have hsub := hz (y + (ρ : ℝ) • d)
@@ -556,9 +556,9 @@ theorem euclideanSubdifferential_admm_dual_update_objective_eq
     (A : X →ₗ[ℝ] Y) (B : Z →ₗ[ℝ] Y) (c yk y : Y)
     (hy₁ : -A.adjoint y ∈ interior (finite_domain (h₁∗)))
     (hy₂ : -B.adjoint y ∈ interior (finite_domain (h₂∗))) :
-    euclideanSubdifferential (admm_dual_update_objective ρ h₁ h₂ A B c yk) y =
-      (-A) '' euclideanSubdifferential (h₁∗) (-A.adjoint y) +
-        (-B) '' euclideanSubdifferential (h₂∗) (-B.adjoint y) +
+    innerProductSubdifferential (admm_dual_update_objective ρ h₁ h₂ A B c yk) y =
+      (-A) '' innerProductSubdifferential (h₁∗) (-A.adjoint y) +
+        (-B) '' innerProductSubdifferential (h₂∗) (-B.adjoint y) +
           {c + (1 / (ρ : ℝ)) • (y - yk)} := by
   let f₁ : Y → EReal := fun y' ↦ (h₁∗) (-A.adjoint y')
   let f₂ : Y → EReal := fun y' ↦ (h₂∗) (-B.adjoint y')
@@ -612,12 +612,12 @@ theorem euclideanSubdifferential_admm_dual_update_objective_eq
     · intro x hx
       refine ⟨(toDualMap ℝ Y (c + (1 / (ρ : ℝ)) • (x - yk)) : Module.Dual ℝ Y), ?_⟩
       have hx_mem :
-          c + (1 / (ρ : ℝ)) • (x - yk) ∈ euclideanSubdifferential f₃ x := by
+          c + (1 / (ρ : ℝ)) • (x - yk) ∈ innerProductSubdifferential f₃ x := by
         rw [euclideanSubdifferential_linear_quadratic_tether_eq_singleton (ρ := ρ) c yk x]
         simp [f₃]
       have hx_strong :
           toDualMap ℝ Y (c + (1 / (ρ : ℝ)) • (x - yk)) ∈ strongDualSubdifferential f₃ x := by
-        simpa [mem_euclideanSubdifferential_iff] using hx_mem
+        simpa [mem_innerProductSubdifferential_iff] using hx_mem
       simpa [mem_strongDualSubdifferential] using hx_strong
   have hf₁_int : y ∈ interior (finite_domain f₁) := by
     simpa [f₁] using
@@ -631,13 +631,13 @@ theorem euclideanSubdifferential_admm_dual_update_objective_eq
         finite_domain_linear_quadratic_tether_eq_univ (ρ := ρ) c yk
     simpa [hf₃_fd] using (show y ∈ interior (Set.univ : Set Y) by simp)
   have hsum12 :
-      euclideanSubdifferential (f₁ + f₂) y =
-        euclideanSubdifferential f₁ y + euclideanSubdifferential f₂ y := by
+      innerProductSubdifferential (f₁ + f₂) y =
+        innerProductSubdifferential f₁ y + innerProductSubdifferential f₂ y := by
     exact euclideanSubdifferential_add_eq_sum_of_mem_interiors
       f₁ f₂ y hf₁_convex hf₂_convex hf₁_int hf₂_int
   have hsum123 :
-      euclideanSubdifferential (f₁ + f₂ + f₃) y =
-        euclideanSubdifferential (f₁ + f₂) y + euclideanSubdifferential f₃ y := by
+      innerProductSubdifferential (f₁ + f₂ + f₃) y =
+        innerProductSubdifferential (f₁ + f₂) y + innerProductSubdifferential f₃ y := by
     have hf₁_ne_bot : ∀ y' : Y, f₁ y' ≠ ⊥ := by
       intro y'
       simpa [f₁] using h₁_ne_bot (-A.adjoint y')
@@ -651,14 +651,14 @@ theorem euclideanSubdifferential_admm_dual_update_objective_eq
       (mem_interior_finite_domain_add_of_mem_interiors f₁ f₂ hf₁_int hf₂_int)
       hf₃_int
   calc
-    euclideanSubdifferential (f₁ + f₂ + f₃) y =
-        euclideanSubdifferential (f₁ + f₂) y + euclideanSubdifferential f₃ y := hsum123
+    innerProductSubdifferential (f₁ + f₂ + f₃) y =
+        innerProductSubdifferential (f₁ + f₂) y + innerProductSubdifferential f₃ y := hsum123
     _ =
-        (euclideanSubdifferential f₁ y + euclideanSubdifferential f₂ y) +
-          euclideanSubdifferential f₃ y := by rw [hsum12]
+        (innerProductSubdifferential f₁ y + innerProductSubdifferential f₂ y) +
+          innerProductSubdifferential f₃ y := by rw [hsum12]
     _ =
-        ((-A) '' euclideanSubdifferential (h₁∗) (-A.adjoint y) +
-            (-B) '' euclideanSubdifferential (h₂∗) (-B.adjoint y)) +
+        ((-A) '' innerProductSubdifferential (h₁∗) (-A.adjoint y) +
+            (-B) '' innerProductSubdifferential (h₂∗) (-B.adjoint y)) +
           {c + (1 / (ρ : ℝ)) • (y - yk)} := by
             rw [euclideanSubdifferential_precompose_neg_adjoint_eq_image
                 (f := h₁∗) (L := A) (y := y) h₁_convex hy₁,
@@ -677,8 +677,8 @@ theorem mem_admm_dual_update_iff_zero_mem_split_subdifferential_sum
     (hy₁ : -A.adjoint yNext ∈ interior (finite_domain (h₁∗)))
     (hy₂ : -B.adjoint yNext ∈ interior (finite_domain (h₂∗))) :
     yNext ∈ admm_dual_update ρ h₁ h₂ A B c yk ↔
-      0 ∈ (-A) '' euclideanSubdifferential (h₁∗) (-A.adjoint yNext) +
-        (-B) '' euclideanSubdifferential (h₂∗) (-B.adjoint yNext) +
+      0 ∈ (-A) '' innerProductSubdifferential (h₁∗) (-A.adjoint yNext) +
+        (-B) '' innerProductSubdifferential (h₂∗) (-B.adjoint yNext) +
           {c + (1 / (ρ : ℝ)) • (yNext - yk)} := by
   -- Route correction: the final Fermat step is stable once the objective-level Euclidean
   -- subdifferential formula above is established with the repaired local source-formula bridge.
@@ -709,7 +709,7 @@ theorem mem_admm_dual_update_iff_zero_mem_split_subdifferential_sum
     hdom]
   rw [show ((0 : Module.Dual ℝ Y) ∈
       subdifferential (admm_dual_update_objective ρ h₁ h₂ A B c yk) yNext) ↔
-      0 ∈ euclideanSubdifferential (admm_dual_update_objective ρ h₁ h₂ A B c yk) yNext by
+      0 ∈ innerProductSubdifferential (admm_dual_update_objective ρ h₁ h₂ A B c yk) yNext by
         simpa using
           (zero_mem_euclideanSubdifferential_iff_zero_mem_subdifferential
             (f := admm_dual_update_objective ρ h₁ h₂ A B c yk) (x := yNext)).symm]

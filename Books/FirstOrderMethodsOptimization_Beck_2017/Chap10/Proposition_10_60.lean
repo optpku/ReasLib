@@ -146,10 +146,10 @@ lemma mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdifferentialA
     (a : E*) {x : E} :
     x ∈ Λ[LinearMap.toContinuousLinearMap (lpPairingDual (1 : ENNReal) (ofLp a))] ↔
       toLp 2 (ofLp x) ∈
-        euclideanSubdifferentialAt (fun y : E₂ ↦ ‖ofLp y‖) (toLp 2 (ofLp a)) := by
+        innerProductSubdifferentialAt (fun y : E₂ ↦ ‖ofLp y‖) (toLp 2 (ofLp a)) := by
   constructor
   · intro hx
-    rw [mem_euclideanSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff]
     -- Extract the norming-vector data from the Chapter 10 owner condition.
     have hx' :
@@ -189,7 +189,7 @@ lemma mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdifferentialA
         rw [hpair]
         ring
   · intro hx
-    rw [mem_euclideanSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff] at hx
     -- First recover the supporting equality `x · a = ‖a‖∞` from the Euclidean subgradient rule.
     have hzero := hx 0
@@ -309,7 +309,7 @@ norming-functional set
 theorem primalCounterparts_lpPairingDual_one_eq_image_euclideanSubdifferentialAt_linf
     (a : E*) :
     Λ[LinearMap.toContinuousLinearMap (lpPairingDual (1 : ENNReal) (ofLp a))] =
-      coordToL1 '' euclideanSubdifferentialAt (fun y : E₂ ↦ ‖ofLp y‖) (toLp 2 (ofLp a)) := by
+      coordToL1 '' innerProductSubdifferentialAt (fun y : E₂ ↦ ‖ofLp y‖) (toLp 2 (ofLp a)) := by
   ext x
   -- Rewrite the image membership through the canonical Euclidean coordinate representative.
   rw [coordToL1_mem_image_iff]

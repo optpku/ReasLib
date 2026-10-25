@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "scope": "source_contract_only",
+  "plan_version": 2,
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "implementation_commit": "1f98a0aab27166dab15e4e106cf2cd60812b68da",
+  "source_ids": [
+    "OPTLIB-0774",
+    "OPTLIB-0775",
+    "OPTLIB-0780",
+    "OPTLIB-0785",
+    "OPTLIB-0786"
+  ],
+  "findings": [],
+  "reviewed_at_utc": "2026-10-22T21:51:17.717418+00:00",
+  "verified_counts": {
+    "source_contracts": 5,
+    "units": 4,
+    "complete_type_axiom_audits": 11,
+    "new_public": 1,
+    "new_data": 0,
+    "usage_examples": 2
+  },
+  "semantic_notes": [
+    "Exact original C1/feasibility/LICQ orLinearCQ/domain=univ/binder order andglobal objective Differentiable preserved.",
+    "Explicit old4.13sequence tangent cone and zero-direction/empty-index/zero-dimensional cases; no strengthened assumptions.",
+    "Generic public ray has only real normed structure, arbitrary affine families, finite inactive, neighborhood andpoint-continuity/positivity.",
+    "Correctedv2 32node statement/proofclosure acyclic; no fictitious753/769/773dependency.",
+    "Books/regression andwhole transaction review still pending at this source-contract approval."
+  ],
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true,
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/docs/architecture-009-plan.json",
+    "sha256": "aaf342ac455ddeea266266f68bafdd576153ee65d939396ed6c5044430d44742"
+  },
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "recovery": {
+    "path": "experiment/optlib-merge/tests/ConstrainedCompletionRecovery.lean",
+    "sha256": "6eff1c81b3249eb0f8948420231fdffb48b5d2b05299e39a4917b6f54c0c84ff"
+  },
+  "smoke": {
+    "path": "experiment/optlib-merge/tests/ConstrainedCompletionSmoke.lean",
+    "sha256": "ced6ab7300bb0d1c639b40d9ae6b58b98dd94dba96ed4cff67de69df4dd3d2fd"
+  },
+  "public_owner": {
+    "path": "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+    "sha256": "93931fb28b324d050f9b054f6215708e2736b43ebe30172b06e20f7c1e6afb9c"
+  },
+  "audit_json": {
+    "path": "experiment/optlib-merge/runtime/constrained-completion-v2/full-proof-audit.json",
+    "sha256": "1479e0b917bb04bd7faf63e16d8d57419a6fb4beec6067aaec5b396f18c5a566"
+  },
+  "fulltype_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/constrained-completion-v2/compile/experiment_optlib-merge_runtime_constrained-completion-v2_full-audit.lean.log",
+    "sha256": "a1100e7493dd533f2045c38c4927a56e2edee24ba48a01ce05f143763d5035e5"
+  }
+}

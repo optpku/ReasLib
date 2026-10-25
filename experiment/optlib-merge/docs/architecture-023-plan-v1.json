@@ -1,0 +1,1255 @@
+{
+  "base_commit": "5a67390bca52378b12c5dfa1d2dec9629b5c24e9",
+  "revision_id": "architecture-023",
+  "kind": "canonical_api_cleanup",
+  "module_map": {
+    "ReasLib.Analysis.Convex.Subgradient": [
+      "ReasLib.Analysis.Convex.Subdifferential.Predicate"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialSum": [
+      "ReasLib.Analysis.Convex.Subdifferential.Sum"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialGradient": [
+      "ReasLib.Analysis.Convex.Subdifferential.Gradient"
+    ],
+    "ReasLib.Analysis.Convex.EuclideanSubdifferential": [
+      "ReasLib.Analysis.Convex.Subdifferential.InnerProduct"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialExistence": [
+      "ReasLib.Analysis.Convex.Subdifferential.Existence"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialAffine": [
+      "ReasLib.Analysis.Convex.Subdifferential.Affine"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Defs",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.EuclideanSubdifferentialAbs": [
+      "ReasLib.Analysis.Convex.Subdifferential.InnerProduct.Abs"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialBounded": [
+      "ReasLib.Analysis.Convex.Subdifferential.Bounded"
+    ],
+    "ReasLib.Analysis.Convex.SupportContinuous": [
+      "ReasLib.Analysis.Convex.Subdifferential.SupportContinuous"
+    ],
+    "ReasLib.Analysis.Convex.SpectralSubdifferential": [
+      "ReasLib.Analysis.Convex.Subdifferential.Spectral"
+    ],
+    "ReasLib.Analysis.Convex.EuclideanSubdifferentialWithin": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubgradientDirectionalDerivative": [
+      "ReasLib.Analysis.Convex.Subdifferential.DirectionalDerivative"
+    ],
+    "ReasLib.Analysis.Convex.SubgradientNormBound": [
+      "ReasLib.Analysis.Convex.Subdifferential.Bounded"
+    ],
+    "ReasLib.Analysis.Convex.ContinuousSubdifferentialSum": [
+      "ReasLib.Analysis.Convex.Subdifferential.ContinuousSum"
+    ],
+    "ReasLib.Analysis.Convex.StrongDualSubdifferential": [
+      "ReasLib.Analysis.Convex.Subdifferential.ContinuousDual"
+    ],
+    "ReasLib.Analysis.Convex.Subdifferential": [
+      "ReasLib.Analysis.Convex.Subdifferential.Basic"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.Singleton": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Calculus",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.BasicProperties": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Basic",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.ClosedGraph": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.ClosedGraph",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.Scalar": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Basic",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.Basic": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Basic",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialWithin.Existence": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Existence",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Convex.EuclideanSubdifferentialWithin.Existence": [
+      "ReasLib.Analysis.Convex.Subdifferential.Within.InnerProductExistence",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.Real"
+    ],
+    "ReasLib.Analysis.Calculus.EuclideanLimitingSubdifferential": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Basic"
+    ],
+    "ReasLib.Analysis.Calculus.FrechetSubdifferential": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Defs",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct"
+    ],
+    "ReasLib.Analysis.Calculus.EuclideanLimitingSubdifferential.ClosedGraph": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.ClosedGraph"
+    ],
+    "ReasLib.Analysis.Calculus.EuclideanLimitingSubdifferential.Smooth": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Limiting.InnerProduct.Smooth"
+    ],
+    "ReasLib.Analysis.Calculus.FrechetSubdifferential.Convex": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Convex",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct"
+    ],
+    "ReasLib.Analysis.Calculus.FrechetSubdifferential.Basic": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Basic",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct"
+    ],
+    "ReasLib.Analysis.Calculus.FrechetSubdifferential.Smooth": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Smooth",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct",
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Convex"
+    ],
+    "ReasLib.Analysis.Convex.SubdifferentialLipschitz": [
+      "ReasLib.Analysis.Convex.Subdifferential.Lipschitz"
+    ],
+    "ReasLib.Analysis.Convex.Subdifferential.Representation": [
+      "ReasLib.Analysis.Convex.Subdifferential.InnerProduct",
+      "ReasLib.Analysis.Convex.Subdifferential.Within.InnerProduct"
+    ],
+    "ReasLib.Analysis.Calculus.Subdifferential.Frechet.Representation": [
+      "ReasLib.Analysis.Calculus.Subdifferential.Frechet.InnerProduct"
+    ]
+  },
+  "deleted_files": [
+    "ReasLib/Analysis/Convex/Subgradient.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialGradient.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialExistence.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialAffine.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialBounded.lean",
+    "ReasLib/Analysis/Convex/SupportContinuous.lean",
+    "ReasLib/Analysis/Convex/SpectralSubdifferential.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin.lean",
+    "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean",
+    "ReasLib/Analysis/Convex/SubgradientNormBound.lean",
+    "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean",
+    "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+    "ReasLib/Analysis/Convex/Subdifferential.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/ClosedGraph.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Basic.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Existence.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/Smooth.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Convex.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Smooth.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/Representation.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Representation.lean"
+  ],
+  "symbol_renames": {
+    "exists_pos_le_infEDist_euclideanLimitingSubdifferentialAt": "exists_pos_le_infEDist_innerProductLimitingSubdifferentialAt",
+    "euclideanSubdifferentialWithinAt.eq_1": "innerProductSubdifferentialWithinAt.eq_1",
+    "mem_euclideanLimitingSubdifferentialAt_add_iff": "mem_innerProductLimitingSubdifferentialAt_add_iff",
+    "mem_euclideanSubdifferentialWithinAt_iff": "mem_innerProductSubdifferentialWithinAt_iff",
+    "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox": "sub_mem_innerProductFrechetSubdifferentialAt_of_mem_prox",
+    "hasKLAt_of_not_mem_euclideanLimitingSubdifferentialAt": "hasKLAt_of_not_mem_innerProductLimitingSubdifferentialAt",
+    "mem_euclideanSubdifferentialAt_iff": "mem_innerProductSubdifferentialAt_iff",
+    "euclideanSubdifferentialWithinAt_univ": "innerProductSubdifferentialWithinAt_univ",
+    "euclideanFrechetSubdifferentialAt": "innerProductFrechetSubdifferentialAt",
+    "euclideanLimitingSubdifferentialAt_eq_singleton": "innerProductLimitingSubdifferentialAt_eq_singleton",
+    "euclideanFrechetSubdifferentialAt_subset_limiting": "innerProductFrechetSubdifferentialAt_subset_limiting",
+    "euclideanSubdifferential": "innerProductSubdifferential",
+    "euclideanSubdifferentialAt": "innerProductSubdifferentialAt",
+    "euclideanSubdifferentialWithinAt": "innerProductSubdifferentialWithinAt",
+    "euclideanSubdifferentialAt_abs": "innerProductSubdifferentialAt_abs",
+    "mem_euclideanFrechetSubdifferentialAt_iff": "mem_innerProductFrechetSubdifferentialAt_iff",
+    "ConvexOn.euclideanSubdifferentialWithinAt_nonempty": "ConvexOn.innerProductSubdifferentialWithinAt_nonempty",
+    "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure": "mem_innerProductLimitingSubdifferentialAt_iff_mem_closure",
+    "euclideanLimitingSubdifferentialAt": "innerProductLimitingSubdifferentialAt",
+    "mem_euclideanSubdifferential_iff": "mem_innerProductSubdifferential_iff",
+    "symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue": "symmetricRankOne_mem_innerProductSubdifferentialAt_symmetricMaxEigenvalue"
+  },
+  "coalesced_aliases": [
+    "innerProductFrechetSubdifferentialAt",
+    "innerProductSubdifferential",
+    "innerProductSubdifferentialAt",
+    "innerProductSubdifferentialWithinAt",
+    "innerProductLimitingSubdifferentialAt"
+  ],
+  "changed_files": [
+    "ReasLib/Analysis/Convex/Subdifferential/All.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/Spectral.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/InnerProduct.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/Lipschitz.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/InnerProduct/Abs.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProductExistence.lean",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProduct.lean",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Representation.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/ClosedGraph.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Basic.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Smooth.lean",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/InnerProduct.lean",
+    "ReasLib/Optimization/Proximal/Nonconvex.lean",
+    "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean",
+    "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_9.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_17.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_6.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_4.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_16.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_20.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_19.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_6.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_26.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_2.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_3.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_18.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_35.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_23.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_19.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_9.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_32.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_28.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_23.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_2.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_5.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_15.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_6.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_4.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_18.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_22.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_22.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_24.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_8.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_30.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_7.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Proposition_10_60.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Proposition_10_61.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_9.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_4.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_3.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_13.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_8.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_18.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_7.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_37.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_31.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_11.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_5.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_34.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Example_8_19.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_7.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_17.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Lemma_12_3.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_1.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Lemma_14_2.lean",
+    "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_5.lean",
+    "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+    "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+    "experiment/optlib-merge/tests/FormalAlgorithmsPublicSmoke.lean",
+    "experiment/optlib-merge/tests/BCDConvergenceRecovery.lean",
+    "experiment/optlib-merge/tests/FrechetBasicSmoke.lean",
+    "experiment/optlib-merge/tests/SubgradientComputationRecovery.lean",
+    "experiment/optlib-merge/tests/KLFoundationSmoke.lean",
+    "experiment/optlib-merge/tests/ADMMSchemeRecovery.lean",
+    "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+    "experiment/optlib-merge/tests/SGMLipschitzRecovery.lean",
+    "experiment/optlib-merge/tests/LimitingSmoothSmoke.lean",
+    "experiment/optlib-merge/tests/SGMFiniteSmoke.lean",
+    "experiment/optlib-merge/tests/ProxViewsSmoke.lean",
+    "experiment/optlib-merge/tests/ADMMBoundedRecovery.lean",
+    "experiment/optlib-merge/tests/SGMConvergenceSmoke.lean",
+    "experiment/optlib-merge/tests/SubgradientPropertiesRecovery.lean",
+    "experiment/optlib-merge/tests/SGMPublicRecovery.lean",
+    "experiment/optlib-merge/tests/SubgradientViewRecovery.lean",
+    "experiment/optlib-merge/tests/FrechetConvexRecovery.lean",
+    "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+    "experiment/optlib-merge/tests/BanachDataRecovery.lean",
+    "experiment/optlib-merge/tests/KLUniformSmoke.lean",
+    "experiment/optlib-merge/tests/NonconvexProximalSmoke.lean",
+    "experiment/optlib-merge/tests/SubgradientViewSmoke.lean",
+    "experiment/optlib-merge/tests/ADMMConvergenceRecovery.lean",
+    "experiment/optlib-merge/tests/KLNoncriticalSmoke.lean",
+    "experiment/optlib-merge/tests/ADMMAsymptoticRecovery.lean",
+    "experiment/optlib-merge/tests/SubgradientViewDataRecovery.lean",
+    "experiment/optlib-merge/tests/ADMMClusterRecovery.lean",
+    "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+    "experiment/optlib-merge/tests/FrechetFoundationSmoke.lean",
+    "experiment/optlib-merge/tests/ADMMEnergyRecovery.lean",
+    "experiment/optlib-merge/tests/BCDPublicSmoke.lean",
+    "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+    "experiment/optlib-merge/tests/KLNoncriticalRecovery.lean",
+    "experiment/optlib-merge/tests/SubgradientPropertiesSmoke.lean",
+    "experiment/optlib-merge/tests/MathematicalPublicRefinementSmoke.lean",
+    "experiment/optlib-merge/tests/FrechetFoundationRecovery.lean",
+    "experiment/optlib-merge/tests/SubgradientComputationSmoke.lean",
+    "experiment/optlib-merge/tests/LimitingSmoothRecovery.lean",
+    "experiment/optlib-merge/tests/FrechetConvexSmoke.lean",
+    "experiment/optlib-merge/tests/BCDPublicRecovery.lean",
+    "experiment/optlib-merge/tests/ADMMBlockRecovery.lean",
+    "experiment/optlib-merge/tests/ADMMBlockResources.lean",
+    "experiment/optlib-merge/tests/BanachRecovery.lean",
+    "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+    "test/SubdifferentialExtensions.lean",
+    "test/Subdifferential.lean",
+    "ReasLib.lean",
+    "lakefile.lean"
+  ],
+  "no_new_math": true,
+  "original_source_ids": 815,
+  "original_conclusions": 695,
+  "new_theorems": 0,
+  "removed_compatibility_target": "ReasLibExperiment",
+  "schema_version": 1,
+  "status": "frozen",
+  "parent_revision": {
+    "revision_id": "architecture-022",
+    "sha256": "15ae63c2e9defe2cdc932997e710025306c20b7e6b114dac493ec308c68ff9ea"
+  },
+  "prior_validation": {
+    "path": "experiment/optlib-merge/docs/architecture-022-validation.json",
+    "sha256": "087d536d0968cd371aa3f7eba35339dcf24287a0003dda8da65fdae2e2378aab"
+  },
+  "prior_export": {
+    "path": "experiment/optlib-merge/runtime/subdifferential-022-v2-final/after-full-expressions.json",
+    "sha256": "df827f89847a54df6e5fcd92fa5e24bbbb1e9d94ae664b071378fce99302a078"
+  },
+  "prior_registry": {
+    "path": "experiment/optlib-merge/docs/owner-revisions.json",
+    "sha256": "77b1d950af3636cf181012147d7e24e32bf41d0709b1933fb9b7ba530db941e7"
+  },
+  "baseline_owner_audits": [
+    {
+      "path": "experiment/optlib-merge/runtime/expanded-owner-audits/architecture-022/20261024T091712324080Z/audit.json",
+      "sha256": "7114aa9e55fbf36926453a0115cd005a12302ee375a276d52829703e9d36e897"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/refinement-owner-audits/architecture-022/20261024T091754252080Z/audit.json",
+      "sha256": "96dc5d86bc2a83b533cdbac6df311808675ce820534e72ec59aca7907614fce6"
+    }
+  ],
+  "new_public_declarations": [],
+  "full_audit_source": "experiment/optlib-merge/runtime/canonical-023/full-audit.lean",
+  "new_consumer_nodes": [],
+  "scope": "Remove obsolete compatibility modules, coalesce five aliases, and migrate every dependent declaration/import to a unique inner-product API; no mathematical conclusion removed.",
+  "consumer_proof_edits": [
+    "test/SubdifferentialExtensions.lean"
+  ],
+  "file_changes": [
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/All.lean",
+      "before_sha256": "869f68a74c4019f5c5c946a9a73bea01928f1bd0bb4921afa95e8eedc2a75789",
+      "candidate_sha256": "792e7b1fb823d9ee0ca4e91a140fa155e39128494762c73627fe4200d21bcb87"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Spectral.lean",
+      "before_sha256": "412c0bd2e62a78f82dcc56a100b97ccb1dcf09356f42b491ae7d76bad9b85680",
+      "candidate_sha256": "81d7bc56b4c3934b7a4cccb0bc67b952747246ecd6fe223c9ba7d8816b375f6f"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/InnerProduct.lean",
+      "before_sha256": "10dea919eab0d0a7b5f42b9609bb0913ff0f53c10e9c382eb8b8fa8bdd5658d8",
+      "candidate_sha256": "884d965abdd3626c525c4554da4ea5ea908547d3742d027a667819c4c36674e1"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Lipschitz.lean",
+      "before_sha256": "1b42b8417f81142139defcfbff4cf47cedc5d792595e27223fe4cbc4e60aaabe",
+      "candidate_sha256": "c22b4c630b68d0f7285c0b5848c73b5f10bb20db1be326ce4d385bcf7a348eb4"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/InnerProduct/Abs.lean",
+      "before_sha256": "96c71f1f10724a028936617c9f693ccce516621f04a27c03d8cc97b8322bf021",
+      "candidate_sha256": "d52dca0560df0bfb2c49698e55033aa29aae2e4645a231a6bb7bf92d218312a3"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProductExistence.lean",
+      "before_sha256": "2c5dad1026159f4a9f1d9aa952612880ef0314696daedea7f5839b6f14cdfa11",
+      "candidate_sha256": "1ef7fb893b4c431633854498534f3e21d0f24586aad78b5cc5e55d3fedc5d00a"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProduct.lean",
+      "before_sha256": "6bf16c2cb334f356192a1adf22142c0e2be3d3e3a5565fd202f84f73133d5194",
+      "candidate_sha256": "474916e4e510171919a69cb186d198eb6d04ac8bfa654af7db3d6c2a33bcb2e9"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean",
+      "before_sha256": "bdb374dd0781384a53821c9966e3e0c7ce00d9f5527c2be131821fbc2fa3e29e",
+      "candidate_sha256": "80b834de6f603303023dce0ba14e94eec0bbe8686429d16d9e28a43a0055bab5"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential.lean",
+      "before_sha256": "657d38f1899cdb7fe09ddebf0abc340f0fc390c20aeb04482713ba19ea0b65d5",
+      "candidate_sha256": "a446c479858fbe8a756c6e9938fc3f6820ae86985b1590676c60047b9a10968c"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Representation.lean",
+      "before_sha256": "dab161d96363640c4fee58bb0c29583e28a45255c2cd9e7d5543b767c23bca43",
+      "candidate_sha256": "1a153b2d5f6209447653e1cc39ce390cc4a9761deddcbd3dab157f4c924826c3"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/ClosedGraph.lean",
+      "before_sha256": "32392cfa343bf3ecbba97a7b99c4f995db49495ce55276438ba1531abbb89595",
+      "candidate_sha256": "731bd86a5e481fb78fd677abc03906c8e39cf61c5b55ff14b973c39b8b857742"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Basic.lean",
+      "before_sha256": "a68820510bc6525e49b140ddbeafedcc67f0159d6e4ebd5153521404a0a0e5a8",
+      "candidate_sha256": "178f749227dacb669ad819d0276f689814f8513970bb9ab09f0c1ffa8fdea704"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Smooth.lean",
+      "before_sha256": "adaeffce50ef8fa177911bd5faf10ef6bcb2cc5d887b0c4734930b3c32593170",
+      "candidate_sha256": "2de2edfd80bfe3acb5c4654e77e0dd81e2b39c0f093c1b1410fa93ddb8b7a705"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Frechet/InnerProduct.lean",
+      "before_sha256": "89a603586e72eb0d53f43a6ee7a6d115ed84f7d35e93a30d3672e46974371b2b",
+      "candidate_sha256": "ffefbd783e850a6a745d27700b4f1c63325941d2e05543afc9eff03c556fd3e7"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Nonconvex.lean",
+      "before_sha256": "fe730e8978a4b9ad91fc89386851bdd159d0a43477983a004610010c26f24ddc",
+      "candidate_sha256": "0da8fbeeda30858756635676297b8ddce216b5a7f370077b5957fb80db563070"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+      "before_sha256": "8052a974bdc763ee6b4e6e7182bb8a1f7e9eb2134a0062b3f4cab07f6216406b",
+      "candidate_sha256": "5da99a636589edc769006c031c23587acd31e4ece47b753a9820c9a8642236dd"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean",
+      "before_sha256": "3154f0d59876ca2dbe32e02fea718b037a95ef4c2e18c505b42a6bf3370eabbb",
+      "candidate_sha256": "067b472d75affb95d6dd8d21b39537878bca9e6df57eb8b85d1016e23ce00091"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean",
+      "before_sha256": "e84a91fddf99d21980d95ff5ac3d67b6fe75e444b7020c8840b798e0e5abe6f9",
+      "candidate_sha256": "56efa7d21b7173c5ede334e269d11ea373705b5c1e16948b542de9be29439881"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "before_sha256": "e3a42bf9e59c411c8e5dbbc4816eb15eaf50c1bcd9db21ed64460f67df309238",
+      "candidate_sha256": "0bac7b66014b298b3e3bf6f4c625a66b3fce7efe4be1dc634bcc5b6676f30bab"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_9.lean",
+      "before_sha256": "e756c866aa8648966f3da54ab6031ccd611ed6691cbfefa59e85125677587f56",
+      "candidate_sha256": "45bb1740094aba05ff40bd2114acecb0c314fd66f582f725f095b094c43de962"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_17.lean",
+      "before_sha256": "973b39a28c3b0dee2f278576375102e62d0048c0cd803c16b15ca9daea5b3f4f",
+      "candidate_sha256": "06f0beb098a0fa51f51ebd3cee3cbbf2eb2aecf82a9acbb31022bd6ca4cb0fd6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_1.lean",
+      "before_sha256": "8c490a0a6eb00abe95a7f3156d73eeb8647eaa5760c28d71b0ff90fbca357e35",
+      "candidate_sha256": "ccbe24bcce349fd34ef2c25a65ec7b3a51dba5e65ffdfef61cb6ca60b70f4320"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_6.lean",
+      "before_sha256": "de4c3c1f91813630b47ca4098eca2a76dda8fc8557710f4c02f3001d02a904f7",
+      "candidate_sha256": "bb9d8defc0117546f712492f6bd37056c2364e468879032ab730451d2825bb39"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_4.lean",
+      "before_sha256": "ed1fd3b1a2b706e5996ceea171a0664293d0828c59d41d9a01a26f73d297c58e",
+      "candidate_sha256": "991cb7ded502e950451efa609ea522feaec116b41374c212d40b6d3e1261d8e3"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_16.lean",
+      "before_sha256": "766d8583a48796075a63303584213ce48f558811551cca530a557389c069cb43",
+      "candidate_sha256": "c99c31df4a0c6fa048c7299b9bc96a6e0daf47574db43cb85ae474680ebd9a91"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_20.lean",
+      "before_sha256": "fdaaaa81dc268e167c6096f7b8557ad0f2e4a5333e9fe6101f8b951504cc4251",
+      "candidate_sha256": "178dda14c507e1df58dd18ec14364b8776bfeaae092110f97b77a5cf80e21154"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_27.lean",
+      "before_sha256": "7254b21f34bd511bf55d6c7352966836718e4fceb5422b48732372c7cfd4c2a8",
+      "candidate_sha256": "24fcaa07b373559c0fd504c06381a489471ceb4ad4c158400e7345c5a12dd76a"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_1.lean",
+      "before_sha256": "b3e9da1e56dfcc7015f1111196a7406f170c8a56694a9137aef03079f63a05a7",
+      "candidate_sha256": "34b31ec17a382b8b51992390560e003702bcbd66b88ce56f099b3d2e6c487076"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_16.lean",
+      "before_sha256": "8e667ebb892846b9b23116dd3839fedece9aa36f13a5758716b85057e67663d8",
+      "candidate_sha256": "f1e2855903190936bb4f801b59c284aa13db019572941a5ea28a787c45cca34c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_19.lean",
+      "before_sha256": "7819f6176f9c470202f28b9587d272bcefc5546b15686541d43a489e01295ad2",
+      "candidate_sha256": "708cf252898985ba607a12653ed5b4bfd6a239e30a8732f2c2f5193bd334da84"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_6.lean",
+      "before_sha256": "af5e7d1961ae2272da6bccf7b938856cdfc1caa779210076a7c76ce71fa69e2f",
+      "candidate_sha256": "d7143bfdaa870d5e9768a2b21e4225339761512bb469053cb3c997d2e94f65d7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_26.lean",
+      "before_sha256": "3c380c667191393db6cb2346fa3b2be3b8ee20b3cf88eb377fcb21b00f563527",
+      "candidate_sha256": "fb5b6a6dfeaef840728f29920d7e7c97d37590948c5f1d03674414c42fa960d2"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_2.lean",
+      "before_sha256": "f99a87dd7bfc181cb97287069e2a7c83d9d2e8ef12d4ea75ea53f9448a2fed2a",
+      "candidate_sha256": "4e45155cc62c6d50ec3f80de70ab7156963d8d5eff8e2842d9cd5223ab8670d5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_3.lean",
+      "before_sha256": "5fc1f01c30af5d346b75a4729791890443975ffaff7bcedfd9646e8cf2a1b1fa",
+      "candidate_sha256": "245fbf6131c9a148896aa290d2ff2ea140a1dc35a90a8a5bf6d2bca32d2a6608"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_1.lean",
+      "before_sha256": "01726adbd4b366fd4a707d600f242682f1e1f516914538909ce14e6ccc5a7329",
+      "candidate_sha256": "ea80019f2c278293925132dceca19de6985917f21264d37a597aa24c5c7c4430"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_33.lean",
+      "before_sha256": "b43bdbfa4c9c73793931b60b4507b12ef89044317a257ba6a2893f0ce894db63",
+      "candidate_sha256": "fdc8473a7fe24bdfe7c522b8a49f58f9b17ffda4f50742c791373b7aea986fc1"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_18.lean",
+      "before_sha256": "6a88c3ec3ba3d6ad91413a460e619fc96b5f8f95228abfa03a2779da605bf1e4",
+      "candidate_sha256": "cf96731967b5a78985891a3d2a5c2b9f6e0cf4bc5c4f7723e082fc8357670bc6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_25.lean",
+      "before_sha256": "8da67c177a3f7dc87becd998ea19d0f99719524e207ccced37dab16a7b221dc5",
+      "candidate_sha256": "d217cfc22cb1168ba45c68cf9048be409f999edd5bb0a80366326d41ddb6732d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_35.lean",
+      "before_sha256": "d54927eac7b24708f39b1078a3a0cb6629d751ffa4c6660cef9c4ee2b58cbde7",
+      "candidate_sha256": "fe2de4430ce8ec14b9e1133e893f95ab745bf13971a26dbe8930a44e3714aa09"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_23.lean",
+      "before_sha256": "8ffa719afd3cdfc9aab2d05df8af90fe1abfcb9ed881f70d2440aadc7a38b548",
+      "candidate_sha256": "f8009dbcc4edcff8e5d7179e190123b31223eda2f8f639693dc7959268449c4d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_24.lean",
+      "before_sha256": "bdf81253efb29bdde71cb40f52fd69b938babb0f62920065d6461b6ac8ac7a94",
+      "candidate_sha256": "ebc0e63d7b4a5f4f1fec06e95ded5c2f05125c286ddbaeeb4a9da3f5ba07bc0c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_19.lean",
+      "before_sha256": "9b88c3005de0973dd3a525a0077298ceeaa937af51f39428339066d8b4a70e1c",
+      "candidate_sha256": "d1a0a6041b038df0dd1a92b9f3c7674eef68ab2b30b2bbe3461191142e287e57"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_9.lean",
+      "before_sha256": "c8903116a9a33f9944c0861258c5fc8a38380531199984a5aefab73094cfd9c0",
+      "candidate_sha256": "83e6371bff19d0fc77afff61cc75878ee7506fb80c3f3c68b7589c86dbd7348d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_32.lean",
+      "before_sha256": "2630a22b72eb8468ac256346032332228dd59405d694fca0767f3cde26a4fa38",
+      "candidate_sha256": "eb77a76127f1f88e13576b0b6bea27e24a2c6225bc7b383119285d0f625f99e0"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_28.lean",
+      "before_sha256": "b073186b2b6d021100e201472ff7d25d4d30d502311f9e0f9b27a8b96a87ac90",
+      "candidate_sha256": "5e23c0e5467a89e0ceaa4afa79680f7dd36b6a548489fe3d560a05bd544f40a4"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_15.lean",
+      "before_sha256": "522da71917cee5a1265c2f26e208e1fa548756a3b54e5cd588a9f6603aecd52b",
+      "candidate_sha256": "d4719adf183a47571ce16075719651210ae2ad206c00f0e3563de5a7f44f7ec0"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_23.lean",
+      "before_sha256": "1286d04ec76a93c02eafb598f4bd79dfed3645e718898ab172047729875edbab",
+      "candidate_sha256": "165fcc4d91db001de89e5d9ff337c2d1ac00c436f02d23e4a18dac934adac301"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7_1.lean",
+      "before_sha256": "a3f50feea5f266bbd45604c8909ef70e3ee206a6ddcf29e9d8da685be6353136",
+      "candidate_sha256": "5dd51b4542bba2c4e05ffabdd5062244a64d2214fb034f2140736f191d050021"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_19.lean",
+      "before_sha256": "dce6333658731dd4f6158e797e96b55011630a7ccca2fee2c81e5819e155f7d4",
+      "candidate_sha256": "23b6faeb30ba0fe76d4f678baf816b3bc5a629d816b35c43d8d13f475231271d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_2.lean",
+      "before_sha256": "a8bddb2052fdbb2fcac931df145cb967f2923efe12857d6ec73d3721f4d15b90",
+      "candidate_sha256": "cb2040a176c8fc7cfb9707f188edd3dcaae4e9ee334613b4d66edf352c8563bb"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_5.lean",
+      "before_sha256": "6122f7932c8e1bed1d383580eb7b244d3621180a9c5531a3c68b6f5042d2ae9d",
+      "candidate_sha256": "819afc0edf052fcdeff917b4669b5f053b8e6eba8de2f508bd44ce335a54ff33"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_7.lean",
+      "before_sha256": "6af2a083b0f6b7bc831d8e5a137c19c1eb1bd259c5701491b7cede3148f5ab52",
+      "candidate_sha256": "a34d7f9a6d3be1a8e6c4855399ca9803ea8dfcbddeb011b5c433fc6e4d665752"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_15.lean",
+      "before_sha256": "b82f6dda006a3fdf063a855cb2d289d7c9db4665afffdff7e4d0f4447d6a2a81",
+      "candidate_sha256": "6dd75c5cb0ff0b20088a6b429b1d7c094aedabad4b5086894eda70137ec6c1a3"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_14.lean",
+      "before_sha256": "c7ba4ded391f7a2ffaacb1d1166db4c16f881224bbc2668b8a81e2390f665342",
+      "candidate_sha256": "861547151d2102dc0d4c3183e98bd5e72c6d19b77db0823db185725beb4e3c86"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_6.lean",
+      "before_sha256": "4c8e783bc0715a5f36acd762177ef32965ff50d154c1d341657907e27cebbf8c",
+      "candidate_sha256": "a7bf09e96ba43ebc7078c25226a2300fa086e9ccc8ba50571d73f176b246b770"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_4.lean",
+      "before_sha256": "7b40232c4c8811e630750bb7ce3cd006b84519d5f44ae5eddfa846ab4ebb3ef1",
+      "candidate_sha256": "a8c7cc7cb337c5bdb41e8eed0e5a2ddd66aab12028411216d288f51a54612999"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_18.lean",
+      "before_sha256": "43668eaf00c8c62e0116136c1f824a3e125651b69962d0bc61c94ad394ad1ef6",
+      "candidate_sha256": "e809842381f5ce0b844e00685f1e63f1401a5cdc2a6d528750da8d9d3916b33c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Proposition_3_22.lean",
+      "before_sha256": "978c89472efec2a3e71e80a7217066f23c0321177e8ef60ec8ed20ce49893297",
+      "candidate_sha256": "139cbad84b7c084f15656297ab38182a5f4c3ed87d6c06d669a870a2307fbf99"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Lemma_5_22.lean",
+      "before_sha256": "22f179c70b0d07d9ed866ce9f042773bf331aa03bb8d962812e74e5f0fe679ed",
+      "candidate_sha256": "2c250e5c9b676dea96ce7cb0390804651833663b54266482b535e203c8189638"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_24.lean",
+      "before_sha256": "d8b964ca1255331304b8b9e4b0b1f28d238808fcab30b002087d8b9c6eee13aa",
+      "candidate_sha256": "fc463864d8ba8c7bc6cd0b2ec4b2f5e7a9dfb884a7b91b8c41df63ce7f11b5fa"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_8.lean",
+      "before_sha256": "59724a5e0496c3b11824b19aa47a36e894c0c5ea57ab30c671025b6c108ccf09",
+      "candidate_sha256": "e66480a380ce9a70ada6fd09dc2c97c0d9a6920983030a9fd55dcb3b06b0c1de"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap05/Theorem_5_30.lean",
+      "before_sha256": "4fdef14b471defec7c54ce231543add03c39aff02d98b4d6ad0f9fff468346e2",
+      "candidate_sha256": "a6eeece7c2c948a0f0581514b851a7dfe4af36d0812541932e460b1be8961701"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_1.lean",
+      "before_sha256": "2dae249623f44cd201ced50d2f2ade4af7106ad660831bfb622a95a79b5ba247",
+      "candidate_sha256": "df5fa46cb28f98dc26c414bb04c0e3e35d31aba4716b4efc9ca88c83d7c6fe5d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_7.lean",
+      "before_sha256": "d109f2cac178ce8b09891df58885cfe52b2de796417f436a3da2356deebacb9a",
+      "candidate_sha256": "350915ea140588fd995a2bd216528e1b44c44e31605976e0235223cb38059305"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Proposition_10_60.lean",
+      "before_sha256": "0b792d3cef5d855c627c0eeb72703ac0e0b60af2382521472bebaf2474d07eb9",
+      "candidate_sha256": "9ed4ae7b4341785543117109f876d4b60d1d62f1dabe1b3d90d4972bfc8bc3d4"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Proposition_10_61.lean",
+      "before_sha256": "6225457959d7f880cdcb335cf8d86c4d77a241bc136dc7881e78b85d11d1914d",
+      "candidate_sha256": "387c66bd5b63eaa86c2850bce3ca010855e6328416a65f5bc00816e3bf923f8d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_9.lean",
+      "before_sha256": "46734305ab95381fdfcfe2eb909921f34068505cb2cc66f8b1e2aef0e6e20b11",
+      "candidate_sha256": "1ffe4f2ec2d2ac561ff265e47c3fda9a9284a728f26ddd8975f5d920a468509b"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_4.lean",
+      "before_sha256": "b79781c6e9b3d6f79bdb23519769d909949dd05fde5199602f1dea54f13acada",
+      "candidate_sha256": "4f8f09f5843df5ed243a96815162617b70636753dfded51b53c1f0146028663e"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_3.lean",
+      "before_sha256": "57048c67a439a119cc61bbbcec54f3bdc9c1a9fcc76e97d3d2efe9fef6854235",
+      "candidate_sha256": "f3f6f21a786843aab364837928a0088e5bad36ba9e07ab7d0fc40ee402f5ef72"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_13.lean",
+      "before_sha256": "d16eb2869f5fe944c3a3848c6af539c8375629e7a13b8bc39b4f817f12c0950b",
+      "candidate_sha256": "9a5013df4d7648f2eb79603c43b3e1238de3727861278554c0c12a59b11d6f11"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Text_9_8.lean",
+      "before_sha256": "664262e469accea71b6e51a2216badc702558d90d52acb4577d7c8e083c11dca",
+      "candidate_sha256": "5c4fe1399897e87f4abb8a0efc89130ff1c131d8419bb40c4853137a8ebf19a6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Theorem_9_18.lean",
+      "before_sha256": "2d948f7f85789efce99f799ce7892c968d63510f3046ea821bfaf536d72fc7fa",
+      "candidate_sha256": "46bc65d85e0a7c31d8e92c9f0ff352db5fbafb51551cb14b2d1ed2493f1beeb6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_14.lean",
+      "before_sha256": "e4a00966342cc533e9e130d3c0b07e6cf03b78fcbb908a0b1140dbad71ccfc44",
+      "candidate_sha256": "088540a8476c4c73d217d0a33ef243bb174025c6e51e31a1c7e884db07fe7083"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_7.lean",
+      "before_sha256": "a205971fb0352f066c99b3757764bb2c34769c7ff37d8c62097b3125ff0ed5fd",
+      "candidate_sha256": "a3f07f696c8736cf0d026181e4b0740ec7e9ed207cb8e6bbcf0cb2c5bdb0f267"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_37.lean",
+      "before_sha256": "a08802dff9cfc46184245620a8ba5831619febe438591e208691c7acb454fca9",
+      "candidate_sha256": "bb7fd5822272edf125e1007b16b096346893dcfd032f6e8e92d5f844a9c61a9f"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_12.lean",
+      "before_sha256": "47c3ab48861687d157f096f70f97b04d6826335fd021db774fbe86003ab34436",
+      "candidate_sha256": "ead1bf637fc62df2aa4ddd98fedc96760e4655dc1e151d377cf6ad73ec4fbfde"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_31.lean",
+      "before_sha256": "ba55febff27ea51ec463c35b91df172e4da8f28ea168a674565103be73e026da",
+      "candidate_sha256": "0f6c5be132af1ca69c273e12a6aaaefeec844d798ed56e435bcbe9886e2b23fd"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_11.lean",
+      "before_sha256": "cd2ea87e7b80e7df8c38912e4509a74a257d6aaea0c2709eee086e2a6e0cdc31",
+      "candidate_sha256": "7c169ff4a9b754446556c974413cc649f3f7cd133791975da2c990588121434f"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_5.lean",
+      "before_sha256": "f2ac77b4354cbd3787328d1fc0e964654af7dfa2bdb23320b410d4429b4cb029",
+      "candidate_sha256": "d2db58d14f4604961d5566013d1841fc80f2dd4febdfb73b79ecb905e2ad4c7a"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_34.lean",
+      "before_sha256": "4d6d8c1777bf9ba3ac26946e46949b674e0d4bd5e3568dc306300ad3b0b916c4",
+      "candidate_sha256": "49cd732133c30b979b872bc8251b6a74f08383d81527b7d7855e5136bc1a9d7e"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_13.lean",
+      "before_sha256": "a4091ec89d86786c3b8b97f5709fbe6ce0ffa9171987cd324f078177c2f8cb50",
+      "candidate_sha256": "3797e45b371329e777266c799537187c86f65f398e2cb7182b7916592a707056"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Example_8_19.lean",
+      "before_sha256": "a5ffbbd890ae747c0005d445e852814d5eb76ef31e539e0d33e5c44de8b3ae1e",
+      "candidate_sha256": "940748d19d809b71760b5af32c24564d663771781f6f6b5a8216355ef1c6cabe"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_7.lean",
+      "before_sha256": "46689d8bdfa780234ce02fdaaa113aaf585b5cb9e877e33b294daf490d101d05",
+      "candidate_sha256": "41d395b96c66562777b87a9c7ee02db7021a1289bc62cceae1aca20e7d19cdf3"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_3.lean",
+      "before_sha256": "fe3b9cc3b7fcf8a0dc0f10adfef48baa1cbbf128ef7e51708c19309e77faec44",
+      "candidate_sha256": "c262462a7943a50bceedf2d84e3355ddb3f94c8bf0a3c3195dac320f07e5f696"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_17.lean",
+      "before_sha256": "4c1e4f6bb0a868469aa2bcdb714028573885005516fbb236f7abc96670e6b596",
+      "candidate_sha256": "c59b70ce8bb4909e4468ad2b1a4fa1e017b808042f6f44e8fd29a9b8dff1b7ed"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Lemma_12_3.lean",
+      "before_sha256": "f61eb5988648bc4de0831c5939f83af73d89f37f92c84fb90075cf474bf9478c",
+      "candidate_sha256": "a8b7712dca82cae63821231fe365d50d50c19b04d91d60a0d46b5dd1d391f016"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_3.lean",
+      "before_sha256": "91c8bd86ba09ec0037c85502a73324764b3bfdfb10aaf34a8c7e5a92ec4b16f7",
+      "candidate_sha256": "29b040b5327bcc56d84f82aff113205b7eeeb13d92281fb72c2a8adf5ce45ef5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Proposition_15_1.lean",
+      "before_sha256": "2a897c0eb8479ffa92a24432f0b71ded4013fc2d44c4d9ce342c08a91ff1c9b1",
+      "candidate_sha256": "d81c95af76e01a93f5611196aa22a2a4a51e5e76e2d505c7ab38241c18b40b99"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Lemma_14_2.lean",
+      "before_sha256": "8d091613b2675a285a0e26a9206739d5dfa856b6fbaeafa0e089b2d87f556d3c",
+      "candidate_sha256": "951a66234996d549a1b454d30ede6b73f54cabe2124512247d2c6efb6968580e"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_5.lean",
+      "before_sha256": "0425b5d7c116d44366f4286f6e22f67009ecb218ed32eb7e0be215a083d5b374",
+      "candidate_sha256": "f234bc1d9b8614daf411d29a416e825adf37670533c9bb6ab33d98ebe3c7eeec"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "before_sha256": "a793b68e35239cf5617d372e330e1e216ca96fec5aee6a83082ffff88e5eb60e",
+      "candidate_sha256": "aceea5f6a3d967d44652f0cf83da8d6e7b620d72f22ebe81b361a5eba2c169ee"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "before_sha256": "3d187545f6ec960db2a4c145044ec02e0e5c42780763d4166344450a704b9936",
+      "candidate_sha256": "efe85c93eaa68f72db4e93b4fa8960180f8e09d8cc05e3ccfb9a91987c26d9d0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FormalAlgorithmsPublicSmoke.lean",
+      "before_sha256": "9512e16559cadc667d1d6127cb9e214b9dda8d9687b00ec8b0915f3c395a6e94",
+      "candidate_sha256": "3c37928f7057de4230e56d598eff1be30444949b69f8785db947d5b9c315c141"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDConvergenceRecovery.lean",
+      "before_sha256": "c34562003f7841ce6869982a39360768d7f63006a3169ac70453808d0778cc15",
+      "candidate_sha256": "d50679bf32d142387c51cf2e3173574ae6751f82de6a634f9bc168785c09ede4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetBasicSmoke.lean",
+      "before_sha256": "d5b427f7c0a692a78f54d403be516ae9fde91be2d0a86b72e973046918d527b3",
+      "candidate_sha256": "ae3b786ba9e7d98da608533cfecdb31e31f49ff8d03bc8de805818fe40d0b393"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientComputationRecovery.lean",
+      "before_sha256": "d18ab4cada6e05aa52ad0f86068f4fdf25dd18009259642810a6fc2d0056e61a",
+      "candidate_sha256": "910d7535862b675da0128ae95cb63bb8352556b3e0fa8dde7b50dd39cd28efa3"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationSmoke.lean",
+      "before_sha256": "07cb1e87dac3e832d45a3844a6d9f8c678ae65e1cedbddb4a6dc39fe4408553c",
+      "candidate_sha256": "bb8acdbe249d9f29c7c9741cd416791ee95bcae1d0497bb4659be2d09d12dd45"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMSchemeRecovery.lean",
+      "before_sha256": "96ff3ed77f65d21643b76a2e0fde49b24d579ad0955f55b195ef393f6ae2fb5c",
+      "candidate_sha256": "798ea3a559327bd6a0cec04c3d38d4160ffb3ba9a65e3059892cd349e6414646"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "before_sha256": "0f3af1b5cf9f0192ba64c7883e290ed3414013f2f8d553dc491164f3f86bf5da",
+      "candidate_sha256": "74e28e59268992b8fbd408d52ad95fbc3c91fadb38ef159876238a52f16d6b30"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMLipschitzRecovery.lean",
+      "before_sha256": "0147c3f020336a7b986522718686c165e700bb33e158e706a4320c905adb277f",
+      "candidate_sha256": "12ad0e50659111ff5a58cf899a5e2cf4349e4196b7ce84438a1c017b018e7b16"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LimitingSmoothSmoke.lean",
+      "before_sha256": "939a0e8778f9fa04d5092e95dd648c395e648ea3e5ab6015fb9ad0b2c437d5b1",
+      "candidate_sha256": "4e6d012487d9ab9a66210459d928a8cfc1aba649de9245c1aa8374011e91e1d4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMFiniteSmoke.lean",
+      "before_sha256": "c23137a5ff622d49cb59a6e6b7745b236e0450f7e488c564fdfe16ee043d936f",
+      "candidate_sha256": "1066fa5c45cf5ecc3e8b92fd1761f5eacdfc71cac398a6b64a4b711f715a915d"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxViewsSmoke.lean",
+      "before_sha256": "a31f52a409a1d392a1a1e39e8cc02f0c269d896361fb50f219f323868a5f8e80",
+      "candidate_sha256": "51e7265ebbe3b408aeb2083a7d7008afd88d8f273d6ea61a4582ae4e3c39568f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBoundedRecovery.lean",
+      "before_sha256": "121e31405975785f05451c3165ec5f08672b16970992d333ec01ee746a4e1bc9",
+      "candidate_sha256": "d3a230089c60331e4271146f9a2f5a2f2e0f3dd5e63df5fac2f3c03658f3d6a6"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMConvergenceSmoke.lean",
+      "before_sha256": "56aea74c72904892e1d10326c1837abc0b79319637f587db8e5226f371ebde86",
+      "candidate_sha256": "adade762d26ab5a23d345dfce552a2e320fe57e334f556e9910be946bfe1872b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientPropertiesRecovery.lean",
+      "before_sha256": "5890b3e26ff412085f94a695c860d1b37490032181870b8849a686312c38a4ee",
+      "candidate_sha256": "7b4938f6a08ae19e571f2281fdbd89e9d4cd51abc836f544450e1f275bdd3898"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMPublicRecovery.lean",
+      "before_sha256": "1f5f9b6720fa8a74b24f37fd9e2046a710a16dc8e23227284156313cf713d1fb",
+      "candidate_sha256": "0d7275cf26ce3dc2c7a3d0277dbe8efee0dd3e7d130994d4affdd24a651b45cb"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewRecovery.lean",
+      "before_sha256": "fc0a933d1d832c50c4a2ab57c50a64c6756a8d6812e1a1f1ca532981129070b8",
+      "candidate_sha256": "422eb54be5eae5496c8e87bf1a6c78173b81f88b4b8a3a932ba3c175e3876a77"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetConvexRecovery.lean",
+      "before_sha256": "ad06595bc99d5a5b43d2e6d809db1b68e8585b7f2e0ce8a6a140d5da87196efa",
+      "candidate_sha256": "6664224e29eae83e5d340169a16c5b173c88f6730bceb1b21511bb1a66b8538a"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "before_sha256": "647f947804ee956df9e1975489c44d438725ed0c437829b49a0050246ad7d52d",
+      "candidate_sha256": "12df645ed06ba2e3bb2b3fd16b1390a3b494325db6863cd380b96e56f0d3bbdd"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BanachDataRecovery.lean",
+      "before_sha256": "4c90c39720bf19b8dea8210e1ecc2d9dbbe12890b0c808cd9d16aebfbc724537",
+      "candidate_sha256": "3598b7d4fca0263aaea5d5a9fa4b97aab8cc9c10a2a46dada4f0a587531cea5b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLUniformSmoke.lean",
+      "before_sha256": "9977d8f74e594ca7f1f8e1541e4cb4bb2759020ee2a0c39e97d5166d93028d49",
+      "candidate_sha256": "ded3c9bb85f8d71582569a0379b55003dcd5e3dad85a0e2aacd89e8cec700051"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NonconvexProximalSmoke.lean",
+      "before_sha256": "640fc9d1088483ede9568ffe23bbf769f44ce5ff7dce48e94c5740523c133e9e",
+      "candidate_sha256": "0e7f273f18f9cf74fd5b1f61e6a852566e75a2083c5229433ac757dfd5b0b91d"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewSmoke.lean",
+      "before_sha256": "bd7772ffef8183d793546b8f49a63563860fca3353e432bbd7430ae1578c48e7",
+      "candidate_sha256": "34cd2a4f38e7818c59ec980aad84cce896891ddc4c83479d3c85c743800a8e19"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMConvergenceRecovery.lean",
+      "before_sha256": "4066ac8fcd811f906605c4f010ca041c584215b7d2410b284dc5546ac73111cf",
+      "candidate_sha256": "b9d5141bf83e7d77fc5e444b9b834f151538fbf0578d26c6b4ddc7037a1916d6"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLNoncriticalSmoke.lean",
+      "before_sha256": "e396bc2cf636d5d24fa9ece68ec35e04029355d5c6577e7f309b634821c60715",
+      "candidate_sha256": "db988697875cd05aef62c7e658d284139e50171dad878ba79ec4cd1d26e87f67"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMAsymptoticRecovery.lean",
+      "before_sha256": "dfc0170660ee3427d48589083896c543972e8a21e339bc26873f5bd354f2d73a",
+      "candidate_sha256": "f14510c63a5207d045d9c65c938d85df0579413cceb864d026b0b697e1de4c4f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewDataRecovery.lean",
+      "before_sha256": "429e69417c53e0d40656583223a606bd801e63df3ca155fa7a577025ecb93eed",
+      "candidate_sha256": "b6ca84b759d6c47ccdfe1d24ba43eae0f1e0a9cf943b751a7c272884d0ea4c97"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMClusterRecovery.lean",
+      "before_sha256": "a303ee050ec33aeeb6ea1e879a431e954c335fd43f713aff91149b34e21a41f6",
+      "candidate_sha256": "85148e3e687bd664d5cb447a63e1ce5ef204e3cb94b8178d9cd04c9bd0027b81"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+      "before_sha256": "2d42dd301c04ddf54e3805e51f26ebd15bc212c97b2e68a06158823077341952",
+      "candidate_sha256": "b76ae9d5e08004cea05c36e8bba7b733ec47f17c20870eb8c2a5c6b571d88a39"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetFoundationSmoke.lean",
+      "before_sha256": "3fa21d81562b6ee7b4ab5b0958f5b0d550fdd433ba91680a7c81685aff1d60ad",
+      "candidate_sha256": "2c19857db7218443a41f3e584b69af2c62e7a2e3c45b057bca95ae0c1ce42a3f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMEnergyRecovery.lean",
+      "before_sha256": "a47260c38aadc7d3e7f2c936c167f4e945281ee646dbc21c4af5400386dd8492",
+      "candidate_sha256": "2ad8f1e53951b8497265da62cea802d333a99de8a24f7a61f743b6008cd0047b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDPublicSmoke.lean",
+      "before_sha256": "3658b384a67e4f69e97133c504d24bec2bfd04b230ce853616262995e80054c7",
+      "candidate_sha256": "01c18c1075a7df011f4c3f17b7be12362387c8c64e7b173f44a20e0d06e3c44f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "before_sha256": "802bd0a886a24fd68d38edb74978197ff673fc864a9ff8754d11bc3214bccda0",
+      "candidate_sha256": "561a60fbedd94a25d3a565819148244fd6f8df33f618c13df7c42b35192aa3ad"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLNoncriticalRecovery.lean",
+      "before_sha256": "da14d3a9de802a353884d15b0cbd1103d39bb7a0e56df8c6c95457ceec12139f",
+      "candidate_sha256": "4b6f3f2c48b297f4c44251b7f3fd60890c06b386ffc1fd542c6b105afa94dd73"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientPropertiesSmoke.lean",
+      "before_sha256": "b725a800f300e7266227f795b2f7e5032e0c61bad9d0ce6f3ccaa8d79e63fc57",
+      "candidate_sha256": "67d4d5833b3902af50836856565a93cd317c5b0fe4cfac8431cc200e6566e549"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/MathematicalPublicRefinementSmoke.lean",
+      "before_sha256": "44ad4e34c4ca26321ebd543dec372dd59eca6d24bd5347a883f120a74897826b",
+      "candidate_sha256": "696b36b0df95e25a0be7b5f086e199bdc6b7bd8f65cf545704bd5afd5e191ff1"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetFoundationRecovery.lean",
+      "before_sha256": "861b215f91cdcb21d4c6e49ddb1ea1e169eb976959723464f792fad56a83c1a6",
+      "candidate_sha256": "dc61160c5435ef2a83cda47cdd9c6578c4175a2f71dc799a478cd1c5d69ce4eb"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientComputationSmoke.lean",
+      "before_sha256": "86f6352a511cc440c4d1e98a4fce0d14cd0ba8cc16eb7a88379131155d2e7484",
+      "candidate_sha256": "72cb8357ee432604fb81c145aca80788477c9c77285372dad386f098ee9ad9df"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LimitingSmoothRecovery.lean",
+      "before_sha256": "ab6d982525174f10b35bbab7c19407df4997c11c904848d8ec60d1a2c8cfce65",
+      "candidate_sha256": "0dcd18ae48e365fa4815d09998033a14a431fc0fe5fbfbabb0b0822d288b3eda"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetConvexSmoke.lean",
+      "before_sha256": "80b9448abd167298fa90f164d9dd2e6196cb1888112d280ebca4b6501269e575",
+      "candidate_sha256": "8cf89aaf81da94ca9014a994591245b9ae36b74460790f47abdf1c828e0ee88e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDPublicRecovery.lean",
+      "before_sha256": "0f454c5257d19cc3b6925ab418109d7a616e91de47031d32b3c7bc848506f57b",
+      "candidate_sha256": "56446eb6e7c9ec01ed26797e81c27e02c5d6de3a7c6fb4deff6944eaeb2e8ae4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBlockRecovery.lean",
+      "before_sha256": "b36e6d5561b147e2f020df25495adff3377713a4d69567fcea64ea19c7b20579",
+      "candidate_sha256": "80d7d89838264a4f1fb7e36ace91b635ebd64f0afc5877b7cb247df53d1a4347"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBlockResources.lean",
+      "before_sha256": "33815ba50ee08d03852ce91c1239cdedb5a6e74422e88c6668321660c9ad3081",
+      "candidate_sha256": "4c18518ba22d8e5ba0bbde678cbbbe2e74f8f6d2d9dbe50bdfcc6b657b98f1bf"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BanachRecovery.lean",
+      "before_sha256": "21b2e7b2cf8fc29d19d4978c3e600a5b641a2ee3cd22157adcfcd68fca125a6d",
+      "candidate_sha256": "b471f97bddda89644c97dd27dd794b583b398ed1f149bdd71dbade14f74f465b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "before_sha256": "b39cabc549b7798d3a74d28f559d53d2d1cb4b3a01c8d8dff1b0ac205385e2e7",
+      "candidate_sha256": "3df7fcc2b2e0eba340de00ccc20718b3b86fece952203cdc6907f03063f04f34"
+    },
+    {
+      "path": "test/SubdifferentialExtensions.lean",
+      "before_sha256": "88a05674bc773f8c81534da7cba98ddc98b969c301ea723d325ff1267453500c",
+      "candidate_sha256": "7376801015d9ddf52dcbbe1218af9dd6b1cf699c87350954fa660dae7ffcac4c"
+    },
+    {
+      "path": "test/Subdifferential.lean",
+      "before_sha256": "aedcedc775a44959c0224c1bdd1f0128e01e2e9a8fff74b9faa29f4151e84701",
+      "candidate_sha256": "0442b3c3f476e47f615dc5e43c614ef93e700e14af70e2ac3cf14bbe502914c0"
+    },
+    {
+      "path": "ReasLib.lean",
+      "before_sha256": "671238db7204f7e852302d1ccf53e81c613eec8757ef055da8d9569b93dc470e",
+      "candidate_sha256": "1b310bd65a41ac578d9258298e5d60cfb229a7b633e7a1613306419bec7c5778"
+    },
+    {
+      "path": "lakefile.lean",
+      "before_sha256": "b7c747cff85f29ef66d21cb8c7f9781a2711be8f6184f40e652431ec6d97e418",
+      "candidate_sha256": "499030b8b9b0116bc5c750c42dd2ec709862919fd3331e5e411bcc47122f56b9"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subgradient.lean",
+      "before_sha256": "15643545e7c5afc79153f8d6f04078c2974bf9f1cb20bc88ed9e76e546c2ea0a",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+      "before_sha256": "537d879de4228c8b003340b768a9e6489c3b968d04cea8d98d798335425c85f3",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialGradient.lean",
+      "before_sha256": "b57b7d3554bc3958bceb7c799193944ed90d77b03217aebe4d9791a474ecce13",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+      "before_sha256": "d51a80eb4863cb73b5a853e7ec24e65d2fdbe7b73a55178aef196e5d352d4e72",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialExistence.lean",
+      "before_sha256": "408f5e8d9036f02377420dc154cd7fc14d0bc64b9a004d5eb683436857c45e62",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialAffine.lean",
+      "before_sha256": "b5c82cc3cef71f9a9d7b33891d0951a3a1dbe5ba8bb08e69ad03e449891a7398",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin.lean",
+      "before_sha256": "6682acc70f33aab63bb4e7255dc18feb7d4152d2a1cfc435b5d747d09cad8894",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean",
+      "before_sha256": "ea349f26c22b26e5b62360ee55751ac4edb2df837678faf284cc08211413cd74",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialBounded.lean",
+      "before_sha256": "dbaa98cadacfde4618b97ac7a06a7b360c98a0ea07994b22bb300f43a93c7452",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SupportContinuous.lean",
+      "before_sha256": "d4cb38c143dea8c12a58523c26fe61d54eea9d42a5023e6ea2f318b36597a251",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SpectralSubdifferential.lean",
+      "before_sha256": "f3bb6e9e81992dafa7902308de9428813393e6e226a9ab9a31c167a74d42ae0b",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin.lean",
+      "before_sha256": "f9ecfad43d80b83f2ddb5d24fe46aaba0aa627a239315663e38180e4cd343c9f",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean",
+      "before_sha256": "217ff8be6499f7df2b6090d47556d6f6c3a2b3c5fe8bd2d022f4bc493bcdd126",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubgradientNormBound.lean",
+      "before_sha256": "dbaa98cadacfde4618b97ac7a06a7b360c98a0ea07994b22bb300f43a93c7452",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean",
+      "before_sha256": "19c1edbe25a61488e8b2830db9b71c3ac6ac19a5474bc7d1980851f5e774e9c2",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+      "before_sha256": "437fe74c1bc521815e3dedf6644607106d475659e11d4f5158a37059a0eba538",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential.lean",
+      "before_sha256": "c45291c22f358da4726bbf335553a8e7f56570f07e74de21ee2cdccb61634c20",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean",
+      "before_sha256": "d3aa20fd1dc8ef049fd17c3619e9861d31738eccd436425d69dc34507cb04a0e",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean",
+      "before_sha256": "df3ac5bfa9c353f998cb7dff353f1174c9c05dadb916248dccb4c3b2943481f0",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/ClosedGraph.lean",
+      "before_sha256": "70ce0258d0ed9bad7968a958bddfe0f34fdc04dd6390a5bc527298d46d62390c",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean",
+      "before_sha256": "df3ac5bfa9c353f998cb7dff353f1174c9c05dadb916248dccb4c3b2943481f0",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Basic.lean",
+      "before_sha256": "0b7f8c94a06e45953039a397b23e13411a63c08ae7248c2a67b2a89f0ddf1e48",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Existence.lean",
+      "before_sha256": "0aee985fd65c670fb6a50787a4c6ba69a1f9d8fe78f10e30e0709c5e9a03cbb7",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean",
+      "before_sha256": "2a27e5960af43911dd38e384f9a8525bd020b232c1dc035f0b5d986ac28f15cc",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+      "before_sha256": "6663263605dfaf254c97682b3b130833b34e969ef07aeb176886e233c5f93c36",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential.lean",
+      "before_sha256": "efd4a0945f38302d0870cf04dcc21413e767169d2cd82791d313946c9f19b30b",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+      "before_sha256": "df3ba1ac9a55423406b98707b033e91aa9464a03d3077d0a1b3a24baa7b99078",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/Smooth.lean",
+      "before_sha256": "ebaf35b9d8821e1e105173589bd9629af1dbc5c474ea7c3528f139a44fdfc078",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Convex.lean",
+      "before_sha256": "21ade066f73ac4fea8ebd74436776629973dff52843fe75e37d6f8532dc36c01",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+      "before_sha256": "1e8c11723432849fa2bfe9e65dcd9407660508d5394459e1c9fe89d803df2aa6",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Smooth.lean",
+      "before_sha256": "72d7d02b45df2b11d4340537a6da8368614dd6de82aafd31df8223cd4774b170",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+      "before_sha256": "c22b4c630b68d0f7285c0b5848c73b5f10bb20db1be326ce4d385bcf7a348eb4",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Representation.lean",
+      "before_sha256": "cbcb646f232b4b54e100a94035d52e3e1482cb736671128ddb05ddb2b0836979",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Representation.lean",
+      "before_sha256": "d9326314d8ea2f40a603869ced5fe12f82aa93b37b6bc3ba19b42be8541fdf3c",
+      "candidate_sha256": null
+    },
+    {
+      "path": "experiment/optlib-merge/tools/compile_canonical_transaction.py",
+      "before_sha256": null,
+      "candidate_sha256": "8b10033a4eb6640f0fb9e10a706e4ca6c6dc17f25db4fd6cf28f8bbf87b8177a"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/canonical_api_rewrite.py",
+      "before_sha256": null,
+      "candidate_sha256": "05ef27ec093cde1321ebd528a11a2cfbaa30ae18debeb03fb867b66c633cafc9"
+    }
+  ]
+}

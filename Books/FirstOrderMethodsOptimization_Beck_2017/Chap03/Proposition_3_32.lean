@@ -11,7 +11,7 @@ open Metric
 
 /- Proposition 3.32 is a `source-facing` computation for the owner objective
 `fermatWeberObjective`. The `core/canonical` owner is the chapter subdifferential
-`subdifferentialAt`, and the Euclidean bridge/view owner is `euclideanSubdifferentialAt`. The
+`subdifferentialAt`, and the Euclidean bridge/view owner is `innerProductSubdifferentialAt`. The
 supporting declarations are the finite-sum rule
 `subdifferentialAt_finset_sum_eq_sum_subdifferentialAt`, the affine Euclidean-norm formula
 `euclidean_subdifferentialAt_affine_l2_norm_eq_piecewise`, and the constant-scaling rule
@@ -25,7 +25,7 @@ variable {m d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 #check fermatWeberObjective
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 #check euclidean_subdifferentialAt_affine_l2_norm_eq_piecewise
 #check subdifferentialAt_const_mul_eq_smul_subdifferentialAt
 #check subdifferential_finset_sum_eq_sum_subdifferential_of_nonempty_iInter_relativeInterior
@@ -35,9 +35,9 @@ local notation "E" => EuclideanSpace ℝ (Fin d)
 private lemma euclideanSubdifferentialAt_const_mul_eq_smul
     {f : E → ℝ} {x : E}
     (a : ℝ) (ha : 0 ≤ a) (hf : ConvexOn ℝ Set.univ f) :
-    euclideanSubdifferentialAt (fun y ↦ a * f y) x = a • euclideanSubdifferentialAt f x := by
+    innerProductSubdifferentialAt (fun y ↦ a * f y) x = a • innerProductSubdifferentialAt f x := by
   ext z
-  rw [mem_euclideanSubdifferentialAt_iff,
+  rw [mem_innerProductSubdifferentialAt_iff,
     subdifferentialAt_const_mul_eq_smul_subdifferentialAt a ha hf,
     Set.mem_smul_set, Set.mem_smul_set]
   constructor
@@ -45,14 +45,14 @@ private lemma euclideanSubdifferentialAt_const_mul_eq_smul
     -- Pull the owner-side witness back through the Riesz identification.
     rcases (toDual ℝ E).surjective φ with ⟨w, rfl⟩
     refine ⟨w, ?_, ?_⟩
-    · simpa [mem_euclideanSubdifferentialAt_iff,
+    · simpa [mem_innerProductSubdifferentialAt_iff,
         InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hφ
     · apply (toDualMap ℝ E).injective
       simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hEq
   · rintro ⟨w, hw, rfl⟩
     -- Push the Euclidean witness forward to the owner-side subdifferential.
     refine ⟨toDualMap ℝ E w, ?_, ?_⟩
-    · simpa [mem_euclideanSubdifferentialAt_iff] using hw
+    · simpa [mem_innerProductSubdifferentialAt_iff] using hw
     · simp
 
 /-- Helper for Proposition 3.32: a linear equivalence sends a finite Minkowski sum of sets to the
@@ -74,8 +74,8 @@ Euclidean/vector-side bridge. -/
 private lemma euclideanSubdifferentialAt_finset_sum_eq_sum
     (f : Fin m → E → ℝ) (x : E)
     (hconvex : ∀ i : Fin m, ConvexOn ℝ Set.univ (f i)) :
-    euclideanSubdifferentialAt (fun y ↦ ∑ i : Fin m, f i y) x =
-      ∑ i : Fin m, euclideanSubdifferentialAt (f i) x := by
+    innerProductSubdifferentialAt (fun y ↦ ∑ i : Fin m, f i y) x =
+      ∑ i : Fin m, innerProductSubdifferentialAt (f i) x := by
   classical
   let F : Fin m → E → EReal := fun i y ↦ (f i y : EReal)
   have h_ne_bot : ∀ i : Fin m, ∀ y : E, F i y ≠ ⊥ := by
@@ -129,7 +129,7 @@ private lemma euclideanSubdifferentialAt_finset_sum_eq_sum
       _ = ∑ i : Fin m, subdifferentialAt (f i) x := by
             simp [hstrong]
   ext z
-  rw [mem_euclideanSubdifferentialAt_iff, howner, Set.mem_fintype_sum, Set.mem_fintype_sum]
+  rw [mem_innerProductSubdifferentialAt_iff, howner, Set.mem_fintype_sum, Set.mem_fintype_sum]
   constructor
   · rintro ⟨φ, hφ, hsum⟩
     -- Choose Euclidean witnesses for each owner-side summand.
@@ -141,7 +141,7 @@ private lemma euclideanSubdifferentialAt_finset_sum_eq_sum
       simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hEval
     refine ⟨w, ?_, ?_⟩
     · intro i
-      simpa [mem_euclideanSubdifferentialAt_iff, hwi i] using hφ i
+      simpa [mem_innerProductSubdifferentialAt_iff, hwi i] using hφ i
     · apply (toDualMap ℝ E).injective
       calc
         toDualMap ℝ E (∑ i : Fin m, w i) = ∑ i : Fin m, toDualMap ℝ E (w i) := by
@@ -153,7 +153,7 @@ private lemma euclideanSubdifferentialAt_finset_sum_eq_sum
     -- Push the Euclidean summand witnesses forward and use linearity of the Riesz map.
     refine ⟨fun i : Fin m ↦ toDualMap ℝ E (w i), ?_, ?_⟩
     · intro i
-      simpa [mem_euclideanSubdifferentialAt_iff] using hw i
+      simpa [mem_innerProductSubdifferentialAt_iff] using hw i
     · exact
         (map_sum (toDualMap ℝ E) (fun i : Fin m ↦ w i) Finset.univ).symm
 
@@ -214,13 +214,13 @@ nonnegative weight `ω`, the Euclidean subdifferential is the singleton normaliz
 from the site and the closed Euclidean ball `closedBall (0 : E) ω` at the site. -/
 theorem euclidean_subdifferentialAt_weighted_dist_eq_piecewise
     (ω : ℝ) (hω : 0 ≤ ω) (a x : E) :
-    euclideanSubdifferentialAt (fun y : E ↦ ω * dist y a) x =
+    innerProductSubdifferentialAt (fun y : E ↦ ω * dist y a) x =
       if x = a then
         closedBall (0 : E) ω
       else
         {ω • ((‖x - a‖)⁻¹ • (x - a))} := by
   have hdist :
-      euclideanSubdifferentialAt (fun y : E ↦ dist y a) x =
+      innerProductSubdifferentialAt (fun y : E ↦ dist y a) x =
         if x = a then
           closedBall (0 : E) 1
         else
@@ -242,8 +242,8 @@ theorem euclidean_subdifferentialAt_weighted_dist_eq_piecewise
           (1 : Matrix (Fin d) (Fin d) ℝ) (-a) x hne)
   have hconvex : ConvexOn ℝ Set.univ (fun y : E ↦ dist y a) := convexOn_univ_dist a
   calc
-    euclideanSubdifferentialAt (fun y : E ↦ ω * dist y a) x
-        = ω • euclideanSubdifferentialAt (fun y : E ↦ dist y a) x := by
+    innerProductSubdifferentialAt (fun y : E ↦ ω * dist y a) x
+        = ω • innerProductSubdifferentialAt (fun y : E ↦ dist y a) x := by
             rw [euclideanSubdifferentialAt_const_mul_eq_smul ω hω hconvex]
     _ = ω •
           (if x = a then
@@ -275,7 +275,7 @@ site and the closed Euclidean ball `closedBall (0 : E) (ω i)` at its site; this
 nonnegative weights, with `ω i = 0` giving the singleton `{0}` in both cases. -/
 theorem euclidean_subdifferentialAt_fermatWeberObjective_eq_finset_sum_piecewise
     (ω : Fin m → ℝ) (hω : ∀ i, 0 ≤ ω i) (a : Fin m → E) (x : E) :
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) x =
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) x =
       ∑ i : Fin m,
         if x = a i then
           closedBall (0 : E) (ω i)
@@ -285,10 +285,10 @@ theorem euclidean_subdifferentialAt_fermatWeberObjective_eq_finset_sum_piecewise
     intro i
     exact (convexOn_univ_dist (a i)).smul (hω i)
   calc
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) x
-        = euclideanSubdifferentialAt (fun y : E ↦ ∑ i : Fin m, ω i * dist y (a i)) x := by
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) x
+        = innerProductSubdifferentialAt (fun y : E ↦ ∑ i : Fin m, ω i * dist y (a i)) x := by
             rfl
-    _ = ∑ i : Fin m, euclideanSubdifferentialAt (fun y : E ↦ ω i * dist y (a i)) x := by
+    _ = ∑ i : Fin m, innerProductSubdifferentialAt (fun y : E ↦ ω i * dist y (a i)) x := by
           rw [euclideanSubdifferentialAt_finset_sum_eq_sum
             (fun i : Fin m ↦ fun y : E ↦ ω i * dist y (a i)) x hconvex]
     _ = ∑ i : Fin m,
@@ -312,13 +312,13 @@ weighted sum of the normalized displacement vectors. -/
 theorem euclidean_subdifferentialAt_fermatWeberObjective_eq_singleton_of_not_mem_range
     (ω : Fin m → ℝ) (hω : ∀ i, 0 ≤ ω i) (a : Fin m → E)
     (x : E) (hx : x ∉ Set.range a) :
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) x =
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) x =
       {∑ i : Fin m, ω i • ((‖x - a i‖)⁻¹ • (x - a i))} := by
   have hxa : ∀ i : Fin m, x ≠ a i := by
     intro i hxi
     exact hx ⟨i, hxi.symm⟩
   calc
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) x
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) x
         = ∑ i : Fin m, ({ω i • ((‖x - a i‖)⁻¹ • (x - a i))} : Set E) := by
             rw [euclidean_subdifferentialAt_fermatWeberObjective_eq_finset_sum_piecewise
               ω hω a x]
@@ -338,7 +338,7 @@ Euclidean subdifferential of `fermatWeberObjective ω a` at the site `a j` is th
 theorem euclidean_subdifferentialAt_fermatWeberObjective_eq_image_closedBall_at_site
     (ω : Fin m → ℝ) (hω : ∀ i, 0 ≤ ω i) (a : Fin m → E) (ha : Function.Injective a)
     (j : Fin m) :
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) (a j) =
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) (a j) =
       (fun v : E ↦
         (Finset.univ.erase j).sum
             (fun i : Fin m ↦ ω i • ((‖a j - a i‖)⁻¹ • (a j - a i))) + v) ''
@@ -366,7 +366,7 @@ theorem euclidean_subdifferentialAt_fermatWeberObjective_eq_image_closedBall_at_
         exact (ha hEq).symm
       simp [hij, haji]
   calc
-    euclideanSubdifferentialAt (fermatWeberObjective ω a) (a j)
+    innerProductSubdifferentialAt (fermatWeberObjective ω a) (a j)
         = ∑ i : Fin m,
             if a j = a i then
               closedBall (0 : E) (ω i)

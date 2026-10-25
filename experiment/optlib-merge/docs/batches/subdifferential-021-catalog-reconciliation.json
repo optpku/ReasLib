@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-021",
+  "reason": "Owner merge does not make later theorems exist at earlier commits. Replace invalid module-by-commit cross product with unchanged full-owner actual-declaration-anchor auditor.",
+  "modules": [
+    {
+      "file": "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Smooth.lean",
+      "complete_public_theorems": [
+        "HasFDerivAt.frechetSubdifferentialAt_eq_singleton",
+        "HasFDerivAt.mem_frechetSubdifferentialAt_add_iff",
+        "eq_neg_of_mem_frechetSubdifferentialAt_neg",
+        "hasFDerivAt_iff_mem_frechetSubdifferentialAt"
+      ],
+      "reason": "Merged declarations have different actual historical implementation anchors. Existing unchanged expanded-owner auditor checks the full actual owner set and every declaration at its actual unit commit; no theorem is attributed to an earlier commit."
+    },
+    {
+      "file": "ReasLib/Analysis/Convex/Subdifferential/Within/Basic.lean",
+      "complete_public_theorems": [
+        "convex_subdifferentialWithinAt",
+        "isClosed_subdifferentialWithinAt",
+        "subdifferentialWithinAt_antitone",
+        "subdifferentialWithinAt_congr",
+        "subdifferentialWithinAt_monotone",
+        "subdifferentialWithinAt_pos_smul",
+        "zero_mem_subdifferentialWithinAt_iff"
+      ],
+      "reason": "Merged declarations have different actual historical implementation anchors. Existing unchanged expanded-owner auditor checks the full actual owner set and every declaration at its actual unit commit; no theorem is attributed to an earlier commit."
+    }
+  ],
+  "all_source_identities_statements_gates_units_edges_and_commits_preserved": true,
+  "existing_auditors_unchanged": true,
+  "preflight_diagnostic_sha256": "ac613486275a4d47bc5b0ea25f19a616765cf29ef1150f1bbefc365f72f0aac9",
+  "compile_context_unchanged": true,
+  "plan_unchanged": true
+}

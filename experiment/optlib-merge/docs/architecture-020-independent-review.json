@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-020",
+  "base_commit": "c972c9cc6a1c42c21b9d99383de59895209ba2f1",
+  "implementation_commit": "b85c3f1cab92b06337c7c1faeedf210d0c8a0b1d",
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-020-plan.json",
+      "sha256": "09b210ef7dadb0e4e8254a78e2bd451b66e63f366dd98fd8b99eca7ad1356779"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-020-candidate.json",
+      "sha256": "739c4295243c41a4b45c683f871e9f44afc674cfdedcd7d118fdbeb33ff92014"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-020-validation.json",
+      "sha256": "ea2821e2a7c32f4c6caa1fbe901b65d77e7b4999b7fb98bc536fc89cc30f5511"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-independent-contract-review.json",
+      "sha256": "6288c903dc07d6f8ac4f607a655a82c764bdf8b5bb9e6ac15ebe720f77a60c11"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+      "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/owner_revisions.py",
+      "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+    }
+  ],
+  "independent_receipt": {
+    "verdict": "approved",
+    "revision_id": "architecture-020",
+    "base_commit": "c972c9cc6a1c42c21b9d99383de59895209ba2f1",
+    "implementation_commit": "b85c3f1cab92b06337c7c1faeedf210d0c8a0b1d",
+    "reviewed_files": [
+      {
+        "path": "experiment/optlib-merge/docs/architecture-020-plan.json",
+        "sha256": "09b210ef7dadb0e4e8254a78e2bd451b66e63f366dd98fd8b99eca7ad1356779"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-020-candidate.json",
+        "sha256": "739c4295243c41a4b45c683f871e9f44afc674cfdedcd7d118fdbeb33ff92014"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-020-validation.json",
+        "sha256": "ea2821e2a7c32f4c6caa1fbe901b65d77e7b4999b7fb98bc536fc89cc30f5511"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-independent-contract-review.json",
+        "sha256": "6288c903dc07d6f8ac4f607a655a82c764bdf8b5bb9e6ac15ebe720f77a60c11"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+        "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/owner_revisions.py",
+        "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-whole-assessment.json",
+        "sha256": "04989f1914a497b28abf71d1fbbc6acbd2cbc7d0cb73c8043649515f0ad4f6f4"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-description-errata.json",
+        "sha256": "359788077a8f94686fc59e5247c3bdc8b0f89c4aad8b1efca198e7fbceeb6c1a"
+      }
+    ],
+    "whole_mathematics_coverage_reviewed": true,
+    "original_conclusions": 695,
+    "auxiliary_dispositions": 120,
+    "transcription": "Selected factual fields and verbatim review notes from the actual /root/canonical_api_audit final JSON response in this thread; not a fabricated or assumed approval.",
+    "review_notes": [
+      "实际读取最终文件并核对上述SHA。最新验证文件采用498条既有公共/canonical结论、168条正式内部证明资源、29条正式refinement结论，合计695；旧85明确标为历史子集。",
+      "实际调用未修改的verify_public_refinement，返回True。两个守卫均与base逐字相同。",
+      "机械核验942条checked记录、4934项immutable证据、consumer context所有输入及执行绑定、当前Lean库存和41项Git/live写集，无错误；781项声明owner运输与导出对应完整。",
+      "正常事务实际560消费者全部退出0；363项core记录明确区分352项精确保留与11项fresh。40项新完整类型/公理审计、15对原始类型恢复及来源独立批准绑定一致；累计1716项公理记录均在允许集合内。",
+      "受控导出612→622，10条真实新增公共定理、0新增公共定义、4条显式private helper分列；121项旧数据体及所有旧类型保持，无kernel差异义务。",
+      "旧606导出完整保留；6项原有ReasLib成员具有真实Git快照与执行来源。共享Mathlib congr辅助已独立核对，不冒称新增、丢失或ReasLib迁移。",
+      "已独立复核全库审查矩阵与对应正文审查摘录：695条结论具有完整正式数学归宿，120项辅助数据明确复用或保留精确来源适配。168条正式内部证明资源不冒充公共接口；原choice、误名语义及表示边界保留。",
+      "历史815行、439单元、原来源合同、gate、实现锚点及效果图保持，仅追加refinement引用；0245描述勘误真实绑定，数学与冻结manifest未变。",
+      "当前批准最终候选及全库数学闭合，不宣称严格owner20登记或后续报告审计已执行。严格20链、两类owner审计、原renderer及最终检查点全部实际通过后，可以判定原整体合库目标完成。",
+      "本审查未编辑文件、运行Lean或修改验证规则；仍仅本地optlib-merge，不push。"
+    ]
+  },
+  "scope": "Final formal CQ KKT dual and BCD transaction with normal full consumer verification and strict additional original-source refinement guard. No historical source gate or old check waived. Complete original695conclusion destinations and120auxiliary dispositions independently approved;168formal private resources counted separately from public interfaces.",
+  "whole_mathematics_assessment": {
+    "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-whole-assessment.json",
+    "sha256": "04989f1914a497b28abf71d1fbbc6acbd2cbc7d0cb73c8043649515f0ad4f6f4"
+  },
+  "whole_mathematics_coverage_reviewed": true
+}

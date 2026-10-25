@@ -1,0 +1,977 @@
+{
+  "scope": "existing_formal_core_composition_review_not_new_acceptance",
+  "verdict": "approved",
+  "reviewer": "/root/source_contract_audit",
+  "transcription": "Selected factual fields, per-ID target/group expansion and subsequent actual reviewed-file SHA bindings from the independent82item reply and follow-up; not a verbatim full receipt. Adjacent-data dispositions separately pending.",
+  "records": [
+    {
+      "source_id": "OPTLIB-0406",
+      "formal_targets": [
+        "Set.mem_image_of_mem"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0407",
+      "formal_targets": [
+        "Set.image_subset_range"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0408",
+      "formal_targets": [
+        "BddBelow.mono"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0409",
+      "formal_targets": [
+        "csInf_le_of_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0410",
+      "formal_targets": [
+        "BddAbove.range_mono",
+        "csInf_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0413",
+      "formal_targets": [
+        "Set.image_subset_range"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0414",
+      "formal_targets": [
+        "BddBelow.mono"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0415",
+      "formal_targets": [
+        "Set.image_nonempty",
+        "Set.nonempty_Ici"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0416",
+      "formal_targets": [
+        "Set.image_mono",
+        "Set.Ici_subset_Ici"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0417",
+      "formal_targets": [
+        "csInf_le_csInf"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0420",
+      "formal_targets": [
+        "Classical.choose_spec",
+        "tendsto_atTop_ciSup"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0421",
+      "formal_targets": [
+        "Classical.choose_spec"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0423",
+      "formal_targets": [
+        "one_div_pos",
+        "Nat.cast_pos",
+        "Nat.succ_pos"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0424",
+      "formal_targets": [
+        "tendsto_order",
+        "eventually_atTop",
+        "le_ciSup"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0425",
+      "formal_targets": [
+        "Real.sInf_le_iff",
+        "csInf_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0427",
+      "formal_targets": [
+        "Filter.Tendsto.const_sub",
+        "tendsto_one_div_add_atTop_nhds_zero_nat"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0428",
+      "formal_targets": [
+        "Filter.Tendsto.const_add",
+        "tendsto_one_div_add_atTop_nhds_zero_nat"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0432",
+      "formal_targets": [
+        "Classical.choose_spec"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0433",
+      "formal_targets": [
+        "strictMono_nat_of_lt_succ",
+        "Classical.choose_spec"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0435",
+      "formal_targets": [
+        "csInf_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0436",
+      "formal_targets": [
+        "csInf_le_of_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0442",
+      "formal_targets": [
+        "Eq.refl"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0443",
+      "formal_targets": [
+        "csInf_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0444",
+      "formal_targets": [
+        "le_csInf",
+        "add_le_add"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0445",
+      "formal_targets": [
+        "le_csInf",
+        "add_le_add"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0448",
+      "formal_targets": [
+        "Filter.Tendsto.eventually"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0449",
+      "formal_targets": [
+        "Filter.Tendsto.eventually",
+        "Filter.Eventually.mono"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0450",
+      "formal_targets": [
+        "isBoundedUnder_of_eventually_ge",
+        "LowerSemicontinuous"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0452",
+      "formal_targets": [
+        "Eq.refl"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0453",
+      "formal_targets": [
+        "Filter.Tendsto.comp",
+        "StrictMono.tendsto_atTop",
+        "Filter.Tendsto.eventually"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0463",
+      "formal_targets": [
+        "is_subgradient_at_coe_iff",
+        "mem_euclideanSubdifferentialAt_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0464",
+      "formal_targets": [
+        "Filter.Tendsto.inner",
+        "Filter.Tendsto.const_sub"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0465",
+      "formal_targets": [
+        "Filter.Tendsto.const_sub"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0466",
+      "formal_targets": [
+        "Filter.Tendsto.bddAbove_range"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0467",
+      "formal_targets": [
+        "is_subgradient_at_coe_iff",
+        "le_sub_iff_add_le"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0468",
+      "formal_targets": [
+        "BddAbove.range_mono",
+        "Filter.Tendsto.bddAbove_range",
+        "is_subgradient_at_coe_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0483",
+      "formal_targets": [
+        "isClosed_graph_subdifferentialWithinAt",
+        "IsClosed.mem_of_tendsto",
+        "is_subgradient_at_coe_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0484",
+      "formal_targets": [
+        "isClosed_graph_subdifferentialWithinAt",
+        "IsClosed.mem_of_tendsto"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0471",
+      "formal_targets": [
+        "Eq.refl"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0472",
+      "formal_targets": [
+        "BddAbove.range_mono",
+        "Filter.Tendsto.bddAbove_range",
+        "is_subgradient_at_coe_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0473",
+      "formal_targets": [
+        "Eq.refl"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0474",
+      "formal_targets": [
+        "Filter.Tendsto.inner",
+        "Filter.Tendsto.bddAbove_range"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0475",
+      "formal_targets": [
+        "Filter.liminf_le_liminf"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0476",
+      "formal_targets": [
+        "Filter.liminf_le_liminf",
+        "Filter.liminf_const"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0477",
+      "formal_targets": [
+        "Filter.le_liminf_iff",
+        "LowerSemicontinuous",
+        "isBoundedUnder_of_eventually_ge"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0478",
+      "formal_targets": [
+        "Filter.Tendsto.liminf_eq"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0479",
+      "formal_targets": [
+        "add_le_add",
+        "Filter.le_liminf_iff",
+        "Filter.Tendsto.liminf_eq"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0480",
+      "formal_targets": [
+        "Eq.ge",
+        "Filter.Tendsto.liminf_eq"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0481",
+      "formal_targets": [
+        "le_liminf_add"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0482",
+      "formal_targets": [
+        "le_trans",
+        "le_liminf_add",
+        "Filter.le_liminf_iff",
+        "Filter.Tendsto.liminf_eq"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0646",
+      "formal_targets": [
+        "mem_euclideanFrechetSubdifferentialAt_iff",
+        "Filter.le_liminf_iff",
+        "EReal.exists_between_coe_real",
+        "eventually_nhdsWithin_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetFoundationRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0647",
+      "formal_targets": [
+        "euclideanFrechetSubdifferentialAt_subset_limiting"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0650",
+      "formal_targets": [
+        "add_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0651",
+      "formal_targets": [
+        "smul_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0652",
+      "formal_targets": [
+        "IsLocalMin.zero_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0653",
+      "formal_targets": [
+        "IsLocalMin.zero_mem_frechetSubdifferentialAt",
+        "euclideanFrechetSubdifferentialAt_subset_limiting"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0648",
+      "formal_targets": [
+        "ConvexOn.frechetSubdifferentialAt_eq_subdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetConvexRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0649",
+      "formal_targets": [
+        "eq_neg_of_mem_frechetSubdifferentialAt_neg"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetConvexRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0654",
+      "formal_targets": [
+        "hasFDerivAt_iff_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0655",
+      "formal_targets": [
+        "HasFDerivAt.frechetSubdifferentialAt_eq_singleton"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0657",
+      "formal_targets": [
+        "HasFDerivAt.mem_frechetSubdifferentialAt_add_iff"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0659",
+      "formal_targets": [
+        "HasFDerivAt.mem_frechetSubdifferentialAt_add_iff",
+        "hasFDerivAt_iff_mem_frechetSubdifferentialAt",
+        "add_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0656",
+      "formal_targets": [
+        "euclideanLimitingSubdifferentialAt_eq_singleton"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/LimitingSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0660",
+      "formal_targets": [
+        "mem_euclideanLimitingSubdifferentialAt_add_iff",
+        "euclideanLimitingSubdifferentialAt_eq_singleton"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/LimitingSmoothRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0658",
+      "formal_targets": [
+        "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0661",
+      "formal_targets": [
+        "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+        "smul_mem_frechetSubdifferentialAt"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0662",
+      "formal_targets": [
+        "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+        "euclideanFrechetSubdifferentialAt_subset_limiting"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0713",
+      "formal_targets": [
+        "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0714",
+      "formal_targets": [
+        "prox_eq_singleton_of_proper_closed_convex",
+        "isCompact_singleton"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0715",
+      "formal_targets": [
+        "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0716",
+      "formal_targets": [
+        "prox_eq_singleton_of_proper_closed_convex"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0719",
+      "formal_targets": [
+        "ConvexOn.strongConvexOn_add_quadratic",
+        "StrongConvexOn.strictConvexOn",
+        "StrictConvexOn.eq_of_isMinOn"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0720",
+      "formal_targets": [
+        "convexOn_dist",
+        "ConvexOn.pow",
+        "ConvexOn.smul"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0721",
+      "formal_targets": [
+        "euclideanSubdifferentialWithinAt_univ"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0722",
+      "formal_targets": [
+        "proximal_mapping_scaling_translation"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0723",
+      "formal_targets": [
+        "proximal_mapping_scaling_translation"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0724",
+      "formal_targets": [
+        "proximal_mapping_quadratic_perturbation"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0725",
+      "formal_targets": [
+        "proximal_mapping_quadratic_perturbation",
+        "prox_add_const"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0726",
+      "formal_targets": [
+        "mem_prox_toEReal_iff_dual_subgradient"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0727",
+      "formal_targets": [
+        "mem_prox_toEReal_iff_fderiv_eq"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0728",
+      "formal_targets": [
+        "mem_prox_toEReal_iff_fderiv_eq",
+        "ConvexOn.smul"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    },
+    {
+      "source_id": "OPTLIB-0729",
+      "formal_targets": [
+        "mem_prox_toEReal_iff_dual_subgradient",
+        "subdifferentialWithinAt_pos_smul"
+      ],
+      "recovery_path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "reason": "Independent complete contract/body/formal-owner review establishes the full canonical composition, preserving source representations and exact parameters."
+    }
+  ],
+  "reviewed_count": 82,
+  "new_public_names_required": 0,
+  "reviewed_files_pending": false,
+  "boundaries": [
+    "All conditional real infima have their actual nonempty/bounded hypotheses; LSC only gives eventual lower bound where used, not a global bound.",
+    "0420/21 and0432/33 use exact original choose_spec and recursively chosen subsequence; no arbitrary replacement choice equality.",
+    "Native limiting subgradients use vector witnesses and value convergence, not dual-limiting or a bare two-coordinate graph.",
+    "Nonconvex prox necessary conditions add no convexity/LSC/Proper assumptions.",
+    "0722 negative nonzero scaling preserved;0728 t=0 allowed;0729 t>0 retained;0726–29 original Complete explicitly checked in full validation.",
+    "0646 complete EReal/punctured epsilon bridge retains y=x and possible bottom filter; no NeBot/Complete added."
+  ],
+  "limits": [
+    "No gate,newpublic declaration,Lean run or file edit by reviewer.",
+    "Physical relocation/thinning of every old helper is not claimed."
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/FrechetBasicRecovery.lean": "a793b68e35239cf5617d372e330e1e216ca96fec5aee6a83082ffff88e5eb60e",
+    "experiment/optlib-merge/tests/FrechetConvexRecovery.lean": "ad06595bc99d5a5b43d2e6d809db1b68e8585b7f2e0ce8a6a140d5da87196efa",
+    "experiment/optlib-merge/tests/FrechetFoundationRecovery.lean": "861b215f91cdcb21d4c6e49ddb1ea1e169eb976959723464f792fad56a83c1a6",
+    "experiment/optlib-merge/tests/FrechetSmoothRecovery.lean": "3d187545f6ec960db2a4c145044ec02e0e5c42780763d4166344450a704b9936",
+    "experiment/optlib-merge/tests/ImageGraphRecovery.lean": "647f947804ee956df9e1975489c44d438725ed0c437829b49a0050246ad7d52d",
+    "experiment/optlib-merge/tests/ImageLiminfLimitsRecovery.lean": "f34a750028478c3a6a1f659eecf088d2eab9ddd87d87769dd9ce3a7d5479fa3a",
+    "experiment/optlib-merge/tests/ImageLiminfOperationsRecovery.lean": "1faec69f218514a827456a96422068705db69e52e82d470839117e4d1693a6d8",
+    "experiment/optlib-merge/tests/ImageLiminfRecovery.lean": "89cdb4647cffaa360cde9e6e91ac94c6283820bb772036ce7d784793a12738da",
+    "experiment/optlib-merge/tests/ImageLiminfSubsequenceRecovery.lean": "d59064d0ea9024f584a616bfaa16f16391bd5e69bc47bf0695f20a08b15db1c3",
+    "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean": "d1110d4f8374e04df8578aaaf57a3c66ed8439e49b04658a49f216ce2202b2ff",
+    "experiment/optlib-merge/tests/LimitingSmoothRecovery.lean": "ab6d982525174f10b35bbab7c19407df4997c11c904848d8ec60d1a2c8cfce65",
+    "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean": "2d42dd301c04ddf54e3805e51f26ebd15bc212c97b2e68a06158823077341952",
+    "experiment/optlib-merge/tests/ProxExistenceRecovery.lean": "193d150bf13b739a130b67e047545b094c7d5209ab2041b2e9876fc879a81e78",
+    "experiment/optlib-merge/tests/ProxFinalRecovery.lean": "802bd0a886a24fd68d38edb74978197ff673fc864a9ff8754d11bc3214bccda0",
+    "experiment/optlib-merge/tests/ProxViewsRecovery.lean": "b39cabc549b7798d3a74d28f559d53d2d1cb4b3a01c8d8dff1b0ac205385e2e7",
+    "experiment/optlib-merge/tests/ProxChoiceRecovery.lean": "4b141cf8dc80b7c82575617eb980d59aadeccf1b51e0b7308b5bc49a84eb84c9",
+    "experiment/optlib-merge/tests/ProxViewsDataRecovery.lean": "fde5626dc4f815de127e81898b884c7f80f4ebefc566e63724061f4c7bca8fe5",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential.lean": "89c6c14583492b69b17d847e2e6ef1dc0af5017587235f7001d504f28ffe9e32",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean": "d96403d5f4c70877b9a517070aa5165742cd31272c1fa2473ccfb20dc225ff7a",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Convex.lean": "e51d079d492241a257b5dd1d55b5b2cf8b38e6c5b54bedd0299a0ea0096197ed",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Smooth.lean": "0c27785b40f5aaa0a3395ed1c426e394ac76abc65fd329b9390c56e6e8513121",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean": "c5bdc44fcc6883a5409499a7c9d0e651c944c87138a4b287a77977409223593b",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/Smooth.lean": "0127c9e5cde92240f0d60d92c8542bf42bf88757692b85e374ee21118ec4ebb3",
+    "ReasLib/Optimization/Proximal/Nonconvex.lean": "c2568a8fec9dc1763dc5fe2bb26584de8d7a342e8405a4abb9efa452a1d0c637",
+    "ReasLib/Optimization/Proximal/Real/Basic.lean": "1b7595fb6a240334e8bc6fa40d192b4008a42758b27d5118ecae3c815532dd78",
+    "ReasLib/Optimization/Proximal/Real/Existence.lean": "99f21e49c7e5c5ba0b268ab3b62f5bdf479e60cc2650f1ac4a1c562e31233fdd",
+    "ReasLib/Optimization/Proximal/Real/Optimality.lean": "6166a8ea955a4c6137da63f8b6ebc0f37fa0f4099e110dd0ce93393390486da5",
+    "ReasLib/Optimization/Proximal/Basic.lean": "93ee2ce737f60bb073c65f42972befdd139104b862c8ab6128c6310ae25ebd2e",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/ClosedGraph.lean": "bdc9dc6629aeff4324b746add12a35a0159b0c47a6134641c89681e95f41d194",
+    "ReasLib/Analysis/Convex/StrongConvex.lean": "f17dbd0b024e5f22a088313f4394a1db7e636c2718fc127f92ef7c738b20f3a6",
+    "experiment/optlib-merge/docs/batches/imagesubgradientclosed-source-4.13-contracts.json": "2a31f562fcfe0d317ae5d3c5629b063bb9dede10d59aafff7e5efb24256e11b9",
+    "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json": "2dbef4ffd68e4ae0ae21011f922430e7133310a71e44fb83ae38fb0ec6c46cd6",
+    "experiment/optlib-merge/docs/batches/proximal-source-4.13-contracts.json": "499becec34156ade383f431fece9798a92d2b89d1b4a36936746812ca7a94bf5",
+    "experiment/optlib-merge/docs/batches/prox-final-validation.json": "26f5a5a1a0e1ad572ad31aec8a89912a7230bb98409015d7c108d6b4edf2e915"
+  },
+  "adjacent_auxiliary_data_review": {
+    "scope": "auxiliary_definition_reuse_and_exact_source_adapter_body_review",
+    "verdict": "no_new_public_concept_gap_identified",
+    "new_public_definitions_required": 0,
+    "records": [
+      {
+        "source_id": "OPTLIB-0405",
+        "disposition": "source_bundle_adapter",
+        "canonical_concepts": [
+          "BddBelow",
+          "BddAbove",
+          "Filter.liminf"
+        ],
+        "reason": "Keep exact three fields; tail-sInf upper boundedness is not global upper boundedness of x."
+      },
+      {
+        "source_id": "OPTLIB-0411",
+        "disposition": "canonical_expression_with_exact_bundle",
+        "canonical_concepts": [
+          "BddBelow",
+          "BddAbove",
+          "csInf_le"
+        ],
+        "reason": "Original constructor from two sequence bounds."
+      },
+      {
+        "source_id": "OPTLIB-0412",
+        "disposition": "canonical_expression",
+        "canonical_concepts": [
+          "sInf",
+          "Set.Ici"
+        ],
+        "reason": "Exact conditional real tail infima; nonempty and bounds obligations preserved."
+      },
+      {
+        "source_id": "OPTLIB-0419",
+        "disposition": "exact_source_choice_with_proved_canonical_value",
+        "canonical_concepts": [
+          "Filter.liminf",
+          "iSup",
+          "Classical.choose_spec"
+        ],
+        "reason": "Keep original choose body; equality to canonical tail supremum is proved, not arbitrary choice equality."
+      },
+      {
+        "source_id": "OPTLIB-0431",
+        "disposition": "exact_source_recursive_choice",
+        "canonical_concepts": [
+          "Nat.rec",
+          "Classical.choose_spec"
+        ],
+        "reason": "Aphi0=0 and exact successor recurrence retained; own strictness/witness obligations remain."
+      },
+      {
+        "source_id": "OPTLIB-0441",
+        "disposition": "canonical_expression_with_original_bounds",
+        "canonical_concepts": [
+          "Filter.liminf",
+          "BddBelow.range_add",
+          "BddAbove.range_add"
+        ],
+        "reason": "Retain both global source upper bound parameters."
+      },
+      {
+        "source_id": "OPTLIB-0451",
+        "disposition": "canonical_composition_with_exact_bundle",
+        "canonical_concepts": [
+          "LowerSemicontinuous",
+          "IsBoundedUnder.bddBelow_range"
+        ],
+        "reason": "LSC bounds this convergent Nat sequence eventually, not f globally; retain hfa."
+      },
+      {
+        "source_id": "OPTLIB-0457",
+        "disposition": "canonical_expression",
+        "canonical_concepts": [
+          "Filter.Tendsto",
+          "Filter.liminf"
+        ],
+        "reason": "Convergent sequence packaged with original bounds."
+      },
+      {
+        "source_id": "OPTLIB-0459",
+        "disposition": "canonical_expression",
+        "canonical_concepts": [
+          "constant sequence"
+        ],
+        "reason": "No new public constant-sequence alias."
+      },
+      {
+        "source_id": "OPTLIB-0461",
+        "disposition": "canonical_expression_with_exact_bundle",
+        "canonical_concepts": [
+          "tendsto_const_nhds",
+          "Filter.liminf_const"
+        ],
+        "reason": "Original constant-sequence body retained."
+      },
+      {
+        "source_id": "OPTLIB-0469",
+        "disposition": "canonical_composition_with_exact_bundle",
+        "canonical_concepts": [
+          "LowerSemicontinuous",
+          "subgradient support inequality",
+          "Filter.Tendsto.bddAbove_range"
+        ],
+        "reason": "Bounds follow from the specified support sequence and x/g convergence; no global f bound added."
+      },
+      {
+        "source_id": "OPTLIB-0470",
+        "disposition": "canonical_composition_with_exact_bundle",
+        "canonical_concepts": [
+          "Filter.Tendsto.inner"
+        ],
+        "reason": "Original gy uses y and x/g convergence only; no f/LSC parameter added."
+      },
+      {
+        "source_id": "OPTLIB-0641",
+        "disposition": "exact_source_representation_adapter",
+        "canonical_concepts": [
+          "EReal coercion",
+          "punctured liminf",
+          "Frechet remainder"
+        ],
+        "reason": "Norm-zero division only ignored via the explicit punctured/full bridge including bottom filter."
+      },
+      {
+        "source_id": "OPTLIB-0642",
+        "disposition": "formal_definition_reuse_with_proved_representation",
+        "canonical_concepts": [
+          "frechetSubdifferentialAt",
+          "euclideanFrechetSubdifferentialAt"
+        ],
+        "reason": "Complete epsilon bridge; not mere naming or rfl."
+      },
+      {
+        "source_id": "OPTLIB-0643",
+        "disposition": "formal_definition_reuse_with_exact_vector_witness",
+        "canonical_concepts": [
+          "euclideanLimitingSubdifferentialAt"
+        ],
+        "reason": "Keep vector witness, primal/value convergence and inhabited Nat index; no dual-limiting substitution in incomplete spaces."
+      },
+      {
+        "source_id": "OPTLIB-0644",
+        "disposition": "canonical_set_expression",
+        "canonical_concepts": [
+          "nonempty euclideanLimitingSubdifferentialAt"
+        ],
+        "reason": "This active domain is not the effective/finite domain of f."
+      },
+      {
+        "source_id": "OPTLIB-0645",
+        "disposition": "canonical_set_expression",
+        "canonical_concepts": [
+          "zero membership in euclideanLimitingSubdifferentialAt"
+        ],
+        "reason": "Retain old critial_point spelling only in the source adapter."
+      },
+      {
+        "source_id": "OPTLIB-0710",
+        "disposition": "formal_proximal_relation_reuse",
+        "canonical_concepts": [
+          "prox",
+          "IsMinOn"
+        ],
+        "reason": "Real objective relation; old body retained."
+      },
+      {
+        "source_id": "OPTLIB-0711",
+        "disposition": "formal_proximal_set_reuse",
+        "canonical_concepts": [
+          "prox"
+        ],
+        "reason": "Complete set bridge via prox_prop_iff/Set.ext."
+      },
+      {
+        "source_id": "OPTLIB-0712",
+        "disposition": "exact_source_choice",
+        "canonical_concepts": [
+          "Classical.choose",
+          "Classical.choose_spec"
+        ],
+        "reason": "Keep the particular old selected value, no equality with another selector asserted."
+      },
+      {
+        "source_id": "OPTLIB-0717",
+        "disposition": "exact_source_choice_using_formal_existence",
+        "canonical_concepts": [
+          "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow",
+          "Classical.choose_spec"
+        ],
+        "reason": "Nonconvex prox may have multiple points; preserve exact choice, original Complete/Proper and membership proof."
+      },
+      {
+        "source_id": "OPTLIB-0718",
+        "disposition": "exact_source_choice_using_formal_convex_existence",
+        "canonical_concepts": [
+          "prox_eq_singleton_of_proper_closed_convex",
+          "Classical.choose_spec"
+        ],
+        "reason": "No unproved defeq or unconditional choice equality; retain body and arguments."
+      }
+    ],
+    "reviewed_files_same_as_parent": true,
+    "limits": "Actual independent22data grouping transcribed/condensed; no new gates,selector equality,class equivalence,Lean or files by reviewer."
+  }
+}

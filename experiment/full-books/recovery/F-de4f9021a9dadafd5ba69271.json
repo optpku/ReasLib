@@ -1,0 +1,28 @@
+{
+  "item_key": "F-de4f9021a9dadafd5ba69271",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "stochastic_projected_subgradient_unbiased_iff_ae_subgradient_inequality",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.stochastic_projected_subgradient_unbiased_iff_ae_subgradient_inequality",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "fb4114f4ad48e24ebe292e30662462ca984f0000b3f7aedc7d7cd740b2945ce9",
+  "source_target_sha256": "a205971fb0352f066c99b3757764bb2c34769c7ff37d8c62097b3125ff0ed5fd"
+}

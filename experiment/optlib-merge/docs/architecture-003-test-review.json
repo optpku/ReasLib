@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "scope": "Owner-integrity test fixture correction only; source-only batches need not migrate owners. Actual current source text/bytes mutation rejected; no supplied-current-text API strengthening claimed.",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/tools/check_owner_revision_integrity.py",
+      "sha256": "f33531f371e803a6c0c9bdd30901fd2d04678aaa8267c2035b3cf1481a692cb6"
+    }
+  ],
+  "blocking_findings": [],
+  "original_failure": "StopIteration: old fixture assumed latest revision always contains a moved owner.",
+  "actual_complete_rerun": {
+    "command": [
+      "python3",
+      "-B",
+      "experiment/optlib-merge/tools/check_owner_revision_integrity.py"
+    ],
+    "session_id": 39229,
+    "source_sha256": "f33531f371e803a6c0c9bdd30901fd2d04678aaa8267c2035b3cf1481a692cb6",
+    "exit_code": 0,
+    "integrity_checks": 14
+  },
+  "other_checks": {
+    "check_architecture.py": "passed473/815 and3revisionchain",
+    "merge_list.py": "generated389/253",
+    "check_source_manifest_integrity.py": "8adversarialchecks passed",
+    "check_merge_statistics.py": "passed389source/253interfaces"
+  },
+  "recorded_at_utc": "2026-10-22T13:59:56.375405+00:00"
+}

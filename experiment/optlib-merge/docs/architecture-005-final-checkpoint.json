@@ -1,0 +1,70 @@
+{
+  "revision_id": "architecture-005",
+  "status": "accepted",
+  "implementation_commit": "9c3d753d205186a13f8d26fdb9846e447cae4a22",
+  "accepted_sources": 491,
+  "all_source_ids": 815,
+  "source_theorem_lemma": 407,
+  "primary_interfaces": 263,
+  "new_primary": 131,
+  "existing_theorem_interfaces": 130,
+  "existing_definitions": 2,
+  "public_helpers": 10,
+  "new_public_this_batch": 0,
+  "fresh_full_types": 15,
+  "fresh_compatibility_bodies": 0,
+  "new_usage_examples": 5,
+  "usage_examples_cumulative": 376,
+  "final_checks_passed": [
+    "check_architecture.py (5revisionchain)",
+    "merge_list.py",
+    "check_source_manifest_integrity.py (8)",
+    "check_merge_statistics.py"
+  ],
+  "unchanged_owner_integrity_tests": "Same tools retained; full14tests passed at r3. Source-only r5 no unnecessary rerun.",
+  "next_source_ids": [
+    "OPTLIB-0770",
+    "OPTLIB-0771",
+    "OPTLIB-0772",
+    "OPTLIB-0776",
+    "OPTLIB-0777",
+    "OPTLIB-0778",
+    "OPTLIB-0781",
+    "OPTLIB-0782",
+    "OPTLIB-0783",
+    "OPTLIB-0784"
+  ],
+  "usage_policy": {
+    "window": "codex.primary",
+    "window_duration_minutes": 10080,
+    "observed_used_percent": 82,
+    "maximum_used_percent": 97,
+    "checkpoint_reserve_percent": 2,
+    "policy": "Latest human authorization: current window max97percent used/stop newproofs95; after actual natural refresh new and subsequent windows max40/stop38. Never use resetcard/credits, triggerreset or purchasequota. Verify window identity and usage restart; keep heartbeat quota-readonly at stop until verified natural refresh.",
+    "fast_mode_requested": true,
+    "fast_mode_activated_by_assistant": false,
+    "fast_mode_note": "Computer-use tool forbids controlling Codex itself. User may enable Fast in the model menu; current tier unverified.",
+    "stop_new_proofs_at_used_percent": 95,
+    "observed_at_utc": "2026-10-22T16:10:25.982032+00:00",
+    "phase": "current_window_until_remaining_3_percent",
+    "authorized_current_window": {
+      "limit_id": "codex",
+      "window": "primary",
+      "window_duration_minutes": 10080,
+      "resets_at_unix": 1793083511
+    },
+    "observed_window_resets_at_unix": 1793083511,
+    "natural_reset_future_window_policy": {
+      "maximum_used_percent": 40,
+      "stop_new_proofs_at_used_percent": 38,
+      "checkpoint_reserve_percent": 2,
+      "automatically_resume_after_verified_natural_refresh": true,
+      "apply_to_subsequent_natural_windows_until_human_changes": true
+    },
+    "active_reset_card_use_forbidden": true,
+    "reset_invocation_forbidden": true,
+    "purchase_credits_forbidden": true
+  },
+  "local_only": true,
+  "pushed": false
+}

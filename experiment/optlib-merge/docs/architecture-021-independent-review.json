@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-021",
+  "base_commit": "718296c4ff222038097f9c6587a0d8f283d9ae44",
+  "implementation_commit": "2742fd661a531c73ae6cd0251255725f9ab77739",
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-021-plan.json",
+      "sha256": "fd3b6afa0aac050be2edac05c7f2590425739ff87f1bd3a777170653a4a1a195"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-021-candidate.json",
+      "sha256": "42a38d01d432790c98500c8d332da37f6d4ac263b7940cbad16dbc82f981fb25"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-021-validation.json",
+      "sha256": "b0d626b67bca9f4e262fa22602c903f2598101f1a552e17e74fb635d92f0f5fc"
+    }
+  ],
+  "independent_receipt": {
+    "verdict": "approved",
+    "revision_id": "architecture-021",
+    "base_commit": "718296c4ff222038097f9c6587a0d8f283d9ae44",
+    "implementation_commit": "2742fd661a531c73ae6cd0251255725f9ab77739",
+    "reviewed_files": [
+      {
+        "path": "experiment/optlib-merge/docs/architecture-021-plan.json",
+        "sha256": "fd3b6afa0aac050be2edac05c7f2590425739ff87f1bd3a777170653a4a1a195"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-021-candidate.json",
+        "sha256": "42a38d01d432790c98500c8d332da37f6d4ac263b7940cbad16dbc82f981fb25"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-021-validation.json",
+        "sha256": "b0d626b67bca9f4e262fa22602c903f2598101f1a552e17e74fb635d92f0f5fc"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/compile_subdifferential_transaction.py",
+        "sha256": "c42112b3266668ef762696aa84de05589833f8a3c32889a669545811a1c63115"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+        "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/owner_revisions.py",
+        "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/subdifferential-021-catalog-reconciliation.json",
+        "sha256": "38c248dd39a6ae438e19d46043fe444ebc9c4c803f714e50f645f17a5dc14e50"
+      },
+      {
+        "path": "experiment/optlib-merge/runtime/subdifferential-021-final/release-archive-check.json",
+        "sha256": "8b1cd0e758fa0ebbd0f1c43103cdfb71501065bfb232f17dd00631772cc83a5a"
+      }
+    ],
+    "review_notes": [
+      "实际只读核验975条编译记录的源码及日志哈希、5529项历史不可变证据、10855项消费者上下文输入、当前Lean库存、三份映射快照，以及98项净写集的计划、Git提交和当前文件一致性，未发现阻断。",
+      "396条核心记录由297条精确保留记录和99条实际重新编译记录组成；562条消费者记录全部成功，完整覆盖此前227条证书和19条smoke，并包含新增完整审计及标准测试、145条Books消费者、168条导入前置和1条legacy证书。",
+      "828项完整类型及公理审计名称唯一且覆盖完整，公理仅来自允许集合。828→828无新增或遗漏，159项数据完整运输；21处表达式差异均有匹配输入及日志的真实Lean内核Eq.refl检查，不将定义相等误称为字节相同。",
+      "158项真实owner迁移保留旧路径兼容和原名称。815项来源、439项单元、原合同、历史提交锚点、验证gate及数学依赖图保留；本事务没有新来源接受或公共数学接口增加。",
+      "Frechet Smooth与凸分析的实现依赖已分离；连续对偶、内积表示及强序列limiting的语义区别保留。本次没有宣称weak-star或一般Mordukhovich calculus接口。",
+      "两个合并owner按完整当前声明集合和逐声明真实历史提交审计，避免模块与历史提交的错误笛卡尔积。原守卫和原审计器字节保持不变。",
+      "新编译脚本仅隔离历史证书的运行输出；既有编译义务、消费者覆盖、上下文校验和历史证据完整性未削弱。",
+      "独立读取实际git archive确认不含experiment，标准测试包含在内，三份许可及provenance副本与原Git内容逐字一致。release记录中的files=1613应理解为总归档条目：1463个普通文件和150个目录。",
+      "批准本次精确P/C/V候选；不提前宣称strict21登记、mandatory owner审计、原renderer或最终检查点已成功，须由根agent随后实际执行。"
+    ]
+  },
+  "scope": "Owner reorganization with zero new public constants, exact full existing export+kernel transport, immutable original evidence, source and unit location transport, full consumer regression, and exact release notice retention."
+}

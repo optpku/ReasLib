@@ -54,7 +54,7 @@
     {
       "source_name": "exists_compositeWeightedL2UnitBall_piDualPairing_eq_weightedDualNormSum",
       "certificate": "recovered_8",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_11.0.exists_compositeWeightedL2UnitBall_piDualPairing_eq_weightedDualNormSum\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Normed.Lp.WeightedDual.0.PiLp.exists_piDualPairing_weightedUnitBall_eq_weightedDualNormSum\")",
       "method": "original_type_proof"
     },
     {
@@ -81,7 +81,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "1e417bfdffce2fc0bf527ab6e62d6fb7ad227631a58bd8ace2b8b268634142b8",
-  "source_target_sha256": "38de186a17019e3c11cf4323d5720d1444e9a997929fdeebf82e65139043ba8b"
+  "certificate_sha256": "38e8fd60c5868b86c11b9009dd272700e50e2adaa5031d2ff7237b42f952394b",
+  "source_target_sha256": "a00a858c26f09efca9860117e2fe3b6b5e4078fb0238d974ef796e62de6754eb"
 }

@@ -1,0 +1,128 @@
+{
+  "verdict": "approved",
+  "revision_id": "subdiff-calculus-045",
+  "base_commit": "0c52a42fa6a5d5b1590943a7830b7b8dcb677b26",
+  "reviewer": "source_contract_audit",
+  "scope": "readonly_mathematics_source_preservation_and_frozen_evidence_review",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations_preserved": 168,
+    "serial_compile_records": 70,
+    "core_checks": 9,
+    "consumer_checks": 61,
+    "owner_constants_before": 32,
+    "owner_constants_after": 40,
+    "old_complete_types_preserved": 32,
+    "old_level_parameter_lists_preserved": 32,
+    "old_axiom_sets_unchanged": 32,
+    "old_definition_bodies_preserved": 5,
+    "new_public_mathematical_theorems": 4,
+    "new_compiler_helpers": 4,
+    "new_definitions": 0,
+    "new_private_mathematical_helpers": 0,
+    "formal_modules": 377,
+    "other_formal_modules_byte_exact": 375
+  },
+  "review_notes": [
+    "Both perturbation equivalences transport the same primal/value/dual sequences on a common derivative-valid tail. Membership supplies finite base; values transported by finite-endpoint EReal addition, without globaltoReal/infinite subtraction.",
+    "Norm variant uses norm continuity of D; weakstar variant only toWeakDual composed D continuity. Neither arbitrary weakstarclosure nor norm/weakstar equivalence asserted.",
+    "All four actual new types lack Complete/Inner/FiniteDim, convex/closed/LSC/proper/globalfinite assumptions. g base continuity follows local derivative.",
+    "Normal consumers faithfully specialize indicator definitions and negative derivative; arbitrary sets and outside/finitebase conventions retained; criticality not sufficientoptimality.",
+    "Independent private-inclusive exports preserve32 complete old types/levels/axiomsets and5 definition bodies, with all original proof bytes exact prefixes. Four mathematical new theorems, four compiler auxiliaries: two_simp proofs and two original normal-definition eq_1; auxiliaries not gains.",
+    "Actual dependency summary matches Expr exports; perturbations use existing Frechet iff and EReal continuousaddition; normals use corresponding perturbation, no cycle.",
+    "Real consumers cover generic type without Complete/Inner/FiniteDim instances (not falsely a constructed incomplete model), both infinitysigns in both topologies, piecewise locallyaffine derivative, true nonconvex two-point stationarity/infeasiblehalfpoint, actual5-3=2 direction.",
+    "All70 real records source/copy/command/log hashes, exits and full affected topological order checked. Immutable accepted historical evidence inherited by exactbaseline, not falsely rerun.",
+    "All815 source entries unchanged, five ledgers rootmarker-only;695/120/439/168 obligations/contracts/gates/graphs/guards/recoveries retained;375other formal byteexact;4reports append-only, README unchanged.",
+    "Readonly in-memory guard passed excluding only this absentreceipt/outputref. Root must still run full unchanged guard after receipt. Reviewer ran no Lean/writes."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/EReal.lean",
+      "sha256": "e4892d54ef4545b2b6c94384f80f351a9d32f50110a40a3ffd8f89cd2d8e4fe8"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/NormalCone.lean",
+      "sha256": "2d9fdb204e1b703b4c3d4e2a7caee084698c09f4e47a3a918981ded27448ee8e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubdifferentialCalculusSmoke.lean",
+      "sha256": "35f2c50ca5336468a40bf2dde05f06ee3e031b411f97bb3f82363ab16c7ebed3"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_subdiff_calculus.py",
+      "sha256": "28e168c585b7e5392c296c8f2cc2c5ca4c6d9a0b8bb6bbe841248187b07327a9"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/subdiff-calculus-045-plan.json",
+      "sha256": "0b2e66f103261e66acbb181cbb1bdee9af4670f86ac50dc58ee741fa5284f827"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/subdiff-calculus-045-effects.json",
+      "sha256": "8f3fa359de59fc71f2618b7c7306c1af04de556b6f57ac9e1a4f124e235803fc"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/compile-results.json",
+      "sha256": "589398228c973b37df58b89c650061c07cd387af4b6a9a7ecb6ebc5ec8b4ae4d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/before-exports.json",
+      "sha256": "1ee5fa6d4acde25fc8769297dfbd549543d099cd52f9892a737d53c534ee8cc5"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/after-exports.json",
+      "sha256": "7a98a840cd35b93323a401d8eae3c2d90e072cc58ad0ff716746325c7e8b2446"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/before-export-check.json",
+      "sha256": "eeb6b24c487f221fce56cc3502787f215e45511a600431f483917a9c51ac90f8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/after-export-check.json",
+      "sha256": "219abbaa22e31d7473f14312cba003ca0bfac482015311785baf4086a3532cb6"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/expression-comparison.json",
+      "sha256": "22e7f4e1eae28181584ba420ab25e3fac7e0fd5cc096f16309849d5505cec54e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/proof-dependencies.json",
+      "sha256": "2029365c72a23c7179dea56aab4bb60b48d5442e879bbd66ce597fe564d7ead7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/baseline-receipt.json",
+      "sha256": "4f12f53bcefdad89b46b47a441bf00ddadcb40125724bc9573a1de91e33dfdcd"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "f6731c281791351baf68439bedad61232ba73ae59971de047544533e4697c184"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "70c751ff0c8f6cc779f63355035e3e2e943f3e65d993b6173892c41e456f1edd"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "f54be657e315bd7b7abf977639f04bb4357c76312c25bd4d9d31b751b3428ca4"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "64463c3d47dc34bdd9e359bf290dae95c5bb88b1c4b51057552ae46b40cf20ab"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "36ba4e38f6138605a80c71d6af43b67cc8c6e84be3cde9269b69feb20c2c90c9"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "553eaa360d770706847c14bd20544245e8052f166f4f7c709e3b9c0131b6495c"
+    }
+  ]
+}

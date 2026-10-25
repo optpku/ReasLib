@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0663",
+    "OPTLIB-0664",
+    "OPTLIB-0665",
+    "OPTLIB-0666",
+    "OPTLIB-0673",
+    "OPTLIB-0675",
+    "OPTLIB-0676",
+    "OPTLIB-0679",
+    "OPTLIB-0680",
+    "OPTLIB-0681"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-source-4.13-contracts.json",
+      "sha256": "ddd5cc5c5ee99b19c1078869c8098c744e86c36c3d8b9c8bc5aa74628644e3af"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-foundation-plan.json",
+      "sha256": "67716d3d016039760114077694ef5a8cdf49b4ebb751af472f182b29a8f6113d"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-foundation-validation.json",
+      "sha256": "0e69beff81f0b54ffcfe1dc357531745e5f4895dc283afc55f339c4a63047389"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-source-mathlib-dependencies.json",
+      "sha256": "631c142ae055a248488170c74fdf807c8d269f17cae34cee834f016e2ea44400"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "sha256": "fbf4154591829104b0f66801155527d9fea49fbf7ed19adf575dbff8608a4efb"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationSmoke.lean",
+      "sha256": "54d30dd9e61ce6d972ef4d442904112e6f5fd08ab0da6a6d713ababba6a5cc14"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+      "sha256": "13e21fb24ad61605b2fc45901a9b168fe9903caef2268f6b2a5d867a100ccd6f"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-foundation-full-audit.lean",
+      "sha256": "672406e7e3698b208c45c01d8b3a3096a621f185a971fcbc9a7213491bf1f9e3"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_kl-foundation-full-audit.log",
+      "sha256": "ac91b014a1fe7d8dfb097ca64c5e6f2da53c258f22a4ea3d812584f7df6e27dd"
+    }
+  ],
+  "dependency_review": {
+    "units": 9,
+    "closure_nodes": 14,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "f74e960580806bb4e7c7f45e4e91ec4e23b061cda7983f644848c676b771e489"
+  },
+  "findings": [
+    "10fulltypes3sourcedata exact,noComplete,666valuecondition preserved.",
+    "676679 canonicalproductorder includesinfinity;originalapos/cpositivekept.",
+    "969types99bodiesunelided,17types3bodiesfresh952types96bodiesretained;6smokesexit0emptylogs.",
+    "Original4.13 20types8bodies13checks;2cachemodulesmatchpinnedmathlibblobs.",
+    "334core332retained,newowner/root40oldumbrella5Bookslegacyfresh123certsretained;onlyfinalsuccessfulcheckerused."
+  ],
+  "implementation_commit": "91c7cc9a093624fcbde74722b09966768768064e"
+}

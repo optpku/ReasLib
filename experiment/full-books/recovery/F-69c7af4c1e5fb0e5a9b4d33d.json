@@ -37,7 +37,13 @@
   "axioms": [
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "5904397ed0013ff2bc1d725d44b861fdd492290ea125ba476f12de6c5f1f427b",
-  "source_target_sha256": "6d46f44aba81f79e4ac3e078fd0e4bfc49b80e7229c6879eeb94ce029b07745e"
+  "certificate_sha256": "482cd259a4a09402bb2413d5d3a9196b8688b100f34f3183814753315f096ae0",
+  "source_target_sha256": "9c99bc9f3ef0e6ee32f779b1b0010b318e9503c58c756c95b4224e30e77e581e"
 }

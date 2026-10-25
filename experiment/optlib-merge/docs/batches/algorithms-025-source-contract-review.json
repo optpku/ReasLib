@@ -1,0 +1,92 @@
+{
+  "verdict": "approved",
+  "reviewer": "/root/source_contract_audit",
+  "scope": "Independent read-only source-semantics review; final acceptance also requires actual consumer and current-state validation",
+  "base_commit": "9992cb29871fee702312d3852f613a47df40a97b",
+  "source_count": 168,
+  "old_bodies_found": 168,
+  "new_bodies_found": 168,
+  "matching_mathematical_statements_after_explicit_context_transport": 168,
+  "elided_types": 0,
+  "missing": [],
+  "blocking_findings": [],
+  "old_and_new_full_type_exports": 168,
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+      "sha256": "54eddb27c3ab559397211204487bdd8cfdc84fd260c22082c6657a937a642cd6"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/algorithms-025-plan.json",
+      "sha256": "feacf6f939941bd0e386e206eeb9e4bb59593d1f5cc93f4189c237ee0290343f"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/algorithms-025/before-exports-selected.json",
+      "sha256": "203e71703cc2024dabae2f4eec3d617f483316c651a273e15c188e919398b63e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/algorithms-025/after-exports.json",
+      "sha256": "970ae9927d4a2a55286a1b151375a5a3021ab2cd5e043ae78aa085da44b2b15f"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/algorithms-025/changed-modules.json",
+      "sha256": "15fb9e4f79a4a503518d0109ef23cd8e790e03570c959ee50125e4a80554f701"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/algorithms-025/Convex.log",
+      "sha256": "e2f15181ef02b9eb9574979ba223a6862fa407687276d95054e6030ff97111e5"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/algorithms-025/after-export-check.json",
+      "sha256": "62aa376ac9d91b97cd54cdbad214e6eb8575b3fc52ba388b60870ea0dd1069c5"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMPublicRecovery.lean",
+      "sha256": "2842b43439f514947a9a7395185cc0c36380e105d13689eb3bd6201e2a62bf7e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMConvergenceRecovery.lean",
+      "sha256": "b9d5141bf83e7d77fc5e444b9b834f151538fbf0578d26c6b4ddc7037a1916d6"
+    }
+  ],
+  "findings": [
+    "All168sourceconclusionsretainactualprovedformalbodieswithoriginallexicalidentities;publicADMMheadersunchanged",
+    "One ConvexOrbit stores canonical IsOrbit; original stronger ADMM record supplies it via ADMMPublicRecovery.isOrbit and contextOfOrbit. Block conversion cancels the other-block constant; second block uses x1(k+1). No extra minimization/continuity/uniqueness assumption",
+    "Lower semicontinuity is proved from retained finite-dimensional full-domain real convexity; original source Setting is retained in unchanged source adapters, while formal empty Setting is removed",
+    "Exactly16privateconclusionsnowomitunusedKKTpointparameter; no weakened conclusion",
+    "KKTPoint retains a chosen triple and KKT proof, separated from the orbit; vector/continuous-dual bridge preserves coordinates",
+    "Subseq still picks one joint subsequence; admm_kkt1 uses exactly its three limits and Iskktpair. Every starred notation refers to that center, with phi from the original subsequence",
+    "Joint convergence depends only on potential convergence, dual/second-block bounds, residual convergence and quantitative injectivity. No dependence on later coordinate corollaries or public terminal theorem",
+    "18terminalconclusionsplusfinalexistentialproofrevised:14joint-limitcorollaries,1potentialmultiplelimit,3independentpointwisebounds; all proved",
+    "No literal sorry/admit/sorryAx/axiom declaration observed"
+  ],
+  "center_parameter_removed_source_ids": [
+    "OPTLIB-0021",
+    "OPTLIB-0022",
+    "OPTLIB-0048",
+    "OPTLIB-0063",
+    "OPTLIB-0066",
+    "OPTLIB-0088",
+    "OPTLIB-0092",
+    "OPTLIB-0093",
+    "OPTLIB-0094",
+    "OPTLIB-0095",
+    "OPTLIB-0096",
+    "OPTLIB-0097",
+    "OPTLIB-0098",
+    "OPTLIB-0106",
+    "OPTLIB-0113",
+    "OPTLIB-0171"
+  ],
+  "limits": [
+    "Context transport is explicit; changed private types are not asserted literally alpha-equal",
+    "No equality between Classical.choose values from different contexts or existential constructions; exact original choices remain in source adapters",
+    "Original global-minimum data and historical uniqueness predicate are stronger source-adapter obligations; no equivalence with arbitrary weak ConvexOrbit is claimed",
+    "Reviewer inspected zero-exit module/export executions but ran no Lean and wrote no files; remaining regression acceptance is separate"
+  ]
+}

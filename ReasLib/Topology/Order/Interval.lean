@@ -1,0 +1,222 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
+module
+
+public import Mathlib.Topology.Order.DenselyOrdered
+public import Mathlib.Topology.Order.ProjIcc
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Data.Set.Monotone
+public import Mathlib.Tactic.Linarith
+
+public section
+
+/-- For distinct endpoints in a densely ordered linear order with its order topology,
+the interior of the complement of a half-open interval is the union of the two open rays. -/
+theorem interior_compl_Ico {α : Type*} [TopologicalSpace α] [LinearOrder α]
+    [OrderTopology α] [DenselyOrdered α] {a b : α} (hab : a ≠ b) :
+    interior ((Set.Ico a b)ᶜ) = Set.Iio a ∪ Set.Ioi b := by
+  ext x
+  simp [interior_compl, closure_Ico hab, Set.mem_Icc]
+  by_cases ha : x < a
+  · have ha' : ¬ a ≤ x := not_le_of_gt ha
+    constructor
+    · intro _
+      exact Or.inl ha
+    · intro _ hle
+      exact (ha' hle).elim
+  · have ha' : a ≤ x := le_of_not_gt ha
+    constructor
+    · intro hx
+      exact Or.inr (hx ha')
+    · intro hx _
+      cases hx with
+      | inl hlt => exact (ha hlt).elim
+      | inr hgt => exact hgt
+
+/-- A nonempty half-open interval is not open in a densely ordered linear order
+with its order topology and no minimum. -/
+theorem not_isOpen_Ico {α : Type*} [TopologicalSpace α] [LinearOrder α]
+    [OrderTopology α] [DenselyOrdered α] [NoMinOrder α] {a b : α} (hab : a < b) :
+    ¬ IsOpen (Set.Ico a b) := by
+  intro hopen
+  have hmem : a ∈ interior (Set.Ico a b) := by
+    rw [hopen.interior_eq]
+    exact ⟨le_rfl, hab⟩
+  rw [interior_Ico] at hmem
+  exact (lt_irrefl a) hmem.1
+
+/-- The clamped extension of an interval function vanishing at both endpoints is zero off the interval. -/
+theorem Set.IccExtend_eq_zero_of_not_mem {a b : ℝ} (hab : a ≤ b)
+    (f : Set.Icc a b → ℝ)
+    (ha : f ⟨a, Set.left_mem_Icc.2 hab⟩ = 0)
+    (hb : f ⟨b, Set.right_mem_Icc.2 hab⟩ = 0)
+    {x : ℝ} (hx : x ∉ Set.Icc a b) : Set.IccExtend hab f x = 0 := by
+  by_cases hxa : x < a
+  · rw [Set.IccExtend_of_le_left hab f hxa.le, ha]
+  · have hbx : b < x := lt_of_not_ge (fun hxb => hx ⟨le_of_not_gt hxa, hxb⟩)
+    rw [Set.IccExtend_of_right_le hab f hbx.le, hb]
+
+/-- Clamped extension agrees with zero extension for an interval function vanishing at both endpoints. -/
+theorem Set.IccExtend_eq_zeroExtension {a b : ℝ} (hab : a ≤ b)
+    (f : Set.Icc a b → ℝ)
+    (ha : f ⟨a, Set.left_mem_Icc.2 hab⟩ = 0)
+    (hb : f ⟨b, Set.right_mem_Icc.2 hab⟩ = 0) :
+    Set.IccExtend hab f = (fun x => if h : x ∈ Set.Icc a b then f ⟨x, h⟩ else 0) := by
+  funext x
+  by_cases hx : x ∈ Set.Icc a b
+  · simpa [hx] using Set.IccExtend_of_mem hab f hx
+  · simp [hx, Set.IccExtend_eq_zero_of_not_mem hab f ha hb hx]
+
+/-- Zero extension of a continuous real interval function is continuous when both endpoint values vanish. -/
+theorem continuous_extension_by_zero_Icc {a b : ℝ} (hab : a ≤ b)
+    (f : Set.Icc a b → ℝ) (hf : Continuous f)
+    (ha : f ⟨a, Set.left_mem_Icc.2 hab⟩ = 0)
+    (hb : f ⟨b, Set.right_mem_Icc.2 hab⟩ = 0) :
+    let F : ℝ → ℝ := fun x => if h : x ∈ Set.Icc a b then f ⟨x, h⟩ else 0
+    Continuous F := by
+  change Continuous (fun x => if h : x ∈ Set.Icc a b then f ⟨x, h⟩ else 0)
+  rw [← Set.IccExtend_eq_zeroExtension hab f ha hb]
+  exact hf.Icc_extend'
+
+/-- A function continuous at a real point maps some closed interval around the point
+into any prescribed image neighborhood, with that interval inside any domain neighborhood. -/
+theorem ContinuousAt.exists_Icc_subset_and_mapsTo
+    (f : ℝ → ℝ) (I J : Set ℝ) (x0 : ℝ)
+    (hcont : ContinuousAt f x0) (hI_nhds : I ∈ nhds x0)
+    (hJ_nhds : J ∈ nhds (f x0)) :
+    ∃ p q : ℝ,
+      p < x0 ∧ x0 < q ∧
+      Set.Icc p q ⊆ I ∧ Set.MapsTo f (Set.Icc p q) J := by
+  have hpreJ_nhds : f ⁻¹' J ∈ nhds x0 := hcont.preimage_mem_nhds hJ_nhds
+  have hInter_nhds : I ∩ (f ⁻¹' J) ∈ nhds x0 := Filter.inter_mem hI_nhds hpreJ_nhds
+  obtain ⟨a, b, hx0_mem_Ioo, hab⟩ := mem_nhds_iff_exists_Ioo_subset.mp hInter_nhds
+  have hax0 : a < x0 := hx0_mem_Ioo.1
+  have hx0b : x0 < b := hx0_mem_Ioo.2
+  let p : ℝ := (a + x0) / 2
+  let q : ℝ := (x0 + b) / 2
+  have hap : a < p := by
+    dsimp [p]
+    linarith
+  have hpx0 : p < x0 := by
+    dsimp [p]
+    linarith
+  have hx0q : x0 < q := by
+    dsimp [q]
+    linarith
+  have hqb : q < b := by
+    dsimp [q]
+    linarith
+  have hIcc_subset_Ioo : Set.Icc p q ⊆ Set.Ioo a b := by
+    intro x hx
+    constructor
+    · exact lt_of_lt_of_le hap hx.1
+    · exact lt_of_le_of_lt hx.2 hqb
+  have hIcc_subset_I : Set.Icc p q ⊆ I := by
+    intro x hx
+    exact (hab (hIcc_subset_Ioo hx)).1
+  have hMaps_f : Set.MapsTo f (Set.Icc p q) J := by
+    intro x hx
+    exact (hab (hIcc_subset_Ioo hx)).2
+  exact ⟨p, q, hpx0, hx0q, hIcc_subset_I, hMaps_f⟩
+
+/-- The image of a closed real interval under a continuous strictly monotone or strictly
+antitone map is a neighborhood of the image of each interior point. -/
+lemma Real.image_Icc_mem_nhds_of_strictMonoOn_or_strictAntiOn
+    (f : ℝ → ℝ) (p q x0 : ℝ)
+    (hpx0 : p < x0)
+    (hx0q : x0 < q)
+    (hcontIcc : ContinuousOn f (Set.Icc p q))
+    (horder : StrictMonoOn f (Set.Icc p q) ∨ StrictAntiOn f (Set.Icc p q)) :
+    f '' Set.Icc p q ∈ nhds (f x0) := by
+  have hpq : p ≤ q := le_of_lt (lt_trans hpx0 hx0q)
+  have hp_mem : p ∈ Set.Icc p q := Set.left_mem_Icc.mpr hpq
+  have hq_mem : q ∈ Set.Icc p q := Set.right_mem_Icc.mpr hpq
+  have hx0_mem : x0 ∈ Set.Icc p q := ⟨le_of_lt hpx0, le_of_lt hx0q⟩
+  rcases horder with hmono | hanti
+  · have hImage : f '' Set.Icc p q = Set.Icc (f p) (f q) :=
+      hcontIcc.image_Icc_of_monotoneOn hpq hmono.monotoneOn
+    have hfp_lt_fx0 : f p < f x0 := hmono hp_mem hx0_mem hpx0
+    have hfx0_lt_fq : f x0 < f q := hmono hx0_mem hq_mem hx0q
+    have hNhds : Set.Icc (f p) (f q) ∈ nhds (f x0) := Icc_mem_nhds hfp_lt_fx0 hfx0_lt_fq
+    simpa [hImage] using hNhds
+  · have hImage : f '' Set.Icc p q = Set.Icc (f q) (f p) :=
+      hcontIcc.image_Icc_of_antitoneOn hpq hanti.antitoneOn
+    have hfq_lt_fx0 : f q < f x0 := hanti hx0_mem hq_mem hx0q
+    have hfx0_lt_fp : f x0 < f p := hanti hp_mem hx0_mem hpx0
+    have hNhds : Set.Icc (f q) (f p) ∈ nhds (f x0) := Icc_mem_nhds hfq_lt_fx0 hfx0_lt_fp
+    simpa [hImage] using hNhds
+
+/-- An inverse branch on the image of a strictly monotone or strictly antitone closed-interval
+map is monotone or antitone, and its image is a neighborhood of each interior point. -/
+lemma Real.inverse_orderOn_image_Icc_and_image_mem_nhds
+    (f g : ℝ → ℝ) (I J : Set ℝ) (x0 p q : ℝ)
+    (hpx0 : p < x0)
+    (hx0q : x0 < q)
+    (hIcc_subset_I : Set.Icc p q ⊆ I)
+    (hMaps_f : Set.MapsTo f (Set.Icc p q) J)
+    (hleft : ∀ ⦃x⦄, x ∈ I → f x ∈ J → g (f x) = x)
+    (hright : Set.RightInvOn g f J)
+    (horder : StrictMonoOn f (Set.Icc p q) ∨ StrictAntiOn f (Set.Icc p q)) :
+    (MonotoneOn g (f '' Set.Icc p q) ∨ AntitoneOn g (f '' Set.Icc p q)) ∧
+      g '' (f '' Set.Icc p q) ∈ nhds x0 := by
+  let S : Set ℝ := f '' Set.Icc p q
+  have hS_subset_J : S ⊆ J := by
+    intro y hy
+    rcases hy with ⟨x, hx, rfl⟩
+    exact hMaps_f hx
+  have hRightInvOnS : Set.RightInvOn g f S := by
+    intro y hy
+    exact hright (hS_subset_J hy)
+  have hMaps_g : Set.MapsTo g S (Set.Icc p q) := by
+    intro y hy
+    rcases hy with ⟨x, hx, rfl⟩
+    have hxI : x ∈ I := hIcc_subset_I hx
+    have hxJ : f x ∈ J := hMaps_f hx
+    have hgf : g (f x) = x := hleft hxI hxJ
+    simpa [hgf] using hx
+  have hmonoOrAnti : MonotoneOn g S ∨ AntitoneOn g S := by
+    rcases horder with hmono | hanti
+    · exact Or.inl (Function.monotoneOn_of_rightInvOn_of_mapsTo hmono.monotoneOn hRightInvOnS hMaps_g)
+    · exact Or.inr (Function.antitoneOn_of_rightInvOn_of_mapsTo hanti.antitoneOn hRightInvOnS hMaps_g)
+  have hImage_subset : g '' S ⊆ Set.Icc p q := by
+    intro z hz
+    rcases hz with ⟨y, hy, rfl⟩
+    exact hMaps_g hy
+  have hIcc_subset_image : Set.Icc p q ⊆ g '' S := by
+    intro x hx
+    have hxI : x ∈ I := hIcc_subset_I hx
+    have hxJ : f x ∈ J := hMaps_f hx
+    have hgf : g (f x) = x := hleft hxI hxJ
+    refine ⟨f x, ?_, hgf⟩
+    exact ⟨x, hx, rfl⟩
+  have hImage_eq : g '' S = Set.Icc p q := Set.Subset.antisymm hImage_subset hIcc_subset_image
+  have hImage_nhds : g '' S ∈ nhds x0 := by
+    have hIcc_nhds : Set.Icc p q ∈ nhds x0 := Icc_mem_nhds hpx0 hx0q
+    simpa [hImage_eq] using hIcc_nhds
+  have hmonoOrAnti' : MonotoneOn g (f '' Set.Icc p q) ∨ AntitoneOn g (f '' Set.Icc p q) := by
+    simpa [S] using hmonoOrAnti
+  have hImage_nhds' : g '' (f '' Set.Icc p q) ∈ nhds x0 := by
+    simpa [S] using hImage_nhds
+  exact ⟨hmonoOrAnti', hImage_nhds'⟩
+
+/-- A real function is locally invertible near a point when it is bijective between bounded
+open intervals containing the point and its image. -/
+def Real.LocallyInvertibleNear (f : ℝ → ℝ) (x0 : ℝ) : Prop :=
+  ∃ a b c d : ℝ,
+    a < x0 ∧ x0 < b ∧ c < f x0 ∧ f x0 < d ∧
+    Set.BijOn f (Set.Ioo a b) (Set.Ioo c d)
+
+/-- Local invertibility near a real point is equivalent to bijectivity between bounded
+open intervals containing the point and its image. -/
+theorem Real.locallyInvertibleNear_iff (f : ℝ → ℝ) (x0 : ℝ) :
+    Real.LocallyInvertibleNear f x0 ↔
+      ∃ a b c d : ℝ,
+        a < x0 ∧ x0 < b ∧ c < f x0 ∧ f x0 < d ∧
+        Set.BijOn f (Set.Ioo a b) (Set.Ioo c d) := by
+  rfl

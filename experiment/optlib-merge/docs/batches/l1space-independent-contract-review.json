@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0683",
+    "OPTLIB-0684",
+    "OPTLIB-0685",
+    "OPTLIB-0686",
+    "OPTLIB-0687",
+    "OPTLIB-0688",
+    "OPTLIB-0689",
+    "OPTLIB-0690",
+    "OPTLIB-0691",
+    "OPTLIB-0692",
+    "OPTLIB-0693",
+    "OPTLIB-0694"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/l1space-source-4.13-contracts.json",
+      "sha256": "cd06ae702b85377803b5d4a3b9ded909d6cc143a8d5d898a806e24f748405732"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/l1space-plan.json",
+      "sha256": "5c1ba6cf88dcc84226a56554b3ce33fc1a2c3a6038d7de1be569ccbe00897545"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/l1space-validation.json",
+      "sha256": "9a191cb408e8cb05140ebfc3403ba529209034f347ccad9e2edb3e6f3e16f64c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+      "sha256": "6e4836790ab4e4008c51fe49ab4ba1ec02a802deba3eeeb2eff0138bd734dbf4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/L1SpaceSmoke.lean",
+      "sha256": "8e91e92f4553de1b3a0be41e68cd682f5ce4ea6f1b0c7fbea5ccd910dd2009bb"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SignedCombination.lean",
+      "sha256": "477384495b360dd9f1c771499c54c14f88394e3764fa91fd901a4980aa78e01e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/l1space-full-audit.lean",
+      "sha256": "bd40b0c6ec1b46e79e6321ecd7e5267141926fb894cafeb7837907df1be8640a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_l1space-full-audit.log",
+      "sha256": "b2cfcb2ae189021868a61a5550c25d67f2a309007f64056d63d27ee90cee7677"
+    }
+  ],
+  "dependency_review": {
+    "units": 10,
+    "closure_nodes": 10,
+    "acyclic": true,
+    "missing_nodes": [],
+    "statement_and_proof_edges_match_plan": true,
+    "preexisting_units_changed_from_baseline": [],
+    "unit_catalog_sha256_before_acceptance": "c8d0fde296c1b5768fe2fe073a9bd567a210f8d7c88c33c11c9f53adc32cc9b8"
+  },
+  "findings": [
+    "All 12 full original contracts retained, including weighted finBasis data and full PiLp equality for 689.",
+    "Source normed/inner/finite-dimensional binders retained; no added CompleteSpace assumption on alpha.",
+    "693 preserves r>0 and nonzero finrank; generic owner needs only real-module and nonempty finite index assumptions.",
+    "1133 file/log hashes verified; 1024 unelided full types and 109 data bodies checked; only standard three axioms.",
+    "10 units with 10-node acyclic closure; preexisting units unchanged from f86127f.",
+    "339 core/root,447 recoveries,342 smokes passed; unnecessarySeqFocus warnings recorded."
+  ],
+  "implementation_commit": "507fb64187e7023ddd39f2efab8e647a6735acb3"
+}

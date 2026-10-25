@@ -1,21 +1,16 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
+import ReasLib.Analysis.Matrix.Frobenius
+set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_dbcbab22aa996f5f76b3c42e
 
-open Lean Elab Term in
-elab "recoveryPrivate% " key:str : term => do
-  let env ← getEnv
-  let requested := key.getString
-  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
-    | throwError "Private proof was not found"
-  Lean.Meta.mkConstWithFreshMVarLevels name
+open _root_.Matrix
 
 
-
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius
 
@@ -25,26 +20,26 @@ section
 
 variable (m n : ℕ)
 
-/- Definition 1.29: the space `ℝ^{m × n}` is formalized as `Matrix (Fin m) (Fin n) ℝ`. The
-textbook Frobenius pairing on this matrix space is canonically expressed by
-`Matrix.trace (Aᵀ * B)`, and the bridge theorem below identifies that trace with the usual
-entrywise double sum. -/
+                                                                                          
+                                                                           
+                                                                                          
+                        
 #check (Matrix (Fin m) (Fin n) ℝ)
 
 variable {m n : ℕ}
 
 namespace Matrix
 
-/-  The nested `ℓ²` model used to transport the Frobenius inner product onto
-`Matrix (Fin m) (Fin n) ℝ`. -/
+                                                                            
+                              
 
 private def recovered_0 (A : Matrix (Fin m) (Fin n) ℝ) :
     WithLp 2 (Fin m → WithLp 2 (Fin n → ℝ)) :=
   WithLp.toLp 2 fun i ↦ WithLp.toLp 2 fun j ↦ A i j
 
-/-  The real matrix space `ℝ^(m × n)` carries the canonical Frobenius inner product. -/
+                                                                                       
 
-example : @Matrix.recovered_0 = @(recoveryPrivate% "_private.ReasLib.Analysis.Matrix.Frobenius.0.Matrix.frobeniusToLp") := rfl
+example : @Matrix.recovered_0 = (by first | exact @_root_.Matrix.frobeniusToLp | (apply _root_.Matrix.frobeniusToLp <;> assumption) | (intros; apply _root_.Matrix.frobeniusToLp <;> assumption)) := rfl
 #print axioms Matrix.recovered_0
 abbrev frobeniusToLp := @Matrix.recovered_0
 
@@ -72,7 +67,7 @@ abbrev frobeniusToLp := @Matrix.recovered_0
       inner_smul_left (frobeniusToLp A) (frobeniusToLp B) r
 
 
-example : @Matrix.recovered_1 = @_root_.Matrix.frobeniusInnerProductSpace := rfl
+example : @Matrix.recovered_1 = (by first | exact @_root_.Matrix.frobeniusInnerProductSpace | (apply _root_.Matrix.frobeniusInnerProductSpace <;> assumption) | (intros; apply _root_.Matrix.frobeniusInnerProductSpace <;> assumption)) := rfl
 #print axioms Matrix.recovered_1
 namespace Norms.Frobenius
 
@@ -82,27 +77,31 @@ end Norms.Frobenius
 
 end Matrix
 
--- Proof sketch: expand `Matrix.trace` and `Matrix.mul_apply`; the diagonal entry of `Aᵀ * B` at
--- `j` is `∑ i, A i j * B i j`, and then commute the outer and inner finite sums.
-/-  The Frobenius pairing on real matrices is the trace formula `Tr(Aᵀ B)`, equivalently the sum
-of the entrywise products. -/
+                                                                                                
+                                                                                 
+                                                                                                
+                             
 
 theorem recovered_2 (A B : Matrix (Fin m) (Fin n) ℝ) :
     Matrix.trace (Aᵀ * B) = ∑ i, ∑ j, A i j * B i j := by
   first
   | exact _root_.trace_transpose_mul_eq_sum_entrywise_mul
+  | exact _root_.trace_transpose_mul_eq_sum_entrywise_mul (A := A) (B := B)
   | solve | apply _root_.trace_transpose_mul_eq_sum_entrywise_mul <;> assumption
+  | solve | symm; apply _root_.trace_transpose_mul_eq_sum_entrywise_mul <;> assumption
 
 #print axioms recovered_2
 namespace Matrix
 
-/-  The Frobenius inner product on real matrices is the trace pairing `Tr(Bᵀ A)`. -/
+                                                                                    
 
 theorem recovered_3 (A B : Matrix (Fin m) (Fin n) ℝ) :
     inner ℝ A B = Matrix.trace (Bᵀ * A) := by
   first
   | exact _root_.Matrix.inner_eq_trace_transpose_mul
+  | exact _root_.Matrix.inner_eq_trace_transpose_mul (A := A) (B := B)
   | solve | apply _root_.Matrix.inner_eq_trace_transpose_mul <;> assumption
+  | solve | symm; apply _root_.Matrix.inner_eq_trace_transpose_mul <;> assumption
 
 #print axioms Matrix.recovered_3
 end Matrix

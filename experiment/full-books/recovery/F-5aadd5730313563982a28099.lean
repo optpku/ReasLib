@@ -1,14 +1,18 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_18
+import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17
+import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
+import ReasLib.Analysis.Matrix.PosDef
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_5aadd5730313563982a28099
 
+open _root_.Matrix
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 open Matrix
 open scoped BigOperators
@@ -19,8 +23,8 @@ variable {n : ℕ}
 
 namespace Matrix
 
-/-  The source-facing `Q`-norm on `ℝ^n` induced by the canonical owner
-`Matrix.toNormedAddCommGroup`. -/
+                                                                      
+                                 
 
 abbrev recovered_0 (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) : ℝ :=
   let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ) := Q.toSeminormedAddCommGroup hQ.posSemidef
@@ -32,18 +36,27 @@ abbrev recovered_0 (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n �
   ‖x‖
 
 
-example : @Matrix.recovered_0 = @_root_.Matrix.qNorm := rfl
+example : @Matrix.recovered_0 = (by first | exact @_root_.Matrix.qNorm | (apply _root_.Matrix.qNorm <;> assumption) | (intros; apply _root_.Matrix.qNorm <;> assumption)) := rfl
 #print axioms Matrix.recovered_0
+abbrev qNorm (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) : ℝ :=
+  let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ) := Q.toSeminormedAddCommGroup hQ.posSemidef
+  letI := qSeminormed
+  let qNormed : NormedAddCommGroup (Fin n → ℝ) := Q.toNormedAddCommGroup hQ
+  letI := qNormed
+  letI : Norm (Fin n → ℝ) := qNormed.toNorm
+  letI := Q.toInnerProductSpace hQ.posSemidef
+  ‖x‖
+
 end Matrix
 
-/- Definition 1.18: when `ℝ^n` is endowed with the dot product, the associated Euclidean norm
-is the canonical `l_2`-norm on `EuclideanSpace ℝ (Fin n)`, provided by `EuclideanSpace.norm_eq`. -/
+                                                                                             
+                                                                                                   
 #check (EuclideanSpace.norm_eq : ∀ x : EuclideanSpace ℝ (Fin n),
   ‖x‖ = Real.sqrt (∑ i, ‖x i‖ ^ (2 : ℕ)))
 
--- Proof sketch: start from `EuclideanSpace.norm_eq` and simplify the real coordinate terms using
--- `Real.norm_eq_abs`, so that `|x i|^2 = x i^2`.
-/-  The Euclidean norm on `ℝ^n` is the square root of the sum of the coordinate squares. -/
+                                                                                                 
+                                                 
+                                                                                           
 
 theorem recovered_1 (x : EuclideanSpace ℝ (Fin n)) :
     ‖x‖ = √(∑ i, x i ^ (2 : ℕ)) := by
@@ -51,8 +64,10 @@ theorem recovered_1 (x : EuclideanSpace ℝ (Fin n)) :
   | exact _root_.euclideanSpace_norm_eq_sqrt_sum_sq
   | exact _root_.euclideanSpace_norm_eq_sqrt_sum_sq (x := x)
   | solve | apply _root_.euclideanSpace_norm_eq_sqrt_sum_sq <;> assumption
+  | solve | symm; apply _root_.euclideanSpace_norm_eq_sqrt_sum_sq <;> assumption
 
 #print axioms recovered_1
+alias «euclideanSpace_norm_eq_sqrt_sum_sq» := recovered_1
 
 theorem recovered_2 (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)
     (x : Fin n → ℝ) :
@@ -67,15 +82,26 @@ theorem recovered_2 (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef)
   | exact _root_.norm_eq_sqrt_dotProduct_mulVec_of_posDef
   | exact _root_.norm_eq_sqrt_dotProduct_mulVec_of_posDef (Q := Q) (hQ := hQ) (x := x)
   | solve | apply _root_.norm_eq_sqrt_dotProduct_mulVec_of_posDef <;> assumption
+  | solve | symm; apply _root_.norm_eq_sqrt_dotProduct_mulVec_of_posDef <;> assumption
 
 #print axioms recovered_2
+alias «norm_eq_sqrt_dotProduct_mulVec_of_posDef» := recovered_2
 
 theorem recovered_3 (Q : Matrix (Fin n) (Fin n) ℝ) (hQ : Q.PosDef) (x : Fin n → ℝ) :
     Q.qNorm hQ x ^ (2 : ℕ) = Q.qInner hQ x x := by
-  rw [_root_.qInner_eq_dotProduct_mulVec_of_posDef]
-  exact _root_.qNorm_sq_eq_dotProduct_mulVec_self Q hQ x
-
+  have hnorm : Q.qNorm hQ x = √(dotProduct x (Q.mulVec x)) := by
+    let qSeminormed : SeminormedAddCommGroup (Fin n → ℝ) := Q.toSeminormedAddCommGroup hQ.posSemidef
+    letI := qSeminormed
+    let qNormed : NormedAddCommGroup (Fin n → ℝ) := Q.toNormedAddCommGroup hQ
+    letI := qNormed
+    letI : Norm (Fin n → ℝ) := qNormed.toNorm
+    letI : InnerProductSpace ℝ (Fin n → ℝ) := Q.toInnerProductSpace hQ.posSemidef
+    change @Norm.norm (Fin n → ℝ) qNormed.toNorm x = √(dotProduct x (Q.mulVec x))
+    simpa using norm_eq_sqrt_dotProduct_mulVec_of_posDef Q hQ x
+  rw [hnorm, qInner_eq_dotProduct_mulVec_of_posDef Q hQ x x]
+  exact Real.sq_sqrt (hQ.posSemidef.dotProduct_mulVec_nonneg x)
 #print axioms recovered_3
+alias «qNorm_sq_eq_qInner_self» := recovered_3
 
 
 end

@@ -6,7 +6,7 @@
     {
       "source_name": "posPart_mem_nonnegative_orthant",
       "certificate": "recovered_0",
-      "public_reference": "_root_.posPart_mem_nonnegative_orthant",
+      "public_reference": "_root_.posPart_nonneg",
       "method": "original_type_proof"
     },
     {
@@ -33,7 +33,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "259e77d29531af7ce735eac8708fe455ae961257c3fe1dacc52c14193b399683",
-  "source_target_sha256": "02956c0a6ca7773071242e6b0bace909ad1ca837d814415cbd53a2fa30735e61"
+  "certificate_sha256": "b4ac75b91e85ac1e82fa9921b2691d6f67ff3594daf7d535f6e2fcde24eea1e1",
+  "source_target_sha256": "b989231b9433b124a752e8e7d08bae33d43a9f2c54457d21636939cced6141ef"
 }

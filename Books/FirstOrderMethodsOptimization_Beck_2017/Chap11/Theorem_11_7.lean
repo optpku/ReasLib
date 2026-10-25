@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14
@@ -656,7 +656,7 @@ lemma cbpg_final_residual_coordinate_mem_euclideanSubdifferential
     (k : ℕ) (j : Fin p) :
     cbpg_final_residual (hconvex := hconvex) (x0 := x0) k j -
         block_gradient j x[k + 1] ∈
-      euclideanSubdifferential (g j) (x[k + 1] j) := by
+      innerProductSubdifferential (g j) (x[k + 1] j) := by
   let M : PosReal := Li j
   let xStage : (i : Fin p) → Ei i := x[k, j.1]
   let xNext : Ei j := x[k, j.1 + 1] j
@@ -731,9 +731,9 @@ lemma cbpg_final_residual_coordinate_mem_euclideanSubdifferential
     simpa [v, smul_smul, one_div, hM0, inv_mul_cancel₀] using htransport
   have hstage_mem :
       G[M; (hproblem).toIsBlockProximalGradientProblem] xStage j - block_gradient j xStage ∈
-        euclideanSubdifferential (g j) xNext := by
+        innerProductSubdifferential (g j) xNext := by
     -- Pass from the owner dual subgradient to the Euclidean/vector-side subgradient.
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
     simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hscaled_sub
   have hresidual_eq :
       cbpg_final_residual (hconvex := hconvex) (x0 := x0) k j - block_gradient j x[k + 1] =
@@ -933,7 +933,7 @@ lemma cbpg_objective_gap_le_final_residual_mul_dist
     have hmem :
         cbpg_final_residual (hconvex := hconvex) (x0 := x0) k j -
             block_gradient j x[k + 1] ∈
-          euclideanSubdifferential (g j) (x[k + 1] j) :=
+          innerProductSubdifferential (g j) (x[k + 1] j) :=
       cbpg_final_residual_coordinate_mem_euclideanSubdifferential
         (hconvex := hconvex)
         (x0 := x0)
@@ -944,7 +944,7 @@ lemma cbpg_objective_gap_le_final_residual_mul_dist
             (cbpg_final_residual (hconvex := hconvex) (x0 := x0) k j -
               block_gradient j x[k + 1])) (xStar j - x[k + 1] j) ≤
           (g j (xStar j)).toReal - (g j (x[k + 1] j)).toReal := by
-      rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hmem
+      rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hmem
       exact
         subgradient_eval_le_toReal_sub
           (g j)

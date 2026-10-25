@@ -1,0 +1,53 @@
+{
+  "revision_id": "kl-rates-039",
+  "plan_version": 3,
+  "base_commit": "fec52eadf9eba90b52b68dd09958bbcba6d6550f",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Convergence",
+  "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+  "before_sha256": "535fce15145d0168705980acc60c8c6ce04d90d426d7a2e4580d53888dd96fde",
+  "candidate_sha256": "996ee5033623936b6ac6f58b7e88af7e2cd6376395803f5c4b59203f998e0804",
+  "new_public_theorems": [
+    "geometric_bounds_of_sqrt_kl_descent",
+    "tendsto_geometric_of_sqrt_kl_descent"
+  ],
+  "new_definitions": 0,
+  "new_private_helpers": 0,
+  "new_modules": 0,
+  "quota_at_start": {
+    "used_percent": 46,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "formal_write_set": [
+    "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean"
+  ],
+  "planned_consumer": "experiment/optlib-merge/tests/KLSqrtRateSmoke.lean",
+  "invariants": [
+    "Append two proved mathematical declarations and one import only; preserve complete old owner text/types/bodies and all376 other modules.",
+    "Uniform along-orbit sqrt KL at positive next energies explicitly assumed, not inferred from arbitrary HasKLAt or compact uniformization.",
+    "No divide by beta; beta0 and zero-energy branches retained.",
+    "Explicit r=A^2 beta^2/(4mu+A^2 beta^2) in[0,1), step and same-point metric rate.",
+    "Real finite energy representatives only, no global EReal.toReal.",
+    "Actual quadratic PG orbit consumer with every step nonzero; zero-beta/zero-energy boundary checks.",
+    "All815/695/120/439/168 provenance/contracts/gates/graphs unchanged.",
+    "One serial fixed Lean executor; current delta separated from frozen accepted038/history."
+  ],
+  "preflight_signature_correction": "Provide explicit ratio and amplitude arguments required by canonical mathlib metric geometric-tail theorem; no mathematical change.",
+  "trusted_exporter": {
+    "path": "experiment/optlib-merge/runtime/admm-young-038/after-exports.lean",
+    "sha256": "39db30da4f75b1a256359cb4fc303ac972179b55e29f7219cfe3c40562217b1b"
+  },
+  "consumer": {
+    "path": "experiment/optlib-merge/tests/KLSqrtRateSmoke.lean",
+    "sha256": "22702f459550e0350b28cc359c8a66702a4067d1b9be32278a96c5b6cce2f569"
+  },
+  "consumer_cases": [
+    "actual_nonterminating_PG",
+    "beta0",
+    "zero_next_energy"
+  ],
+  "frozen_after_preflight": true
+}

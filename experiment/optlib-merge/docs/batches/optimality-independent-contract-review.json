@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0787",
+    "OPTLIB-0788",
+    "OPTLIB-0789",
+    "OPTLIB-0790",
+    "OPTLIB-0791"
+  ],
+  "implementation_commit": "b6b4dbff1c364e2bb819c20185a3a01e97a651e0",
+  "findings": [
+    "Five original and target full binders correspond with no elision.",
+    "0787 retains proof-indexed source definition and exact inner-product body; extra Iff.rfl certificate checks reduction.",
+    "0788/89 keep global gradient and gradient continuity in recovery; local Fermat is a valid weaker core.",
+    "0790/91 retain point differentiability from supplied source gradient and correct min/gradient-zero directions; canonical core does not omit differentiability."
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/optimality-source-4.13-contracts.json",
+      "sha256": "72683524f1e2f6ec7a4cf1e5ec72e09602b0139ea6b9e6303cfd3cb37abde3f8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/optimality-validation.json",
+      "sha256": "ea4983c860747cfac642ed0682a72af89b2a54b9b1223dd9afc6e0764201b259"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/OptimalityRecovery.lean",
+      "sha256": "b2ce12b53a1b750c4b2d6497d91ec499e82a1f4142d82532e25d684895b13313"
+    }
+  ]
+}

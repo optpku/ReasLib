@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0641",
+    "OPTLIB-0642",
+    "OPTLIB-0646"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+      "sha256": "2dbef4ffd68e4ae0ae21011f922430e7133310a71e44fb83ae38fb0ec6c46cd6"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-foundation-plan.json",
+      "sha256": "ec5801e4484ceb10021dd7208ec1536b0b997cccc55da53d6324f05a3620fd2b"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-foundation-validation.json",
+      "sha256": "924975931db8fcb0581cdc9f3586a9139e04e63696b0256758da052a239777f0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetFoundationRecovery.lean",
+      "sha256": "861b215f91cdcb21d4c6e49ddb1ea1e169eb976959723464f792fad56a83c1a6"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetFoundationSmoke.lean",
+      "sha256": "3fa21d81562b6ee7b4ab5b0958f5b0d550fdd433ba91680a7c81685aff1d60ad"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/frechet-foundation-full-audit.lean",
+      "sha256": "0f2126f7efdcb921512378a9d8d73554ab66204a2d9be0fcc098abbd838abda0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_frechet-foundation-full-audit.log",
+      "sha256": "374f0e8c134414b900154311e05f099dc59c2612796163260b8d75765b04ae1c"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential.lean",
+      "sha256": "89c6c14583492b69b17d847e2e6ef1dc0af5017587235f7001d504f28ffe9e32"
+    }
+  ],
+  "dependency_review": {
+    "closure_nodes": 3,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "924672f683ff9cadd04c2155f063fabaa9a9406c33becbc771c25de20d26cda9"
+  },
+  "findings": [
+    "3fulltypes and2source data bodies preserved;noComplete,convexity,NeBot,or finite dimension.",
+    "2new public definitions + membership API;actual source quotient-liminf bridge fully proved;bottom punctured covered.",
+    "4meaningful consumers nonconvex/convex distinction,zero dimension,dual without inner;allpassed.",
+    "Plan v2 onlymetadata,public/source Lean bytes andcommands/logs unchanged;642 two targets alreadycompiled/printed.",
+    "917types92bodies unelided;10types4bodies directlymatched,other907/88exactpriorrecords.",
+    "327core325hashretained;2newowner/root,34oldumbrella,5Bookslegacy freshpassed;111oldcerts retained."
+  ],
+  "implementation_commit": "e05fea277314eae5dba43654a9afbdd6e5c3d0f9"
+}

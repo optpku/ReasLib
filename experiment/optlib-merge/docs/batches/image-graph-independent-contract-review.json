@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0463",
+    "OPTLIB-0464",
+    "OPTLIB-0465",
+    "OPTLIB-0466",
+    "OPTLIB-0467",
+    "OPTLIB-0468",
+    "OPTLIB-0483",
+    "OPTLIB-0484"
+  ],
+  "findings": [
+    "8fullsource/target contracts andsigns unchanged,noComplete/Convex.",
+    "NewgenericSeminormedfixedset continuousdual support CLOSED GRAPH,notimage/rangeclosed;noClosedSet/BasepointMembership.",
+    "source toDualMapcontinuous injectiononly,noinverseRiesz;483/484shareindependentprivatebridge,acyclic.",
+    "463/467genuinelyusebaseline supportiff;historicalhelpersnot reclassified.",
+    "4consumers generalfilter/emptydomain/basepointoutside/LSCcounterexample.",
+    "800unelidedtypes,79unchangedbodies;exactRecoveryprefix;2privateinternalscaptured.",
+    "326core,127certs,36Booksclosure,5Books+legacy allcurrenthashmatches;newmodule/root+27oldrootconsumers+5Bookslegacy freshlychecked."
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/imagesubgradientclosed-source-4.13-contracts.json",
+      "sha256": "2a31f562fcfe0d317ae5d3c5629b063bb9dede10d59aafff7e5efb24256e11b9"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-graph-plan.json",
+      "sha256": "f2c450291c61372495ac3b2889d3e0e741fd6e8aaa77866766a38753eeccf90d"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-graph-validation.json",
+      "sha256": "2dc954186e3a8b04baf4db6b8102db32b902472816c7fa1a7260a6c9badf7fbd"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ImageGraphRecovery.lean",
+      "sha256": "647f947804ee956df9e1975489c44d438725ed0c437829b49a0050246ad7d52d"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ImageGraphSmoke.lean",
+      "sha256": "1755cd2d93b6ed25d482f9dfb4923564d64abc7008bebacf67805e320ab59bef"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/image-graph-full-audit.lean",
+      "sha256": "4ef367d91a36e38fed718284f3a48ebec4347bc440bb5ae4f64f8c96d33987b4"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_image-graph-full-audit.log",
+      "sha256": "3474f200b816069c9ee42d0ae9b4e87b39a15e79c7f3198b30d4eb6a9853f56c"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/ClosedGraph.lean",
+      "sha256": "bdc9dc6629aeff4324b746add12a35a0159b0c47a6134641c89681e95f41d194"
+    }
+  ],
+  "implementation_commit": "4b2af6f61b79ba6f4d73f489615b381b6db9d047"
+}

@@ -6,7 +6,7 @@
     {
       "source_name": "adjoint_transformation_inner_eq",
       "certificate": "recovered_0",
-      "public_reference": "_root_.adjoint_transformation_inner_eq",
+      "public_reference": "_root_.LinearMap.adjoint_inner_left",
       "method": "original_type_proof"
     },
     {
@@ -21,7 +21,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5b8b95f7cfdb797fb3756bdf1517cf738e2ecbf2536e2e032bc705a3a037e95e",
-  "source_target_sha256": "96e07a11532857386191155c9b18f042d436a318a3e48c72e2d08617be033e50"
+  "certificate_sha256": "230474ca28fe52192c68007b20e0f890f0d577a4efc20aad7e38003154f81652",
+  "source_target_sha256": "1debc3f7ae3d188ab43cf5b289bdd580e5a84db7262b3b71b8b9c38217a421a6"
 }

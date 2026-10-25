@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-002",
+  "verdict": "approved",
+  "base_commit": "8b6cda2e84c86bc4afd485849266a5cba333a66c",
+  "implementation_commit": "7245e7619167d8787b9905bce8ebaf004348b9e4",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "reviewed_at_utc": "2026-10-22T13:05:37.967647+00:00",
+  "approved_source_ids": [
+    "OPTLIB-0397",
+    "OPTLIB-0398",
+    "OPTLIB-0399",
+    "OPTLIB-0400",
+    "OPTLIB-0401",
+    "OPTLIB-0402",
+    "OPTLIB-0403",
+    "OPTLIB-0404"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-002-plan.json",
+      "sha256": "38150306d93812b42d12e753fec93c48446720224392b80094ef67bff2ea1de9"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-002-candidate.json",
+      "sha256": "74d1f783f30eb2b31e1a3f60e48e4953c65ed59c68495b07cc8ab08d99fb0d5e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-002-validation.json",
+      "sha256": "201ae83e983e97cac861a45099f2eb2b64f84fe4875e7f7de2dd6b0a57e4018c"
+    }
+  ],
+  "blocking_findings": [],
+  "verified_counts": {
+    "checked_records": 837,
+    "immutable_artifacts": 1409,
+    "expression_artifacts": 10,
+    "current_lean_files": 1512,
+    "consumer_context_inputs": 10767,
+    "core_context_inputs": 9252,
+    "core_records": 352,
+    "fresh_core_records": 22,
+    "consumer_records": 468,
+    "source_certificates": 180,
+    "architecture_smokes": 5,
+    "book_consumers": 88,
+    "book_prerequisites": 194,
+    "owners": 722,
+    "preserved_types": 553,
+    "preserved_data_bodies": 115,
+    "cumulative_type_axiom_audits": 1037,
+    "source_ids": 815,
+    "accepted_sources": 455,
+    "accepted_units": 268
+  },
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true,
+  "scope_note": "Frozen r2 scope, not a full Books build or approval of r3. Old 447 source gates retained; only eight selected sources accepted."
+}

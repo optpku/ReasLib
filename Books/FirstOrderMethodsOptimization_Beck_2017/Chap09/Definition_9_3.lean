@@ -20,7 +20,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Complete
 through explicit iterates `x^k`, chosen positive stepsizes `t_k`, chosen Euclidean subgradients
 `f'(x^k)`, and an argmin update over the feasible set `C`. The owner abstractions already present
 in the project for these ingredients are the Euclidean subgradient bridge
-`euclideanSubdifferentialAt`, the source-facing subdifferential domain
+`innerProductSubdifferentialAt`, the source-facing subdifferential domain
 `subdifferential_domain` for the mirror map `ω.toEReal`, and mathlib's minimizer predicate
 `IsMinOn` for the argmin step. Since no canonical minimizer has been chosen, the public object
 here is a trajectory predicate on the iterate, stepsize, and selected-subgradient sequences,
@@ -50,7 +50,7 @@ def is_mirror_descent_trajectory
     (f ω : E → ℝ) (C : Set E) (x g : ℕ → E) (t : ℕ → ℝ) : Prop :=
   ∀ k,
     x k ∈ C ∩ subdifferential_domain ω.toEReal ∧
-      g k ∈ euclideanSubdifferentialAt f (x k) ∧
+      g k ∈ innerProductSubdifferentialAt f (x k) ∧
       0 < t k ∧
       IsMinOn (mirror_descent_update_objective ω (x k) (g k) (t k)) C (x (k + 1))
 
@@ -62,7 +62,7 @@ theorem is_mirror_descent_trajectory_step
     {f ω : E → ℝ} {C : Set E} {x g : ℕ → E} {t : ℕ → ℝ}
     (h : is_mirror_descent_trajectory f ω C x g t) (k : ℕ) :
     x k ∈ C ∩ subdifferential_domain ω.toEReal ∧
-      g k ∈ euclideanSubdifferentialAt f (x k) ∧
+      g k ∈ innerProductSubdifferentialAt f (x k) ∧
       0 < t k ∧
       IsMinOn (mirror_descent_update_objective ω (x k) (g k) (t k)) C (x (k + 1)) :=
   h k
@@ -85,7 +85,7 @@ theorem is_mirror_descent_trajectory.mem_subdifferential_domain
 theorem is_mirror_descent_trajectory.subgradient_mem
     {f ω : E → ℝ} {C : Set E} {x g : ℕ → E} {t : ℕ → ℝ}
     (h : is_mirror_descent_trajectory f ω C x g t) (k : ℕ) :
-    g k ∈ euclideanSubdifferentialAt f (x k) :=
+    g k ∈ innerProductSubdifferentialAt f (x k) :=
   (is_mirror_descent_trajectory_step h k).2.1
 
 /-- A mirror-descent trajectory uses positive stepsizes. -/

@@ -1,0 +1,47 @@
+{
+  "status": "PAUSED_BY_HUMAN",
+  "human_instruction": "停止这个定时任务。然后看看现在仓库整理优化的总体进展？",
+  "recorded_at_utc": "2026-10-25T05:15:55.525035+00:00",
+  "automation_id": "optlib",
+  "automation_status": "PAUSED",
+  "background_proof_work_allowed": false,
+  "queued_old_heartbeats_must_not_resume": true,
+  "latest_accepted_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "latest_accepted_checkpoint": {
+    "path": "experiment/optlib-merge/docs/sqrt-uniform-046-checkpoint.json",
+    "sha256": "add900c88f1cf728c225a275080429ff7ecd8a578016773291e9da26f2fa8c84"
+  },
+  "pending_candidate": null,
+  "candidate_status": "sqrt-uniform-046_accepted_under_exact047_049_overlays",
+  "candidate_rejection": {
+    "path": "experiment/optlib-merge/docs/batches/sqrt-uniform-046-source-review-rejected-comment.json",
+    "sha256": "1c7f3076e6334480cef59c007a5fba50d0af9fdac7982f662b39e3780cd576e6"
+  },
+  "lean_executor_status": "idle",
+  "mathematical_source_changed_after_pause": false,
+  "push_allowed": true,
+  "branch": "optlib-merge",
+  "note": "This current human pause overrides historical ACTIVE fields in frozen policy/checkpoint documents. Future direct human tasks follow their explicit scope.",
+  "formal_source_comments_changed_by_human_request": true,
+  "mathematical_declarations_or_proofs_changed_after_pause": false,
+  "last_human_scoped_action": {
+    "instruction": "注释也优化一下？不要有这种admit？",
+    "revision_id": "comment-cleanup-047",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/comment-cleanup-047-plan.json",
+      "sha256": "f6e9581b306424190bd82f711e2bbd645eab52b23dd97f1327af7b01927a71bb"
+    },
+    "scope": "comments_only",
+    "background_optimization_resumed": false
+  },
+  "push_authorization": {
+    "human_instruction": "把这些说明性文件精简一下？然后推到github远端的这个分支里面",
+    "branch": "optlib-merge",
+    "scope": "Current requested documentation consolidation and same-branch publication; scheduler remains paused",
+    "force_push_authorized": false,
+    "history_rewrite_authorized": true,
+    "human_history_instruction": "允许压缩未推送历史，完整旧历史本地归档（推荐） 是的，现在最终的版本有大文件吗？",
+    "rewrite_scope": "Only unpublished local236 commits, new commit parent exact existing remote tip; normal fast-forward push; full old history verified locally"
+  },
+  "latest_accepted_commit_note": "045 parent;046 accepted in the forthcoming same-branch publication commit, resolved by checkpoint path rather than self-referential commit hash."
+}

@@ -1,3 +1,4 @@
+import ReasLib.Optimization.Proximal.Indicator
 import FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_25
 

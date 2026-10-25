@@ -15,7 +15,7 @@ import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.NormNum
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

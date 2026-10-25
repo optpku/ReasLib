@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/LASSO.lean",
+  "source_sha256": "75f13f761c3ac7fcf8feb2c07405ae6b39fd4a4cc56eecdaa0d21f36580487e0",
+  "target_baseline": "3e8e29606915586cd7b6b080c5315925954adb7a",
+  "selected_source_ids": [
+    "OPTLIB-0316"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0316",
+      "source_name": "norm_one_proximal",
+      "source_kind": "theorem",
+      "target_name": "mem_prox_separableSum_iff",
+      "target_file": "ReasLib/Analysis/Optimization/SeparableProximal.lean"
+    }
+  ],
+  "public_new": {},
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "prox_absolute_value_penalty_eq_singleton_soft_thresholding",
+    "mem_prox_toEReal_iff",
+    "ereal_coe_sum",
+    "Function.toEReal_isProper"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "L1近端按坐标分离后复用既有scalar absolute-value soft-threshold公式。λ=tμ≥0仅为canonical所需，原来源t>0/μ>0完整保留。Real.sign与SignType.sign、max与posPart在私有来源桥统一；原PiLp2范数不变，不引入公开LASSO包装或重复KKT证明。"
+  ],
+  "write_set": [
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {}
+}

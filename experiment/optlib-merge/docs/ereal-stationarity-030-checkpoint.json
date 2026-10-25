@@ -1,0 +1,53 @@
+{
+  "revision_id": "ereal-stationarity-030",
+  "status": "accepted",
+  "base_commit": "60be0b5dcf21c4b3fddf246e34dbd9101feb53b4",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/ereal-stationarity-030-validation.json",
+    "sha256": "c390e91007c0a05019ab78a935d1993c36b3d95be542c37963ebe8f70861da9e"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_ereal_stationarity.py",
+    "sha256": "15102ab51bd3f13353a730ad6d4a6bae0c8836dd8002297ee59fb5eb47bd0cbf"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-stationarity-030-effects.json",
+    "sha256": "22a5954baf61ab177abf2f263d0a3ffd109c2b681f3eadacb8f2922aff45e759"
+  },
+  "no_core_content_reduction": true,
+  "old_declarations_proofs_preserved_as_literal_prefixes": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "source_map_entries_unchanged": true,
+  "admm_private_source_conclusions_preserved": 168,
+  "existing_complete_public_types_preserved": 26,
+  "existing_definition_bodies_preserved": 4,
+  "unchanged_other_formal_modules_byte_exact": 370,
+  "new_public_theorems": 8,
+  "new_public_definitions": 0,
+  "new_public_modules": 0,
+  "core_modules_compiled": 8,
+  "consumers_compiled": 52,
+  "continuous_refinement_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "automation_resume": {
+    "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/automation-resume.json",
+    "sha256": "f97c72489796d0dbb43da2144a5cc8cbd34f615e47da845207fee112d9fd413f"
+  },
+  "hourly_heartbeat_active_at_checkpoint": true,
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 37,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_local_date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "accepted_at_utc": "2026-10-24T17:13:38.928161+00:00"
+}

@@ -1,0 +1,77 @@
+{
+  "revision_id": "subdiff-calculus-045",
+  "plan_version": 2,
+  "base_commit": "0c52a42fa6a5d5b1590943a7830b7b8dcb677b26",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/EReal.lean",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "before_sha256": "ed646f8817a7732ddc33a152f4f22bda44c9ea2fe0fa99f11f26d72a604ebcc5",
+      "candidate_sha256": "e4892d54ef4545b2b6c94384f80f351a9d32f50110a40a3ffd8f89cd2d8e4fe8",
+      "addition": "\n/-- A locally provided derivative field continuous in the norm topology\ntranslates the value-attentive norm-sequential limiting subdifferential.\nThe objective may take infinite values away from the finite witness base. -/\ntheorem mem_strongLimitingSubdifferential_add_real_iff\n    {F : E → EReal} {g : E → ℝ} {D : E → StrongDual ℝ E}\n    {x : E} {p : StrongDual ℝ E}\n    (hg : ∀ᶠ y in 𝓝 x, HasFDerivAt g (D y) y) (hD : ContinuousAt D x) :\n    p ∈ strongLimitingSubdifferential (fun y => F y+(g y:EReal)) x ↔\n      p-D x ∈ strongLimitingSubdifferential F x := by\n  have hgc : ContinuousAt g x := hg.self_of_nhds.continuousAt\n  constructor\n  · rintro ⟨r,hr,u,hu,hfu,q,hq,hm⟩\n    have hx : F x=((r-g x:ℝ):EReal) := by\n      have hh := congrArg (fun a : EReal => a+((-g x:ℝ):EReal)) hr\n      simpa only [add_assoc,←EReal.coe_add,add_neg_cancel,EReal.coe_zero,add_zero,\n        sub_eq_add_neg] using hh\n    have hneg := EReal.tendsto_coe.mpr ((hgc.tendsto.comp hu).neg)\n    have hv : Tendsto (fun n => F (u n)) atTop (𝓝 ((r-g x:ℝ):EReal)) := by\n      have hh := (EReal.continuousAt_add_coe_coe r (-g x)).tendsto.comp\n        (hfu.prodMk_nhds hneg)\n      simpa only [Function.comp_def,add_assoc,←EReal.coe_add,add_neg_cancel,\n        EReal.coe_zero,add_zero,sub_eq_add_neg] using hh\n    obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)\n    refine ⟨r-g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),\n      hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)-D (u (n+N)),\n      (hq.sub (hD.tendsto.comp hu)).comp (tendsto_add_atTop_nat N),?_⟩\n    intro n\n    exact (hN (n+N) (Nat.le_add_left N n)).mem_frechetSubdifferential_add_real_iff.mp (hm (n+N))\n  · rintro ⟨r,hr,u,hu,hfu,q,hq,hm⟩\n    have hx : F x+(g x:EReal)=((r+g x:ℝ):EReal) := by rw [hr,EReal.coe_add]\n    have hv : Tendsto (fun n => F (u n)+(g (u n):EReal)) atTop\n        (𝓝 ((r+g x:ℝ):EReal)) := by\n      have hh := (EReal.continuousAt_add_coe_coe r (g x)).tendsto.comp\n        (hfu.prodMk_nhds (EReal.tendsto_coe.mpr (hgc.tendsto.comp hu)))\n      simpa only [Function.comp_def,EReal.coe_add] using hh\n    obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)\n    have hqd : Tendsto (fun n => q n+D (u n)) atTop (𝓝 p) := by\n      simpa only [sub_add_cancel] using hq.add (hD.tendsto.comp hu)\n    refine ⟨r+g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),\n      hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)+D (u (n+N)),\n      hqd.comp (tendsto_add_atTop_nat N),?_⟩\n    intro n\n    apply (hN (n+N) (Nat.le_add_left N n)).mem_frechetSubdifferential_add_real_iff.mpr\n    simpa only [add_sub_cancel_right] using hm (n+N)\n\n/-- The sequential weak-star version needs only weak-star continuity of the\nprovided derivative field. No norm continuity, completeness or finite dimension\nis imposed; the same primal sequence retains its matching objective values. -/\ntheorem mem_weakStarLimitingSubdifferential_add_real_iff\n    {F : E → EReal} {g : E → ℝ} {D : E → StrongDual ℝ E}\n    {x : E} {p : StrongDual ℝ E}\n    (hg : ∀ᶠ y in 𝓝 x, HasFDerivAt g (D y) y)\n    (hD : ContinuousAt (fun y => StrongDual.toWeakDual (D y)) x) :\n    p ∈ weakStarLimitingSubdifferential (fun y => F y+(g y:EReal)) x ↔\n      p-D x ∈ weakStarLimitingSubdifferential F x := by\n  have hgc : ContinuousAt g x := hg.self_of_nhds.continuousAt\n  constructor\n  · rintro ⟨r,hr,u,hu,hfu,q,hq,hm⟩\n    have hx : F x=((r-g x:ℝ):EReal) := by\n      have hh := congrArg (fun a : EReal => a+((-g x:ℝ):EReal)) hr\n      simpa only [add_assoc,←EReal.coe_add,add_neg_cancel,EReal.coe_zero,add_zero,\n        sub_eq_add_neg] using hh\n    have hv : Tendsto (fun n => F (u n)) atTop (𝓝 ((r-g x:ℝ):EReal)) := by\n      have hh := (EReal.continuousAt_add_coe_coe r (-g x)).tendsto.comp\n        (hfu.prodMk_nhds (EReal.tendsto_coe.mpr ((hgc.tendsto.comp hu).neg)))\n      simpa only [Function.comp_def,add_assoc,←EReal.coe_add,add_neg_cancel,\n        EReal.coe_zero,add_zero,sub_eq_add_neg] using hh\n    obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)\n    have hqd : Tendsto (fun n => StrongDual.toWeakDual (q n-D (u n))) atTop\n        (𝓝 (StrongDual.toWeakDual (p-D x))) := by\n      simpa only [map_sub] using hq.sub (hD.tendsto.comp hu)\n    refine ⟨r-g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),\n      hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)-D (u (n+N)),\n      hqd.comp (tendsto_add_atTop_nat N),?_⟩\n    intro n\n    exact (hN (n+N) (Nat.le_add_left N n)).mem_frechetSubdifferential_add_real_iff.mp (hm (n+N))\n  · rintro ⟨r,hr,u,hu,hfu,q,hq,hm⟩\n    have hx : F x+(g x:EReal)=((r+g x:ℝ):EReal) := by rw [hr,EReal.coe_add]\n    have hv : Tendsto (fun n => F (u n)+(g (u n):EReal)) atTop\n        (𝓝 ((r+g x:ℝ):EReal)) := by\n      have hh := (EReal.continuousAt_add_coe_coe r (g x)).tendsto.comp\n        (hfu.prodMk_nhds (EReal.tendsto_coe.mpr (hgc.tendsto.comp hu)))\n      simpa only [Function.comp_def,EReal.coe_add] using hh\n    obtain ⟨N,hN⟩ := eventually_atTop.mp (hu.eventually hg)\n    have hqd : Tendsto (fun n => StrongDual.toWeakDual (q n+D (u n))) atTop\n        (𝓝 (StrongDual.toWeakDual p)) := by\n      simpa only [map_add,map_sub,sub_add_cancel] using hq.add (hD.tendsto.comp hu)\n    refine ⟨r+g x,hx,fun n => u (n+N),hu.comp (tendsto_add_atTop_nat N),\n      hv.comp (tendsto_add_atTop_nat N),fun n => q (n+N)+D (u (n+N)),\n      hqd.comp (tendsto_add_atTop_nat N),?_⟩\n    intro n\n    apply (hN (n+N) (Nat.le_add_left N n)).mem_frechetSubdifferential_add_real_iff.mpr\n    simpa only [add_sub_cancel_right] using hm (n+N)\n",
+      "transform": "append"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/NormalCone.lean",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "before_sha256": "03c76ab87f3b4ec4b421eebcea56ad65d8b2e9813f61e10f868ad0e493e095c1",
+      "candidate_sha256": "2d9fdb204e1b703b4c3d4e2a7caee084698c09f4e47a3a918981ded27448ee8e",
+      "addition": "\n/-- Limiting stationarity of a smooth function constrained to an arbitrary set\nis exactly membership of its negative derivative in the norm-sequential normal\ncone. This is a criticality equivalence, not a sufficient optimality condition. -/\ntheorem zero_mem_strongLimitingSubdifferential_indicator_add_iff\n    {g : E → ℝ} {D : E → StrongDual ℝ E} {C : Set E} {x : E}\n    (hg : ∀ᶠ y in 𝓝 x, HasFDerivAt g (D y) y) (hD : ContinuousAt D x) :\n    (0 : StrongDual ℝ E) ∈ strongLimitingSubdifferential\n      (fun y => extendedIndicator C y+(g y:EReal)) x ↔\n      -D x ∈ strongLimitingNormalCone C x := by\n  simpa only [zero_sub,strongLimitingNormalCone] using\n    (mem_strongLimitingSubdifferential_add_real_iff (F := extendedIndicator C) (p := 0) hg hD)\n\n/-- The weak-star-sequential normal counterpart only requires weak-star\ncontinuity of the derivative field, with no convexity or closedness of the set. -/\ntheorem zero_mem_weakStarLimitingSubdifferential_indicator_add_iff\n    {g : E → ℝ} {D : E → StrongDual ℝ E} {C : Set E} {x : E}\n    (hg : ∀ᶠ y in 𝓝 x, HasFDerivAt g (D y) y)\n    (hD : ContinuousAt (fun y => StrongDual.toWeakDual (D y)) x) :\n    (0 : StrongDual ℝ E) ∈ weakStarLimitingSubdifferential\n      (fun y => extendedIndicator C y+(g y:EReal)) x ↔\n      -D x ∈ weakStarLimitingNormalCone C x := by\n  simpa only [zero_sub,weakStarLimitingNormalCone] using\n    (mem_weakStarLimitingSubdifferential_add_real_iff (F := extendedIndicator C) (p := 0) hg hD)\n",
+      "transform": "append"
+    }
+  ],
+  "new_public_theorems": [
+    "mem_strongLimitingSubdifferential_add_real_iff",
+    "mem_weakStarLimitingSubdifferential_add_real_iff",
+    "zero_mem_strongLimitingSubdifferential_indicator_add_iff",
+    "zero_mem_weakStarLimitingSubdifferential_indicator_add_iff"
+  ],
+  "new_definitions": [],
+  "new_private_helpers": [],
+  "active_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+  },
+  "parent_checkpoint": {
+    "path": "experiment/optlib-merge/docs/kl-tail-044-checkpoint.json",
+    "sha256": "8205bc258e67894006ee7298beccbc2d5ecaa0f904a8e96315296822308c153c"
+  },
+  "parent_validation": {
+    "path": "experiment/optlib-merge/docs/kl-tail-044-validation.json",
+    "sha256": "70988443d1fbd9cd84656fa9d0586addb08ab3174cb32dc7a53fc92fb13d546a"
+  },
+  "trusted_exporter": {
+    "path": "experiment/optlib-merge/runtime/kl-tail-044/after-exports.lean",
+    "sha256": "444b5af24d6bc6b0efee15debfad2ff15003db06e0f380c29063cba68c9239e2"
+  },
+  "quota_at_start": {
+    "used_percent": 53,
+    "window_duration_minutes": 10080,
+    "resets_at": 1793382106
+  },
+  "invariants": [
+    "All old owner and formal math bytes preserved; only append4 mathematical theorems in2existingmodules.",
+    "All815/695/120/439/168 source obligations retained; no core deletion/stronger assumptions.",
+    "Provided derivative field needed only nearbase; normcontinuity for normsequential, only weakstar field continuity for weakstarsequential.",
+    "Primal/value/dual witnesses transported together and restricted to a common tail, no globaltoReal/no infinite subtraction.",
+    "No completeness/finite dimension/inner product/convexity/LSC/properness required.",
+    "Two real consumers give arbitrary-set constrained criticality equivalences, not sufficient optimality.",
+    "No identification of weakstar-sequential set with arbitrary closure or withnormsequential."
+  ],
+  "new_test": {
+    "path": "experiment/optlib-merge/tests/SubdifferentialCalculusSmoke.lean",
+    "sha256": "35f2c50ca5336468a40bf2dde05f06ee3e031b411f97bb3f82363ab16c7ebed3"
+  },
+  "new_compiler_helpers": [
+    "_private.ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal.0.mem_strongLimitingSubdifferential_add_real_iff._simp_1_1",
+    "_private.ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal.0.mem_weakStarLimitingSubdifferential_add_real_iff._simp_1_1",
+    "strongLimitingNormalCone.eq_1",
+    "weakStarLimitingNormalCone.eq_1"
+  ],
+  "mathematical_plan_v1": {
+    "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/mathematical-plan-v1.json",
+    "sha256": "99c393a97148f71cfde200903440befb2881c4f9db060dd1c6ecacccc7260f54"
+  },
+  "post_compile_plan_delta": "Only final successful example manifest and four actual generated constants added; frozen mathematical append-only files remain exact v1.",
+  "preflight_example_repair": "Missing derivative imports and explicit empty-membership simp added only to test; failed test archived, mathematical preflight passed first try."
+}

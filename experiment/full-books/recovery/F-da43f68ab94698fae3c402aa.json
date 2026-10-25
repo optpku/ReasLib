@@ -1,0 +1,196 @@
+{
+  "item_key": "F-da43f68ab94698fae3c402aa",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_7.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": null,
+      "method": "identical_structural_declaration"
+    },
+    {
+      "source_name": "orthogonalRectangularDiagonalMapEuclidean",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.orthogonalRectangularDiagonalMapEuclidean",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "theorem7_7_rectangularDiagonal_eq_profile",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_rectangularDiagonal_eq_profile\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_orthogonalRectangularDiagonalMap_eq_profileMap",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_orthogonalRectangularDiagonalMap_eq_profileMap\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "matrixSpectralLift_proper_closed_convex",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.matrixSpectralLift_proper_closed_convex",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "euclidean_pullback_proper_closed_convex",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.euclidean_pullback_proper_closed_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_orthogonal_transport_orthogonalRectangularDiagonalMap_eq",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_orthogonal_transport_orthogonalRectangularDiagonalMap_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_orthogonal_conjugate_rectangularDiagonal_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_singular_value_function_orthogonal_rectangular_eq",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_singular_value_function_orthogonal_rectangular_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_frobenius_norm_orthogonal_rectangular_eq",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_frobenius_norm_orthogonal_rectangular_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "proximal_objective_matrixSpectralLift_orthogonal_rectangular_eq",
+      "certificate": "recovered_12",
+      "public_reference": "_root_.proximal_objective_matrixSpectralLift_orthogonal_rectangular_eq",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_rectangularDiagonal_trace_sum_sq",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_rectangularDiagonal_trace_sum_sq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "frobenius_norm_rectangularDiagonal_eq_toLp",
+      "certificate": "recovered_14",
+      "public_reference": "_root_.frobenius_norm_rectangularDiagonal_eq_toLp",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "theorem7_7_frobenius_norm_rectangularDiagonal_sub_eq",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_7.0.theorem7_7_frobenius_norm_rectangularDiagonal_sub_eq\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_prox_matrixSpectralLift_orthogonal_rectangular_iff",
+      "certificate": "recovered_16",
+      "public_reference": "_root_.mem_prox_matrixSpectralLift_orthogonal_rectangular_iff",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "row_coordinate_sign_pattern",
+      "certificate": "recovered_17",
+      "public_reference": "_root_.row_coordinate_sign_pattern",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "column_coordinate_sign_pattern",
+      "certificate": "recovered_18",
+      "public_reference": "_root_.column_coordinate_sign_pattern",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "rowCoordinateSignFlip_mem_orthogonalGroup",
+      "certificate": "recovered_19",
+      "public_reference": "_root_.rowCoordinateSignFlip_mem_orthogonalGroup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rowCoordinateSignFlip",
+      "certificate": "recovered_20",
+      "public_reference": "_root_.rowCoordinateSignFlip",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "columnCoordinateSignFlip_mem_orthogonalGroup",
+      "certificate": "recovered_21",
+      "public_reference": "_root_.columnCoordinateSignFlip_mem_orthogonalGroup",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "columnCoordinateSignFlip",
+      "certificate": "recovered_22",
+      "public_reference": "_root_.columnCoordinateSignFlip",
+      "method": "original_definition_rfl"
+    },
+    {
+      "source_name": "pairedCoordinateSignFlip_conjugate_apply",
+      "certificate": "recovered_23",
+      "public_reference": "_root_.pairedCoordinateSignFlip_conjugate_apply",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "pairedCoordinateSignFlip_fixes_rectangularDiagonal",
+      "certificate": "recovered_24",
+      "public_reference": "_root_.pairedCoordinateSignFlip_fixes_rectangularDiagonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_rectangularDiagonal_of_fixed_by_pairedCoordinateSignFlip",
+      "certificate": "recovered_25",
+      "public_reference": "_root_.eq_rectangularDiagonal_of_fixed_by_pairedCoordinateSignFlip",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangular_basis_prox_is_rectangularDiagonal",
+      "certificate": "recovered_26",
+      "public_reference": "_root_.rectangular_basis_prox_is_rectangularDiagonal",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "rectangularDiagonal_mem_prox_euclidean_of_mem_prox_matrixSpectralLift",
+      "certificate": "recovered_27",
+      "public_reference": "_root_.rectangularDiagonal_mem_prox_euclidean_of_mem_prox_matrixSpectralLift",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_matrixSpectralLift_eq_image_orthogonalRectangularDiagonalMap",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.prox_matrixSpectralLift_eq_image_orthogonalRectangularDiagonalMap",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "prox_matrixSpectralLift_eq_singleton_orthogonalRectangularDiagonalMap",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.prox_matrixSpectralLift_eq_singleton_orthogonalRectangularDiagonalMap",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "4c9907678be37205697e2356115fbbd48166b2c16336c5fd6225574db5285dc9",
+  "source_target_sha256": "8e07bf20623daf7a890349b7eacd9967e22432b321ccb720b5e7a882f7408884"
+}

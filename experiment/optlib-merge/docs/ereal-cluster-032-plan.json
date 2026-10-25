@@ -1,0 +1,38 @@
+{
+  "revision_id": "ereal-cluster-032",
+  "base_commit": "f2b300c3ee50b0f8bf596dfffad8bd44d155c2c1",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "before_sha256": "55642aaf24dd2b8c6734215a77e4cfcddb23edc847a4ffc4d4dfa4d59420f597",
+      "candidate_sha256": "38577b5fd516a7d2cdd3b2561f59d844654bbaad3b99e109a40bd7d3b6882c7b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealClusterSmoke.lean",
+      "before_sha256": null,
+      "candidate_sha256": "e554ad42eee4b91d8dd57dee5c0bbcd59ef0f1e6ecea7712af38c29a20468ebd"
+    }
+  ],
+  "new_public_theorems": [
+    "is_l_smooth_on.proximal_gradient_critical_of_tendsto_pair_ereal",
+    "is_l_smooth_on.proximal_gradient_critical_of_mapClusterPt_ereal"
+  ],
+  "refactored_old_theorem": "is_l_smooth_on.proximal_gradient_critical_of_tendsto_ereal",
+  "invariants": [
+    "All old complete public types retained; no public data changes",
+    "031 proof moved to shared input/output pair core, old theorem specializes same full type",
+    "Cluster proof uses x=z(alpha n),y=z(alpha n+1),t=t(alpha n), not an assumed sparse-subsequence orbit",
+    "Finite-value point LSC, value-attentive norm-dual witness at same point",
+    "No trajectory convergence, compactness, upper step, small-step, convexity or KL required by cluster API",
+    "Does not establish cluster existence or trajectory convergence",
+    "No new public module/definition/alias/instance;815original records/gates unchanged",
+    "README unchanged; only local optlib-merge, no push"
+  ]
+}

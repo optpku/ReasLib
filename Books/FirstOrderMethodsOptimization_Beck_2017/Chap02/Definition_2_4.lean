@@ -1,14 +1,8 @@
 module
 
-public import Mathlib.Topology.Instances.EReal.Lemmas
-public import Mathlib.Topology.Sequences
-public import Mathlib.Topology.ContinuousOn
-public import Mathlib.Topology.Constructions
-public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+public import ReasLib.Analysis.Convex.EffectiveDomain
 
 @[expose] public section
-
--- Declarations for this item will be appended below by the statement pipeline.
 
 open Filter
 open scoped Topology
@@ -32,22 +26,13 @@ section
 
 variable [TopologicalSpace E] [FirstCountableTopology E] {g : E → EReal}
 
--- Proof sketch: rewrite `ContinuousOn g (effective_domain g)` as continuity of the restricted
--- map on the subtype `effective_domain g`, use `continuous_iff_seqContinuous`, then translate the
--- subtype convergence hypothesis back to ambient convergence with `tendsto_subtype_rng`.
-/-- In a first-countable domain, continuity of an extended-real-valued function on its effective
-domain is equivalent to preservation of limits of sequences valued in that domain. -/
-public theorem continuousOn_effective_domain_iff_subtype_seq_tendsto :
+/- Definition 2.4: in a first-countable domain, continuity on the effective domain is equivalent
+to preservation of limits of sequences valued in that domain. -/
+#check (_root_.continuousOn_effective_domain_iff_subtype_seq_tendsto :
     ContinuousOn g (effective_domain g) ↔
       ∀ x : ℕ → effective_domain g, ∀ xstar : effective_domain g,
         Tendsto (fun n ↦ (x n : E)) atTop (𝓝 (xstar : E)) →
-          Tendsto (fun n ↦ g (x n : E)) atTop (𝓝 (g (xstar : E))) := by
-  rw [continuousOn_iff_continuous_restrict, continuous_iff_seqContinuous, SeqContinuous]
-  constructor
-  · intro hg x xstar hx
-    simpa using hg ((tendsto_subtype_rng).2 hx)
-  · intro hg x xstar hx
-    simpa using hg x xstar ((tendsto_subtype_rng).1 hx)
+          Tendsto (fun n ↦ g (x n : E)) atTop (𝓝 (g (xstar : E))))
 
 end
 end

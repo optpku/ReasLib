@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/tools/check_merge_statistics.py",
+      "sha256": "4358fb2bbcf8794968c2cb029b7d16ea81187a7cec3ef9686f406d4c248b91d5"
+    }
+  ],
+  "scope": "Consistent text/bytes mutation mock and four precise rejection assertions only; r2 frozen plan/implementation/evidence unchanged.",
+  "blocking_findings": [],
+  "original_failure": "Changed helper-only owner accepted: old read_text-only mock disagreed with actual read_bytes. A consistent two-reader mock is rejected by consumer dependency context.",
+  "actual_rerun": {
+    "command": [
+      "python3",
+      "-B",
+      "experiment/optlib-merge/tools/check_merge_statistics.py"
+    ],
+    "session_id": 88475,
+    "exit_code": 0,
+    "result": "passed",
+    "implemented_sources": 385,
+    "public_target_interfaces": 249
+  },
+  "architecture_check": {
+    "exit_code": 0,
+    "accepted_sources": 455,
+    "revision_chain": 2
+  },
+  "owner_integrity_check": {
+    "exit_code": 0,
+    "session_id": 26504,
+    "integrity_checks": 14
+  },
+  "no_mathematical_or_owner_guard_change": true,
+  "recorded_at_utc": "2026-10-22T13:19:55.615350+00:00"
+}

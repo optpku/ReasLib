@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Function/L1Space.lean",
+  "source_sha256": "e53aecc862aaa3fce5710a0aced47789171d2c2583ffca6e01ae737a77cb3a21",
+  "target_baseline": "f86127fbe0861bbbdba43d64d0ddd4c1caf18803",
+  "selected_source_ids": [
+    "OPTLIB-0683",
+    "OPTLIB-0684",
+    "OPTLIB-0685",
+    "OPTLIB-0686",
+    "OPTLIB-0687",
+    "OPTLIB-0688",
+    "OPTLIB-0689",
+    "OPTLIB-0690",
+    "OPTLIB-0691",
+    "OPTLIB-0692",
+    "OPTLIB-0693",
+    "OPTLIB-0694"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0683",
+      "source_name": "l₁",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.L1.l₁",
+      "target_file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0684",
+      "source_name": "f",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.L1.f",
+      "target_file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0685",
+      "source_name": "σ",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.L1.σ",
+      "target_file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0686",
+      "source_name": "continuous_map_sigma",
+      "source_kind": "theorem",
+      "target_name": "ContinuousLinearMap.continuous",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0687",
+      "source_name": "sigma_orthogonal_same_index",
+      "source_kind": "theorem",
+      "target_name": "Module.Basis.constrL_basis",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0688",
+      "source_name": "sigma_orthogonal_diff_index",
+      "source_kind": "theorem",
+      "target_name": "Module.Basis.constrL_basis",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0689",
+      "source_name": "sigma_apply_basis",
+      "source_kind": "theorem",
+      "target_name": "Module.Basis.constrL_basis",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0690",
+      "source_name": "sigma_norm_apply",
+      "source_kind": "theorem",
+      "target_name": "Fintype.sum_ite_eq'",
+      "target_file": ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0691",
+      "source_name": "sigma_decompose_apply",
+      "source_kind": "theorem",
+      "target_name": "Module.Basis.constrL_apply",
+      "target_file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0692",
+      "source_name": "l1_norm_eq",
+      "source_kind": "theorem",
+      "target_name": "PiLp.norm_eq_of_L1",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/PiLp.lean",
+      "decision": "reuse_existing"
+    },
+    {
+      "source_id": "OPTLIB-0693",
+      "source_name": "l1Ball_sub_convexHull",
+      "source_kind": "theorem",
+      "target_name": "sum_mem_convexHull_range_union_neg_of_sum_abs_le_one",
+      "target_file": "ReasLib/Analysis/Convex/SignedCombination.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0694",
+      "source_name": "sigma_is_injective",
+      "source_kind": "theorem",
+      "target_name": "Module.Basis.injective_constr_of_linearIndependent",
+      "target_file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Basic.lean",
+      "decision": "reuse_existing"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/SignedCombination.lean": [
+      "sum_mem_convexHull_range_union_neg_of_sum_abs_le_one"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "WithLp.ofLp_toLp",
+    "WithLp.toLp_ofLp",
+    "PiLp.toLp_apply",
+    "PiLp.linearIndependent_single_of_ne_zero",
+    "Module.Basis.sum_repr",
+    "convexHull_add"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Convex/SignedCombination.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/SignedCombination.lean": "477384495b360dd9f1c771499c54c14f88394e3764fa91fd901a4980aa78e01e"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "L1-MAP-CONTINUITY",
+      "source_ids": [
+        "OPTLIB-0686"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "ContinuousLinearMap.continuous",
+          "file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-BASIS-EVALUATION",
+      "source_ids": [
+        "OPTLIB-0687",
+        "OPTLIB-0688",
+        "OPTLIB-0689"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {
+        "OPTLIB-0687+OPTLIB-0688+OPTLIB-0689": "Threeoriginalbasisimages arefullcanonicalconstrL_basis specialized atsame/differentcoordinates orwholePiLpvalue. Wholelambda translatedbytoLpinversebijection,notjustone-waypointwiseweakening."
+      },
+      "targets": [
+        {
+          "declaration": "Module.Basis.constrL_basis",
+          "file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-COORDINATE-COLLAPSE",
+      "source_ids": [
+        "OPTLIB-0690"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "Fintype.sum_ite_eq'",
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-COORDINATE-DECOMPOSITION",
+      "source_ids": [
+        "OPTLIB-0691"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "Module.Basis.constrL_apply",
+          "file": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Module/FiniteDimension.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-WEIGHTED-NORM",
+      "source_ids": [
+        "OPTLIB-0692"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "PiLp.norm_eq_of_L1",
+          "file": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/PiLp.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-BALL-POLYTOPE-RECOVERY",
+      "source_ids": [
+        "OPTLIB-0693"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "sum_mem_convexHull_range_union_neg_of_sum_abs_le_one",
+          "file": "ReasLib/Analysis/Convex/SignedCombination.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-WEIGHTED-MAP-INJECTIVE",
+      "source_ids": [
+        "OPTLIB-0694"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "preservation": "Allsourcefulltypes retained;modernPiLp sourcePiLpvaluedlambda usesbijectiveWithLpwrapper;weightnormandfinBasis unchanged.693hn mandatory;0dimvalid elsewhere.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "Module.Basis.injective_constr_of_linearIndependent",
+          "file": ".lake/packages/mathlib/Mathlib/LinearAlgebra/Basis/Basic.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "cross_batch_group_notes": {},
+  "declaration_dependencies_by_unit": {
+    "L1-SPACE-DATA": {
+      "statement": [],
+      "proof": []
+    },
+    "L1-WEIGHTED-BASIS-DATA": {
+      "statement": [],
+      "proof": []
+    },
+    "L1-MAP-CONTINUITY": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": []
+    },
+    "L1-BASIS-EVALUATION": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": []
+    },
+    "L1-COORDINATE-COLLAPSE": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": [
+        "L1-BASIS-EVALUATION"
+      ]
+    },
+    "L1-COORDINATE-DECOMPOSITION": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": [
+        "L1-BASIS-EVALUATION"
+      ]
+    },
+    "L1-WEIGHTED-NORM": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": [
+        "L1-COORDINATE-COLLAPSE",
+        "L1-COORDINATE-DECOMPOSITION"
+      ]
+    },
+    "L1-SIGNED-COMBINATION": {
+      "statement": [],
+      "proof": []
+    },
+    "L1-BALL-POLYTOPE-RECOVERY": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": [
+        "L1-SIGNED-COMBINATION",
+        "L1-WEIGHTED-NORM"
+      ]
+    },
+    "L1-WEIGHTED-MAP-INJECTIVE": {
+      "statement": [
+        "L1-WEIGHTED-BASIS-DATA"
+      ],
+      "proof": []
+    }
+  },
+  "public_declaration_dependencies": {
+    "sum_mem_convexHull_range_union_neg_of_sum_abs_le_one": [
+      "Convex.centerMass_mem",
+      "Convex.midpoint_mem",
+      "Convex.smul_mem_of_zero_mem"
+    ]
+  },
+  "private_helpers": [],
+  "private_helper_audit_policy": "No privateproofhelpers;source-onlycoordinate/single bridge fulltypesaudited,not publichelpercost.",
+  "definition_annotations": [
+    {
+      "unit_id": "L1-SPACE-DATA",
+      "source_ids": [
+        "OPTLIB-0683"
+      ],
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.L1.l₁",
+          "file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    },
+    {
+      "unit_id": "L1-WEIGHTED-BASIS-DATA",
+      "source_ids": [
+        "OPTLIB-0684",
+        "OPTLIB-0685"
+      ],
+      "meaning": "L1threeconcretedata l1/f/σ retainedsource-only,originalfinBasis choiceandbasisnormweights unchanged. ModernPiLp=WithLp wrapping uses toLp/ofLp inverse certificates,pointwisef andsingle bridge;689originalPiLp-valuedlambda translated bytoLp bijection,not weakenedtojustcoordinates.8props canonicalbasis/coordinate/L1norm/injectivity,687688689 sharebasisaction.693splits independentpurealgebra finite signed-combination (noNormed/Inner/finiteDim) fromweightedballrecovery usingoriginalnormcoordinates/sum_repr/convexHull_add. Nonemptyindices/oldhn≠0 mandatoryfor693;allotherdata/injectivity allowFin0.1newprimary0helpers/defs.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.L1.f",
+          "file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+          "role": "source_adapter_definition"
+        },
+        {
+          "declaration": "OptlibRecovery.L1.σ",
+          "file": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    }
+  ],
+  "representation_migration": {
+    "PiLp": "WithLp wrapperversionmigration:originalcoordinatef i j=if i=j thennormbi else0;σ originalbasis.constrL f;dataInversecerts WithLp.ofLp_toLp/toLp_ofLp.689sourcePiLp-valuedlambda becomesWithLp.toLp1lambda with samefullindexed equality."
+  },
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/kl-uniform-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/l1space-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/L1Space.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/L1SpaceRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/L1SpaceSmoke.lean",
+    "namespace": "OptlibRecovery.L1",
+    "new_smoke_examples": 3,
+    "data_names": [
+      "OptlibRecovery.L1.l₁",
+      "OptlibRecovery.L1.f",
+      "OptlibRecovery.L1.σ"
+    ],
+    "extra_audit_names": [
+      "OptlibRecovery.L1.f_apply",
+      "OptlibRecovery.L1.f_eq_single",
+      "OptlibRecovery.L1.sigma_coordinate"
+    ],
+    "expected": {
+      "recovered_source_candidates": 447,
+      "recovered_theorem_lemma_candidates": 377,
+      "recovered_definition_candidates": 50,
+      "axiom_audits": 1024,
+      "smoke_examples": 342,
+      "new_public_theorems_cumulative": 140
+    },
+    "regression_scope": "Newpurealgebrasignedcombination owner+rootalloldumbrella5Bookslegacyfreshserial;othercore/certs exacthashretained.12sourcecontracts3weighteddata/helper/inversewrapfulltypebodies.3consumers weightedbasisnorm,Fin0data/injectivity,signed2termcombinationinplainrealproduct(noInnerassumption).Source693split2responsibilities andfulloldweightedballrecovery;nonemptyhnkept."
+  }
+}

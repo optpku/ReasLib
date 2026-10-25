@@ -1,0 +1,272 @@
+{
+  "revision_id": "polish-028",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "new_source_acceptances": 0,
+  "source_records_refined": 225,
+  "source_conclusions_refined": 209,
+  "source_auxiliary_records_refined": 16,
+  "admm_private_conclusions_preserved": 168,
+  "bcd_sources_preserved": 53,
+  "complete_owner_exports_before": 16,
+  "complete_owner_exports_after": 57,
+  "new_public_theorems": 30,
+  "new_public_definitions": 5,
+  "new_compiler_generated_helpers": 6,
+  "compiler_helpers": [
+    "weakStarLimitingSubdifferential._proof_4",
+    "weakStarLimitingSubdifferential._proof_2",
+    "weakStarLimitingSubdifferential._proof_1",
+    "weakStarLimitingSubdifferential.eq_1",
+    "weakStarLimitingSubdifferential._proof_3",
+    "strongLimitingSubdifferential.eq_1"
+  ],
+  "new_public_declarations": [
+    {
+      "name": "frechetNormalCone_eq_empty_of_not_mem",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "sub_mem_frechetSubdifferential_of_mem_prox",
+      "owner": "ReasLib.Optimization.Proximal.NonconvexEReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.projected_gradient_descent",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.ExtendedReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "mem_frechetNormalCone_iff",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "frechetNormalCone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "definition"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential_eq_empty_of_eq_bot",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential_eq_empty_of_eq_top",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential._proof_4",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential._proof_2",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "strongLimitingNormalCone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "definition"
+    },
+    {
+      "name": "frechetSubdifferential_subset_strongLimitingSubdifferential",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential._proof_1",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "frechetNormalCone_subset_strongLimitingNormalCone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.proximal_gradient_orbit_energy_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.ExtendedReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "BCD.IsOrbit.descent_with_block_steps",
+      "owner": "ReasLib.Optimization.Algorithms.BCD.Convergence",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingNormalCone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "definition"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential.eq_1",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential._proof_3",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "strongLimitingSubdifferential_subset_weakStarLimitingSubdifferential",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "mem_frechetNormalCone_iff_mem_normal_cone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingNormalCone_eq_weakStarLimitingNormalCone_of_finiteDimensional",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingNormalCone_eq_empty_of_not_mem",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential_coe",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "proximal_descent_of_quadratic_upper_model_ereal",
+      "owner": "ReasLib.Optimization.Proximal.NonconvexEReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "weakStarLimitingSubdifferential",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "definition"
+    },
+    {
+      "name": "mem_frechetNormalCone_of_mem_normal_cone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "sub_mem_frechetNormalCone_of_mem_projection",
+      "owner": "ReasLib.Optimization.Proximal.NonconvexEReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "finite_value_of_mem_prox",
+      "owner": "ReasLib.Optimization.Proximal.NonconvexEReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferential_eq_weakStarLimitingSubdifferential_of_finiteDimensional",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "BCD.IsOrbit.sufficient_descent_of_block_steps",
+      "owner": "ReasLib.Optimization.Algorithms.BCD.Convergence",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferential",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "definition"
+    },
+    {
+      "name": "strongLimitingNormalCone_subset_weakStarLimitingNormalCone",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingNormalCone_eq_empty_of_not_mem",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferential_eq_empty_of_eq_top",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "BCD.IsOrbit.summable_step_squares_of_block_steps",
+      "owner": "ReasLib.Optimization.Algorithms.BCD.Convergence",
+      "kind": "theorem"
+    },
+    {
+      "name": "zero_mem_frechetNormalCone_iff",
+      "owner": "ReasLib.Analysis.Calculus.NormalCone",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.proximal_gradient_descent_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.ExtendedReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferential_coe",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferential.eq_1",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "compiler_helper"
+    },
+    {
+      "name": "strongLimitingSubdifferential_eq_empty_of_eq_bot",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.EReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "mem_prox_iff_quadratic_support",
+      "owner": "ReasLib.Optimization.Proximal.NonconvexEReal",
+      "kind": "theorem"
+    }
+  ],
+  "existing_public_types_exact": 10,
+  "existing_public_types_recovered": 6,
+  "original_public_mathematical_theorems_in_scope": 12,
+  "current_public_mathematical_theorems_in_scope": 42,
+  "public_modules_before": 370,
+  "public_modules_after": 374,
+  "new_compatibility_aliases": 0,
+  "new_global_instances": 0,
+  "core_modules_compiled": 9,
+  "consumers_compiled": 59,
+  "variable_step_terminal_convergence_claimed": false,
+  "readme_unchanged": true,
+  "mathematical_effects": [
+    "BCD uses compact orbit closure, cluster-local lower semicontinuity and KL, and an orbit-only objective lower bound.",
+    "Separate variable block steps give exact descent and square summability; fixed-step descent and square summability specialize this shared core.",
+    "EReal norm/weak-star-sequential limiting subdifferentials retain finite-base and value-attentive convergence; real embeddings and finite-dimensional topology bridges are proved.",
+    "Arbitrary-set local/limiting normals use the extended indicator; continuous global normals agree locally for convex sets; projection residuals consume this API.",
+    "Nonconvex EReal proximal support, local optimality and finite-value propagation feed actual forward-backward and projected-gradient energy consumers.",
+    "ADMM energy and square summability require Hilbert spaces; finite-dimensional topology and full convergence remain in their separate terminal layer."
+  ],
+  "consolidation": "This refinement adds 30 mathematical theorems and 5 definitions, while reusing shared cores and weakening six existing types. It is not reported as 695 source theorems becoming fewer new names: all original source contracts and historical merge-effect graphs remain unchanged.",
+  "proof_evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/polish-028/compile-results.json",
+      "sha256": "f064b993c33557ca19d9df8182cae61cd009799d94cff9808365c8def48865f6"
+    },
+    "exports": {
+      "path": "experiment/optlib-merge/runtime/polish-028/after-exports.json",
+      "sha256": "b881478aa8ce16c76b02b25005579360d1281eb916c4e7d690e476af6a483fee"
+    },
+    "old_types": {
+      "path": "experiment/optlib-merge/runtime/polish-028/old-type-recoveries.json",
+      "sha256": "da8b758cb5b9f444d879e1f161f7e8c08c0dabefa956f051afc373d1b3c49f4f"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/polish-028/historical-validation.json",
+      "sha256": "b42eb1db2b44f24c31abf93e0b7de358f1d154de97c9126def0d768d830c5897"
+    }
+  }
+}

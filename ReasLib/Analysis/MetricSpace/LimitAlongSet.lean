@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import Mathlib.Topology.MetricSpace.Basic
@@ -17,7 +23,7 @@ uniqueness characterizations of such limits.
 namespace LimitAlongSet
 
 /-- A function `f` on a subset `E` of a metric space has limiting value `L` at `x0` if
-`x0` is an adherent point of `E` and every `ε > 0` admits `δ > 0` such that
+`x0` is an adherent point of `E` and for every `ε > 0` there is `δ > 0` such that
 `dist x x0 < δ` implies `dist (f x) L < ε` for all `x ∈ E`. -/
 def IsLimitAlong
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]
@@ -26,7 +32,7 @@ def IsLimitAlong
     ∀ ε > 0, ∃ δ > 0, ∀ x : E, dist x.1 x0 < δ → dist (f x) L < ε
 
 /-- A function `f` on a subset `E` of a metric space has punctured limiting value `L` at
-`x0` if every `ε > 0` admits `δ > 0` such that every `x ∈ E` with `0 < dist x x0` and
+`x0` if for every `ε > 0` there is `δ > 0` such that every `x ∈ E` with `0 < dist x x0` and
 `dist x x0 < δ` satisfies `dist (f x) L < ε`. -/
 def IsLimitAlongPunctured
     {X Y : Type*} [MetricSpace X] [MetricSpace Y]

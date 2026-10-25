@@ -1,0 +1,966 @@
+{
+  "revision_id": "comment-cleanup-047",
+  "scope": "Human-requested comments only; no new mathematics or acceptance of pending046",
+  "branch": "optlib-merge",
+  "base_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "user_instruction": "注释也优化一下？不要有这种admit？",
+  "formal_modules": 377,
+  "before_formal_hashes": {
+    "ReasLib.lean": "ecb2b817d95c44f30b57c34490ef7ac4a803feba9c07c84a99e2c3516da18615",
+    "ReasLib/Algebra/BigOperators/FiniteSum.lean": "c7f1d7b869cdfa69b7f1baa5639a7426ee6a75b8e8001743f854a7bebb9081af",
+    "ReasLib/Algebra/BigOperators/SummationByParts.lean": "a2226140c94be2b6c50243ea3c0083fcd44b2640c7932cf79c92ae79184781fb",
+    "ReasLib/Algebra/Binomial.lean": "63b4514f3d87868d5bc0630181e2d6b894c763d8b56fe1f78340a75dc922564f",
+    "ReasLib/Algebra/Complex/Order.lean": "5d6e1a1b5d3f24e8f0c4919dadc00a2be087b8d33cf4c482209d7d0653caef29",
+    "ReasLib/Algebra/Factorial.lean": "841dc6ca6c435922aaf533a0010179e473ff9226982af998076c53f98ad4a0c2",
+    "ReasLib/Algebra/Field/Axioms.lean": "03df277bc2e9bf7a304317115cfbba55072ceeae88e2993a15bd8bd9d1e0eb6c",
+    "ReasLib/Algebra/Group/EvenFunction.lean": "efe69941e9f4ae92fbce165724e78da26d50ad5eaa47d1634e257ab26d55b1c1",
+    "ReasLib/Algebra/Order/OrderedField.lean": "5aac254c44349877748531deb12d42f1b6c86fac2dc2e15d137ea5e662624d70",
+    "ReasLib/Algebra/Order/WeightedPotential.lean": "77bf805fee17c3efe24874d39f7a6cdb6c6f91372a6d56d5ab34549f3d599126",
+    "ReasLib/Algebra/Ring/Identities.lean": "b64e931034aff335d96d8a75fbb862db2170d1b66d89b4541a0f12f10b5a39e4",
+    "ReasLib/Analysis/Analytic/AbelLimit.lean": "997c0c6c7fddad98aabda6df2fe5445860caa805ef9adaecf0e25b0e7a760137",
+    "ReasLib/Analysis/Analytic/RealPowerSeries.lean": "3baefd23f9630c24bc9510b134d13039ed722aed09877828e49b3e5c03669cd1",
+    "ReasLib/Analysis/Calculus/ChainRule.lean": "ae8a721615e53efa3205659b276fc45125ab56047b2a4f793414296b747954c9",
+    "ReasLib/Analysis/Calculus/Clairaut.lean": "a56e40b0b995600bea17e5974ccc10b1b9abba31f5dd7de3e2534357ca1abb90",
+    "ReasLib/Analysis/Calculus/Contraction.lean": "89b3e8572fc5fb2649561d1b5582867939e277a5ceec8d025379b1f6e5b32389",
+    "ReasLib/Analysis/Calculus/CriticalPoint.lean": "c4cff7c5f975b3ff0761bdd35ab8b9d6a7a1650aa69977e0e4488fbf543effa7",
+    "ReasLib/Analysis/Calculus/Curve.lean": "4203fc1eb524cb602394eed4ac32e5411057e4630eff18f8809b2cf992c80bed",
+    "ReasLib/Analysis/Calculus/DirectionalDerivative.lean": "111350eae7e74ffa52c154278d439e75ef14dd43d84ebecdcf63880adf53de9d",
+    "ReasLib/Analysis/Calculus/ERealDifferentiability.lean": "1d4f3702539052a095281f039998c5d2c1adacf46ccd90b70f7607f941e21672",
+    "ReasLib/Analysis/Calculus/FDeriv/Estimates.lean": "f354305608d436f21143daa7ad9d0a8a8e7810a2ec6ef049d672e9e40ed2f6f7",
+    "ReasLib/Analysis/Calculus/FDerivWithin.lean": "db8a2139558ea3fddff4f09eb9868ef58e93f72e76fb7070145f6e1f62087e22",
+    "ReasLib/Analysis/Calculus/Gradient/Add.lean": "18e035c2edf1422adfddc40cbdf165b016efef27c4a00a0106e0fa1bc15da0c6",
+    "ReasLib/Analysis/Calculus/Gradient/Comp.lean": "a24b85fd05e81ec63c682835ad98c8b5d78325aa5369c8a6d1543d6a9badb4a9",
+    "ReasLib/Analysis/Calculus/Gradient/ContDiff.lean": "a506d84a09fd5f9cc932e7ee300c41aadfbf73e02f76e3023c1bdb3d73053105",
+    "ReasLib/Analysis/Calculus/Gradient/Estimates.lean": "e3d891f5034c346d1cae85e05e4df94f2ef510da0dd249b632fac3b383ec4b27",
+    "ReasLib/Analysis/Calculus/Gradient/MeanValue.lean": "47a5d522b700790f5ba6fe61f3ff0eda990caa84e14119c634e4a02ebdc5f398",
+    "ReasLib/Analysis/Calculus/Gradient/Mul.lean": "7d8a62a9e8741e8c7ad9efd6801cb98fe2478690cd1f8ae26dcbb7af9f13a8b1",
+    "ReasLib/Analysis/Calculus/Gradient/ProdL2.lean": "6c86a56d46fed748edb3c44a34da4dcf8f15a42c2c4b2a00ba4e41975cddd396",
+    "ReasLib/Analysis/Calculus/Gradient/Quadratic.lean": "e9ddc2a17afb41f258e1e470f37b8b640dd611bd077ed9ff4e99053531e16fea",
+    "ReasLib/Analysis/Calculus/Gradient/SMul.lean": "6dccc1134a98aa6415107aa85bee32645139247d4ff2dbce5e923c08329529fd",
+    "ReasLib/Analysis/Calculus/Gradient.lean": "b825eb065ffb9f7e3e30fcd1152a98772f5e8e9a9fc279809cf8c305989444e6",
+    "ReasLib/Analysis/Calculus/Implicit.lean": "1fee4f7d8686e64b13284aa0a217b76bec349bb9ec95207443eb2241cc6617df",
+    "ReasLib/Analysis/Calculus/IntervalExtension.lean": "05444aeb6949fe6577064c6c82efbc79c5fddbedc4f1d5ed5da0a3298fe67426",
+    "ReasLib/Analysis/Calculus/InverseFunction.lean": "7b3e560254a226804155c8c5d9d5fa49ee7b57fff734f644a580257cec2385bc",
+    "ReasLib/Analysis/Calculus/IsolatedZeros.lean": "fab0b01bbdf1d959823df7bd82e863fbcc720cfc3150458de07f91b3fd2f7c80",
+    "ReasLib/Analysis/Calculus/IteratedDeriv.lean": "10b81c8f8d8c37dbf8ab31782a048553acaefbfb42825645549f683a8e7f8ac5",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean": "3f8d5e603431366293bb71e8c59722de62eea4e4a73d5465a2890db5cb4ee4a2",
+    "ReasLib/Analysis/Calculus/LSmooth/StrongConvex.lean": "f11ab130137abeb9bed083572a10720be6100da2d50b4b0206d450e4a48986d2",
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean": "914a0e4056fd942d0c508fdcbc061b99f53e44c5fee6a626ff55bed0b38587d9",
+    "ReasLib/Analysis/Calculus/LSmooth.lean": "e48e27b4fc6aa03b074fd4cae9bae0185c5d8e65387e3568778a48076c17d394",
+    "ReasLib/Analysis/Calculus/LeastSquares.lean": "2d3904c63c1670d6f232546a489fa116d50fcff4b82fa0a23c8c50a93b695821",
+    "ReasLib/Analysis/Calculus/LineMap.lean": "d91b71582354e84c838e6cd541f553722c118cf95c60b5cb150a0673ce122754",
+    "ReasLib/Analysis/Calculus/NormalCone.lean": "2d9fdb204e1b703b4c3d4e2a7caee084698c09f4e47a3a918981ded27448ee8e",
+    "ReasLib/Analysis/Calculus/PartialDeriv.lean": "294a7858cdd98a6443a3f5b6e2f4b1456c36a453350d876d3979f304317e743c",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Basic.lean": "5ca009dd1ceb2cf98709aab3c87dc6e1f2d2c42194c8517ef30ae2bb46b6cf43",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Convex.lean": "462c919f0664bcc1bc615d58f4d76533f9418acfa1faa1372fb25fd1d4780256",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Defs.lean": "d39c8c1bfeffd41c3b93347e2939baf15db8cfbfd64c9a81ee676eb2dcd412e3",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/EReal.lean": "34b0ce1c8618a0594692ab35ed0ef1e494f6769b1b11706dc898741935e6729d",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/InnerProduct.lean": "ffefbd783e850a6a745d27700b4f1c63325941d2e05543afc9eff03c556fd3e7",
+    "ReasLib/Analysis/Calculus/Subdifferential/Frechet/Smooth.lean": "69c3963706ae6606febbfba5a3bc53b817e67affc6e2e4bcaaa4a40c992dea47",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Basic.lean": "9aeaaf88b04e23cc2a1172dab7f45db60647d5660bd1553275446b4e942fd0b0",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Convex.lean": "ee345d317e2db1e6cbb3165b1c5d57281b2d8ea1c3d59a1ff63af74aaffe5e6f",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/EReal.lean": "e4892d54ef4545b2b6c94384f80f351a9d32f50110a40a3ffd8f89cd2d8e4fe8",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/FiniteDimensional.lean": "9a3e5382008226844357ebbc735d33cdd7b64c51b7a91e747744ef5f58579972",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Basic.lean": "178f749227dacb669ad819d0276f689814f8513970bb9ab09f0c1ffa8fdea704",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/ClosedGraph.lean": "731bd86a5e481fb78fd677abc03906c8e39cf61c5b55ff14b973c39b8b857742",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/InnerProduct/Smooth.lean": "d336067893cce1d456ccc1fdc0a68f793bbd4c8537147f899bc1cb2d9def00c7",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Representation.lean": "653879f33a14af9f2a9e61359838c75c56b468cfc501e156c545405bcda9ac36",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/Smooth.lean": "691f656402786677157a5e0044ec6eefce043029dda371e6decc62213198dfed",
+    "ReasLib/Analysis/Calculus/Subdifferential/Limiting/WeakStar.lean": "00b73f899a3cb252f27464709fd4d5c1ce324acbc6da29000d1ed24f98037434",
+    "ReasLib/Analysis/Calculus/Subdifferential.lean": "140fdea4b5bfc6f975781657868f674d86708c2871c3f713913c06f397516569",
+    "ReasLib/Analysis/Calculus/SubtypeDerivative.lean": "a7b19028004f803bb7d84908f5c04403910da577d56aa30f603f53b34f237e84",
+    "ReasLib/Analysis/Calculus/Taylor.lean": "658685e27d7ea89524860db8439055e675272b5510d4f04f13c6ec65b04e9c59",
+    "ReasLib/Analysis/Calculus/UniformLimitExamples.lean": "e3a60a51cbe017e4a4bb3820650f4cbc24fbc3c181a320a3a8a120b03c625371",
+    "ReasLib/Analysis/Calculus/UniformLimitsDeriv.lean": "51422b51b826e9efadfe0cf3099ee76502887739115152fec10f7cf11655211f",
+    "ReasLib/Analysis/Complex/Partial.lean": "2a7f5de9a492c7be195eed0732c2b46f63fe1f057154084ba40fca42ef98210b",
+    "ReasLib/Analysis/Complex/Polar.lean": "d8ce475db1b50e062a1906261e1ad42f58cd1bd9bcd90fa8d6d36e41251a1e25",
+    "ReasLib/Analysis/Complex/Triangle.lean": "49f1da85c447c22a01e099de863354f385bbb0a2ebf4d61cf6f31cfb93152d97",
+    "ReasLib/Analysis/Complex/Trigonometric.lean": "21e79f9ebc82adc693eb4dc7f0aec450a035bb942cd34e1152d686242f8e979d",
+    "ReasLib/Analysis/Convex/Cone.lean": "de95b6e1a4ae9843076a3235e704cc480a762e219a365f22c8080ca4f14e6dbc",
+    "ReasLib/Analysis/Convex/Conjugate/Affine.lean": "5945510d2aa71706bb7f0addde6cb69afca557f2dff4b07f6d4feb79d3942950",
+    "ReasLib/Analysis/Convex/Conjugate/Exp.lean": "80e80935a95ade29973de48753225c8121b098a4a62bde84ccbe72efee46cef5",
+    "ReasLib/Analysis/Convex/Conjugate/Indicator.lean": "df3b60cd5a654434e79350b41bb10e86aede2a3697a09ed44b63609f9c952203",
+    "ReasLib/Analysis/Convex/Conjugate/NegativeEntropy.lean": "32c1d59570e46f652bf7dd39e87d7e21c04cd2a11ea0c0a048584ba38f284866",
+    "ReasLib/Analysis/Convex/Conjugate/Norm.lean": "e1ec663fce218c5c55c887bd209645ffe7ef4505eeffa2aaaca99fcd1188d4be",
+    "ReasLib/Analysis/Convex/Conjugate/Quadratic.lean": "ca419e4d43e3b5a21ac6881e0e09f3178eaed58b6ab4bd4570a2e1b23ac35a1f",
+    "ReasLib/Analysis/Convex/Conjugate/StrongDual.lean": "3b5a4f5683ec519049c7af2ac9c8d7affb0763d7aa92855d26c5ed0d60248a82",
+    "ReasLib/Analysis/Convex/Conjugate.lean": "cfc7a7faf16e80adc69d8e0a2f9bd48f210cf3691f420480791c751af029cbc1",
+    "ReasLib/Analysis/Convex/ConstrainedFunction.lean": "3b8098f752198b9e499ed90f057ff29d7aabd2692f55b1f68bee3c957f3c141c",
+    "ReasLib/Analysis/Convex/Continuous.lean": "ecfc86f46aa90645523a3ba897475bdeb4604b00c1a761cb252cc9359ff8890d",
+    "ReasLib/Analysis/Convex/DirectionalDerivative.lean": "d421a406cbec4486eb6b3383953a7a8442d0e81b00b255851b69cdad6b04e36c",
+    "ReasLib/Analysis/Convex/DistancePotential.lean": "58e0ac95dba83209bf87ea75154bf6395cd174789c2c576199b32ea6cb8038b2",
+    "ReasLib/Analysis/Convex/EffectiveDomain.lean": "86ee39b92a69d2fb9d15d182dbd196054d8443fe481f33d3ea0e908ac1485021",
+    "ReasLib/Analysis/Convex/EffectiveDomainInterior.lean": "4cf47b4f643126fd73ab98bad2bcb496c5f23e552250a0ace186c630ee707e47",
+    "ReasLib/Analysis/Convex/ExtendedIndicator.lean": "8cff5757f0582a7dc9b6452416312527204381ca67ed2fa13d4982d96d919e54",
+    "ReasLib/Analysis/Convex/Farkas.lean": "286a3b49cf2f2dcae887bbc4078c7192f416a8f0ab537d127cfe3424ee1a8a8e",
+    "ReasLib/Analysis/Convex/FarkasMixed.lean": "fd3511668308cf7c6664a0d3e4b7ba37a4aebf10843c586e26b8d568d0c9c0fc",
+    "ReasLib/Analysis/Convex/FiniteDomain.lean": "a61920f92de0a6166c50625f58c6234be55f33048f3e1191e7ef3142b63f316f",
+    "ReasLib/Analysis/Convex/FirstOrder.lean": "6aae83d217a01a9f0a29187ac561f56676a3219edf8cb14254cb7fae55e99f7e",
+    "ReasLib/Analysis/Convex/Function.lean": "81012bb2ed60bbd915dad8a509fd4b9bee4330de5bf0d72968e5cbe4c323fc5a",
+    "ReasLib/Analysis/Convex/InfimalConvolution.lean": "2b1a11ba2b6f9863ca4676060eafd6be7f2dd3f14582b8c0021af825306d01f0",
+    "ReasLib/Analysis/Convex/IntrinsicInterior.lean": "073919bf79053fdceee90037b6bb5e4dd9bc3de262ae44195676629480b233cf",
+    "ReasLib/Analysis/Convex/Lipschitz.lean": "c7f086ecbeef0945d5bcb2699f848c178227a51a23ef0a62db4812d645135d11",
+    "ReasLib/Analysis/Convex/MulLog.lean": "a07ff768db3ae6306530dd9b4aa0d237f422620269cbfc96720afc5739d26a5c",
+    "ReasLib/Analysis/Convex/NegativeLog.lean": "8d246f732c8f0b9f2ea1247df0a52ab360e605ae15798ef0c6229b39e154095c",
+    "ReasLib/Analysis/Convex/NegativeRpow.lean": "99bcb6602c3f04100c3ebe60247f19d92a9f09ded9212bed957862efd923820b",
+    "ReasLib/Analysis/Convex/NegativeSqrt.lean": "0fc6e31ed3b42a4ee3f8cc3e48144d7dac2093cb7e82a7e6c6bd8ff9154e2c77",
+    "ReasLib/Analysis/Convex/NormalCone.lean": "ca5caace6c018362791e49cd4f86e5e139091f4ed6fc6141873d15b40712d6c0",
+    "ReasLib/Analysis/Convex/Optimality.lean": "23cb638166229022de0afa8f67c3ad80653a7ab2ee79c40c8f851c7228f22d0c",
+    "ReasLib/Analysis/Convex/OrthantImage.lean": "b2fb435b0e5243c2cc44d9a509376142fb1c3a1eed421fb469d8aef9b155fced",
+    "ReasLib/Analysis/Convex/PartialInfimum.lean": "7bc1ee1e4241b259f74954d1429b2c3d4a380783b9892966a3b6874f870f4c61",
+    "ReasLib/Analysis/Convex/ProperFunction.lean": "8e5172ed120d3750ca3b5ced0be23ffd339729af6ceb6412601f0c977c5be928",
+    "ReasLib/Analysis/Convex/QuadraticConjugate.lean": "eabc9d5f748afef6fd25896e1a501c6f05228b5e7f5c788588fbf293702d20f0",
+    "ReasLib/Analysis/Convex/QuadraticOverLinear.lean": "d3932f45b329225e664a4e0a8be3e45adb4b07f66aa71951cec0a44afc5072a3",
+    "ReasLib/Analysis/Convex/QuadraticOverLinearSimplex.lean": "d7fbd2f707a6a7026a36f47f16eeee6ec12e5db4d9ad225aaa4ff75f8e27cd6b",
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean": "e4094050f078cd736c94ef0cdc6b6b60536e20b6c1f8a5d0abb6558cd9f07cb7",
+    "ReasLib/Analysis/Convex/Segment.lean": "108d803302f9b1519e6b6b3b6d296d74cfc53ceeb0600fd596e31b77c78c2d58",
+    "ReasLib/Analysis/Convex/SeparableSum.lean": "d28bd93e9eea1fe6d022528d7439fa81794f9b8eccee61da3bc1e5b3868ce268",
+    "ReasLib/Analysis/Convex/Separation.lean": "ed5f30b5b243c888424b61ada6a975a773e87f36f89266f20a48ca6a16acab10",
+    "ReasLib/Analysis/Convex/Set.lean": "7c04c29bbb16ed85ff23fb798bdabf8f6235d64d859de4619fc5eff83b97f9a6",
+    "ReasLib/Analysis/Convex/SignedCombination.lean": "c9ca91d6cb7b9178c44ee62f38451f70c016046cd4c3db60e17b032a401945b5",
+    "ReasLib/Analysis/Convex/Softmax.lean": "6d8cf2c81619294990f07e766884b3e7fd624c2614412418ef12cc6c50ef0a39",
+    "ReasLib/Analysis/Convex/StdSimplex.lean": "f724d425be249591b4bba93a6606d5d020742669206e9cd8e973af02b9cca575",
+    "ReasLib/Analysis/Convex/StdSimplexL1.lean": "df2b93e40c033456f9085a5ccf788590d369f64916929774243368c80e058f5d",
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean": "0a75291f93ba358efde98ea5b61d2975ddc309f983dbf4da4ca2e8e5bcff47a6",
+    "ReasLib/Analysis/Convex/StrongConvex.lean": "f17dbd0b024e5f22a088313f4394a1db7e636c2718fc127f92ef7c738b20f3a6",
+    "ReasLib/Analysis/Convex/Subdifferential/Affine.lean": "c6592ad22472c309c41cf6e5622736650c0ffb6134941b00a18b68fb7094f2d6",
+    "ReasLib/Analysis/Convex/Subdifferential/All.lean": "e6b9a4fed784265e0b6eabc854f584a88dbc3421c8c1f57798246c743df0570a",
+    "ReasLib/Analysis/Convex/Subdifferential/Basic.lean": "e721017d8e6e6213d909e5a543ae69a639caaf421c8fb99b004a71b5fad149db",
+    "ReasLib/Analysis/Convex/Subdifferential/Bounded.lean": "f0f115f860e569fdcb5f904c58127dba1e972f45bb95e44c3e2ae6651be9f5e1",
+    "ReasLib/Analysis/Convex/Subdifferential/ContinuousDual.lean": "c61bee476d44d1e6d3581256b03f817353816b5e438c210941d03dae8ea024b4",
+    "ReasLib/Analysis/Convex/Subdifferential/ContinuousSum.lean": "6e19787928da8e2f9579531062796e69b0545cd34df4dfb16cb9150c8cf84fce",
+    "ReasLib/Analysis/Convex/Subdifferential/DirectionalDerivative.lean": "01de3e6189aedf8d102845e57b9e271556a720f4ffbffb679b7aeb408fa2b4c6",
+    "ReasLib/Analysis/Convex/Subdifferential/Existence.lean": "f2ae61b15ff98ed8643db0ca24a107a4e8dbbbba30deeeda5bb13ece0f3fba3c",
+    "ReasLib/Analysis/Convex/Subdifferential/Gradient.lean": "5b742d12344d16775bb9b992074c0f60493b98a47c18d284d3e302fe1b296945",
+    "ReasLib/Analysis/Convex/Subdifferential/InnerProduct/Abs.lean": "26215421e4c8e3d318a5ff1a23d6676ba19ad4315cebcb8164390170f70e34d0",
+    "ReasLib/Analysis/Convex/Subdifferential/InnerProduct.lean": "7aa64877c5c1b21f9a834fec2204120f44711116ecb4c1c3bd088c2f16285390",
+    "ReasLib/Analysis/Convex/Subdifferential/Lipschitz.lean": "e0ade205d60b6f225828cc135da7da76ae07fef904d1dadf14d7bee9b2f4f80a",
+    "ReasLib/Analysis/Convex/Subdifferential/Predicate.lean": "4a6243d711614c4c9852916ff8d5268b1f540e905658d4a7008bfbce2f2fad22",
+    "ReasLib/Analysis/Convex/Subdifferential/Spectral.lean": "011092fe3116076bd31dd04cdf5921004b60085268c3471509f4ee87e1af9652",
+    "ReasLib/Analysis/Convex/Subdifferential/Sum.lean": "f71f072e90448febbe2e9c0a39480004114b82fef7aeb33945772ddbf698a84f",
+    "ReasLib/Analysis/Convex/Subdifferential/SupportContinuous.lean": "d7b26920ba9497ae585d2f23e7ab2ef9935e9206e995871a907ce7487823caf0",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/Basic.lean": "1522ef9945ddac2354baca87ab108d99b43fd6661f31233282373df207fb0f5f",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/Calculus.lean": "910a8c8582033c53631807a47ec3c57feb19b285e90f44e4c5c59bd0fb80ca18",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/ClosedGraph.lean": "4f259646bf0a42368205e75cfeb0cbfd8d6dbe4aa565b40091d8ca94da1f4a27",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/Defs.lean": "79c368ebbef11d702cab57efd2ba6899dbfc871a856f6431de02e4c138827351",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/Existence.lean": "fd6a10a6278451de7b1aab29cabb3f105be74ce1cf3d1cfaa6ecc04d3d39df14",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProduct.lean": "474916e4e510171919a69cb186d198eb6d04ac8bfa654af7db3d6c2a33bcb2e9",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/InnerProductExistence.lean": "e4381e32c0e059242091d7fd07f7323c1b01c449cb129aab3255c25528963ad2",
+    "ReasLib/Analysis/Convex/Subdifferential/Within/Real.lean": "c34170423f0f1d0faa5da9544c1291ce24ff2280914c59b6c61720760117a535",
+    "ReasLib/Analysis/Convex/Sublinear.lean": "986801550e642793b96775eea78b7f7aa130e09d88f4392917356484e0d89c2f",
+    "ReasLib/Analysis/Convex/SupportFunction.lean": "307cac3ce41dfc7a12742f15840048c636810860b90f6b5c51ff421d487c346e",
+    "ReasLib/Analysis/Convex/UnitBallBarrier.lean": "9bd87c1e590380e0e2e6a58895a40323cf5fcc300cb59530c031708e86089380",
+    "ReasLib/Analysis/Convex/WeightedL1Box.lean": "17a5e04dd27f4934c22fb97abac3ee300c904037e13ed51960da4f7871cad367",
+    "ReasLib/Analysis/Convolution.lean": "fe9b82d8ab3b7c8af5199bc14ce80adc76c410b62d78e6d31d2432cb645f9414",
+    "ReasLib/Analysis/Fourier/AddCircle.lean": "994d00b94b8ccc248bd29d949eb16663e231c13daa5fa88ee7fae0ce95712c65",
+    "ReasLib/Analysis/Fourier/PeriodicL2.lean": "d545555e3a225428da06c49dc5cb81cd1f575359a5e5ab288ab11625a1c09367",
+    "ReasLib/Analysis/FunctionSymmetry/AbsoluteSymmetry.lean": "0e3289576c988e6d756021c44b5bd9a2b257d53579752e1ce0fcc8f345be8ca7",
+    "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean": "c5edf560e960fbae176d8cf41b0f5787fa725a9a974eeef85abc20794e131339",
+    "ReasLib/Analysis/FunctionSymmetry/PermutationSymmetry.lean": "9c29a5b1aa184478c8c02140cb88b96ebcb79564360bc72e3c8ca4d46663d732",
+    "ReasLib/Analysis/FunctionSymmetry/SymmetricFunction.lean": "56d456965fc0384566022f792a03f3f07f66dcf23b9775aa82e70a2f939298cc",
+    "ReasLib/Analysis/InnerProductSpace/AffineAdjoint.lean": "5ca5e4d23ebdc342a4bf763085a6315963f79099052506effe3da9d0b16fddf6",
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean": "a38083fd7b79c3cabfd4c15643347c59161b5a24e86022f842387e42db8b4d68",
+    "ReasLib/Analysis/InnerProductSpace/EuclideanPlane.lean": "b14555c0140b80ba78085f079773d3d508d77f3889b27c6a699243efa5094d90",
+    "ReasLib/Analysis/InnerProductSpace/EuclideanSpace.lean": "bae6dff0726780abf8a4750b763057e01946c838af0d4a7c5d5fc4ac5be07663",
+    "ReasLib/Analysis/InnerProductSpace/Halfspace.lean": "d28326e76286ec6c407cecebed51893c1bbb357fa2f72d526914fb8895335e44",
+    "ReasLib/Analysis/InnerProductSpace/Hyperplane.lean": "81ab5c10963ba874693c17fad684e1c304f84dd86685da0f3974db44a635b2fe",
+    "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean": "54f1cc5ecb49bb7d0d5b1c75cb1b40b7988e7ace4a4707e8099ef02de6b09d7e",
+    "ReasLib/Analysis/InnerProductSpace/OrthogonalGroup.lean": "ca301a9821acccda7418107c3f60308fb863cd131e872181e9745ed79690b234",
+    "ReasLib/Analysis/InnerProductSpace/Orthonormal.lean": "47a98dd8808f8bb19d242428100869ca2d31ea1949cc405f50966bb224330566",
+    "ReasLib/Analysis/InnerProductSpace/Positive.lean": "4f916cfb69a360ce762c2cab5088f8a2a1b137641315f5791b500b76256d3d52",
+    "ReasLib/Analysis/InnerProductSpace/QuadraticUpperModel.lean": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90",
+    "ReasLib/Analysis/InnerProductSpace/SingularValues.lean": "854d488641b70abe3f30d2f38f29800c1a3d62ab91c94a4faf0f1ba842939d27",
+    "ReasLib/Analysis/InnerProductSpace/SquaredDistance.lean": "a034fd2e05608a78c2983636ad6a58092b2f9681b28867fafd2dd19796d89d38",
+    "ReasLib/Analysis/InnerProductSpace/Symmetric.lean": "b1c933429b7e915d0ed6302e1da18c1bf0f91f7cacdb4907841321b93c7dd448",
+    "ReasLib/Analysis/InnerProductSpace/UnitBall.lean": "70b0e37df42f0b9621c8acef0e6f769708722ce0a65b9083d5f8e4a71ebf2ffb",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Basic.lean": "16480e84dc0b19963521c31d40a095401e0dc77caaf8ba3dd0f2fb6d3a91baa4",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean": "7f628d9104c9fae01784b71bcb89ce676f3c422fda5bf9bc8228fb1740a1b16a",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Desingularizer.lean": "5772a39ab4565e35084ac1b32a8bb2e4f76f6169feef1d75e54d578d203e6978",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean": "d394a3f26c3ed6760c936c235974504393304e45abb2fa6def042cd2eadf90b0",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Quadratic.lean": "687e51ea1c2a56ee171b349a265136723d57b30fcc73c1e45872117e91329543",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean": "a4755cffb24d28f73340233a5f95bf507a93134c106291c4b6ae0111c139fefc",
+    "ReasLib/Analysis/Matrix/Fan.lean": "0c5014e11f8416615ee42d956ff278a6a38553a2515492d449039b06261bb505",
+    "ReasLib/Analysis/Matrix/Frobenius.lean": "9a964adb862e42c20edbabd8d58601208f41899d1bbe21d7380694cc86d723e9",
+    "ReasLib/Analysis/Matrix/KyFan.lean": "acb7a58e3573ecb33b65d9a337abc447054baeda245b53cd05974a1f2c1ad9d4",
+    "ReasLib/Analysis/Matrix/OperatorNorm.lean": "2f6fd35ca91475c740fdc73d1e621e4128eeb1da1a064a1ba0e2ae19f6aa9720",
+    "ReasLib/Analysis/Matrix/PosDef.lean": "3375a5d21c645621af775242f1f451757046613d4e5f73c8939cd378d42e93fe",
+    "ReasLib/Analysis/Matrix/QuadraticAffine.lean": "ed989e3a31d59a940cc4891a7bb0214a800cc1fb9abb0c9d0ee08706b98988ca",
+    "ReasLib/Analysis/Matrix/Schatten.lean": "a9c87b63396fce7b89da12a75029f0b2b253a74a59f3e8db07231bdde8f27024",
+    "ReasLib/Analysis/Matrix/SingularValues.lean": "fad82850cc4cc61a8ea94a316fb9696dd69295eb46c89f985d452e3afc9197ca",
+    "ReasLib/Analysis/Matrix/Spectrum.lean": "d0ae0033d394ef71507d97f155027a5faa512d5555c60735894aa3a5f62ad771",
+    "ReasLib/Analysis/Matrix/Symmetric.lean": "a6c63c04ed44df4f0f6c66c022c6d6dac13c066b32e1bdbf13933afd975e0588",
+    "ReasLib/Analysis/Matrix/TraceRepresentation.lean": "cdde304b91ccb411d40635521519dbf09ea87b03de494f038e5d509d8e15d2f5",
+    "ReasLib/Analysis/Matrix.lean": "ed74e12b06517ad7049acab5ae21c551c2ea53f0ee91ae0fe2ac90b6c9f698a4",
+    "ReasLib/Analysis/MetricSpace/Axioms.lean": "8d8b067c3064153a7751ff29506c60571ae3ea5c23c59ce1050cc1b2a1862a8f",
+    "ReasLib/Analysis/MetricSpace/Bounded.lean": "54abcdf3cd0caccefb65e1fcf036ef11b00284490369b84a22dc2254c9456243",
+    "ReasLib/Analysis/MetricSpace/Compact.lean": "281469e26cf34e8782cfeaec3a9a7b098d3b757b26a5036eb1fb9a3b36499e0f",
+    "ReasLib/Analysis/MetricSpace/Completion.lean": "39e52bda0d5095782f05768894ca39b130de7918c8bd04710caf1e2de5736cfa",
+    "ReasLib/Analysis/MetricSpace/Contraction.lean": "a8ad0be71a4e5634b2cc3ce9443abb260bdeded57e4d383b8c733ff9ba4e6680",
+    "ReasLib/Analysis/MetricSpace/Discrete.lean": "a99f6f4055916da4fe9ac28e85dc3408543a67e244a968b565e9aa18e167bfcc",
+    "ReasLib/Analysis/MetricSpace/DistanceToSets.lean": "a381ebf0a1df0c5a687e89d6a4f8d62606876693e46cb7709aa65ef1a4e18f88",
+    "ReasLib/Analysis/MetricSpace/Fejer.lean": "1aef35d80c8960d2161d2d0a44c822a8a8006013bebee8cc9bc988e8744a4afd",
+    "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean": "8d3fa05a551fcd8030ac34e7720cb3fce8fea86eeccc8a8af5a83d9b0d2de4e0",
+    "ReasLib/Analysis/MetricSpace/Lipschitz.lean": "1375e251c8b0314a9da96145e7c45d0ca49c55b84354e71e6bbdaabdf2e1f42b",
+    "ReasLib/Analysis/MetricSpace/MaxDistance.lean": "ca926639067d75a2409ab8ef961354b84dd446c3e751f83a6b3d578e53271282",
+    "ReasLib/Analysis/MetricSpace/ProdSum.lean": "5dadb27748f5bd90b3944beb7655eab2eee5cc456ece51b4bfaa8fdd95a8d9a6",
+    "ReasLib/Analysis/MetricSpace/Sequence.lean": "3b802ab232ef1b9892c454f4a1ead2df8e3658d0a1ac20f3e9d2877edbf43b82",
+    "ReasLib/Analysis/Normed/Average.lean": "d6c3fd434ba3c6cf24bc75b33a06a7c2f6df95238be9739bc97214a103f7c710",
+    "ReasLib/Analysis/Normed/BoundedFunction.lean": "63149be97ef46354dcb544ffbdc82ea9f31c859b8fcf9bdca621d5ea58c8e845",
+    "ReasLib/Analysis/Normed/Coercive.lean": "082f5748a87c6028636e7575bd3c2587e979b152036c44c8a79707c57c7afbb5",
+    "ReasLib/Analysis/Normed/Convergence.lean": "100b0af877a8abf988530fadc43dfc9a8e39d016a242adcc5679fbcf0e5d55c4",
+    "ReasLib/Analysis/Normed/Convex.lean": "144760ae58f8f8e42a9eb954d94bf1f276c188c98c9412bcc69bc5cb9eef97fa",
+    "ReasLib/Analysis/Normed/Dual.lean": "c3a59d07167d65bb82e9bbbeed591d9ae9ce1d8c579347d046329731417e581b",
+    "ReasLib/Analysis/Normed/FunctionSeries.lean": "5e17a5ebbd05f8a3649f3dd214c14d99bf80bbfc73396ec3487b6a9ced78fb9d",
+    "ReasLib/Analysis/Normed/HalfSquaredDiameter.lean": "23877b7c1428c417d072dc8956e87745c7abec141e930f5558e0bb44c36990b3",
+    "ReasLib/Analysis/Normed/KyFan.lean": "ce91486198c1b126e52ea0f68a1e06708b83fe54f51703121b6479cf647ffadc",
+    "ReasLib/Analysis/Normed/LinearMap.lean": "80991679158215ac108b88cacb4e5c4a20bd5eba54d99beffe67e0bfff5f02be",
+    "ReasLib/Analysis/Normed/Lp/PiLp.lean": "ca4d6f5e51ac034577aeb0ef77bd9997bf31ec5d0b67b3a9a1123d3db473b353",
+    "ReasLib/Analysis/Normed/Lp/WeightedDual.lean": "f209a326d0c1be55b83e67cde153b96794c0cce02e0ac62a0b364eb8a216ec0e",
+    "ReasLib/Analysis/Normed/Projection.lean": "7480b8010147a1adf7ab54993d6dfaa7d7fce263b3637be00a0dd06f45b180fd",
+    "ReasLib/Analysis/Normed/ScalarLinearMap.lean": "252f9208515a4c0fe5351e604df439a45caffc51679286cb98472fbe720d2389",
+    "ReasLib/Analysis/Normed/StrongDual.lean": "b5899f14580c0cc234fcd1c6477c64d8ff09d9b3a4b9c2510ed0b1331d71a575",
+    "ReasLib/Analysis/Normed/Subsequence.lean": "060e38348466da907060f93598233beda8354e0541d2ea79dfa855da2d29e713",
+    "ReasLib/Analysis/Normed/SupNormOn.lean": "f9e4ae16b266661ca2059a5e50d050fe8af8e64f104d30923b708023ccfe1ca1",
+    "ReasLib/Analysis/OneVariable/Darboux.lean": "09121954c6fcccc6ec086b4d4c2615231d7184743ba1340b744e07818265a7cb",
+    "ReasLib/Analysis/Order/CoordinateBox.lean": "1f978ac07c62b056d69bd6bb97ba3642f5ca988b0fc2be790951dfa7055fed3d",
+    "ReasLib/Analysis/Order/LiminfLimsup.lean": "319b04ddbd0bcf52ca0df18dbff6e95c99f0fbf6a8e4d3fce18921c8738fa331",
+    "ReasLib/Analysis/Order/NonnegativeOrthant.lean": "9ec4bfac5bfe073b73109339befad02cf098c6d9f9049924d2486819792497e0",
+    "ReasLib/Analysis/Order/PositiveOrthant.lean": "0925b2ffba75765bf63533e2c3a3420ec07698095dba6f0d753cca62e2d64a3f",
+    "ReasLib/Analysis/Order/SignVector.lean": "7eb1d56e7aedc119b15a541418a03641582579c0709836cc3003ae1019c0b763",
+    "ReasLib/Analysis/Polynomial/Interval.lean": "d423306abd76163bb59dbac5b6fb3f7d6657bec01488ceac9f1a0e806c5d0fe5",
+    "ReasLib/Analysis/Real/ExtendedSupInf.lean": "76c72d9cb24c4f6c5823480499e65dc4df1f251cd14637e11088fd14e58a5a16",
+    "ReasLib/Analysis/Real/FiniteSum.lean": "e0fecdbf42e2408fe472f86313068b329384f0df0ac431bb73de22dcf628b7d2",
+    "ReasLib/Analysis/Real/Interval.lean": "f46246c6735ce0cd533a959a256a0935d538126d7852f77c9f6eef110dce7db3",
+    "ReasLib/Analysis/Real/Pi/Leibniz.lean": "0d64ab43332cfda4371acdc770468f7d4a8f04bd4fb6193e309595ddf57f9743",
+    "ReasLib/Analysis/Real/Sqrt.lean": "97c232bcbe977689e79b07c0350a91fe0ca83ff22eac60d38cfe65e65b253921",
+    "ReasLib/Analysis/Real/SqrtTwo.lean": "db1f34263ab01b42f7eb3cf1470eceb35f58b1c44b00b827fc86feb3fa5d4d04",
+    "ReasLib/Analysis/Real/Support.lean": "14878cf127cbc5443d9e107824194713892fe8f34610d23a302345b06643c9b6",
+    "ReasLib/Analysis/Real/UnitInterval.lean": "607321e2f6358b5554b5979d990feb7843c2dd230fea7cab722941aec15288cc",
+    "ReasLib/Analysis/Series/ConditionalConvergence.lean": "991df23ddf1947d0996cad1884814f83d7cf155de93cf4a77d2cb5f8fd35f4c2",
+    "ReasLib/Analysis/Series/SummationByParts.lean": "5d08a748075ed0a4e88e9f0a79d19453514a5e040b769a3571bd6c34230ddcf3",
+    "ReasLib/Analysis/SpecialFunctions/AlternatingHarmonic.lean": "0d0783be09973483113122255b0d51565a920d9186a915a272a95ba0e944d2fa",
+    "ReasLib/Analysis/SpecialFunctions/Exponential.lean": "ac6f358d7f53af875259a9c8007932f9138a395f38c4d7414be440a53aab9161",
+    "ReasLib/Analysis/SpecialFunctions/ExponentialEquation.lean": "8db85ca0c2fafb9dafd01d6845db5ccd1049c490631f0fce9161823ceff9be8c",
+    "ReasLib/Analysis/SpecialFunctions/FactorialSeries.lean": "3d32c817d4dfeaad5fdb7bbea98d654fa77f4b423f07a0283e5bfc224501aec5",
+    "ReasLib/Analysis/SpecialFunctions/Huber.lean": "5337ddf6eb5132b0cc8c8fbfc32c81d66a60a80c5a386951bc1eba22493a3968",
+    "ReasLib/Analysis/SpecialFunctions/LogSeries.lean": "0ed318b4f9b590c8adf382ad702072b02b74dafe56ea2f64696919e3322cd108",
+    "ReasLib/Analysis/SpecialFunctions/PolynomialExp.lean": "9a1fc5c4ebb5dda51df26fdb00a1fbe08f15a52149d4e22da7b2e9d9fdf7ae53",
+    "ReasLib/Analysis/SpecialFunctions/Pow.lean": "2bafa806f87f74410654ebc852cb043c89f0f6140baf82351b01969d0fd8c3e1",
+    "ReasLib/Analysis/SpecialFunctions/SmoothTransition.lean": "f5a63181125fb03880239ef9e5b8277aa233ef21959b3dd4adef41d454ed2c62",
+    "ReasLib/Analysis/SpecialFunctions/SquareWave.lean": "41281ff9a22a10f85bc764cede1346c0ad20edd176debbab809be5d33e24c1a3",
+    "ReasLib/Analysis/SpecialFunctions/Trigonometric.lean": "88c049942d4c90cd942ea75a7f82cd71ea9a95941598d7bc08d9bdf854805400",
+    "ReasLib/Analysis/SpecificLimits/FunctionSequences.lean": "d2f251d065f7089784feb6d0e95447d9ca5aafcd2247b9af742d035b1b60e8b7",
+    "ReasLib/Analysis/SpecificLimits/GeometricSeries.lean": "6c05d2ade14ece7bd6604d8fa4847e563204116ca3e8484b30fe8766a9055fc5",
+    "ReasLib/Analysis/SpecificLimits/QuadraticRecurrence.lean": "5f4d823c5821947843bdf76498d19753de801a2e1d54799563171aded6dfb652",
+    "ReasLib/Analysis/SumIntegralComparisons.lean": "1bd4ff1ad527db0c32fee64c1e3c511e09526a790bf094de08bcca158f439dd3",
+    "ReasLib/Analysis/Weierstrass.lean": "da4ac6b7c3b16054124c09aee7785af069d9171b8b69eb303738bd850c0ecee4",
+    "ReasLib/Data/EReal/Abs.lean": "6d8009859bc31a7aeabc60fa208d089e2a3bc5ed92248a4894fc9ff4c8b8935c",
+    "ReasLib/Data/EReal/FiniteSum.lean": "5a4a05c30fe310d8a30b8c0cad89ca5ce50bdc06f48b436c7eac5ef9fe326349",
+    "ReasLib/Data/EReal/Function.lean": "e97687c06c506b424bc8493403ff37c4dc7de682f726892fcc05dffe66a90376",
+    "ReasLib/Data/EReal/Supremum.lean": "ca412b273aea0e318fa8bcff8ca5e12d0e76188a7f138c7acf8bcbe997ff1d88",
+    "ReasLib/Data/Fin/Rearrangement.lean": "7479980379dc3df904a68125b9a7904fd2f77588c5c5ee98c7d6ebf8fa94e36d",
+    "ReasLib/Data/NNReal/FiniteSum.lean": "902c9746fe6964dfe530947260046b91f37949b673db4c2de9c85f4df2706033",
+    "ReasLib/Geometry/Convex/Cone/Caratheodory.lean": "57290b3411c24f10e9665676d50ce7c9627cbe0de6e41a622c1329c8927bdf74",
+    "ReasLib/Geometry/Convex/Cone/Closed.lean": "d51d1b6e80a034aef17704decbbf5a1770fd40d07861040b052f09ab82147e10",
+    "ReasLib/Geometry/Convex/Matrix/DoublyStochastic.lean": "91581fdba40b315bd7a974e806b127d7414e9eb8bac839c4381cdf3a99f18124",
+    "ReasLib/Geometry/Convex/Matrix/Spectahedron.lean": "28acc650a684c8c12da92c9ee0dd7f9f72366909acd1caa4a639ac1f00dc901b",
+    "ReasLib/Geometry/Convex/Matrix.lean": "c61c4bf27311cd5169fee0b30149c85dbffc10753bb2304e9f96b15542afc6ee",
+    "ReasLib/InformationTheory/Sparsity.lean": "d1520aa0b5855592007288e92e9069e290b2dc5280aa5eb0f302f46317199294",
+    "ReasLib/LinearAlgebra/Inverse.lean": "9bdf425214ff202d97b6f632ee10040647098494225a34c1f3f01d0838179ea6",
+    "ReasLib/LinearAlgebra/LinearIndependent.lean": "5946e79c4cb8f4dc9b3c0ce7148834bb4285a1d89774f5b3f7448694fbdc5955",
+    "ReasLib/LinearAlgebra/LinearMap.lean": "0accdd7a45a1fe1c8cc9c2467e0b7328e3f062cc0ad60af0017b22bede39fde4",
+    "ReasLib/LinearAlgebra/Matrix/Diag.lean": "c2efbbe645a8311d9efa171f061e8fc6ae624c174fde184469404f8211f9a47e",
+    "ReasLib/LinearAlgebra/Matrix/Dual.lean": "f22e72df557d231f3a3c12dfdfcf6eda246a78268cdd42f4fdc1067394cc2ff8",
+    "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean": "7ff39ed872f8486e61c204f374a013fbf56ba3d1d6ab13954d07ff79dbafd0f0",
+    "ReasLib/LinearAlgebra/Matrix/Permutation.lean": "cbd963ecf938ef7191416401d1c6ff77e0f4f5bd2f35402fb771961e52fb11d9",
+    "ReasLib/LinearAlgebra/Matrix/PosDef.lean": "74f2f819ac10b3a9cae030322c067e7327ecc95482825ce930a2f8653c70cda6",
+    "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean": "583bb18a194bcafded55701dc5bd82f285d8589d19a2ba8530aba8ed6f64044a",
+    "ReasLib/LinearAlgebra/Matrix/Representation.lean": "669d45f065879770c730de82445c2ecbd0b382705878926838340c34623684ec",
+    "ReasLib/LinearAlgebra/Matrix/Symmetric.lean": "1805c0ba1a41d44b25a84b9c7eea6efca4dd722157f4155baff109871fa62837",
+    "ReasLib/LinearAlgebra/Matrix/Trace.lean": "40da6a0e9fb3badc1bec8b61e38ff73e5490f58bbc4d922f4b4f9848ba8ba382",
+    "ReasLib/LinearAlgebra/Matrix.lean": "d7c7becb0a9e05fafa990bcd99b3476122469518a2b3c74198c37cd3ff13aeaf",
+    "ReasLib/MeasureTheory/BoxOuterMeasure.lean": "cafce416012f4199b21ff9072128bf7513e382595c0f9aa171777b89183d2beb",
+    "ReasLib/MeasureTheory/Function/L2.lean": "b09064d274035ec01d823dcc4fe6f11b2e2bec554d0f23cfd95c8685970bde44",
+    "ReasLib/MeasureTheory/Integral/EReal.lean": "739ef05ea7b1cb4444496f62184076f6176b6c26ca4248c5b89c4c74db7eca0b",
+    "ReasLib/MeasureTheory/Integral/Indicator.lean": "fc66f4810f7c7d034ddc102b447b935d364c2c51cf5046426c3ec81087af5d20",
+    "ReasLib/MeasureTheory/Integral/PointwiseConvergence.lean": "de8ed8db91859a1f0c931e9095b8354f15fb8cf09c790dd83bffeeb0782d188a",
+    "ReasLib/MeasureTheory/Integral/Prod.lean": "e2dd1b03de28a8dee1315966ec1485ff7607bd699b36ed4bf87765d2c591bf4c",
+    "ReasLib/MeasureTheory/Integral/SimpleMinorant.lean": "75afb5e4d9539356f6fcea33912a3b58e2f89eabef2e5cae16556eaf92e5c91c",
+    "ReasLib/MeasureTheory/Integral/UniformConvergence.lean": "76d09860f4d38f52634e206ca0151e9161d8fa1ed5e8d4ba2ce25a681cc84fc2",
+    "ReasLib/MeasureTheory/Integral/UpperLower.lean": "ff7908fa7492a70c47100b4bba411506168650e1ef0c4d60e810d7cb1729973a",
+    "ReasLib/MeasureTheory/Lebesgue/Euclidean.lean": "9992257350cbf7c1a228482167ca6139ca36c41600a3853cd368b2960d1d7404",
+    "ReasLib/MeasureTheory/Lebesgue.lean": "88268ad591df7ff828c43dc19de624df7d89df934e3364b4823829bcff6484e1",
+    "ReasLib/MeasureTheory/MeasurableFunction.lean": "faa1450421d32ab4f57d54250ddc39088ed85bd0117067904a3ae3f1b1367510",
+    "ReasLib/MeasureTheory/MeasurableSpace/Cardinality.lean": "fa571f626e6ba76ca81c2c0fbc2eded0382282de19b90d94abe67cbd57f516e5",
+    "ReasLib/MeasureTheory/NullMeasurable.lean": "20afa374f8a07448244a9c7f9d57cea6febeedf84fd41baceab38484053aca35",
+    "ReasLib/MeasureTheory/OuterMeasure/Caratheodory.lean": "321dcf50a7261a2e953833c8c45db3fa688f8c6a86f3662e723f2c7b53d75198",
+    "ReasLib/NumberTheory/DiophantineApproximation.lean": "5d348e037397291a428bf81a8b34b4d8d0b596cb692e2eee70187f75557cf4c3",
+    "ReasLib/NumberTheory/Rational/Denominator.lean": "8f175edd013020819e6bf9f1d14c4a386a0e5b90cffdd7fdb978165e1d600d88",
+    "ReasLib/NumberTheory/Real/Exp.lean": "e8cf7ec9d43100b3315511c68d035ce19ee5558ceb8e0bc13412fa6c70c29adb",
+    "ReasLib/Optimization/Algorithms/ADMM/Convergence.lean": "4e307884cfea882955e54a3f39079ff149e817c9ec2a1a123ee298ded8b122c7",
+    "ReasLib/Optimization/Algorithms/ADMM/Convex.lean": "646fd68121157fb0cb2f42249eca769601ab63f855ab3179782a95aa397c7b85",
+    "ReasLib/Optimization/Algorithms/ADMM/Descent.lean": "86b8cba508e1f8f9f344356d784581e0934bef5e874e2c89746d78ecfaf9783a",
+    "ReasLib/Optimization/Algorithms/ADMM/Scheme.lean": "ee67b11f835da757d7b1e21cdfc474154d2b6ef2553a2f868263e3a4d48bc0f7",
+    "ReasLib/Optimization/Algorithms/BCD/Convergence.lean": "dbaf94f9b8a92c5e9c7237d2432672abeeacf19be16ff0af417894e35e626aa1",
+    "ReasLib/Optimization/Algorithms/BCD/Scheme.lean": "33afb66506dc051aeb40dfa25d3c8b0156218b7639ff9fa4fd245e07ddbe117c",
+    "ReasLib/Optimization/Algorithms/Feasibility/DualProjectedSubgradientLP.lean": "132bb81c4f50f0b7e688e0d78a567300282fb3df8f895a640ab2ca941980f7e1",
+    "ReasLib/Optimization/Algorithms/Feasibility/GreedyLinearFeasibility.lean": "d96167bd83b3214880690ddc0a3a428a277a70586501bb83700dd216fd17e8da",
+    "ReasLib/Optimization/Algorithms/Feasibility/GreedyProjection.lean": "4d019a77f5830c1533b3cdb3a1f308622f1a4afc376689968586bdc1b5282f5d",
+    "ReasLib/Optimization/Algorithms/Feasibility/NonnegativeAffineFeasibility.lean": "97b9265ce161c00006e69cc330511444c3d24235a4310b153731bd536219cb40",
+    "ReasLib/Optimization/Algorithms/Feasibility/PartialAveraging.lean": "b6060e396aac56f9d2244c80f4b0261d6986f09052bf5156b708fadf4dd732d0",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescent.lean": "d73ba7a489dbb6dbb69ad9c9d4880ae45c8fa4e9659b2d45587a1ad810699174",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescentStrongConvex.lean": "b8a33edee72ea07048f67d558ff09568e76efbb0a817cb2154355f67cde39d0c",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientMethod.lean": "8916495295410bcf0edee22a4c0b75473522cc1f2f496b21cf7883986fcdd35d",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescent.lean": "f0e1fdc269ef79a2f385652db6e1e842c852ade9b7f6b680d8d6132064b10e4b",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescentStepsize.lean": "28f880450de1af8a31151ab76cb639afa467b5890e8829fa4cfd467502785bf2",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/NonEuclideanGradientMethod.lean": "a2114e2aa6653dc26329a5a2b50999467b6906d0decd2ceb85e7972535fb5202",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/AcceleratedProximalGradient.lean": "912de83199e7a3d845e81e0c1f4c6dd9c31d8c6d1ee14d99a9549b9fe5a04341",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/AveragedProximalGradient.lean": "92fb7e2eaa748141b587085121103ab647b576604ce756cc16531d4044d1d2a9",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/Convergence.lean": "80a798f48d2737f4d50904bf4c00d45b6596eb55c596413f9bae9d258f15b6fd",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean": "ab60be85284ee81e723a98ed20375978af9dc42febbd36f77356319f4b929568",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/NesterovSmooth.lean": "a88585aee8abded0e74a7b615010651553a860ee0917aeeaec2f20e072443afe",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean": "23facb5ca295bc3f2f11cbb2a0eed079755e549f13c2c5475a7fdd3616618ca2",
+    "ReasLib/Optimization/Algorithms/Stepsize/FixedIteration.lean": "de35cbc4563efe514244aaa907e580e8eb834a550b57ff2b4598053db331906f",
+    "ReasLib/Optimization/Algorithms/Stepsize/LineSearch.lean": "11ef4ec161bc0d0c167f1e915160e9e675cf4330536b9e3e1658d516f3701fc3",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean": "229eb96d7b29b3b8c055b36ebe87ec52c1f5ca7e83a5a9375b8e26d8a7443e90",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean": "f904d45c0cd7405c80cfade3e1a93169da7e8722554dbaf7e9b90d03d4791c21",
+    "ReasLib/Optimization/Applications/FermatWeber.lean": "24746dab51f14d8b3bd46c48244a018f5ac9eee0cd10a665d0f57f30e22b6d70",
+    "ReasLib/Optimization/Applications/NetworkUtility.lean": "d1fb16bcacf83668667616f6118cd56656cd05bb1561d2b2efae96e7546118c7",
+    "ReasLib/Optimization/Constraints/FeasibleSet.lean": "237e041e25791ff179b60d6da83d9ce90aca3f8a6c3113018207aebb6ce2a373",
+    "ReasLib/Optimization/Constraints/Qualification.lean": "55dfe3fb6c329921b5e25e09d5ae5ac8a7e3f06bb71be7aaff4ef6a34c7de9ea",
+    "ReasLib/Optimization/Constraints/StrictFeasibilityMargin.lean": "a7212ed5fbfdd308855b0a1202b7acf843dddbdfe6ec5f736510cff9a7543bdf",
+    "ReasLib/Optimization/Duality/AugmentedLagrangian.lean": "bbf96176a5621ee8ea4782d67a67c755c2283cfe2cd32100e98862abab0fb3e7",
+    "ReasLib/Optimization/Duality/DualSuperlevelSet.lean": "983ada3f1753aae20d6f9868fef3dd83aa4f301ff906c18e9706013ea844c9fc",
+    "ReasLib/Optimization/Duality/Lagrangian.lean": "b21a3ca4869a463205e6dc4655e7d9f9ce758cfcfa9e4703ea89d3c179761659",
+    "ReasLib/Optimization/Duality/ValueFunction.lean": "f44411111a8dafdd9d581cd9d18ec106d668142acd7c4879df098821ca9587d5",
+    "ReasLib/Optimization/Optimality/ConstraintBoundary.lean": "2b020107ac54793a069fb765d4e3e366bd3cc7339c9bf11e5cfd52ba097e7be9",
+    "ReasLib/Optimization/Optimality/DescentDirection.lean": "243237c1c920118811e609b3ae9ee370dd054c562ea0fe15b11c1264112c3a70",
+    "ReasLib/Optimization/Optimality/KKT.lean": "5995240b554c42b2c07245a3433c7618b0a97171f218bd8fc3ab3bbc3b13eae3",
+    "ReasLib/Optimization/Optimality/StationaryPoint.lean": "4cdd7faefea53301ca3e11f06d8a547dcf59f24220f6c5d13575e4676c3c8fbf",
+    "ReasLib/Optimization/Problems/CompositeProblem.lean": "f5e2ff92e8c680e96564b066839e39442b0c81280f37cc3cc01c54052d85b088",
+    "ReasLib/Optimization/Problems/ConvexProgram.lean": "0590ac2b737b45b155390a6b022c7cb068d971dfa752bc1088717a47ceff4fcb",
+    "ReasLib/Optimization/Proximal/Affine.lean": "e00e741c0efc7ddea27ab0146449cedc3f5ceb00622c3589ce84d382749923cb",
+    "ReasLib/Optimization/Proximal/Basic.lean": "a9db0e673e6b947da40e65dd02b1e8a978f303369494f042c69119507b8f17fc",
+    "ReasLib/Optimization/Proximal/Indicator.lean": "a0f1bbebfbc1bce55beefaacb39fbcef84f3c608c95bf2c1ab3dde989c294a4b",
+    "ReasLib/Optimization/Proximal/Nonconvex.lean": "450365f831661e328a83db9318565164b194e3509fb0d17740dd14078ce1a622",
+    "ReasLib/Optimization/Proximal/NonconvexEReal.lean": "434f06e0481a777d3f946bf04943a6d011b23de7a175a4cd76ecc468af17c5ba",
+    "ReasLib/Optimization/Proximal/Operators/HardThresholding.lean": "ea022e21047bcc34fb17b7d88abd335df2abe4024c7a082c8284c4a7b48855ba",
+    "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean": "15268b1b4e21b31f0610117f0c3e7e8f9c0bf9948c06ecef526abca6caa58035",
+    "ReasLib/Optimization/Proximal/Quadratic.lean": "78151f471f3bfbdb8549a999fe4905f4b590a1d8c33cfca0e8e308b5e38b13b2",
+    "ReasLib/Optimization/Proximal/Radial.lean": "7b83ea8f7f2a89bea24411072118fe6beacb2bce9e47c5a9c72ddb469c95f682",
+    "ReasLib/Optimization/Proximal/Real/Basic.lean": "d9a70a432974f00388dfe16c119c3eb2dace6ea22f41d0dcfd11646574d227a2",
+    "ReasLib/Optimization/Proximal/Real/Existence.lean": "dc88afdf012dd0215378601c2e3e3842fb022d7920127300ca1c01eb865b2fdd",
+    "ReasLib/Optimization/Proximal/Real/Optimality.lean": "d4d274a6fd03f833790eccf071b77514452f4be502f279ecbc067a9451904737",
+    "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean": "dde0066f8d577fa2b0271cc5f30d93a70e26b03c84d5b3a949a0c4f7b9ac2a2e",
+    "ReasLib/Optimization/Proximal/Scalar/Cubic.lean": "e0e2e4e4be706b267b90ac775686df6675e41c9d3b420eef578430adca6134ab",
+    "ReasLib/Optimization/Proximal/Scalar/Linear.lean": "890de342d2efd5355eddae78dbd6ba8a0f6afa783db322ccbdd6caedf49c96b9",
+    "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean": "1dfa4eb39bd46486fffe83ae906d48e2981c2558fad42365ca0b0c9f6699542c",
+    "ReasLib/Optimization/Proximal/Separable.lean": "e94266393504fd84f307304a93f2a1a6c00e1a3f815836c68a3199ba22273ec8",
+    "ReasLib/Optimization.lean": "a030e8eaf1e5925bf9ffa49c819dd42145a6d9b1c6016ef22e59d7093d6b071f",
+    "ReasLib/Order/Median.lean": "2a9a79ab93f9da5a200603059b1955f80010dc43055aa07b1130d645f83c5bc8",
+    "ReasLib/Order/Minimizer.lean": "7cc9bf6d9539b583975b2085a9df658e54cf3ba0849ff367c5b484b43e13e810",
+    "ReasLib/Order/OrdConnected.lean": "7dfbae6f8f872304895553ca7082d78761868593ec288a9ab5f2a519a227dbda",
+    "ReasLib/Order/OrderedSet.lean": "dd4aacd9bc031938b25530974926e1362bdf9bfd495826081bb6e2c0de3ff47e",
+    "ReasLib/Order/Rearrangement.lean": "4ef62d5eb3a1bc8630dc1ee7b9df9e68541853d86428bc1916d082d4150b4dcf",
+    "ReasLib/Set/Graph.lean": "8ff2ba6b6c7a7b9d683a86560a8a13e1e461d518ecc1b76631f3c77b7f2d252d",
+    "ReasLib/Set/Lattice.lean": "6ed010e7f11fccfcd0e0c09eb1cfaaeb8c61be34f42892c2439cd8afaa7b551a",
+    "ReasLib/Topology/BoundedFunction.lean": "a17417f7a9b1e9222c3d65a475c1f1cefd8f9e67dd17b2efb542cad674a128e2",
+    "ReasLib/Topology/Cocountable.lean": "0d2ec7ba9a01a309df52e2fc93468576daf8f2d3380d63d0244a2e15f3a50f76",
+    "ReasLib/Topology/Compact/Basic.lean": "b32cd1f5f777097a68b81ff1861fae05fb414e6734605bd909f6b42b8393c149",
+    "ReasLib/Topology/Compact/RealValued.lean": "c29aec9a165b9cebe4cb1c27e9cca4807f6c1357fef984fd20e7fc88a0b8d119",
+    "ReasLib/Topology/Connected/Order.lean": "41f89aa105a0ab760a78ca5fcd5a649109da82e283bcffff65bd7e4b8df5786d",
+    "ReasLib/Topology/Connected.lean": "abc79dd94f845ed204788ad53290c0a34ca23f6185b8f33d979b7067cd48b60d",
+    "ReasLib/Topology/CoordinateBox.lean": "33995375d4b149af64111711f581fedb35fc7634e5506e4110ca14ef60532890",
+    "ReasLib/Topology/Hamming.lean": "aacca35d9a4ea4e853652288885e08e6fc66daae0efb553b72baf73acf2c0653",
+    "ReasLib/Topology/Instances/EReal/Function.lean": "6e123c0790b2029c4188f6226114f4f73b57fc1ad16c57ecaaf1bf1a7d7ef43f",
+    "ReasLib/Topology/MetricSpace/Continuity.lean": "788faa023b004160d5796eab94755d8464424da7fd0e902c880481022ab29847",
+    "ReasLib/Topology/Neighborhood.lean": "ec2051266a922ec398242565f0611012f3def79541990fa62e6a6818e0bc4f80",
+    "ReasLib/Topology/Order/Epigraph.lean": "d37aa1cc99dc9aba2d05ff269311d6042abce87458f48ba6b27703e39aadf32d",
+    "ReasLib/Topology/Order/Interval.lean": "837c287b58a3354f17386a791f443c48b43aa7acd33ca24359fea7dbe0407b73",
+    "ReasLib/Topology/Periodic.lean": "5b6635671b1b421522da59304399c45edb654c2c9a51fc5c49e1ee9886859b17",
+    "ReasLib/Topology/Polynomial.lean": "53eb9ff01abfa675d88f735c8a8accd5bee309888c95ae86677c92ebd00fcf32",
+    "ReasLib/Topology/Semicontinuity/CompactMinimizers.lean": "7dc2e37476fef00bc85ff5781e187c8a04a1b97eb0af674dd4f8b308862cf43b",
+    "ReasLib/Topology/Semicontinuity/EReal.lean": "0d15858a432ae54e9fcf4c7638078487c25df90877255ee4bf557ffec8bc2874",
+    "ReasLib/Topology/SeparateContinuity.lean": "2110d7b76905ca7c7cc35c7548f9bf27dc6c0cab86b1eb5e46b8f19207bdd4ba",
+    "ReasLib/Topology/UniformSpace/HeineCantor.lean": "d7dc7ab54790c975a19805e3a3579d76cd3bac250af49f4fd658d97cfb75ba38"
+  },
+  "changes": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Contraction.lean",
+      "before_sha256": "89b3e8572fc5fb2649561d1b5582867939e277a5ceec8d025379b1f6e5b32389",
+      "after_sha256": "bc275c301bb8c180ee5d2a564eb84823cf395ab7fabb0e5f067dadc9198a1a34",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Calculus/Contraction.lean",
+        "sha256": "89b3e8572fc5fb2649561d1b5582867939e277a5ceec8d025379b1f6e5b32389"
+      },
+      "outside_comments_sha256": "f3c39c514f9690e5fbf447cc761e83914fbe1450a9df1dfacea5b31f98c5b31d",
+      "edits": [
+        {
+          "start": 312,
+          "end": 536,
+          "before": "/-- A differentiable self-map of a closed real interval whose derivative within the interval\nis continuous and has absolute value strictly below one admits a positive Lipschitz constant\nstrictly below one on the interval. -/",
+          "after": "/-- A differentiable self-map of a closed real interval whose derivative within the interval\nis continuous and has absolute value strictly below one has a positive Lipschitz constant\nstrictly below one on the interval. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/InverseFunction.lean",
+      "before_sha256": "7b3e560254a226804155c8c5d9d5fa49ee7b57fff734f644a580257cec2385bc",
+      "after_sha256": "0f3145cf4a9e02afd676da5d86972f4566bd735599604ec0d6e73a38b7a881ae",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Calculus/InverseFunction.lean",
+        "sha256": "7b3e560254a226804155c8c5d9d5fa49ee7b57fff734f644a580257cec2385bc"
+      },
+      "outside_comments_sha256": "fd81efb046fc64b9286d7663feb58945f8ed80427d8fb83218429a4dc0b019c1",
+      "edits": [
+        {
+          "start": 5378,
+          "end": 5613,
+          "before": "/-- A continuously differentiable map on an open subset of real coordinate space with\ninvertible derivative admits open inverse neighborhoods and a differentiable inverse branch\nwhose derivative is the inverse continuous linear map. -/",
+          "after": "/-- A continuously differentiable map on an open subset of real coordinate space with\ninvertible derivative has open inverse neighborhoods and a differentiable inverse branch\nwhose derivative is the inverse continuous linear map. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Lipschitz.lean",
+      "before_sha256": "c7f086ecbeef0945d5bcb2699f848c178227a51a23ef0a62db4812d645135d11",
+      "after_sha256": "8a2864059dbdf6653e3c20fa8de7a75645e8fdcd75d82ad4d39fe1035a5cfc4a",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/Lipschitz.lean",
+        "sha256": "c7f086ecbeef0945d5bcb2699f848c178227a51a23ef0a62db4812d645135d11"
+      },
+      "outside_comments_sha256": "c7a78ac4bd43e2ea666126563510c667d14de32368ca405f051893850c880128",
+      "edits": [
+        {
+          "start": 949,
+          "end": 1162,
+          "before": "/-- For a convex extended-real-valued function that excludes bottom on its effective domain,\neach interior point admits a closed ball contained in the interior on which the real-valued\nrestriction is Lipschitz. -/",
+          "after": "/-- For a convex extended-real-valued function that excludes bottom on its effective domain,\neach interior point has a closed ball contained in the interior on which the real-valued\nrestriction is Lipschitz. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 2305,
+          "end": 2596,
+          "before": "/-- For a convex extended-real-valued function that excludes bottom on its effective domain,\neach interior point admits a positive-radius closed ball in the domain and a positive real\nconstant bounding the absolute increment of the real-valued restriction by the distance\nfrom the center. -/",
+          "after": "/-- For a convex extended-real-valued function that excludes bottom on its effective domain,\neach interior point has a positive-radius closed ball in the domain and a positive real\nconstant bounding the absolute increment of the real-valued restriction by the distance\nfrom the center. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/OrthantImage.lean",
+      "before_sha256": "b2fb435b0e5243c2cc44d9a509376142fb1c3a1eed421fb469d8aef9b155fced",
+      "after_sha256": "49db7f044b24c1f9a3b5638d1b91cbd024d0883c9a5b0e17754686301bbe04fa",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/OrthantImage.lean",
+        "sha256": "b2fb435b0e5243c2cc44d9a509376142fb1c3a1eed421fb469d8aef9b155fced"
+      },
+      "outside_comments_sha256": "5d71bc04d593ba593077b91bb60af2e18ee02d35bfcb55fa81cf6c66c2d93a16",
+      "edits": [
+        {
+          "start": 4990,
+          "end": 5156,
+          "before": "/-- Nonnegative preimages of a convergent image sequence with diverging norms admit\na normalized subsequence converging to a nonnegative unit vector in the kernel. -/",
+          "after": "/-- If nonnegative preimages have convergent images and an unbounded subsequence,\na normalized subsequence converges to a nonnegative unit vector in the kernel. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Separation.lean",
+      "before_sha256": "ed5f30b5b243c888424b61ada6a975a773e87f36f89266f20a48ca6a16acab10",
+      "after_sha256": "51f6a4a2f3a8c9610b49b3235abf02c16da697c03986a974bba500f4c699f77c",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/Separation.lean",
+        "sha256": "ed5f30b5b243c888424b61ada6a975a773e87f36f89266f20a48ca6a16acab10"
+      },
+      "outside_comments_sha256": "a6e764f73d4bd1ce3e8d3cf4062f0c0e5ff530f7bd851eb8ddac1f618d7958b9",
+      "edits": [
+        {
+          "start": 1472,
+          "end": 1661,
+          "before": "/-- A nonempty convex set in a finite-dimensional real normed space admits a nonzero continuous\nlinear functional bounded above on the set by its value at any point outside the interior. -/",
+          "after": "/-- A nonempty convex set in a finite-dimensional real normed space has a nonzero continuous\nlinear functional bounded above on the set by its value at any point outside the interior. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 3905,
+          "end": 4078,
+          "before": "/-- The graph point at zero of a convex real-valued function on a domain containing zero\nadmits a nonzero continuous linear functional supporting its epigraph from above. -/",
+          "after": "/-- The graph point at zero of a convex real-valued function on a domain containing zero\nhas a nonzero continuous linear functional supporting its epigraph from above. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 11364,
+          "end": 11509,
+          "before": "/-- A point outside a closed convex set in a finite-dimensional real inner product space\nadmits a strictly separating inner-product direction. -/",
+          "after": "/-- A point outside a closed convex set in a finite-dimensional real inner product space\nhas a strictly separating inner-product direction. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/StdSimplex.lean",
+      "before_sha256": "f724d425be249591b4bba93a6606d5d020742669206e9cd8e973af02b9cca575",
+      "after_sha256": "df4004e537f9d96e3484043ee458b81aba72671ba0ad1d0dd288f6f3081ea24d",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/StdSimplex.lean",
+        "sha256": "f724d425be249591b4bba93a6606d5d020742669206e9cd8e973af02b9cca575"
+      },
+      "outside_comments_sha256": "0636b7962a178b2bc7f60b1038ac6af179f0db99b5591498ad7439dc88b9ab10",
+      "edits": [
+        {
+          "start": 4082,
+          "end": 4256,
+          "before": "/-- At a feasible simplex point, the negative algebraic dot-product functional belongs to the\nnormal cone if and only if the coordinate vector admits a simplex multiplier. -/",
+          "after": "/-- At a feasible simplex point, the negative algebraic dot-product functional belongs to the\nnormal cone if and only if the coordinate vector has a simplex multiplier. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 6678,
+          "end": 6841,
+          "before": "/-- At a feasible simplex point, the dot product is nonnegative on every feasible displacement\nif and only if the coordinate vector admits a simplex multiplier. -/",
+          "after": "/-- At a feasible simplex point, the dot product is nonnegative on every feasible displacement\nif and only if the coordinate vector has a simplex multiplier. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Basic.lean",
+      "before_sha256": "e721017d8e6e6213d909e5a543ae69a639caaf421c8fb99b004a71b5fad149db",
+      "after_sha256": "3590876c8be57d00e6aa0449de4775320fabf3698ff6dcd0e8ad996504ac2bf1",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/Subdifferential/Basic.lean",
+        "sha256": "e721017d8e6e6213d909e5a543ae69a639caaf421c8fb99b004a71b5fad149db"
+      },
+      "outside_comments_sha256": "a594142a1b0633e7e94959d7c660ec58a8d9941a2bfffa7eaeac5400e807be56",
+      "edits": [
+        {
+          "start": 16847,
+          "end": 17000,
+          "before": "/-- An extended-real-valued function is convex if its effective domain is convex and it admits\nan algebraic subgradient at every point of that domain. -/",
+          "after": "/-- An extended-real-valued function is convex if its effective domain is convex and it has\nan algebraic subgradient at every point of that domain. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Subdifferential/Sum.lean",
+      "before_sha256": "f71f072e90448febbe2e9c0a39480004114b82fef7aeb33945772ddbf698a84f",
+      "after_sha256": "c7b2cb5ca753875b1207b8dc0028462839cbdba39deb7ba356ad0fbfbe98d030",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Convex/Subdifferential/Sum.lean",
+        "sha256": "f71f072e90448febbe2e9c0a39480004114b82fef7aeb33945772ddbf698a84f"
+      },
+      "outside_comments_sha256": "3a0cd953498057201f2156dd0b07d5eedfa8a302d41a3f4f1d73eabf80e4736f",
+      "edits": [
+        {
+          "start": 31032,
+          "end": 31229,
+          "before": "/-- For two convex functions that avoid bottom and have intersecting intrinsic interiors of their\neffective domains, a zero subgradient of their sum admits opposite subgradients of the\nsummands. -/",
+          "after": "/-- For two convex functions that avoid bottom and have intersecting intrinsic interiors of their\neffective domains, a zero subgradient of their sum has opposite subgradients of the\nsummands. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean",
+      "before_sha256": "c5edf560e960fbae176d8cf41b0f5787fa725a9a974eeef85abc20794e131339",
+      "after_sha256": "e2b7ca36572a0379a9d897a74f55904f10debe3c23281def7c0bcf2af58674ea",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/FunctionSymmetry/NormDependent.lean",
+        "sha256": "c5edf560e960fbae176d8cf41b0f5787fa725a9a974eeef85abc20794e131339"
+      },
+      "outside_comments_sha256": "f60fd60b8c56dea2178fb5495d13e63ad1f5f43e04e26b84157e91f855f593ee",
+      "edits": [
+        {
+          "start": 804,
+          "end": 993,
+          "before": "/-- A function is norm-dependent exactly when it admits a proper scalar profile on `ℝ` that equals\n`⊤` on the negative ray and recovers the function by composition with the ambient norm. -/",
+          "after": "/-- A function is norm-dependent exactly when it has a proper scalar profile on `ℝ` that equals\n`⊤` on the negative ray and recovers the function by composition with the ambient norm. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+      "before_sha256": "a4755cffb24d28f73340233a5f95bf507a93134c106291c4b6ae0111c139fefc",
+      "after_sha256": "7641416f35c2c5fcc958dd38cb4d41c09e0502b9994ee1b9413a4f4c77e78aa8",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+        "sha256": "a4755cffb24d28f73340233a5f95bf507a93134c106291c4b6ae0111c139fefc"
+      },
+      "outside_comments_sha256": "6111ef86896740b65c9a349d0889351f9e9d82e251a4a472daf0da61a8ad5447",
+      "edits": [
+        {
+          "start": 1535,
+          "end": 1693,
+          "before": "/-- A compact constant-value set of KL points admits one desingularizer and one\nneighborhood, for an arbitrary extended-real slope in a pseudometric space. -/",
+          "after": "/-- A compact constant-value set of KL points has a common desingularizer and one\nneighborhood, for an arbitrary extended-real slope in a pseudometric space. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 4110,
+          "end": 4422,
+          "before": "/-- A compact set of EReal KL points at a common finite level admits a uniform\nfinite-band inequality. A local proof-only finite-value chart fills nonfinite\npoints with that level, which excludes them from the strict upper band; it does\nnot represent the objective or its subdifferentials at nonfinite points. -/",
+          "after": "/-- A compact set of EReal KL points at a common finite level has a uniform\nfinite-band inequality. A local proof-only finite-value chart fills nonfinite\npoints with that level, which excludes them from the strict upper band; it does\nnot represent the objective or its subdifferentials at nonfinite points. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 8214,
+          "end": 8442,
+          "before": "/-- At a common finite EReal level, local square-root inequalities admit one\ncoefficient and one neighbourhood. Infinite nearby values remain outside the\nexplicit finite positive band; no total real representative is exposed. -/",
+          "after": "/-- Local square-root inequalities at a common finite EReal level have a uniform\ncoefficient and neighbourhood on a finite positive band near the compact set.\nNearby infinite values remain outside that band. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Fan.lean",
+      "before_sha256": "0c5014e11f8416615ee42d956ff278a6a38553a2515492d449039b06261bb505",
+      "after_sha256": "b59857cfd2d587d35a01b0f555d8ffe31715d3be5c0316a3f05b043c8b574e5f",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Matrix/Fan.lean",
+        "sha256": "0c5014e11f8416615ee42d956ff278a6a38553a2515492d449039b06261bb505"
+      },
+      "outside_comments_sha256": "3c6d80c7984f2727c54743574b3d43e99ecf37989213b995a34996d37063abbc",
+      "edits": [
+        {
+          "start": 48727,
+          "end": 48909,
+          "before": "/-- Equality in Fan's inequality holds exactly when the two symmetric matrices admit a common\northogonal diagonalization whose diagonal entries are their ordered eigenvalue lists. -/",
+          "after": "/-- Two symmetric matrices attain equality in Fan's inequality exactly when they share an\northogonal diagonalization with their ordered eigenvalue lists on the diagonals. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Spectrum.lean",
+      "before_sha256": "d0ae0033d394ef71507d97f155027a5faa512d5555c60735894aa3a5f62ad771",
+      "after_sha256": "29162262172666cd761a01acace8f8bf7eecf0e38687c9704b706f7c521e5e12",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Matrix/Spectrum.lean",
+        "sha256": "d0ae0033d394ef71507d97f155027a5faa512d5555c60735894aa3a5f62ad771"
+      },
+      "outside_comments_sha256": "3042e39dadfa0b3ee0b7c1bb00b9b339c3f64601537e58e780b33f3cb006ab5f",
+      "edits": [
+        {
+          "start": 846,
+          "end": 971,
+          "before": "/-- Every real symmetric matrix admits an orthogonal diagonalization whose diagonal entries\nare its Hermitian eigenvalues. -/",
+          "after": "/-- Every real symmetric matrix has an orthogonal diagonalization whose diagonal entries\nare its Hermitian eigenvalues. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 16543,
+          "end": 16728,
+          "before": "/-- A symmetric conjugate of a real diagonal matrix commuting with another diagonal matrix\nadmits a common orthonormal eigenbasis indexed by `Fin n`, with recorded eigenspace labels. -/",
+          "after": "/-- A symmetric conjugate of a real diagonal matrix commuting with another diagonal matrix\nhas a common orthonormal eigenbasis indexed by `Fin n`, with recorded eigenspace labels. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+      "before_sha256": "8d3fa05a551fcd8030ac34e7720cb3fce8fea86eeccc8a8af5a83d9b0d2de4e0",
+      "after_sha256": "becedf87a1ba6ab521dc43efcdc72993fc3495abcbd6e238fbd9f3da470eb1a6",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+        "sha256": "8d3fa05a551fcd8030ac34e7720cb3fce8fea86eeccc8a8af5a83d9b0d2de4e0"
+      },
+      "outside_comments_sha256": "cbe07c7f40fe6946c8de709008d4c6f2191099e67539d564e5311ebffce864fd",
+      "edits": [
+        {
+          "start": 645,
+          "end": 870,
+          "before": "/-- A function `f` on a subset `E` of a metric space has limiting value `L` at `x0` if\n`x0` is an adherent point of `E` and every `ε > 0` admits `δ > 0` such that\n`dist x x0 < δ` implies `dist (f x) L < ε` for all `x ∈ E`. -/",
+          "after": "/-- A function `f` on a subset `E` of a metric space has limiting value `L` at `x0` if\n`x0` is an adherent point of `E` and for every `ε > 0` there is `δ > 0` such that\n`dist x x0 < δ` implies `dist (f x) L < ε` for all `x ∈ E`. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 1079,
+          "end": 1302,
+          "before": "/-- A function `f` on a subset `E` of a metric space has punctured limiting value `L` at\n`x0` if every `ε > 0` admits `δ > 0` such that every `x ∈ E` with `0 < dist x x0` and\n`dist x x0 < δ` satisfies `dist (f x) L < ε`. -/",
+          "after": "/-- A function `f` on a subset `E` of a metric space has punctured limiting value `L` at\n`x0` if for every `ε > 0` there is `δ > 0` such that every `x ∈ E` with `0 < dist x x0` and\n`dist x x0 < δ` satisfies `dist (f x) L < ε`. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/MetricSpace/Sequence.lean",
+      "before_sha256": "3b802ab232ef1b9892c454f4a1ead2df8e3658d0a1ac20f3e9d2877edbf43b82",
+      "after_sha256": "c59ba1859b7e4886551f7dfca391e25f3e0dfcee10689cf514eb514b0039fe73",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/MetricSpace/Sequence.lean",
+        "sha256": "3b802ab232ef1b9892c454f4a1ead2df8e3658d0a1ac20f3e9d2877edbf43b82"
+      },
+      "outside_comments_sha256": "7eea38d14a3f2ed7c81da6bc34c48a627d67e482fb15d8eea58726ef281f5393",
+      "edits": [
+        {
+          "start": 17684,
+          "end": 17806,
+          "before": "/-- A sequential cluster point admits a strictly increasing subsequence whose distances to\nthat point converge to zero. -/",
+          "after": "/-- A sequential cluster point has a strictly increasing subsequence whose distances to\nthat point converge to zero. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/BoundedFunction.lean",
+      "before_sha256": "63149be97ef46354dcb544ffbdc82ea9f31c859b8fcf9bdca621d5ea58c8e845",
+      "after_sha256": "a02830768e2da88c51d7ec3f9c076d74275889e5a39465d6eab1411de61d562f",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Normed/BoundedFunction.lean",
+        "sha256": "63149be97ef46354dcb544ffbdc82ea9f31c859b8fcf9bdca621d5ea58c8e845"
+      },
+      "outside_comments_sha256": "9d7e926b8db29ab74a464279f1b14f857026486370af0b65b74cd106836055a2",
+      "edits": [
+        {
+          "start": 380,
+          "end": 457,
+          "before": "/-- A finite family of bounded maps admits a family of centers and bounds. -/",
+          "after": "/-- A finite family of bounded maps has a family of centers and bounds. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/HalfSquaredDiameter.lean",
+      "before_sha256": "23877b7c1428c417d072dc8956e87745c7abec141e930f5558e0bb44c36990b3",
+      "after_sha256": "9c66484d4524b2d71139277708789808474ea28185c82ef73d5db9a9b7690f5f",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Normed/HalfSquaredDiameter.lean",
+        "sha256": "23877b7c1428c417d072dc8956e87745c7abec141e930f5558e0bb44c36990b3"
+      },
+      "outside_comments_sha256": "044713cae250c390b71abb6e0522aa0cc92eb28558d8a2fd68f9069ab1cc9e95",
+      "edits": [
+        {
+          "start": 1014,
+          "end": 1081,
+          "before": "/-- Every compact set admits a real half-squared-diameter bound. -/",
+          "after": "/-- Every compact set has a real half-squared-diameter bound. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/LinearMap.lean",
+      "before_sha256": "80991679158215ac108b88cacb4e5c4a20bd5eba54d99beffe67e0bfff5f02be",
+      "after_sha256": "69fae936a911c8151d80c4bf838b17a56a330e4170afebf332fb16458d6161e2",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Normed/LinearMap.lean",
+        "sha256": "80991679158215ac108b88cacb4e5c4a20bd5eba54d99beffe67e0bfff5f02be"
+      },
+      "outside_comments_sha256": "24c81fe371bae819046975a3d8de5327b7b91179b83bf47dc1465a49dc9d52fa",
+      "edits": [
+        {
+          "start": 3734,
+          "end": 3913,
+          "before": "/-- A linear map from a finite-dimensional normed space over a complete nontrivially normed\nfield is continuous and admits a strictly positive bound on the norm of every image. -/",
+          "after": "/-- A linear map from a finite-dimensional normed space over a complete nontrivially normed\nfield is continuous and has a strictly positive bound on the norm of every image. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Analysis/Polynomial/Interval.lean",
+      "before_sha256": "d423306abd76163bb59dbac5b6fb3f7d6657bec01488ceac9f1a0e806c5d0fe5",
+      "after_sha256": "c03899dd76a0fea82a8a4b0846fb747c45abbdf07e573ed31ed3288041a5456a",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Analysis/Polynomial/Interval.lean",
+        "sha256": "d423306abd76163bb59dbac5b6fb3f7d6657bec01488ceac9f1a0e806c5d0fe5"
+      },
+      "outside_comments_sha256": "670a9bc664632e0fdce6c9e4d67df3c28b6985567417d59bad87f40dcd5fd976",
+      "edits": [
+        {
+          "start": 3190,
+          "end": 3303,
+          "before": "/-- Every continuous real function on a nondegenerate closed interval admits uniform polynomial approximation. -/",
+          "after": "/-- Every continuous real function on a nondegenerate closed interval can be uniformly approximated by polynomials. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/LinearIndependent.lean",
+      "before_sha256": "5946e79c4cb8f4dc9b3c0ce7148834bb4285a1d89774f5b3f7448694fbdc5955",
+      "after_sha256": "7c1c883dbadbd7e7bdda51ea61196e8fac772c9cdfaa72327d72367269350940",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/LinearAlgebra/LinearIndependent.lean",
+        "sha256": "5946e79c4cb8f4dc9b3c0ce7148834bb4285a1d89774f5b3f7448694fbdc5955"
+      },
+      "outside_comments_sha256": "cb5a337d3f47f34e7a695741645a6dba34ebfbe5e95a04587547b9409eef83dc",
+      "edits": [
+        {
+          "start": 277,
+          "end": 442,
+          "before": "/-- A dependent finite family in a real module admits a vanishing linear combination\nwith a strictly positive coefficient at an index in the given finite support. -/",
+          "after": "/-- A dependent finite family in a real module has a vanishing linear combination\nwith a strictly positive coefficient at an index in the given finite support. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/NumberTheory/DiophantineApproximation.lean",
+      "before_sha256": "5d348e037397291a428bf81a8b34b4d8d0b596cb692e2eee70187f75557cf4c3",
+      "after_sha256": "6731ef93c2f20df3038ac95629f8c8cef1b994d0b6dccd39bc13c5c7f1d597df",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/NumberTheory/DiophantineApproximation.lean",
+        "sha256": "5d348e037397291a428bf81a8b34b4d8d0b596cb692e2eee70187f75557cf4c3"
+      },
+      "outside_comments_sha256": "63d230bcebcf817b1c11de4d76990692e4c9737bdb5f818d29e59e49d3ab0e69",
+      "edits": [
+        {
+          "start": 5887,
+          "end": 6080,
+          "before": "/-- The points of the closed unit interval admitting infinitely many positive rational pairs\nwith error at most a fixed positive constant divided by a power greater than two form a null set. -/",
+          "after": "/-- The points of the closed unit interval with infinitely many positive rational pairs\nwith error at most a fixed positive constant divided by a power greater than two form a null set. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 9209,
+          "end": 9309,
+          "before": "/-- A uniform weak Diophantine lower bound admits a positive constant giving strict lower bounds. -/",
+          "after": "/-- A uniform weak Diophantine lower bound has a positive constant giving strict lower bounds. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/ConstraintBoundary.lean",
+      "before_sha256": "2b020107ac54793a069fb765d4e3e366bd3cc7339c9bf11e5cfd52ba097e7be9",
+      "after_sha256": "0145bdc0b62d3280f1f71de0e13c56e18ebc3c5b147c07fce41016a4be5362c7",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Optimization/Optimality/ConstraintBoundary.lean",
+        "sha256": "2b020107ac54793a069fb765d4e3e366bd3cc7339c9bf11e5cfd52ba097e7be9"
+      },
+      "outside_comments_sha256": "4da756f02659ae5b131ffa83a609b67c4042542801e91532b7827efc2724c222",
+      "edits": [
+        {
+          "start": 596,
+          "end": 853,
+          "before": "/-- Under a concave objective with a unique maximizer on a convex inequality region, a point\nsatisfying a second convex inequality strictly admits a strict improvement on its zero-level\nslice whenever the unique maximizer violates that second inequality. -/",
+          "after": "/-- For a concave objective with a unique maximizer on a convex inequality region, a point\nstrictly satisfying a second convex inequality can be improved on its zero-level\nslice whenever the unique maximizer violates that second inequality. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/DescentDirection.lean",
+      "before_sha256": "243237c1c920118811e609b3ae9ee370dd054c562ea0fe15b11c1264112c3a70",
+      "after_sha256": "0f2071255d76af67360ae9028f7a80e4e2e55df4aa76f00998a6acc30db76b7f",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Optimization/Optimality/DescentDirection.lean",
+        "sha256": "243237c1c920118811e609b3ae9ee370dd054c562ea0fe15b11c1264112c3a70"
+      },
+      "outside_comments_sha256": "455fefe3ff377d6852f248ed52343b4b69f733e6d3c3040d91fc750a3b78c918",
+      "edits": [
+        {
+          "start": 1239,
+          "end": 1426,
+          "before": "/-- A descent direction is equivalently a nonzero direction admitting a negative right-limit\nof the right directional difference quotient of `f` at `x`, formed with step sizes `α > 0`. -/",
+          "after": "/-- A descent direction is equivalently a nonzero direction with a negative right-limit\nof the right directional difference quotient of `f` at `x`, formed with step sizes `α > 0`. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/KKT.lean",
+      "before_sha256": "5995240b554c42b2c07245a3433c7618b0a97171f218bd8fc3ab3bbc3b13eae3",
+      "after_sha256": "c6292fec82866ecce6161342d4a1fa0413080f2645f9a596a8566dc464a808c6",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Optimization/Optimality/KKT.lean",
+        "sha256": "5995240b554c42b2c07245a3433c7618b0a97171f218bd8fc3ab3bbc3b13eae3"
+      },
+      "outside_comments_sha256": "dd25dd84a0a32930b5f337b13c7a13296fcb26e15ad2ee50730c5ffac14c3d53",
+      "edits": [
+        {
+          "start": 949,
+          "end": 1187,
+          "before": "/-- A local minimum whose linearized directions lie in the positive tangent cone\nadmits mixed Lagrange multipliers. The displayed vectors are explicit; this\nseparates constraint qualification from derivative and representation choices. -/",
+          "after": "/-- A local minimum whose linearized directions lie in the positive tangent cone\nhas mixed Lagrange multipliers. The displayed vectors are explicit; this\nseparates constraint qualification from derivative and representation choices. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Order/OrderedSet.lean",
+      "before_sha256": "dd4aacd9bc031938b25530974926e1362bdf9bfd495826081bb6e2c0de3ff47e",
+      "after_sha256": "bef32f45fc9f5961e6a0beddbe41716284b65dee91feed87eb340b53b554ea86",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Order/OrderedSet.lean",
+        "sha256": "dd4aacd9bc031938b25530974926e1362bdf9bfd495826081bb6e2c0de3ff47e"
+      },
+      "outside_comments_sha256": "ded87b52e9a689ce2a8f7fd678082035e4f2d2210d3541d5e31dfb9d66374f81",
+      "edits": [
+        {
+          "start": 2413,
+          "end": 2491,
+          "before": "/-- A set in an ordered set is bounded above when it admits an upper bound. -/",
+          "after": "/-- A set in an ordered set is bounded above when it has an upper bound. -/",
+          "occurrences": 1
+        },
+        {
+          "start": 2567,
+          "end": 2644,
+          "before": "/-- A set in an ordered set is bounded below when it admits a lower bound. -/",
+          "after": "/-- A set in an ordered set is bounded below when it has a lower bound. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Topology/Connected.lean",
+      "before_sha256": "abc79dd94f845ed204788ad53290c0a34ca23f6185b8f33d979b7067cd48b60d",
+      "after_sha256": "8c66ec35c8c15ad38a48e6b4a131b31a645c5222b20a01360dcb3529a4a4c89f",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Topology/Connected.lean",
+        "sha256": "abc79dd94f845ed204788ad53290c0a34ca23f6185b8f33d979b7067cd48b60d"
+      },
+      "outside_comments_sha256": "6575fec26c84838c0c218cce76a89cb492b006202bb7d780f83559cc43b16786",
+      "edits": [
+        {
+          "start": 227,
+          "end": 358,
+          "before": "/-- A topological space admits a separation into disjoint nonempty open sets exactly when its\nuniversal set is not preconnected. -/",
+          "after": "/-- A topological space has a separation into disjoint nonempty open sets exactly when its\nuniversal set is not preconnected. -/",
+          "occurrences": 1
+        }
+      ]
+    },
+    {
+      "path": "ReasLib/Topology/CoordinateBox.lean",
+      "before_sha256": "33995375d4b149af64111711f581fedb35fc7634e5506e4110ca14ef60532890",
+      "after_sha256": "bb07d4b454d29e1711ee8f51f61021c316a1f76e71a12e27cf8727b3b9463c50",
+      "before_source": {
+        "path": "experiment/optlib-merge/runtime/comment-cleanup-047/before/ReasLib/Topology/CoordinateBox.lean",
+        "sha256": "33995375d4b149af64111711f581fedb35fc7634e5506e4110ca14ef60532890"
+      },
+      "outside_comments_sha256": "45b7deada2593ab5c9a9e834b3d00c241542891b0f0ce56a045ad6dc64e44703",
+      "edits": [
+        {
+          "start": 2120,
+          "end": 2233,
+          "before": "/-- An open set in a finite real product admits a countable subcover by coordinate open boxes\ncontained in it. -/",
+          "after": "/-- An open set in a finite real product has a countable subcover by coordinate open boxes\ncontained in it. -/",
+          "occurrences": 1
+        }
+      ]
+    }
+  ],
+  "changed_files": 26,
+  "changed_comment_blocks": 36,
+  "reworded_occurrences": 36,
+  "pending_candidate_046": {
+    "path": "experiment/optlib-merge/docs/sqrt-uniform-046-plan.json",
+    "sha256": "31d6cfc1c7c78c6823b925d7f3a3b9688aaa1d4b7c2b69bb62523c9eeb1d6514"
+  },
+  "automation_status": "PAUSED",
+  "new_theorems": 0,
+  "new_definitions": 0,
+  "proof_changes": 0,
+  "lean_checks": 0,
+  "verification_method": "Exact explicit comment replacements; nested-comment/string-aware lexer verifies every byte outside comments and every untouched formal module. No regression rebuild for documentation-only edits."
+}

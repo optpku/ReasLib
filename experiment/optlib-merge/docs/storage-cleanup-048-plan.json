@@ -1,0 +1,3442 @@
+{
+  "revision_id": "storage-cleanup-048",
+  "branch": "optlib-merge",
+  "head_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "user_instruction": "可以把不需要的中间文件删除一下，包括experiments里面是否也有不需要的文件？",
+  "scope": "Only untracked, unreferenced superseded runtime intermediates. No mathematical content or accepted evidence deletion.",
+  "root": "experiment/optlib-merge/runtime",
+  "reference_inventory": {
+    "path": "experiment/optlib-merge/runtime/storage-cleanup-048/reference-inventory.json",
+    "sha256": "a48d87fded1ba101f34c19d8c347d83fcb49ac9bb53ed215b978c77653e2633c"
+  },
+  "additional_mentions": {
+    "path": "experiment/optlib-merge/runtime/storage-cleanup-048/additional-root-mentions.json",
+    "sha256": "0c68ecb716054540a692206bc676ba0383a0f065c8529222cf07d57113cc05c2"
+  },
+  "historical_note": "BCD v1-v6 are explicitly unaccepted_superseded/byv7. Historical preliminary plan references inspected; current accepted017 is frozenv7. Bare-name3exceptions retained.",
+  "protected_dirs": [
+    "admm-block-optimality",
+    "admm-block-optimality-v3",
+    "admm-block-optimality-v4",
+    "admm-block-preparation",
+    "admm-calculus",
+    "admm-calculus-v4",
+    "admm-convergence-preparation",
+    "admm-descent-preparation",
+    "admm-foundation-preparation",
+    "admm-original-preparation",
+    "admm-public-v1",
+    "admm-public-v2",
+    "admm-shared-043",
+    "admm-young-038",
+    "algorithms-025",
+    "architecture",
+    "bcd-027",
+    "bcd-final-installed",
+    "bcd-final-installed-v3",
+    "bcd-public-v7",
+    "bcd-variable-029",
+    "canonical-023",
+    "canonical-023-v1",
+    "comment-cleanup-047",
+    "constrained-affine-preparation",
+    "constrained-aux",
+    "constrained-aux-v1-rejected",
+    "constrained-completion",
+    "constrained-completion-v2",
+    "constrained-foundation",
+    "constrained-linear",
+    "constrained-local",
+    "constrained-regular-map",
+    "constrained-resources",
+    "constrained-resources-v2",
+    "copyright-026",
+    "ereal-cluster-032",
+    "ereal-descent-033",
+    "ereal-kl-035",
+    "ereal-length-036",
+    "ereal-power-037",
+    "ereal-stationarity-030",
+    "ereal-transport-031",
+    "ereal-value-034",
+    "expanded-owner-audits",
+    "file-headers-024",
+    "final-complete-schema-preflight",
+    "final-owner-preparation",
+    "final-owner-preparation-result",
+    "final-owner-preparation-result-v3",
+    "final-smoke-syntax-fixed",
+    "formal-algorithms-v3",
+    "frechet-convex-dependencies",
+    "image-operations-dependencies",
+    "indicator",
+    "kl-rates-039",
+    "kl-tail-044",
+    "mathematics-020",
+    "mathematics-020-final",
+    "mathematics-020-preflight",
+    "optlib-final-public",
+    "optlib-final-public-v6",
+    "optlib-final-public-v7",
+    "optlib-resource-leaf-0",
+    "optlib-resource-leaf-1",
+    "optlib-resource-leaf-2",
+    "optlib-resource-leaf-3",
+    "pg-explicit-041",
+    "pg-rates-040",
+    "polish-028",
+    "quasiconvex-dependencies",
+    "quota-frontier-042",
+    "refined-catalog-019",
+    "refinement-owner-audits",
+    "source-4.13",
+    "sqrt-uniform-046",
+    "subdiff-calculus-045",
+    "subdifferential-021-final",
+    "subdifferential-021-preflight",
+    "subdifferential-022-final",
+    "subdifferential-022-v2-final",
+    "weak-duality",
+    "weak-duality-preparation",
+    "weak-duality-v2"
+  ],
+  "delete_dirs": [
+    "formal-algorithms-prototype",
+    "admm-public-prototype",
+    "bcd-public-v5",
+    "bcd-public-v4",
+    "bcd-public-v2",
+    "bcd-public-v3",
+    "bcd-public-v1",
+    "bcd-public-v6",
+    "final-kernel-and-deep-preflight",
+    "final-full-audit-preflight",
+    "bcd-original-preparation",
+    "bcd-convergence-preparation",
+    "optlib-final-completion",
+    "bcd-public-prototype",
+    "admm-bounded-preparation",
+    "admm-cluster-preparation",
+    "bcd-scheme-preparation",
+    "admm-asymptotic-preparation",
+    "bcd-connected-preparation",
+    "bcd-foundation-preparation",
+    "bcd-kl-public-reuse-v1",
+    "named-resource-certificate-preflight",
+    "sgm-public-prototype",
+    "formal-algorithms-organize",
+    "kl-convergence-v1",
+    "finite-length-preparation",
+    "kl-convergence-v2",
+    "bcd-final-installed-v2",
+    "final-owner-preparation-result-v2",
+    "kl-convergence-v3"
+  ],
+  "delete_files": [
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/after-full-expressions.json",
+      "sha256": "d67104f9df9eeccd88000b93c65cbc4514fbbb19881e4e24f7b5f59ab67987a3",
+      "bytes": 116980344
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/after-full-expressions.lean",
+      "sha256": "be9925c98d019b658baf62e399562335d5316ccfc491a3f7f9efead03c0ecc19",
+      "bytes": 35462
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/audit-full-expressions.json",
+      "sha256": "32f2538da0f81c64dc2ee06098e2aa2f0a502ff8c5e6d48d7da7594a764f1bff",
+      "bytes": 122474474
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/full-audit.lean",
+      "sha256": "9afeafe568a8315770c76e14af8f25bd3f49fe7362e27a569b6e58cd7bd2cd24",
+      "bytes": 18683
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/full-audit.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-prototype/preflight.json",
+      "sha256": "dbe3dd88458be3f951dfc1e15ba00cf8f4fb60b13f792f186258957e500651f3",
+      "bytes": 19739
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/133515509580-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/133523528866-Convergence.lean.log",
+      "sha256": "e0c8020b27f375ac1cbe1e8f1f94a683f49507381c5429fefabcb1b11e4b83b3",
+      "bytes": 42084
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/133715760879-Convergence.lean.log",
+      "sha256": "edaaa977be80cfcfe2844497c1964f761f3b78dd0b66ace68a09aeea0991ac2a",
+      "bytes": 41876
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/133758340872-Convergence.lean.log",
+      "sha256": "56029ce02ae12cc3dd3cb7a330e2ae93d968f5437a9e58ec77177a89d8743365",
+      "bytes": 41882
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/134450639274-Convergence.lean.log",
+      "sha256": "9581869d3e7cbdc5e2d0b8ea3a3bae48aeca3388674352fa6703b61e0db600ae",
+      "bytes": 41882
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/134852860223-Convergence.lean.log",
+      "sha256": "e70359307046283e620a0f6e699df03f28541c10789d37e8f9a30251550c1724",
+      "bytes": 27141
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135120834784-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135124788487-Convergence.lean.log",
+      "sha256": "3a67f99df2bd43b5c8ed5d8569ef091816ac74bb4b4a10044d631351ba77e04b",
+      "bytes": 12647
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135316132988-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135319982906-Convergence.lean.log",
+      "sha256": "605ab6203804e9bc6d12802d398bff1ed576b4bff047f5a9bc6ef65b8068aa8c",
+      "bytes": 1380
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135541182952-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135544355502-Convergence.lean.log",
+      "sha256": "e2364812da49b13011677599ee674f5c13d64204962becb23a77d7cebeabc682",
+      "bytes": 915
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135823551527-ADMMPublicRecovery.lean.log",
+      "sha256": "69051abdaf3169cfe8adb2bc9d8dd7a718f0583bc94bbf0d8dd3bdce0dcdf07f",
+      "bytes": 467
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135832530030-ADMMPublicSmoke.lean.log",
+      "sha256": "856715f543751255a9825b8f8b422b99843e05658f5dcf1452e2d8cc641ac9d7",
+      "bytes": 136
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/135954287069-ADMMPublicRecovery.lean.log",
+      "sha256": "6e6cf3c467637c0aa52b963d863cecf590ed2165c04fe2ba6e9df87f8b57a6d0",
+      "bytes": 467
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/140000151414-ADMMPublicSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/144135419377-ADMMPublicRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/144142339802-ADMMPublicSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/after-full-expressions.json",
+      "sha256": "ea6a0c14905a50cebabc00a31fd0de030da330dbdbb80b15ac21107ca765af9b",
+      "bytes": 116753796
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/after-full-expressions.lean",
+      "sha256": "dc6ec3491880e08384529cb612c565b875078803b6441c5d75c6731c53dd35b8",
+      "bytes": 35281
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/audit-full-expressions.json",
+      "sha256": "9e46bab3ff6c38b16ea8046a5e44aaf02f6f3ead46240ffdce8772fe022028b6",
+      "bytes": 121937966
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/corrected-audit-result.json",
+      "sha256": "20bc146d8878f94055e89076385a5d8917d1b258f47178dfde15788bfe3c3e7c",
+      "bytes": 566
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/full-audit-corrected.lean",
+      "sha256": "fd633202abf6b2eefa3986fca6445b62110f312288eeb40471592f5b1bc9ecc1",
+      "bytes": 17684
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/full-audit-corrected.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/latest-checks.json",
+      "sha256": "4b891c1ed5d2c012f7a03ffd78e875cfc47162d5471c06a02932d742d0a94d2c",
+      "bytes": 1305
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/latest-results.json",
+      "sha256": "3e2bad8f84a4e6195fc9a84862fbb46c33bf632cae5fdc95c22dfec22a6e6613",
+      "bytes": 1284
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-public-prototype/probe.lean",
+      "sha256": "cc7fcda8604e6ec198d1d9a2ba17bf3ae8e1f9ec6b8089a1927f69e443ae3a00",
+      "bytes": 11536
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/after-full-export-result.json",
+      "sha256": "93008c899477d5e6addaee4bb3487f862e473070d95c2c5c8cac0d3d731f8bb6",
+      "bytes": 548
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/after-full-expressions.json",
+      "sha256": "6cac7434452252f678bba78056c529a743d0881925421fc65e4eceed38bcdebc",
+      "bytes": 110729193
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/after-full-expressions.lean",
+      "sha256": "52ae9346ae647590d87e70b654c69025f59962c459c0a7b5dfa53be4353a457f",
+      "bytes": 35175
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/audit-full-expressions.json",
+      "sha256": "62aab0b5659a68f88a0c2376111410bb752fb4f87c51adc2da42065b6caea5dc",
+      "bytes": 6940870
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/audit-preflight.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/background-status.json",
+      "sha256": "1eea3066b405d5e12491c6b331c9b29dc9530b602229f49c0176b8b26b7c1c9f",
+      "bytes": 379
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/002_002_002_002_002_002_calculationadd-full-audit.lean",
+      "sha256": "26f4df6e4b5076189f02554abac6890f21ae853cca9303882fcb28aeafcc3183",
+      "bytes": 14448
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/004_004_004_004_004_004_calculationsmul-full-audit.lean",
+      "sha256": "571f58403e91e389425e55b991a7f7c640ad2fa4616c6dd1aad2787a1b043045",
+      "bytes": 8650
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/006_006_006_006_006_006_calculationcompletion-full-audit.lean",
+      "sha256": "4cdabc15931c7082da8bf6691911be58b0fe06ca3c6a50cb32a403e0f4d7b7d5",
+      "bytes": 7961
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/008_008_008_008_008_008_lemmas-full-audit.lean",
+      "sha256": "be2b2b4b3c8b864d4fa105bfa75a6dde8a8253b652edf6678b77f7336c6d085d",
+      "bytes": 17819
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/011_011_011_011_011_011_convexfunction-full-audit.lean",
+      "sha256": "59e1cfba28d31dc51840a3a297ebe20fd74d64303b0191203e25604e52cdae07",
+      "bytes": 9075
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/014_014_014_014_014_014_optimality-full-audit.lean",
+      "sha256": "0b1621ed83f03f5cad3fbbbaad591de5b97da98bc8ee0ae8ec6e6c72822b36b4",
+      "bytes": 3166
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/017_017_017_017_017_017_lsmooth-full-audit.lean",
+      "sha256": "8339127a3d7328a431bec5b12d35800668c2ef66f30a5e90b3572b8ad7116bd7",
+      "bytes": 8426
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/020_020_020_020_020_020_gd-full-audit.lean",
+      "sha256": "7df1648829979384376eb32a84b5d508db5e2e95db17b604c3737d56455ac7f2",
+      "bytes": 8737
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/023_023_023_023_023_023_strong-full-audit.lean",
+      "sha256": "ba86396f239e1aa19b3923323fbc373651dd36049aed3e566f5de2f94f6d2ab4",
+      "bytes": 4742
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/026_026_026_026_026_026_gdstrong-full-audit.lean",
+      "sha256": "bb4493e6206a6a89bc5f69895051e3efab78ae2cd3954a28273b13679fec62ab",
+      "bytes": 3163
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/029_029_029_029_029_029_banach-full-audit.lean",
+      "sha256": "f28f2c9418d48aea4e554139a4f21496285628ba2b29e2e53e0e900843bc418f",
+      "bytes": 4712
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/032_032_032_032_032_032_subgradient-view-full-audit.lean",
+      "sha256": "789e7eeafd5e85f155f4913aba86a6cc15291603c5ac70fa3f162d1240d7e0eb",
+      "bytes": 10339
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/034_034_034_034_034_034_subgradient-properties-full-audit.lean",
+      "sha256": "edd8ead3a20413bf94a897b7c7d0905e4abc179083a6a25b5577c892390fbd56",
+      "bytes": 8022
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/036_036_036_036_036_036_subgradient-computation-full-audit.lean",
+      "sha256": "1417e43c00a2a33595dd7c1e5ae7da589e3cff9850d8593d6455e3e4cbbdc0cf",
+      "bytes": 6266
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/038_038_038_038_038_038_minima-compact-full-audit.lean",
+      "sha256": "6a7e7c7892ea111a4e57c8c2a35fcb832186b564541b724154d557ae6c0160ff",
+      "bytes": 1556
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/041_041_041_041_041_041_prox-views-full-audit.lean",
+      "sha256": "799c81f31fe4124d3ffd2878e1d2ac5f4497c963a112c5e27860ce6691948237",
+      "bytes": 7023
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/045_045_045_045_045_045_prox-final-full-audit.lean",
+      "sha256": "dfd7986cd1d8a059169afdc6138851172abe4513d9576f0ab8bcab404362f10f",
+      "bytes": 5353
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/047_047_047_047_047_047_minima-final-full-audit.lean",
+      "sha256": "abe1347d6f39aba5730b912b1b8067b8fd411eadd15cdb66f59b82e185157cf3",
+      "bytes": 3138
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/050_050_050_050_050_050_pg-full-audit.lean",
+      "sha256": "4528f2da83b86c551004192a92e372012257db87500ea17818061ee3175115db",
+      "bytes": 4360
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/053_053_053_053_053_053_ns-full-audit.lean",
+      "sha256": "02c64ca4f131b564ace4a9af6329ab5cd7335b325937f8c3df663d7397de9ae9",
+      "bytes": 6655
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/056_056_056_056_056_056_naf-full-audit.lean",
+      "sha256": "18a3d98656602b102c299b73533850d13874cdfa79dc2cbae53272c41eef1bce",
+      "bytes": 10938
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/059_059_059_059_059_059_nas-full-audit.lean",
+      "sha256": "8f5861ea1e766586e85accb4b8a42c35400504658fbae1ee2f3830da5f8aa2f7",
+      "bytes": 11776
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/061_061_061_061_061_061_inv-full-audit.lean",
+      "sha256": "a3206ede6e51c57f3fc87789a7bade284577ea7d92754c5f81a39780f9d50482",
+      "bytes": 3961
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/063_063_063_063_063_063_scheme-full-audit.lean",
+      "sha256": "0f829f7ba7dbb2f5a9db40774c79e5f99c98108b97cf6542b8c0c7330136f3c6",
+      "bytes": 17387
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/065_065_065_065_065_065_lasso-algebra-full-audit.lean",
+      "sha256": "2f6868385b8e8980c25073abfbac3f62c7ef8ab3867a42025ccc65b13ab680b1",
+      "bytes": 2855
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/067_067_067_067_067_067_lasso-analysis-full-audit.lean",
+      "sha256": "feb02193915bed60ba7ff18fc1b7f54ea04d15a5afea9eb9a7a907dcc423c430",
+      "bytes": 4440
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/069_069_069_069_069_069_lasso-prox-full-audit.lean",
+      "sha256": "38a9632a50fd9d2468ace6b8c861d8ba61fc1a19d5c5aa542f23aa755fc6da7a",
+      "bytes": 2905
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/certificates/071_071_071_071_071_071_lasso-data-full-audit.lean",
+      "sha256": "85ab177faaf5c372456e556b577d0f26afed247d9def287f6a47d20afb8cca8a",
+      "bytes": 10997
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_002_002_002_002_002_002_calculationadd-full-audit.lean.log",
+      "sha256": "fa87a00e56859672054a0dbc3a0025f480d95ec7074e4a85dd458f6e4136a63b",
+      "bytes": 124220
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_004_004_004_004_004_004_calculationsmul-full-audit.lean.log",
+      "sha256": "1ba517b010c1f4d36d8e46eff4323d61bc4163ddfbe2ec4ab806fb8c561fe085",
+      "bytes": 162866
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_006_006_006_006_006_006_calculationcompletion-full-audit.lean.log",
+      "sha256": "0d324edd369110cb60ef43d1e1645021c982aa586e7e1bddfb770a6424dea71e",
+      "bytes": 709317
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_008_008_008_008_008_008_lemmas-full-audit.lean.log",
+      "sha256": "d309f9a551407a3ff4ba0ebcacac033923904a36959b4da89c695c132e57dd83",
+      "bytes": 190612
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_011_011_011_011_011_011_convexfunction-full-audit.lean.log",
+      "sha256": "b68888498cc90198e9415fd9e2285fe3b784a85aa16de1cc5a2b936879ab24bb",
+      "bytes": 167701
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_014_014_014_014_014_014_optimality-full-audit.lean.log",
+      "sha256": "7f3795076c2d009d097859c7ca071ad14db9f93091782d147cac54b13a354f8e",
+      "bytes": 32252
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_017_017_017_017_017_017_lsmooth-full-audit.lean.log",
+      "sha256": "4aef3e5567a0008bd4359859e02bc3aa71e86a2fe4578c9475fb97d94d8330cc",
+      "bytes": 106625
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_020_020_020_020_020_020_gd-full-audit.lean.log",
+      "sha256": "197cf8d54e83a58dbeedfb93435d204fc1cd84e1bc4543d7319c22d2b102b381",
+      "bytes": 115821
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_023_023_023_023_023_023_strong-full-audit.lean.log",
+      "sha256": "3db7cd35fe69f8f2310c0f5e3131c66903aa19a26a7101429eeb5a6ff54d5137",
+      "bytes": 70042
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_026_026_026_026_026_026_gdstrong-full-audit.lean.log",
+      "sha256": "d3e675f988484886a51bf0fea68526b3cdfbd236bb5f0fbc8119413e517cde87",
+      "bytes": 42560
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_029_029_029_029_029_029_banach-full-audit.lean.log",
+      "sha256": "6a2f22325557f5049d7acec5e4cd3489d0405884868ec6107c7b22c798735755",
+      "bytes": 51295
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_032_032_032_032_032_032_subgradient-view-full-audit.lean.log",
+      "sha256": "6670cdc646502aa96807dc81e850e98a675af5bc829b8715672e8e1e9d34b871",
+      "bytes": 451780
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_034_034_034_034_034_034_subgradient-properties-full-audit.lean.log",
+      "sha256": "a6d3486174abc741fbb0f3a7dc24efadb599f7d5908a9e0322e8a306a22ce943",
+      "bytes": 161336
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_036_036_036_036_036_036_subgradient-computation-full-audit.lean.log",
+      "sha256": "a6735b3048c003cde2d6185c028dbee15e18a4b425832ea218024f154eefd781",
+      "bytes": 51098
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_038_038_038_038_038_038_minima-compact-full-audit.lean.log",
+      "sha256": "b8f9a902b7ec7185f27600af849a8bb085adc1da84eebd6723a97c68f182b125",
+      "bytes": 9824
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_041_041_041_041_041_041_prox-views-full-audit.lean.log",
+      "sha256": "46f99293fc632337c08b1806224efbe617e63180e95215ad74651e25e8dab70a",
+      "bytes": 73026
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_045_045_045_045_045_045_prox-final-full-audit.lean.log",
+      "sha256": "61e8c0d3a4f52722f059957286b5d2b44a81277055700ce3dc96a2d946f1b8b3",
+      "bytes": 141771
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_047_047_047_047_047_047_minima-final-full-audit.lean.log",
+      "sha256": "7a73d22cd8419bc77db665fa2f39242bd7d070bee166ea337e0178bf3b7d1985",
+      "bytes": 20963
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_050_050_050_050_050_050_pg-full-audit.lean.log",
+      "sha256": "232c3768c825a330e160affd188f2faeaa1a025811dd8d24229ddd4a98b0040e",
+      "bytes": 116550
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_053_053_053_053_053_053_ns-full-audit.lean.log",
+      "sha256": "44755e39c95d0ca4b41d240cc87fa4c71c1de6f003e8384c4cad9acb22849f74",
+      "bytes": 167968
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_056_056_056_056_056_056_naf-full-audit.lean.log",
+      "sha256": "4e82c4980f8455d37a2c6a268bf51559e807b6c6982922c6868bde0d99aa2bba",
+      "bytes": 337157
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_059_059_059_059_059_059_nas-full-audit.lean.log",
+      "sha256": "df0e40dab2c7a583f11ccc0b0e74cb4f84a4d3105e5e669afe72dadddc697abd",
+      "bytes": 451688
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_061_061_061_061_061_061_inv-full-audit.lean.log",
+      "sha256": "4faeec487a1a8459f1fe8a53b55096fe7d1cf04e1872cb0e04b259fb2e72152d",
+      "bytes": 1287917
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_063_063_063_063_063_063_scheme-full-audit.lean.log",
+      "sha256": "5563fd504cd95660a56ba41dee81c2cdefd41e56757ec25eada3f6da63e1d22e",
+      "bytes": 1790602
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_065_065_065_065_065_065_lasso-algebra-full-audit.lean.log",
+      "sha256": "74d2a249827dac1109b7642202b9acac432c093256d214823447207eeca7e021",
+      "bytes": 25862
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_067_067_067_067_067_067_lasso-analysis-full-audit.lean.log",
+      "sha256": "fcdbbba9fd9152f6e86e98bbc831e21f8f8959a9a994f8480913c88e00a4f734",
+      "bytes": 198047
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_069_069_069_069_069_069_lasso-prox-full-audit.lean.log",
+      "sha256": "780a791d032e08d06beb156d653e8ed9ddc358976d28f3c8c96c2c737fd4be3b",
+      "bytes": 12412
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_runtime_bcd-public-v5_certificates_071_071_071_071_071_071_lasso-data-full-audit.lean.log",
+      "sha256": "3e2e95fd7ba2fd71739d0ddfea2a853c033bca2c3622970350f4546a5a59904a",
+      "bytes": 482194
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ADMMSchemeRecovery.lean.log",
+      "sha256": "c9196ab25c0c15813d3e7644200ec5c8682456f636762b0836f69b5d7744d334",
+      "bytes": 575
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_BanachDataRecovery.lean.log",
+      "sha256": "75f9a9df75671fb1e290431e804f2c4a5123b6d1259efa83aa194a30ad8ae724",
+      "bytes": 482
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_BanachRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_CalculationAddRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_CalculationCompletionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_CalculationSMulRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ConvexFunctionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ConvexFunctionSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_GDDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_GDRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_GDSmoke.lean.log",
+      "sha256": "9be592a0c465cb6b7c7fe6852222f7fdbaebfb4f5d67ee4f2c711eb29b65cee9",
+      "bytes": 1375
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_GDStrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_GDStrongSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_InvBoundedRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LSmoothRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LSmoothSmoke.lean.log",
+      "sha256": "f3c249e024b87d434eb31a2d36f8aa2f666e5e67e18ef352fa5e28731802e73b",
+      "bytes": 206
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LassoAlgebraRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LassoAnalysisRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LassoDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LassoProxRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_LemmasRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_MinimaCompactRecovery.lean.log",
+      "sha256": "45bc7c4172142a0493b291f769a37907e25f2b4bc098a53dcbfa5d754e22bd7d",
+      "bytes": 1316
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_MinimaFinalRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovFirstDataRecovery.lean.log",
+      "sha256": "c72083ebbe7fc4c332687650ce86adcb1ec7be9279e27d06a8f5931426e4d9a8",
+      "bytes": 896
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovFirstRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovSecondDataRecovery.lean.log",
+      "sha256": "99ef47606db1cb988bbc85a3550070cff4b5b081bdfd6a5c377945fbf00e2223",
+      "bytes": 900
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovSecondRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovSmoothDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_NesterovSmoothRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_OptimalityRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_OptimalitySmoke.lean.log",
+      "sha256": "89ce177ee135d303bdf9690c9bdc79094f2a31b65c9540b4b4464d5aa7e00f52",
+      "bytes": 209
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_PGDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_PGRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ProxChoiceRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ProxExistenceRecovery.lean.log",
+      "sha256": "3d592f553e56f9d8a0a3c9bbe6ab20624a423298bc005ec5134aa96814499ca7",
+      "bytes": 952
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ProxFinalRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ProxViewsDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_ProxViewsRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_SGMLipschitzRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_StrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_StrongSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_SubgradientComputationRecovery.lean.log",
+      "sha256": "6351d95a65cb33e31e11dec1440262b1ac49a27ad0b4984a8dc3d6909a0a5d3f",
+      "bytes": 194
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_SubgradientPropertiesRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_SubgradientViewDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/compile/experiment_optlib-merge_tests_SubgradientViewRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/consumer-partial.json",
+      "sha256": "8ecebf6616af636712aecbbd190c413de9cc7f0faaba0affe046099aeccb5d1e",
+      "bytes": 76916
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/consumer-run-context.json",
+      "sha256": "2e7ca9953a96f8b614b8b4fd80d7ec9cbc0be1a451fb53c83f8577a0ac6ccf5e",
+      "bytes": 1527954
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/core-context.json",
+      "sha256": "7ac937d49be89ea32a144a0fa060de5d886bba6eade16b0b6fe7e7dc828eb155",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/core-partial.json",
+      "sha256": "cb9dd84b9e3a21469379cb743954bb9b3322617a35ed781ed71d06643eadfd26",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/core-results.json",
+      "sha256": "cb9dd84b9e3a21469379cb743954bb9b3322617a35ed781ed71d06643eadfd26",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/expression-comparison.json",
+      "sha256": "f4137d634339903cb650966089d397a9a21b6ba371c1094d7efecb5ec4290745",
+      "bytes": 322367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v5/full-audit.lean",
+      "sha256": "0446234bb6162f9127484cdb32545ee3fc971bd71204730d90d45aab4e8e7e06",
+      "bytes": 4558
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/after-full-export-result.json",
+      "sha256": "143c44dc4ec1811eee9a40167fa743869dc7737483120f9b7c149638f0fed584",
+      "bytes": 548
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/after-full-expressions.json",
+      "sha256": "6cac7434452252f678bba78056c529a743d0881925421fc65e4eceed38bcdebc",
+      "bytes": 110729193
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/after-full-expressions.lean",
+      "sha256": "7562abbca3a2d664534efb54ac03129a66d7a5d1271268b53db5ad63f13b3a97",
+      "bytes": 35175
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/background-status.json",
+      "sha256": "eb54cd9569de931b9c2fac4141f56580e79e2e8b436d30203211db1b0674e2b3",
+      "bytes": 379
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/002_002_002_002_002_002_calculationadd-full-audit.lean",
+      "sha256": "26f4df6e4b5076189f02554abac6890f21ae853cca9303882fcb28aeafcc3183",
+      "bytes": 14448
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/004_004_004_004_004_004_calculationsmul-full-audit.lean",
+      "sha256": "571f58403e91e389425e55b991a7f7c640ad2fa4616c6dd1aad2787a1b043045",
+      "bytes": 8650
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/006_006_006_006_006_006_calculationcompletion-full-audit.lean",
+      "sha256": "4cdabc15931c7082da8bf6691911be58b0fe06ca3c6a50cb32a403e0f4d7b7d5",
+      "bytes": 7961
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/008_008_008_008_008_008_lemmas-full-audit.lean",
+      "sha256": "be2b2b4b3c8b864d4fa105bfa75a6dde8a8253b652edf6678b77f7336c6d085d",
+      "bytes": 17819
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/011_011_011_011_011_011_convexfunction-full-audit.lean",
+      "sha256": "59e1cfba28d31dc51840a3a297ebe20fd74d64303b0191203e25604e52cdae07",
+      "bytes": 9075
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/014_014_014_014_014_014_optimality-full-audit.lean",
+      "sha256": "0b1621ed83f03f5cad3fbbbaad591de5b97da98bc8ee0ae8ec6e6c72822b36b4",
+      "bytes": 3166
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/017_017_017_017_017_017_lsmooth-full-audit.lean",
+      "sha256": "8339127a3d7328a431bec5b12d35800668c2ef66f30a5e90b3572b8ad7116bd7",
+      "bytes": 8426
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/020_020_020_020_020_020_gd-full-audit.lean",
+      "sha256": "7df1648829979384376eb32a84b5d508db5e2e95db17b604c3737d56455ac7f2",
+      "bytes": 8737
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/023_023_023_023_023_023_strong-full-audit.lean",
+      "sha256": "ba86396f239e1aa19b3923323fbc373651dd36049aed3e566f5de2f94f6d2ab4",
+      "bytes": 4742
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/026_026_026_026_026_026_gdstrong-full-audit.lean",
+      "sha256": "bb4493e6206a6a89bc5f69895051e3efab78ae2cd3954a28273b13679fec62ab",
+      "bytes": 3163
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/029_029_029_029_029_029_banach-full-audit.lean",
+      "sha256": "f28f2c9418d48aea4e554139a4f21496285628ba2b29e2e53e0e900843bc418f",
+      "bytes": 4712
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/032_032_032_032_032_032_subgradient-view-full-audit.lean",
+      "sha256": "789e7eeafd5e85f155f4913aba86a6cc15291603c5ac70fa3f162d1240d7e0eb",
+      "bytes": 10339
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/034_034_034_034_034_034_subgradient-properties-full-audit.lean",
+      "sha256": "edd8ead3a20413bf94a897b7c7d0905e4abc179083a6a25b5577c892390fbd56",
+      "bytes": 8022
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/036_036_036_036_036_036_subgradient-computation-full-audit.lean",
+      "sha256": "1417e43c00a2a33595dd7c1e5ae7da589e3cff9850d8593d6455e3e4cbbdc0cf",
+      "bytes": 6266
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/038_038_038_038_038_038_minima-compact-full-audit.lean",
+      "sha256": "6a7e7c7892ea111a4e57c8c2a35fcb832186b564541b724154d557ae6c0160ff",
+      "bytes": 1556
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/041_041_041_041_041_041_prox-views-full-audit.lean",
+      "sha256": "799c81f31fe4124d3ffd2878e1d2ac5f4497c963a112c5e27860ce6691948237",
+      "bytes": 7023
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/045_045_045_045_045_045_prox-final-full-audit.lean",
+      "sha256": "dfd7986cd1d8a059169afdc6138851172abe4513d9576f0ab8bcab404362f10f",
+      "bytes": 5353
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/047_047_047_047_047_047_minima-final-full-audit.lean",
+      "sha256": "abe1347d6f39aba5730b912b1b8067b8fd411eadd15cdb66f59b82e185157cf3",
+      "bytes": 3138
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/050_050_050_050_050_050_pg-full-audit.lean",
+      "sha256": "4528f2da83b86c551004192a92e372012257db87500ea17818061ee3175115db",
+      "bytes": 4360
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/053_053_053_053_053_053_ns-full-audit.lean",
+      "sha256": "02c64ca4f131b564ace4a9af6329ab5cd7335b325937f8c3df663d7397de9ae9",
+      "bytes": 6655
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/056_056_056_056_056_056_naf-full-audit.lean",
+      "sha256": "18a3d98656602b102c299b73533850d13874cdfa79dc2cbae53272c41eef1bce",
+      "bytes": 10938
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/059_059_059_059_059_059_nas-full-audit.lean",
+      "sha256": "8f5861ea1e766586e85accb4b8a42c35400504658fbae1ee2f3830da5f8aa2f7",
+      "bytes": 11776
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/061_061_061_061_061_061_inv-full-audit.lean",
+      "sha256": "a3206ede6e51c57f3fc87789a7bade284577ea7d92754c5f81a39780f9d50482",
+      "bytes": 3961
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/063_063_063_063_063_063_scheme-full-audit.lean",
+      "sha256": "0f829f7ba7dbb2f5a9db40774c79e5f99c98108b97cf6542b8c0c7330136f3c6",
+      "bytes": 17387
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/065_065_065_065_065_065_lasso-algebra-full-audit.lean",
+      "sha256": "2f6868385b8e8980c25073abfbac3f62c7ef8ab3867a42025ccc65b13ab680b1",
+      "bytes": 2855
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/067_067_067_067_067_067_lasso-analysis-full-audit.lean",
+      "sha256": "feb02193915bed60ba7ff18fc1b7f54ea04d15a5afea9eb9a7a907dcc423c430",
+      "bytes": 4440
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/069_069_069_069_069_069_lasso-prox-full-audit.lean",
+      "sha256": "38a9632a50fd9d2468ace6b8c861d8ba61fc1a19d5c5aa542f23aa755fc6da7a",
+      "bytes": 2905
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/071_071_071_071_071_071_lasso-data-full-audit.lean",
+      "sha256": "85ab177faaf5c372456e556b577d0f26afed247d9def287f6a47d20afb8cca8a",
+      "bytes": 10997
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/073_073_073_073_073_073_sgm-lipschitz-full-audit.lean",
+      "sha256": "28aa5abed027c1b3af5d1ae4d7ba8a998f2cffcc94bb34e938f77546fcc13ff4",
+      "bytes": 3388
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/077_077_077_077_077_077_sgm-finite-full-audit.lean",
+      "sha256": "a83a7f7d8982a9fe72a47b6b599ee7eee153e93ae69940b456f15fa0f4e2a33f",
+      "bytes": 7368
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/080_080_080_080_080_080_sgm-convergence-full-audit.lean",
+      "sha256": "39cb6ae3638f9abcf87c63f697f32da78e7420ffbdd08c545a41dc7c57d7a7bd",
+      "bytes": 1599
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/083_083_083_083_083_083_conic-full-audit.lean",
+      "sha256": "aaa8d1991c27f1a30b3f45061175ef58ed8960bcf658e7ef05c61e9ea2d87250",
+      "bytes": 4252
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/086_086_086_086_086_086_closed-cone-full-audit.lean",
+      "sha256": "f50d56d2532e0650a770e48743d6e565192b3c1bd174714470914bba64fca5ff",
+      "bytes": 5634
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/088_088_088_088_088_088_farkas-aux-full-audit.lean",
+      "sha256": "b60fe26aa52954c321ab1781a718661f51c5d590ed70d1b5d38b0003f3ae99e7",
+      "bytes": 6050
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/090_090_090_090_090_090_farkas-mixed-full-audit.lean",
+      "sha256": "a04eb72f169ed551a905a261c197b6256d69f1369732c83763006ed00eed246d",
+      "bytes": 5814
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/094_094_094_094_094_094_farkas-final-full-audit.lean",
+      "sha256": "945b446928d9527764082a067d941f870f574c6aa63277e503601745a3c7df4a",
+      "bytes": 2433
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/certificates/096_096_096_096_096_096_image-liminf-full-audit.lean",
+      "sha256": "6e09e355e2deba8a8b04339306749eaba85ae546b3b9a6db177b46a3272654eb",
+      "bytes": 8196
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/Books_FirstOrderMethodsOptimization_Beck_2017_Chap02_Example_2_7.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/Books_FirstOrderMethodsOptimization_Beck_2017_Chap02_Lemma_2_5.lean.log",
+      "sha256": "2862a1754412f88dd06a002e302f0ceb11bb6c5d32938190dce347b7004d3ef0",
+      "bytes": 2688
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_002_002_002_002_002_002_calculationadd-full-audit.lean.log",
+      "sha256": "fa87a00e56859672054a0dbc3a0025f480d95ec7074e4a85dd458f6e4136a63b",
+      "bytes": 124220
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_004_004_004_004_004_004_calculationsmul-full-audit.lean.log",
+      "sha256": "1ba517b010c1f4d36d8e46eff4323d61bc4163ddfbe2ec4ab806fb8c561fe085",
+      "bytes": 162866
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_006_006_006_006_006_006_calculationcompletion-full-audit.lean.log",
+      "sha256": "0d324edd369110cb60ef43d1e1645021c982aa586e7e1bddfb770a6424dea71e",
+      "bytes": 709317
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_008_008_008_008_008_008_lemmas-full-audit.lean.log",
+      "sha256": "d309f9a551407a3ff4ba0ebcacac033923904a36959b4da89c695c132e57dd83",
+      "bytes": 190612
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_011_011_011_011_011_011_convexfunction-full-audit.lean.log",
+      "sha256": "b68888498cc90198e9415fd9e2285fe3b784a85aa16de1cc5a2b936879ab24bb",
+      "bytes": 167701
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_014_014_014_014_014_014_optimality-full-audit.lean.log",
+      "sha256": "7f3795076c2d009d097859c7ca071ad14db9f93091782d147cac54b13a354f8e",
+      "bytes": 32252
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_017_017_017_017_017_017_lsmooth-full-audit.lean.log",
+      "sha256": "4aef3e5567a0008bd4359859e02bc3aa71e86a2fe4578c9475fb97d94d8330cc",
+      "bytes": 106625
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_020_020_020_020_020_020_gd-full-audit.lean.log",
+      "sha256": "197cf8d54e83a58dbeedfb93435d204fc1cd84e1bc4543d7319c22d2b102b381",
+      "bytes": 115821
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_023_023_023_023_023_023_strong-full-audit.lean.log",
+      "sha256": "3db7cd35fe69f8f2310c0f5e3131c66903aa19a26a7101429eeb5a6ff54d5137",
+      "bytes": 70042
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_026_026_026_026_026_026_gdstrong-full-audit.lean.log",
+      "sha256": "d3e675f988484886a51bf0fea68526b3cdfbd236bb5f0fbc8119413e517cde87",
+      "bytes": 42560
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_029_029_029_029_029_029_banach-full-audit.lean.log",
+      "sha256": "6a2f22325557f5049d7acec5e4cd3489d0405884868ec6107c7b22c798735755",
+      "bytes": 51295
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_032_032_032_032_032_032_subgradient-view-full-audit.lean.log",
+      "sha256": "6670cdc646502aa96807dc81e850e98a675af5bc829b8715672e8e1e9d34b871",
+      "bytes": 451780
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_034_034_034_034_034_034_subgradient-properties-full-audit.lean.log",
+      "sha256": "a6d3486174abc741fbb0f3a7dc24efadb599f7d5908a9e0322e8a306a22ce943",
+      "bytes": 161336
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_036_036_036_036_036_036_subgradient-computation-full-audit.lean.log",
+      "sha256": "a8a6210d0a2937f9f909530a02accb83ea6c40d286f3955458f18269b5f60e82",
+      "bytes": 51098
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_038_038_038_038_038_038_minima-compact-full-audit.lean.log",
+      "sha256": "0e2d846e89a4e9b268f5eae6590758251423d73c588947e539c2c2392972e159",
+      "bytes": 9824
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_041_041_041_041_041_041_prox-views-full-audit.lean.log",
+      "sha256": "46f99293fc632337c08b1806224efbe617e63180e95215ad74651e25e8dab70a",
+      "bytes": 73026
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_045_045_045_045_045_045_prox-final-full-audit.lean.log",
+      "sha256": "61e8c0d3a4f52722f059957286b5d2b44a81277055700ce3dc96a2d946f1b8b3",
+      "bytes": 141771
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_047_047_047_047_047_047_minima-final-full-audit.lean.log",
+      "sha256": "3beff34c478225e5ae0d2065eec44cf54621861f73993059a9c4f05629f11f4d",
+      "bytes": 20963
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_050_050_050_050_050_050_pg-full-audit.lean.log",
+      "sha256": "232c3768c825a330e160affd188f2faeaa1a025811dd8d24229ddd4a98b0040e",
+      "bytes": 116550
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_053_053_053_053_053_053_ns-full-audit.lean.log",
+      "sha256": "44755e39c95d0ca4b41d240cc87fa4c71c1de6f003e8384c4cad9acb22849f74",
+      "bytes": 167968
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_056_056_056_056_056_056_naf-full-audit.lean.log",
+      "sha256": "4e82c4980f8455d37a2c6a268bf51559e807b6c6982922c6868bde0d99aa2bba",
+      "bytes": 337157
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_059_059_059_059_059_059_nas-full-audit.lean.log",
+      "sha256": "df0e40dab2c7a583f11ccc0b0e74cb4f84a4d3105e5e669afe72dadddc697abd",
+      "bytes": 451688
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_061_061_061_061_061_061_inv-full-audit.lean.log",
+      "sha256": "4faeec487a1a8459f1fe8a53b55096fe7d1cf04e1872cb0e04b259fb2e72152d",
+      "bytes": 1287917
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_063_063_063_063_063_063_scheme-full-audit.lean.log",
+      "sha256": "48abc0ae8829a562040d675d33ed8a8c3081aef87959b2bcb42ae0c105e78237",
+      "bytes": 1790602
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_065_065_065_065_065_065_lasso-algebra-full-audit.lean.log",
+      "sha256": "74d2a249827dac1109b7642202b9acac432c093256d214823447207eeca7e021",
+      "bytes": 25862
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_067_067_067_067_067_067_lasso-analysis-full-audit.lean.log",
+      "sha256": "2036846dc208e4fed5eaa166916a140d2f4004b0a3dbbdf7948767f962d0d8b7",
+      "bytes": 198047
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_069_069_069_069_069_069_lasso-prox-full-audit.lean.log",
+      "sha256": "780a791d032e08d06beb156d653e8ed9ddc358976d28f3c8c96c2c737fd4be3b",
+      "bytes": 12412
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_071_071_071_071_071_071_lasso-data-full-audit.lean.log",
+      "sha256": "3e2e95fd7ba2fd71739d0ddfea2a853c033bca2c3622970350f4546a5a59904a",
+      "bytes": 482194
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_073_073_073_073_073_073_sgm-lipschitz-full-audit.lean.log",
+      "sha256": "ed5563d1c24c4f63c30e9a731c3294acacc6f7d9e4f321372617d31d445339fe",
+      "bytes": 24606
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_077_077_077_077_077_077_sgm-finite-full-audit.lean.log",
+      "sha256": "a4ab221fd1d0177a7fa73e8d7382d236fa397716fbc6089f33f7fd4151330827",
+      "bytes": 46622
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_080_080_080_080_080_080_sgm-convergence-full-audit.lean.log",
+      "sha256": "90ca72357304f0b915471cd7bb9be3b80c47d2759c54e1188c4ed2aacf394c18",
+      "bytes": 8583
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_083_083_083_083_083_083_conic-full-audit.lean.log",
+      "sha256": "549b4ae98c0325ba4098d111fafd56cae1f6bd9df453deb7766023fce352059c",
+      "bytes": 24618
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_086_086_086_086_086_086_closed-cone-full-audit.lean.log",
+      "sha256": "fa3eb17c3cb77fb9e94492e800bb98fe9355617c1a072ac5da7a75b3a418efd2",
+      "bytes": 40637
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_088_088_088_088_088_088_farkas-aux-full-audit.lean.log",
+      "sha256": "c1288b8360fa4c0c44201641591719b405c8286c44e07f8f384a73e2b6acb1d5",
+      "bytes": 18539
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_090_090_090_090_090_090_farkas-mixed-full-audit.lean.log",
+      "sha256": "8a4c70b7455be6fe81fd00407cbf855f7523f28bc5bd2c059f162924192a930a",
+      "bytes": 30570
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_094_094_094_094_094_094_farkas-final-full-audit.lean.log",
+      "sha256": "4de51c86e23da61d9ea7064ce757aa06762c5fee09fa3e7dec7fc2adc1e5dd98",
+      "bytes": 31882
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_runtime_bcd-public-v4_certificates_096_096_096_096_096_096_image-liminf-full-audit.lean.log",
+      "sha256": "a7659c48c1f9c1b3c948b226915fc1e69d3b99fb4be1ff439b05fbe6c6969b6c",
+      "bytes": 23042
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ADMMSchemeRecovery.lean.log",
+      "sha256": "c9196ab25c0c15813d3e7644200ec5c8682456f636762b0836f69b5d7744d334",
+      "bytes": 575
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_BanachDataRecovery.lean.log",
+      "sha256": "75f9a9df75671fb1e290431e804f2c4a5123b6d1259efa83aa194a30ad8ae724",
+      "bytes": 482
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_BanachRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_CalculationAddRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_CalculationCompletionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_CalculationSMulRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ClosedConeRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ClosedConeSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ConicRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ConicSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ConvexFunctionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ConvexFunctionSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_FarkasAuxRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_FarkasMixedRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_FarkasRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_GDDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_GDRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_GDSmoke.lean.log",
+      "sha256": "9be592a0c465cb6b7c7fe6852222f7fdbaebfb4f5d67ee4f2c711eb29b65cee9",
+      "bytes": 1375
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_GDStrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_GDStrongSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ImageGraphRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ImageLiminfRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_InvBoundedRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LSmoothRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LSmoothSmoke.lean.log",
+      "sha256": "f3c249e024b87d434eb31a2d36f8aa2f666e5e67e18ef352fa5e28731802e73b",
+      "bytes": 206
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LassoAlgebraRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LassoAnalysisRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LassoDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LassoProxRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_LemmasRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_MinimaCompactRecovery.lean.log",
+      "sha256": "45bc7c4172142a0493b291f769a37907e25f2b4bc098a53dcbfa5d754e22bd7d",
+      "bytes": 1316
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_MinimaFinalRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovFirstDataRecovery.lean.log",
+      "sha256": "c72083ebbe7fc4c332687650ce86adcb1ec7be9279e27d06a8f5931426e4d9a8",
+      "bytes": 896
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovFirstRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovSecondDataRecovery.lean.log",
+      "sha256": "99ef47606db1cb988bbc85a3550070cff4b5b081bdfd6a5c377945fbf00e2223",
+      "bytes": 900
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovSecondRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovSmoothDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_NesterovSmoothRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_OptimalityRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_OptimalitySmoke.lean.log",
+      "sha256": "89ce177ee135d303bdf9690c9bdc79094f2a31b65c9540b4b4464d5aa7e00f52",
+      "bytes": 209
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_PGDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_PGRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ProxChoiceRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ProxExistenceRecovery.lean.log",
+      "sha256": "3d592f553e56f9d8a0a3c9bbe6ab20624a423298bc005ec5134aa96814499ca7",
+      "bytes": 952
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ProxFinalRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ProxViewsDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_ProxViewsRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMConvergenceRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMConvergenceSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMFiniteRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMFiniteSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SGMLipschitzRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_StrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_StrongSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SubgradientComputationRecovery.lean.log",
+      "sha256": "6351d95a65cb33e31e11dec1440262b1ac49a27ad0b4984a8dc3d6909a0a5d3f",
+      "bytes": 194
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SubgradientPropertiesRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SubgradientViewDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/compile/experiment_optlib-merge_tests_SubgradientViewRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/consumer-partial.json",
+      "sha256": "fbb077debaaf3ccdc17a2e5e23c30c0d007d1a8c58037c3f5b6e8c2ee4a6302f",
+      "bytes": 104112
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/consumer-run-context.json",
+      "sha256": "cc207d0003378ba782cca25aef7855dec4fffdaab9074f6c01e979a1930cfa6e",
+      "bytes": 1527954
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/core-context.json",
+      "sha256": "04d2eee82365a12540bd8a24372d0fa917be3e8bc754a97d229e6a8670d3b2a5",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/core-partial.json",
+      "sha256": "723fe77f61213ecad4196696ae375c958f57c2e43c939bbfcf98d0f9979e38dc",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/core-results.json",
+      "sha256": "723fe77f61213ecad4196696ae375c958f57c2e43c939bbfcf98d0f9979e38dc",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/expression-comparison.json",
+      "sha256": "f4137d634339903cb650966089d397a9a21b6ba371c1094d7efecb5ec4290745",
+      "bytes": 322367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v4/full-audit.lean",
+      "sha256": "019d77b019b26c6b34736e291c1c81982eeec3f2fe85eb1fd977e528b8e1f39b",
+      "bytes": 4629
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/after-full-export-result.json",
+      "sha256": "1cb90d94d6be9ac4cd2cd0c69dd2e97b4caa84c285055991148e84c0570d8ab1",
+      "bytes": 548
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/after-full-expressions.json",
+      "sha256": "6cac7434452252f678bba78056c529a743d0881925421fc65e4eceed38bcdebc",
+      "bytes": 110729193
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/after-full-expressions.lean",
+      "sha256": "a60ca29dae968a83af2882b3478e451b9fd5483bf81a1ccc18f4ddbdbdeeed71",
+      "bytes": 35175
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/background-status.json",
+      "sha256": "7498c0775a6661bb604f0c279846479cc9e5596d5e574f34b1fb4507fab72628",
+      "bytes": 705
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/002_002_002_002_002_002_calculationadd-full-audit.lean",
+      "sha256": "26f4df6e4b5076189f02554abac6890f21ae853cca9303882fcb28aeafcc3183",
+      "bytes": 14448
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/004_004_004_004_004_004_calculationsmul-full-audit.lean",
+      "sha256": "571f58403e91e389425e55b991a7f7c640ad2fa4616c6dd1aad2787a1b043045",
+      "bytes": 8650
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/006_006_006_006_006_006_calculationcompletion-full-audit.lean",
+      "sha256": "4cdabc15931c7082da8bf6691911be58b0fe06ca3c6a50cb32a403e0f4d7b7d5",
+      "bytes": 7961
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/008_008_008_008_008_008_lemmas-full-audit.lean",
+      "sha256": "be2b2b4b3c8b864d4fa105bfa75a6dde8a8253b652edf6678b77f7336c6d085d",
+      "bytes": 17819
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/011_011_011_011_011_011_convexfunction-full-audit.lean",
+      "sha256": "59e1cfba28d31dc51840a3a297ebe20fd74d64303b0191203e25604e52cdae07",
+      "bytes": 9075
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/014_014_014_014_014_014_optimality-full-audit.lean",
+      "sha256": "0b1621ed83f03f5cad3fbbbaad591de5b97da98bc8ee0ae8ec6e6c72822b36b4",
+      "bytes": 3166
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/017_017_017_017_017_017_lsmooth-full-audit.lean",
+      "sha256": "8339127a3d7328a431bec5b12d35800668c2ef66f30a5e90b3572b8ad7116bd7",
+      "bytes": 8426
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/020_020_020_020_020_020_gd-full-audit.lean",
+      "sha256": "7df1648829979384376eb32a84b5d508db5e2e95db17b604c3737d56455ac7f2",
+      "bytes": 8737
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/certificates/023_023_023_023_023_023_strong-full-audit.lean",
+      "sha256": "ba86396f239e1aa19b3923323fbc373651dd36049aed3e566f5de2f94f6d2ab4",
+      "bytes": 4742
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_002_002_002_002_002_002_calculationadd-full-audit.lean.log",
+      "sha256": "fa87a00e56859672054a0dbc3a0025f480d95ec7074e4a85dd458f6e4136a63b",
+      "bytes": 124220
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_004_004_004_004_004_004_calculationsmul-full-audit.lean.log",
+      "sha256": "1ba517b010c1f4d36d8e46eff4323d61bc4163ddfbe2ec4ab806fb8c561fe085",
+      "bytes": 162866
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_006_006_006_006_006_006_calculationcompletion-full-audit.lean.log",
+      "sha256": "0d324edd369110cb60ef43d1e1645021c982aa586e7e1bddfb770a6424dea71e",
+      "bytes": 709317
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_008_008_008_008_008_008_lemmas-full-audit.lean.log",
+      "sha256": "d309f9a551407a3ff4ba0ebcacac033923904a36959b4da89c695c132e57dd83",
+      "bytes": 190612
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_011_011_011_011_011_011_convexfunction-full-audit.lean.log",
+      "sha256": "b68888498cc90198e9415fd9e2285fe3b784a85aa16de1cc5a2b936879ab24bb",
+      "bytes": 167701
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_014_014_014_014_014_014_optimality-full-audit.lean.log",
+      "sha256": "7f3795076c2d009d097859c7ca071ad14db9f93091782d147cac54b13a354f8e",
+      "bytes": 32252
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_017_017_017_017_017_017_lsmooth-full-audit.lean.log",
+      "sha256": "4aef3e5567a0008bd4359859e02bc3aa71e86a2fe4578c9475fb97d94d8330cc",
+      "bytes": 106625
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_020_020_020_020_020_020_gd-full-audit.lean.log",
+      "sha256": "197cf8d54e83a58dbeedfb93435d204fc1cd84e1bc4543d7319c22d2b102b381",
+      "bytes": 115821
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_runtime_bcd-public-v2_certificates_023_023_023_023_023_023_strong-full-audit.lean.log",
+      "sha256": "3db7cd35fe69f8f2310c0f5e3131c66903aa19a26a7101429eeb5a6ff54d5137",
+      "bytes": 70042
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_CalculationAddRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_CalculationCompletionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_CalculationSMulRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_ConvexFunctionRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_ConvexFunctionSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_GDDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_GDRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_GDSmoke.lean.log",
+      "sha256": "9be592a0c465cb6b7c7fe6852222f7fdbaebfb4f5d67ee4f2c711eb29b65cee9",
+      "bytes": 1375
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_GDStrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_LSmoothRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_LSmoothSmoke.lean.log",
+      "sha256": "f3c249e024b87d434eb31a2d36f8aa2f666e5e67e18ef352fa5e28731802e73b",
+      "bytes": 206
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_LemmasRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_OptimalityRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_OptimalitySmoke.lean.log",
+      "sha256": "89ce177ee135d303bdf9690c9bdc79094f2a31b65c9540b4b4464d5aa7e00f52",
+      "bytes": 209
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_StrongRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/compile/experiment_optlib-merge_tests_StrongSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/consumer-partial.json",
+      "sha256": "cef46fcec8f30ba648e5984a9f43e3ee08a4d9a33cecc70ff2aff707d766e257",
+      "bytes": 25388
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/consumer-run-context.json",
+      "sha256": "a9eef599ff90553402eacbc688abef2735f5c91e42afade52c3652abb631e2a2",
+      "bytes": 1527954
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/core-context.json",
+      "sha256": "5a7f9e7c7d7cf23f0f3f902026e6b4cf71e8a2ba3b3499ba5e964c07bb2f6c76",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/core-partial.json",
+      "sha256": "a157cc9bbbcf3945b15723ef6629e8025daab4f088bfe2c05be778bb77bc7865",
+      "bytes": 295000
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/core-results.json",
+      "sha256": "a157cc9bbbcf3945b15723ef6629e8025daab4f088bfe2c05be778bb77bc7865",
+      "bytes": 295000
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/expression-comparison.json",
+      "sha256": "f4137d634339903cb650966089d397a9a21b6ba371c1094d7efecb5ec4290745",
+      "bytes": 322367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v2/full-audit.lean",
+      "sha256": "8c2cdeb8e9abc6c0cb97d91ad7f930c3b3482c570958f8366880118989909c4e",
+      "bytes": 4629
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/after-full-export-result.json",
+      "sha256": "e94d3ef377e9577118e174b06dd9d6391253baf77d67a4cec6928a47d3317b2c",
+      "bytes": 548
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/after-full-expressions.json",
+      "sha256": "6cac7434452252f678bba78056c529a743d0881925421fc65e4eceed38bcdebc",
+      "bytes": 110729193
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/after-full-expressions.lean",
+      "sha256": "d5a1eacfd2a152e8f63bbb49ab203ab2e44cce8fb6445266afe31cb3e579c800",
+      "bytes": 35175
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/background-status.json",
+      "sha256": "8b19e97f7d33b5fad8eb057d6d6734d7464ecb66a8022653ef3a626d4bf33075",
+      "bytes": 379
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/certificates/002_002_002_002_002_002_calculationadd-full-audit.lean",
+      "sha256": "26f4df6e4b5076189f02554abac6890f21ae853cca9303882fcb28aeafcc3183",
+      "bytes": 14448
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/certificates/004_004_004_004_004_004_calculationsmul-full-audit.lean",
+      "sha256": "571f58403e91e389425e55b991a7f7c640ad2fa4616c6dd1aad2787a1b043045",
+      "bytes": 8650
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/experiment_optlib-merge_runtime_bcd-public-v3_certificates_002_002_002_002_002_002_calculationadd-full-audit.lean.log",
+      "sha256": "fa87a00e56859672054a0dbc3a0025f480d95ec7074e4a85dd458f6e4136a63b",
+      "bytes": 124220
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/experiment_optlib-merge_runtime_bcd-public-v3_certificates_004_004_004_004_004_004_calculationsmul-full-audit.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/experiment_optlib-merge_tests_CalculationAddRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/experiment_optlib-merge_tests_CalculationSMulRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/compile/experiment_optlib-merge_tests_GDDataRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/consumer-partial.json",
+      "sha256": "39316aa32f098663c431434e93f235a6a46f04d58ac61f199188880cc3cf951c",
+      "bytes": 4151
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/consumer-run-context.json",
+      "sha256": "b331713754696d3415277f8e090d0846047920135af04b929783acf5d750db7a",
+      "bytes": 1527954
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/core-context.json",
+      "sha256": "9dece94d2ea929d9e0c5e83a7bb8793122d57bf42dbabbb15da26dfd97ee58bd",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/core-partial.json",
+      "sha256": "1976bf40cd14aeb6c08a3a500b934988637ac1df3cc49f7a8583d6f7091bd7bc",
+      "bytes": 295000
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/core-results.json",
+      "sha256": "1976bf40cd14aeb6c08a3a500b934988637ac1df3cc49f7a8583d6f7091bd7bc",
+      "bytes": 295000
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/expression-comparison.json",
+      "sha256": "f4137d634339903cb650966089d397a9a21b6ba371c1094d7efecb5ec4290745",
+      "bytes": 322367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v3/full-audit.lean",
+      "sha256": "e246651eb6072cec45a31e12f0a673bf86c794c3b1a1e90bae3e8d55c8cc37cb",
+      "bytes": 4629
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/after-full-export-result.json",
+      "sha256": "1ffe80df3fddc2dddac4295ffd6eeb6611d4f05757cc93b6b4c1a0c1e5c93b00",
+      "bytes": 547
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/after-full-expressions.json",
+      "sha256": "e0513cb662a0614519433165c96ebe5775415ce9e992ad07a13f4f25d5e30e3f",
+      "bytes": 110324706
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/after-full-expressions.lean",
+      "sha256": "d63db7a97695295b0a7da596459484748f4845362cf0936791df89008536f1df",
+      "bytes": 11811
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/background-status.json",
+      "sha256": "45c99b0f223c26626133639697ef4aa018ae76f47cc0bfaf36cdaf8fd96eccef",
+      "bytes": 616
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/core-context.json",
+      "sha256": "345106243bba71598f612406236f4f5945c5cf25faec9ed8e1c58208fc2cc01f",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/core-partial.json",
+      "sha256": "5bdc43cb3435386e9e8f79dc3fecdcda1f368cc843cfb24f455e17396f215b31",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/core-results.json",
+      "sha256": "5bdc43cb3435386e9e8f79dc3fecdcda1f368cc843cfb24f455e17396f215b31",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/expression-comparison.json",
+      "sha256": "cfcd14dc96e0866cbd906fe52a2f67101a81b4c35c0de92de62b0f21cf975151",
+      "bytes": 318465
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v1/full-audit.lean",
+      "sha256": "d3e3216afd09773ca8af2474916b98712d42491bf34f3222dcb344fea40412b9",
+      "bytes": 4547
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/after-full-expressions.lean",
+      "sha256": "97a92e78ab2130c7654153d1de648e9451f4452737cfb01bb81eaaa4e4bb2d1c",
+      "bytes": 35175
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/after-full-expressions.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/background-status.json",
+      "sha256": "ad24f3a39a7897b795144ff62e75b4de1486759bbc420a6eef6ecbf1bf514609",
+      "bytes": 374
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/before-full-expressions.json",
+      "sha256": "42fe62cd9a01ae448fa8adcd162a9e9a5d40f33eff687cbae7c8b5cf55dee8f5",
+      "bytes": 108341086
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/compile/ReasLib.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/compile/ReasLib_Analysis_Calculus_Gradient_ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/compile/ReasLib_Optimization.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/compile/ReasLib_Optimization_Algorithms_BCD_Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/compile/ReasLib_Optimization_Algorithms_BCD_Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/core-context.json",
+      "sha256": "e3f2ac364c9bf20ddea7805679cb6ceb6189f08f45e7f653a858adcd209cb782",
+      "bytes": 1312219
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/core-partial.json",
+      "sha256": "3626b4f2639516960c1c7df21a109e5c9faa566cf7fd41b100ff5d35b36f17e1",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/core-results.json",
+      "sha256": "3626b4f2639516960c1c7df21a109e5c9faa566cf7fd41b100ff5d35b36f17e1",
+      "bytes": 295001
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-v6/full-audit.lean",
+      "sha256": "c2f25bced43aacf0c951a592faf8d7baf62aef2f470321e28f90f226f15652d6",
+      "bytes": 4558
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-kernel-and-deep-preflight/0-AliasKernelPreflight.lean.log",
+      "sha256": "be5b827e06a1cbfc0ba2ae881780214aea568116146f2cd5ea42392e587e2b58",
+      "bytes": 3610
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-kernel-and-deep-preflight/1-AuditDeepPreflight.lean.log",
+      "sha256": "1bce164731e510d94cdf2dd17a186787826dad2d7cfe1409ab79cb67f594e4c3",
+      "bytes": 7680735
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-kernel-and-deep-preflight/compile.json",
+      "sha256": "830f89d7843bdf35a2be75e0394eae014ae16a0b986314459b5be5d2be55d378",
+      "bytes": 1479
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-full-audit-preflight/0-full-audit.lean.log",
+      "sha256": "1bce164731e510d94cdf2dd17a186787826dad2d7cfe1409ab79cb67f594e4c3",
+      "bytes": 7680735
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-full-audit-preflight/compile.json",
+      "sha256": "3b3c0ff5ad3518dfa64f8b9385dc9e750446d0fa19868266b64d653793c2b9e7",
+      "bytes": 697
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/ExportBCD.lean",
+      "sha256": "dd17f8c8d2209729016e5c53bb0c021b58981d3edd514a5625f9285c80e34526",
+      "bytes": 5762
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/ResolveBCD.lean",
+      "sha256": "efdf186394cd5d544c38edb3a1b6b1b3f0e0791b83912e2a581eaf1ef888089f",
+      "bytes": 444
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/bcd-source-4.13-contracts.json",
+      "sha256": "ba664c940cc80aa35f8b3b5f0daeaf30bcd50c3073e2f47c94682ef971a541c1",
+      "bytes": 639070
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/compile-Optlib_Algorithm_BCD_Convergence.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/compile-Optlib_Algorithm_BCD_Scheme.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/continue_original.py",
+      "sha256": "4f37fe6c3246b7caacf1234af5f0659cdea05f9ae21db656d4da676c39aab06d",
+      "bytes": 800
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/convex-deriv-preparation-record.json",
+      "sha256": "1559e1ef6c9fe82f5e121c919a5858398b6e43bb7b8a41b553d26489ef289ead",
+      "bytes": 736
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/dependency-Mathlib_Analysis_Convex_Deriv-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/dependency-Mathlib_Analysis_InnerProductSpace_ProdL2-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/dependency-preparation.json",
+      "sha256": "e7bd61f21990274b5c1de8d6ee9bb48563ad2754ff342f42f1dfe4d3a4ea1f49",
+      "bytes": 1517
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/export_original.py",
+      "sha256": "3443d551de344a9a8627cbf95e05f0cbedb20333103fdca6937cf246e85eeaa6",
+      "bytes": 6655
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/independent-original-review.json",
+      "sha256": "caa964846bd33a19e858081df96d5ed2c6ca411994166e1fc5660d6a56376587",
+      "bytes": 1320
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/original-full-contracts.log",
+      "sha256": "4e94e902e875eb62a844e35871ed261d44abf8be1ffb851f9289df88a5453ac8",
+      "bytes": 602739
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/prepare_missing.py",
+      "sha256": "dc25c713c9d9a293400ccef800dc638bc6e1fe57f33d679aa9f9c25710a0b8c9",
+      "bytes": 1876
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-original-preparation/resolve-names.log",
+      "sha256": "72f0d4e15037347be2c472dd4267018811a8f9acaadb7e2c05d56f56a046cc97",
+      "bytes": 26257
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft1.lean",
+      "sha256": "a6906dee5237cd16550b8dfc265681d76190e5eb5ff6918cbeaa93e81c89b848",
+      "bytes": 3945
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft10.lean",
+      "sha256": "6d0aec665786f24d6aefefb8e71f9becdc393bd263980aba60ed780680d69d09",
+      "bytes": 17831
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft11.lean",
+      "sha256": "2d4902729078ed0205c621eb7a4e1aafe013b31f356ad59c50e1f3497a3d9787",
+      "bytes": 17935
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft12.lean",
+      "sha256": "c9202c8ed37b3285db7ed13a1a7e3a62387b8286500fcd0d6c53c3df318c5820",
+      "bytes": 23236
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft13.lean",
+      "sha256": "36fdb3861d50f647c5c0bf13c3f4337f96ba90c3c8c2e85e6f930afc7d93f0e1",
+      "bytes": 23316
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft14.lean",
+      "sha256": "a96f1a46b2590b03ca84c058d7390b211c088d02d37a9378d9d891335fcc7402",
+      "bytes": 36379
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft15.lean",
+      "sha256": "8598ba9b2a09f716f22dc058ae2d0b129dfcdbeee39ef67db9d283db8e84aa74",
+      "bytes": 36382
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft16.lean",
+      "sha256": "94d073f4dc8a52e4163028b50578c6a4a33b5313f2047140672f6a3c9445c09f",
+      "bytes": 35909
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft17.lean",
+      "sha256": "b61c8f8fe27d34c22a0a7e8f2da91572fdb20115dca1040a5ca20771266ccc38",
+      "bytes": 34967
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft2.lean",
+      "sha256": "8c078456ccf8340f2dd4d9eea8e0ee366cbaac6e1b987fedf80eb46c7d93f9f8",
+      "bytes": 3975
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft3.lean",
+      "sha256": "abb8699f808dc7764f83d6da4182933dfc43a600b568706485eb9ed536310d71",
+      "bytes": 4073
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft4.lean",
+      "sha256": "6f1cf3b2dd94a4a9cb7d7b7e00c0cfaa70bc1df14c6aa648db1906e590f65c37",
+      "bytes": 10080
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft5.lean",
+      "sha256": "1627129e6341b8fb1244264787a744a4b93ddab4fc9eda7aca5a1b783ecfbaa3",
+      "bytes": 10031
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft6.lean",
+      "sha256": "6b501ccf8098a67daf3966087901b8a69f8990bf115f8f4a2041187585cf1096",
+      "bytes": 10034
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft7.lean",
+      "sha256": "b733ec504718a1a0e3500f262494db372f722a15e2badd1604bcd1dec99c648b",
+      "bytes": 13733
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft8.lean",
+      "sha256": "25342b9df3a59b7034e71200691666464c4331b460b3b21d39eaf46766649bc2",
+      "bytes": 13773
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/BCDConvergenceRecoveryDraft9.lean",
+      "sha256": "fdfced008643058fad2c373084f2e8cc6648f993c669248f8d46422fc5310f9c",
+      "bytes": 13915
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt1.json",
+      "sha256": "a1235085b9600e74fab5e5d6e779989d3bbfc0c815b49be2d7bf687319920949",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt1.log",
+      "sha256": "f6f1cd3890cb5b7bcad82c26af3025cbfe17b5cfc919612824ca9889e83b4ad2",
+      "bytes": 1208
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt10.json",
+      "sha256": "05a1034e3b6a1402790eecbee98df7677ef64602fe8796eb0b079425c32614bd",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt10.log",
+      "sha256": "11015aded109f1bc79056de27436f69d83bd94f4a2584b33f4d2c8545fd4608f",
+      "bytes": 4818
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt11.json",
+      "sha256": "c7322f1316048a578417f4102dd440f17a1c15bb276f989f6225dc2c26473737",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt11.log",
+      "sha256": "437d77b0e21c825afa772af9b11c0345d090f412ccc5d90aa9af32bca6919b7d",
+      "bytes": 3940
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt12.json",
+      "sha256": "0f1253f6e07daa5850376a26f4d67b5a0d56c90da2020e68e7ef8a2a8a48ac87",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt12.log",
+      "sha256": "a80697623f8ce42e5f04b7299d6a91ccd4f34348eccea66e23b2907c6474d6c5",
+      "bytes": 9458
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt13.json",
+      "sha256": "3b93205ec475e3dd4421efd60b3198e3aeacf7e9c90511d4999494a343b2e3e2",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt13.log",
+      "sha256": "68b8a038414fb15990b64c62115d9b0d413fa9209a2ffaba51500ef991487908",
+      "bytes": 4825
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt14.json",
+      "sha256": "734f4065f69dfdee74a1e76f3f215a7688590819c7dda1bf28c13f3eee2f5fda",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt14.log",
+      "sha256": "e47d271102f43770d06650aa3cc4d34fd3fce9ab1836d4cfbbb020292a42a941",
+      "bytes": 5319
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt15.json",
+      "sha256": "47f14aeb5b3e6fc285fcb7cd3800619468cc30c66cdc72c1ecc819d428f727c7",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt15.log",
+      "sha256": "c9b142e494598c9a3bdcc7167c0754832e0b59bdbfbd69c4afb11616c4d87408",
+      "bytes": 11596
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt16.json",
+      "sha256": "36371f6dfd42bf28e9b5a4f8eea3e046ead3cc02244dd98b03040c82f5840f43",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt16.log",
+      "sha256": "d4d436d6e5145c6fa0653239c9a307bc9c3c55fbc3882e7ff9bde0f417de352a",
+      "bytes": 6973
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt17.json",
+      "sha256": "98790adb1eed573ac99c51672effc71f355404689a86955a9714401be46f6748",
+      "bytes": 722
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt17.log",
+      "sha256": "feeffc4a369075b37951704be4de0c72b7bde3418dda0f244822e1ebc0a5c3fc",
+      "bytes": 6973
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt2.json",
+      "sha256": "54d032724cd6e12f1b7856e0d5791f5e8628404d91a7f36d4f0223f54310a41a",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt2.log",
+      "sha256": "e710b0b52ed91bd0e952d886b1d3807ae1d7d64ce9ea5d0431d7e0652c45bb6d",
+      "bytes": 1080
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt3.json",
+      "sha256": "eb956270e5871dc3462ac976d333916cfb667b795a5e876d493e7be414a4bb17",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt3.log",
+      "sha256": "281279174f2dbe8497456e19ae5a0e93ddd95ca39fcf057b3c4eb95b0d6f7c4f",
+      "bytes": 452
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt4.json",
+      "sha256": "0ce273d1cdce66a6edfe0c92af918397322de6d487d7b5b4f577598b379c566d",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt4.log",
+      "sha256": "96972e49de7a81d669ad25ba9e2eff22335177f2a70c1fdf27fab7b0fb7303be",
+      "bytes": 3051
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt5.json",
+      "sha256": "3c5e81444cff2dce99870dd72f71eb51538ac3c5af2edd290c7d9d25c982c4ed",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt5.log",
+      "sha256": "abcd07d8cc23c4a7334b0b875bd8594f5ace17e44a08345bc5bd874dd7095165",
+      "bytes": 1511
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt6.json",
+      "sha256": "a242b8b28c0f0828ca6331e943bae06a6579d7e2de5a7e7911614d87b1f63597",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt6.log",
+      "sha256": "1d90c70f5a63f4a7eb6f8186581a8849cc407dd60e3d649c4b000987c8fe32eb",
+      "bytes": 1822
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt7.json",
+      "sha256": "58acf35e3b5825ee79199eb834264401ea4becdbb886b46e5b1dfa024c6e6d22",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt7.log",
+      "sha256": "b1d618cb002dd7837a6f43e21dad39b7d5e9bc0b0464c7c778f8dbce19c4b20e",
+      "bytes": 2934
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt8.json",
+      "sha256": "4aef93ecf76568b07af60b56e63396b69c1467ab94fc4e348773216280a55161",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt8.log",
+      "sha256": "3524a0857c7b8eedf3137b9137fe2f4016b5c412dfa2d6175607e522ec99282b",
+      "bytes": 8569
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt9.json",
+      "sha256": "c663ad9c0885fc13afdacdffc924823e27167f21cd25a6be411ab832fe0ad313",
+      "bytes": 714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-convergence-preparation/recovery-attempt9.log",
+      "sha256": "58bad189a88e9dda9acb120fbf62ac338ead1096181f1652f026534d781a9587",
+      "bytes": 2566
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/audit_expanded_owner_scope.py",
+      "sha256": "2c871580f3c49e82237d613b9a59a0971322ff1a2f899846290278bbbdb1f16d",
+      "bytes": 2509
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/audit_expanded_owners.py",
+      "sha256": "3648ef8d6d1c223bbd5d8b36c10eb15e366869394031140abae98ed0793e8d1b",
+      "bytes": 3675
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/audit_resource_leaf.py",
+      "sha256": "6506cbc227db547b877dc1bc737c6bb341f91da26499ea4654421300d9c35bd4",
+      "bytes": 1389
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/checkpoint.py",
+      "sha256": "354e8187fef77d6d7463b2d390bc6e81a3499a69db2a1b218c8df8721b008ba0",
+      "bytes": 5886
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/commit_checkpoint.py",
+      "sha256": "244d325293db0e43d7afd442210a4bbfd8529db67508f8f44c831a559cd6d48e",
+      "bytes": 3152
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/extend_old_eight.py",
+      "sha256": "ffffc110e152e13044d8d63e9a1d28b3ef70cb0d454c63b6a9def6ffd26ccf9e",
+      "bytes": 3081
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/extract_preflight.py",
+      "sha256": "48c14b50ab5e0038c792ea74ed195ba6ab6a9960d6d9b99364197407883f0640",
+      "bytes": 1952
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/extract_public_audit.py",
+      "sha256": "079e8876f5501a9aa150fb0ca366ee13af38309320c52da1d5996978acf36ec7",
+      "bytes": 1741
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/extract_public_audit_v7.py",
+      "sha256": "29aa79fed61d95a6728849a0800a1d6181269973b1beb51a5db927beb9c9912a",
+      "bytes": 1741
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finalize_public.py",
+      "sha256": "e9ad9b1a10dc5daf2c7991cb0ecc259c137ddff948c93ea07d160dd7e6559a3b",
+      "bytes": 17040
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finalize_public_acceptance.py",
+      "sha256": "caf884d7a1746c49c64acf94981b0bdb764f90cc4d48b7b0d55ae16c8a9efd6a",
+      "bytes": 17610
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finalize_public_v6.py",
+      "sha256": "93a669bbabe471b24b6f21a816bb700e2123048d9dc704f4271b6aae348f2a6e",
+      "bytes": 17030
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finalize_public_v7.py",
+      "sha256": "8d41416db106123f478196337e29a92934823b730d8daa15407a5df9141362e9",
+      "bytes": 17565
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finalize_resource_leaf.py",
+      "sha256": "c27c872c2d8dbc7ed787c204009ac0d7d2fdb2528af5aab74deae0b4437cc446",
+      "bytes": 12394
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finish_all.py",
+      "sha256": "3e5ad6df00ff3b780ec0e58af8c21f826dcaa489070f185bdc39f106950f0f4b",
+      "bytes": 11698
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/finish_current_public.py",
+      "sha256": "e1c96246c91ae61d6e809305dcef1486012ff9b5ba4e47b79168601208bcf05b",
+      "bytes": 1004
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/fix_smoke.py",
+      "sha256": "96f70a941c45ec5d35c730d6a97a5d9137dc5d070a1f301f8811029a8929b198",
+      "bytes": 347
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/freeze.py",
+      "sha256": "0166c85e520d9af63698ff53653d48c90ea273c6b05db317799a37671b694ccc",
+      "bytes": 17871
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_alias_kernel_preflight.py",
+      "sha256": "c1529e3ef8c87d33582d785e14998f0e99fc2947a0ecd67e677b3b023beffc06",
+      "bytes": 430
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_alias_preflight.py",
+      "sha256": "9b19085493e69b2c33ba644015506afbba50fd5e398efd6d72513a4db3fb856c",
+      "bytes": 418
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_audit_deep_preflight.py",
+      "sha256": "f7fd0bdf6ef08dac595c29c30b12c7e77008751c22d148d9f8ef1e5c85635fc2",
+      "bytes": 496
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_resolver.py",
+      "sha256": "9a99fcbe78fabaf9fcadc6a211cff138b72959e81fadfe72c84fa1d5c04d6187",
+      "bytes": 443
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_resolver2.py",
+      "sha256": "80e26d018ab7920c600f836a75b14991c60787962f472084b5d8411cbf23612e",
+      "bytes": 411
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_resolver3.py",
+      "sha256": "78efcc4eace5c3c11657e396ff1667b1872949b5bb6e10ffb48e8ff540bd7690",
+      "bytes": 411
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_resource_leaf.py",
+      "sha256": "a2468cad4fadb2361d7db6c18ef6b9c1630650413eff13178ebb8b53e80e411d",
+      "bytes": 10748
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/install_schema_preflight.py",
+      "sha256": "83cb115b1c07c6b382367880ad571fc20b8a104aea0bc3e6086f387356eb9e82",
+      "bytes": 413
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/place_history_in_allowed_scope.py",
+      "sha256": "b08592aca7af75abae3188c6a1df5ad6040c5eadddf46738812585863e14e91b",
+      "bytes": 1934
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/prepare_audit.py",
+      "sha256": "c95c80f3edf977e275c2137d54e7dec94744851954390e83a8c3e55a0d927f2d",
+      "bytes": 2652
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/prepare_install.py",
+      "sha256": "466a37b578453b666db1210f457c6cde03b94ce4ec2011b6b10a97fbcbc3e84c",
+      "bytes": 522
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/prepare_old_eight.py",
+      "sha256": "e6ff174ebc5de2517dcf898e83603617aa36c86fd6b72342dbf974b080025499",
+      "bytes": 3112
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/prepare_schema_audit.py",
+      "sha256": "ba21a547cb37ef0b1530da428d445d1a0e330a7040b16c5ea55de3b523aa2258",
+      "bytes": 1631
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/prepare_specs.py",
+      "sha256": "4f1f8254c34e2e90822a8c9134fa0d975bf52124adad32fc40419448cb5d9ec9",
+      "bytes": 4708
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/preserve_acceptance_history.py",
+      "sha256": "2793b1d6a49e8cced0aa49b8e8dc2c79f597da98de541173b25390623ca4972a",
+      "bytes": 2278
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/preserve_report_history.py",
+      "sha256": "3d303d22395d44ba29472a5519b8e306421f1740c9165feaf42066b6672460cd",
+      "bytes": 2520
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/publish_revision.py",
+      "sha256": "067fbd2a95f5b6d3dadfbc08f362a6011067a6d34f7ba3af4a2dd016bdc64b73",
+      "bytes": 2494
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/record_review.py",
+      "sha256": "5c1fcbc24066d9d9629d66dd8f9abbaa3d7bc3ddab7a2fa6950886f404ee2cf3",
+      "bytes": 3551
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/refreeze_clean_implementation.py",
+      "sha256": "00d1e9659f564541c55ee523298b2c50e284a76642b2590746e9139bbd5d6b1a",
+      "bytes": 2638
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/refreeze_v6.py",
+      "sha256": "69f8bdeb837e9d417c139d3a531c52b2dce425158502846c4122010de9852475",
+      "bytes": 5714
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/refreeze_v7.py",
+      "sha256": "65d966aa8c96019b3a87e90e264d787ac541c9ec1c505b6c2009f8f11a195df5",
+      "bytes": 2836
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/run_public.py",
+      "sha256": "a6e2d4b14d99e947ae331996f51c25e7c5b8d9feedccdb515c160a832c971955",
+      "bytes": 4091
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/run_public_v6.py",
+      "sha256": "5887e6ae1ce02f241ffa71129a41ed518464a93fa99551eb5aee4d98a4e39b54",
+      "bytes": 4103
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/optlib-final-completion/run_public_v7.py",
+      "sha256": "b3a63d9b377de9cc965a3fc100884c830f4ced29604b556021ed4ee994bb7441",
+      "bytes": 4103
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/104451374724-ProdL2.lean.log",
+      "sha256": "38f5e230011edcc8bc89b46af0a0a05819786a3f691e47fd442da0035a25ea89",
+      "bytes": 694
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/104531821258-ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/104535278376-Scheme.lean.log",
+      "sha256": "85fbac948393a1853a7d729090dd240b7791da25b18a245a7deffafcc65493eb",
+      "bytes": 550
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/104707392605-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/104710894394-Convergence.lean.log",
+      "sha256": "98985bc5cc426e805c9cdd6caee080abbb3a9889ab52e9dad8803f9ba9f4fe59",
+      "bytes": 15574
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105042110967-Convergence.lean.log",
+      "sha256": "06ffdc1a205a32716706682d7461c2873a3cad9612d9e5f84e3fea1ec5566800",
+      "bytes": 13214
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105115337702-Convergence.lean.log",
+      "sha256": "a804857a4f84122929ea15292f55f137ad922c9bcad09a03f78ca0c0508436bc",
+      "bytes": 13389
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105152489800-Convergence.lean.log",
+      "sha256": "abb5867bd34af22db9466b71edd40840da5ab8ed9142960f8bed492c92d0eaf4",
+      "bytes": 14127
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105235151668-Convergence.lean.log",
+      "sha256": "330845251d4fcbf82b414d91bc805d652e2db911b0fb4e14b717adf8d6e0f123",
+      "bytes": 13698
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105303753470-Convergence.lean.log",
+      "sha256": "564b2226ab7785dcacc3b2286b3f8c9ac08ff44d9109ec2bbb84921a34032bdb",
+      "bytes": 21194
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105348241494-Convergence.lean.log",
+      "sha256": "a917739f76c7f615699223d82eef939cea510ef17a4457016ed8fb023ef12fb7",
+      "bytes": 10413
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105424234680-Convergence.lean.log",
+      "sha256": "9553b2dff9b581ed369a8325629c8c18963f9b2855e3a2b079a642bea2d4876f",
+      "bytes": 6646
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105605839788-Convergence.lean.log",
+      "sha256": "93a77efa0bf4d80cd45742e3b7c6a77b54c245b9ab5ff720c312e631c48b3899",
+      "bytes": 7012
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105644931339-Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105758141970-Recovery.lean.log",
+      "sha256": "7281084d2658b3cadf9de6bbc078175e58948de75a9a4fb04eca93e8baadd203",
+      "bytes": 3181
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105839323217-Recovery.lean.log",
+      "sha256": "7367cb614b272826746924a3cb4b4020bac672af86b59882e72da53bd8036f56",
+      "bytes": 1959
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105949890019-ProdL2.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105953072364-Scheme.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/105955483982-Convergence.lean.log",
+      "sha256": "0d7ae2e0b206ceb0a0b152be8616de5a08f244b4807ba42f6f6594ae4c640612",
+      "bytes": 5999
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/110106386650-Recovery.lean.log",
+      "sha256": "61087168d692bdc347c6279ed8cc5439cf61908c23cfe2e4fa8ae589c1c28ee8",
+      "bytes": 3797
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/110111861901-Smoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/112149384636-Recovery.lean.log",
+      "sha256": "19cf342f9b8b41b94881c35aa37d4daf7ad71b608ad40d40d1800c4017c73296",
+      "bytes": 1784
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/112329414894-Recovery.lean.log",
+      "sha256": "62d3b837d414bdbf862c618d1dd957b056e3335f30a7901ed4ee23fb5fceb8d3",
+      "bytes": 1566
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/112332920112-Smoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/latest-checks.json",
+      "sha256": "79a1262e4c04c4a02398ca2647b2604d0da88a684cc196aa6e85ac70530b4569",
+      "bytes": 1277
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-public-prototype/latest-results.json",
+      "sha256": "9cb4311953a6510018a2d09db95248efa1c5476264d94c68935e0b4961c1443d",
+      "bytes": 1898
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/ADMMBoundedRecoveryDraft1.lean",
+      "sha256": "249cccb2c3d89c5140b06e3184b926b919a3fe6fab953eb9488610881bc3d8a4",
+      "bytes": 21268
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/ADMMBoundedRecoveryDraft2.lean",
+      "sha256": "cfc4b1ddbd02b6741fb77a5530a99adb44557fdcf82d39b7c4037afb887fb98b",
+      "bytes": 21352
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/installed.json",
+      "sha256": "b161e310d0ff0b960f9b20dcafe29a7e31043cca91ca997cb0ff0d426f15cd62",
+      "bytes": 601
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/installed.log",
+      "sha256": "8b5d4a7df60264d442ddcf31cc1907fb5b166648aab847e2d79678840a639f4a",
+      "bytes": 367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/recovery-attempt1.json",
+      "sha256": "0469e47e74efff93febd55ecdcd495e3ed63cc2ec323ecc5044aea2ae0ee9160",
+      "bytes": 676
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/recovery-attempt1.log",
+      "sha256": "08f8f26a1f686095c94f662c1b894ecb8e48687b71408aade3ba7a4bd9e18a7a",
+      "bytes": 976
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/recovery-attempt2.json",
+      "sha256": "75e1169099fc83ed975852b3a8d646e8fcb06128790b3fbbaa750ac2953bcbbe",
+      "bytes": 676
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-bounded-preparation/recovery-attempt2.log",
+      "sha256": "7d055cc9bc40722506686e6ba67e75de9e4b7fe3bbdb8a78d1014ca713675b62",
+      "bytes": 400
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/ADMMClusterRecoveryDraft1.lean",
+      "sha256": "5e3d222e9573082105b9501415c59202a7ea04f11075d589c9446a5d5f8ee14e",
+      "bytes": 12813
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/ADMMClusterRecoveryDraft2.lean",
+      "sha256": "62f95363edcc1d62191d420a2e56de059e15f085a639ae99410e32c68fb27a03",
+      "bytes": 12871
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/installed.json",
+      "sha256": "c86394544d001098b75c18abda3d00d194152c4a8dbd3310e0d20f2246580fba",
+      "bytes": 602
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/installed.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/recovery-attempt1.json",
+      "sha256": "ec691bc0cd98d771d3b56c6bbc293ea1e06e2c322a81b55affc5e2b7973466fc",
+      "bytes": 673
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/recovery-attempt1.log",
+      "sha256": "3db1cf166f4e1d8c49234b248d4587a9becfddffc3c6353bbaa2676628049b98",
+      "bytes": 15559
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/recovery-attempt2.json",
+      "sha256": "1fd4c4611abe2f5a57cda7f8e1f63095f8b187e4c8aa64ab33272de63a025455",
+      "bytes": 672
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-cluster-preparation/recovery-attempt2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/BCDSchemeRecoveryDraft1.lean",
+      "sha256": "6cc786668dc933673600eaa28026e73149215bf5046ad677f9ad7590f883fa9d",
+      "bytes": 9209
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/BCDSchemeRecoveryDraft2.lean",
+      "sha256": "9b02c843a74f3835b525545b906d7eadd26773ea9006aabbd259eb906f9d11b4",
+      "bytes": 9356
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/BCDSchemeRecoveryDraft3.lean",
+      "sha256": "e476ad063968e2b80308c8e4e5a77c04af77d8e85ec4c7db0111c314185dc79a",
+      "bytes": 9367
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/installed.json",
+      "sha256": "75e5af5ada7db453630293b3ea3ddd07b7c03c50176d0bd5314ad433fffadd2d",
+      "bytes": 592
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/installed.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt1.json",
+      "sha256": "7aae8e1443cf81112799510c7f5422f4408380ed2ecbce2b1cf6edc16e334afb",
+      "bytes": 669
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt1.log",
+      "sha256": "8f532c7811839a4cd0ff436b4f2b54078314fab86bcafc01fbb609099e087e54",
+      "bytes": 8935
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt2.json",
+      "sha256": "61fe01b3ad17df93956c8b56c904c3d5f223700d5235847282fead11fc1f88b6",
+      "bytes": 670
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt2.log",
+      "sha256": "2570781865e533448838ce67ca617431357ee78ffb3970703cd1124bc460f3de",
+      "bytes": 1061
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt3.json",
+      "sha256": "8c761dc22064a796373c3198712784c040f2ecbadbf6f2212e6d035dde1daba8",
+      "bytes": 669
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-scheme-preparation/recovery-attempt3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/ADMMAsymptoticRecoveryDraft1.lean",
+      "sha256": "e87aa1968d535230d19c5a2bd9af2d47518baed1b768632def70ca1ee98be40b",
+      "bytes": 13371
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/ADMMAsymptoticRecoveryDraft2.lean",
+      "sha256": "69da8c6e66306c01ce5f4a5e7560887056df9d9d9e7765522d5d3bf21df42574",
+      "bytes": 13455
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/installed-ADMMAsymptoticRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/installed-SummationByParts.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/installed-compile.json",
+      "sha256": "8954bbf0a1aae9d6e3083569f89f7890cb9ef237ab82074b8c9dc865d45606d8",
+      "bytes": 1313
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/recovery-attempt1.json",
+      "sha256": "0b16f800815d2a88a344a137c0c480bf9b237cb9ea00e6645a69f60f710df94b",
+      "bytes": 709
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/recovery-attempt1.log",
+      "sha256": "2cd7672d790ac0269d129f5a4c09e93ff622eb9bec3fdff08661793abbf2f70d",
+      "bytes": 167
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/recovery-attempt2.json",
+      "sha256": "8fe17ca31e8684e527493ee8bdebfc600a8a4c38f433112c9063525f55c4a059",
+      "bytes": 709
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-asymptotic-preparation/recovery-attempt2.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/ClusterConnectedDraft1.lean",
+      "sha256": "1494ff65b71ba075b9b6dfd8beecde4041cdd03455a86d8a9c955531994a5e68",
+      "bytes": 4406
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/ClusterConnectedDraft2.lean",
+      "sha256": "83c60d24469ae3c5948e2a9d1b69db594c2b78ad9227d179901177610bb6ce41",
+      "bytes": 4422
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed.json",
+      "sha256": "b85d4b9b65dc7d77706b31c25353f9547699c4e79b20ef9b28b3f6cc210fb7b1",
+      "bytes": 565
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed.log",
+      "sha256": "bd18b12ac25c54ab05f738116db05c8b3893627e9553b8e16425e745e8ec0b96",
+      "bytes": 216
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed2/0-Sequence.lean.log",
+      "sha256": "671da76d6c66dbe3734f28bcfb84e5509136c787ead90072b37c768049fc2e35",
+      "bytes": 1964
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed2/compile.json",
+      "sha256": "9efb5fa1206d6288d058e01af9eb7700bba0e9831f165210a3aebd5747e2ea0c",
+      "bytes": 621
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed3/0-Sequence.lean.log",
+      "sha256": "30d61adc24e89f4525384f78c5aa9ed293d1dc5769b70af4f500acdc6fed11fe",
+      "bytes": 686
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed3/compile.json",
+      "sha256": "05321eb7c5127d9adeb4025cb0e8f65c0626a0b4b2b3b21a3e3d52884634aa55",
+      "bytes": 621
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed4/0-Sequence.lean.log",
+      "sha256": "30d61adc24e89f4525384f78c5aa9ed293d1dc5769b70af4f500acdc6fed11fe",
+      "bytes": 686
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/installed4/compile.json",
+      "sha256": "125ccedd1f477b5a074dd6492d7c84166681124597632157f3c8afa32d299d43",
+      "bytes": 621
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/recovery-attempt1.json",
+      "sha256": "702ecd26c489e8d143c685001b746244b56f5e23d0a42dd5c4b7da3c440360eb",
+      "bytes": 693
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/recovery-attempt1.log",
+      "sha256": "92c5712c62da0ba94f60714178afac33b4215bb9df91a675d72cc3d897ee24ec",
+      "bytes": 778
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/recovery-attempt2.json",
+      "sha256": "3629582ab9be6be8f0093af2acc0deea534d6a42543f6759185e7bc1302f2280",
+      "bytes": 693
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-connected-preparation/recovery-attempt2.log",
+      "sha256": "a0122a4f21c89b65098a2f5de4d27f41f3805e3ffcbca45079d148de3559637a",
+      "bytes": 398
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/FrechetPullbackDraft1.lean",
+      "sha256": "6e75aa5aa0dfd5188acb563772201dfd6d7c62693d5170036afb76ad3e627304",
+      "bytes": 1390
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/GradientChainDraft1.lean",
+      "sha256": "6af3de03f7fd7ac928e7bc11d2410afcce46aeecac0098038a908a62f017a2e8",
+      "bytes": 823
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft-attempt2.json",
+      "sha256": "8b80cdf873fc9c02db323b4487882e72c427a410ee01866ee334d6c3834da8b1",
+      "bytes": 705
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft-attempt2.log",
+      "sha256": "687c91d5f2ffbaa75b4888a1af35690f02808adb48998d42ff0202052e9868f5",
+      "bytes": 1039
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft-attempt3.json",
+      "sha256": "a13391a0f7aec8266955ba23a108f0adeb571b4d38172590050ec35fcede5f27",
+      "bytes": 705
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft-attempt3.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft1.lean",
+      "sha256": "9d42801de94033c3a79cbe0f5c6e2b58a81f533e0e221851d2ed82feb9c3b161",
+      "bytes": 1305
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft2.lean",
+      "sha256": "cc6c254135b15d6fbfe84e94aa9d7c781e8197b68b0d4cb7da78b0739487c340",
+      "bytes": 1423
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalDescentDraft3.lean",
+      "sha256": "397d777200573a3594856d3bd3b10cc0179750566fbdd7bcf56c4c3d31156770",
+      "bytes": 1411
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalValueLimitDraft-attempt1.json",
+      "sha256": "91ad08a085e3a52294a9e8c4f5de7479111aae74fb37e9c51793054d22fea790",
+      "bytes": 725
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalValueLimitDraft-attempt1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/ProximalValueLimitDraft1.lean",
+      "sha256": "4646abe89eeffb74fa1ee9d5180f96c4f4a88e257cbd4edf6d2c654a73ca8dc1",
+      "bytes": 1619
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-FrechetSubdifferential-Basic.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-Gradient-Comp.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-proximal-descent.json",
+      "sha256": "d631e72f33f845eca01b23af41a4d228ede2b7f5941f6a869fab6af055eddbf7",
+      "bytes": 590
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-proximal-descent.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-proximal-value-limit.json",
+      "sha256": "fa3dac0fd163cc628bf62f25b63f529df323caec5411c25059318f66e51311cf",
+      "bytes": 594
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-proximal-value-limit.log",
+      "sha256": "d157d9dfea587601851571a41150e4cb3c4d163b4fcb1d7df36e290afc95ebf1",
+      "bytes": 405
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/installed-public-compile.json",
+      "sha256": "88f32d5eb02767709035a1e5f13c1fd392f1d8da50bfc4a5c185925ccf0332ed",
+      "bytes": 1317
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/recovery-attempt1.json",
+      "sha256": "4986def0e5f731934cb16b41fd6b7baea5ae58d1013628e878d352fc8be08f86",
+      "bytes": 693
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-foundation-preparation/recovery-attempt1.log",
+      "sha256": "43ad55cfe438aeae5dd532d3a62c36d0bbad9220e14368b3ca23b4e6c7a26078",
+      "bytes": 889
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-kl-public-reuse-v1/0-BCDConvergenceRecovery.lean.log",
+      "sha256": "1152c3b873f380e21e110cdeb23c444248ef3784672fe3a46b6b50bf4051ea02",
+      "bytes": 5904
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-kl-public-reuse-v1/compile.json",
+      "sha256": "71e3fb7e02aca44bb590852c71bc154f4815b6975a3f1131c710def3da4ffeb6",
+      "bytes": 667
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/named-resource-certificate-preflight/0-AliasPreflight.lean.log",
+      "sha256": "1ffac7b9b7af3d1e8458a7d67321df09a31ef84058e2129dc30a97873903a062",
+      "bytes": 5403
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/named-resource-certificate-preflight/compile.json",
+      "sha256": "fc54c85d9d48c29ca03ced563e65908a0cf9adb08c57b9dce947f296c9a22d86",
+      "bytes": 726
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/144419106995-compile.log",
+      "sha256": "90b8a122434c9b784d6fa853f17076e0c343217b167ba8927efeb38765434e47",
+      "bytes": 1324
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/144634005280-norm.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/144847074776-SGMPublicRecovery.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/144852806743-SGMPublicSmoke.lean.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/latest-checks.json",
+      "sha256": "1052294e62a3ca2583a443402e3625ac74b6ea3bcb14f775376f666f599fbff8",
+      "bytes": 1295
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/latest-result.json",
+      "sha256": "359f1142deab67c7757c5e2bb290fcd40de13e44b52ede7cbd31e0d1856bb4aa",
+      "bytes": 644
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-public-prototype/norm-result.json",
+      "sha256": "7e1e70ae2aea2d1b660c546d3ba47c292d8a0a4546bc41cbb9202482b88d6b02",
+      "bytes": 602
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/ADMMPublicRecovery.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/Convergence.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/Convex.log",
+      "sha256": "e59587a969f1357f25ded9b1ec495b8d59956201fbc91e77a99e59ce711c67c8",
+      "bytes": 900
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/FormalAlgorithmsPublicSmoke-fixed.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/FormalAlgorithmsPublicSmoke.log",
+      "sha256": "32d6beafaa82ec4d0903fc9b2829c07e0fdc15f61be51c26a3f0bed95a16d863",
+      "bytes": 707
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/Optimization.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/formal-algorithms-organize/results.json",
+      "sha256": "0d188a8c4f09a9f211382c65035b1969e1623e54279ef6394b16b3940ce8670a",
+      "bytes": 1039
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v1/0-Convergence.lean.log",
+      "sha256": "2f0cc6fc60a1f1827fe1664862ebd21ce963759722db31195f3eac8ffbb9f1fb",
+      "bytes": 1502
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v1/compile.json",
+      "sha256": "a8ac33a712b6c8c16d12d54218a2be473366ecb58bc054b71e556e6a8606781d",
+      "bytes": 634
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/finite-length-preparation/FiniteLengthDraft1.lean",
+      "sha256": "6f5c1451d77334076711ba27edd5a384db357ea3322dab147537a6601546d0e1",
+      "bytes": 703
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/finite-length-preparation/installed.json",
+      "sha256": "74d8c662cb9da94771172d0eecb5db89193afaf61c4d5f51698b9627912c395b",
+      "bytes": 574
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/finite-length-preparation/installed.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/finite-length-preparation/recovery-attempt1.json",
+      "sha256": "38da0829aa6e228d1e954591aabd40198d7a01edccdbf95423e9502a7ecc7149",
+      "bytes": 677
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/finite-length-preparation/recovery-attempt1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v2/0-Convergence.lean.log",
+      "sha256": "59c2ac7b83e99fd7f18958de2139538685722fcafdd98149598b1de563bdb48a",
+      "bytes": 1080
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v2/compile.json",
+      "sha256": "fc2207a6d7a265c776e8faa9e1e0c8f3ee1b3b62a98ed3aacb1f16eadedc3fa4",
+      "bytes": 635
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-final-installed-v2/0-BCDConvergenceRecovery.lean.log",
+      "sha256": "596690ca61cc7ee0160ccb56d51096dfccfacd85ab3c844402f3358d79e79529",
+      "bytes": 1035
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/bcd-final-installed-v2/compile.json",
+      "sha256": "bda88080bd059bc88fc981b72d9210a42d01227de22aac0af6a01c4558f01c05",
+      "bytes": 666
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-owner-preparation-result-v2/0-ResolveFinalInterfaces2.lean.log",
+      "sha256": "9a332650944e1b25e14e2fdb499a0cc58923233f962a3816e634c8ea514475aa",
+      "bytes": 76
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/final-owner-preparation-result-v2/compile.json",
+      "sha256": "ebba07fdebda684e64bc59b8955558cb8bee94d27038a6860d3011b25d8799dc",
+      "bytes": 759
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v3/0-Convergence.lean.log",
+      "sha256": "aa2c8b82ae1df9ea74e6c9af0afaba400e453e5f1e0c66b44f8de33c98c34e40",
+      "bytes": 140
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-convergence-v3/compile.json",
+      "sha256": "0445bb6b83c8e9ee6a963179d1447f859157b4ca42cf1123d1824c2a5082619e",
+      "bytes": 635
+    }
+  ],
+  "file_count": 657,
+  "logical_bytes": 1743694015,
+  "preserved_worktree": {
+    "path": "experiment/optlib-merge/runtime/storage-cleanup-048/preserved-worktree-hashes.json",
+    "sha256": "66585081358f08fb271915d47f623c2c74353afef23a4fcd10b20f4b38118a30"
+  },
+  "retained_runtime": {
+    "path": "experiment/optlib-merge/runtime/storage-cleanup-048/retained-runtime-stats.json",
+    "sha256": "b7e1d8dffe17368a82c6f2e8c251ae7d149ede6e5722dfc460f1efe87c2fc033"
+  },
+  "formal_modules": 377,
+  "source_ids": 815,
+  "original_conclusions": 695,
+  "auxiliary_sources": 120,
+  "integration_units": 439,
+  "admm_private_source_conclusions": 168,
+  "automation_status": "PAUSED",
+  "no_lean_build": true,
+  "no_push": true,
+  "no_git_commit": true
+}

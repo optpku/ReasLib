@@ -1,6 +1,7 @@
 import Lean
 import Mathlib
 import Analysis2_Tao_2022.Chap08.section05
+import ReasLib.MeasureTheory.Integral.Prod
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -13,8 +14,8 @@ open MeasureTheory
 section Chap08
 section Section05
 
-/-  Helper for Theorem 8.6: absolute integrability of a real-valued function on `ℝ²`
-implies its integrability. -/
+                                                                                    
+                             
 
 lemma recovered_0
     (f : ℝ × ℝ → ℝ)
@@ -23,6 +24,7 @@ lemma recovered_0
     Integrable f := by
   first
   | exact _root_.helperForTheorem_8_6_integrable_of_absIntegrable
+  | exact _root_.helperForTheorem_8_6_integrable_of_absIntegrable (f := f) (hf_meas := hf_meas) (hfin := hfin)
   | solve | apply _root_.helperForTheorem_8_6_integrable_of_absIntegrable <;> assumption
 
 #print axioms recovered_0
@@ -35,8 +37,9 @@ lemma recovered_1
     Integrable (fun x : ℝ => ∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∧
     Integrable (fun y : ℝ => ∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) := by
   first
-  | exact _root_.helperForTheorem_8_6_sections_and_outer_integrable
-  | solve | apply _root_.helperForTheorem_8_6_sections_and_outer_integrable <;> assumption
+  | exact _root_.MeasureTheory.integrable_sections_and_iterated_integrals_R2
+  | exact _root_.MeasureTheory.integrable_sections_and_iterated_integrals_R2 (f := f) (hf_int := hf_int)
+  | solve | apply _root_.MeasureTheory.integrable_sections_and_iterated_integrals_R2 <;> assumption
 
 #print axioms recovered_1
 
@@ -48,8 +51,9 @@ lemma recovered_2
     (∫ x : ℝ, (∫ y : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) =
       (∫ y : ℝ, (∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) := by
   first
-  | exact _root_.helperForTheorem_8_6_fubini_equalities_for_f
-  | solve | apply _root_.helperForTheorem_8_6_fubini_equalities_for_f <;> assumption
+  | exact _root_.MeasureTheory.fubini_equalities_R2
+  | exact _root_.MeasureTheory.fubini_equalities_R2 (f := f) (hf_int := hf_int)
+  | solve | apply _root_.MeasureTheory.fubini_equalities_R2 <;> assumption
 
 #print axioms recovered_2
 
@@ -61,8 +65,9 @@ lemma recovered_3
     (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) =
       (∫ y : ℝ, (∫ x : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) := by
   first
-  | exact _root_.helperForTheorem_8_6_tonelli_equalities_for_abs
-  | solve | apply _root_.helperForTheorem_8_6_tonelli_equalities_for_abs <;> assumption
+  | exact _root_.MeasureTheory.integral_abs_iterated_equalities_R2
+  | exact _root_.MeasureTheory.integral_abs_iterated_equalities_R2 (f := f) (hfin := hfin)
+  | solve | apply _root_.MeasureTheory.integral_abs_iterated_equalities_R2 <;> assumption
 
 #print axioms recovered_3
 
@@ -83,8 +88,9 @@ theorem recovered_4
     (∫ z : ℝ × ℝ, |f z| ∂(volume : Measure (ℝ × ℝ))) =
       (∫ y : ℝ, (∫ x : ℝ, |f (x, y)| ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) := by
   first
-  | exact _root_.fubini_tonelli_absolutely_integrable_R2
-  | solve | apply _root_.fubini_tonelli_absolutely_integrable_R2 <;> assumption
+  | exact _root_.MeasureTheory.fubini_tonelli_absolutely_integrable_R2
+  | exact _root_.MeasureTheory.fubini_tonelli_absolutely_integrable_R2 (f := f) (hf_meas := hf_meas) (hfin := hfin)
+  | solve | apply _root_.MeasureTheory.fubini_tonelli_absolutely_integrable_R2 <;> assumption
 
 #print axioms recovered_4
 
@@ -101,8 +107,9 @@ theorem recovered_5
     (∫ z : ℝ × ℝ, f z ∂(volume : Measure (ℝ × ℝ))) =
       (∫ y : ℝ, (∫ x : ℝ, f (x, y) ∂(volume : Measure ℝ)) ∂(volume : Measure ℝ)) := by
   first
-  | exact _root_.fubini_theorem_R2
-  | solve | apply _root_.fubini_theorem_R2 <;> assumption
+  | exact _root_.MeasureTheory.fubini_theorem_R2
+  | exact _root_.MeasureTheory.fubini_theorem_R2 (f := f) (hf_meas := hf_meas) (hfin := hfin)
+  | solve | apply _root_.MeasureTheory.fubini_theorem_R2 <;> assumption
 
 #print axioms recovered_5
 end Section05

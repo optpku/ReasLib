@@ -1,0 +1,172 @@
+{
+  "scope": "existing_formal_core_composition_review_not_new_acceptance",
+  "verdict": "approved",
+  "reviewer": "/root/source_contract_audit",
+  "transcription": "Selected factual fields and condensed English notes from the actual independent response; explicitly an excerpt, not a verbatim full receipt.",
+  "records": [
+    {
+      "source_id": "OPTLIB-0797",
+      "formal_targets": [
+        "sInf_empty",
+        "Set.image_empty"
+      ],
+      "reason": "Empty domain gives empty feasible set; unfold the original infimum. Preserve the empty case."
+    },
+    {
+      "source_id": "OPTLIB-0798",
+      "formal_targets": [
+        "sInf_empty",
+        "Set.image_empty"
+      ],
+      "reason": "Empty feasible-set infimum equals top."
+    },
+    {
+      "source_id": "OPTLIB-0799",
+      "formal_targets": [
+        "le_sSup"
+      ],
+      "reason": "Construct the original nested image member for the same feasible point."
+    },
+    {
+      "source_id": "OPTLIB-0800",
+      "formal_targets": [
+        "iInf_lt_top",
+        "EReal.coe_lt_top"
+      ],
+      "reason": "A nonempty domain provides a finite comparison value, excluding top only; do not infer exclusion of bottom."
+    },
+    {
+      "source_id": "OPTLIB-0801",
+      "formal_targets": [
+        "iInf_of_empty"
+      ],
+      "reason": "The original dual infimum over empty domain equals top; do not change the legacy toReal domain semantics."
+    },
+    {
+      "source_id": "OPTLIB-0802",
+      "formal_targets": [
+        "sInf_le",
+        "EReal.coe_le_coe_iff"
+      ],
+      "reason": "The attained primal value and each feasible comparison image give IsMinOn, retaining feasibility."
+    },
+    {
+      "source_id": "OPTLIB-0803",
+      "formal_targets": [
+        "IsMinOn.iInf_eq",
+        "IsMinOn.comp_mono",
+        "EReal.coe_strictMono"
+      ],
+      "reason": "Embed the same real minimizer monotonically in EReal and compute its infimum."
+    },
+    {
+      "source_id": "OPTLIB-0804",
+      "formal_targets": [
+        "le_sSup",
+        "EReal.coe_le_coe_iff"
+      ],
+      "reason": "Upper-value equality and feasible image membership give the full maximum statement."
+    },
+    {
+      "source_id": "OPTLIB-0805",
+      "formal_targets": [
+        "lagrangian_dual_objective_le_sInf_of_penalty_nonpos"
+      ],
+      "reason": "Zero equality penalty and nonnegative original inequality constraints/multipliers become the canonical nonpositive signed penalty. Equality multipliers remain free."
+    },
+    {
+      "source_id": "OPTLIB-0806",
+      "formal_targets": [
+        "lagrangian_dual_objective_le_sInf_of_penalty_nonpos",
+        "EReal.coe_toReal",
+        "sSup_le"
+      ],
+      "reason": "Source dual feasibility excludes bottom; nonempty primal domain excludes top. Only then embed toReal, apply each weak bound and take supremum."
+    },
+    {
+      "source_id": "OPTLIB-0807",
+      "formal_targets": [
+        "lagrangian_dual_objective_le_sInf_of_penalty_nonpos",
+        "EReal.coe_toReal",
+        "sInf_empty",
+        "sSup_le"
+      ],
+      "reason": "Nonempty-domain branch uses finite-value weak duality; empty-domain branch has primal infimum top. No false global toReal monotonicity."
+    },
+    {
+      "source_id": "OPTLIB-0808",
+      "formal_targets": [
+        "ConcaveOn.finset_sum"
+      ],
+      "reason": "Subtype family finite sum; preserve three universes and translate old OrderedSemiring classes to the pinned modern split."
+    },
+    {
+      "source_id": "OPTLIB-0809",
+      "formal_targets": [
+        "ConvexOn.sub",
+        "ConcaveOn.smul",
+        "ConcaveOn.finset_sum"
+      ],
+      "reason": "Empty equality family and nonnegative KKT inequality multipliers give convex objective minus concave weighted sum. Do not infer differentiability from KKT."
+    },
+    {
+      "source_id": "OPTLIB-0810",
+      "formal_targets": [
+        "DifferentiableAt.sub",
+        "DifferentiableAt.fun_sum",
+        "DifferentiableAt.const_mul"
+      ],
+      "reason": "Original point differentiability and empty equality family suffice. Source CompleteSpace is explicitly omitted and remains absent."
+    },
+    {
+      "source_id": "OPTLIB-0811",
+      "formal_targets": [
+        "Finset.sum_eq_zero",
+        "lagrangian_apply"
+      ],
+      "reason": "Feasible equality terms and complementarity each vanish; no extra differentiability assumption."
+    },
+    {
+      "source_id": "OPTLIB-0812",
+      "formal_targets": [
+        "ConvexOn.isMinOn_univ_iff_fderiv_eq_zero",
+        "lagrangian_dual_objective_eq_of_isMinOn_of_penalty_eq_zero"
+      ],
+      "reason": "True point differentiability plus convexity converts zero gradient to zero derivative and a Lagrangian minimum. Zero penalty and original domain membership give finite attainment. Retain hf, conti and hTau."
+    },
+    {
+      "source_id": "OPTLIB-0813",
+      "formal_targets": [
+        "ConvexOn.isMinOn_univ_iff_fderiv_eq_zero",
+        "lagrangian_dual_objective_eq_of_isMinOn_of_penalty_eq_zero",
+        "IsMinOn.iInf_eq",
+        "EReal.toReal_coe"
+      ],
+      "reason": "First prove the dual value equals a finite embedded real, identify primal attained value, and only then use toReal."
+    },
+    {
+      "source_id": "OPTLIB-0814",
+      "formal_targets": [
+        "lagrangian_dual_objective_eq_of_isMinOn_of_penalty_eq_zero",
+        "EReal.coe_ne_bot"
+      ],
+      "reason": "The same finite attainment excludes bottom, and source nonnegative multipliers supply the other dual feasibility fields. No global domain redefinition."
+    }
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/WeakDualityRecovery.lean": "2dfc933bee612dde42876c738b83579376c06f1020f78f93b703080218885404",
+    "experiment/optlib-merge/docs/batches/weak-duality-source-4.13-contracts.json": "7ad9c9b89e6e387c9f468bf4e0f48cca5dd563cf1a997e050a7e5489e10cd3bb",
+    "ReasLib/Optimization/Duality/Lagrangian.lean": "acec18dbde4ee17c2fe0fce1cc9b8ff01787ca3b2160dc0cade66e9458f5d4d2",
+    "ReasLib/Analysis/Convex/Optimality.lean": "23cb638166229022de0afa8f67c3ad80653a7ab2ee79c40c8f851c7228f22d0c",
+    "ReasLib/Analysis/Convex/FirstOrder.lean": "6aae83d217a01a9f0a29187ac561f56676a3219edf8cb14254cb7fae55e99f7e",
+    "ReasLib/Analysis/Convex/Function.lean": "8a3764415c101143470e13b925e1a42ddce4e6cadef55acd7c15548c58c3f159",
+    ".lake/packages/mathlib/Mathlib/Analysis/Convex/Function.lean": "28554836e064867e88cde6f75ef1a9936cbb494bc198ba4ab42fb8db5d9a3030",
+    ".lake/packages/mathlib/Mathlib/Order/Filter/Extr.lean": "6aa6a170a9e7e56b801f4aee59c882cb54599ba1d3db7c3dec38e671ed1d023d",
+    ".lake/packages/mathlib/Mathlib/Data/EReal/Basic.lean": "515e3b85cc08abed973c30267a7874103c2306b4667ceeaafb9070a9febaf240"
+  },
+  "limits": [
+    "Independent read-only actual-body review; no files edited or Lean executed by reviewer.",
+    "No new source gate/public declaration/source-acceptance delta.",
+    "Architecture020 final contract receipt still requires final actual execution binding."
+  ]
+}

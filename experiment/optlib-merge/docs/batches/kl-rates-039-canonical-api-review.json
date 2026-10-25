@@ -1,0 +1,33 @@
+{
+  "verdict": "approved",
+  "revision_id": "kl-rates-039",
+  "plan_version": 3,
+  "base_commit": "fec52eadf9eba90b52b68dd09958bbcba6d6550f",
+  "reviewer": "canonical_api_audit",
+  "review_scope": "Frozen mathematical/API sources, actual consumers, and plan",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "sha256": "996ee5033623936b6ac6f58b7e88af7e2cd6376395803f5c4b59203f998e0804"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLSqrtRateSmoke.lean",
+      "sha256": "22702f459550e0350b28cc359c8a66702a4067d1b9be32278a96c5b6cce2f569"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/kl-rates-039-plan.json",
+      "sha256": "d472d7b2b54e5f54020ec1fda4a36445d7ed6f1a2b672530a88f01aeff5b7060"
+    }
+  ],
+  "review_notes": [
+    "All actual source/test/plan hashes match final frozen bindings.",
+    "Explicit contraction factor, energy/step bounds and same-point metric tail are correct; slope atn+1 paired withstepn.",
+    "Finite ENNReal domination precedes ofReal conversion; no unproved slope finiteness or toReal.",
+    "Positive-next-energy branch alone divides sqrt; beta0/zeroenergy/0^0 boundaries retained, never divides beta.",
+    "Actual quadratic PG proves gradient/proximal updates, allstepsmove and all descent/gradientnorm-relative/sqrtKL hypotheses, then consumes new theorem to get samep existence/rate with no prior convergence.",
+    "Uniform sqrtKL is explicit, not inferred from arbitraryHasKLAt/compactuniformization.",
+    "Original owner text retained after oneimport removal, no core responsibility reduced.",
+    "This receipt approves frozen mathematics/test/plan;73closure still pending atreviewtime, final runtime acceptance separate. No reviewerLean/writes."
+  ]
+}

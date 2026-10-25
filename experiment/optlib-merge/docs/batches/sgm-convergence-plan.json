@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/SubgradientMethod.lean",
+  "source_sha256": "861b10bd51964d590a3c8e7cf87dd58a4966a08852d8c847d2bbe481187cc703",
+  "target_baseline": "6f69d35b7581ba343883c99c37afc2d2ded00f9b",
+  "selected_source_ids": [
+    "OPTLIB-0343"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0343",
+      "source_name": "subgradient_method_diminishing_step_size",
+      "source_kind": "lemma",
+      "target_name": "subgradient_best_value_tendsto",
+      "target_file": "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean": [
+      "subgradient_best_value_tendsto"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "Asymptotics.IsLittleO.sum_range"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "显式轨道best-value收敛：非负步长、选定支持及沿轨道范数界；只要求比较值≤各轨道值。a→0和Σa→∞经mathlib小量求和得到Σa²/Σa→0；无需Complete/convex/全局Lipschitz/严格逐步正/平方步长可和。与finite core共用精确误差势函数，不另造通用Cesaro求和helper。"
+  ],
+  "frozen_public_interface": "NormedAddCommGroup+InnerProductSpace ℝ;explicit f,x,g,a,G:NNReal;ha≥0;hg;hupdate;∀i,normg≤G;z,hmin∀i,fz≤fxi;a→0;Σrange n a→∞ ⇒ finitebest(range(k+1))→fz",
+  "write_set": [
+    "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean": "03f1d3bb284c0063def995fdf425d1bd4917ced503a9963c96d8808dd1245b18"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "SGM-CONVERGENCE",
+      "source_ids": [
+        "OPTLIB-0343"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "显式轨道best-value收敛：非负步长、选定支持及沿轨道范数界；只要求比较值≤各轨道值。a→0和Σa→∞经mathlib小量求和得到Σa²/Σa→0；无需Complete/convex/全局Lipschitz/严格逐步正/平方步长可和。与finite core共用精确误差势函数，不另造通用Cesaro求和helper。",
+      "preservation": "原hm产生轨道下界；原Lipschitz界由已接受0337得到；严格正ha只用其非负性；n+1累计发散转range n再恢复原bestvalue索引，不添加Complete。1来源1公共接口，无伪定理压缩率。",
+      "targets": [
+        {
+          "declaration": "subgradient_best_value_tendsto",
+          "file": "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/sgm-finite-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/subgradientmethod-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/SubgradientMethod.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/SGMConvergenceRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/SGMConvergenceSmoke.lean",
+    "namespace": "OptlibRecovery.SubgradientMethod",
+    "new_smoke_examples": 2,
+    "expected": {
+      "recovered_source_candidates": 278,
+      "recovered_theorem_lemma_candidates": 241,
+      "axiom_audits": 690,
+      "smoke_examples": 258,
+      "new_public_theorems_cumulative": 116
+    },
+    "regression_scope": "322core/root;277 prior source recoveries retained only under exact owners/source/log orroot consumersrerun.0343 recovery noComplete/FiniteDim/convex/Summable;a→0 and range(k+1)a→∞ exact.1publicbest-value convergence uses nonnegative step,selected subgradient norm bound,only trajectory lowercomparison;mathlib little-o sum_range reused,zero initialsteps allowed anddivisiononlyeventuallypositive.2consumers quadraticwithoutglobalLip andnonsmoothnormwithoutComplete,G0.5Books+legacy rerun."
+  }
+}

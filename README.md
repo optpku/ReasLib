@@ -2,6 +2,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
+See the [subdifferential API guide](docs/subdifferential.md) and [compact Optlib provenance](docs/integration/optlib/README.md). Historical evidence stays in the full Git checkout under `experiment/` and is excluded from release archives. The three-book 300-item table below describes its historical batch.
+
 Formalizing a textbook produces checked proofs, but its declarations often remain tied to local notation, assumptions, and representations. ReasLib develops a shared Lean library from these existing formalizations: reusable interfaces retain a traceable connection to their source specifications and proofs.
 
 Two related tools support this direction:
@@ -19,7 +21,7 @@ ReasLib hosts the evolving shared library. Independent textbook completion proje
 |---|---|
 | Toolchain | Lean **4.30.0**, pinned mathlib revision |
 | Sources | **3 books**, 100 selected items per book |
-| Shared library | **22 Lean modules** in `ReasLib/` |
+| Shared library | [Browse mathematical modules](ReasLib/) |
 | Latest acceptance | **300/300 items**; **400 dependency modules** independently recompiled |
 | Accepted code | [`63f46bf`](https://github.com/wl-ma/ReasLib/commit/63f46bf6bfbc403c800e1faa5a1839b23e7cb774), 2026-10-14 |
 
@@ -43,7 +45,7 @@ The source trees contain material beyond the selected batch. The independent Leb
 |---|---|
 | Calculus | [Mixed derivatives](ReasLib/Analysis/Calculus/Clairaut.lean) · [Iterated derivatives](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [Interval partitions and Darboux sums](ReasLib/Analysis/OneVariable/Darboux.lean) |
 | Convex analysis | [Convex sets](ReasLib/Analysis/Convex/Set.lean) · [Segments](ReasLib/Analysis/Convex/Segment.lean) · [Cones](ReasLib/Analysis/Convex/Cone.lean) · [Intrinsic interiors](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel conjugates](ReasLib/Analysis/Convex/Conjugate.lean) |
-| Matrices and quadratic functions | [Generalized diagonal matrices](ReasLib/Analysis/Matrix/Diag.lean) · [Positive-definite inner products](ReasLib/Analysis/Matrix/PosDef.lean) · [Quadratic-affine functions](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Analysis/Matrix/Spectahedron.lean) |
+| Matrices and quadratic functions | [Generalized diagonal matrices](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [Positive-definite inner products](ReasLib/Analysis/Matrix/PosDef.lean) · [Quadratic-affine functions](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
 | Metric and normed spaces | [Contractions](ReasLib/Analysis/MetricSpace/Contraction.lean) · [Finite-dimensional ℓp norms](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [Half-spaces](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
 | Order and real sequences | [Nonnegative orthant](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [Positive orthant](ReasLib/Analysis/Order/PositiveOrthant.lean) · [Liminf and limsup](ReasLib/Analysis/Order/LiminfLimsup.lean) · [Median sets](ReasLib/Order/Median.lean) |
 | Measure theory | [Lebesgue measure](ReasLib/MeasureTheory/Lebesgue.lean) · [Measurable functions](ReasLib/MeasureTheory/MeasurableFunction.lean) |
@@ -72,7 +74,7 @@ Accepted decisions include retaining source declarations, reusing existing libra
 | mathlib | `c5ea00351c28e24afc9f0f84379aa41082b1188f` |
 | Batch identity | [Input digest and results](docs/three-book-experiment/summary.json) · [Source hashes and compilation evidence](docs/three-book-experiment/audit.json) |
 
-We acknowledge the upstream formalization contributors. Imported proofs retain their provenance; integration work is recorded separately from the original formalization. The initial [provenance record](experiment/provenance.json) describes the two-book pilot, while `docs/three-book-experiment/` records the later batch.
+We acknowledge the upstream formalization contributors. Imported proofs retain their provenance; integration work is recorded separately from the original formalization. The initial [provenance record](docs/provenance/pilot.json) describes the two-book pilot, while `docs/three-book-experiment/` records the later batch.
 
 ## Contributing
 
@@ -85,4 +87,4 @@ The current workflow supports parallel books within one scheduler. Independent s
 
 ## License
 
-ReasLib is licensed under [Apache License 2.0](LICENSE), following ReasBook. Imported formalizations retain their upstream attribution and applicable notices; the original source license is preserved in [experiment/SOURCE_LICENSE](experiment/SOURCE_LICENSE). The license applies to repository material and does not grant rights to the original textbooks. See [NOTICE](NOTICE) for provenance acknowledgments.
+ReasLib is licensed under [Apache License 2.0](LICENSE), following ReasBook. Imported formalizations retain their upstream attribution and applicable notices; the original source license is preserved in [LICENSES/ReasBook.LICENSE](LICENSES/ReasBook.LICENSE). The license applies to repository material and does not grant rights to the original textbooks. See [NOTICE](NOTICE) for provenance acknowledgments.

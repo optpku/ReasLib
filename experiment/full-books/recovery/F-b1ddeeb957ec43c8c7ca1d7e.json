@@ -1,0 +1,202 @@
+{
+  "item_key": "F-b1ddeeb957ec43c8c7ca1d7e",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap15/Theorem_15_1.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "ereal_sInf_range_sub_pairing_eq_neg_conjugate",
+      "certificate": "recovered_0",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.ereal_sInf_range_sub_pairing_eq_neg_conjugate\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_intrinsicInterior_affineSubspace",
+      "certificate": "recovered_1",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.mem_intrinsicInterior_affineSubspace\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_intrinsicInterior_prod",
+      "certificate": "recovered_2",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.mem_intrinsicInterior_prod\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "effective_domain_admm_objective",
+      "certificate": "recovered_3",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.effective_domain_admm_objective\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_objective_ne_bot",
+      "certificate": "recovered_4",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_objective_ne_bot\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_objective_proper",
+      "certificate": "recovered_5",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_objective_proper\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_objective_convex",
+      "certificate": "recovered_6",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_objective_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "linear_fiber_eq_singleton_add_ker",
+      "certificate": "recovered_7",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.linear_fiber_eq_singleton_add_ker\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "polar_cone_submodule_eq_dualAnnihilator",
+      "certificate": "recovered_8",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.polar_cone_submodule_eq_dualAnnihilator\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "set_range_dualMap_eq_linearMap_range",
+      "certificate": "recovered_9",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.set_range_dualMap_eq_linearMap_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_singleton",
+      "certificate": "recovered_10",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.support_function_singleton\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_linear_fiber_eq_eval_add_indicator_dual_range",
+      "certificate": "recovered_11",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.support_function_linear_fiber_eq_eval_add_indicator_dual_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_feasible_set_eq_affineSubspace_of_mem",
+      "certificate": "recovered_12",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_feasible_set_eq_affineSubspace_of_mem\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_feasible_set_convex",
+      "certificate": "recovered_13",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_feasible_set_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "mem_intrinsicInterior_admm_feasible_set",
+      "certificate": "recovered_14",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.mem_intrinsicInterior_admm_feasible_set\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_problem_value_eq_fenchel_primal_infimum",
+      "certificate": "recovered_15",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_problem_value_eq_fenchel_primal_infimum\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_fenchel_qualification",
+      "certificate": "recovered_16",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_fenchel_qualification\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_admm_feasible_set_on_range",
+      "certificate": "recovered_17",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.support_function_admm_feasible_set_on_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_admm_feasible_set_eq_top_of_not_mem_dual_range",
+      "certificate": "recovered_18",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.support_function_admm_feasible_set_eq_top_of_not_mem_dual_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_objective_sub_coprodDual_neg_eq_lagrangian_add_eval",
+      "certificate": "recovered_19",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_objective_sub_coprodDual_neg_eq_lagrangian_add_eval\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "ereal_sInf_range_add_finite",
+      "certificate": "recovered_20",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.ereal_sInf_range_add_finite\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "neg_conjugate_admm_objective_coprodDual_neg_eq_dual_objective_add_eval",
+      "certificate": "recovered_21",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.neg_conjugate_admm_objective_coprodDual_neg_eq_dual_objective_add_eval\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_objective_on_admm_constraint_dual_range",
+      "certificate": "recovered_22",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.fenchel_dual_objective_on_admm_constraint_dual_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_objective_eq_bot_of_not_mem_admm_constraint_dual_range",
+      "certificate": "recovered_23",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.fenchel_dual_objective_eq_bot_of_not_mem_admm_constraint_dual_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_dual_problem_value_eq_admm_dual_problem_value",
+      "certificate": "recovered_24",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.fenchel_dual_problem_value_eq_admm_dual_problem_value\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_feasible_set_indicator_proper",
+      "certificate": "recovered_25",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_feasible_set_indicator_proper\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_feasible_set_indicator_convex",
+      "certificate": "recovered_26",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.admm_feasible_set_indicator_convex\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "fenchel_maximizer_mem_admm_constraint_dual_range",
+      "certificate": "recovered_27",
+      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap15.Theorem_15_1.0.fenchel_maximizer_mem_admm_constraint_dual_range\")",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "admm_problem_value_eq_admm_dual_problem_value",
+      "certificate": "recovered_28",
+      "public_reference": "_root_.admm_problem_value_eq_admm_dual_problem_value",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "exists_isGreatest_admm_dual_objective",
+      "certificate": "recovered_29",
+      "public_reference": "_root_.exists_isGreatest_admm_dual_objective",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "a85d923ef0bc6c5df6355284d9253851bc154bf9454f48dfc9068182e5ef8997",
+  "source_target_sha256": "838fb1f7b60a4ca7dca2fdd78d1a89e5517778cc9627002e410098a909c9baa6"
+}

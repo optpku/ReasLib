@@ -1,0 +1,108 @@
+{
+  "revision_id": "docs-slim-049",
+  "scope": "Explanatory Markdown only; retain complete JSON/source contracts; no mathematical changes",
+  "head_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "before_docs": {
+    "AGENTS.md": {
+      "bytes": 40471,
+      "lines": 294,
+      "sha256": "1f321bdd5c537de095cfc63f82d3b3536f69d46d8d96beb52912b635c0c5727c"
+    },
+    "BCD_PUBLIC_REPORT.md": {
+      "bytes": 3183,
+      "lines": 33,
+      "sha256": "9453ce1d4dd6ec53a0bc4f030c0d129a3894239586918a5b31e62db8efea10e3"
+    },
+    "CONTINUOUS_MERGE.md": {
+      "bytes": 28299,
+      "lines": 247,
+      "sha256": "7266e70e998e9c8d03636b71201531b51593956382d6b5be9e449b87de7731d0"
+    },
+    "CURRENT_STATUS.md": {
+      "bytes": 4342,
+      "lines": 49,
+      "sha256": "d849a8902e4971ef81b829ded2398dff57ce48f8b50c30f173889d0b263a586e"
+    },
+    "FORMAL_ALGORITHMS_PUBLIC_REPORT.md": {
+      "bytes": 3665,
+      "lines": 30,
+      "sha256": "625a0817e60baea0796fe9d3e2ec573f9499485aee2a5daba9975ec2e5f3faed"
+    },
+    "MATHEMATICAL_PUBLIC_REPORT.md": {
+      "bytes": 3279,
+      "lines": 25,
+      "sha256": "c7ab2c7d5ce89561e76ac831026d8e8fbedefdef5b757f2751407ddf626b9122"
+    },
+    "MERGE_LIST.md": {
+      "bytes": 525481,
+      "lines": 1447,
+      "sha256": "eb70ea32ebc31ddb4dc8af5dc64bf766e7b490831b1cb5ba5366531b50ca7553"
+    },
+    "MERGE_ORDER.md": {
+      "bytes": 8414,
+      "lines": 84,
+      "sha256": "0e7f4fc3805b5f44c74ecfd8d7f1cf94a5648c32601998b9c5674d3627524c87"
+    },
+    "MERGE_STATISTICS.md": {
+      "bytes": 626351,
+      "lines": 4366,
+      "sha256": "c5b1efa304fbc41b77941a38f1377c7d8780c9047c9f1df62d7e31b502253877"
+    },
+    "MERGE_UNITS.md": {
+      "bytes": 1019318,
+      "lines": 13717,
+      "sha256": "25716066a6110e351b481d51afa8a9b6f5fd19f498d3d28a79bd7f8d7f005dd5"
+    },
+    "PUBLIC_INTEGRATION.md": {
+      "bytes": 111020,
+      "lines": 821,
+      "sha256": "ef49e8bd6f0e79584cfce804615fd35b7da560786c0514ff94a05127beb7e5d7"
+    },
+    "README.md": {
+      "bytes": 4195,
+      "lines": 80,
+      "sha256": "139d79204b9628783658e7d51d896198c86bda701590a82a3c19fcd86801017d"
+    },
+    "STORAGE_CLEANUP.md": {
+      "bytes": 2623,
+      "lines": 53,
+      "sha256": "64334615ba4c0d777b3ddb87afa2883a40499c6443a8d3e78ab90a25a9a05804"
+    },
+    "SUBDIFFERENTIAL_PUBLIC_REPORT.md": {
+      "bytes": 2642,
+      "lines": 16,
+      "sha256": "f7269e2a75525837b9c7225351485879e7f6c50c60009abf39e64c7f3a712aca"
+    }
+  },
+  "history_archive": {
+    "path": "experiment/optlib-merge/docs/history/explanations-pre-049.tar.gz",
+    "sha256": "c72a0e55bf06cc1d36a83aa465eeff141f9b0cc296f7aa5d0ba1f06ba8efea44"
+  },
+  "kept_current_docs": [
+    "AGENTS.md",
+    "CONTINUOUS_MERGE.md",
+    "CURRENT_STATUS.md",
+    "MERGE_LIST.md",
+    "MERGE_STATISTICS.md",
+    "MERGE_UNITS.md",
+    "README.md"
+  ],
+  "removed_duplicate_reports": [
+    "BCD_PUBLIC_REPORT.md",
+    "FORMAL_ALGORITHMS_PUBLIC_REPORT.md",
+    "MATHEMATICAL_PUBLIC_REPORT.md",
+    "MERGE_ORDER.md",
+    "PUBLIC_INTEGRATION.md",
+    "STORAGE_CLEANUP.md",
+    "SUBDIFFERENTIAL_PUBLIC_REPORT.md"
+  ],
+  "formal_inputs": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/formal-inputs.json",
+    "sha256": "dbaaa25800d29d121d72260fad6691e1e79718c9a0b8093dbe75e3455c6f8e83"
+  },
+  "source_count": 815,
+  "unit_count": 439,
+  "source_ids_preserved": true,
+  "automation_status": "PAUSED",
+  "remote_push_authorized": true
+}

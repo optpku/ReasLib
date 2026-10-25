@@ -1,0 +1,136 @@
+{
+  "verdict": "approved",
+  "revision_id": "admm-shared-043",
+  "reviewer": "source_contract_audit",
+  "base_commit": "73081befb965311be102d143c2834358f1fc760a",
+  "scope": "readonly_source_contract_proof_sharing_and_frozen_evidence_review",
+  "blocking_findings": [],
+  "refactored_source_ids": [
+    "OPTLIB-0089",
+    "OPTLIB-0091",
+    "OPTLIB-0114",
+    "OPTLIB-0118",
+    "OPTLIB-0126",
+    "OPTLIB-0128",
+    "OPTLIB-0220",
+    "OPTLIB-0230"
+  ],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "private_source_obligations_preserved": 168,
+    "serial_compile_records": 60,
+    "core_checks": 3,
+    "consumer_checks": 57,
+    "owner_constants_before": 432,
+    "owner_constants_after": 433,
+    "old_complete_types_preserved": 432,
+    "old_level_parameter_lists_preserved": 432,
+    "old_non_theorem_bodies_preserved": 160,
+    "old_axiom_sets_unchanged": 432,
+    "proof_bodies_refactored": 8,
+    "moved_declarations_byte_exact": 8,
+    "new_private_mathematical_helpers": 1,
+    "new_public_theorems": 0,
+    "new_definitions": 0,
+    "new_compiler_helpers": 0,
+    "formal_modules": 377,
+    "other_formal_modules_byte_exact": 376
+  },
+  "review_notes": [
+    "Formal source exactly matches eight planned proof substitutions, eight byte-identical declaration moves and one private helper insertion. All432 full types and160 data bodies retain their exact mathematical meaning.",
+    "Both tau branches directly use the unified descent; tau=1 and positive indices retained. Actual exported dependency closure has no reverse dependence; unified proof directly uses ADMM.potential_descent.",
+    "The private potential helper combines the original three nonnegative terms; all six consumers directly use it. This is proof sharing, not deletion or name-count consolidation.",
+    "0220 and0230 explicitly use original chosen admm_kkt1 center data. No equality with arbitrary comparison centers is assumed. Subsequence and choice data remain alpha-exact.",
+    "Independent full comparison confirms432 complete types/level lists/axiom sets unchanged and160 data bodies alpha-exact; sole new constant is a private mathematical theorem using standard foundational axioms.",
+    "All168 source identities independently matched to unique actual private kernel names, theorem kinds, full alpha-type hashes and axioms. All eight recorded direct proof dependency edges verified.",
+    "All60 serial compile records checked for exact source/copy/log hashes, exit zero and affected dependency order. Other376 formal modules and all old guards/recovery tests byte-exact.",
+    "Accepted042 policy-only checkpoint and exact041 mathematical/historical receipt inheritance are distinguished from fresh043 evidence; current75/73 policy checked.",
+    "Source-map changes only168 current owner SHA views and8 actual proof revisions. Five ledgers add only a common root marker; all815/695/120/439 historic obligations/gates/graphs/counts retained.",
+    "Reviewer evaluated the guard readonly in memory, omitting only this absent receipt and its output reference; canonical receipt and every other assertion passed. Root must still execute the full unchanged guard. No writes or Lean execution by reviewer."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+      "sha256": "646fd68121157fb0cb2f42249eca769601ab63f855ab3179782a95aa397c7b85"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/admm-shared-043-plan.json",
+      "sha256": "1cb857c91b457c33a7b01b10bcea6e3b7c831ee1d41fa18bb13d09596a4e8a79"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_admm_shared.py",
+      "sha256": "59e7d760d46e3545f4a0f836361212bd8133fabce99b9028313846b24b34d5e0"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/admm-shared-043-effects.json",
+      "sha256": "404f40ddfc09cdb396e6707cf53a3b538789a29c70fc11ba2079eaa9e85628b2"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/compile-results.json",
+      "sha256": "70289ecb96c31c033e2084f248c548317783e217689fc1afd20ecd9c695a88cb"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/before-exports.json",
+      "sha256": "7ca80612538822077899fc241c5ef72d90ca588bd4b288e1bbeead6b08098421"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/after-exports.json",
+      "sha256": "c5fb87eff76a5085516f7036f56465732990d8b188c30ef3cb170835591336ec"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/before-export-check.json",
+      "sha256": "5e224a8e511d81f1472e979b08e6f6937d000960968db33344b46ee40e37a2f1"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/after-export-check.json",
+      "sha256": "1df526b59edc4cb5a36d5cc05c683af2e5fb37ec3847efda939410d87798b02d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/expression-comparison.json",
+      "sha256": "757dc7edccc39c69865f1fda43b7fdb2e5908effbbdae96f777750f8248e2fac"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/private-source-matches.json",
+      "sha256": "c12af2e0e86abb7602ec8b06b0502dc3623e48a8db00d57fb27c89bc6fc450d5"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/proof-dependencies.json",
+      "sha256": "76689f8dcbd33aa170d55169a28643cb95eece415618d69b79d32fbd8dfa8b6b"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/baseline-receipt.json",
+      "sha256": "ba14b194b93bfdb6c0970dd12d3afd1eda1fb9ce1d1a2cad451be2783f8382e6"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "28a7b266b9662cef1f44a331bb98dd63033c67995e5523321cb01a886e50c11b"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "f2ec505d14a8443fb7b7922b1963e68bf4122ee797edea870c86ac1c476db6ec"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "affadcb763d952581d0d646eb7c891fccba70ee95ac86d5bc9b3498ba345e4e7"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "db7025cce8a44a607e78b4f37a22a3f402f0cfc1445afcc03208dd9a4f06ea03"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "95f56278c00bd9b6719b2ee355fce9a5d7a772a4226ae153f92c2bf00a0eb0bd"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "85402490a72b002a3b897e1adfd55088fb51e1b9afa7b922e02639b78f3e8381"
+    }
+  ]
+}

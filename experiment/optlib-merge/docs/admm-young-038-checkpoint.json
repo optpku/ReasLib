@@ -1,0 +1,41 @@
+{
+  "revision_id": "admm-young-038",
+  "status": "accepted",
+  "base_commit": "566c21f2e9d449a455eca7364fee583a61cf97e3",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/admm-young-038-validation.json",
+    "sha256": "e8d994b48ab13f5d900f025e405b7ce1fa0ebae39bec6c52cb0f1489b0c93836"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_admm_young.py",
+    "sha256": "9b7b98732f5d46a8fc1514775676f8494f4b7a5f3a0c6d400c0d5c4d0c9a7e32"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/admm-young-038-effects.json",
+    "sha256": "2fdc4f71c927bb7227c916e581b5bee37e70c098794a0ae8026cb327f84ff766"
+  },
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "complete_owner_types_preserved": 432,
+  "non_theorem_bodies_preserved": 160,
+  "core_checks": 3,
+  "consumer_checks": 57,
+  "new_declarations": 0,
+  "refactored_proof_bodies": 1,
+  "proof_lines_before": 27,
+  "proof_lines_after": 7,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "readme_unchanged": true,
+  "weekly_usage_observation": {
+    "used_percent": 46,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_utc": "2026-10-24T23:48:01.268612+00:00"
+}

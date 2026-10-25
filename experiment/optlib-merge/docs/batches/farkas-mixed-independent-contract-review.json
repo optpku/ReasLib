@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0392",
+    "OPTLIB-0393",
+    "OPTLIB-0394",
+    "OPTLIB-0395"
+  ],
+  "findings": [
+    "Original empty/ne hypotheses, unrestricted real lambda and weakly nonnegative mu retained.",
+    "True Nat generator family from Fin N via range N and zero extension; N=0 valid.",
+    "Closed recovery has no new assumptions;3mixed consumers cover empty/zero-dim,overlap,negative lambda/zero mu.",
+    "Original4.13exact16contracts and5logs match;only392..395approved.",
+    "742unelidedtype/axiom,75bodies;324core,113priorcerts,36Booksclosure,5Books+legacy exacthashretained,not newlycompiled;275logrelocation correct."
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-source-4.13-contracts.json",
+      "sha256": "97cab3e150337ecd69ece1c7a7b8819bfdbae5a87f19681a9618cb99911511c8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-mixed-plan.json",
+      "sha256": "ee8a1b8b0663e68ddb2fbcb31f246989600a0021cb60a5edaf40abaaf4775d6a"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-mixed-validation.json",
+      "sha256": "83df41f5344d3b9edf37ec7eb70e58c0daada53c3f48786251e2e927d01837d9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FarkasMixedRecovery.lean",
+      "sha256": "f56340048af860967cec41cfef513e35cba9fc995f307b89a0e658070b803656"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FarkasMixedSmoke.lean",
+      "sha256": "e3ff72e88a4de90287dc87133bd4b1e40790c528cdfddf6691c4594d5e779bf0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/farkas-mixed-full-audit.lean",
+      "sha256": "a04eb72f169ed551a905a261c197b6256d69f1369732c83763006ed00eed246d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_farkas-mixed-full-audit.log",
+      "sha256": "8a4c70b7455be6fe81fd00407cbf855f7523f28bc5bd2c059f162924192a930a"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_batch.py",
+      "sha256": "c58063b364bc0f138a90fd5c07b3dbe7bb97d32aad4261d409118342bd7cb6b9"
+    },
+    {
+      "path": "experiment/optlib-merge/relocation.json",
+      "sha256": "ceae52623d81c239baea64853893107f32e6ad962180db66e6d643a616d8082b"
+    }
+  ],
+  "implementation_commit": "f12a9e7f9eeeda867e05a4c655829bcd8581b069"
+}

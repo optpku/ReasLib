@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0353",
+    "OPTLIB-0354",
+    "OPTLIB-0355",
+    "OPTLIB-0356",
+    "OPTLIB-0357",
+    "OPTLIB-0358",
+    "OPTLIB-0359"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/closedcone-source-4.13-contracts.json",
+      "sha256": "124bd88d3ed27bf608f8a0ffe5e2de12b0dc5915576ec32e511e564b5c6ae625"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/closed-cone-plan.json",
+      "sha256": "750d71bd6bbdbc4ab3eaf85d0439b0940d3e586531022b87e99177bf80121281"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/closed-cone-validation.json",
+      "sha256": "35c7d01d05ebb437ac610df26766c868744df9d53cef58a006eadb90ca28eb99"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ClosedConeRecovery.lean",
+      "sha256": "bef52a2d7e89f1f28a30aa9b79ff0678f07016e606f6d398d53572a9920a66ff"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ClosedConeSmoke.lean",
+      "sha256": "75259442a5579397c4cd346efe6235f262664625c8408511b32995d040900271"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/closed-cone-full-audit.lean",
+      "sha256": "f50d56d2532e0650a770e48743d6e565192b3c1bd174714470914bba64fca5ff"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_closed-cone-full-audit.log",
+      "sha256": "fa3eb17c3cb77fb9e94492e800bb98fe9355617c1a072ac5da7a75b3a418efd2"
+    },
+    {
+      "path": "ReasLib/Geometry/Convex/Cone/Closed.lean",
+      "sha256": "a988998a35d545e7a95cad431aa75896afd3cb2021cf9b9d0c213db32f8e9a5f"
+    }
+  ],
+  "findings": [
+    "2exactrawbodies/subtypes/sums;3555direction and3556argumentorder exact.",
+    "3557 full finiteF union AND allmember independent-subfamily evidence preserved.",
+    "3558explicitLI retained;3559noaddedconditions;publicHausdorffTVS only,noambientNorm/Complete/FiniteDim/DecidableEq.",
+    "Conicreuse acyclic;2canonicaldata owner pins/SHA match.",
+    "3original4.13logs and7exacttypes checked;716types/75bodies unelided.",
+    "324core/110cert/36Booksclosure/5Books/11retained+logs exact;Recoveryauditbyteprefix."
+  ],
+  "implementation_commit": "46ab23885f7d855a0b88dc6c605b5dfa338f1a65"
+}

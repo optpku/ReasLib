@@ -6,13 +6,13 @@
     {
       "source_name": "partialAveragingFeasibleSet",
       "certificate": "recovered_0",
-      "public_reference": "_root_.partialAveragingFeasibleSet",
+      "public_reference": "_root_.dual_projected_subgradient_feasible_set",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "rate_bound_le_epsilon_of_iteration_count",
       "certificate": "recovered_1",
-      "public_reference": "_root_.rate_bound_le_epsilon_of_iteration_count",
+      "public_reference": "_root_.rate_bound_of_iteration_count_lb",
       "method": "original_type_proof"
     },
     {
@@ -27,7 +27,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "982d22cad4b850971060fa28286ec531abb4fbb9fd608a7984fed91b0d20bc7c",
-  "source_target_sha256": "6950bd9035cab83e737fb60f51c727ede50ac95ccaad2bd2d28bc7a581eb052c"
+  "certificate_sha256": "1e463ef07c0a2ae1ac29371daedade4c96419689e560656cc6fbb2caf85d1ca4",
+  "source_target_sha256": "b0e1b94d487d0d89f4adbf41be3bf9c8c69f1d11c94e947bb260bf69b2ddaddc"
 }

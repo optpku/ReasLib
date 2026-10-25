@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0344",
+    "OPTLIB-0345",
+    "OPTLIB-0346",
+    "OPTLIB-0347",
+    "OPTLIB-0348",
+    "OPTLIB-0349",
+    "OPTLIB-0350",
+    "OPTLIB-0351",
+    "OPTLIB-0352"
+  ],
+  "implementation_commit": "afd503747fd86092afd377643e2a3c491c0cc765",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/banach-source-4.13-contracts.json",
+      "sha256": "b13eee90555f013211a59175478b134f1f47f85249a15b4bad03c792cf3d2578"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/banach-validation.json",
+      "sha256": "28f7d2e8cfb230fa3ce9f8a18812b06bd8c885d07b25107b8132d8cad81a3f1c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BanachDataRecovery.lean",
+      "sha256": "4c90c39720bf19b8dea8210e1ecc2d9dbbe12890b0c808cd9d16aebfbc724537"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BanachRecovery.lean",
+      "sha256": "21b2e7b2cf8fc29d19d4978c3e600a5b641a2ee3cd22157adcfcd68fca125a6d"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BanachSmoke.lean",
+      "sha256": "4856c2c7f340356ffb2031c93a8e804d83723ee53cf73da2c91453fcf54b6f39"
+    },
+    {
+      "path": "ReasLib/Topology/Order/Epigraph.lean",
+      "sha256": "d37aa1cc99dc9aba2d05ff269311d6042abce87458f48ba6b27703e39aadf32d"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin.lean",
+      "sha256": "0e87ee4abf779bc4ad6bafa80255b3e6b5a8c2a5c563c4905f5bc4fb9cb771c4"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Existence.lean",
+      "sha256": "fa5d4270ee9bacb54aae968f884b562e4ecbfa1ef03b9a87eea49ca15fe1d14c"
+    }
+  ],
+  "findings": [
+    "All9 contracts approved:4 theorem/lemma and5 definitions; full source/target types and bodies without elision.",
+    "All5 source definition bodies retained, with5 iff/set-equality bridges to the canonical support set or literal epigraph.",
+    "Seminormed environment retained; empty domains support all functionals and base point need not lie in s.",
+    "Point continuity weakening is legitimate; graph frontier only requires domain membership.",
+    "Continuous strong dual remains CLM, never silently replaced by algebraic dual.",
+    "0351 Epi is pure-Type in both source and target.0352 independent NormedSpace implicit binder commutes past f/x/s in target export; named-argument semantic transport, not identical bare polymorphic order."
+  ]
+}

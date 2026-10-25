@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0339",
+    "OPTLIB-0340",
+    "OPTLIB-0341",
+    "OPTLIB-0342"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradientmethod-source-4.13-contracts.json",
+      "sha256": "e378947d05d6a67a097a42ec30d0f77a1a736bd378e995283298505ef9ac5260"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sgm-finite-plan.json",
+      "sha256": "18dc0221b7ffa7be25d582dda50f935a74c10ec6dd50d78b0ec3b8a4ec03e3ae"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sgm-finite-validation.json",
+      "sha256": "44767b10e9bc651086fb590a2e5e136ababdb2683757d0a1ffbdf0de6c788ec0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMDataRecovery.lean",
+      "sha256": "de7cad3421c67eac031fd25ac8e26cbec14fbc5d7214565bd531d43df797da51"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMFiniteRecovery.lean",
+      "sha256": "a3aad2f6f7e9b1380949bbe50c2436d21893baf122af84011c2095a27cb83e93"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMFiniteSmoke.lean",
+      "sha256": "94e97fd2bb62ce2f7eeb566f640ada59bb69f8f00fbbc5f666ca7c3e5fd8a16d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/sgm-finite-full-audit.lean",
+      "sha256": "e9e8ea8b5783285ef39d4a39d9c1e82a45098c79ac1da3aa6d535abde0bb1235"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_sgm-finite-full-audit.log",
+      "sha256": "a4ab221fd1d0177a7fa73e8d7382d236fa397716fbc6089f33f7fd4151330827"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SubgradientMethod.lean",
+      "sha256": "ef43dc17585c68d77573634c8fe504812a3b2044dbcc3f0acf1a9835376ad9ab"
+    }
+  ],
+  "findings": [
+    "9fields exact/order and noComplete/convex/min onclass;340 arbitraryxm/noComplete;341/342 Complete preserved.",
+    "Fixed-distance exacterror then nonnegativegap scaling;noGpositive/noGdivision.",
+    "Prefix-only assumptions n0/zerosteps correct;321core/101cert/36Booksclosure/5Books/11retained andlogs hashes match.",
+    "687unelidedfulltypes/70data bodies;allowed3axioms;Recoveryexactauditprefix."
+  ],
+  "implementation_commit": "b235fbac55e7d27f92cc980eac2b75207f507f7d"
+}

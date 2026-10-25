@@ -6,85 +6,85 @@
     {
       "source_name": "helperForTheorem_5_5_1_hasSum_fourier_series_toLp",
       "certificate": "recovered_0",
-      "public_reference": "_root_.helperForTheorem_5_5_1_hasSum_fourier_series_toLp",
+      "public_reference": "_root_.ContinuousMap.hasSum_fourier_series_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_1_tendsto_symmetricIntegerWindows",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForTheorem_5_5_1_tendsto_symmetricIntegerWindows",
+      "public_reference": "_root_.Finset.tendsto_Icc_neg",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_1_tendsto_partialSums_in_Lp",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForTheorem_5_5_1_tendsto_partialSums_in_Lp",
+      "public_reference": "_root_.ContinuousMap.tendsto_symmetric_fourier_sums_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_1_normError_tendsto_zero",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForTheorem_5_5_1_normError_tendsto_zero",
+      "public_reference": "_root_.ContinuousMap.tendsto_norm_sub_symmetric_fourier_sums_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "fourier_series_tendsto_in_L2",
       "certificate": "recovered_4",
-      "public_reference": "_root_.fourier_series_tendsto_in_L2",
+      "public_reference": "_root_.ContinuousMap.tendsto_norm_sub_symmetric_fourier_sums_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_3_summable_fourierCoeff",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForTheorem_5_5_3_summable_fourierCoeff",
+      "public_reference": "_root_.Summable.of_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_3_tendsto_symmetricPartialSums",
       "certificate": "recovered_6",
-      "public_reference": "_root_.helperForTheorem_5_5_3_tendsto_symmetricPartialSums",
+      "public_reference": "_root_.ContinuousMap.tendsto_symmetric_fourier_sums_of_summable",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_3_normError_tendsto_zero",
       "certificate": "recovered_7",
-      "public_reference": "_root_.helperForTheorem_5_5_3_normError_tendsto_zero",
+      "public_reference": "_root_.tendsto_iff_norm_sub_tendsto_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "fourier_series_tendsto_uniform_of_summable_fourierCoefficients",
       "certificate": "recovered_8",
-      "public_reference": "_root_.fourier_series_tendsto_uniform_of_summable_fourierCoefficients",
+      "public_reference": "_root_.ContinuousMap.tendsto_norm_sub_symmetric_fourier_sums_of_summable_norm",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_4_hasSum_sq_fourierCoeff_toLp",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForTheorem_5_5_4_hasSum_sq_fourierCoeff_toLp",
+      "public_reference": "_root_.ContinuousMap.hasSum_sq_fourierCoeff_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_4_normSq_toLp_eq_integral_normSq",
       "certificate": "recovered_10",
-      "public_reference": "_root_.helperForTheorem_5_5_4_normSq_toLp_eq_integral_normSq",
+      "public_reference": "_root_.MeasureTheory.L2.norm_sq_eq_integral_norm_sq",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_4_tsum_sq_fourierCoeff_eq_normSq",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForTheorem_5_5_4_tsum_sq_fourierCoeff_eq_normSq",
+      "public_reference": "_root_.ContinuousMap.tsum_sq_fourierCoeff_eq_norm_sq_toLp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_5_5_4_summable_sq_fourierCoeff",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForTheorem_5_5_4_summable_sq_fourierCoeff",
+      "public_reference": "_root_.ContinuousMap.summable_sq_fourierCoeff",
       "method": "original_type_proof"
     },
     {
       "source_name": "continuousMap_norm_sq_eq_tsum_sq_fourierCoeff",
       "certificate": "recovered_13",
-      "public_reference": "_root_.continuousMap_norm_sq_eq_tsum_sq_fourierCoeff",
+      "public_reference": "_root_.ContinuousMap.norm_sq_toLp_eq_tsum_sq_fourierCoeff",
       "method": "original_type_proof"
     }
   ],
@@ -93,7 +93,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "d2a56c0c43fbcc68aed5b9edbc95d20b65a677ff243b6fd472327b0f30ebb27c",
-  "source_target_sha256": "56b373381da805d8d4eb0a9f9671beaa1aa16d631ac5d5e20556c62944aed525"
+  "certificate_sha256": "ae8e8ac622b2cb2895e73270d9dbd0ac7e77ccf42f10b22e4cda4ee5068aa2e6",
+  "source_target_sha256": "a32283b1e1bffdc8b8d2db1d94fc20a8b7c280339ec65b0397c75b32993fa5e5"
 }

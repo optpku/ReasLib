@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "frozen_for_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Function/Lsmooth.lean",
+  "source_sha256": "d8aac87ade5a1c15d6c8aa982258ba3005223cbdd314cf9d12702f76204faee0",
+  "target_baseline": "36a64141a387cd656b433f3ec33dad3b9b2d552e",
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0695",
+      "source_name": "lipschitz_continuous_upper_bound",
+      "source_kind": "theorem",
+      "source_header": "theorem lipschitz_continuous_upper_bound {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : E → ℝ} {f' : E → (E →L[ℝ] ℝ)} {l : NNReal}\n    (hd : ∀ x : E, HasFDerivAt f (f' x) x)\n    (hl : LipschitzWith l f') :\n    ∀ (x y : E), f y ≤ f x + (f' x) (y - x)\n      + l / 2 * ‖y - x‖ ^ 2",
+      "target_name": "is_l_smooth_on.upper_bound",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean",
+      "targets": [
+        {
+          "declaration": "is_l_smooth_on.upper_bound",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0696",
+      "source_name": "lower_to_lipschitz",
+      "source_kind": "theorem",
+      "source_header": "theorem lower_to_lipschitz (h₂ : ∀ x y, inner (f' x - f' y) (x - y) ≥ 1 / l * ‖f' x - f' y‖ ^ 2)\n    (hl : l > 0) : LipschitzWith l f'",
+      "target_name": "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner",
+      "target_file": "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner",
+          "file": "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0697",
+      "source_name": "lipschitz_continuos_upper_bound'",
+      "source_kind": "theorem",
+      "source_header": "theorem lipschitz_continuos_upper_bound'\n    (h₁ : ∀ x₁ : E, HasGradientAt f (f' x₁) x₁) (h₂ : LipschitzWith l f') :\n    ∀ x y : E, f y ≤ f x + inner (f' x) (y - x) + l / 2 * ‖y - x‖ ^ 2",
+      "target_name": "is_l_smooth_on.upper_bound",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean",
+      "targets": [
+        {
+          "declaration": "is_l_smooth_on.upper_bound",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0698",
+      "source_name": "lipschitz_minima_lower_bound",
+      "source_kind": "theorem",
+      "source_header": "theorem lipschitz_minima_lower_bound (h₁ : ∀ x : E, HasGradientAt f (f' x) x)\n    (h₂ : LipschitzWith l f') (min: IsMinOn f Set.univ xm) (hl : l > 0):\n    ∀ x : E, 1 / (2 * l) * ‖f' x‖ ^ 2 ≤ f x - f xm",
+      "target_name": "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model",
+      "target_file": "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean",
+      "targets": [
+        {
+          "declaration": "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model",
+          "file": "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0699",
+      "source_name": "lipschitz_to_lnorm_sub_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem lipschitz_to_lnorm_sub_convex (hs : Convex ℝ s)\n    (h₁ : ∀ x ∈ s, HasGradientAt f (f' x) x) (h₂ : LipschitzOnWith l f' s) (hl : l > 0) :\n    ConvexOn ℝ s (fun x ↦ l / 2 * ‖x‖ ^ 2 - f x)",
+      "target_name": "convexOn_quadratic_sub_iff_fderiv_upper_model",
+      "target_file": "ReasLib/Analysis/Convex/QuadraticUpperModel.lean",
+      "targets": [
+        {
+          "declaration": "convexOn_quadratic_sub_iff_fderiv_upper_model",
+          "file": "ReasLib/Analysis/Convex/QuadraticUpperModel.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0700",
+      "source_name": "convex_to_lower",
+      "source_kind": "theorem",
+      "source_header": "theorem convex_to_lower {l : ℝ} (h₁ : ∀ x : E, HasGradientAt f (f' x) x)\n    (h₂ : ConvexOn ℝ Set.univ (fun x ↦ l / 2 * ‖x‖ ^ 2 - f x)) (lp : l > 0)\n    (hfun: ConvexOn ℝ Set.univ f) (x : E) (y : E) :\n    inner (f' x - f' y) (x - y) ≥ 1 / l * ‖f' x - f' y‖ ^ 2",
+      "target_name": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0701",
+      "source_name": "lipschitz_to_lower",
+      "source_kind": "theorem",
+      "source_header": "theorem lipschitz_to_lower (h₁ : ∀ x, HasGradientAt f (f' x) x) (h₂ : LipschitzWith l f')\n    (hfun : ConvexOn ℝ Set.univ f) (hl : l > 0) :\n    ∀ x y, inner (f' x - f' y) (x - y) ≥ 1 / l * ‖f' x - f' y‖ ^ 2",
+      "target_name": "is_l_smooth_on_univ_iff_gradient_cocoercive",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "is_l_smooth_on_univ_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0702",
+      "source_name": "lower_iff_lipschitz",
+      "source_kind": "theorem",
+      "source_header": "theorem lower_iff_lipschitz (h₁ : ∀ x, HasGradientAt f (f' x) x) (hfun: ConvexOn ℝ Set.univ f)\n    (hl : l > 0) : LipschitzWith l f' ↔\n    ∀ x y, inner (f' x - f' y) (x - y) ≥ 1 / l * ‖f' x - f' y‖ ^ 2",
+      "target_name": "is_l_smooth_on_univ_iff_gradient_cocoercive",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "is_l_smooth_on_univ_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0703",
+      "source_name": "lipshictz_iff_lnorm_sub_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem lipshictz_iff_lnorm_sub_convex (h₁ : ∀ x, HasGradientAt f (f' x) x)\n    (hfun: ConvexOn ℝ Set.univ f) (hl : l > 0) : LipschitzWith l f' ↔\n    ConvexOn ℝ univ (fun x ↦ l / 2 * ‖x‖ ^ 2 - f x)",
+      "target_name": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        },
+        {
+          "declaration": "is_l_smooth_on_univ_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0704",
+      "source_name": "lower_iff_lnorm_sub_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem lower_iff_lnorm_sub_convex (h₁ : ∀ x, HasGradientAt f (f' x) x)\n    (hfun: ConvexOn ℝ Set.univ f) (hl : l > 0) : ConvexOn ℝ univ (fun x ↦ l / 2 * ‖x‖ ^ 2 - f x)\n    ↔ ∀ x y, inner (f' x - f' y) (x - y) ≥ 1 / l * ‖f' x - f' y‖ ^ 2",
+      "target_name": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+      "target_file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "targets": [
+        {
+          "declaration": "convexOn_quadratic_sub_iff_gradient_cocoercive",
+          "file": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean"
+        }
+      ]
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean": [
+      "is_l_smooth_on.upper_bound"
+    ],
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean": [
+      "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner"
+    ],
+    "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean": [
+      "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model"
+    ],
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean": [
+      "convexOn_quadratic_sub_iff_fderiv_upper_model"
+    ],
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean": [
+      "convexOn_quadratic_sub_iff_gradient_cocoercive",
+      "is_l_smooth_on_univ_iff_gradient_cocoercive"
+    ]
+  },
+  "public_interface_headers": {
+    "is_l_smooth_on.upper_bound": "theorem is_l_smooth_on.upper_bound {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {s : Set E} {L : NNReal} (hf : is_l_smooth_on f s L) (hs : Convex ℝ s) {x y : E} (hx : x ∈ s) (hy : y ∈ s) : f y ≤ f x + fderiv ℝ f x (y - x) + (L : ℝ) / 2 * ‖y - x‖ ^ 2",
+    "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner": "theorem lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {g : E → E} {s : Set E} {L : NNReal} (hL : 0 < L) (hg : ∀ x ∈ s, ∀ y ∈ s, 1 / (L : ℝ) * ‖g x - g y‖ ^ 2 ≤ inner ℝ (g x - g y) (x - y)) : LipschitzOnWith L g s",
+    "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model": "theorem inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : E → ℝ} {g : E → E} {L : ℝ} {xm : E} (hL : 0 < L) (hupper : ∀ x y : E, f y ≤ f x + inner ℝ (g x) (y - x) + L / 2 * ‖y - x‖ ^ 2) (hmin : IsMinOn f Set.univ xm) (x : E) : 1 / (2 * L) * ‖g x‖ ^ 2 ≤ f x - f xm",
+    "convexOn_quadratic_sub_iff_fderiv_upper_model": "theorem convexOn_quadratic_sub_iff_fderiv_upper_model {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : E → ℝ} {s : Set E} {L : ℝ} (hs : Convex ℝ s) (hf : ∀ x ∈ s, DifferentiableAt ℝ f x) : ConvexOn ℝ s (fun x ↦ L / 2 * ‖x‖ ^ 2 - f x) ↔ ∀ x ∈ s, ∀ y ∈ s, f y ≤ f x + fderiv ℝ f x (y - x) + L / 2 * ‖y - x‖ ^ 2",
+    "convexOn_quadratic_sub_iff_gradient_cocoercive": "theorem convexOn_quadratic_sub_iff_gradient_cocoercive {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {L : ℝ} (hf : Differentiable ℝ f) (hc : ConvexOn ℝ Set.univ f) (hL : 0 < L) : ConvexOn ℝ Set.univ (fun x ↦ L / 2 * ‖x‖ ^ 2 - f x) ↔ ∀ x y : E, 1 / L * ‖gradient f x - gradient f y‖ ^ 2 ≤ inner ℝ (gradient f x - gradient f y) (x - y)",
+    "is_l_smooth_on_univ_iff_gradient_cocoercive": "theorem is_l_smooth_on_univ_iff_gradient_cocoercive {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {L : NNReal} (hc : ConvexOn ℝ Set.univ f) (hL : 0 < L) : is_l_smooth_on f Set.univ L ↔ Differentiable ℝ f ∧ ∀ x y : E, 1 / (L : ℝ) * ‖gradient f x - gradient f y‖ ^ 2 ≤ inner ℝ (gradient f x - gradient f y) (x - y)"
+  },
+  "decomposition_revisions": [
+    {
+      "unit_id": "SMOOTH-GRAD-UPPER",
+      "previous_source_ids": [
+        "OPTLIB-0697",
+        "OPTLIB-0300"
+      ],
+      "reason": "0697 needs no separate public gradient wrapper; represented by U plus canonical source transport. Keep the future GD0300 responsibility separate."
+    }
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "proof_dag": {
+    "U": [],
+    "M": [],
+    "V": [],
+    "Q": [
+      "CVX-FIRST-ORDER"
+    ],
+    "C": [
+      "U",
+      "M",
+      "V",
+      "Q",
+      "CVX-FIRST-ORDER"
+    ],
+    "H": [
+      "U",
+      "M",
+      "Q",
+      "C"
+    ]
+  },
+  "source_recovery_dependencies": {
+    "0695": [
+      "U",
+      "HasFDerivAt.fderiv"
+    ],
+    "0696": [
+      "M"
+    ],
+    "0697": [
+      "U",
+      "gradient_eq",
+      "existing smooth gradient bridge"
+    ],
+    "0698": [
+      "V",
+      "U"
+    ],
+    "0699": [
+      "Q",
+      "U"
+    ],
+    "0700": [
+      "C"
+    ],
+    "0701": [
+      "H"
+    ],
+    "0702": [
+      "H"
+    ],
+    "0703": [
+      "H",
+      "C"
+    ],
+    "0704": [
+      "C"
+    ]
+  },
+  "semantic_invariants": [
+    "U accepts zero L and arbitrary convex s, without f convexity.",
+    "M arbitrary map/subset and V arbitrary global upper model need no differentiability, convexity or completeness.",
+    "Q accepts arbitrary real L.",
+    "C/H preserve univ: restriction to a convex subset is false in general; the descent test point may leave the subset.",
+    "H includes differentiability conjunction because canonical gradient defaults to zero when not differentiable.",
+    "Real positive L to NNReal bridge is explicit; 0698 source has no convexity assumption.",
+    "No parallel smoothness/gradient definition or new public helper.",
+    "0700..0704 form five-source/two-target component; record many-to-many honestly."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean",
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean",
+    "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean",
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean": "914a0e4056fd942d0c508fdcbc061b99f53e44c5fee6a626ff55bed0b38587d9",
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean": "a38083fd7b79c3cabfd4c15643347c59161b5a24e86022f842387e42db8b4d68",
+    "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90",
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean": "e4094050f078cd736c94ef0cdc6b6b60536e20b6c1f8a5d0abb6558cd9f07cb7",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean": "172eb20736cbccd6473ee56f49e420b3ba772921e0995c7f3396d3b3c6f3fc69"
+  }
+}

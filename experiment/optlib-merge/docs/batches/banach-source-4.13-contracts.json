@@ -1,0 +1,217 @@
+{
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/BanachSubgradient.lean",
+  "source_sha256": "2a1774c4f1b73064ae3afc901d3b6b2e2ffd49697d889010b1744b203d976f5f",
+  "lean_version": "Lean (version 4.13.0, arm64-apple-darwin23.6.0, commit 6d22e0e5cc5a, Release)",
+  "export_strategy": "import_original_module",
+  "mathematical_dependency_pins": [
+    {
+      "name": "batteries",
+      "rev": "31a10a332858d6981dbcf55d54ee51680dd75f18"
+    },
+    {
+      "name": "Qq",
+      "rev": "1357f4f49450abb9dfd4783e38219f4ce84f9785"
+    },
+    {
+      "name": "aesop",
+      "rev": "5f934891e11d70a1b86e302fdf9cecfc21e8de46"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "23268f52d3505955de3c26a42032702c25cfcbf8"
+    },
+    {
+      "name": "Cli",
+      "rev": "2cf1030dc2ae6b3632c84a09350b675ef3e347d0"
+    },
+    {
+      "name": "importGraph",
+      "rev": "984d7ee170b75d6b03c0903e0b750ee2c6d1e3fb"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "7bedaed1ef024add1e171cc17706b012a9a37802"
+    },
+    {
+      "name": "plausible",
+      "rev": "d212dd74414e997653cd3484921f4159c955ccca"
+    },
+    {
+      "name": "mathlib",
+      "rev": "d7317655e2826dc1f1de9a0c138db2775c4bb841"
+    }
+  ],
+  "resolved_source_names": {
+    "OPTLIB-0344": "EpigraphInterior_existence",
+    "OPTLIB-0345": "mem_epi_frontier",
+    "OPTLIB-0346": "Continuous_epi_open",
+    "OPTLIB-0347": "Banach_HasSubgradientAt",
+    "OPTLIB-0348": "Banach_HasSubgradientWithinAt",
+    "OPTLIB-0349": "Banach_SubderivAt",
+    "OPTLIB-0350": "Banach_SubderivWithinAt",
+    "OPTLIB-0351": "Epi",
+    "OPTLIB-0352": "Banach_SubderivWithinAt.Nonempty"
+  },
+  "data_declarations": [
+    {
+      "source_id": "OPTLIB-0347",
+      "declaration": "Banach_HasSubgradientAt",
+      "body_display": "def Banach_HasSubgradientAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        @ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@NormedField.toNormedSpace.{0} Real Real.normedField)) →\n          E → Prop :=\nfun {E} [inst : SeminormedAddCommGroup.{u_1} E] [@NormedSpace.{0, u_1} Real E Real.normedField inst] f g x =>\n  ∀ (y : E),\n    @GE.ge.{0} Real Real.instLE (f y)\n      (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x)\n        (g\n          (@HSub.hSub.{u_1, u_1, u_1} E E E\n            (@instHSub.{u_1} E\n              (@SubNegMonoid.toSub.{u_1} E\n                (@AddGroup.toSubNegMonoid.{u_1} E\n                  (@SeminormedAddGroup.toAddGroup.{u_1} E\n                    (@SeminormedAddCommGroup.toSeminormedAddGroup.{u_1} E inst)))))\n            y x)))"
+    },
+    {
+      "source_id": "OPTLIB-0348",
+      "declaration": "Banach_HasSubgradientWithinAt",
+      "body_display": "def Banach_HasSubgradientWithinAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        @ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@NormedField.toNormedSpace.{0} Real Real.normedField)) →\n          Set.{u_1} E → E → Prop :=\nfun {E} [inst : SeminormedAddCommGroup.{u_1} E] [@NormedSpace.{0, u_1} Real E Real.normedField inst] f g s x =>\n  ∀ (y : E),\n    @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s y →\n      @GE.ge.{0} Real Real.instLE (f y)\n        (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd) (f x)\n          (g\n            (@HSub.hSub.{u_1, u_1, u_1} E E E\n              (@instHSub.{u_1} E\n                (@SubNegMonoid.toSub.{u_1} E\n                  (@AddGroup.toSubNegMonoid.{u_1} E\n                    (@SeminormedAddGroup.toAddGroup.{u_1} E\n                      (@SeminormedAddCommGroup.toSeminormedAddGroup.{u_1} E inst)))))\n              y x)))"
+    },
+    {
+      "source_id": "OPTLIB-0349",
+      "declaration": "Banach_SubderivAt",
+      "body_display": "def Banach_SubderivAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        E →\n          Set.{u_1}\n            (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n              (@UniformSpace.toTopologicalSpace.{u_1} E\n                (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n              (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                (@NormedField.toNormedSpace.{0} Real Real.normedField))) :=\nfun {E} [inst : SeminormedAddCommGroup.{u_1} E] [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] f x =>\n  @setOf.{u_1}\n    (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n      (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n      (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n        (@NormedField.toNormedSpace.{0} Real Real.normedField)))\n    fun g => @Banach_HasSubgradientAt.{u_1} E inst inst_1 f g x"
+    },
+    {
+      "source_id": "OPTLIB-0350",
+      "declaration": "Banach_SubderivWithinAt",
+      "body_display": "def Banach_SubderivWithinAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        Set.{u_1} E →\n          E →\n            Set.{u_1}\n              (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n                (@UniformSpace.toTopologicalSpace.{u_1} E\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n                (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                  (@NormedField.toNormedSpace.{0} Real Real.normedField))) :=\nfun {E} [inst : SeminormedAddCommGroup.{u_1} E] [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] f s x =>\n  @setOf.{u_1}\n    (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n      (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n      (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n      (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n        (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n          (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n            (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n              (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n        (@NormedField.toNormedSpace.{0} Real Real.normedField)))\n    fun g => @Banach_HasSubgradientWithinAt.{u_1} E inst inst_1 f g s x"
+    },
+    {
+      "source_id": "OPTLIB-0351",
+      "declaration": "Epi",
+      "body_display": "def Epi.{u_1} : {E : Type u_1} → (E → Real) → Set.{u_1} E → Set.{u_1} (Prod.{u_1, 0} E Real) :=\nfun {E} f s =>\n  @setOf.{u_1} (Prod.{u_1, 0} E Real) fun p =>\n    And (@Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s p.1)\n      (@LE.le.{0} Real Real.instLE (f p.1) p.2)"
+    }
+  ],
+  "name_map_sha256": null,
+  "compiled_original_closure": [
+    "Optlib/Convex/BanachSubgradient.lean"
+  ],
+  "checks": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/BanachSubgradient.olean",
+        "Optlib/Convex/BanachSubgradient.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 7.586,
+      "log": "experiment/optlib-merge/runtime/source-4.13/BanachSubgradient/BanachSubgradient-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ExportOriginal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 2.681,
+      "log": "experiment/optlib-merge/runtime/source-4.13/BanachSubgradient/export.log",
+      "log_sha256": "b874ed5bf1b8f58053288b8c39ff0d3da9fa5a5efb28d9cd35047ed7c6b2a760"
+    }
+  ],
+  "contracts": [
+    {
+      "source_id": "OPTLIB-0344",
+      "name": "EpigraphInterior_existence",
+      "kind": "lemma",
+      "elaborated_type_display": "@EpigraphInterior_existence.{u_1} : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup.{u_1} E] {f : E → Real} {x : E}\n  {s : Set.{u_1} E},\n  @ContinuousOn.{u_1, 0} E Real\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f\n      (@interior.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n        s) →\n    @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n        (@interior.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n          s)\n        x →\n      ∀ (t : Real),\n        @GT.gt.{0} Real Real.instLT t (f x) →\n          @Membership.mem.{u_1, u_1} (Prod.{u_1, 0} E Real) (Set.{u_1} (Prod.{u_1, 0} E Real))\n            (@Set.instMembership.{u_1} (Prod.{u_1, 0} E Real))\n            (@interior.{u_1} (Prod.{u_1, 0} E Real)\n              (@instTopologicalSpaceProd.{u_1, 0} E Real\n                (@UniformSpace.toTopologicalSpace.{u_1} E\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n              (@setOf.{u_1} (Prod.{u_1, 0} E Real) fun p =>\n                And (@Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s p.1)\n                  (@LE.le.{0} Real Real.instLE (f p.1) p.2)))\n            (@Prod.mk.{u_1, 0} E Real x t)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0345",
+      "name": "mem_epi_frontier",
+      "kind": "lemma",
+      "elaborated_type_display": "@mem_epi_frontier.{u_1} : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup.{u_1} E] {f : E → Real} {s : Set.{u_1} E}\n  (y : E),\n  @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n      (@interior.{u_1} E\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n        s)\n      y →\n    @Membership.mem.{u_1, u_1} (Prod.{u_1, 0} E Real) (Set.{u_1} (Prod.{u_1, 0} E Real))\n      (@Set.instMembership.{u_1} (Prod.{u_1, 0} E Real))\n      (@frontier.{u_1} (Prod.{u_1, 0} E Real)\n        (@instTopologicalSpaceProd.{u_1, 0} E Real\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n          (@UniformSpace.toTopologicalSpace.{0} Real\n            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n        (@setOf.{u_1} (Prod.{u_1, 0} E Real) fun p =>\n          And (@Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E) s p.1)\n            (@LE.le.{0} Real Real.instLE (f p.1) p.2)))\n      (@Prod.mk.{u_1, 0} E Real y (f y))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0346",
+      "name": "Continuous_epi_open",
+      "kind": "lemma",
+      "elaborated_type_display": "@Continuous_epi_open.{u_1} : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup.{u_1} E] {f₁ : E → Real},\n  @ContinuousOn.{u_1, 0} E Real\n      (@UniformSpace.toTopologicalSpace.{u_1} E\n        (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f₁\n      (@Set.univ.{u_1} E) →\n    @IsOpen.{u_1} (Prod.{u_1, 0} E Real)\n      (@instTopologicalSpaceProd.{u_1, 0} E Real\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))\n      (@setOf.{u_1} (Prod.{u_1, 0} E Real) fun x =>\n        @Continuous_epi_open.match_1.{u_1, 1} E (fun x => Prop) x fun x y => @GT.gt.{0} Real Real.instLT y (f₁ x))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0347",
+      "name": "Banach_HasSubgradientAt",
+      "kind": "def",
+      "elaborated_type_display": "@Banach_HasSubgradientAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        @ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@NormedField.toNormedSpace.{0} Real Real.normedField)) →\n          E → Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0348",
+      "name": "Banach_HasSubgradientWithinAt",
+      "kind": "def",
+      "elaborated_type_display": "@Banach_HasSubgradientWithinAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        @ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@NormedField.toNormedSpace.{0} Real Real.normedField)) →\n          Set.{u_1} E → E → Prop",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0349",
+      "name": "Banach_SubderivAt",
+      "kind": "def",
+      "elaborated_type_display": "@Banach_SubderivAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        E →\n          Set.{u_1}\n            (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n              (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n              (@UniformSpace.toTopologicalSpace.{u_1} E\n                (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n              (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                (@NormedField.toNormedSpace.{0} Real Real.normedField)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0350",
+      "name": "Banach_SubderivWithinAt",
+      "kind": "def",
+      "elaborated_type_display": "@Banach_SubderivWithinAt.{u_1} : {E : Type u_1} →\n  [inst : SeminormedAddCommGroup.{u_1} E] →\n    [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] →\n      (E → Real) →\n        Set.{u_1} E →\n          E →\n            Set.{u_1}\n              (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n                (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n                (@UniformSpace.toTopologicalSpace.{u_1} E\n                  (@PseudoMetricSpace.toUniformSpace.{u_1} E\n                    (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n                (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                  (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                    (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                      (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                  (@NormedField.toNormedSpace.{0} Real Real.normedField)))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0351",
+      "name": "Epi",
+      "kind": "def",
+      "elaborated_type_display": "@Epi.{u_1} : {E : Type u_1} → (E → Real) → Set.{u_1} E → Set.{u_1} (Prod.{u_1, 0} E Real)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0352",
+      "name": "Banach_SubderivWithinAt.Nonempty",
+      "kind": "theorem",
+      "elaborated_type_display": "@Banach_SubderivWithinAt.Nonempty.{u_1} : ∀ {E : Type u_1} [inst : SeminormedAddCommGroup.{u_1} E]\n  [inst_1 : @NormedSpace.{0, u_1} Real E Real.normedField inst] {f : E → Real} {x : E} {s : Set.{u_1} E},\n  @ConvexOn.{0, u_1, 0} Real E Real Real.orderedSemiring\n      (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n      Real.orderedAddCommMonoid\n      (@SMulZeroClass.toSMul.{0, u_1} Real E\n        (@AddMonoid.toZero.{u_1} E\n          (@AddCommMonoid.toAddMonoid.{u_1} E\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n        (@SMulWithZero.toSMulZeroClass.{0, u_1} Real E (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n          (@AddMonoid.toZero.{u_1} E\n            (@AddCommMonoid.toAddMonoid.{u_1} E\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n          (@MulActionWithZero.toSMulWithZero.{0, u_1} Real E Real.instMonoidWithZero\n            (@AddMonoid.toZero.{u_1} E\n              (@AddCommMonoid.toAddMonoid.{u_1} E\n                (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst))))\n            (@Module.toMulActionWithZero.{0, u_1} Real E Real.semiring\n              (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst))\n              (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)))))\n      (@Algebra.toSMul.{0, 0} Real Real Real.instCommSemiring (@CommSemiring.toSemiring.{0} Real Real.instCommSemiring)\n        (@Algebra.id.{0} Real Real.instCommSemiring))\n      s f →\n    @ContinuousOn.{u_1, 0} E Real\n        (@UniformSpace.toTopologicalSpace.{u_1} E\n          (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n        (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n        f\n        (@interior.{u_1} E\n          (@UniformSpace.toTopologicalSpace.{u_1} E\n            (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n          s) →\n      @Membership.mem.{u_1, u_1} E (Set.{u_1} E) (@Set.instMembership.{u_1} E)\n          (@interior.{u_1} E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            s)\n          x →\n        @Set.Nonempty.{u_1}\n          (@ContinuousLinearMap.{0, 0, u_1, 0} Real Real Real.semiring Real.semiring\n            (@RingHom.id.{0} Real (@Semiring.toNonAssocSemiring.{0} Real Real.semiring)) E\n            (@UniformSpace.toTopologicalSpace.{u_1} E\n              (@PseudoMetricSpace.toUniformSpace.{u_1} E (@SeminormedAddCommGroup.toPseudoMetricSpace.{u_1} E inst)))\n            (@AddCommGroup.toAddCommMonoid.{u_1} E (@SeminormedAddCommGroup.toAddCommGroup.{u_1} E inst)) Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            Real.instAddCommMonoid (@NormedSpace.toModule.{0, u_1} Real E Real.normedField inst inst_1)\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@NormedField.toNormedSpace.{0} Real Real.normedField)))\n          (@Banach_SubderivWithinAt.{u_1} E inst inst_1 f s x)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "Original source closure compiled under pinned Lean 4.13; this is not target recovery or independent cross-version acceptance."
+}

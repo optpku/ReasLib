@@ -9,7 +9,9 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_1",
+      "owner": "Matrix.IsGeneralizedPermutation.one_instance",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     },
     {
       "source_name": "generalizedPermutationMatrices",
@@ -47,7 +49,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "ba8b1482761f7236ea9026c0deb6bf96f8b18f66952a769e730279b27b3dfbfb",
-  "source_target_sha256": "fd787f6dd248f842ed3f18c1fc3ddcbc81989ff952fe865f976df2c9bcd143c2"
+  "certificate_sha256": "6970d88351ba91b31a357cab69e5207ba956f06b7875128b77c738650d4a5c3b",
+  "source_target_sha256": "c5eb44de50bdc576f779e253007272f879d238718ebc778ec5ba0c82de15f65e"
 }

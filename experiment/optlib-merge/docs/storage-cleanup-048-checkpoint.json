@@ -1,0 +1,38 @@
+{
+  "revision_id": "storage-cleanup-048",
+  "status": "completed_storage_cleanup_only",
+  "result": {
+    "path": "experiment/optlib-merge/docs/storage-cleanup-048-result.json",
+    "sha256": "21ba29b75868bdfcfa3f30d21c59ea6a62700fc9e383ff0f3989dfe249e83c91"
+  },
+  "plan": {
+    "path": "experiment/optlib-merge/docs/storage-cleanup-048-plan.json",
+    "sha256": "c0446cb3bd9a508019c3d0b2da09391e70cc88096f1847da26e658b74da3cedc"
+  },
+  "retention_review": {
+    "path": "experiment/optlib-merge/docs/batches/storage-cleanup-048-retention-review.json",
+    "sha256": "aece2846db6534e2374ba17e79e6995516273ed91c0027ef9c991c1212126d79"
+  },
+  "tool": {
+    "path": "experiment/optlib-merge/tools/cleanup_unreferenced_runtime.py",
+    "sha256": "1cbe3d5d61394c83b76cf6db6feb6715aa79171167165e7181ae4842c619a911"
+  },
+  "deleted_directories": 30,
+  "deleted_files": 657,
+  "reclaimed_kib": 1704104,
+  "formal_modules_preserved": 377,
+  "original_sources_preserved": 815,
+  "original_conclusions_preserved": 695,
+  "auxiliary_sources_preserved": 120,
+  "integration_units_preserved": 439,
+  "admm_private_obligations_preserved": 168,
+  "mathematical_source_changes": 0,
+  "lean_compiles": 0,
+  "automation_status": "PAUSED",
+  "pending046and047_preserved": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "committed": false,
+  "recorded_at_utc": "2026-10-25T05:39:37.690811+00:00"
+}

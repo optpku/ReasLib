@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import Mathlib.Order.Defs.Unbundled
@@ -67,11 +73,11 @@ that element. -/
 public def IsLowerBound (b : α) : Prop :=
   ∀ ⦃x⦄, x ∈ E → S.le b x
 
-/-- A set in an ordered set is bounded above when it admits an upper bound. -/
+/-- A set in an ordered set is bounded above when it has an upper bound. -/
 public def BoundedAbove : Prop :=
   ∃ b, IsUpperBound (S := S) (E := E) b
 
-/-- A set in an ordered set is bounded below when it admits a lower bound. -/
+/-- A set in an ordered set is bounded below when it has a lower bound. -/
 public def BoundedBelow : Prop :=
   ∃ b, IsLowerBound (S := S) (E := E) b
 

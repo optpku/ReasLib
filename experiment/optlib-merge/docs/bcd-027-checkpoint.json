@@ -1,0 +1,32 @@
+{
+  "revision_id": "bcd-027",
+  "status": "accepted",
+  "base_commit": "5362d65cef14667933e79cb140227a4f8ac008fa",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/bcd-027-validation.json",
+    "sha256": "6cdc1723b5f37de378ee56bd5650a25c5ac60e81b5812914836e3a722cb9e154"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_bcd_refinement.py",
+    "sha256": "c31c7376435c3b26aa1f69eb97251c8b1ef42413bd2f30f2fe5692a632f2a74e"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "affected_bcd_sources": 53,
+  "source_propositions": 37,
+  "source_auxiliary_data": 16,
+  "new_public_helpers": 1,
+  "new_public_definitions": 0,
+  "existing_owner_types_exact": 10,
+  "existing_owner_types_recovered": 2,
+  "core_modules_compiled": 4,
+  "tracked_consumers_compiled": 61,
+  "additional_certificates_compiled": 3,
+  "old_type_certificates_compiled": 2,
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "accepted_at_utc": "2026-10-24T14:34:32.071867+00:00"
+}

@@ -12,13 +12,13 @@
     {
       "source_name": "affineChangeOfVariables_iSup",
       "certificate": "recovered_1",
-      "public_reference": "_root_.affineChangeOfVariables_iSup",
+      "public_reference": "_root_.Equiv.iSup_comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "affineChangeIntegrand_eq_core_addConstant",
       "certificate": "recovered_2",
-      "public_reference": "_root_.affineChangeIntegrand_eq_core_addConstant",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Conjugate.Affine.0.affineChangeIntegrand_eq_core_addConstant\")",
       "method": "original_type_proof"
     },
     {
@@ -45,7 +45,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "76a3ef804de4d0a5f375649bdf393c38ced4e5e50ffeec8c2656dbff97796a28",
-  "source_target_sha256": "8fea9539bdbbb7290723f8fe6399440863a4d042ed5d71ff6da17cb2218015e9"
+  "certificate_sha256": "5781efd6197c8fdb9d298fd6ef91086ea9bd29fbc8f82f7c130c6f97a333e89e",
+  "source_target_sha256": "bdb0bbd7ae391a5fac696d36252a063c41bf0550678cae87982136cfa59dde0f"
 }

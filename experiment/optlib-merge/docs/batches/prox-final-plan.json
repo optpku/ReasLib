@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Function/Proximal.lean",
+  "source_sha256": "e99e3a81c1c764bf9fb26773afb6a31c7c3e9fbded8459b63371a42cbed9913d",
+  "target_baseline": "c76a3afd3450eea2448451224531082e9a1f6c1e",
+  "selected_source_ids": [
+    "OPTLIB-0712",
+    "OPTLIB-0713",
+    "OPTLIB-0714",
+    "OPTLIB-0715",
+    "OPTLIB-0716",
+    "OPTLIB-0717",
+    "OPTLIB-0718",
+    "OPTLIB-0726",
+    "OPTLIB-0727",
+    "OPTLIB-0728",
+    "OPTLIB-0729"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0712",
+      "source_name": "prox_point",
+      "source_kind": "def",
+      "source_header": "def prox_point (f : E → ℝ) (x : E) (h : ∃ y, prox_set f x y) : E",
+      "target_name": "OptlibRecovery.ProxFinal.prox_point",
+      "target_file": "experiment/optlib-merge/tests/ProxChoiceRecovery.lean"
+    },
+    {
+      "source_id": "OPTLIB-0713",
+      "source_name": "prox_set_compact_of_lowersemi",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_set_compact_of_lowersemi (f : E → ℝ) (hc : LowerSemicontinuous f)\n    (lbdf : BddBelow (f '' univ)) :\n    ∀ x, Nonempty (prox_set f x) ∧ IsCompact (prox_set f x)",
+      "target_name": "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalExistence.lean"
+    },
+    {
+      "source_id": "OPTLIB-0714",
+      "source_name": "prox_set_compact_of_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_set_compact_of_convex (f : E → ℝ) (hc : ContinuousOn f univ)\n    (hconv : ConvexOn ℝ univ f) :\n    ∀ x, Nonempty (prox_set f x) ∧ IsCompact (prox_set f x)",
+      "target_name": "prox_eq_singleton_of_proper_closed_convex",
+      "target_file": "ReasLib/Analysis/Optimization/Proximal.lean"
+    },
+    {
+      "source_id": "OPTLIB-0715",
+      "source_name": "prox_well_define",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_well_define (f : E → ℝ) (hc : LowerSemicontinuous f) (lbdf : BddBelow (f '' univ)) :\n    ∀ x, ∃ y, prox_prop f x y",
+      "target_name": "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalExistence.lean"
+    },
+    {
+      "source_id": "OPTLIB-0716",
+      "source_name": "prox_well_define_convex",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_well_define_convex (f : E → ℝ) (hc : ContinuousOn f univ)\n    (hconv : ConvexOn ℝ univ f) :\n  ∀ x, ∃ y, prox_prop f x y",
+      "target_name": "prox_eq_singleton_of_proper_closed_convex",
+      "target_file": "ReasLib/Analysis/Optimization/Proximal.lean"
+    },
+    {
+      "source_id": "OPTLIB-0717",
+      "source_name": "prox_point_c",
+      "source_kind": "def",
+      "source_header": "def prox_point_c (f : E → ℝ) (x : E) (hc : LowerSemicontinuous f)\n    (lbdf : BddBelow (f '' univ)) : E",
+      "target_name": "OptlibRecovery.ProxFinal.prox_point_c",
+      "target_file": "experiment/optlib-merge/tests/ProxChoiceRecovery.lean"
+    },
+    {
+      "source_id": "OPTLIB-0718",
+      "source_name": "prox_point_c'",
+      "source_kind": "def",
+      "source_header": "def prox_point_c' (f : E → ℝ) (x : E) (hc : ContinuousOn f univ)\n    (hconv : ConvexOn ℝ univ f) : E",
+      "target_name": "OptlibRecovery.ProxFinal.prox_point_c'",
+      "target_file": "experiment/optlib-merge/tests/ProxChoiceRecovery.lean"
+    },
+    {
+      "source_id": "OPTLIB-0726",
+      "source_name": "prox_iff_subderiv",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_iff_subderiv (f : E → ℝ) (hfun : ConvexOn ℝ univ f) :\n    ∀ u : E, prox_prop f x u ↔ x - u ∈ SubderivAt f u",
+      "target_name": "mem_prox_toEReal_iff_dual_subgradient",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean"
+    },
+    {
+      "source_id": "OPTLIB-0727",
+      "source_name": "prox_iff_grad",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_iff_grad (f : E → ℝ) {f' : E → E} (hfun : ConvexOn ℝ univ f)\n    (hdiff : ∀ x, HasGradientAt f (f' x) x) :\n    ∀ u : E, prox_prop f x u ↔ f' u = x - u",
+      "target_name": "mem_prox_toEReal_iff_fderiv_eq",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean"
+    },
+    {
+      "source_id": "OPTLIB-0728",
+      "source_name": "prox_iff_grad_smul",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_iff_grad_smul (f : E → ℝ) {f' : E → E} (t : ℝ) (hfun : ConvexOn ℝ univ f)\n    (hdiff : ∀ x, HasGradientAt f (f' x) x) (tnonneg : 0 ≤ t) :\n    ∀ u : E, prox_prop (t • f) x u ↔ t • f' u = x - u",
+      "target_name": "mem_prox_toEReal_iff_fderiv_eq",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean"
+    },
+    {
+      "source_id": "OPTLIB-0729",
+      "source_name": "prox_iff_subderiv_smul",
+      "source_kind": "theorem",
+      "source_header": "theorem prox_iff_subderiv_smul (f : E → ℝ) {t : ℝ} (hfun : ConvexOn ℝ univ f) (ht : 0 < t) :\n    ∀ u : E, prox_prop (t • f) x u ↔ (1 / t) • (x - u) ∈ (SubderivAt f u)",
+      "target_name": "mem_prox_toEReal_iff_dual_subgradient",
+      "target_file": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Optimization/RealProximalExistence.lean": [
+      "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow"
+    ],
+    "ReasLib/Analysis/Optimization/RealProximalOptimality.lean": [
+      "mem_prox_toEReal_iff_dual_subgradient",
+      "mem_prox_toEReal_iff_fderiv_eq"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_interface_headers": {
+    "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow": "theorem prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow\n    {E : Type*} [NormedAddCommGroup E] [ProperSpace E]\n    {f : E → ℝ} (hf : LowerSemicontinuous f) (hb : BddBelow (Set.range f)) (x : E) :\n    (prox[f.toEReal] x).Nonempty ∧ IsCompact (prox[f.toEReal] x)",
+    "mem_prox_toEReal_iff_dual_subgradient": "theorem mem_prox_toEReal_iff_dual_subgradient {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f:E→ℝ} {x u:E} (hf:ConvexOn ℝ univ f) :\n    u∈prox[f.toEReal] x ↔ toDualMap ℝ E (x-u)∈subdifferentialAt f u",
+    "mem_prox_toEReal_iff_fderiv_eq": "theorem mem_prox_toEReal_iff_fderiv_eq {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E]\n    {f:E→ℝ} {x u:E} {p:StrongDual ℝ E}\n    (hf:ConvexOn ℝ univ f) (hd:HasFDerivAt f p u) :\n    u∈prox[f.toEReal] x ↔ p=toDualMap ℝ E (x-u)"
+  },
+  "public_helper_declarations": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "existing_interface_kinds": {
+    "prox_eq_singleton_of_proper_closed_convex": "theorem"
+  },
+  "source_adapter_definitions": [
+    "OptlibRecovery.ProxFinal.prox_point",
+    "OptlibRecovery.ProxFinal.prox_point_c",
+    "OptlibRecovery.ProxFinal.prox_point_c'"
+  ],
+  "semantic_invariants": [
+    "Onlyremaining11 outof20 Proximal sources.",
+    "Lsc/bddbelow core onlyNormed+Proper, source retainsInner+Complete+Proper.",
+    "KKT core inner product noComplete/Proper, only point derivative; no f continuity.",
+    "Continuous quadratic first in sum, independent of f continuity.",
+    "728 t≥0 incl0;729 t>0.",
+    "Three source choice definitions exact bodies plus canonical membership specs;0 new public definitions.",
+    "No public selector equality forced by uniqueness."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Optimization/RealProximalExistence.lean",
+    "ReasLib/Analysis/Optimization/RealProximalOptimality.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Optimization/RealProximalExistence.lean": "907a6ec05da20e15cacbb9847fe2e3be85e0b2b0dca6c58af1cd7cc5229bd0c1",
+    "ReasLib/Analysis/Optimization/RealProximalOptimality.lean": "008a10943ccd464780daeb0d279dd1d9a4c6100029d06f441db09553d0b2d63f"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "revision_id": "kl-tail-044",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "no_core_content_reduction": true,
+  "new_source_acceptances": 0,
+  "owner_constants_before": 41,
+  "owner_constants_after": 45,
+  "full_types_retained": 41,
+  "non_theorem_bodies_retained": 0,
+  "new_public_theorems": 2,
+  "new_definitions": 0,
+  "new_private_helpers": 0,
+  "new_compiler_helpers": 2,
+  "new_modules": 0,
+  "public_modules_before": 377,
+  "public_modules_after": 377,
+  "unchanged_formal_modules_byte_exact": 375,
+  "old_owner_proof_bytes_retained": true,
+  "core_modules_compiled": 5,
+  "consumers_compiled": 71,
+  "new_mathematical_interfaces": [
+    "tendsto_geometric_of_sqrt_kl_descent_tail",
+    "BCD.IsOrbit.geometric_tail_of_tendsto_of_block_steps"
+  ],
+  "canonical_existing_interface_names": [
+    "tendsto_geometric_of_sqrt_kl_descent",
+    "Filter.tendsto_add_atTop_iff_nat",
+    "BCD.IsOrbit.tendsto_values_subseq_of_block_steps",
+    "BCD.IsOrbit.sufficient_descent_of_block_steps",
+    "BCD.IsOrbit.exists_frechet_subgradient_bound_of_block_steps"
+  ],
+  "mathematical_effect": "Local uniform square-root KL yields a quantitative geometric tail after eventual neighbourhood entry. BCD derives its actual objective limit via proximal value transport, then reuses the metric tail theorem at that same point.",
+  "boundaries": [
+    "Tail energy amplitude is e N, never substituted by e0; arbitrary finite prefix allowed.",
+    "BCD rate upgrades given orbit convergence; it does not independently claim convergence from local KL before proving eventual entry. Existing qualitative BCD theorem may provide that convergence without a proof cycle.",
+    "Exact WithLp2 product and sequential second block retained. Two distinct variable step sequences need no convergence.",
+    "Positive descent/error witnesses remain existential; no unproved explicit formula for those witnesses.",
+    "LSC at the same limit suffices with the actual proximal value transport; LSC alone is not value convergence.",
+    "Requires local uniform square-root KL, not arbitrary pointwise KL with unknown exponent.",
+    "Actual infinite quadratic BCD consumer proves all hypotheses for unequal steps1/2 and1/3, with every step nonzero. Initial iterate is outside chosen unit-ball neighbourhood.",
+    "Zero-energy/zero-error tail and finite prefix violating global descent separately tested."
+  ],
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/compile-results.json",
+      "sha256": "2d90c0c83cc9d40e1aedb58eb1bd01c3f0ee92499b3b523282d4522cfcd0acf6"
+    },
+    "comparison": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/expression-comparison.json",
+      "sha256": "fe7b217843f9d81f0a097a69c5c046905cdcf7e8e496b4398af2887e31b06d40"
+    },
+    "before_exports": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/before-exports.json",
+      "sha256": "a435bf92ab306cab2de37e060f4c7e7ead022f0ce7edc934cdce3ba9089cfcd1"
+    },
+    "after_exports": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/after-exports.json",
+      "sha256": "e63a033fc46b4acff47b1128683189d397ad647b95befb9a708e00c147dd4cde"
+    },
+    "proof_dependencies": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/proof-dependencies.json",
+      "sha256": "e964d7a75cac494dd8eaf160deb5cf3c73694b6bc5e97bc625ef2361b743883c"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/baseline-receipt.json",
+      "sha256": "688c3bae6c256b8dab8b1efbb3ebc7c707ff77e0874b1cd7557bbc5e2e1e0792"
+    }
+  },
+  "readme_unchanged": true
+}

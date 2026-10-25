@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0667",
+    "OPTLIB-0668",
+    "OPTLIB-0674"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-source-4.13-contracts.json",
+      "sha256": "ddd5cc5c5ee99b19c1078869c8098c744e86c36c3d8b9c8bc5aa74628644e3af"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/desingularizer-plan.json",
+      "sha256": "6e3de40d9129c20b18f575d5cb5c1867e59406edb4fb9b206f85c02a716ec49e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/desingularizer-validation.json",
+      "sha256": "00ba20a97774a906ec6ce54af01ae0af55e1ba0ea7758772e35eee3113837eb8"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/DesingularizerRecovery.lean",
+      "sha256": "9e4a97b9120784b6cda9a24e0cee21af8763caa0529bc917cedc8ef2e3670b33"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/DesingularizerSmoke.lean",
+      "sha256": "183b107d267982e2b816529e7f0fe9a176471e9e3f31e82ab3d1f14846a39043"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Desingularizer.lean",
+      "sha256": "6faa332e95f7817fcf79a6d1733022a925b9cd4b414062a9c5b85ffd88ddf7b7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/desingularizer-full-audit.lean",
+      "sha256": "7e78e323e4d5b6d212de51cb4e522395c656567fa605aa050a0f10a1e89219d1"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_desingularizer-full-audit.log",
+      "sha256": "30cf389c4f453af9902c36fbc88059abac852f7d31df1b9f1ff8ea9d48db2566"
+    }
+  ],
+  "dependency_review": {
+    "units": 3,
+    "closure_nodes": 4,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "200f97e212fdb3d5b750741c52ae37008f39a91588ac7b42c22e5eb9f1c7d52b"
+  },
+  "findings": [
+    "Originalfivefieldsandfulltypes kept,noηpositiveadded;sourcefamilyrflbridgefullaudited.",
+    "Positiveinterior,arbitraryradiuspositivelinear and674specificc/2 exact.",
+    "977types101bodiesunelided;9printedtypes2bodiesfreshdirect,968types99bodiesexactretained.",
+    "335core333retained,newowner/root41oldumbrella5Bookslegacyfresh125certsretained;3smokesexit0emptylogs."
+  ],
+  "implementation_commit": "0ce6beb9141463d9477d084b70240d8da8feab48"
+}

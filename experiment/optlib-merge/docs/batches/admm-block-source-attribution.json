@@ -1,0 +1,32 @@
+{
+  "source_repository": "optsuite/optlib",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/ADMM/Lemma.lean",
+  "source_sha256": "097c1e1dcc8bdf678ec675157d69423c0aeb30794a86e894c4c15ec33a9c85ca",
+  "license_notice": "/-\nCopyright (c) 2024 Zichen Wang, Yifan Bai, Pengfei Hao, Yuqing Gao, Anqing Shen. All rights reserved.\nReleased under Apache 2.0 license as described in the file LICENSE.\nAuthor: Zichen Wang, Yifan Bai, Pengfei Hao, Yuqing Gao, Anqing Shen\n-/",
+  "source_ids": [
+    "OPTLIB-0044",
+    "OPTLIB-0045",
+    "OPTLIB-0046",
+    "OPTLIB-0047",
+    "OPTLIB-0048",
+    "OPTLIB-0049",
+    "OPTLIB-0050",
+    "OPTLIB-0051",
+    "OPTLIB-0052",
+    "OPTLIB-0053",
+    "OPTLIB-0054",
+    "OPTLIB-0055",
+    "OPTLIB-0058",
+    "OPTLIB-0061",
+    "OPTLIB-0062",
+    "OPTLIB-0063",
+    "OPTLIB-0064",
+    "OPTLIB-0065"
+  ],
+  "target_files": [
+    "experiment/optlib-merge/tests/ADMMBlockRecovery.lean",
+    "ReasLib/Optimization/Duality/AugmentedLagrangian.lean"
+  ],
+  "preservation": "Source copyright andlicense retained inRecovery. Publiccore abstractsblockoptimality via continuousdual smoothpenalty+sumrule;oldcontracts recover fromexactgenericinterface."
+}

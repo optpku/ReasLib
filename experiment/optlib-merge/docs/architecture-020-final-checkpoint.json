@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "status": "accepted",
+  "scope": "Whole Optlib mathematical integration completed: all695original conclusions have complete formal destinations and all120auxiliary data have reviewed dispositions. Exact original815source recovery/gates and439units retained; final020adds10publicmath from15original conclusions.",
+  "completed_at_utc": "2026-10-23T21:00:20.624780+00:00",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "implementation_commit": "b85c3f1cab92b06337c7c1faeedf210d0c8a0b1d",
+  "owner_revision": "architecture-020",
+  "strict_owner_chain": {
+    "result": "passed",
+    "revisions": 20
+  },
+  "plan": {
+    "path": "experiment/optlib-merge/docs/architecture-020-plan.json",
+    "sha256": "09b210ef7dadb0e4e8254a78e2bd451b66e63f366dd98fd8b99eca7ad1356779"
+  },
+  "candidate": {
+    "path": "experiment/optlib-merge/docs/architecture-020-candidate.json",
+    "sha256": "739c4295243c41a4b45c683f871e9f44afc674cfdedcd7d118fdbeb33ff92014"
+  },
+  "validation": {
+    "path": "experiment/optlib-merge/docs/architecture-020-validation.json",
+    "sha256": "ea2821e2a7c32f4c6caa1fbe901b65d77e7b4999b7fb98bc536fc89cc30f5511"
+  },
+  "independent_review": {
+    "path": "experiment/optlib-merge/docs/architecture-020-independent-review.json",
+    "sha256": "fa9a8085fb2105bdc879fb32d9e165d7199a5c3eccdbdc1ae9e2dc1ac0a10eae"
+  },
+  "independent_contract_review": {
+    "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-independent-contract-review.json",
+    "sha256": "6288c903dc07d6f8ac4f607a655a82c764bdf8b5bb9e6ac15ebe720f77a60c11"
+  },
+  "description_errata": {
+    "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-description-errata.json",
+    "sha256": "359788077a8f94686fc59e5247c3bdc8b0f89c4aad8b1efca198e7fbceeb6c1a"
+  },
+  "registry": {
+    "path": "experiment/optlib-merge/docs/owner-revisions.json",
+    "sha256": "51a6843dfd9f3a20bb2240224534667ed5ab6d7c92b07af972d55f856d12f6d4"
+  },
+  "expanded_owner_audit": {
+    "path": "experiment/optlib-merge/runtime/expanded-owner-audits/architecture-020/20261023T205742369820Z/audit.json",
+    "sha256": "2d8630d32a3d7bd8b36ad3fa026afb8a23463548578acb804d88e50e5a37d571"
+  },
+  "additional_refinement_owner_audit": {
+    "path": "experiment/optlib-merge/runtime/refinement-owner-audits/architecture-020/20261023T205817060676Z/audit.json",
+    "sha256": "6df9c7a061e122b87d086bb35dc7bea5f3bcd7551239d4025a56407f3b421b1f"
+  },
+  "renderer": {
+    "path": "experiment/optlib-merge/runtime/mathematics-020-final/final-render-result.json",
+    "sha256": "801ea4aabfb41250aace814896451718c852964725a8e76ee054ae22a6d2f090"
+  },
+  "counts": {
+    "all_original_sources": 815,
+    "original_propositions": 695,
+    "source_units": 439,
+    "new_source_acceptances": 0,
+    "refined_original_propositions": 15,
+    "new_public_mathematical_theorems": 10,
+    "new_public_definitions": 0,
+    "new_formal_private_helpers": 4,
+    "compiler_generated_auxiliaries": 0,
+    "core_records": 363,
+    "fresh_core_nodes": 11,
+    "actual_consumers": 560,
+    "fresh_full_types_and_axioms": 40,
+    "exact_original_recovery_type_pairs": 15,
+    "controlled_comparison_before": 612,
+    "controlled_comparison_after": 622,
+    "original606_export_preserved": true,
+    "additional_existing_interfaces": 6,
+    "old_data_bodies_preserved": 121,
+    "usage_examples": 10,
+    "canonical_auxiliary_definition_reuses_in_committed_index": 9,
+    "new_public_mathematical_theorems_cumulative": 184,
+    "independently_reviewed_existing_formal_propositions_in_committed_index": 498,
+    "retained_pre020_existing_formal_review_subset": 85,
+    "independently_reviewed_original_conclusions": 695,
+    "reviewed_auxiliary_dispositions": 120,
+    "formal_internal_proof_resource_sources": 168
+  },
+  "quota": {
+    "observed_used_percent": 12,
+    "observed_window_resets_at_unix": 1793382106,
+    "window_duration_minutes": 10080,
+    "current_user_percentage_cap": 50,
+    "stop_new_proofs_at_used_percent": 48,
+    "reset_card_available_count": 1,
+    "reset_invoked": false,
+    "card_used": false,
+    "credits_purchased": false,
+    "fast_mode_active_unverified": true,
+    "observed_at_utc": "2026-10-23T21:00:15.800098+00:00"
+  },
+  "report": {
+    "path": "experiment/optlib-merge/MATHEMATICAL_PUBLIC_REPORT.md",
+    "sha256": "c7ab2c7d5ce89561e76ac831026d8e8fbedefdef5b757f2751407ddf626b9122"
+  },
+  "whole_objective_status": "complete_all_original_conclusions_and_auxiliary_dispositions_independently_accepted",
+  "no_remote_write": true,
+  "existing_validators_unchanged": true,
+  "whole_mathematics_assessment": {
+    "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-whole-assessment.json",
+    "sha256": "04989f1914a497b28abf71d1fbbc6acbd2cbc7d0cb73c8043649515f0ad4f6f4"
+  }
+}

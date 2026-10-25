@@ -1,0 +1,26 @@
+{
+  "verdict": "approved",
+  "revision_id": "admm-shared-043",
+  "reviewer": "canonical_api_audit",
+  "base_commit": "73081befb965311be102d143c2834358f1fc760a",
+  "scope": "readonly mathematical/API source and exact transformation review; runtime acceptance belongs to root and source reviewer",
+  "blocking_findings": [],
+  "review_notes": [
+    "Candidate646fd681 and plan1cb857c9 reconstructed exactly from baseline73081bef. Eight moved declarations are literal identical.",
+    "Both tau branches recover from the unified descent; tau=1 and positive indices are correct. The dependency direction is acyclic.",
+    "Potential component core is valid; six direct consumers retain strict boundedness and positive denominator/square-root reasoning.",
+    "Selected KKT centers use original explicit data rather than an unproved equality with comparison centers.",
+    "All original headers and data definitions retained; no core content deletion. Runtime type/data/168-source checks were pending at this mathematical approval; root must complete them.",
+    "Reviewer ran no Lean and wrote no files."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+      "sha256": "646fd68121157fb0cb2f42249eca769601ab63f855ab3179782a95aa397c7b85"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/admm-shared-043-plan.json",
+      "sha256": "1cb857c91b457c33a7b01b10bcea6e3b7c831ee1d41fa18bb13d09596a4e8a79"
+    }
+  ]
+}

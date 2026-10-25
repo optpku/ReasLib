@@ -9,17 +9,24 @@
     },
     {
       "source_name": null,
-      "method": "identical_structural_declaration"
+      "certificate": "recovered_1",
+      "owner": "IsSymmetricFunction.zero_instance",
+      "method": "original_instance_payload_and_canonical_definitional_equality"
     }
   ],
-  "axioms": [],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
   "external_check_attempts": [
     {
       "attempt": 1,
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "7e8b6d7aba58637aa245fb87cfdca944175843dce88c9ec10e83ef4b371de8c4",
-  "source_target_sha256": "0c9deadef55df95f27eca8b04fe2b0e51f979ea21abcf366ad458bb213f2b208"
+  "certificate_sha256": "8c9fee92e1e79efc5d8b10a87e85a48d898d7e04b8ce5187caa29defdcb536ae",
+  "source_target_sha256": "d26baaa6b6960b8a4a74ddf29bb3a58a7a7bfac34ec80896f0a4fc1f14efe7b4"
 }

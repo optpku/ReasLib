@@ -20,7 +20,7 @@ local notation "Em" => EuclideanSpace ℝ (Fin m)
 /- Proposition 3.25 is `source-facing` in the Chapter 3 finite-max subdifferential calculus. Its
 core owners are already upstream: Proposition 3.23 supplies the max/active-face data
 `coordinatewiseMax`, `activeCoordinateFace`, and the Euclidean/dual bridges
-`euclideanSubdifferentialAt`, `toLp`, and `toDualMap`. The only primitive data here are the
+`innerProductSubdifferentialAt`, `toLp`, and `toDualMap`. The only primitive data here are the
 affine slopes `a` and offsets `b`, so the public API is organized around the source-facing
 max-affine objective `piecewiseLinearMax` rather than a separate packaging layer. -/
 
@@ -110,7 +110,7 @@ coefficient vector to the corresponding convex combination of the active slope v
 viewed in `EuclideanSpace ℝ (Fin n)` through `toLp`. -/
 theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace
     (hm : 0 < m) (a : Fin m → (Fin n → ℝ)) (b : Fin m → ℝ) (x : E) :
-    euclideanSubdifferentialAt
+    innerProductSubdifferentialAt
         (fun y : E ↦ piecewiseLinearMax a b (ofLp y))
         x =
       toLp 2 ''
@@ -144,15 +144,15 @@ theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinate
     ext i
     rfl
   have htranspose :
-      euclideanSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y)) x =
+      innerProductSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y)) x =
         A.transpose.toEuclideanLin ''
-          euclideanSubdifferentialAt (fun y : Em ↦ coordinatewiseMax (ofLp y))
+          innerProductSubdifferentialAt (fun y : Em ↦ coordinatewiseMax (ofLp y))
             (A.toEuclideanLin x + toLp 2 b) := by
     ext z
     constructor
     · intro hz
       -- Rewrite Euclidean membership to the owner subdifferential and pull the witness back.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose] at hz
       rcases hz with ⟨g', hg', hz'⟩
       let w : Em := (InnerProductSpace.toDual ℝ Em).symm (LinearMap.toContinuousLinearMap g')
@@ -161,10 +161,10 @@ theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinate
         ext u
         simp [w, InnerProductSpace.toDualMap_apply_apply, InnerProductSpace.toDual_symm_apply]
       have hw :
-          w ∈ euclideanSubdifferentialAt (fun y : Em ↦ coordinatewiseMax (ofLp y))
+          w ∈ innerProductSubdifferentialAt (fun y : Em ↦ coordinatewiseMax (ofLp y))
             (A.toEuclideanLin x + toLp 2 b) := by
         -- Transport the owner witness back to the Euclidean-side subdifferential.
-        rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+        rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
         simpa [hw_dual] using hg'
       refine ⟨w, hw, ?_⟩
       -- Identify the pulled-back Riesz functional with the transpose image of `w`.
@@ -180,9 +180,9 @@ theorem euclidean_subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinate
         _ = (toDualMap ℝ E z : Module.Dual ℝ E) := hz'
     · rintro ⟨w, hw, rfl⟩
       -- Push the Euclidean residual witness to the owner side, then apply the affine chain rule.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose]
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential] at hw
       refine ⟨(toDualMap ℝ Em w : Module.Dual ℝ Em), hw, ?_⟩
       simpa using dualMap_riesz_eq_riesz_transpose A w
@@ -212,7 +212,7 @@ lemma subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt
     (h : E → ℝ) (x : Fin n → ℝ) :
     subdifferentialAt (fun y : Fin n → ℝ ↦ h (toLp 2 y)) x =
       (fun z : E ↦ ((dotProductEquiv ℝ (Fin n)).trans LinearMap.toContinuousLinearMap) (ofLp z)) ''
-        euclideanSubdifferentialAt h (toLp 2 x) := by
+        innerProductSubdifferentialAt h (toLp 2 x) := by
   ext g
   constructor
   · intro hg
@@ -228,7 +228,7 @@ lemma subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt
       simp [z]
     refine ⟨z, ?_, hg_eq⟩
     -- Pull the coordinate-space subgradient inequality back to the Euclidean model via `ofLp`.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff]
     intro u
     have hu : h (toLp 2 (ofLp u)) ≥ h (toLp 2 x) + g (ofLp u - x) := hg (ofLp u)
@@ -246,7 +246,7 @@ lemma subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt
     simpa [hpair] using hu'
   · rintro ⟨z, hz, rfl⟩
     -- Push the Euclidean subgradient inequality forward along `toLp 2`.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff] at hz
     rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff]
@@ -297,14 +297,14 @@ theorem subdifferentialAt_piecewiseLinearMax_eq_image_activeCoordinateFace
   have htransport :
       subdifferentialAt (piecewiseLinearMax a b) x =
         τ ''
-          euclideanSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y))
+          innerProductSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y))
             (toLp 2 x) := by
     -- Route correction: transport the whole subgradient predicate across `toLp 2`.
     simpa [τ, WithLp.ofLp_toLp] using
       (subdifferentialAt_precompose_toLp_eq_image_euclideanSubdifferentialAt
         (h := fun y : E ↦ piecewiseLinearMax a b (ofLp y)) (x := x))
   have heuclidean :
-      euclideanSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y)) (toLp 2 x) =
+      innerProductSubdifferentialAt (fun y : E ↦ piecewiseLinearMax a b (ofLp y)) (toLp 2 x) =
         toLp 2 ''
           ((fun coeff : Fin m → ℝ ↦ (∑ i : Fin m, coeff i • a i : Fin n → ℝ)) ''
             activeCoordinateFace (fun i : Fin m ↦ a i ⬝ᵥ x + b i)) := by

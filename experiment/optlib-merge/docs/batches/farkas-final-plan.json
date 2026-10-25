@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/Farkas.lean",
+  "source_sha256": "b3239899790a06a428fb6ef7971eabe7fd109fb598c2c635c5d78d8564288282",
+  "target_baseline": "f12a9e7f9eeeda867e05a4c655829bcd8581b069",
+  "selected_source_ids": [
+    "OPTLIB-0396"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0396",
+      "source_name": "Farkas",
+      "source_kind": "theorem",
+      "target_name": "farkas_lemma_mixed",
+      "target_file": "ReasLib/Analysis/Convex/FarkasMixed.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/FarkasMixed.lean": [
+      "farkas_lemma_mixed"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "ProperCone.hyperplane_separation_point",
+    "PointedCone.isClosed_hull_finset_image",
+    "Submodule.fg_iff_exists_fin_generating_family",
+    "Submodule.FG.restrictScalars",
+    "Submodule.FG.sup"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "有限自由/非负系数 Farkas统一为连续对偶证书等价，任意有限索引族与Hausdorff局部凸实TVS；不要求Complete、内积或环境有限维。FG+已验收finite-cone closed+ProperCone.hyperplane_separation_point给存在方向；求和/非负性给互斥方向。源Euclidean向量证书在来源层通过Riesz和real_inner_comm完整恢复，保持严格负号。"
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Convex/FarkasMixed.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/FarkasMixed.lean": "fd3511668308cf7c6664a0d3e4b7ba37a4aebf10843c586e26b8d568d0c9c0fc"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "FARKAS-CONTINUOUS-DUAL",
+      "source_ids": [
+        "OPTLIB-0396"
+      ],
+      "consolidation_kind": "interface_normalization",
+      "meaning": "有限自由/非负系数 Farkas统一为连续对偶证书等价，任意有限索引族与Hausdorff局部凸实TVS；不要求Complete、内积或环境有限维。FG+已验收finite-cone closed+ProperCone.hyperplane_separation_point给存在方向；求和/非负性给互斥方向。源Euclidean向量证书在来源层通过Riesz和real_inner_comm完整恢复，保持严格负号。",
+      "preservation": "完整原Farkas经Euclidean Riesz恢复；公共core连续泛函版脱离内积/完备性/环境维数，保留系数证书原形以及严格negative alternative；通用中间表示仅private，不引入重复public helper。",
+      "targets": [
+        {
+          "declaration": "farkas_lemma_mixed",
+          "file": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "actual_downstream_consumer": "Optlib/Optimality/Constrained_Problem.lean:1218 rewrites original Farkas then extends inactive multipliers by0; exact coefficient domains/signs must remain.",
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/farkas-mixed-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/farkas-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/Farkas.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/FarkasRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/FarkasSmoke.lean",
+    "namespace": "OptlibRecovery.FarkasFinal",
+    "new_smoke_examples": 4,
+    "pre_recoveries": [
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Lemma_2_5.lean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean"
+    ],
+    "expected": {
+      "recovered_source_candidates": 306,
+      "recovered_theorem_lemma_candidates": 264,
+      "axiom_audits": 745,
+      "smoke_examples": 275,
+      "new_public_theorems_cumulative": 119
+    },
+    "regression_scope": "One new public finite-mixed-coefficient continuous-dual Farkas iff;generic real Hausdorff locallyconvex TVS,noComplete/noNorm/noInner/noambientFiniteDim.OriginalEuclidean vectorcertificate and Finset subtype coefficient domains fully recovered by Riesz.Compile newmodule and changedroot,ALL priorrootimport consumers,recovery,4smokes,fulltype/axiom audit,5selectedBooks+legacy serially;retain othercore+priorcerts onlyexactsource/log hashes.275historical logrelocation preserved.OriginalFarkas file16/16complete after final gates,remainingOptlib not claimed."
+  },
+  "extra_book_import_closure_evidence": {
+    "path": "experiment/optlib-merge/docs/batches/farkas-book-prerequisites.json",
+    "sha256": "658d9e83c6b522143b2129cf1ea178468a5e743fee98cab909b418715e755501",
+    "scope": "5unchangedBooks serialcompiled under correct Books module root to fill missing import outputs;source/log hashes recorded;actual2targetBooks also in validatorpre_recoveries."
+  }
+}

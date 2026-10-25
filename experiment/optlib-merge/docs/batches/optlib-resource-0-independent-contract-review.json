@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "scope": "source_contract_only",
+  "plan_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "root from actual read-only approval message",
+  "implementation_commit": "0cefcb54bdaeb4fc82b4b3f90fddc5f512d6c00c",
+  "source_ids": [
+    "OPTLIB-0056",
+    "OPTLIB-0057",
+    "OPTLIB-0059",
+    "OPTLIB-0060",
+    "OPTLIB-0066",
+    "OPTLIB-0067",
+    "OPTLIB-0068",
+    "OPTLIB-0069",
+    "OPTLIB-0072",
+    "OPTLIB-0073",
+    "OPTLIB-0074",
+    "OPTLIB-0075",
+    "OPTLIB-0076",
+    "OPTLIB-0077",
+    "OPTLIB-0078",
+    "OPTLIB-0079",
+    "OPTLIB-0080",
+    "OPTLIB-0081",
+    "OPTLIB-0082",
+    "OPTLIB-0084",
+    "OPTLIB-0085",
+    "OPTLIB-0088",
+    "OPTLIB-0089",
+    "OPTLIB-0091",
+    "OPTLIB-0092",
+    "OPTLIB-0093",
+    "OPTLIB-0094",
+    "OPTLIB-0095",
+    "OPTLIB-0096",
+    "OPTLIB-0097",
+    "OPTLIB-0098"
+  ],
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/docs/architecture-013-plan.json",
+    "sha256": "8623b898f79cb5c651e1774c84bf74a01ad2a21dec51359eea6abd749ee708f6"
+  },
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/final-lemma-source-4.13-contracts.json",
+    "sha256": "82b08480f1b0a62be021ed807707ae9a3caee92d181c2e7b4241dafffbadff41"
+  },
+  "recovery": {
+    "path": "experiment/optlib-merge/tests/OptlibSourceResources0.lean",
+    "sha256": "ce21116c209a42ab88d88689e8845483056fb7de550cde0f0b00899501a9ad97"
+  },
+  "fulltype_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/optlib-resource-leaf-0/compile/experiment_optlib-merge_runtime_optlib-resource-leaf-0_full-audit.lean.log",
+    "sha256": "db8f07cc2b589db5f9f02cbb805d2fb2c2f25e9d5ca9f45169c7f041ae2aaf14"
+  },
+  "fresh_full_type_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/optlib-resource-leaf-0/full-proof-audit.json",
+    "sha256": "95f0e67862bb8900eb05b657e8bde55612cc5f5f8c42522c9c4f6e34def101ec"
+  },
+  "findings": [],
+  "verified_counts": {
+    "source_contracts": 31,
+    "complete_types": 31,
+    "source_data_bodies": 0
+  },
+  "semantic_notes": [
+    "Actual source_contract_audit approved exactly31 leaf0 selected source contracts at0cefcb54bdaeb4fc82b4b3f90fddc5f512d6c00c.",
+    "All31 actual full CI types/universes/original constants preserved;2fresh exit0 records/hash manifest verified;0ellipsis0data,only allowed axioms.",
+    "Original single-file view exact; named source resources only, no public API/compression credit."
+  ],
+  "reviewed_at_utc": "2026-10-23T09:39:59.651503+00:00",
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true,
+  "proof_source_manifest": {
+    "path": "experiment/optlib-merge/runtime/optlib-resource-leaf-0/proof-source-manifest.json",
+    "sha256": "5444fb8b3835546636d6c93105f3456da586573a904db03bce19b261fa0ef74b"
+  }
+}

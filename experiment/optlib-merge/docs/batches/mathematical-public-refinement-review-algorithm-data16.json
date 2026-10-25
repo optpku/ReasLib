@@ -1,0 +1,113 @@
+{
+  "scope": "existing_auxiliary_data_disposition_review_not_new_acceptance",
+  "verdict": "reviewed_no_new_public_concept_required",
+  "reviewer": "/root/source_contract_audit",
+  "transcription": "Selected factual fields and condensed per-ID notes from actual independent16data review and subsequent17file SHA message, not a verbatim full receipt.",
+  "records": [
+    {
+      "source_id": "OPTLIB-0296",
+      "disposition": "explicit_orbit_adapter",
+      "reason": "Nine original fields preserved; smooth/field evidence normalizes to a genuine same-data Equiv, not equivalence with a weaker public orbit. Original Complete/initial/L positivity and all steps retained."
+    },
+    {
+      "source_id": "OPTLIB-0297",
+      "disposition": "fixed_schedule_adapter",
+      "reason": "All nine fields retained, including the original real-valued hl type; Equiv only to the same normalized fixed structure."
+    },
+    {
+      "source_id": "OPTLIB-0298",
+      "disposition": "one_way_instance_adapter",
+      "reason": "Constant-step fixed→general only. All data/proof projections preserved, no claimed inverse."
+    },
+    {
+      "source_id": "OPTLIB-0318",
+      "disposition": "defining_equalities_normalized_source_adapter",
+      "reason": "Original17fields normalize using five given equalities to FixedData with3data+4proof; genuine destruct/subst/rfl inverses. Retain mu,A!=0,positive dimensions,x0 and exact Gram NNReal norm/threshold updates."
+    },
+    {
+      "source_id": "OPTLIB-0319",
+      "disposition": "one_way_instance_adapter",
+      "reason": "Explicit LASSO parameter and x/t/xm/L projections retained; native least-squares/convex norm/Gram positivity/threshold/prox supply PG evidence, not PG equivalence."
+    },
+    {
+      "source_id": "OPTLIB-0321",
+      "disposition": "accelerated_orbit_adapter",
+      "reason": "Original18fields and five data, gamma0=1,y0=x0,x0=initial,PNat condition/predecessor and update order retained; normalized same-data Equiv."
+    },
+    {
+      "source_id": "OPTLIB-0323",
+      "disposition": "fixed_schedule_adapter",
+      "reason": "All16fields/five data including t/gamma functions and all Nat defining equalities retained; same-data FixedData Equiv."
+    },
+    {
+      "source_id": "OPTLIB-0324",
+      "disposition": "one_way_instance_adapter",
+      "reason": "Five data unchanged; positive PNat condition handles predecessor cast. No general↔fixed equivalence."
+    },
+    {
+      "source_id": "OPTLIB-0326",
+      "disposition": "averaged_orbit_adapter",
+      "reason": "All20fields/sixdata including z:PNat→E, gamma1=1 and reversed initial-point equality retained. Three updates keep z/prox-y/affine-x order."
+    },
+    {
+      "source_id": "OPTLIB-0328",
+      "disposition": "fixed_schedule_adapter",
+      "reason": "All18fields/sixdata retained. gamma0=1/2, positive n gamma=2/(1+n); never replace gamma0 with1."
+    },
+    {
+      "source_id": "OPTLIB-0329",
+      "disposition": "one_way_instance_adapter",
+      "reason": "All six projections rfl, particularly z=p.z. Positive-index schedule condition and zero-index gamma bound handled separately."
+    },
+    {
+      "source_id": "OPTLIB-0331",
+      "disposition": "accelerated_gradient_adapter",
+      "reason": "All12fields/fourdata retained. Original division-by-gamma update3 preserved. Source class has no convexity,positive gamma,fixed gamma schedule or x0 initial assumption; gamma1=1 and v0=initial only. No data-Equiv strengthening."
+    },
+    {
+      "source_id": "OPTLIB-0334",
+      "disposition": "proximal_gradient_adapter",
+      "reason": "All15fields/fourdata+11proofs including continuity,minimum,stepbound,positivities and initial point retained. Genuine smooth/field/nativeprox representation Equiv. Class has Complete but no Proper; latter belongs to original rate theorem."
+    },
+    {
+      "source_id": "OPTLIB-0339",
+      "disposition": "subgradient_orbit_adapter",
+      "reason": "Original ordered nine fields x,g,a,ha,G,Lip,initial,update,hg retained. Original class depends on neither Complete,convexity,xm nor minimum. No invented Equiv; public theorems accept explicit orbit/support/norm bounds."
+    },
+    {
+      "source_id": "OPTLIB-0639",
+      "disposition": "existing_mathlib_instance_reuse",
+      "reason": "WithLp.instProdNormedSpace2 over real; independent universes and stronger original inner binders retained. Test reducible alias only, no competing global instance."
+    },
+    {
+      "source_id": "OPTLIB-0640",
+      "disposition": "existing_mathlib_continuous_linear_equivalence_reuse",
+      "reason": "Ordinary Prod sup norm→WithLp2 toLp is bounded linear via inverse prodContinuousLinearEquiv. Correct direction, not isometry, no specified bound-witness data equality claimed."
+    }
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/GDDataRecovery.lean": "3cec94e8398f3bcc36ee397fefd150e5a77772eba14a3dfbdc5dea9eeeea5796",
+    "experiment/optlib-merge/tests/LassoDataRecovery.lean": "cf1ae759b1ab59f0b6a05e5b6f479f5fa595c2a83f86a57089f1176f5995c011",
+    "experiment/optlib-merge/tests/NesterovFirstDataRecovery.lean": "188e173fd028cc8984b2ac133e96be9daa793ee3c97ca1e21394e8e8a0c13d99",
+    "experiment/optlib-merge/tests/NesterovSecondDataRecovery.lean": "84f14d772ca7981fb05cfca03e3dfa5179aa6aa26881a06e98bb5f505a1756c2",
+    "experiment/optlib-merge/tests/NesterovSmoothDataRecovery.lean": "99a421be2883c2ad462e2a0a5155862623f88b03f03289cba38d86c3db7f6af1",
+    "experiment/optlib-merge/tests/PGDataRecovery.lean": "a136454a1c6076454961b6767b66eb20bb7af75b39621727ad55b157f63de3c9",
+    "experiment/optlib-merge/tests/SGMDataRecovery.lean": "de7cad3421c67eac031fd25ac8e26cbec14fbc5d7214565bd531d43df797da51",
+    "experiment/optlib-merge/tests/LemmasRecovery.lean": "6e6543aef90abef2cb70f6bdd4213e0d8e7936ec08cd5b3ab713265412ccff7b",
+    "experiment/optlib-merge/docs/batches/gd-source-4.13-contracts.json": "e501fb125cbde626951f318faa3dd93a0b080c8e8e3b875d39c09fb5fb529cb9",
+    "experiment/optlib-merge/docs/batches/lasso-source-4.13-contracts.json": "bc23e6ecf3b0142ec97c60810798840627e6ca97cec71e50a0e648382699cd0b",
+    "experiment/optlib-merge/docs/batches/nesterovaccelerationfirst-source-4.13-contracts.json": "22553b7e309f6997c653bd45379a7af87ad99f2ef0258ea0ce9a39fba971f6ad",
+    "experiment/optlib-merge/docs/batches/nesterovaccelerationsecond-source-4.13-contracts.json": "101f15e91d07e143560a38cf7620f0f8fe7626c386e0cd84853b9bf3797c804d",
+    "experiment/optlib-merge/docs/batches/nesterovsmooth-source-4.13-contracts.json": "eae1355f2b163187aab7bbcb3f9eb23a78460fcbfb4902a36fc5c45262d75f85",
+    "experiment/optlib-merge/docs/batches/proximalgradient-source-4.13-contracts.json": "34d341a287c5937cc8e2f77f9885ac433dbc16e8300b2f5798c98e47d9a07d00",
+    "experiment/optlib-merge/docs/batches/subgradientmethod-source-4.13-contracts.json": "e378947d05d6a67a097a42ec30d0f77a1a736bd378e995283298505ef9ac5260",
+    "experiment/optlib-merge/docs/batches/lemmas-source-4.13-contracts.json": "c1d186f8385effa81b10eb63c6fdd02f1f9d1122b164e8a7ae6dc1be9fa3a961",
+    ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/ProdLp.lean": "99849875d0d8a4577dcd84e13be9292d29f31a0c3f08800fb0c09190c68bce67"
+  },
+  "new_public_definitions_required": 0,
+  "limits": [
+    "No new sourcegate/definition/theorem count,Lean or write by reviewer.",
+    "Same-normalized-data genuine Equiv is distinct from projection to weaker public orbit.",
+    "No16item introduces a new selector; no arbitrary choice equality claimed."
+  ]
+}

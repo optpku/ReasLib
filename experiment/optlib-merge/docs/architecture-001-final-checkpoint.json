@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-001",
+  "status": "accepted",
+  "saved_at_utc": "2026-10-22T09:29:36.994710+00:00",
+  "implementation_commit": "add175ad3d80b4a5505cb6dfca801f519237070c",
+  "metadata_commit": "The local commit containing this record; resolve with git log -- this path.",
+  "branch": "optlib-merge",
+  "remote_writes": false,
+  "new_optlib_content": false,
+  "new_source_acceptances": 0,
+  "whole_library_merge_state": "paused_by_user",
+  "automation_status": "PAUSED",
+  "owner_revision": {
+    "path": "experiment/optlib-merge/docs/owner-revisions.json",
+    "sha256": "9ea7c9b4db6aa52b5fa074b0e312495b4a5289472d2f8b1a9ca084193f2d6d7e"
+  },
+  "independent_review": {
+    "path": "experiment/optlib-merge/docs/architecture-001-independent-review.json",
+    "sha256": "2b3aeeccdeea972e0b83ad6bb76b1afd8e43de01584429f1c0df073d483b2f5b"
+  },
+  "validation": {
+    "path": "experiment/optlib-merge/docs/architecture-001-validation.json",
+    "sha256": "21db444d32d42b3159fe5784560c8ee68f14a21bcb2301a21fe84220755ea11c"
+  },
+  "final_checks": [
+    {
+      "path": "experiment/optlib-merge/tools/check_merge_statistics.py",
+      "sha256": "bf7769ca6834833ecbba3c984dd38c00cdd8c0fd9e6408ae6c10703f7ce9332c",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/optlib-merge/tools/check_merge_statistics.py"
+      ],
+      "exit_code": 0,
+      "seconds": 48.82,
+      "log": "experiment/optlib-merge/runtime/architecture/final-check_merge_statistics.py.log",
+      "log_sha256": "9eed691e669e4803e6e790332a7182a97cbbb391f1fbf7efbc19d7f1996368e1"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_architecture.py",
+      "sha256": "02dc7e10b6d874802413aec080b316f5172e6afd435fe90e52fa35b2b4d206c7",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/optlib-merge/tools/check_architecture.py"
+      ],
+      "exit_code": 0,
+      "seconds": 7.36,
+      "log": "experiment/optlib-merge/runtime/architecture/final-check_architecture.py.log",
+      "log_sha256": "a8cb3ea25eed07fbf3d4658b85df362329c255b8159c924765166ba0fa0f6502"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_owner_revision_integrity.py",
+      "sha256": "794e6e9eca4e997b49a14762844165b816773f6f89e19f2fa0145e464d17ecea",
+      "command": [
+        "python3",
+        "-B",
+        "experiment/optlib-merge/tools/check_owner_revision_integrity.py"
+      ],
+      "exit_code": 0,
+      "seconds": 22.736,
+      "log": "experiment/optlib-merge/runtime/architecture/final-check_owner_revision_integrity.py.log",
+      "log_sha256": "a1750fddbb57341481487aa012f891b7017847e741e516495917d56a46cdeeae"
+    }
+  ],
+  "generated_reports": [
+    {
+      "path": "experiment/optlib-merge/MERGE_LIST.md",
+      "sha256": "c64f2be18e405000f70fca80c7b7a1b38e0e532b8afe58bb18f7243eb712c37d"
+    },
+    {
+      "path": "experiment/optlib-merge/MERGE_UNITS.md",
+      "sha256": "1e2c37775a2766d982fe775dabf5030b25d00dc0ddfbeaef211f17f1febcf06c"
+    },
+    {
+      "path": "experiment/optlib-merge/MERGE_STATISTICS.md",
+      "sha256": "e430221d1f97832ea9be5901cc749ec02a1edd83d5e2bf851c2e69e9b2caeee7"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "35fda32ef851e750a964421b4d435f4317a3b9579a01a9ae359f1acc1c3ce36e"
+    }
+  ],
+  "project_report": {
+    "path": "experiment/optlib-merge/docs/ARCHITECTURE_RESTRUCTURE.zh-CN.md",
+    "sha256": "1a7d1297cb9be2958ad90a8035fb02890e47c3e88c4ca98365ff782405b2d1d0"
+  },
+  "continuation": {
+    "path": "experiment/optlib-merge/docs/continuous-execution.json",
+    "sha256": "cc4e3ffd736744866295df15624124b5bb7179fb9e99997e220f8e73a5237db9"
+  },
+  "source_ids": 815,
+  "accepted_sources": 447,
+  "accepted_units": 263,
+  "source_theorems_to_main_interfaces": [
+    377,
+    244
+  ],
+  "new_public_theorems_including_helpers_cumulative": 140,
+  "new_public_math_this_revision": 0,
+  "many_to_one_groups": 88,
+  "many_to_many_groups": 4,
+  "weekly_usage_observed_percent": 75,
+  "weekly_usage_maximum_percent": 85,
+  "fast_mode_activated_by_assistant": false,
+  "runtime_artifacts": "Local ignored runtime/architecture is required to replay the evidence-hash audit; public Lean compilation uses normal pinned dependencies."
+}

@@ -1,0 +1,78 @@
+{
+  "result": "passed",
+  "revision_id": "sqrt-uniform-046",
+  "mathematical_batch_finalized": "sqrt-uniform-046",
+  "base_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "formal_modules": 377,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "auxiliary_sources": 120,
+  "original_units": 439,
+  "admm_private_source_obligations": 168,
+  "old_complete_types_retained": 16,
+  "owner_constants_after": 21,
+  "new_mathematical_theorems": 3,
+  "new_compiler_helpers": 2,
+  "new_definitions": 0,
+  "old_serial_checks_verified": 80,
+  "fresh_serial_checks": 4,
+  "fresh_kernel_export_byte_exact": true,
+  "all_comment_overlays_code_exact": true,
+  "source_entries_gates_and_graphs_exact": true,
+  "source_ids_in_current_MD": 815,
+  "unit_ids_in_current_MD": 439,
+  "old_explanatory_files_archived_exact": 14,
+  "current_explanatory_files": 7,
+  "docs_plan": {
+    "path": "experiment/optlib-merge/docs/docs-slim-049-plan.json",
+    "sha256": "371d225671f6244da48985c6bdbbde7d28c2235f6251f9aa78227db09388418b"
+  },
+  "old_compile": {
+    "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/compile-results.json",
+    "sha256": "48241be204ebcd5933d6b6146febc318cf3de298ecf65a99c8ca9c178a194f3d"
+  },
+  "current_compile": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/current-compiles.json",
+    "sha256": "9dbfd9ca4f9617d421c4e2fdacafacab271aa27c53c618c04dde213377e6e143"
+  },
+  "current_exports": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/current-after-exports.json",
+    "sha256": "6ca8c1580a26a25e9889fd97fd0950c7cbe2c1a637947dcb1dc105bb85bc584b"
+  },
+  "comment_plan": {
+    "path": "experiment/optlib-merge/docs/comment-cleanup-047-plan.json",
+    "sha256": "f6e9581b306424190bd82f711e2bbd645eab52b23dd97f1327af7b01927a71bb"
+  },
+  "automation_status": "PAUSED",
+  "push_scope": "optlib-merge only",
+  "status": "accepted",
+  "accepted_under_overlay": "docs-publication-049",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/docs-publication-049-validation.json",
+    "sha256": "c487a64ecf580e0b36b20b7fba3a7d886968842c8970e9a9e46a691419b346c2"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_publication.py",
+    "sha256": "e6e91158bf078eb367e46cf083d95f42221a89a8a5371fccce15ec0ade112577"
+  },
+  "reviews": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/sqrt-uniform-046-publication-source-review.json",
+      "sha256": "9f7b0bcaeea1b339db0503dca2a2efd2d071a5639859a1b6522c542542446828"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/sqrt-uniform-046-canonical-api-review.json",
+      "sha256": "b50385ab81e20c667968b96275106de1a6831543ef8bb10413d2e99a0355bec5"
+    }
+  ],
+  "plan": {
+    "path": "experiment/optlib-merge/docs/sqrt-uniform-046-plan.json",
+    "sha256": "31d6cfc1c7c78c6823b925d7f3a3b9688aaa1d4b7c2b69bb62523c9eeb1d6514"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/sqrt-uniform-046-effects.json",
+    "sha256": "b9c7fc3489060f2cd0f811bd1846616b8443adc22126066fab7332dc47aeb50e"
+  },
+  "no_core_content_reduction": true,
+  "accepted_before_publication": true
+}

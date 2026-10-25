@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "revision_id": "bcd-027",
+  "base_commit": "5362d65cef14667933e79cb140227a4f8ac008fa",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "scope": "Canonical BCD proof chain and algorithm-independent metric KL finite length; README unchanged",
+  "source_ids": [
+    "OPTLIB-0240",
+    "OPTLIB-0241",
+    "OPTLIB-0242",
+    "OPTLIB-0243",
+    "OPTLIB-0244",
+    "OPTLIB-0245",
+    "OPTLIB-0246",
+    "OPTLIB-0247",
+    "OPTLIB-0248",
+    "OPTLIB-0249",
+    "OPTLIB-0250",
+    "OPTLIB-0251",
+    "OPTLIB-0252",
+    "OPTLIB-0253",
+    "OPTLIB-0254",
+    "OPTLIB-0255",
+    "OPTLIB-0256",
+    "OPTLIB-0257",
+    "OPTLIB-0258",
+    "OPTLIB-0259",
+    "OPTLIB-0260",
+    "OPTLIB-0261",
+    "OPTLIB-0262",
+    "OPTLIB-0263",
+    "OPTLIB-0264",
+    "OPTLIB-0265",
+    "OPTLIB-0266",
+    "OPTLIB-0267",
+    "OPTLIB-0268",
+    "OPTLIB-0269",
+    "OPTLIB-0270",
+    "OPTLIB-0271",
+    "OPTLIB-0272",
+    "OPTLIB-0273",
+    "OPTLIB-0274",
+    "OPTLIB-0275",
+    "OPTLIB-0276",
+    "OPTLIB-0277",
+    "OPTLIB-0278",
+    "OPTLIB-0279",
+    "OPTLIB-0280",
+    "OPTLIB-0281",
+    "OPTLIB-0282",
+    "OPTLIB-0283",
+    "OPTLIB-0284",
+    "OPTLIB-0285",
+    "OPTLIB-0286",
+    "OPTLIB-0287",
+    "OPTLIB-0288",
+    "OPTLIB-0289",
+    "OPTLIB-0290",
+    "OPTLIB-0291",
+    "OPTLIB-0292"
+  ],
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "integration_units": 439,
+  "new_public_helpers": [
+    "summable_dist_of_kl_of_compact"
+  ],
+  "weakened_public_types": {
+    "BCD.IsOrbit.exists_frechet_subgradient_bound": "Remove small-step binder; positive step suffices for the explicit residual witness bound",
+    "BCD.IsOrbit.isCritical_of_mapClusterPt": "Remove small-step binder; supplied vanishing steps and point lower semicontinuity suffice"
+  },
+  "old_type_recovery": "Actual Lean elaboration of full old types, with original hypothesis ignored when applying upgraded theorem",
+  "source_policy": "Preserve all53originalBCDcontractsand16auxiliarydispositions; all815sourceIDs/439units/gates/historicaltargetsimmutable. Actual public canonical compositions replace the internal duplicate chain, no source conclusion left experiment-only.",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "before_sha256": "f68ac3c58f223cf76a4ebe24ddc80f25de1a65aec8c4c63b021afbfabec0b277",
+      "candidate_sha256": "080f83260735951f702f74c9194690d517f5f8232b7956a33b6d449d65d6090f",
+      "before_lines": 70,
+      "after_lines": 133
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "before_sha256": "0bac7b66014b298b3e3bf6f4c625a66b3fce7efe4be1dc634bcc5b6676f30bab",
+      "candidate_sha256": "4ff24b66b345ea39ead0d1319b1b7b3a4dfc811470cac03000618c8f7b6c2346",
+      "before_lines": 954,
+      "after_lines": 392
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDPublicSmoke.lean",
+      "before_sha256": "01c18c1075a7df011f4c3f17b7be12362387c8c64e7b173f44a20e0d06e3c44f",
+      "candidate_sha256": "fad2b5f22c35f26e98384fe7f63de26e0bade84ee85671149e22228010233d2b",
+      "before_lines": 40,
+      "after_lines": 40
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "before_sha256": "adcdab64317a9ae503858d5c4577c098658ece92b569f2070c10fe6f1bcecb7b",
+      "candidate_sha256": "68fb4d2b5af2ad065a16c163227842f0402e241570688d5fd7a82723f60f8ac5",
+      "before_lines": 122,
+      "after_lines": 122
+    },
+    {
+      "path": "experiment/optlib-merge/tests/MathematicalPublicRefinementSmoke.lean",
+      "before_sha256": "696b36b0df95e25a0be7b5f086e199bdc6b7bd8f65cf545704bd5afd5e191ff1",
+      "candidate_sha256": "d1bb706eb1320866b7294950985851c6e8d32ecd96ea290325a27c31d45cd969",
+      "before_lines": 113,
+      "after_lines": 113
+    }
+  ],
+  "invariants": [
+    "Second block uses updated first coordinate",
+    "L=0 remains allowed",
+    "Same iterate limit, objective limit and limiting-critical point",
+    "Finite length is sum of step norms, not merely squared summability",
+    "Generic KL only uses pseudometric structure, compact orbit closure, objective limit and cluster-value compatibility; no Proper/Complete/convexity/inner product/slope finiteness",
+    "Platform and strict-band cases both proved, using original scalar KL criterion",
+    "No new compatibility aliases or global instances; private context and duplicate presentations removed",
+    "No README changes; fixed Lean/mathlib, serial Lean, no lake build/placeholders/added axioms"
+  ]
+}

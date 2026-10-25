@@ -1,6 +1,13 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.FunctionToEReal
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
+import ReasLib.Analysis.Convex.Function
+import ReasLib.Analysis.Convex.ProperFunction
+import ReasLib.Data.EReal.Function
+import ReasLib.Topology.Instances.EReal.Function
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -18,14 +25,14 @@ section
 
 variable {E : Type u}
 
-/-  The canonical extended-real-valued lift of a real-valued potential. -/
+                                                                          
 
 abbrev recovered_0 (ω : E → ℝ) : E → EReal :=
   Real.toEReal ∘ ω
 
-/-  Evaluating the canonical extended-real-valued lift of a real-valued potential. -/
+                                                                                     
 
-example : @Function.recovered_0 = @_root_.Function.toEReal := rfl
+example : @Function.recovered_0 = (by first | exact @_root_.Function.toEReal | (apply _root_.Function.toEReal <;> assumption) | (intros; apply _root_.Function.toEReal <;> assumption)) := rfl
 #print axioms Function.recovered_0
 
 @[simp] theorem recovered_1 (ω : E → ℝ) (x : E) :
@@ -34,6 +41,7 @@ example : @Function.recovered_0 = @_root_.Function.toEReal := rfl
   | exact _root_.Function.toEReal_apply
   | exact _root_.Function.toEReal_apply (ω := ω) (x := x)
   | solve | apply _root_.Function.toEReal_apply <;> assumption
+  | solve | symm; apply _root_.Function.toEReal_apply <;> assumption
 
 #print axioms Function.recovered_1
 end
@@ -42,7 +50,7 @@ section
 
 variable {E : Type u} [Nonempty E]
 
-/-  A real-valued function, viewed in `EReal`, is proper. -/
+                                                            
 
 theorem recovered_2 (ω : E → ℝ) :
     IsProperExtendedRealFunction ω.toEReal := by
@@ -50,6 +58,7 @@ theorem recovered_2 (ω : E → ℝ) :
   | exact _root_.Function.toEReal_isProper
   | exact _root_.Function.toEReal_isProper (ω := ω)
   | solve | apply _root_.Function.toEReal_isProper <;> assumption
+  | solve | symm; apply _root_.Function.toEReal_isProper <;> assumption
 
 #print axioms Function.recovered_2
 end
@@ -58,8 +67,8 @@ section
 
 variable {E : Type u} [TopologicalSpace E]
 
-/-  Continuity of a real-valued function implies lower semicontinuity of its canonical
-`EReal` coercion. -/
+                                                                                      
+                    
 
 theorem recovered_3
     {ω : E → ℝ} (hω : Continuous ω) :
@@ -68,6 +77,7 @@ theorem recovered_3
   | exact _root_.Function.toEReal_lowerSemicontinuous_of_continuous
   | exact _root_.Function.toEReal_lowerSemicontinuous_of_continuous (ω := ω) (hω := hω)
   | solve | apply _root_.Function.toEReal_lowerSemicontinuous_of_continuous <;> assumption
+  | solve | symm; apply _root_.Function.toEReal_lowerSemicontinuous_of_continuous <;> assumption
 
 #print axioms Function.recovered_3
 end
@@ -76,7 +86,7 @@ section
 
 variable {E : Type u} [PseudoMetricSpace E]
 
-/-  A Lipschitz real-valued function remains lower semicontinuous after coercion to `EReal`. -/
+                                                                                               
 
 theorem recovered_4
     {ω : E → ℝ} {L : NNReal} (hω : LipschitzWith L ω) :
@@ -85,6 +95,7 @@ theorem recovered_4
   | exact _root_.Function.toEReal_lowerSemicontinuous_of_lipschitz
   | exact _root_.Function.toEReal_lowerSemicontinuous_of_lipschitz (ω := ω) (L := L) (hω := hω)
   | solve | apply _root_.Function.toEReal_lowerSemicontinuous_of_lipschitz <;> assumption
+  | solve | symm; apply _root_.Function.toEReal_lowerSemicontinuous_of_lipschitz <;> assumption
 
 #print axioms Function.recovered_4
 end
@@ -93,7 +104,7 @@ section
 
 variable {E : Type u} [AddCommMonoid E] [Module ℝ E]
 
-/-  A convex real-valued function remains convex after coercion to `EReal`. -/
+                                                                              
 
 theorem recovered_5
     {ω : E → ℝ} (hω : ConvexOn ℝ Set.univ ω) :
@@ -102,6 +113,7 @@ theorem recovered_5
   | exact _root_.Function.toEReal_isConvexFunction
   | exact _root_.Function.toEReal_isConvexFunction (ω := ω) (hω := hω)
   | solve | apply _root_.Function.toEReal_isConvexFunction <;> assumption
+  | solve | symm; apply _root_.Function.toEReal_isConvexFunction <;> assumption
 
 #print axioms Function.recovered_5
 end

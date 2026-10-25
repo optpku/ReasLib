@@ -1,0 +1,333 @@
+{
+  "schema_version": 3,
+  "revision_id": "architecture-020",
+  "kind": "public_refinement",
+  "plan_version": 1,
+  "status": "mathematical_interfaces_frozen_source_recoveries_pending",
+  "base_commit": "c972c9cc6a1c42c21b9d99383de59895209ba2f1",
+  "prior_validation": {
+    "path": "experiment/optlib-merge/docs/architecture-019-validation.json",
+    "sha256": "c43c708734df9b543c80f15d056227e43ec7ac5f6924684462f8854567e1d21a"
+  },
+  "parent_revision": {
+    "revision_id": "architecture-019",
+    "sha256": "615af870aa331283d50528438d346c7e6b0d9b9296b0b9dbff63fae034982969"
+  },
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "scope": "Complete formal constraint/KKT/dual conclusions and exact/noKL BCD lower-level conclusions. Canonically covered auxiliary definitions reused.",
+  "selected_source_ids": [],
+  "refined_source_ids": [
+    "OPTLIB-0244",
+    "OPTLIB-0245",
+    "OPTLIB-0251",
+    "OPTLIB-0252",
+    "OPTLIB-0253",
+    "OPTLIB-0254",
+    "OPTLIB-0257",
+    "OPTLIB-0772",
+    "OPTLIB-0773",
+    "OPTLIB-0774",
+    "OPTLIB-0775",
+    "OPTLIB-0779",
+    "OPTLIB-0780",
+    "OPTLIB-0786",
+    "OPTLIB-0815"
+  ],
+  "new_public_declarations": [
+    "HasStrictFDerivAt.exists_curve_lift",
+    "HasDerivAt.mem_posTangentConeAt",
+    "exists_feasible_curve_of_linearIndependent",
+    "IsLocalMinOn.exists_lagrange_multipliers_of_constraint_qualification",
+    "isMaxOn_lagrangian_dual_objective_of_isMinOn",
+    "BCD.IsOrbit.descent_with_coefficient",
+    "BCD.IsOrbit.tendsto_values_subseq",
+    "BCD.IsOrbit.isCritical_of_mapClusterPt",
+    "tendsto_of_norm_sub_div_norm_tendsto_zero",
+    "AntilipschitzWith.tendsto_of_dist_div_norm_tendsto_zero"
+  ],
+  "new_mathematical_theorems": 10,
+  "new_public_definitions": [],
+  "compiler_generated_auxiliaries": [],
+  "file_changes": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Implicit.lean",
+      "before_sha256": "cbac659d9a11bfb3f4db10323b961b601b00b21760d10669cd3be487cac19533",
+      "candidate_sha256": "c4d4e0eaaa9cf557df2be0e79d02b430e1b57477aa3d612b8070b8fa3b87d1e5"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Curve.lean",
+      "before_sha256": "b71484740e17af39c751f3aeb711e0482a78e6b7bd57dee44192ca9c7a0674ae",
+      "candidate_sha256": "da804fdb7a7e017d8fc5d47de4935ea1b3e4a233cbbca45732df37f774660aa5"
+    },
+    {
+      "path": "ReasLib/Optimization/Constraints/Qualification.lean",
+      "before_sha256": null,
+      "candidate_sha256": "54c71cfec0666481cec3efef1b9ebff09639c562f02a75342d31e5d4bea3426a"
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/KKT.lean",
+      "before_sha256": null,
+      "candidate_sha256": "bb26c57ae61d9bf9e865b6d4eb53117b626a49c9110cd1ac54afbd0fc09c348b"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/Lagrangian.lean",
+      "before_sha256": "beeb943a418f9dcb8c0d3c67df6d715dbc56c91d2471f13f4a15a4d64a188b9c",
+      "candidate_sha256": "acec18dbde4ee17c2fe0fce1cc9b8ff01787ca3b2160dc0cade66e9458f5d4d2"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "before_sha256": "98b01d6020dd92841d6d9d569059fdd3b3459e40bd569077cb12ce88df9d70c2",
+      "candidate_sha256": "4fec0f95d67926cd3e201abdef7c00ccc47efb49e8569830b3f66aeeec70b5dc"
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/Convergence.lean",
+      "before_sha256": null,
+      "candidate_sha256": "cf3a61a756b7c4e7bfbfcad07fee1e345d6856d8fea573c84422ead15f3b1d8d"
+    },
+    {
+      "path": "ReasLib/Optimization.lean",
+      "before_sha256": "c386d0183384afac31b7efc9995957b119bf88bd6e49e1e9339bcc683bda206e",
+      "candidate_sha256": "ad28cd8be7865cf2d39d02b1bad1f3570ebb0a86f2ee65740a44c66415fca487"
+    },
+    {
+      "path": "ReasLib.lean",
+      "before_sha256": "5dba6e3dd385a293b4269480cb602502e9fd0ba24dc1d2a66f0e305f918b9bb4",
+      "candidate_sha256": "9d7c54fefd6f81efc3e5e13a306b2843cce92287893ff2d1935c652c74ce566f"
+    }
+  ],
+  "original_source_entries": {
+    "OPTLIB-0244": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 112,
+        "kind": "theorem",
+        "name_token": "Sufficient_Descent1",
+        "source_line": "theorem Sufficient_Descent1 (γ : ℝ) (hγ : γ > 1)",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L112"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:112",
+      "original_entry_sha256": "46c5e1b5b5dab686b04fd3d23171f41cb45b95fec541e3cab47ca84ca356b366"
+    },
+    "OPTLIB-0245": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 162,
+        "kind": "theorem",
+        "name_token": "Sufficient_Descent2",
+        "source_line": "theorem Sufficient_Descent2 (γ : ℝ) (hγ : γ > 1)",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L162"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:162",
+      "original_entry_sha256": "3658604610aff6d6a25c6b84582005bbda12bc12fb850e4808eb75baffbbc64d"
+    },
+    "OPTLIB-0251": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 372,
+        "kind": "lemma",
+        "name_token": "fconv",
+        "source_line": "lemma fconv (γ : ℝ) (hγ : γ > 1) (ck : ∀ k, alg.c k = 1 / (γ * l)) (dk : ∀ k, alg.d k = 1 / (γ * l))",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L372"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:372",
+      "original_entry_sha256": "bbb6e6040995e6e7484d66602c3c199bbcae419436b160adca6d393c174b417c"
+    },
+    "OPTLIB-0252": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 548,
+        "kind": "lemma",
+        "name_token": "gconv",
+        "source_line": "lemma gconv (γ : ℝ) (hγ : γ > 1) (ck: ∀ k, alg.c k = 1 / (γ * l)) (dk: ∀ k, alg.d k = 1 / (γ * l))",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L548"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:548",
+      "original_entry_sha256": "9ae6708936b8e09747d38981ab6459e9ecbe755ce23e67488ad7efb5d8965534"
+    },
+    "OPTLIB-0253": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 804,
+        "kind": "theorem",
+        "name_token": "psiconv",
+        "source_line": "theorem psiconv (γ : ℝ) (hγ : γ > 1) (ck: ∀ k, alg.c k = 1 / (γ * l)) (dk: ∀ k, alg.d k = 1 / (γ * l))",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L804"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:804",
+      "original_entry_sha256": "72cc28c4b926cd24d5b23cfc8b0d4a63a22aeb2f3ef450c28ef73f67af56dd4d"
+    },
+    "OPTLIB-0254": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 814,
+        "kind": "lemma",
+        "name_token": "limitset_property_1",
+        "source_line": "lemma limitset_property_1 (γ : ℝ) (hγ : γ > 1)",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L814"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:814",
+      "original_entry_sha256": "743c01e3da0874e2955fa4441e6deb0c9838f8d8250d6aaf8db0217d37f18256"
+    },
+    "OPTLIB-0257": {
+      "source": {
+        "path": "Optlib/Algorithm/BCD/Convergence.lean",
+        "line": 1080,
+        "kind": "lemma",
+        "name_token": "limitset_property_4",
+        "source_line": "lemma limitset_property_4 (γ : ℝ) (hγ : γ > 1)",
+        "sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Algorithm/BCD/Convergence.lean#L1080"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Algorithm/BCD/Convergence.lean:1080",
+      "original_entry_sha256": "b8c16c98e1e89610e1ff02b333170500fe598328f8f75d4ac280f34f66d0beac"
+    },
+    "OPTLIB-0772": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 899,
+        "kind": "lemma",
+        "name_token": "comap2",
+        "source_line": "lemma comap2 (hv : v ≠ 0):",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L899"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:899",
+      "original_entry_sha256": "699135e68212624b8178e40e47a4184b8f1e7a1e9357c255117d0c7f9f7339f9"
+    },
+    "OPTLIB-0773": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 934,
+        "kind": "lemma",
+        "name_token": "LICQ_tendsto",
+        "source_line": "lemma LICQ_tendsto {x : EuclideanSpace ℝ (Fin n)} {m N : ℕ}",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L934"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:934",
+      "original_entry_sha256": "e8996187e2253145f08d0b6e5921a892b5e575700ddc852c70b80b9c6e6c1c14"
+    },
+    "OPTLIB-0774": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 996,
+        "kind": "theorem",
+        "name_token": "LICQ_linearized_feasible_directions_sub_posTangentCone",
+        "source_line": "theorem LICQ_linearized_feasible_directions_sub_posTangentCone",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L996"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:996",
+      "original_entry_sha256": "fb1a8fd88e1782f7e116b875f095053e2689d78da8cc1a1964351e2ff226bd27"
+    },
+    "OPTLIB-0775": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 1140,
+        "kind": "theorem",
+        "name_token": "LICQ_linearized_feasible_directions_eq_posTangentCone",
+        "source_line": "theorem LICQ_linearized_feasible_directions_eq_posTangentCone",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L1140"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:1140",
+      "original_entry_sha256": "8b86ad0e7cf7b9eeda636f0e2923b2d0cd83a485b5f8c886e1abf83390bdc54f"
+    },
+    "OPTLIB-0779": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 1201,
+        "kind": "theorem",
+        "name_token": "first_order_neccessary_general",
+        "source_line": "theorem first_order_neccessary_general (p1 : Constrained_OptimizationProblem (EuclideanSpace ℝ (Fin n)) τ σ)",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L1201"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:1201",
+      "original_entry_sha256": "4a6f9bb208750d358f1153f79765b6a070fb874dc4f21ca88c74f3294d5c835d"
+    },
+    "OPTLIB-0780": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 1277,
+        "kind": "theorem",
+        "name_token": "first_order_neccessary_LICQ",
+        "source_line": "theorem first_order_neccessary_LICQ (p1 : Constrained_OptimizationProblem (EuclideanSpace ℝ (Fin n)) τ σ)",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L1277"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:1277",
+      "original_entry_sha256": "972753c4389df2896472c85378116ee133cf302ddd1f4a2ac5496f9a3c298df0"
+    },
+    "OPTLIB-0786": {
+      "source": {
+        "path": "Optlib/Optimality/Constrained_Problem.lean",
+        "line": 1399,
+        "kind": "theorem",
+        "name_token": "first_order_neccessary_LinearCQ",
+        "source_line": "theorem first_order_neccessary_LinearCQ",
+        "sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Constrained_Problem.lean#L1399"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Constrained_Problem.lean:1399",
+      "original_entry_sha256": "137552ed9be2ad408c8f2ef58b358f3269e5bd020f6f553b58c8f4158316bb3e"
+    },
+    "OPTLIB-0815": {
+      "source": {
+        "path": "Optlib/Optimality/Weak_Duality.lean",
+        "line": 319,
+        "kind": "theorem",
+        "name_token": "optimal_multipliers_solution_dual_problem",
+        "source_line": "theorem optimal_multipliers_solution_dual_problem {p : Constrained_OptimizationProblem E τ σ}",
+        "sha256": "0862da595fb503c6fb2df5d89be0fb80c163ba620b0778f6980836cde8b2d6e2",
+        "url": "https://github.com/optsuite/optlib/blob/5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3/Optlib/Optimality/Weak_Duality.lean#L319"
+      },
+      "source_identity": "optsuite/optlib@5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3:Optlib/Optimality/Weak_Duality.lean:319",
+      "original_entry_sha256": "693b6455485f94b15d3b1603910901c95158eeb0d5c50cc90b40a8281b210d28"
+    }
+  },
+  "recovery_paths": [
+    "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+    "experiment/optlib-merge/tests/DualityPublicRefinementRecovery.lean",
+    "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean"
+  ],
+  "semantic_invariants": [
+    "No new problem/auxiliary data class or duplicated source definitions.",
+    "Full exact originaltypes restored including unused Complete/Proper/C1/Setting assumptions.",
+    "No new strict derivative assumption on0773 weak pathwise relative residual.",
+    "Old cone sequence transport explicit; modern/legacy cone not defeq.",
+    "KKT explicit gradients; no default-zero gradient shortcut for nondifferentiability.",
+    "Dual equalitymultipliersfree, EReal.toReal comparisons respect original exclude-bottom domain; include selectedmultiplierfeasibility.",
+    "BCD coefficient(1/t-L)/2 exact inclL0; noKL/Proper/bounded/global lower in givenclustercriticalorpointLSCvaluescore.",
+    "New core never imports source/test layer.",
+    "Every815ID and439units/gates/history retained; source-covered auxiliaries reused withrecords."
+  ],
+  "auxiliary_write_set": [
+    "experiment/optlib-merge/docs/architecture-020-*.json",
+    "experiment/optlib-merge/docs/batches/*public*refinement*",
+    "experiment/optlib-merge/tests/*Public*Recovery.lean",
+    "experiment/optlib-merge/tests/*Public*Smoke.lean",
+    "experiment/optlib-merge/docs/merge-list.json",
+    "experiment/optlib-merge/docs/integration-units.json",
+    "experiment/optlib-merge/docs/merge-effects.json",
+    "experiment/optlib-merge/docs/merge-statistics.json",
+    "experiment/optlib-merge/docs/public-integration.json",
+    "experiment/optlib-merge/docs/continuous-execution.json",
+    "experiment/optlib-merge/docs/owner-revisions.json",
+    "experiment/optlib-merge/CONTINUOUS_MERGE.md",
+    "experiment/optlib-merge/*PUBLIC*REPORT.md",
+    "experiment/optlib-merge/MERGE*.md",
+    "experiment/optlib-merge/PUBLIC_INTEGRATION.md"
+  ],
+  "preliminary_design_review": {
+    "source_reviewer": "/root/source_contract_audit",
+    "api_reviewer": "/root/canonical_api_audit",
+    "meaning": "Actual read-only design/body reviews, not final acceptance. Complete recovery, full expression audits and normal final transaction pending."
+  }
+}

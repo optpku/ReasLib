@@ -1,0 +1,78 @@
+{
+  "revision_id": "architecture-016",
+  "status": "accepted_complete",
+  "implementation_commit": "3fb4bf59aacf357d02fa263edd5d9f9258569089",
+  "accepted_sources": 815,
+  "original_theorem_lemma_inventory": 695,
+  "original_data_inventory": 120,
+  "public_mapped_sources": 547,
+  "source_resources": 148,
+  "primary_interfaces": 343,
+  "new_primary": 146,
+  "existing_theorem_interfaces": 195,
+  "existing_definition_interfaces": 2,
+  "public_helpers": 11,
+  "cumulative_new_public_theorems": 157,
+  "axiom_audits": 1645,
+  "source_data_bodies": 145,
+  "usage_examples": 411,
+  "actual_checked_records": 923,
+  "local_only": true,
+  "pushed": false,
+  "completed_at_utc": "2026-10-23T09:59:08.418103+00:00",
+  "usage_policy": {
+    "window": "codex.primary",
+    "window_duration_minutes": 10080,
+    "observed_used_percent": 52,
+    "maximum_used_percent": 80,
+    "checkpoint_reserve_percent": 2,
+    "policy": "Explicit human authorization 2026-10-23: keep20percent, max80percent used in current weekly window; stop newproofs78. No active reset/card/purchase. Future natural-window policy remains40 unless user changes.",
+    "fast_mode_requested": true,
+    "fast_mode_activated_by_assistant": false,
+    "fast_mode_note": "Computer-use tool forbids controlling Codex itself. User may enable Fast in the model menu; current tier unverified.",
+    "stop_new_proofs_at_used_percent": 78,
+    "observed_at_utc": "2026-10-23T09:59:08.418103+00:00",
+    "phase": "naturally_refreshed_window_40_percent_cap",
+    "authorized_current_window": {
+      "limit_id": "codex",
+      "window": "primary",
+      "window_duration_minutes": 10080,
+      "resets_at_unix": 1793083511
+    },
+    "observed_window_resets_at_unix": 1793293773,
+    "natural_reset_future_window_policy": {
+      "maximum_used_percent": 40,
+      "stop_new_proofs_at_used_percent": 38,
+      "checkpoint_reserve_percent": 2,
+      "automatically_resume_after_verified_natural_refresh": true,
+      "apply_to_subsequent_natural_windows_until_human_changes": true
+    },
+    "active_reset_card_use_forbidden": true,
+    "reset_invocation_forbidden": true,
+    "purchase_credits_forbidden": true,
+    "natural_refresh_history": [
+      {
+        "previous_window_resets_at_unix": 1793083511,
+        "previous_used_percent": 83,
+        "new_window_resets_at_unix": 1793293773,
+        "new_used_percent": 0,
+        "confirmed_by_two_get_usage_limits_calls": true,
+        "reset_card_available_count": 1,
+        "no_reset_invoked_by_assistant": true,
+        "observed_at_utc": "2026-10-22T17:15:04.361303+00:00"
+      }
+    ],
+    "active_window": {
+      "limit_id": "codex",
+      "window": "primary",
+      "window_duration_minutes": 10080,
+      "resets_at_unix": 1793293773
+    },
+    "authorization_history_resume_2026_10_23": {
+      "previous_cap": 40,
+      "observed_used_percent": 42,
+      "temporary_confirmed_cap": 50,
+      "additional_twenty_percent_meaning_pending": true
+    }
+  }
+}

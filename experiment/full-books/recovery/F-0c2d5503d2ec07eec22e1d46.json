@@ -12,31 +12,31 @@
     {
       "source_name": "helperForProposition_4_2_6_iteratedDeriv_shiftedMonomial_fallingProd",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForProposition_4_2_6_iteratedDeriv_shiftedMonomial_fallingProd",
+      "public_reference": "_root_.ReasLib.iteratedDeriv_sub_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_6_iteratedDeriv_constMul_shiftedMonomial_fallingProd",
       "certificate": "recovered_2",
-      "public_reference": "_root_.iteratedDeriv_constMul_shiftedMonomial_fallingProd",
+      "public_reference": "_root_.ReasLib.iteratedDeriv_const_mul_sub_pow",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_6_fallingProd_eq_factorialRatio",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForProposition_4_2_6_fallingProd_eq_factorialRatio",
+      "public_reference": "_root_.ReasLib.prod_range_sub_natCast_eq_factorial_div",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_6_fallingProd_eq_zero_of_lt",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_4_2_6_fallingProd_eq_zero_of_lt",
+      "public_reference": "_root_.ReasLib.prod_range_sub_natCast_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "iteratedDeriv_monomial_shifted_const_mul",
       "certificate": "recovered_5",
-      "public_reference": "_root_.iteratedDeriv_monomial_shifted_const_mul",
+      "public_reference": "_root_.ReasLib.iteratedDeriv_const_mul_sub_pow_spec",
       "method": "original_type_proof"
     },
     {
@@ -60,37 +60,37 @@
     {
       "source_name": "helperForProposition_4_2_8_scaledFraction_eq_geometricClosedForm",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForProposition_4_2_8_scaledFraction_eq_geometricClosedForm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.scaledGeometric_closedForm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "scaledGeometricSeries_tsum_eq_r_div_r_sub",
       "certificate": "recovered_10",
-      "public_reference": "_root_.scaledGeometricSeries_tsum_eq_r_div_r_sub",
+      "public_reference": "_root_.ReasLib.scaledGeometricSeries_tsum",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_9_factorialRatioTerm_eq_scaledChooseGeometricTerm",
       "certificate": "recovered_11",
-      "public_reference": "_root_.factorialRatioTerm_eq_scaledChooseGeometricTerm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.scaledGeometric_factorialTerm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_9_lhs_eq_scaledClosedForm",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForProposition_4_2_9_lhs_eq_scaledClosedForm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.scaledGeometric_higherClosedForm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_9_tsum_targetTerm_eq_scaledClosedForm",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_4_2_9_tsum_targetTerm_eq_scaledClosedForm",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.SpecificLimits.GeometricSeries.0.ReasLib.scaledGeometric_tsum_closedForm\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_4_2_9_summable_abs_targetTerm",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForProposition_4_2_9_summable_abs_targetTerm",
+      "public_reference": "_root_.ReasLib.summable_abs_scaledGeometricSeries",
       "method": "original_type_proof"
     },
     {
@@ -114,7 +114,7 @@
     {
       "source_name": "helperForProposition_4_2_10_abs_le_radius_subradius",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForProposition_4_2_10_abs_le_radius_subradius",
+      "public_reference": "_root_.Real.abs_sub_le_sub_of_endpoint_bounds",
       "method": "original_type_proof"
     },
     {
@@ -138,7 +138,7 @@
     {
       "source_name": "helperForProposition_4_2_11_summable_scaled_terms_at_subradius",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_4_2_11_summable_scaled_terms_at_subradius",
+      "public_reference": "_root_.ReasLib.summable_mul_pow_of_subradius",
       "method": "original_type_proof"
     },
     {
@@ -150,7 +150,7 @@
     {
       "source_name": "helperForProposition_4_2_11_coeff_bound_from_scaled_bound",
       "certificate": "recovered_24",
-      "public_reference": "_root_.helperForProposition_4_2_11_coeff_bound_from_scaled_bound",
+      "public_reference": "_root_.ReasLib.abs_coeff_le_mul_inv_pow",
       "method": "original_type_proof"
     },
     {
@@ -171,7 +171,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "b4553f66927071ade021a1b447edece28647127f8df57ac87dd4b1f7acdede75",
-  "source_target_sha256": "3cf09464fcd18ff1d2b9401701846df6acebfbfbba14759e08087541ac31cb75"
+  "certificate_sha256": "dad7d6bd7ef7074db63369ea84df2895d95d4f6ebda8975cedd65f8876d11eb5",
+  "source_target_sha256": "8b843544da8670f6013ea2868056d229f1ca55d8181f9346098e07e4892ca296"
 }

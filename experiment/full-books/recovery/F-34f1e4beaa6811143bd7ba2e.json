@@ -6,7 +6,7 @@
     {
       "source_name": "inducedMetricSubspace",
       "certificate": "recovered_0",
-      "public_reference": "_root_.inducedMetricSubspace",
+      "public_reference": "_root_.Subtype",
       "method": "original_definition_rfl"
     },
     {
@@ -30,7 +30,7 @@
     {
       "source_name": "helperForProposition_1_18_eq_inter_of_preimage_eq",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_1_18_eq_inter_of_preimage_eq",
+      "public_reference": "_root_.Subtype.preimage_coe_eq_preimage_coe_iff",
       "method": "original_type_proof"
     },
     {
@@ -52,12 +52,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "0584098c9c2a333b1ff41898de55c8bb182413888dbc7d4e67db9430c9fb3d11",
-  "source_target_sha256": "12a4c1d656d45cfad877806112695a805b2de185d2b4b0480d3b64edb5b6a397",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "f52e28a43fe5034bb2fbeb7d3b90e2b70eef70d01fc22a2d4975b8e4136e41d8",
+  "source_target_sha256": "249948c70a231e5a8e5ac11f4428922b6d7c6256b2d385025e1d95cc56bc6304"
 }

@@ -1,0 +1,201 @@
+{
+  "schema_version": 3,
+  "revision_id": "architecture-008",
+  "kind": "source_only_canonical_integration",
+  "plan_version": 2,
+  "status": "frozen",
+  "base_commit": "0c7e367092e6b3f533f5c5643209fe8c1706a760",
+  "scope": "Three exact source proof resources, separate from public API effects; strict original plan/commit/evidence binding and real old-catalog compatibility. No public Lean changes.",
+  "prior_validation": {
+    "path": "experiment/optlib-merge/docs/architecture-007-validation.json",
+    "sha256": "97ada7566c213fb39bf89e08a874029bf2bb3fbfa8534909325c12cdfee9dabe"
+  },
+  "parent_revision": {
+    "revision_id": "architecture-007",
+    "sha256": "847a965c3621302e471d92fe67fb29ca8e454d3b00f6edd4663b54551be7649b"
+  },
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Optimality/Constrained_Problem.lean",
+  "source_sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+  "selected_source_ids": [
+    "OPTLIB-0770",
+    "OPTLIB-0772",
+    "OPTLIB-0773"
+  ],
+  "source_resource_ids": [
+    "OPTLIB-0770",
+    "OPTLIB-0772",
+    "OPTLIB-0773"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0770",
+      "source_name": "eq_lemma",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.eq_lemma",
+      "action": "keep_local",
+      "integration_channel": "source_resource",
+      "target": {
+        "file": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+        "declaration": "OptlibRecovery.Constrained.eq_lemma"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0772",
+      "source_name": "comap2",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.comap2",
+      "action": "keep_local",
+      "integration_channel": "source_resource",
+      "target": {
+        "file": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+        "declaration": "OptlibRecovery.Constrained.comap2"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    },
+    {
+      "source_id": "OPTLIB-0773",
+      "source_name": "LICQ_tendsto",
+      "source_kind": "lemma",
+      "recovery_declaration": "OptlibRecovery.Constrained.LICQ_tendsto",
+      "action": "keep_local",
+      "integration_channel": "source_resource",
+      "target": {
+        "file": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+        "declaration": "OptlibRecovery.Constrained.LICQ_tendsto"
+      },
+      "contract_status": "original_actual_export_passed_target_full_audit_pending"
+    }
+  ],
+  "units": [
+    {
+      "id": "CNSTR-SEQUENCE-PROOF-RESOURCES",
+      "source_ids": [
+        "OPTLIB-0770",
+        "OPTLIB-0772",
+        "OPTLIB-0773"
+      ],
+      "statement_dependencies": [
+        "CNSTR-PROBLEM-DATA",
+        "CNSTR-ACTIVE-DATA"
+      ],
+      "proof_dependencies": [
+        "CNSTR-INVERSE-NORM"
+      ],
+      "dependencies": [
+        "CNSTR-INVERSE-NORM"
+      ],
+      "status": "proposed",
+      "integration_channel": "source_resource",
+      "resource_kind": "named_source_layer_certificate"
+    }
+  ],
+  "public_new": {},
+  "public_new_definitions": {},
+  "new_public_declarations": [],
+  "new_public_helpers": [],
+  "declaration_moves": {},
+  "recovery": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+  "smoke": "experiment/optlib-merge/tests/ConstrainedSourceResourceSmoke.lean",
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "new_lean_files": [
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+      "sha256": "3a7a31d0c0b27fba28f1732f27b8d9549648c5d7bcad2bafe4ac1e8b00c8c9dc"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedSourceResourceSmoke.lean",
+      "sha256": "76721d9768acc49d2670e1b111d02553549a8d04d2ae05bd33b25d3699f5672f"
+    }
+  ],
+  "validation": {
+    "audit_names": [
+      "OptlibRecovery.Constrained.eq_lemma",
+      "OptlibRecovery.Constrained.comap2",
+      "OptlibRecovery.Constrained.LICQ_tendsto",
+      "OptlibRecovery.Constrained.comap1",
+      "Filter.Tendsto.of_tendsto_comp"
+    ],
+    "data_names": []
+  },
+  "proof_declaration_dependencies": {
+    "OptlibRecovery.Constrained.eq_lemma": [],
+    "OptlibRecovery.Constrained.comap2": [],
+    "OptlibRecovery.Constrained.LICQ_tendsto": [
+      "OptlibRecovery.Constrained.eq_lemma",
+      "OptlibRecovery.Constrained.comap2",
+      "OptlibRecovery.Constrained.comap1",
+      "Filter.Tendsto.of_tendsto_comp"
+    ]
+  },
+  "statement_declaration_dependencies": {
+    "OptlibRecovery.Constrained.eq_lemma": [],
+    "OptlibRecovery.Constrained.comap2": [],
+    "OptlibRecovery.Constrained.LICQ_tendsto": [
+      "CNSTR-PROBLEM-DATA",
+      "CNSTR-ACTIVE-DATA"
+    ]
+  },
+  "semantic_invariants": [
+    "770 dimension and scale are independent Nat binders; zero-dimensional types retained.",
+    "772 original nonzero vector hypothesis and comap direction retained.",
+    "773 arbitrary m/N, original product norm, Rt/Rx equations, epsilon dtend, Mx bijective, only along-d normalized remainder limit; no Rz differentiability/continuity or LICQ, no m<=n.",
+    "Three named source-layer certificates, keep_local; no Lean private kernel constants, no public API count/compression gain.",
+    "Resources disjoint from public source mappings; all815 IDs and full recovery gates retained.",
+    "No reclassification of old accepted public mappings; require source_resource_ids/channel in the original frozen transaction.",
+    "Old source-only compiler/parser/owner/proof manifest guards unchanged. Public core cannot import source tests."
+  ],
+  "file_changes": [
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedSourceResources.lean",
+      "before_sha256": null,
+      "candidate_sha256": "3a7a31d0c0b27fba28f1732f27b8d9549648c5d7bcad2bafe4ac1e8b00c8c9dc"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ConstrainedSourceResourceSmoke.lean",
+      "before_sha256": null,
+      "candidate_sha256": "76721d9768acc49d2670e1b111d02553549a8d04d2ae05bd33b25d3699f5672f"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/source_resource_guard.py",
+      "before_sha256": null,
+      "candidate_sha256": "a6428ec96f8732171f54cff23ca5def93a92beb0c1df6c1078b8a9fe866caa3d"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/merge_statistics.py",
+      "before_sha256": "c746e2f8e49f6ab4b0df1836605254e13e0fad75de50179ac69970a2d3000c4f",
+      "candidate_sha256": "89676992f2417543dbc396552c36239a034eedc328105e2794754cd4486651ba"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_merge_statistics.py",
+      "before_sha256": "4358fb2bbcf8794968c2cb029b7d16ea81187a7cec3ef9686f406d4c248b91d5",
+      "candidate_sha256": "1822692664b06067809deca90dfb968859fe77a34fe79fb49c05030fa3d8e0db"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_source_resources.py",
+      "before_sha256": null,
+      "candidate_sha256": "9eae3ca3cbf2f4bb0499a8ebb981f69ad00bc254d26f95eea182481fb153c9cb"
+    }
+  ],
+  "generated_audit_sources": {
+    "experiment/optlib-merge/runtime/constrained-resources-v2/full-audit.lean": "1b813babcd7f19c3ff796acb22a0edeca9f23cd39b16469efcdeeda11d5ca4a1"
+  },
+  "auxiliary_write_set": [
+    "experiment/optlib-merge/docs/architecture-008-*.json",
+    "experiment/optlib-merge/docs/batches/constrained-resources-*",
+    "experiment/optlib-merge/docs/owner-revisions.json",
+    "experiment/optlib-merge/docs/merge-list.json",
+    "experiment/optlib-merge/docs/integration-units.json",
+    "experiment/optlib-merge/docs/merge-effects.json",
+    "experiment/optlib-merge/docs/merge-statistics.json",
+    "experiment/optlib-merge/docs/continuous-execution.json",
+    "experiment/optlib-merge/docs/CONSTRAINED_RESOURCES*.md",
+    "experiment/optlib-merge/README.md",
+    "experiment/optlib-merge/CONTINUOUS_MERGE.md",
+    "experiment/optlib-merge/MERGE*.md"
+  ]
+}

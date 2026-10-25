@@ -1,0 +1,2179 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-001",
+  "plan_version": 9,
+  "status": "frozen_before_implementation",
+  "base_commit": "8e6c36cf8d862bac79c1ac36ea4847f25b0f1707",
+  "scope": "directory/module restructuring only; no new Optlib sources or public mathematical declarations",
+  "moves": {
+    "ReasLib/Analysis/Optimization/CompositeProblem.lean": [
+      "ReasLib/Optimization/Problems/CompositeProblem.lean"
+    ],
+    "ReasLib/Analysis/Optimization/ConvexProgram.lean": [
+      "ReasLib/Optimization/Problems/ConvexProgram.lean"
+    ],
+    "ReasLib/Analysis/Optimization/FeasibleSet.lean": [
+      "ReasLib/Optimization/Constraints/FeasibleSet.lean"
+    ],
+    "ReasLib/Analysis/Optimization/StrictFeasibilityMargin.lean": [
+      "ReasLib/Optimization/Constraints/StrictFeasibilityMargin.lean"
+    ],
+    "ReasLib/Analysis/Optimization/StationaryPoint.lean": [
+      "ReasLib/Optimization/Optimality/StationaryPoint.lean"
+    ],
+    "ReasLib/Analysis/Optimization/DescentDirection.lean": [
+      "ReasLib/Optimization/Optimality/DescentDirection.lean"
+    ],
+    "ReasLib/Analysis/Optimization/ConstraintBoundary.lean": [
+      "ReasLib/Optimization/Optimality/ConstraintBoundary.lean"
+    ],
+    "ReasLib/Analysis/Optimization/Lagrangian.lean": [
+      "ReasLib/Optimization/Duality/Lagrangian.lean"
+    ],
+    "ReasLib/Analysis/Optimization/AugmentedLagrangian.lean": [
+      "ReasLib/Optimization/Duality/AugmentedLagrangian.lean"
+    ],
+    "ReasLib/Analysis/Optimization/DualSuperlevelSet.lean": [
+      "ReasLib/Optimization/Duality/DualSuperlevelSet.lean"
+    ],
+    "ReasLib/Analysis/Optimization/ValueFunction.lean": [
+      "ReasLib/Optimization/Duality/ValueFunction.lean"
+    ],
+    "ReasLib/Analysis/Optimization/GradientDescent.lean": [
+      "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescent.lean"
+    ],
+    "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean": [
+      "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescentStrongConvex.lean",
+      "ReasLib/Analysis/Calculus/LSmooth/StrongConvex.lean"
+    ],
+    "ReasLib/Analysis/Optimization/GradientMethod.lean": [
+      "ReasLib/Optimization/Algorithms/GradientDescent/GradientMethod.lean"
+    ],
+    "ReasLib/Analysis/Optimization/ProximalGradient.lean": [
+      "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NesterovSmooth.lean": [
+      "ReasLib/Optimization/Algorithms/ProximalGradient/NesterovSmooth.lean"
+    ],
+    "ReasLib/Analysis/Optimization/AcceleratedProximalGradient.lean": [
+      "ReasLib/Optimization/Algorithms/ProximalGradient/AcceleratedProximalGradient.lean"
+    ],
+    "ReasLib/Analysis/Optimization/AveragedProximalGradient.lean": [
+      "ReasLib/Optimization/Algorithms/ProximalGradient/AveragedProximalGradient.lean"
+    ],
+    "ReasLib/Analysis/Optimization/SubgradientMethod.lean": [
+      "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean"
+    ],
+    "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean": [
+      "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean"
+    ],
+    "ReasLib/Analysis/Optimization/MirrorDescent.lean": [
+      "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescent.lean"
+    ],
+    "ReasLib/Analysis/Optimization/MirrorDescentStepsize.lean": [
+      "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescentStepsize.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NonEuclideanGradientMethod.lean": [
+      "ReasLib/Optimization/Algorithms/MirrorDescent/NonEuclideanGradientMethod.lean"
+    ],
+    "ReasLib/Analysis/Optimization/GreedyLinearFeasibility.lean": [
+      "ReasLib/Optimization/Algorithms/Feasibility/GreedyLinearFeasibility.lean"
+    ],
+    "ReasLib/Analysis/Optimization/GreedyProjection.lean": [
+      "ReasLib/Optimization/Algorithms/Feasibility/GreedyProjection.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NonnegativeAffineFeasibility.lean": [
+      "ReasLib/Optimization/Algorithms/Feasibility/NonnegativeAffineFeasibility.lean"
+    ],
+    "ReasLib/Analysis/Optimization/DualProjectedSubgradientLP.lean": [
+      "ReasLib/Optimization/Algorithms/Feasibility/DualProjectedSubgradientLP.lean"
+    ],
+    "ReasLib/Analysis/Optimization/PartialAveraging.lean": [
+      "ReasLib/Optimization/Algorithms/Feasibility/PartialAveraging.lean"
+    ],
+    "ReasLib/Analysis/Optimization/FixedIteration.lean": [
+      "ReasLib/Optimization/Algorithms/Stepsize/FixedIteration.lean"
+    ],
+    "ReasLib/Analysis/Optimization/LineSearch.lean": [
+      "ReasLib/Optimization/Algorithms/Stepsize/LineSearch.lean"
+    ],
+    "ReasLib/Analysis/Optimization/FermatWeber.lean": [
+      "ReasLib/Optimization/Applications/FermatWeber.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NetworkUtility.lean": [
+      "ReasLib/Optimization/Applications/NetworkUtility.lean"
+    ],
+    "ReasLib/Analysis/Optimization/Proximal.lean": [
+      "ReasLib/Optimization/Proximal/Basic.lean"
+    ],
+    "ReasLib/Analysis/Optimization/AffineProximal.lean": [
+      "ReasLib/Optimization/Proximal/Affine.lean"
+    ],
+    "ReasLib/Analysis/Optimization/QuadraticProximal.lean": [
+      "ReasLib/Optimization/Proximal/Quadratic.lean"
+    ],
+    "ReasLib/Analysis/Optimization/RadialProximal.lean": [
+      "ReasLib/Optimization/Proximal/Radial.lean"
+    ],
+    "ReasLib/Analysis/Optimization/SeparableProximal.lean": [
+      "ReasLib/Optimization/Proximal/Separable.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NonconvexProximal.lean": [
+      "ReasLib/Optimization/Proximal/Nonconvex.lean"
+    ],
+    "ReasLib/Analysis/Optimization/RealProximal.lean": [
+      "ReasLib/Optimization/Proximal/Real/Basic.lean"
+    ],
+    "ReasLib/Analysis/Optimization/RealProximalExistence.lean": [
+      "ReasLib/Optimization/Proximal/Real/Existence.lean"
+    ],
+    "ReasLib/Analysis/Optimization/RealProximalOptimality.lean": [
+      "ReasLib/Optimization/Proximal/Real/Optimality.lean"
+    ],
+    "ReasLib/Analysis/Optimization/HardThresholding.lean": [
+      "ReasLib/Optimization/Proximal/Operators/HardThresholding.lean"
+    ],
+    "ReasLib/Analysis/Optimization/SoftThresholding.lean": [
+      "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean"
+    ],
+    "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Basic.lean": [
+      "ReasLib/Analysis/KurdykaLojasiewicz/Basic.lean"
+    ],
+    "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Desingularizer.lean": [
+      "ReasLib/Analysis/KurdykaLojasiewicz/Desingularizer.lean"
+    ],
+    "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Noncritical.lean": [
+      "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean"
+    ],
+    "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Uniform.lean": [
+      "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean"
+    ],
+    "ReasLib/Analysis/Optimization/SymmetricFunction.lean": [
+      "ReasLib/Analysis/FunctionSymmetry/SymmetricFunction.lean"
+    ],
+    "ReasLib/Analysis/Optimization/AbsoluteSymmetry.lean": [
+      "ReasLib/Analysis/FunctionSymmetry/AbsoluteSymmetry.lean"
+    ],
+    "ReasLib/Analysis/Optimization/PermutationSymmetry.lean": [
+      "ReasLib/Analysis/FunctionSymmetry/PermutationSymmetry.lean"
+    ],
+    "ReasLib/Analysis/Optimization/NormDependent.lean": [
+      "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean"
+    ],
+    "ReasLib/Analysis/Optimization/Coercive.lean": [
+      "ReasLib/Analysis/Normed/Coercive.lean"
+    ],
+    "ReasLib/Analysis/Optimization/Huber.lean": [
+      "ReasLib/Analysis/SpecialFunctions/Huber.lean"
+    ],
+    "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean": [
+      "ReasLib/Analysis/InnerProductSpace/QuadraticUpperModel.lean"
+    ],
+    "ReasLib/Analysis/Optimization/QuadraticStepRecurrence.lean": [
+      "ReasLib/Analysis/SpecificLimits/QuadraticRecurrence.lean"
+    ],
+    "ReasLib/Analysis/Matrix/Diag.lean": [
+      "ReasLib/LinearAlgebra/Matrix/Diag.lean"
+    ],
+    "ReasLib/Analysis/Matrix/Spectahedron.lean": [
+      "ReasLib/Geometry/Convex/Matrix/Spectahedron.lean"
+    ],
+    "ReasLib/Analysis/Matrix/Frobenius.lean": [
+      "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "ReasLib/LinearAlgebra/Matrix/Trace.lean"
+    ],
+    "ReasLib/Analysis/Matrix/Symmetric.lean": [
+      "ReasLib/Analysis/Matrix/Symmetric.lean",
+      "ReasLib/LinearAlgebra/Matrix/Symmetric.lean"
+    ],
+    "ReasLib/Analysis/Matrix/PosDef.lean": [
+      "ReasLib/Analysis/Matrix/PosDef.lean",
+      "ReasLib/LinearAlgebra/Matrix/PosDef.lean"
+    ],
+    "ReasLib/Analysis/Matrix/QuadraticAffine.lean": [
+      "ReasLib/Analysis/Matrix/QuadraticAffine.lean",
+      "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean"
+    ],
+    "ReasLib/Analysis/Matrix/DoublyStochastic.lean": [
+      "ReasLib/Geometry/Convex/Matrix/DoublyStochastic.lean",
+      "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "ReasLib/LinearAlgebra/Matrix/Permutation.lean"
+    ],
+    "ReasLib/Analysis/Optimization/ScalarProximal.lean": [
+      "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+      "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+      "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+      "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+      "ReasLib/Optimization/Proximal/Scalar/Interval.lean"
+    ]
+  },
+  "declaration_overrides": {
+    "is_l_smooth_on.strongConvex_gradient_pairing": "ReasLib/Analysis/Calculus/LSmooth/StrongConvex.lean",
+    "trace_transpose_mul_eq_sum_entrywise_mul": "ReasLib/LinearAlgebra/Matrix/Trace.lean",
+    "trace_transpose_mul_eq_sum_sq_entries": "ReasLib/LinearAlgebra/Matrix/Trace.lean",
+    "Matrix.IsSymm.isHermitian_of_real": "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+    "symmetricMatrices": "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+    "mem_symmetricMatrices_iff": "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+    "matrixDotProduct_eq_sum_mul_symmetricMatrices": "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+    "positiveSemidefiniteMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "positiveDefiniteMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "negativeSemidefiniteMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "negativeDefiniteMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "mem_positiveSemidefiniteMatrices_iff": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "mem_positiveDefiniteMatrices_iff": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "mem_negativeSemidefiniteMatrices_iff": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "mem_negativeDefiniteMatrices_iff": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "positiveDefiniteMatrices_subset_positiveSemidefiniteMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "positiveSemidefiniteMatrices_subset_symmetricMatrices": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "quadratic_affine_function": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "quadratic_affine_function_apply": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "quadraticAffineObjective_rewrite": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "dotProduct_mulVec_swap_of_isHermitian": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "rewrittenQuadraticObjective_completeSquare": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "orthogonal_trace_reduction": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+    "ordered_birkhoff_matrix_eq_orthostochastic_conjugate": "ReasLib/LinearAlgebra/Matrix/Permutation.lean",
+    "nonnegative_linear_penalty": "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+    "nonnegative_linear_penalty_apply": "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+    "isProper_nonnegative_linear_penalty": "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+    "prox_nonnegative_linear_penalty_eq_singleton_posPart_sub": "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+    "absolute_value_penalty": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "absolute_value_penalty_apply": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "absolute_value_penalty_objective_gap_pos": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "absolute_value_penalty_objective_gap_mid": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "absolute_value_penalty_objective_gap_neg": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "prox_absolute_value_penalty_eq_singleton_soft_thresholding": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "nonnegative_cubic_penalty": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "nonnegative_cubic_penalty_apply": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "isProper_nonnegative_cubic_penalty": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "nonnegative_cubic_objective_gap": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "prox_nonnegative_cubic_penalty_eq_singleton": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "scalar_log_barrier_objective_gap": "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+    "prox_scalar_log_barrier_penalty_eq_singleton": "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+    "nonnegative_interval_mem_iff_mem_Icc_toReal": "ReasLib/Optimization/Proximal/Scalar/Interval.lean",
+    "prox_nonnegative_interval_indicator_eq_singleton": "ReasLib/Optimization/Proximal/Scalar/Interval.lean"
+  },
+  "file_changes": [
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_17.lean",
+      "operation": "edit",
+      "before_sha256": "aeb9cffc4c33c962e1ad8f3782d9769053741c6cfa88247885302581a0d2c81a",
+      "candidate_sha256": "bbc261fb2a98b9d637236af1d5ec0d65033e97756f972ac589f44ea063ae0cc9"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_18.lean",
+      "operation": "edit",
+      "before_sha256": "1d9ec3ce860cc989bac15db7e3222184ea0c667853da6b538b7c232a8c8a8e03",
+      "candidate_sha256": "0f71146754330c78425ae75910360256d2471a23a70d0c597ef6d5600d3e4547"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_29.lean",
+      "operation": "edit",
+      "before_sha256": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518",
+      "candidate_sha256": "e1d5874cb447c3f946ec7884d3febd3de5b65ac0f0e0224c75809307d57a95bd"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_30.lean",
+      "operation": "edit",
+      "before_sha256": "c4f3bff2f8201bd3c70f9640117121b8747f27f1ae8a373f6023ffdcc3d79273",
+      "candidate_sha256": "b5be2f3ac91562970b44b898e279f5820f70eb66a221933dfb1721cc38ad55fb"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_31.lean",
+      "operation": "edit",
+      "before_sha256": "f6b2aca0b04dfe63db1bf45bf9b1d9e69bb90ce9fe080ae37546e65b3ebe0dd8",
+      "candidate_sha256": "81757387e9fbf1f6130058b4d806800f81d4a5da0e6a4e1466808cf2bc860af3"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap01/Definition_1_33.lean",
+      "operation": "edit",
+      "before_sha256": "035315e6282f2b0aa64d0b781a5f62d174822cbdc8efc7979ea757941d28d0b5",
+      "candidate_sha256": "affaeb51a206504dc7690d9a89b84956a44bf2d027b2fdf84f03ba81226b4fd7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_5.lean",
+      "operation": "edit",
+      "before_sha256": "e1dc1f966322ae945cddf6f53c7d71aa4879a920037a4e824b8512bef2a5d270",
+      "candidate_sha256": "9b482fa6088314b934bd5508b7177b62bd73cb4ddbf5b62a334b5a98754c51e9"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Theorem_2_5.lean",
+      "operation": "edit",
+      "before_sha256": "667f6ea88f5fecbe7aa20df502543663a1e54e47169f5fe747212b637470e8cd",
+      "candidate_sha256": "3918e3f7c08b31411d3dd25b0e1e44015e4691dd4405878f4724833e8be4ffe7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_14.lean",
+      "operation": "edit",
+      "before_sha256": "03dfbaadb2db1a1acb7cce83aaed1178186f1d28412c9aeba4dd47dcdfca65a3",
+      "candidate_sha256": "fa65f326764e015fa8e1debcee59895b83341ae6d55ba5f136b916e8782fb911"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_17.lean",
+      "operation": "edit",
+      "before_sha256": "40a58b2911a774044d3940d15f7fc54863cf99b2a00babb8e04fd9ef0101d44d",
+      "candidate_sha256": "5f521417da83a3cea87ca6128a870b4972fc9e05e403b7e8d584139f3b9dd3b5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Definition_3_4.lean",
+      "operation": "edit",
+      "before_sha256": "08b6ae240aa4bb5dc7dd958f5871869834050dfe1918eebe9b9bf8d9db2cb662",
+      "candidate_sha256": "2f40a450501e46c52b23e5c8986a8d1d28f8bde7d6024ba3c1d9cca8f32cc758"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_4.lean",
+      "operation": "edit",
+      "before_sha256": "435f23b9ed4f15150695cf95bf396166bbe2406caed52d50c22f7981d6944bb9",
+      "candidate_sha256": "be6207c60b263f6714758b50507643f4109999809121bbb93704f8e70a8f4eac"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Lemma_3_5_feasible_set.lean",
+      "operation": "edit",
+      "before_sha256": "f2b05ad6cc6264261193e289a1f8aa1e76fee624fc051db026fa31aa79d3b0d6",
+      "candidate_sha256": "338ce1ec236404e42c35ed64884bc8f57445defd25157a4badffdaa97ac70a63"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_35.lean",
+      "operation": "edit",
+      "before_sha256": "61d1d8eb31d01c41ac903e193684ae298c19f5aaea563fb00be82f6f93e7332d",
+      "candidate_sha256": "d54927eac7b24708f39b1078a3a0cb6629d751ffa4c6660cef9c4ee2b58cbde7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap04/Definition_4_4.lean",
+      "operation": "edit",
+      "before_sha256": "755cb0be60d941dfc9fe68f393bd688d85ad5b6dc451a21ad60f65f8d67b4397",
+      "candidate_sha256": "1cc2146dc55886032a28357e1dff73e35519bdc4ae1304b89f263deb65a887f8"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_1.lean",
+      "operation": "edit",
+      "before_sha256": "c12882e2ef7106376719ae1e85370574bad852d96aead49a6e03c6a19245fefd",
+      "candidate_sha256": "e2efe548b617cb877e051e0ac15ebddebba9b9e8559fe89ffe2fdf72e9429407"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_2.lean",
+      "operation": "edit",
+      "before_sha256": "ddbdb8e82159d54f6260aea338578398b21ec79a02016a46ba40eed0e43fefb4",
+      "candidate_sha256": "04b1b1fa54351e75e04a189294b1ebb7188681c96968a92e16c7e89fa4615933"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_4.lean",
+      "operation": "edit",
+      "before_sha256": "9c99bc9f3ef0e6ee32f779b1b0010b318e9503c58c756c95b4224e30e77e581e",
+      "candidate_sha256": "f497614fad1554557917bb7673cceb52a0a81409b98a37ed23da5f6e5f2c1eeb"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Definition_6_8.lean",
+      "operation": "edit",
+      "before_sha256": "e44ebcb8e9ea58aad32da687d9100c4f12bc70837fa23f7dab6e532dd9f51b7a",
+      "candidate_sha256": "817875aa917f837a05dc084ff2c23d21b286b07578518c01c731a90347031722"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Lemma_6_5.lean",
+      "operation": "edit",
+      "before_sha256": "f6777edeba8feaf9bc31ce40ac8f50b569b3cd6255594cd399de699ff62f117d",
+      "candidate_sha256": "c9995f11d84b298660218f6e76aad7cbecd6f68cb0b05f90188e314e4ff694eb"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Proposition_6_2_3.lean",
+      "operation": "edit",
+      "before_sha256": "1f94aeee871fc72fd436e65ce54c6de6b326b68f9d7884e6f9269773b7056db4",
+      "candidate_sha256": "b27b562e4369b3f8e1d19acfa7a370ad524a007d9bfbef1344a11b1a760f351a"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_11.lean",
+      "operation": "edit",
+      "before_sha256": "3076f0866e124cf3173e371b32ab304a3054dcc2045302095bb8c71262b5f792",
+      "candidate_sha256": "2319cb1a8e121717d6db40d9700f814ec9b420176780ca21245fe8b7ae6eb949"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_13.lean",
+      "operation": "edit",
+      "before_sha256": "e16cd8eec015fbabd999f06ba98d2f0ec57a3fec24630c9ad6eca18fcc3c86c7",
+      "candidate_sha256": "0b1ece0c1a931ad10015d2d0cda8cb5ab7b48838fa47b16e6eb8493ac7529926"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_15.lean",
+      "operation": "edit",
+      "before_sha256": "18ac19c88af04f158b63e15ab56bcd78711950df1e2d999f5a03261ef85bf4ab",
+      "candidate_sha256": "fe20cd6d68c38c2c170d45dc8e72e4dcb6c7e66720347db507fed093fa8419c5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_18.lean",
+      "operation": "edit",
+      "before_sha256": "e25b7c94c50b3c2a0641748b4baec050a1bb86f7446505cff76cc499ca2ce31b",
+      "candidate_sha256": "cd5702bf4ef7c86e716c342a5b02e0fd1815f0a0757492b7146829a8553e49dc"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_24.lean",
+      "operation": "edit",
+      "before_sha256": "21d644989172db271b7e8703430ea80ff5f40f71f882bd17a54f3afc730f853e",
+      "candidate_sha256": "5c4d7873d133f3210c6bdafe949cb20e8d3bef31f9d61521236b070236029da5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_3.lean",
+      "operation": "edit",
+      "before_sha256": "0f8daa9b1c8f1e380d1486b9ba5be13bf4f29d96c37cfd7e888803d75eaf9b35",
+      "candidate_sha256": "5fdf19d422de2c2eb49cd4dc64f065fb26525c28c5ec333fa154a1147210014c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_4.lean",
+      "operation": "edit",
+      "before_sha256": "2021d3ce6db81e87651abb39befbdac242189956050a0a8c24d30897ddf9a1f3",
+      "candidate_sha256": "c0878cc3acf6a2950b326dfdf7285da53c7ed4d4157dac6a8acdd680042090a4"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Theorem_6_6.lean",
+      "operation": "edit",
+      "before_sha256": "3c6daefc062e16077d41cc592f96d29440f8a80bc6a89636a4a542824802cf47",
+      "candidate_sha256": "0f66295492fd2a86597904c491ba2315d00bef9f4536f49c9f13d7f0060939f2"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_1.lean",
+      "operation": "edit",
+      "before_sha256": "d26baaa6b6960b8a4a74ddf29bb3a58a7a7bfac34ec80896f0a4fc1f14efe7b4",
+      "candidate_sha256": "5665d906ffc3cee24d091e19cc3bdefdbafe9b7f66623c5a0b4451d1feb783f5"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_12.lean",
+      "operation": "edit",
+      "before_sha256": "b8a04e839f2081962d74befa5834b9208406eec72979a9f2f9b87b496a1e8063",
+      "candidate_sha256": "4a123429ec3ac6a8de5809994602c2ce4ca61f36078c0dc4eba33347184c772b"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_17.lean",
+      "operation": "edit",
+      "before_sha256": "955473b8798e4d160ede1d4669b7d844e5c2f8b332e7f0ec6f8d454f71317360",
+      "candidate_sha256": "bc25008a620a2a47183efc9f2b6dd27aaa2e3395935e2999598078523122bc35"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_3.lean",
+      "operation": "edit",
+      "before_sha256": "57a214f6270c530da46dc6f852d2c6980ba12b78fde67988a055928d02931ffe",
+      "candidate_sha256": "c7db15fd6d3c91e78a383ba8fef47f3e8b4d85b18a51c20823d0ded427f74fb6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_4.lean",
+      "operation": "edit",
+      "before_sha256": "3d71ad61b4389baadc94b24f65001c84cc9da73a53b9b66849afa2e6d0976dd0",
+      "candidate_sha256": "07a0c09a2794fa67b103da34c4e4799c224c27218d3f90799952c733b8d99449"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_8.lean",
+      "operation": "edit",
+      "before_sha256": "159c270b08578ce4b37e8f1c3afff1746d6902690eeac561be019021db4e9aac",
+      "candidate_sha256": "eabb78387f3bf0545b53396867a5d860143b8b447e194c9545884e55d9d4c5bf"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Definition_7_9.lean",
+      "operation": "edit",
+      "before_sha256": "95a220abacc9d772e0da9ac064364c0d77a00c033d7671c40d2a089fbb8d0d6c",
+      "candidate_sha256": "03e250ec67fdee12eb7d387eca746604c69e7e06dd9446f771addedb009ef2c7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_1.lean",
+      "operation": "edit",
+      "before_sha256": "64d825e151a1516ee9df4b75c58e2551e76bb1f55dd7922591bc264d46af6bde",
+      "candidate_sha256": "06fb7547b97a359bac800a6357f781e945cd86ce47c04a3640d4fde152e548b7"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap07/Theorem_7_2.lean",
+      "operation": "edit",
+      "before_sha256": "8b11ace0f13d35bfd09aef924df26dfa3744184df1da8ec447fd738788e2d3b6",
+      "candidate_sha256": "3d529dba19957618313aafd128a1cfd763bec12caf73ef5f59a3a6412e87daaa"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_1.lean",
+      "operation": "edit",
+      "before_sha256": "694eb6cbb17ccab160eadad2bad18009e326cc38bbfce07b87449b25b190b196",
+      "candidate_sha256": "9608932dc729c21306cd355668d2cdf72adb6e08d4886a28d4ce5512cabfb780"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_15.lean",
+      "operation": "edit",
+      "before_sha256": "fa5b4bf863fb4bf070cc165878a88d6ef15a859c4f64f9813418cd73c32050dd",
+      "candidate_sha256": "33fb7be9beee03c883b201db580f77e95b67fbfeca763745a6c2942812919bd6"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_6.lean",
+      "operation": "edit",
+      "before_sha256": "92b62b3de19a1ba1adf257f15e54d01a4c7dafd58a5c1967a92cd86f7927c940",
+      "candidate_sha256": "6a8c6704e88bf9b6b8fd991dfdb054a620a829b99cacc28e588135c2f2f51751"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_8.lean",
+      "operation": "edit",
+      "before_sha256": "b989231b9433b124a752e8e7d08bae33d43a9f2c54457d21636939cced6141ef",
+      "candidate_sha256": "ac9a6a6ee28be3c8833e794c16657b3596a4cf8b61352dc69f7d296ace982f00"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Algorithm_8_9.lean",
+      "operation": "edit",
+      "before_sha256": "9d7b38374f34f1ede544a5de90e9d77e79b23a371219692a793be4926a087a7a",
+      "candidate_sha256": "36b2c709cbc762c75c4fe45d9d622d1b61e3cd9a9610c5d08a762f470cc044aa"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Assumption_8_41.lean",
+      "operation": "edit",
+      "before_sha256": "7b0f90ca5eb79fc6ecc9d50f979bfb79b6a0cf4355524885c1fec486f9356fbc",
+      "candidate_sha256": "e164a63d2d8125da365e48458db39351c27348837503c24ed7b74da8b7517f9c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Corollary_8_43.lean",
+      "operation": "edit",
+      "before_sha256": "82fc284dd4b9192b2fd44ccc36c3f54a58c25565cda4a8723f26ae89f6f608ae",
+      "candidate_sha256": "565f0991855a28b62ac0a4bfd2081ad072aae43bacf304a3d6790a2c16ec44d4"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_17.lean",
+      "operation": "edit",
+      "before_sha256": "83851e17d7ae8d4d31dd7838c9397a08e0d1fef25e1bc13f18ceb9a2eb3cb268",
+      "candidate_sha256": "82fce01c0a745100f0bfe6857884068ee87bc953c5d0573650ae93212b50422c"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_24.lean",
+      "operation": "edit",
+      "before_sha256": "15e1d5ed7bc7ef4b9f946a305546242d98618dabb2cf6d2056e0a70ce50f0388",
+      "candidate_sha256": "41f77b7fb2ee28a7de581606a2a4df20fb3137a1499cff157fb6602013f5be04"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_25.lean",
+      "operation": "edit",
+      "before_sha256": "6eafb810829220bca751d82660545d7d2793c92d7729664a3e151128825240d2",
+      "candidate_sha256": "f61a140332fe743ce8f8642745d8d5ac91640da0903f6d8d7acaf5d33d4f8e70"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_3.lean",
+      "operation": "edit",
+      "before_sha256": "e701be4e8359bdaeb660e56f454fff142abd47d4aa2a4b393b6358660e25310b",
+      "candidate_sha256": "cb70b78c3684655e2ed65bf98389289e7131e86513b6c2b01de5f9c94a716edb"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Definition_8_4.lean",
+      "operation": "edit",
+      "before_sha256": "2ecac93d80d99612aa922a5b0c0baf609ce342468f9d9b79ce0a092e0898d6fb",
+      "candidate_sha256": "79d854ef836418cf260e4b4fc595fb18d892b9f89c5fc9b3b16cfd6d86df8ed4"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_2.lean",
+      "operation": "edit",
+      "before_sha256": "b6223b988bc2a5df0a96bf0aaf28307e7fc85e953ac8f796d46777b8f738fd1d",
+      "candidate_sha256": "058cab4edb52b0251af3b14b9afea598ffeb8290b950ef2f8570f3f3cbf69f6b"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_4.lean",
+      "operation": "edit",
+      "before_sha256": "27992d2ae3478585e066e273b1d239c79df2ab69470980cfb99106cedd5d2f5e",
+      "candidate_sha256": "fafbc92686727666fbb1e3e53d782a77a666bd4e0b3c993e6da2bc4ca10cd09d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_44.lean",
+      "operation": "edit",
+      "before_sha256": "aa6be9c963bbd91a0da06d4b1865d92ca1b3f3edf18ab8c09d1cbb2de241a08e",
+      "candidate_sha256": "40ee40c7ff00ce1756899d1e511907b8fff0c5f0e5f902e68cb98bc36023a594"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Lemma_8_47.lean",
+      "operation": "edit",
+      "before_sha256": "c0ad90d92243abcd17d60e0dc4f9c5357e96e4690a1e6cbc81600720f86d2b18",
+      "candidate_sha256": "e1287187c47f3fda08f7a70fc2cd20eae6242e1ff22a000a7f8e8fbd5c9566d9"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_11.lean",
+      "operation": "edit",
+      "before_sha256": "068cb0ed2cc1c3d4e91df8fd868cd470e1b2a53f0907e8b809fa297ab106cc8c",
+      "candidate_sha256": "36558b3659721259d2476ede4797b077798f7e7e444bef2431682f508a92f318"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Proposition_8_12.lean",
+      "operation": "edit",
+      "before_sha256": "b0e1b94d487d0d89f4adbf41be3bf9c8c69f1d11c94e947bb260bf69b2ddaddc",
+      "candidate_sha256": "273615138c5fb08bdb195cf64998d1372470e4c50fb6c87abe0d1903f1a48e70"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap08/Theorem_8_42.lean",
+      "operation": "edit",
+      "before_sha256": "67b7b21a447daf1b0338dbb7446bf3909e2e2f44dfad5e00d650584aa346518c",
+      "candidate_sha256": "6bb2ba31fd377b711cfa0a3bd92c2947e579735de5ca2c432e3d414ba4309d0e"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_4.lean",
+      "operation": "edit",
+      "before_sha256": "e5347d4094b6a5b359bff241fe5d1602fef8d5d7527bb5f257bd060282eff08c",
+      "candidate_sha256": "2456e890a98869be24576576c3fa91217912f750c8b0de22fc2f287541d7da26"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Definition_9_6.lean",
+      "operation": "edit",
+      "before_sha256": "9ce1c923773eb4d5b971553e89ff5170f325c000829fa7dd10a7c227d13905e3",
+      "candidate_sha256": "4a86d5d73a83b7ea776da01a00488fe0f962b12bb30cd510b967d29f48ad1a8d"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/Lemma_9_15.lean",
+      "operation": "edit",
+      "before_sha256": "c43679dcd6ecc6ae326bce0547b30786f16994552d5df3860780801adfc0cfdc",
+      "candidate_sha256": "fe39c658aad340c9f60fb4d9371d6dd28c82419a4bf03a075981b3068d1fcc18"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap09/MirrorDescentStepsize.lean",
+      "operation": "edit",
+      "before_sha256": "b351db54e1d991f6fabd257ec775db524dd277eea32199f508e16ce8e2e6be77",
+      "candidate_sha256": "173386d73d54c88fd2755d504d22218ac61a749aee49796452d262557ea78aa9"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_61.lean",
+      "operation": "edit",
+      "before_sha256": "3cfc11bcd55cdb8feb758109549bdf91fc1808bd5b83ea88af025ce7eba9e828",
+      "candidate_sha256": "896d33439a3aaf8ae9b513cdb6bd12ff46a8dc11add81c440000c0e28bb80304"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Lemma_11_7.lean",
+      "operation": "edit",
+      "before_sha256": "e0c9c1fa62208afef351fd8e744140a6fd8773df2be16eb382bca49875a17df5",
+      "candidate_sha256": "fa87827e142859c7871574d8060222bed3bc66e7c795ae1ba06dcdb64394a496"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap11/Theorem_11_7.lean",
+      "operation": "edit",
+      "before_sha256": "11ac35ac35fc42d15c856879489ceab971563a653c2765c9b4531e994cd189db",
+      "candidate_sha256": "d109f2cac178ce8b09891df58885cfe52b2de796417f436a3da2356deebacb9a"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap12/Theorem_12_17.lean",
+      "operation": "edit",
+      "before_sha256": "daf4c823fa8c5196a328107e32a3e933abfc1cab6e17056bef7525b3e1d2d2a7",
+      "candidate_sha256": "4c1e4f6bb0a868469aa2bcdb714028573885005516fbb236f7abc96670e6b596"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap13/Lemma_13_15.lean",
+      "operation": "edit",
+      "before_sha256": "000797263891d923378e7b43604125429e440a4a76934ae8fbc50a2b1669d8db",
+      "candidate_sha256": "2829d85cac548689a7356736b8b433fe981c4919606c9f470c61b869d232d173"
+    },
+    {
+      "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap14/Theorem_14_8.lean",
+      "operation": "edit",
+      "before_sha256": "34459fe966a2a9f0728d62fb241050ba016d2654862a3aa51675da47e1a6d0bb",
+      "candidate_sha256": "59cd8636841d5a3b64ec203a5471ff0486db263fae35a70074417905af46698f"
+    },
+    {
+      "path": "ReasLib.lean",
+      "operation": "edit",
+      "before_sha256": "99f8de2bc889bb9b8006a844c6f4b0d198628eb5a3874405bca3ccd94cf3b740",
+      "candidate_sha256": "afc41a215c5f2890fe2c5d808827586fd1a68f779d711f5f0663fc163a9c6392"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+      "operation": "edit",
+      "before_sha256": "172eb20736cbccd6473ee56f49e420b3ba772921e0995c7f3396d3b3c6f3fc69",
+      "candidate_sha256": "3f8d5e603431366293bb71e8c59722de62eea4e4a73d5465a2890db5cb4ee4a2"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/LSmooth/StrongConvex.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "f11ab130137abeb9bed083572a10720be6100da2d50b4b0206d450e4a48986d2"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/QuadraticConjugate.lean",
+      "operation": "edit",
+      "before_sha256": "c53b4fd3646318ee2709b1f1b9f5848e7b8f9b854ef86e7a1bc77224569bc48d",
+      "candidate_sha256": "0f4f409bea24bbee45369a6789154407de033f6515e8d3a1396400d6508ad77c"
+    },
+    {
+      "path": "ReasLib/Analysis/FunctionSymmetry/AbsoluteSymmetry.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "8618bf92221de6959bfcc98fa4f487ae50a1b9966096a7b714354e8bd83286aa"
+    },
+    {
+      "path": "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "f22b1abe832833cd344c8c5432331db919fc90e3bbb70152c761fcb824499592"
+    },
+    {
+      "path": "ReasLib/Analysis/FunctionSymmetry/PermutationSymmetry.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "f1252fdc8cdef398e28bd03075742a354938933cc4a3b54f3aa79a8b218631f2"
+    },
+    {
+      "path": "ReasLib/Analysis/FunctionSymmetry/SymmetricFunction.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "199b70b4a9acff269eb1d68428171346d136a81af9c4a08770d785d2dfa650a4"
+    },
+    {
+      "path": "ReasLib/Analysis/InnerProductSpace/QuadraticUpperModel.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Basic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "73e452b3264a85c2abc410d2434081757947049da535a5320fa9d93c7d810742"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Desingularizer.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6faa332e95f7817fcf79a6d1733022a925b9cd4b414062a9c5b85ffd88ddf7b7"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "00da885523cd76da5e21c9609b599c817796ee5a02f432b5d62245faf489da9c"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "0cd4f1968b3b1ccc8d6e0bb2f1091caefbdb8151b577b63a2fbd29d867f19630"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "7e0a20814068306f8918db3f369f5784d198929c4d15e5d5c5002d8968816b68"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Fan.lean",
+      "operation": "edit",
+      "before_sha256": "71a713efde4399974052f96f6c8ce8fc105f15711bd645ce1e17d5fed12e444b",
+      "candidate_sha256": "6064717a38275b5e7c73cb35764d0d3f09655f4097778b2e4bf860d7a967c3b0"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Frobenius.lean",
+      "operation": "edit",
+      "before_sha256": "964c5014471eb52325635db4660846de718dbc736619aec537bd30091abb5560",
+      "candidate_sha256": "962656a90b4bb92f5ed6a33baa72db994dec371a0e63d5470a9e2e694102d5c3"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/PosDef.lean",
+      "operation": "edit",
+      "before_sha256": "ced3bc0eab48ab235d11ac97864facfac03b36ef4595e2b0b179cd693dd6cd3b",
+      "candidate_sha256": "2f75272278f6d113ab938b83f12331de27baff111050e21c858697fc7efd9ee3"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/QuadraticAffine.lean",
+      "operation": "edit",
+      "before_sha256": "74be6d75c8d2820153fb02d98a79f0bf905ee0665f98e70e3211c061fbe23419",
+      "candidate_sha256": "fc53dc69fd81da268cb120bec26c1a7f3af2e7ce0ff5abf0d800e3b731e55ec1"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Spectrum.lean",
+      "operation": "edit",
+      "before_sha256": "98f0b0cc1675b7eee34262c972a19eedbf2ab0eba62c219e373e4910f43a8961",
+      "candidate_sha256": "0952ee4d7caa8fef8357b1486497eb5af9e393dcb13ef209ae453132edfae205"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Symmetric.lean",
+      "operation": "edit",
+      "before_sha256": "20f78d0573a899ea4d76f229d86942b3904151ad7444d7dc8290d293c0632be2",
+      "candidate_sha256": "f4e3a59ae4f3d49884ce73df443d72e755d3a1505b187989631112fd9850da02"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/TraceRepresentation.lean",
+      "operation": "edit",
+      "before_sha256": "719ee9e01dc872f4df63b18113a2798d6d3111fbc8dfbb3bf70df93d0b6cc903",
+      "candidate_sha256": "252e3428c32bc4f21330aba601cf2c8a0e2cf87f6f7232e093a899cece203bc2"
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/Coercive.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "f105ad56b315069e49c580ea98a42e75c18db0f613e02113842a3b386943c171"
+    },
+    {
+      "path": "ReasLib/Analysis/SpecialFunctions/Huber.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "c84628f2fc10cc9c29d45340f85bc57e6f48ec58b1c540f70861e9dd507350a1"
+    },
+    {
+      "path": "ReasLib/Analysis/SpecificLimits/QuadraticRecurrence.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "93eb20ee2532f5dcc100db32d2b90b9aa31f3bf341786c4678b82e7272b3a8cf"
+    },
+    {
+      "path": "ReasLib/Geometry/Convex/Matrix.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "2d5084d1e8cc52603390674e3da648eaeee64b098f6dbdd7e1c2db2e5a6d1091"
+    },
+    {
+      "path": "ReasLib/Geometry/Convex/Matrix/DoublyStochastic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "54e74e1439daf55669e564ada7932f61b63df005e72f8f008d9c88a2086b7798"
+    },
+    {
+      "path": "ReasLib/Geometry/Convex/Matrix/Spectahedron.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "c1facdea4b2115e869ba17e530d4230f2f7ea86b2d743a44541b084995b65c77"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "58d1f13eabed7f83db8bfe502f7605fcc80146b7afbc6473fff7b318192e6dba"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Diag.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "68bf13d342018716c00f7f714e894a76513302af16a8f33c554109f6ea484e81"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+      "operation": "edit",
+      "before_sha256": "71c148a4e1f7d525e430f9c60ad467e7df19f52cef93d26fffc95e9c13596045",
+      "candidate_sha256": "9fffc9129a480656007432dfc766cc134540bf717b7753c6a50cdb18f82409fa"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Permutation.lean",
+      "operation": "edit",
+      "before_sha256": "eb89ecfef5d8f466df0fdcee1e3faeab70d900d8a92a864ff44ae122dcfa7ff2",
+      "candidate_sha256": "59c7920f75895e4302faa28f3cf7dac083b59d24b086f59e38c0e153d70b387a"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "c0f2a739ff300062f12a0b22be5ce82f1cd1c1c57d921c24f883e511e081fc8c"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "1f8f53c89c88d091b73ce63b666be2850fa16f56c3a791503df0bcc6441a37da"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "9980faa02f0d500ea2e0c80a0d9c8c52bc9ad6222ad0a4ec4d88c87ceced3951"
+    },
+    {
+      "path": "ReasLib/LinearAlgebra/Matrix/Trace.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "4d93148af084d46229880a8beadbb7120d9c2fd4f6c1760d61b93aa02d2c8aec"
+    },
+    {
+      "path": "ReasLib/Optimization.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "40cc55acf9c0b1b7485b6c85d50ab7bcb5a39de7ba16de5e2fc39bbd2fde501f"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Feasibility/DualProjectedSubgradientLP.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "4d51c2eea7dcd49a5c928b7c063bffaa0ed149b647c095e9905fd9c344055df0"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Feasibility/GreedyLinearFeasibility.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "b6425f317a5615dca4206acefc4b6a4d6f0429596c7556bed90ffbab151b744c"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Feasibility/GreedyProjection.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e8c91e418338d2a57ce3f16e39abe110af829d4736482f66ad1a229cc31ab0a9"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Feasibility/NonnegativeAffineFeasibility.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "cb12902b8a4a8002d581f0ff27617c47505f16c9163f735a22a805cdf044818d"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Feasibility/PartialAveraging.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e16d53f6579ab3cd1b07dc5a5c98bc3ef15c0f434d9385ae2866d61ca35addeb"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescent.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6445f969467bb95d07535c93ee2d44998020a33fb8a779b41930396ae3a7f90c"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescentStrongConvex.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "b8a33edee72ea07048f67d558ff09568e76efbb0a817cb2154355f67cde39d0c"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/GradientDescent/GradientMethod.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "80622d097a1a802d322325643e8d630cde53c713dcbe3eccc8558f50a998c2d8"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescent.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "5aa770058615bd83cbf03e48615e6b43bb53ccb17b49da29e32cb176d9aa740d"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescentStepsize.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "33e1fec4ab802db38328cb6625c3c764e9c39f9dcb583722218f4905a07329c1"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/MirrorDescent/NonEuclideanGradientMethod.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "698e0819f1ab1eab43d565f3afbab042aa4ddbfd566721ee56a46973cf9706bf"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/AcceleratedProximalGradient.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "912de83199e7a3d845e81e0c1f4c6dd9c31d8c6d1ee14d99a9549b9fe5a04341"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/AveragedProximalGradient.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "92fb7e2eaa748141b587085121103ab647b576604ce756cc16531d4044d1d2a9"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/NesterovSmooth.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "a88585aee8abded0e74a7b615010651553a860ee0917aeeaec2f20e072443afe"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "4ba88899de51d02147408005087b3b4dd43c43dc7bd3922b8348d2c275caf078"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Stepsize/FixedIteration.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "070c50aa7c2496842d48ea9c9435fa7e03d4e9e7bff16ecd7961184bd3b25a90"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Stepsize/LineSearch.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "bcc4c479248a82be056b9651decff0aeecdfd688787ebdb1cbcdca88aa198f50"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "ef43dc17585c68d77573634c8fe504812a3b2044dbcc3f0acf1a9835376ad9ab"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e84a91fddf99d21980d95ff5ac3d67b6fe75e444b7020c8840b798e0e5abe6f9"
+    },
+    {
+      "path": "ReasLib/Optimization/Applications/FermatWeber.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "26b6649a2836aeb2cf012b49cdb7fbc9a64cdfb92f80e041d96233f05d4d3c82"
+    },
+    {
+      "path": "ReasLib/Optimization/Applications/NetworkUtility.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "23a8c717b5b5e8134f60849655bb21877e34dded27e985409e63b57b1ffed189"
+    },
+    {
+      "path": "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6a25d666ccf0f55bbda7ff9e4ebe88d3620584071e7084b745f21b6521e488cd"
+    },
+    {
+      "path": "ReasLib/Optimization/Constraints/StrictFeasibilityMargin.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "16f1cab94f6c5279c4810103fb43ac9ef35ec56bb64acf0ce05c2a794c437630"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/AugmentedLagrangian.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "c7b32b60d54aeb2318e4fcaf2a60c46e3666731a74faff386787913b46670103"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/DualSuperlevelSet.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "dc89755aa99e712239b0eac84a619bfb706767121857a439c2af2819bf2f17af"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/Lagrangian.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "fb5387f192a4b383732287be31fb6dd8d55c2b7b0dc095ef828db74826792a35"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/ValueFunction.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "f2c518da525d4510d2eec6158cc1afd803e41f58192b87cf74dcdcf4cc619c86"
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/ConstraintBoundary.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e02a2a3baffc0d6c0b678f6075159a1c2722291d563f048e79a9359362265fe1"
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/DescentDirection.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6b306d87df280a038604faa98c063a5ebf709f9b3feffe6d519675fec83186f0"
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/StationaryPoint.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e54ccc3a1b697f8af4d0967fca0a44d487eb18504a9b96f4bfb5e4e2e4b21f9f"
+    },
+    {
+      "path": "ReasLib/Optimization/Problems/CompositeProblem.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "1c5cbd709dee5d97cc24adf44c52f51330c41c316d44a383af3e7b520907473f"
+    },
+    {
+      "path": "ReasLib/Optimization/Problems/ConvexProgram.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "d680ec302adf4b3c45adc010994a3d92e26ca557705b49c6c7d0ed0bd2794728"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Affine.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "9ba3349da1be4a4be72be5b03a1d2c92cd3b02f91d55f21516a1e8f02ba94a12"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Basic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "fd76a657dbfdbb21605a6f58e631511dca626696dc19bc594de6c1ebf1e8c11e"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Nonconvex.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "b59bea6087124c9ba7414099f4b5378a6470c23d792a3a380c9fa9dc6016a103"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Operators/HardThresholding.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "a68233c81f573bd78295908029ffaafbaa40cd9a3dce483b93d993ad0b547546"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "51bc9ae3a2146d872ef53f8f286bd84380d06835fb986694edc8431926abe216"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Quadratic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6dfae7b91488df1d8f6484e3a31c8fd4fa9442922f416c3b9a0d41c35e6869f3"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Radial.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "71fe6353fd0ba31023e1a455a5777435f9e80989c5bbdcea8e47fba1bb7b9c1f"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Real/Basic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "1b7595fb6a240334e8bc6fa40d192b4008a42758b27d5118ecae3c815532dd78"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Real/Existence.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "99f21e49c7e5c5ba0b268ab3b62f5bdf479e60cc2650f1ac4a1c562e31233fdd"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Real/Optimality.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6166a8ea955a4c6137da63f8b6ebc0f37fa0f4099e110dd0ce93393390486da5"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "5420e3efb5f8587ba180658c9bcf0709bd9e6392150f842eca97feed378b90d9"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "7c4016588b0a51647d2e13ad6f6e665971d295821dec33d521c6775b52d45868"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Scalar/Interval.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "c76eb3c64ac581b1f67ddf6ff0419901d21458c06a113decc26996c961e75892"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "207c135ad1920692dd4e890fcdf5dcac5921d2b5bd5b3e423683559ddf41c5eb"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "e6c45cb087ebe3c7de19d4b1ed5b8f8f8ca47ca62a5783b44bcf66394194ca70"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/Separable.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "d6588dbd2255084bbe1965f20807c6defe3d28ca276ec52910965ab35bf78b4a"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMSchemeRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "03f7f1d8689f0094a1f3d9b01cd213fab88ce2f3018337fc75972266e0f5762a",
+      "candidate_sha256": "96ff3ed77f65d21643b76a2e0fde49b24d579ad0955f55b195ef393f6ae2fb5c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/CalculationAddSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "11be56fcceb85d0220910ade176032814fa2a50051aefdaeee1b26c7c2fc236a",
+      "candidate_sha256": "dce0f3778cd88554181b12a6b7ad490405e41ea794ebab68997ee9cae4bf873c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/CalculationCompletionSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "e551eda47184a3c3fc18e335ae3d1d7b91d35b8fed594abbf297e7b79aa5e020",
+      "candidate_sha256": "40f8ccafe611241c4c1eda7a1f8afbd94ab07a3d3b2ec412c3982a5852d8199c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/CalculationSMulSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "150bb2bddcc99a612495ff3fa66ae98cc561f028687b171ccc640f1f33e13333",
+      "candidate_sha256": "ec43d4febfd0c40c989a88058b56a7f2719f5a103d03c2ed497b587d77ab950e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/DesingularizerRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "9e4a97b9120784b6cda9a24e0cee21af8763caa0529bc917cedc8ef2e3670b33",
+      "candidate_sha256": "8c8d79969369d8b57bc382ac6b1197230288750cc216974e79b7b2ea05b06f80"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/GDLegacyOrbitRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "3a3293c60658a4aa3b6aa7a1057a4450ca50db9b92f4f0c3f8aeaa1457cf0481",
+      "candidate_sha256": "93fe434bbd247dd681a801a6c6a58c117476323b1a4f7c19b71602b2ac461acd"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/GDRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "84fc91da723f8fad345b33abc693cd8b3a4db8ab29434e2a8e66eadd8d14ef55",
+      "candidate_sha256": "177f13c53cd4ebac9c62a4597d5960163f2a3f932ddbd3cf828df17453dcedc2"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/GDSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "d22bf1dc123c03016be18389aa35042ead5df0496e4ce532e90710400f034c0e",
+      "candidate_sha256": "0ee67e2601bf4720b338f261b1695034b1b605cfb2c47bc599f70f5fb75140c4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/GDStrongRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "637ada86aefb478850137f04f06014e117aa03c9f0d3f5bc293dc5ba51da67d7",
+      "candidate_sha256": "205b337b467ad45345943d4bf540fdfffbb451e5bae96de2b6249ec2bb85de03"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/GDStrongSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "ca52cf63817bed979a5ecffcc77ce682dd1a5d868cec7ab85373874bf9b642ae",
+      "candidate_sha256": "519dd54c743a7740b562143f1fc30011a4a13484538243a1d29a82e1b4a64f9d"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "fbf4154591829104b0f66801155527d9fea49fbf7ed19adf575dbff8608a4efb",
+      "candidate_sha256": "0f3af1b5cf9f0192ba64c7883e290ed3414013f2f8d553dc491164f3f86bf5da"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLFoundationSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "54d30dd9e61ce6d972ef4d442904112e6f5fd08ab0da6a6d713ababba6a5cc14",
+      "candidate_sha256": "07cb1e87dac3e832d45a3844a6d9f8c678ae65e1cedbddb4a6dc39fe4408553c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLNoncriticalRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "505ff641f9988d2133e38573999ec21ecd5553d68af4253f1ebb0212b74cb25d",
+      "candidate_sha256": "da14d3a9de802a353884d15b0cbd1103d39bb7a0e56df8c6c95457ceec12139f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLUniformRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "50a321fff44f94507e233abf51a6a83c94306bc41cedecd8b421098b314a7f8b",
+      "candidate_sha256": "8e748c89f86b9c241eb1776a411e116a9463e16facd993d77521f853d217d575"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LassoProxRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "0ac6679bedda850c498afd4c2b1a45c75edd70e15f698f2f2ecff8adab2f9c72",
+      "candidate_sha256": "732825cc4d823754fed280ed8890751f378243403d4c624dc0466760fa3b0a74"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovFirstDataRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "1ebaf39ac6a8979d9096a297453af6c048a0779d178db2dd43bdd853d9ea0615",
+      "candidate_sha256": "188e173fd028cc8984b2ac133e96be9daa793ee3c97ca1e21394e8e8a0c13d99"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovSecondDataRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "1150aa6ca09700698983380122f383b927fb3ced87264b00aae43970494ed20a",
+      "candidate_sha256": "84f14d772ca7981fb05cfca03e3dfa5179aa6aa26881a06e98bb5f505a1756c2"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NesterovSmoothDataRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "832f1643ab585d0f3b10da3f92ee3e01cc747e22fe356d2f512549328209d94b",
+      "candidate_sha256": "99a421be2883c2ad462e2a0a5155862623f88b03f03289cba38d86c3db7f6af1"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "5dca41eeb1d711f11e368957aa6b23e54dd026e9a5c1c3a772f91990529b0f2b",
+      "candidate_sha256": "2d42dd301c04ddf54e3805e51f26ebd15bc212c97b2e68a06158823077341952"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGDataRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "7a751ae5a5fb191b276f7d8455c1d5ef27fcfaa5c638e23c9ce5633fe3ed3c90",
+      "candidate_sha256": "a136454a1c6076454961b6767b66eb20bb7af75b39621727ad55b157f63de3c9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxExistenceRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "e78090808ca3b1b3304dbdf5bd1d67cbb0a5b5e2c009ce9e6e46e08fb91ea339",
+      "candidate_sha256": "193d150bf13b739a130b67e047545b094c7d5209ab2041b2e9876fc879a81e78"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxFinalRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "87f15f5da22cc388e2c60ba12d0646258e63affb50986da6e69dd0bb35350c2c",
+      "candidate_sha256": "802bd0a886a24fd68d38edb74978197ff673fc864a9ff8754d11bc3214bccda0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxViewsDataRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "a5f894fe4e314bc852ae2b9d35c08293ceb1714f371e3b761aa58a5357bd4f78",
+      "candidate_sha256": "fde5626dc4f815de127e81898b884c7f80f4ebefc566e63724061f4c7bca8fe5"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ProxViewsRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "c1cb768716f1e0dc69e7d5c7c72d88281236e4e265a48286bf238a27e67938f7",
+      "candidate_sha256": "b39cabc549b7798d3a74d28f559d53d2d1cb4b3a01c8d8dff1b0ac205385e2e7"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMConvergenceRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "98a8242b3fc34ae2ea62fe50cda054fb2d75e13a0f4145e3ce54796836f5eef6",
+      "candidate_sha256": "e4d4156c91f2739f1dae7586ae9494798a3dc69b94b62b155de4d933d33aa065"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMConvergenceSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "759d92a522856c343fb1874918d5228555afd709a388704f8cc0b0a3d1dea516",
+      "candidate_sha256": "56aea74c72904892e1d10326c1837abc0b79319637f587db8e5226f371ebde86"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMFiniteRecovery.lean",
+      "operation": "edit",
+      "before_sha256": "a3aad2f6f7e9b1380949bbe50c2436d21893baf122af84011c2095a27cb83e93",
+      "candidate_sha256": "dcc07735e13a98e98f45df7f621587541057a2b29a539542c5d3e3a109582637"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SGMFiniteSmoke.lean",
+      "operation": "edit",
+      "before_sha256": "94e97fd2bb62ce2f7eeb566f640ada59bb69f8f00fbbc5f666ca7c3e5fd8a16d",
+      "candidate_sha256": "c23137a5ff622d49cb59a6e6b7745b236e0450f7e488c564fdfe16ee043d936f"
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Diag.lean",
+      "operation": "delete",
+      "before_sha256": "68bf13d342018716c00f7f714e894a76513302af16a8f33c554109f6ea484e81",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/DoublyStochastic.lean",
+      "operation": "delete",
+      "before_sha256": "d63aecfecd5bb172f4449753bb1eea16f94289257d97f9620078651bf98a97e9",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Matrix/Spectahedron.lean",
+      "operation": "delete",
+      "before_sha256": "c1facdea4b2115e869ba17e530d4230f2f7ea86b2d743a44541b084995b65c77",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AbsoluteSymmetry.lean",
+      "operation": "delete",
+      "before_sha256": "8618bf92221de6959bfcc98fa4f487ae50a1b9966096a7b714354e8bd83286aa",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AcceleratedProximalGradient.lean",
+      "operation": "delete",
+      "before_sha256": "e995dfa7c7caa3042b3ef14446aae459f59763d5713ea33660a864a9c6f17742",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AffineProximal.lean",
+      "operation": "delete",
+      "before_sha256": "bb11ef9ea5d55b6a713c06bcce3f141a96270233a6c969c98479c39c74d3b97a",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AugmentedLagrangian.lean",
+      "operation": "delete",
+      "before_sha256": "c7b32b60d54aeb2318e4fcaf2a60c46e3666731a74faff386787913b46670103",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/AveragedProximalGradient.lean",
+      "operation": "delete",
+      "before_sha256": "7991e7a7cb2d414b283abf32a6266342cc644f93c4eeee090ef19fe20627c3c8",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Coercive.lean",
+      "operation": "delete",
+      "before_sha256": "f105ad56b315069e49c580ea98a42e75c18db0f613e02113842a3b386943c171",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/CompositeProblem.lean",
+      "operation": "delete",
+      "before_sha256": "1c5cbd709dee5d97cc24adf44c52f51330c41c316d44a383af3e7b520907473f",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ConstraintBoundary.lean",
+      "operation": "delete",
+      "before_sha256": "e02a2a3baffc0d6c0b678f6075159a1c2722291d563f048e79a9359362265fe1",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ConvexProgram.lean",
+      "operation": "delete",
+      "before_sha256": "abb3e5e6353085a705f2c24ca8a2cd9f6b781197ab11d322554b4f19b7983281",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DescentDirection.lean",
+      "operation": "delete",
+      "before_sha256": "6b306d87df280a038604faa98c063a5ebf709f9b3feffe6d519675fec83186f0",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DualProjectedSubgradientLP.lean",
+      "operation": "delete",
+      "before_sha256": "4d51c2eea7dcd49a5c928b7c063bffaa0ed149b647c095e9905fd9c344055df0",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/DualSuperlevelSet.lean",
+      "operation": "delete",
+      "before_sha256": "635db12af505db151e80f8dd9b57a9814ceaa4b29f23895a7295c4a0287de1e0",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FeasibleSet.lean",
+      "operation": "delete",
+      "before_sha256": "6a25d666ccf0f55bbda7ff9e4ebe88d3620584071e7084b745f21b6521e488cd",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FermatWeber.lean",
+      "operation": "delete",
+      "before_sha256": "26b6649a2836aeb2cf012b49cdb7fbc9a64cdfb92f80e041d96233f05d4d3c82",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/FixedIteration.lean",
+      "operation": "delete",
+      "before_sha256": "070c50aa7c2496842d48ea9c9435fa7e03d4e9e7bff16ecd7961184bd3b25a90",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientDescent.lean",
+      "operation": "delete",
+      "before_sha256": "6445f969467bb95d07535c93ee2d44998020a33fb8a779b41930396ae3a7f90c",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean",
+      "operation": "delete",
+      "before_sha256": "bc4b662997cb929c079259c1d71826b7e81fa1ac35b88f20cb0726d19b4265e4",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GradientMethod.lean",
+      "operation": "delete",
+      "before_sha256": "80622d097a1a802d322325643e8d630cde53c713dcbe3eccc8558f50a998c2d8",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GreedyLinearFeasibility.lean",
+      "operation": "delete",
+      "before_sha256": "b6425f317a5615dca4206acefc4b6a4d6f0429596c7556bed90ffbab151b744c",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/GreedyProjection.lean",
+      "operation": "delete",
+      "before_sha256": "e8c91e418338d2a57ce3f16e39abe110af829d4736482f66ad1a229cc31ab0a9",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/HardThresholding.lean",
+      "operation": "delete",
+      "before_sha256": "a68233c81f573bd78295908029ffaafbaa40cd9a3dce483b93d993ad0b547546",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Huber.lean",
+      "operation": "delete",
+      "before_sha256": "c84628f2fc10cc9c29d45340f85bc57e6f48ec58b1c540f70861e9dd507350a1",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Basic.lean",
+      "operation": "delete",
+      "before_sha256": "eff9fd9007f02947c606c2627568c303ee545accb64ece0691e69be7f5bb8649",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Desingularizer.lean",
+      "operation": "delete",
+      "before_sha256": "6faa332e95f7817fcf79a6d1733022a925b9cd4b414062a9c5b85ffd88ddf7b7",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Noncritical.lean",
+      "operation": "delete",
+      "before_sha256": "797efe3318078268fc276528a37aaebe8d913b7a2af7169b9feef6308d01dca2",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Uniform.lean",
+      "operation": "delete",
+      "before_sha256": "c5b45f0cdd60eb312a6dde0a5aa1928f7a460b48c0afadc04787546da7a1ba25",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Lagrangian.lean",
+      "operation": "delete",
+      "before_sha256": "b7f38473472fecd500009c5983808170e67717f94c56ea6190516d7b77fae411",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/LineSearch.lean",
+      "operation": "delete",
+      "before_sha256": "bcc4c479248a82be056b9651decff0aeecdfd688787ebdb1cbcdca88aa198f50",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/MirrorDescent.lean",
+      "operation": "delete",
+      "before_sha256": "5aa770058615bd83cbf03e48615e6b43bb53ccb17b49da29e32cb176d9aa740d",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/MirrorDescentStepsize.lean",
+      "operation": "delete",
+      "before_sha256": "33e1fec4ab802db38328cb6625c3c764e9c39f9dcb583722218f4905a07329c1",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NesterovSmooth.lean",
+      "operation": "delete",
+      "before_sha256": "97329ade177129929fdc5dba3caf2432f236736c07643c112426fcd07397fb00",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NetworkUtility.lean",
+      "operation": "delete",
+      "before_sha256": "23a8c717b5b5e8134f60849655bb21877e34dded27e985409e63b57b1ffed189",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonEuclideanGradientMethod.lean",
+      "operation": "delete",
+      "before_sha256": "698e0819f1ab1eab43d565f3afbab042aa4ddbfd566721ee56a46973cf9706bf",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+      "operation": "delete",
+      "before_sha256": "218bc69d1bcfe35ff1336d08cbc471a802cbb73995dfefe00c02f594b0c8c1b5",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NonnegativeAffineFeasibility.lean",
+      "operation": "delete",
+      "before_sha256": "cb12902b8a4a8002d581f0ff27617c47505f16c9163f735a22a805cdf044818d",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/NormDependent.lean",
+      "operation": "delete",
+      "before_sha256": "d460c369ab91bc70d676c66681b01070d343d1d30edd2119c6ffc95f8fd16dd8",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/PartialAveraging.lean",
+      "operation": "delete",
+      "before_sha256": "d982ec78aee09f1414e3739e2063d242c872082408a3a28fbea038d7dc501f70",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/PermutationSymmetry.lean",
+      "operation": "delete",
+      "before_sha256": "dd717db658f0dabeb164f968745bf6c27f8f24bde34e0fee89cf135b1c08f4fb",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/Proximal.lean",
+      "operation": "delete",
+      "before_sha256": "bd413fcb278639352dc14c3aa7ea192c2687197a13a903c5552425069a1c1c8b",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ProximalGradient.lean",
+      "operation": "delete",
+      "before_sha256": "d62b679ab533f7b3894a598dd28b8ff997ba2c4258fb02c60b8ec43ef6c24134",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticProximal.lean",
+      "operation": "delete",
+      "before_sha256": "612d667c7522a21395e53c575b1b896546489d87bac557a9f1e39783e15a7d78",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticStepRecurrence.lean",
+      "operation": "delete",
+      "before_sha256": "93eb20ee2532f5dcc100db32d2b90b9aa31f3bf341786c4678b82e7272b3a8cf",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/QuadraticUpperModel.lean",
+      "operation": "delete",
+      "before_sha256": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RadialProximal.lean",
+      "operation": "delete",
+      "before_sha256": "b962515d3b5f266959f9eb19c79321a04217528855ee184e64259a74e1a6b4ba",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximal.lean",
+      "operation": "delete",
+      "before_sha256": "e1c37b9e4834de2dcea20496449e45c244f11edf194192e63f88737c1f04f2a8",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalExistence.lean",
+      "operation": "delete",
+      "before_sha256": "907a6ec05da20e15cacbb9847fe2e3be85e0b2b0dca6c58af1cd7cc5229bd0c1",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/RealProximalOptimality.lean",
+      "operation": "delete",
+      "before_sha256": "008a10943ccd464780daeb0d279dd1d9a4c6100029d06f441db09553d0b2d63f",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ScalarProximal.lean",
+      "operation": "delete",
+      "before_sha256": "3c597e762028936ad55c0188e9f1dd4a8999aee99f925dbadb695edf5975ad9b",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SeparableProximal.lean",
+      "operation": "delete",
+      "before_sha256": "99313f4cbf99a152e81cff4148714f60ba2903cf1a9c76cacccbf2e0d25bfd8a",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SoftThresholding.lean",
+      "operation": "delete",
+      "before_sha256": "51bc9ae3a2146d872ef53f8f286bd84380d06835fb986694edc8431926abe216",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/StationaryPoint.lean",
+      "operation": "delete",
+      "before_sha256": "e54ccc3a1b697f8af4d0967fca0a44d487eb18504a9b96f4bfb5e4e2e4b21f9f",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/StrictFeasibilityMargin.lean",
+      "operation": "delete",
+      "before_sha256": "16f1cab94f6c5279c4810103fb43ac9ef35ec56bb64acf0ce05c2a794c437630",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SubgradientMethod.lean",
+      "operation": "delete",
+      "before_sha256": "ef43dc17585c68d77573634c8fe504812a3b2044dbcc3f0acf1a9835376ad9ab",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SubgradientMethodConvergence.lean",
+      "operation": "delete",
+      "before_sha256": "03f1d3bb284c0063def995fdf425d1bd4917ced503a9963c96d8808dd1245b18",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/SymmetricFunction.lean",
+      "operation": "delete",
+      "before_sha256": "199b70b4a9acff269eb1d68428171346d136a81af9c4a08770d785d2dfa650a4",
+      "candidate_sha256": null
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/ValueFunction.lean",
+      "operation": "delete",
+      "before_sha256": "f2c518da525d4510d2eec6158cc1afd803e41f58192b87cf74dcdcf4cc619c86",
+      "candidate_sha256": null
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ArchitectureAlgebraSmoke.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "7d8468e424a121a4d3b7a7ee75e520a83ad94858a258433c1092670615081a7b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ArchitecturePublicSmoke.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "6862a619706415441a8244ae67b42915f1e28036e62f8b17eeaf040c08a041a0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ArchitectureRootSmoke.lean",
+      "operation": "create",
+      "before_sha256": null,
+      "candidate_sha256": "0bf06ab36eff9442e49988a9e5a364a2600304bdafa33c0bffe9b59823e9f79c"
+    }
+  ],
+  "topological_core_order": [
+    "ReasLib/Order/OrderedSet.lean",
+    "ReasLib/Order/Minimizer.lean",
+    "ReasLib/Order/Rearrangement.lean",
+    "ReasLib/Order/Median.lean",
+    "ReasLib/Order/OrdConnected.lean",
+    "ReasLib/Topology/BoundedFunction.lean",
+    "ReasLib/Topology/Neighborhood.lean",
+    "ReasLib/Topology/Hamming.lean",
+    "ReasLib/Topology/CoordinateBox.lean",
+    "ReasLib/Topology/SeparateContinuity.lean",
+    "ReasLib/Topology/Periodic.lean",
+    "ReasLib/Topology/Connected.lean",
+    "ReasLib/Topology/Polynomial.lean",
+    "ReasLib/Topology/Cocountable.lean",
+    "ReasLib/Topology/Order/Interval.lean",
+    "ReasLib/Topology/Order/Epigraph.lean",
+    "ReasLib/Topology/Compact/RealValued.lean",
+    "ReasLib/Topology/Compact/Basic.lean",
+    "ReasLib/Topology/Connected/Order.lean",
+    "ReasLib/Topology/MetricSpace/Continuity.lean",
+    "ReasLib/Topology/Semicontinuity/CompactMinimizers.lean",
+    "ReasLib/Analysis/Convex/EffectiveDomain.lean",
+    "ReasLib/Data/EReal/Function.lean",
+    "ReasLib/Analysis/Convex/ProperFunction.lean",
+    "ReasLib/Topology/Semicontinuity/EReal.lean",
+    "ReasLib/Topology/UniformSpace/HeineCantor.lean",
+    "ReasLib/Topology/Instances/EReal/Function.lean",
+    "ReasLib/Analysis/Real/Support.lean",
+    "ReasLib/Analysis/Convolution.lean",
+    "ReasLib/Analysis/SpecialFunctions/Trigonometric.lean",
+    "ReasLib/Analysis/Weierstrass.lean",
+    "ReasLib/Analysis/SumIntegralComparisons.lean",
+    "ReasLib/Algebra/BigOperators/SummationByParts.lean",
+    "ReasLib/Analysis/Series/SummationByParts.lean",
+    "ReasLib/Analysis/Series/ConditionalConvergence.lean",
+    "ReasLib/Analysis/InnerProductSpace/Orthonormal.lean",
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean",
+    "ReasLib/Analysis/Normed/Projection.lean",
+    "ReasLib/Analysis/InnerProductSpace/MetricProjection.lean",
+    "ReasLib/Analysis/InnerProductSpace/SquaredDistance.lean",
+    "ReasLib/Analysis/InnerProductSpace/AffineAdjoint.lean",
+    "ReasLib/Analysis/InnerProductSpace/EuclideanPlane.lean",
+    "ReasLib/Analysis/InnerProductSpace/EuclideanSpace.lean",
+    "ReasLib/Analysis/InnerProductSpace/Halfspace.lean",
+    "ReasLib/Analysis/InnerProductSpace/Positive.lean",
+    "ReasLib/Analysis/InnerProductSpace/SingularValues.lean",
+    "ReasLib/Analysis/InnerProductSpace/OrthogonalGroup.lean",
+    "ReasLib/Analysis/InnerProductSpace/UnitBall.lean",
+    "ReasLib/Analysis/InnerProductSpace/Symmetric.lean",
+    "ReasLib/Analysis/InnerProductSpace/Hyperplane.lean",
+    "ReasLib/Analysis/Order/NonnegativeOrthant.lean",
+    "ReasLib/Analysis/Order/LiminfLimsup.lean",
+    "ReasLib/Analysis/Order/SignVector.lean",
+    "ReasLib/Analysis/Order/CoordinateBox.lean",
+    "ReasLib/Analysis/Order/PositiveOrthant.lean",
+    "ReasLib/Analysis/Complex/Triangle.lean",
+    "ReasLib/Analysis/Complex/Polar.lean",
+    "ReasLib/Analysis/Complex/Partial.lean",
+    "ReasLib/Analysis/Complex/Trigonometric.lean",
+    "ReasLib/MeasureTheory/Function/L2.lean",
+    "ReasLib/Analysis/Fourier/AddCircle.lean",
+    "ReasLib/Analysis/Fourier/PeriodicL2.lean",
+    "ReasLib/Analysis/Real/UnitInterval.lean",
+    "ReasLib/Analysis/Real/Sqrt.lean",
+    "ReasLib/Analysis/Real/Interval.lean",
+    "ReasLib/Analysis/Real/FiniteSum.lean",
+    "ReasLib/Analysis/Real/ExtendedSupInf.lean",
+    "ReasLib/Analysis/Real/SqrtTwo.lean",
+    "ReasLib/Analysis/Real/Pi/Leibniz.lean",
+    "ReasLib/Analysis/OneVariable/Darboux.lean",
+    "ReasLib/Analysis/Convex/Function.lean",
+    "ReasLib/Analysis/Convex/Subgradient.lean",
+    "ReasLib/Analysis/Convex/ExtendedIndicator.lean",
+    "ReasLib/Analysis/Convex/NormalCone.lean",
+    "ReasLib/Analysis/Convex/Subdifferential.lean",
+    "ReasLib/Analysis/Convex/NegativeSqrt.lean",
+    "ReasLib/Analysis/Convex/QuadraticOverLinear.lean",
+    "ReasLib/Analysis/Convex/QuadraticOverLinearSimplex.lean",
+    "ReasLib/Analysis/Convex/FirstOrder.lean",
+    "ReasLib/Analysis/Convex/SignedCombination.lean",
+    "ReasLib/Analysis/Convex/Softmax.lean",
+    "ReasLib/Analysis/Normed/Subsequence.lean",
+    "ReasLib/Analysis/Convex/OrthantImage.lean",
+    "ReasLib/Data/EReal/Supremum.lean",
+    "ReasLib/Analysis/Convex/Conjugate.lean",
+    "ReasLib/Analysis/Normed/Convex.lean",
+    "ReasLib/Analysis/Convex/Separation.lean",
+    "ReasLib/Analysis/Convex/DistancePotential.lean",
+    "ReasLib/Analysis/Normed/StrongDual.lean",
+    "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+    "ReasLib/Analysis/Convex/PartialInfimum.lean",
+    "ReasLib/Analysis/Convex/InfimalConvolution.lean",
+    "ReasLib/Analysis/Convex/FiniteDomain.lean",
+    "ReasLib/Analysis/Calculus/DirectionalDerivative.lean",
+    "ReasLib/Analysis/Convex/DirectionalDerivative.lean",
+    "ReasLib/Analysis/Convex/IntrinsicInterior.lean",
+    "ReasLib/Analysis/Convex/EffectiveDomainInterior.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialExistence.lean",
+    "ReasLib/Analysis/Convex/SubgradientDirectionalDerivative.lean",
+    "ReasLib/Analysis/Convex/Sublinear.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialSum.lean",
+    "ReasLib/Analysis/Convex/WeightedL1Box.lean",
+    "ReasLib/Analysis/Convex/Segment.lean",
+    "ReasLib/Analysis/Normed/LinearMap.lean",
+    "ReasLib/Analysis/Normed/Dual.lean",
+    "ReasLib/Analysis/Convex/UnitBallBarrier.lean",
+    "ReasLib/Analysis/Convex/ConstrainedFunction.lean",
+    "ReasLib/Analysis/Calculus/ERealDifferentiability.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialGradient.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferential.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialAffine.lean",
+    "ReasLib/Analysis/Convex/Optimality.lean",
+    "ReasLib/Data/EReal/FiniteSum.lean",
+    "ReasLib/Analysis/Convex/SeparableSum.lean",
+    "ReasLib/Analysis/Convex/Cone.lean",
+    "ReasLib/Analysis/Convex/NegativeRpow.lean",
+    "ReasLib/Analysis/Convex/StdSimplexL1.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Basic.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean",
+    "ReasLib/Analysis/Convex/Set.lean",
+    "ReasLib/Analysis/Convex/Farkas.lean",
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean",
+    "ReasLib/Analysis/Convex/Lipschitz.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialBounded.lean",
+    "ReasLib/Geometry/Convex/Cone/Caratheodory.lean",
+    "ReasLib/Geometry/Convex/Cone/Closed.lean",
+    "ReasLib/Analysis/Convex/FarkasMixed.lean",
+    "ReasLib/Analysis/Convex/SupportContinuous.lean",
+    "ReasLib/LinearAlgebra/Matrix/Diag.lean",
+    "ReasLib/LinearAlgebra/Matrix/OrthogonalGroup.lean",
+    "ReasLib/LinearAlgebra/Matrix/Trace.lean",
+    "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+    "ReasLib/Analysis/Matrix/Frobenius.lean",
+    "ReasLib/Analysis/Matrix/Symmetric.lean",
+    "ReasLib/Analysis/Matrix/Spectrum.lean",
+    "ReasLib/Analysis/Convex/SpectralSubdifferential.lean",
+    "ReasLib/Analysis/Convex/NegativeLog.lean",
+    "ReasLib/Analysis/Convex/Continuous.lean",
+    "ReasLib/Analysis/Convex/StrongConvex.lean",
+    "ReasLib/Analysis/Convex/SubgradientNormBound.lean",
+    "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean",
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean",
+    "ReasLib/Analysis/Convex/StdSimplex.lean",
+    "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean",
+    "ReasLib/Analysis/Matrix/QuadraticAffine.lean",
+    "ReasLib/LinearAlgebra/Matrix/PosDef.lean",
+    "ReasLib/Analysis/Matrix/PosDef.lean",
+    "ReasLib/Analysis/Convex/QuadraticConjugate.lean",
+    "ReasLib/Algebra/Ring/Identities.lean",
+    "ReasLib/Analysis/Convex/MulLog.lean",
+    "ReasLib/Analysis/Convex/SupportFunction.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/ClosedGraph.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Existence.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean",
+    "ReasLib/Analysis/Convex/Conjugate/Exp.lean",
+    "ReasLib/Analysis/Convex/Conjugate/Indicator.lean",
+    "ReasLib/Analysis/Convex/Conjugate/Norm.lean",
+    "ReasLib/Analysis/Convex/Conjugate/StrongDual.lean",
+    "ReasLib/Analysis/Convex/Conjugate/Quadratic.lean",
+    "ReasLib/Analysis/Convex/Conjugate/Affine.lean",
+    "ReasLib/Analysis/Convex/Conjugate/NegativeEntropy.lean",
+    "ReasLib/Analysis/MetricSpace/Sequence.lean",
+    "ReasLib/Analysis/MetricSpace/Discrete.lean",
+    "ReasLib/Analysis/MetricSpace/Compact.lean",
+    "ReasLib/Analysis/MetricSpace/Completion.lean",
+    "ReasLib/Analysis/MetricSpace/Contraction.lean",
+    "ReasLib/Analysis/MetricSpace/Fejer.lean",
+    "ReasLib/Analysis/MetricSpace/DistanceToSets.lean",
+    "ReasLib/Set/Lattice.lean",
+    "ReasLib/Analysis/MetricSpace/MaxDistance.lean",
+    "ReasLib/Analysis/MetricSpace/Lipschitz.lean",
+    "ReasLib/Analysis/MetricSpace/ProdSum.lean",
+    "ReasLib/Analysis/MetricSpace/Axioms.lean",
+    "ReasLib/Analysis/MetricSpace/Bounded.lean",
+    "ReasLib/Analysis/MetricSpace/LimitAlongSet.lean",
+    "ReasLib/Analysis/SpecialFunctions/AlternatingHarmonic.lean",
+    "ReasLib/Analysis/SpecialFunctions/Pow.lean",
+    "ReasLib/Analysis/SpecialFunctions/PolynomialExp.lean",
+    "ReasLib/Analysis/SpecialFunctions/Exponential.lean",
+    "ReasLib/Analysis/SpecialFunctions/SquareWave.lean",
+    "ReasLib/Analysis/SpecialFunctions/SmoothTransition.lean",
+    "ReasLib/Analysis/SpecialFunctions/FactorialSeries.lean",
+    "ReasLib/Analysis/SpecialFunctions/LogSeries.lean",
+    "ReasLib/Analysis/SpecialFunctions/ExponentialEquation.lean",
+    "ReasLib/Analysis/SpecificLimits/FunctionSequences.lean",
+    "ReasLib/Analysis/Normed/BoundedFunction.lean",
+    "ReasLib/Analysis/Normed/FunctionSeries.lean",
+    "ReasLib/Analysis/SpecificLimits/GeometricSeries.lean",
+    "ReasLib/Analysis/Calculus/CriticalPoint.lean",
+    "ReasLib/Analysis/Calculus/Clairaut.lean",
+    "ReasLib/Analysis/Calculus/FDerivWithin.lean",
+    "ReasLib/Analysis/Calculus/IntervalExtension.lean",
+    "ReasLib/Analysis/Calculus/UniformLimitsDeriv.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+    "ReasLib/Analysis/Calculus/Gradient.lean",
+    "ReasLib/Analysis/Calculus/PartialDeriv.lean",
+    "ReasLib/Analysis/Normed/ScalarLinearMap.lean",
+    "ReasLib/Analysis/Calculus/Implicit.lean",
+    "ReasLib/Analysis/Calculus/LineMap.lean",
+    "ReasLib/Analysis/Calculus/Contraction.lean",
+    "ReasLib/Algebra/Factorial.lean",
+    "ReasLib/Analysis/Calculus/IteratedDeriv.lean",
+    "ReasLib/Analysis/Calculus/Taylor.lean",
+    "ReasLib/Analysis/Calculus/Curve.lean",
+    "ReasLib/Analysis/Calculus/SubtypeDerivative.lean",
+    "ReasLib/Analysis/Calculus/InverseFunction.lean",
+    "ReasLib/Analysis/Calculus/UniformLimitExamples.lean",
+    "ReasLib/Analysis/Calculus/LeastSquares.lean",
+    "ReasLib/Analysis/Calculus/ChainRule.lean",
+    "ReasLib/Analysis/Calculus/LSmooth.lean",
+    "ReasLib/Analysis/Calculus/IsolatedZeros.lean",
+    "ReasLib/Analysis/Calculus/Gradient/SMul.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+    "ReasLib/Analysis/Calculus/Gradient/ContDiff.lean",
+    "ReasLib/Analysis/Calculus/FDeriv/Estimates.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Estimates.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Quadratic.lean",
+    "ReasLib/Analysis/Calculus/Gradient/MeanValue.lean",
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean",
+    "ReasLib/Analysis/InnerProductSpace/QuadraticUpperModel.lean",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/ClosedGraph.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Convex.lean",
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Smooth.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential/Smooth.lean",
+    "ReasLib/Analysis/Normed/Average.lean",
+    "ReasLib/Analysis/Normed/KyFan.lean",
+    "ReasLib/Analysis/Normed/HalfSquaredDiameter.lean",
+    "ReasLib/Analysis/Normed/SupNormOn.lean",
+    "ReasLib/Analysis/Normed/Lp/PiLp.lean",
+    "ReasLib/Analysis/Normed/Lp/WeightedDual.lean",
+    "ReasLib/Analysis/Polynomial/Interval.lean",
+    "ReasLib/Analysis/Matrix/OperatorNorm.lean",
+    "ReasLib/Analysis/Matrix/SingularValues.lean",
+    "ReasLib/Analysis/Matrix/Schatten.lean",
+    "ReasLib/Analysis/Matrix/KyFan.lean",
+    "ReasLib/Analysis/Matrix/TraceRepresentation.lean",
+    "ReasLib/Geometry/Convex/Matrix/DoublyStochastic.lean",
+    "ReasLib/LinearAlgebra/Matrix/Permutation.lean",
+    "ReasLib/Analysis/Matrix/Fan.lean",
+    "ReasLib/Analysis/Analytic/RealPowerSeries.lean",
+    "ReasLib/Analysis/Analytic/AbelLimit.lean",
+    "ReasLib/NumberTheory/DiophantineApproximation.lean",
+    "ReasLib/NumberTheory/Rational/Denominator.lean",
+    "ReasLib/NumberTheory/Real/Exp.lean",
+    "ReasLib/MeasureTheory/BoxOuterMeasure.lean",
+    "ReasLib/MeasureTheory/NullMeasurable.lean",
+    "ReasLib/MeasureTheory/MeasurableFunction.lean",
+    "ReasLib/MeasureTheory/Lebesgue.lean",
+    "ReasLib/MeasureTheory/OuterMeasure/Caratheodory.lean",
+    "ReasLib/MeasureTheory/MeasurableSpace/Cardinality.lean",
+    "ReasLib/MeasureTheory/Lebesgue/Euclidean.lean",
+    "ReasLib/MeasureTheory/Integral/PointwiseConvergence.lean",
+    "ReasLib/MeasureTheory/Integral/Indicator.lean",
+    "ReasLib/MeasureTheory/Integral/SimpleMinorant.lean",
+    "ReasLib/MeasureTheory/Integral/Prod.lean",
+    "ReasLib/MeasureTheory/Integral/UniformConvergence.lean",
+    "ReasLib/MeasureTheory/Integral/UpperLower.lean",
+    "ReasLib/Data/EReal/Abs.lean",
+    "ReasLib/MeasureTheory/Integral/EReal.lean",
+    "ReasLib/LinearAlgebra/Inverse.lean",
+    "ReasLib/LinearAlgebra/LinearMap.lean",
+    "ReasLib/LinearAlgebra/LinearIndependent.lean",
+    "ReasLib/LinearAlgebra/Matrix/Representation.lean",
+    "ReasLib/LinearAlgebra/Matrix/Dual.lean",
+    "ReasLib/InformationTheory/Sparsity.lean",
+    "ReasLib/Set/Graph.lean",
+    "ReasLib/Data/Fin/Rearrangement.lean",
+    "ReasLib/Data/NNReal/FiniteSum.lean",
+    "ReasLib/Algebra/Binomial.lean",
+    "ReasLib/Algebra/Order/WeightedPotential.lean",
+    "ReasLib/Algebra/Order/OrderedField.lean",
+    "ReasLib/Algebra/Group/EvenFunction.lean",
+    "ReasLib/Algebra/Complex/Order.lean",
+    "ReasLib/Algebra/BigOperators/FiniteSum.lean",
+    "ReasLib/Algebra/Field/Axioms.lean",
+    "ReasLib/Optimization/Problems/CompositeProblem.lean",
+    "ReasLib/Optimization/Constraints/FeasibleSet.lean",
+    "ReasLib/Optimization/Duality/Lagrangian.lean",
+    "ReasLib/Optimization/Problems/ConvexProgram.lean",
+    "ReasLib/Optimization/Constraints/StrictFeasibilityMargin.lean",
+    "ReasLib/Optimization/Optimality/StationaryPoint.lean",
+    "ReasLib/Optimization/Optimality/DescentDirection.lean",
+    "ReasLib/Optimization/Optimality/ConstraintBoundary.lean",
+    "ReasLib/Optimization/Duality/AugmentedLagrangian.lean",
+    "ReasLib/Optimization/Duality/DualSuperlevelSet.lean",
+    "ReasLib/Optimization/Duality/ValueFunction.lean",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescent.lean",
+    "ReasLib/Analysis/Calculus/LSmooth/StrongConvex.lean",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientDescentStrongConvex.lean",
+    "ReasLib/Optimization/Algorithms/GradientDescent/GradientMethod.lean",
+    "ReasLib/Analysis/Normed/Coercive.lean",
+    "ReasLib/Optimization/Proximal/Basic.lean",
+    "ReasLib/Optimization/Proximal/Real/Basic.lean",
+    "ReasLib/Optimization/Proximal/Real/Optimality.lean",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/NesterovSmooth.lean",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/AcceleratedProximalGradient.lean",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/AveragedProximalGradient.lean",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethod.lean",
+    "ReasLib/Optimization/Algorithms/Subgradient/SubgradientMethodConvergence.lean",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescent.lean",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/MirrorDescentStepsize.lean",
+    "ReasLib/Optimization/Algorithms/MirrorDescent/NonEuclideanGradientMethod.lean",
+    "ReasLib/Optimization/Algorithms/Feasibility/GreedyLinearFeasibility.lean",
+    "ReasLib/Optimization/Algorithms/Feasibility/GreedyProjection.lean",
+    "ReasLib/Optimization/Algorithms/Feasibility/NonnegativeAffineFeasibility.lean",
+    "ReasLib/Optimization/Algorithms/Feasibility/DualProjectedSubgradientLP.lean",
+    "ReasLib/Optimization/Algorithms/Feasibility/PartialAveraging.lean",
+    "ReasLib/Optimization/Algorithms/Stepsize/FixedIteration.lean",
+    "ReasLib/Optimization/Algorithms/Stepsize/LineSearch.lean",
+    "ReasLib/Optimization/Applications/FermatWeber.lean",
+    "ReasLib/Optimization/Applications/NetworkUtility.lean",
+    "ReasLib/Optimization/Proximal/Affine.lean",
+    "ReasLib/Optimization/Proximal/Quadratic.lean",
+    "ReasLib/Optimization/Proximal/Radial.lean",
+    "ReasLib/Optimization/Proximal/Separable.lean",
+    "ReasLib/Optimization/Proximal/Nonconvex.lean",
+    "ReasLib/Optimization/Proximal/Real/Existence.lean",
+    "ReasLib/Optimization/Proximal/Operators/HardThresholding.lean",
+    "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Desingularizer.lean",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Basic.lean",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Noncritical.lean",
+    "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+    "ReasLib/Analysis/FunctionSymmetry/SymmetricFunction.lean",
+    "ReasLib/Analysis/FunctionSymmetry/AbsoluteSymmetry.lean",
+    "ReasLib/Analysis/FunctionSymmetry/PermutationSymmetry.lean",
+    "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean",
+    "ReasLib/Analysis/SpecialFunctions/Huber.lean",
+    "ReasLib/Analysis/SpecificLimits/QuadraticRecurrence.lean",
+    "ReasLib/Geometry/Convex/Matrix/Spectahedron.lean",
+    "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+    "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+    "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+    "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+    "ReasLib/Optimization/Proximal/Scalar/Interval.lean",
+    "ReasLib/Optimization.lean",
+    "ReasLib/Analysis/Matrix.lean",
+    "ReasLib/LinearAlgebra/Matrix.lean",
+    "ReasLib/Geometry/Convex/Matrix.lean",
+    "ReasLib.lean"
+  ],
+  "source_coverage_invariant": 447,
+  "total_source_ids": 815,
+  "no_new_source_acceptance": true,
+  "semantic_invariants": [
+    "All public declaration names, complete types, namespace and attributes retained.",
+    "Existing proof/data bodies transported verbatim except imports and module-private name relocation.",
+    "Frobenius inner product instance remains scoped.",
+    "TraceRepresentation and Euclidean rank-one/kernel-ray statements retain analysis owners.",
+    "Coercive remains Normed analysis: present types explicitly require normed groups; no new generalized statement introduced.",
+    "Historical batch artifacts and original source contracts unchanged."
+  ],
+  "verification_requirements": [
+    "Serial fixed-version Lean for affected transitive core/root closure and consumers.",
+    "Before/after exported types and names, data-body transport and allowed-axiom audit.",
+    "All current Recovery/Smoke certificates rechecked; current ledgers mapped via audited revision.",
+    "Affected Books and import closures rechecked; historical evidence immutable."
+  ],
+  "amendments": [
+    {
+      "version": 2,
+      "reason": "Lean module imports must precede module doc commands; repair new topic entry-point header order only.",
+      "paths": [
+        "ReasLib/Optimization.lean",
+        "ReasLib/Analysis/Matrix.lean",
+        "ReasLib/LinearAlgebra/Matrix.lean",
+        "ReasLib/Geometry/Convex/Matrix.lean"
+      ],
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 3,
+      "reason": "Make canonical real star/trivial-star instances explicit in the extracted algebra owners; no analysis import or type change.",
+      "paths": [
+        "ReasLib/LinearAlgebra/Matrix/Symmetric.lean",
+        "ReasLib/LinearAlgebra/Matrix/PosDef.lean"
+      ],
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 4,
+      "reason": "Explicit canonical real star import for Hermitian quadratic identities after removing PiL2 import.",
+      "paths": [
+        "ReasLib/LinearAlgebra/Matrix/QuadraticAffine.lean"
+      ],
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 5,
+      "reason": "Separate scalar calculation families with their required imports instead of copying every unrelated penalty dependency.",
+      "paths": [
+        "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+        "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+        "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+        "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+        "ReasLib/Optimization/Proximal/Scalar/Interval.lean"
+      ],
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 6,
+      "reason": "Add independent algebra/topic/root import and scoped-instance usage regressions; no public mathematical additions.",
+      "paths": [
+        "experiment/optlib-merge/tests/ArchitectureAlgebraSmoke.lean",
+        "experiment/optlib-merge/tests/ArchitecturePublicSmoke.lean",
+        "experiment/optlib-merge/tests/ArchitectureRootSmoke.lean"
+      ],
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 7,
+      "reason": "Bind complete before/after Expr exports,15 kernel Eq.refl transports and exact one compiler-extracted Prop proof relocation; prepare only pinned missing dependency artifacts for Book regression.",
+      "public_declaration_changes": 0,
+      "private_proof_relocations": [
+        {
+          "old": "_private.ReasLib.Analysis.Matrix.QuadraticAffine.0.quadratic_affine_function._proof_1",
+          "new": "_private.ReasLib.LinearAlgebra.Matrix.QuadraticAffine.0.quadratic_affine_function._proof_1",
+          "kind": "compiler_extracted_Prop_proof"
+        }
+      ]
+    },
+    {
+      "version": 8,
+      "reason": "v8: expand auxiliary brace patterns into explicit fnmatch-compatible paths; no mathematical or consumer scope change.",
+      "public_declaration_changes": 0
+    },
+    {
+      "version": 9,
+      "reason": "Record the exact Book regression boundary and real compilation under both supported Book module roots; unchanged Book proof bodies are preserved.",
+      "public_declaration_changes": 0
+    }
+  ],
+  "auxiliary_write_set": [
+    "experiment/optlib-merge/AGENTS.md",
+    "experiment/optlib-merge/tools/owner_revisions.py",
+    "experiment/optlib-merge/tools/merge_statistics.py",
+    "experiment/optlib-merge/tools/compile_architecture_core.py",
+    "experiment/optlib-merge/tools/compile_architecture_consumers.py",
+    "experiment/optlib-merge/tools/compare_architecture_expressions.py",
+    "experiment/optlib-merge/tools/check_architecture.py",
+    "experiment/optlib-merge/tools/check_owner_revision_integrity.py",
+    "experiment/optlib-merge/docs/owner-revisions.json",
+    "experiment/optlib-merge/docs/architecture-001-*.json",
+    "experiment/optlib-merge/docs/ARCHITECTURE_*.md",
+    "experiment/optlib-merge/docs/merge-list.json",
+    "experiment/optlib-merge/docs/integration-units.json",
+    "experiment/optlib-merge/docs/merge-effects.json",
+    "experiment/optlib-merge/docs/merge-statistics.json",
+    "experiment/optlib-merge/docs/continuous-execution.json",
+    "experiment/optlib-merge/README.md",
+    "experiment/optlib-merge/CONTINUOUS_MERGE.md",
+    "experiment/optlib-merge/MERGE_LIST.md",
+    "experiment/optlib-merge/MERGE_UNITS.md",
+    "experiment/optlib-merge/MERGE_STATISTICS.md",
+    "experiment/optlib-merge/MERGE_ORDER.md",
+    "experiment/optlib-merge/tools/prepare_architecture_dependencies.py"
+  ],
+  "consumer_regression_scope": {
+    "core": "Every affected transitive ReasLib/root module compiled; unchanged modules retained only with exact sources and unaffected import closures.",
+    "books": "All direct consumers of changed core interfaces, selected historical consumers, and their complete Book prerequisite closure. Both supported Book module roots compiled.",
+    "excluded": "Unrelated downstream chapter/book aggregators and remaining unmerged Optlib sources; this is not a full Books build.",
+    "book_proof_changes": 0
+  }
+}

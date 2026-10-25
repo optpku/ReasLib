@@ -8,8 +8,8 @@ open scoped BigOperators Matrix Matrix.Norms.Frobenius
 
 /- Proposition 3.28 is `source-facing` in the chapter spectral-subdifferential API. The
 matrix-side owner declarations are `symmetricMaxEigenvalue` and
-`symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue` from Proposition 3.4,
-while the chapter bridge/view owner is `euclideanSubdifferentialAt` from Theorem 3.4. The affine
+`symmetricRankOne_mem_innerProductSubdifferentialAt_symmetricMaxEigenvalue` from Proposition 3.4,
+while the chapter bridge/view owner is `innerProductSubdifferentialAt` from Theorem 3.4. The affine
 transport step is governed upstream by `subdifferential_precompose_affineMap_subset` from
 Theorem 3.19, so the canonical bridge owner here is the affine map
 `affineSymmetricMatrixMap A₀ A : Em →ᵃ[ℝ] 𝕊`. For the coefficient family `A : Fin m → 𝕊^n`,
@@ -28,9 +28,9 @@ local notation "Em" => EuclideanSpace ℝ (Fin m)
 local notation "En" => EuclideanSpace ℝ (Fin n)
 local notation "𝕊" => symmetricMatrices n
 
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 #check subdifferential_precompose_affineMap_subset
-#check symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue
+#check symmetricRankOne_mem_innerProductSubdifferentialAt_symmetricMaxEigenvalue
 
 private noncomputable def affineSymmetricMatrixLinear (A : Fin m → 𝕊) : Em →ₗ[ℝ] 𝕊 where
   toFun x := ∑ i, x i • A i
@@ -172,12 +172,12 @@ private lemma rankOne_mem_ownerSubdifferential_symmetricMaxEigenvalue
       subdifferential (fun Z : 𝕊 ↦ ((symmetricMaxEigenvalue Z : ℝ) : EReal)) X := by
   -- First package the eigenvector formula as the Euclidean spectral subgradient witness.
   have hMatrixEuclidean :
-      symmetricRankOne y ∈ euclideanSubdifferentialAt symmetricMaxEigenvalue X :=
-    symmetricRankOne_mem_euclideanSubdifferentialAt_symmetricMaxEigenvalue
+      symmetricRankOne y ∈ innerProductSubdifferentialAt symmetricMaxEigenvalue X :=
+    symmetricRankOne_mem_innerProductSubdifferentialAt_symmetricMaxEigenvalue
       X y hy_norm hy_eigen
   have hMatrixStrong :
       toDualMap ℝ 𝕊 (symmetricRankOne y) ∈ subdifferentialAt symmetricMaxEigenvalue X :=
-    (mem_euclideanSubdifferentialAt_iff).mp hMatrixEuclidean
+    (mem_innerProductSubdifferentialAt_iff).mp hMatrixEuclidean
   -- Then rewrite to the owner-side `EReal` subdifferential used by affine pullback.
   exact mem_strongDualSubdifferential.mp (by simpa [subdifferentialAt] using hMatrixStrong)
 
@@ -189,7 +189,7 @@ private lemma affineSpectralSubgradientVector_mem_subdifferential_via_pullback
       affineSymmetricMatrixMap A0 A x *ᵥ y =
         symmetricMaxEigenvalue (affineSymmetricMatrixMap A0 A x) • y) :
     affineSpectralSubgradientVector A y ∈
-      euclideanSubdifferentialAt (affineSymmetricMaxEigenvalue A0 A) x := by
+      innerProductSubdifferentialAt (affineSymmetricMaxEigenvalue A0 A) x := by
   -- Route correction: keep the affine-pullback proof in this file; the prior failure was
   -- structural target ownership, not a defect in the spectral-subgradient argument.
   have hMatrixOwner :
@@ -218,23 +218,23 @@ private lemma affineSpectralSubgradientVector_mem_subdifferential_via_pullback
       toDualMap ℝ Em (affineSpectralSubgradientVector A y) ∈
         subdifferentialAt (affineSymmetricMaxEigenvalue A0 A) x := by
     -- Return from the owner subdifferential to the strong-dual view used by
-    -- `euclideanSubdifferentialAt`.
+    -- `innerProductSubdifferentialAt`.
     rw [subdifferentialAt, mem_strongDualSubdifferential]
     simpa using hPullOwner
   -- Finally rewrite the strong-dual witness back to the Euclidean/vector-side subgradient.
-  exact (mem_euclideanSubdifferentialAt_iff).mpr hPullStrong
+  exact (mem_innerProductSubdifferentialAt_iff).mpr hPullStrong
 
 /-- Proposition 3.28: the coefficient vector
 `(yᵀ A₁ y, yᵀ A₂ y, ..., yᵀ A_m y)` is a Euclidean subgradient of
 `x ↦ λ_max (A₀ + ∑ i, xᵢ Aᵢ)` at `x` whenever `y` is a normalized eigenvector for the largest
 eigenvalue of `A₀ + ∑ i, xᵢ Aᵢ`. -/
-theorem affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt_affineSymmetricMaxEigenvalue
+theorem affineSpectralSubgradientVector_mem_euclideanSubdifferentialAt
     (A0 : 𝕊) (A : Fin m → 𝕊) (x : Em) (y : En) (hy_norm : ‖y‖ = 1)
     (hy_eigen :
       (A0 + ∑ i, x i • A i) *ᵥ y =
         symmetricMaxEigenvalue (A0 + ∑ i, x i • A i) • y) :
     affineSpectralSubgradientVector A y ∈
-      euclideanSubdifferentialAt
+      innerProductSubdifferentialAt
         (fun z : Em ↦ symmetricMaxEigenvalue (A0 + ∑ i, z i • A i)) x := by
   -- Reuse the established affine-pullback proof for the source-facing item entry.
   have hy_eigen_map :

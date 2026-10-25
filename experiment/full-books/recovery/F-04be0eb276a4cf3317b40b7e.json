@@ -6,31 +6,31 @@
     {
       "source_name": "helperForLemma_4_3_1_stepIdentity",
       "certificate": "recovered_0",
-      "public_reference": "_root_.helperForLemma_4_3_1_stepIdentity",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Algebra.BigOperators.SummationByParts.0.Finset.forwardDiff_mul_step\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_telescoping",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForLemma_4_3_1_telescoping",
+      "public_reference": "_root_.Finset.sum_range_forwardDiff_mul_add_mul_forwardDiff",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_finiteFormula",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForLemma_4_3_1_finiteFormula",
+      "public_reference": "_root_.Finset.sum_range_forwardDiff_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_tendsto_partialSums",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForLemma_4_3_1_tendsto_partialSums",
+      "public_reference": "_root_.Real.tendsto_sum_range_mul_forwardDiff",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_identity_of_hasSumForwardDifference",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForLemma_4_3_1_identity_of_hasSumForwardDifference",
+      "public_reference": "_root_.Real.tsum_forwardDiff_mul_eq_of_hasSum",
       "method": "original_type_proof"
     },
     {
@@ -54,13 +54,13 @@
     {
       "source_name": "helperForLemma_4_3_1_hasSumForwardDifference_of_summable",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForLemma_4_3_1_hasSumForwardDifference_of_summable",
+      "public_reference": "_root_.Summable.hasSum",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_identity_of_summableForwardDifference",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForLemma_4_3_1_identity_of_summableForwardDifference",
+      "public_reference": "_root_.Real.tsum_forwardDiff_mul_eq",
       "method": "original_type_proof"
     },
     {
@@ -72,13 +72,13 @@
     {
       "source_name": "helperForLemma_4_3_1_tendsto_alternatingHarmonic",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForLemma_4_3_1_tendsto_alternatingHarmonic",
+      "public_reference": "_root_.Real.tendsto_alternatingHarmonic",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_notSummable_alternatingHarmonicForwardDifference",
       "certificate": "recovered_12",
-      "public_reference": "_root_.helperForLemma_4_3_1_notSummable_alternatingHarmonicForwardDifference",
+      "public_reference": "_root_.Real.not_summable_forwardDiff_alternatingHarmonic",
       "method": "original_type_proof"
     },
     {
@@ -108,13 +108,13 @@
     {
       "source_name": "helperForLemma_4_3_1_existsOrderedPartialSumsLimitWithoutSummable",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForLemma_4_3_1_existsOrderedPartialSumsLimitWithoutSummable",
+      "public_reference": "_root_.Real.exists_tendsto_sum_range_not_summable",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForLemma_4_3_1_existsForwardCounterexample",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForLemma_4_3_1_existsForwardCounterexample",
+      "public_reference": "_root_.Real.exists_summationByParts_not_summable",
       "method": "original_type_proof"
     },
     {
@@ -168,19 +168,19 @@
     {
       "source_name": "summation_by_parts_formula",
       "certificate": "recovered_27",
-      "public_reference": "_root_.summation_by_parts_formula",
+      "public_reference": "_root_.Real.tendsto_sum_range_mul_forwardDiff",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_3_1_tendsto_affineToUnit_right",
       "certificate": "recovered_28",
-      "public_reference": "_root_.helperForTheorem_4_3_1_tendsto_affineToUnit_right",
+      "public_reference": "_root_.Real.tendsto_affineToUnit_right",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_4_3_1_tendsto_affineToUnit_left",
       "certificate": "recovered_29",
-      "public_reference": "_root_.helperForTheorem_4_3_1_tendsto_affineToUnit_left",
+      "public_reference": "_root_.Real.tendsto_affineToUnit_left",
       "method": "original_type_proof"
     },
     {
@@ -204,13 +204,13 @@
     {
       "source_name": "complex_mul_comm",
       "certificate": "recovered_33",
-      "public_reference": "_root_.complex_mul_comm",
+      "public_reference": "_root_.mul_comm",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_mul_assoc",
       "certificate": "recovered_34",
-      "public_reference": "_root_.complex_mul_assoc",
+      "public_reference": "_root_.mul_assoc",
       "method": "original_type_proof"
     },
     {
@@ -222,13 +222,13 @@
     {
       "source_name": "complex_mul_add_left_distrib",
       "certificate": "recovered_36",
-      "public_reference": "_root_.complex_mul_add_left_distrib",
+      "public_reference": "_root_.mul_add",
       "method": "original_type_proof"
     },
     {
       "source_name": "complex_add_mul_right_distrib",
       "certificate": "recovered_37",
-      "public_reference": "_root_.complex_add_mul_right_distrib",
+      "public_reference": "_root_.add_mul",
       "method": "original_type_proof"
     }
   ],
@@ -237,7 +237,13 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "8642f1b937c12a962b5b9efaeb1083d52f4d1ceb810a10b65be6d82e2dc451fb",
-  "source_target_sha256": "c5d93b75d914f823b6c3ebc5e13cc8bb5506802fa75f1bd24338408acd954374"
+  "certificate_sha256": "5b29c95b8477c3d6bedc0f791ef7a9e118af31326a1af66ff96523041af98c7c",
+  "source_target_sha256": "8bf80a7a88d4d1601b78138de67c0cda2491c03dd6090e712b4f04cc5e2496a6"
 }

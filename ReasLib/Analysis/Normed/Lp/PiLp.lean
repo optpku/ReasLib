@@ -1,6 +1,15 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
 module
 
 public import Mathlib.Analysis.Normed.Lp.PiLp
+public import ReasLib.Analysis.MetricSpace.Sequence
+public import Mathlib.Order.Filter.Finite
+public import Mathlib.Data.Real.Sqrt
 
 namespace WithLp
 
@@ -27,3 +36,415 @@ public theorem norm_toLp_eq_sum_component_norm_rpow {m : ℕ} {p : ℝ} {E : Fin
       (WithLp.toLp (ENNReal.ofReal p) u))
 
 end WithLp
+
+@[expose] public section
+
+/-- The taxicab distance on real coordinate functions is the sum of their absolute coordinate differences. -/
+def taxicabMetric (n : ℕ) (x y : Fin n → ℝ) : ℝ :=
+  Finset.univ.sum (fun i => |x i - y i|)
+
+/-- The Euclidean distance on real coordinate functions is the square root of the sum of squared absolute coordinate differences. -/
+noncomputable def l2Distance (n : ℕ) (x y : Fin n → ℝ) : ℝ :=
+  Real.sqrt (Finset.univ.sum (fun i => |x i - y i| ^ (2 : ℕ)))
+
+/-- The Euclidean coordinate distance is at most the taxicab distance. -/
+lemma l2Distance_le_taxicabMetric (n : ℕ) (x y : Fin n → ℝ) :
+    l2Distance n x y ≤ taxicabMetric n x y := by
+  unfold l2Distance taxicabMetric
+  apply (Real.sqrt_le_iff).2
+  refine And.intro ?_ ?_
+  · exact Finset.sum_nonneg (fun i hi => abs_nonneg (x i - y i))
+  · exact Finset.sum_sq_le_sq_sum_of_nonneg (fun i _ => abs_nonneg (x i - y i))
+
+/-- The taxicab distance in dimension n is at most the square root of n times the Euclidean distance. -/
+lemma taxicabMetric_le_sqrt_n_mul_l2Distance (n : ℕ) (x y : Fin n → ℝ) :
+    taxicabMetric n x y ≤ Real.sqrt (n : ℝ) * l2Distance n x y := by
+  classical
+  have h :=
+    (Real.sum_mul_le_sqrt_mul_sqrt (s := Finset.univ)
+      (f := fun i : Fin n => |x i - y i|)
+      (g := fun _ : Fin n => (1 : ℝ)))
+  simpa [taxicabMetric, l2Distance, mul_comm, mul_left_comm, mul_assoc] using h
+
+/-- The supremum coordinate distance is the real supremum of the absolute coordinate differences, with value zero in dimension zero. -/
+noncomputable def supNormMetric (n : ℕ) (x y : Fin n → ℝ) : ℝ :=
+  sSup (Set.range (fun i : Fin n => |x i - y i|))
+
+/-- Each absolute coordinate difference is bounded by the supremum coordinate distance. -/
+lemma abs_sub_le_supNormMetric (n : ℕ) (x y : Fin n → ℝ) :
+    ∀ i : Fin n, |x i - y i| ≤ supNormMetric n x y := by
+  intro i
+  unfold supNormMetric
+  have hbdd : BddAbove (Set.range (fun i : Fin n => |x i - y i|)) :=
+    (Set.finite_range _).bddAbove
+  exact le_csSup hbdd ⟨i, rfl⟩
+
+/-- The supremum coordinate distance in positive dimension is nonnegative. -/
+lemma supNormMetric_nonneg (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    0 ≤ supNormMetric n x y := by
+  have h0 : (0 : ℕ) < n := Nat.lt_of_lt_of_le Nat.zero_lt_one hn
+  have hle :
+      |x ⟨0, h0⟩ - y ⟨0, h0⟩| ≤ supNormMetric n x y :=
+    abs_sub_le_supNormMetric n x y ⟨0, h0⟩
+  exact le_trans (abs_nonneg (x ⟨0, h0⟩ - y ⟨0, h0⟩)) hle
+
+/-- Each absolute coordinate difference is bounded by the Euclidean coordinate distance. -/
+lemma abs_sub_le_l2Distance (n : ℕ) (x y : Fin n → ℝ) :
+    ∀ i : Fin n, |x i - y i| ≤ l2Distance n x y := by
+  intro i
+  unfold l2Distance
+  apply Real.le_sqrt_of_sq_le
+  apply Finset.single_le_sum (s := (Finset.univ : Finset (Fin n)))
+    (f := fun j : Fin n => |x j - y j| ^ (2 : ℕ))
+  · intro j hj
+    exact sq_nonneg (|x j - y j|)
+  · exact Finset.mem_univ i
+
+/-- The Euclidean distance in positive dimension is bounded by the square root of the dimension times the supremum distance. -/
+lemma l2Distance_le_sqrt_n_mul_supNormMetric
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    l2Distance n x y ≤ Real.sqrt (n : ℝ) * supNormMetric n x y := by
+  classical
+  have hs : 0 ≤ supNormMetric n x y := supNormMetric_nonneg n hn x y
+  unfold l2Distance
+  apply (Real.sqrt_le_iff).2
+  refine And.intro ?_ ?_
+  · exact mul_nonneg (Real.sqrt_nonneg _) hs
+  · have hpoint : ∀ i : Fin n,
+        |x i - y i| ^ (2 : ℕ) ≤ (supNormMetric n x y) ^ (2 : ℕ) := by
+      intro i
+      have hle : |x i - y i| ≤ supNormMetric n x y :=
+        abs_sub_le_supNormMetric n x y i
+      have hmul :
+          |x i - y i| * |x i - y i| ≤
+            supNormMetric n x y * supNormMetric n x y :=
+        mul_le_mul hle hle (abs_nonneg (x i - y i)) hs
+      simpa [pow_two] using hmul
+    have hsum :
+        Finset.univ.sum (fun i : Fin n => |x i - y i| ^ (2 : ℕ)) ≤
+          Finset.univ.sum (fun _ : Fin n => (supNormMetric n x y) ^ (2 : ℕ)) := by
+      apply Finset.sum_le_sum
+      intro i hi
+      exact hpoint i
+    have hsum' :
+        Finset.univ.sum (fun _ : Fin n => (supNormMetric n x y) ^ (2 : ℕ)) =
+          (n : ℝ) * (supNormMetric n x y) ^ (2 : ℕ) := by
+      simp [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
+    have hnnonneg : 0 ≤ (n : ℝ) := Nat.cast_nonneg n
+    have hsqrt_sq :
+        (Real.sqrt (n : ℝ) * supNormMetric n x y) ^ (2 : ℕ) =
+          (n : ℝ) * (supNormMetric n x y) ^ (2 : ℕ) := by
+      calc
+        (Real.sqrt (n : ℝ) * supNormMetric n x y) ^ (2 : ℕ) =
+            (Real.sqrt (n : ℝ) ^ (2 : ℕ)) *
+              (supNormMetric n x y) ^ (2 : ℕ) := by
+          simp [mul_pow]
+        _ = (n : ℝ) * (supNormMetric n x y) ^ (2 : ℕ) := by
+          simp [Real.sq_sqrt hnnonneg]
+    calc
+      Finset.univ.sum (fun i : Fin n => |x i - y i| ^ (2 : ℕ)) ≤
+          (n : ℝ) * (supNormMetric n x y) ^ (2 : ℕ) := by
+        calc
+          Finset.univ.sum (fun i : Fin n => |x i - y i| ^ (2 : ℕ)) ≤
+              Finset.univ.sum (fun _ : Fin n => (supNormMetric n x y) ^ (2 : ℕ)) := hsum
+          _ = (n : ℝ) * (supNormMetric n x y) ^ (2 : ℕ) := hsum'
+      _ = (Real.sqrt (n : ℝ) * supNormMetric n x y) ^ (2 : ℕ) := by
+        symm
+        exact hsqrt_sq
+
+/-- For finite real coordinate functions, convergence in the taxicab, Euclidean, and supremum distances is equivalent to coordinatewise real convergence, including dimension zero. -/
+theorem equiv_l1_l2_linf_convergence_Rn
+    (n : ℕ) (m : ℕ) (x : ℕ → Fin n → ℝ) (x0 : Fin n → ℝ) :
+    (SeqConvergesFromWith (l2Distance n) x m x0 ↔
+      SeqConvergesFromWith (taxicabMetric n) x m x0) ∧
+    (SeqConvergesFromWith (taxicabMetric n) x m x0 ↔
+      SeqConvergesFromWith (supNormMetric n) x m x0) ∧
+    (SeqConvergesFromWith (supNormMetric n) x m x0 ↔
+      ∀ j : Fin n, RealSeqConvergesFrom (fun k => x k j) m (x0 j)) := by
+  cases n with
+  | zero =>
+      have h_l2 : SeqConvergesFromWith (l2Distance 0) x m x0 := by
+        unfold SeqConvergesFromWith
+        intro ε hε
+        refine ⟨m, le_rfl, ?_⟩
+        intro n hn
+        have hε' : 0 ≤ ε := le_of_lt hε
+        simpa [l2Distance] using hε'
+      have h_l1 : SeqConvergesFromWith (taxicabMetric 0) x m x0 := by
+        unfold SeqConvergesFromWith
+        intro ε hε
+        refine ⟨m, le_rfl, ?_⟩
+        intro n hn
+        have hε' : 0 ≤ ε := le_of_lt hε
+        simpa [taxicabMetric] using hε'
+      have h_linf : SeqConvergesFromWith (supNormMetric 0) x m x0 := by
+        unfold SeqConvergesFromWith
+        intro ε hε
+        refine ⟨m, le_rfl, ?_⟩
+        intro n hn
+        have hε' : 0 ≤ ε := le_of_lt hε
+        simpa [supNormMetric] using hε'
+      have h_coord :
+          ∀ j : Fin 0, RealSeqConvergesFrom (fun k => x k j) m (x0 j) := by
+        intro j
+        exact (Fin.elim0 j)
+      refine And.intro ?_ ?_
+      · constructor
+        · intro h
+          exact h_l1
+        · intro h
+          exact h_l2
+      · refine And.intro ?_ ?_
+        · constructor
+          · intro h
+            exact h_linf
+          · intro h
+            exact h_l1
+        · constructor
+          · intro h
+            exact h_coord
+          · intro h
+            exact h_linf
+  | succ n' =>
+      have hn : 1 ≤ Nat.succ n' := Nat.succ_le_succ (Nat.zero_le n')
+      have hnpos : 0 < (Nat.succ n' : ℝ) := (Nat.cast_pos).2 (Nat.succ_pos n')
+      have hsqrt_pos : 0 < Real.sqrt (Nat.succ n' : ℝ) := (Real.sqrt_pos).2 hnpos
+      have h_l2_l1 :
+          SeqConvergesFromWith (l2Distance (Nat.succ n')) x m x0 ↔
+            SeqConvergesFromWith (taxicabMetric (Nat.succ n')) x m x0 := by
+        constructor
+        · intro h2
+          have hle :
+              ∀ u v, taxicabMetric (Nat.succ n') u v ≤
+                Real.sqrt (Nat.succ n' : ℝ) * l2Distance (Nat.succ n') u v :=
+            taxicabMetric_le_sqrt_n_mul_l2Distance (Nat.succ n')
+          exact
+            seqConvergesFromWith_of_le_mul (C := Real.sqrt (Nat.succ n' : ℝ)) hsqrt_pos hle h2
+        · intro h1
+          have hle :
+              ∀ u v, l2Distance (Nat.succ n') u v ≤
+                taxicabMetric (Nat.succ n') u v :=
+            l2Distance_le_taxicabMetric (Nat.succ n')
+          exact seqConvergesFromWith_of_le hle h1
+      have h_l2_linf :
+          SeqConvergesFromWith (l2Distance (Nat.succ n')) x m x0 ↔
+            SeqConvergesFromWith (supNormMetric (Nat.succ n')) x m x0 := by
+        constructor
+        · intro h2
+          have hle :
+              ∀ u v, supNormMetric (Nat.succ n') u v ≤
+                l2Distance (Nat.succ n') u v := by
+            intro u v
+            exact
+              csSup_le (Set.range_nonempty_iff_nonempty.mpr ⟨⟨0, Nat.succ_pos n'⟩⟩)
+                (by rintro _ ⟨i, rfl⟩; exact abs_sub_le_l2Distance _ u v i)
+          exact seqConvergesFromWith_of_le hle h2
+        · intro hsup
+          have hle :
+              ∀ u v, l2Distance (Nat.succ n') u v ≤
+                Real.sqrt (Nat.succ n' : ℝ) * supNormMetric (Nat.succ n') u v := by
+            intro u v
+            exact l2Distance_le_sqrt_n_mul_supNormMetric (Nat.succ n') hn u v
+          exact
+            seqConvergesFromWith_of_le_mul (C := Real.sqrt (Nat.succ n' : ℝ)) hsqrt_pos hle hsup
+      have h_l1_linf :
+          SeqConvergesFromWith (taxicabMetric (Nat.succ n')) x m x0 ↔
+            SeqConvergesFromWith (supNormMetric (Nat.succ n')) x m x0 := by
+        constructor
+        · intro h1
+          have h2 : SeqConvergesFromWith (l2Distance (Nat.succ n')) x m x0 :=
+            h_l2_l1.mpr h1
+          exact h_l2_linf.mp h2
+        · intro hsup
+          have h2 : SeqConvergesFromWith (l2Distance (Nat.succ n')) x m x0 :=
+            h_l2_linf.mpr hsup
+          exact h_l2_l1.mp h2
+      have h_linf_coord :
+          SeqConvergesFromWith (supNormMetric (Nat.succ n')) x m x0 ↔
+            ∀ j : Fin (Nat.succ n'), RealSeqConvergesFrom (fun k => x k j) m (x0 j) := by
+        constructor
+        · intro hsup j
+          unfold RealSeqConvergesFrom
+          intro ε hε
+          rcases hsup ε hε with ⟨N, hNm, hbound⟩
+          refine ⟨N, hNm, ?_⟩
+          intro n hn
+          have hle :
+              |x n j - x0 j| ≤ supNormMetric (Nat.succ n') (x n) x0 :=
+            abs_sub_le_supNormMetric (Nat.succ n') (x n) x0 j
+          have hle' :
+              |x0 j - x n j| ≤ supNormMetric (Nat.succ n') (x n) x0 := by
+            simpa [abs_sub_comm] using hle
+          exact le_trans hle' (hbound n hn)
+        · intro hcoord
+          unfold SeqConvergesFromWith
+          intro ε hε
+          have hcoord' :
+              ∀ j : Fin (Nat.succ n'), ∃ Nj ≥ m, ∀ k ≥ Nj, |x0 j - x k j| ≤ ε := by
+            intro j
+            have hj := hcoord j
+            unfold RealSeqConvergesFrom at hj
+            exact hj ε hε
+          have hevent : ∀ᶠ k : ℕ in Filter.atTop, ∀ j : Fin (Nat.succ n'),
+              |x0 j - x k j| ≤ ε := by
+            apply Filter.eventually_all.mpr
+            intro j
+            rcases hcoord' j with ⟨Nj, _, hNj⟩
+            exact Filter.eventually_atTop.mpr ⟨Nj, hNj⟩
+          have hevent' := (Filter.eventually_ge_atTop m).and hevent
+          rcases Filter.eventually_atTop.mp hevent' with ⟨N, hN⟩
+          have hNm : m ≤ N := (hN N le_rfl).1
+          have hbound : ∀ k ≥ N, ∀ j : Fin (Nat.succ n'), |x0 j - x k j| ≤ ε :=
+            fun k hk => (hN k hk).2
+          refine ⟨N, hNm, ?_⟩
+          intro k hk
+          have hnonempty :
+              (Set.range (fun i : Fin (Nat.succ n') => |x k i - x0 i|)).Nonempty :=
+            Set.range_nonempty_iff_nonempty.mpr ⟨⟨0, Nat.succ_pos n'⟩⟩
+          have hbound' : ∀ i : Fin (Nat.succ n'), |x k i - x0 i| ≤ ε := by
+            intro i
+            have hki : |x0 i - x k i| ≤ ε := hbound k hk i
+            simpa [abs_sub_comm] using hki
+          unfold supNormMetric
+          apply csSup_le hnonempty
+          intro b hb
+          rcases hb with ⟨i, rfl⟩
+          exact hbound' i
+      refine And.intro h_l2_l1 ?_
+      refine And.intro h_l1_linf h_linf_coord
+
+/-- The taxicab distance is the sum of absolute coordinate differences. -/
+lemma taxicabMetric_eq_sum_abs_sub (n : ℕ) (x y : Fin n → ℝ) :
+    taxicabMetric n x y = ∑ i, |x i - y i| := rfl
+
+/-- The Euclidean coordinate distance is the square root of the sum of squared absolute differences. -/
+lemma l2Distance_eq_sqrt_sum_sq (n : ℕ) (x y : Fin n → ℝ) :
+    l2Distance n x y = Real.sqrt (∑ i, |x i - y i| ^ 2) := rfl
+
+/-- The supremum coordinate distance is the real supremum of the range of absolute differences. -/
+lemma supNormMetric_eq_sSup_range (n : ℕ) (x y : Fin n → ℝ) :
+    supNormMetric n x y = sSup (Set.range (fun i => |x i - y i|)) := rfl
+
+/-- The taxicab coordinate formula equals the canonical distance in the finite L1 product. -/
+lemma taxicabMetric_eq_dist_toLp_one (n : ℕ) (x y : Fin n → ℝ) :
+    taxicabMetric n x y = dist (WithLp.toLp 1 x) (WithLp.toLp 1 y) := by
+  simp [PiLp.dist_eq_of_L1, Real.dist_eq, taxicabMetric]
+
+/-- The Euclidean coordinate formula equals the canonical distance in the finite L2 product. -/
+lemma l2Distance_eq_dist_toLp_two (n : ℕ) (x y : Fin n → ℝ) :
+    l2Distance n x y = dist (WithLp.toLp 2 x) (WithLp.toLp 2 y) := by
+  simp [PiLp.dist_eq_of_L2, Real.dist_eq, l2Distance]
+
+/-- The supremum coordinate formula equals the canonical distance in the finite L-infinity product. -/
+lemma supNormMetric_eq_dist_toLp_infty (n : ℕ) (x y : Fin n → ℝ) :
+    supNormMetric n x y = dist (WithLp.toLp (⊤ : ENNReal) x) (WithLp.toLp (⊤ : ENNReal) y) := by
+  rw [PiLp.dist_eq_iSup]
+  rfl
+
+end
+
+open scoped BigOperators
+open WithLp (toLp)
+
+@[expose] public section
+
+noncomputable section
+
+universe u v
+
+variable {ι : Type u} [Fintype ι] {E : ι → Type v}
+variable [∀ i, NormedAddCommGroup (E i)]
+variable [∀ i, NormedSpace ℝ (E i)]
+
+/-- The weighted L² norm of a finite dependent family is the canonical L² norm after
+componentwise rescaling by the square roots of strictly positive weights. -/
+def compositeWeightedL2Norm (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) : ℝ :=
+  ‖WithLp.toLp (2 : ENNReal) (fun i ↦ Real.sqrt (ω i : ℝ) • u i)‖
+
+/-- Componentwise multiplication by square roots of strictly positive weights defines a
+linear equivalence from a finite dependent product to its canonical L² product. -/
+def compositeWeightedL2LinearEquivToPiLp (ω : ι → Set.Ioi (0 : ℝ)) :
+    (∀ i, E i) ≃ₗ[ℝ] PiLp (2 : ENNReal) E where
+  toFun u := toLp (2 : ENNReal) (fun i ↦ Real.sqrt (ω i : ℝ) • u i)
+  invFun x i := (Real.sqrt (ω i : ℝ))⁻¹ • x i
+  left_inv u := by
+    ext i
+    have hs : Real.sqrt (ω i : ℝ) ≠ 0 := (Real.sqrt_pos.2 (ω i).2).ne'
+    simp [hs]
+  right_inv x := by
+    ext i
+    have hs : Real.sqrt (ω i : ℝ) ≠ 0 := (Real.sqrt_pos.2 (ω i).2).ne'
+    simp [hs]
+  map_add' u w := by
+    ext i
+    simp [smul_add]
+  map_smul' c u := by
+    ext i
+    simp [smul_smul, mul_comm]
+
+/-- The norm of the square-root-weight rescaling equals the weighted L² norm. -/
+theorem norm_compositeWeightedL2LinearEquivToPiLp_eq
+    (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :
+    ‖compositeWeightedL2LinearEquivToPiLp ω u‖ = compositeWeightedL2Norm ω u :=
+  rfl
+
+omit [Fintype ι] in
+/-- Rescaling a component by the square root of a positive weight multiplies its squared
+norm by that weight. -/
+lemma rescaledComponentNormSq
+    (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) (i : ι) :
+    ‖Real.sqrt (ω i : ℝ) • u i‖ ^ (2 : ℕ) = (ω i : ℝ) * ‖u i‖ ^ (2 : ℕ) := by
+  rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg _), mul_pow,
+    Real.sq_sqrt (le_of_lt (ω i).2)]
+
+/-- The weighted L² norm is the square root of the weighted sum of squared component norms. -/
+theorem compositeWeightedL2Norm_def (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :
+    compositeWeightedL2Norm ω u = √(∑ i, (ω i : ℝ) * ‖u i‖ ^ (2 : ℕ)) := by
+  rw [compositeWeightedL2Norm, PiLp.norm_eq_of_L2]
+  congr 1
+  exact Finset.sum_congr rfl fun i _ => rescaledComponentNormSq ω u i
+
+/-- The weighted L² norm of the inverse rescaling of a canonical L² vector equals its norm. -/
+theorem compositeWeightedL2Norm_linearEquivToPiLp_symm_eq
+    (ω : ι → Set.Ioi (0 : ℝ)) (x : PiLp (2 : ENNReal) E) :
+    compositeWeightedL2Norm ω ((compositeWeightedL2LinearEquivToPiLp ω).symm x) = ‖x‖ := by
+  simpa using
+    norm_compositeWeightedL2LinearEquivToPiLp_eq ω
+      ((compositeWeightedL2LinearEquivToPiLp ω).symm x) |>.symm
+
+/-- For strictly positive weights, the weighted L² norm vanishes exactly on the zero family. -/
+theorem compositeWeightedL2Norm_eq_zero_iff (ω : ι → Set.Ioi (0 : ℝ)) (u : ∀ i, E i) :
+    compositeWeightedL2Norm ω u = 0 ↔ u = 0 := by
+  rw [← norm_compositeWeightedL2LinearEquivToPiLp_eq (ω := ω) (u := u), norm_eq_zero]
+  exact (compositeWeightedL2LinearEquivToPiLp ω).map_eq_zero_iff
+
+end
+
+end
+
+public section
+
+/-- The `ℓ^∞` norm of a finite nonnegative antitone real vector is its
+first coordinate. -/
+lemma linfty_norm_eq_first_of_antitone_nonneg {k : ℕ} (hk : 0 < k) {f : Fin k → ℝ}
+    (hf_mono : Antitone f) (hf_nonneg : ∀ i, 0 ≤ f i) :
+    ‖toLp (⊤ : ENNReal) f‖ = f ⟨0, hk⟩ := by
+  let i0 : Fin k := ⟨0, hk⟩
+  -- Rewrite the `WithLp ∞` norm as the sup norm on the finite coordinate family.
+  rw [PiLp.norm_toLp, Pi.norm_def]
+  have hsup : Finset.univ.sup (fun i : Fin k ↦ ‖f i‖₊) = ‖f i0‖₊ := by
+    apply le_antisymm
+    · apply Finset.sup_le
+      intro i hi
+      -- Antitonicity shows every coordinate is bounded above by the first one.
+      have hle : f i ≤ f i0 := hf_mono (show i0 ≤ i by exact Nat.zero_le i)
+      rw [Real.nnnorm_of_nonneg (hf_nonneg i), Real.nnnorm_of_nonneg (hf_nonneg i0)]
+      exact hle
+    · -- The first coordinate itself appears in the finite supremum.
+      simpa using
+        (Finset.le_sup (s := Finset.univ) (f := fun i : Fin k ↦ ‖f i‖₊)
+          (Finset.mem_univ i0) : ‖f i0‖₊ ≤ Finset.univ.sup (fun i : Fin k ↦ ‖f i‖₊))
+  rw [hsup, Real.nnnorm_of_nonneg (hf_nonneg i0)]
+  simp [i0]
+
+end

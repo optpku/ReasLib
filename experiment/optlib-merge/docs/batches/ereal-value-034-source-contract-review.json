@@ -1,0 +1,111 @@
+{
+  "verdict": "approved",
+  "revision_id": "ereal-value-034",
+  "base_commit": "8d8681b4438b2eab60950a0c82cbcc1b3a59671d",
+  "reviewer": "source_contract_audit",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_source_obligations_preserved": 168,
+    "new_source_acceptances": 0,
+    "old_complete_exports": 9,
+    "current_complete_exports": 12,
+    "old_full_types_alpha_identical": 9,
+    "new_public_theorems": 3,
+    "new_definitions": 0,
+    "old_proofs_faithfully_factored": 1,
+    "other_formal_modules_byte_identical": 373,
+    "core_compilation_records": 3,
+    "consumer_compilation_records": 55,
+    "total_compilation_records": 58
+  },
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "sha256": "8e825f36c236a8b4e1a3e20f4418dddf772c6912497cc15b84bde8163bdfc5ee"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealValueSmoke.lean",
+      "sha256": "38900163d8b2481ec7370d34ecee410ad915d61035594043b2289df206ba3993"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-value-034-plan.json",
+      "sha256": "721ce59134eccdc6732c134b72f649a257c583a42b7b22ed97f6c2a1e8038da3"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-value-034-effects.json",
+      "sha256": "6c6501be6f79d07000f3f72e4c4e64d0c677312b655b85650536819893e4ba17"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_ereal_value.py",
+      "sha256": "a43344e0ed3146e5845a76c4bd7135cde63d074343d523b583462ad3f00cd250"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/compile-results.json",
+      "sha256": "184e4e3c53b38fc512dad7ec4944f52e10455d012091ecc53f91571fb96e494c"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/before-exports.json",
+      "sha256": "df538ea299e9d60c1c1d556cf12d2ca12e2890a8b694a54c64dc960c4928a107"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/after-exports.json",
+      "sha256": "e108d76ec2ddfae48cd6220cffb32044010ca7d05c1d44a6e8ed9c3a6657e1e8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/export-check.json",
+      "sha256": "560fff5ba99773b9f613ea85bb058eeb9e886215390bf4725911ffcf06bc214a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/baseline-receipt.json",
+      "sha256": "1248e64a891659e3f6bf17b8bc857ef7f74717ad7f5ff0a07a924b4086687e88"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-value-034/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "15f5d759b3e2cc8302a9ee288b6457a71ff0d03fff0437a40ee71e8b1d289310"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "d69b9918ae59beab6180459fc816c703ade170cca25e36b221003bf3278aceff"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "a3834c468a5dea7c772e45034e630c9d47698b486776805063aa73edc998811d"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "ca65bc8d7e9580f828baa03a00b08205bc0e0495817b5df75bdd18d0dc7b2dfd"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "b1c0e58f7238eadfe26838c770edb0117bcef348dbf1e0afdf24401139aa4da5"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "fdc7bde58bead23443706d4273d69baff2e676af6c3407c866a464e3f89a2bec"
+    }
+  ],
+  "findings": [
+    "All58records/exports passed, matching source/compiledsource/loghashes.",
+    "9oldfulltypes alphaidentical,3newtheorems;3standardaxioms only.",
+    "Five mechanical preservations hold:oldprefix/pairheader/restfromhfv/transferredvalueprefix/oldsuffix.",
+    "373otherformalmodules,oldguards/recoverytests,README unchanged; reportsAGENTSappendonly.",
+    "Source-map/5ledgers onlynewrootmarker;815entries/contracts/gates/targets/anchors/effectgraphs unchanged.",
+    "Beforeexports/history/checkpoint matchacceptedGitbaseSHA;historyreused notrerun.",
+    "Finiteinitial+finite real orbitbound support realenergyrepresentatives;nonstrictpersteptL<=1 supportsfiniteenergylimit withoutlowersteps/LSC/convexity.",
+    "Clusterusesstrictuniformdescent→vanish,sharedpairvalue anduniquenesstoidentify samepenergyvalue.",
+    "Boundary-any-orbit test validatesenergyconvergence only,no finite length/clusterexistence/trajectoryconvergenceclaim."
+  ],
+  "limits": [
+    "Reviewer did notwrite/runLean.",
+    "Approval bindslistedbytes andevidence.",
+    "Finalvalidator/checkpointacceptance separate."
+  ]
+}

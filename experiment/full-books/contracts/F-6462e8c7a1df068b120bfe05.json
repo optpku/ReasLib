@@ -1,0 +1,315 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+  "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+  "units": [
+    {
+      "item_key": "C-4af84fd2f3c136a4cfb43f4f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_backtracking_B2_accepts",
+      "kind": "def",
+      "line": 36,
+      "original_header": "def proximal_gradient_backtracking_B2_accepts\n    (f g : E \u2192 EReal) [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    (L : PosReal) (x : interior (effective_domain f)) : Prop",
+      "natural_language_context": "The acceptance test in backtracking procedure B2 accepts `L` at `x` exactly when the prox-grad\npoint `T_L(x)` satisfies the quadratic upper-model inequality\n`f(T_L(x)) \u2264 f(x) + \u27ea\u2207f(x), T_L(x) - x\u27eb + (L / 2) \u2016T_L(x) - x\u2016\u00b2`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-71b0df3ab403848f0242da33",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_backtracking_B2_accepts_iff",
+      "kind": "theorem",
+      "line": 50,
+      "original_header": "theorem proximal_gradient_backtracking_B2_accepts_iff\n    (f g : E \u2192 EReal) [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    (L : PosReal) (x : interior (effective_domain f)) :\n    proximal_gradient_backtracking_B2_accepts f g L x \u2194\n      let xNext",
+      "natural_language_context": "The B2 acceptance predicate is exactly the displayed quadratic upper-model inequality for the\ntrial curvature `L`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_backtracking_B2_accepts"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_backtracking_B2_accepts_iff"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_backtracking_B2_previous_stepsize"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_backtracking_B2_previous_stepsize_zero"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "proximal_gradient_backtracking_B2_previous_stepsize_succ"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_backtracking_procedure_B2_index"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_backtracking_procedure_B2_index_accepts_fact"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_backtracking_procedure_B2_index_accepts"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "is_backtracking_procedure_B2_index_minimal"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "uses_proximal_gradient_backtracking_B2_rule"
+        },
+        {
+          "action": "keep_source",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "uses_proximal_gradient_backtracking_B2_rule_accepts"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c20f53ae294b91aeccb278ad",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_backtracking_B2_previous_stepsize",
+      "kind": "def",
+      "line": 64,
+      "original_header": "def proximal_gradient_backtracking_B2_previous_stepsize\n    (s : PosReal) (L : \u2115 \u2192 PosReal) : \u2115 \u2192 PosReal\n  | 0 => s\n  | k + 1 => L k\n\n-- Proof sketch: unfold `proximal_gradient_backtracking_B2_previous_stepsize` at `0`; the\n-- recursive equation gives the result immediately.\n/-- The initial previous curvature estimate for B2 is `s = L_(-1)`. -/",
+      "natural_language_context": "The previous curvature estimate used by backtracking procedure B2 is `s` at the initial step\nand `L_k` at the next step.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-8d86c591d2f714d92d9dfa43",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_backtracking_B2_previous_stepsize_zero",
+      "kind": "theorem",
+      "line": 72,
+      "original_header": "@[simp] theorem proximal_gradient_backtracking_B2_previous_stepsize_zero\n    (s : PosReal) (L : \u2115 \u2192 PosReal) :\n    proximal_gradient_backtracking_B2_previous_stepsize s L 0 = s",
+      "natural_language_context": "The initial previous curvature estimate for B2 is `s = L_(-1)`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-9c08a62a7bc7badc809a3d11",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "proximal_gradient_backtracking_B2_previous_stepsize_succ",
+      "kind": "theorem",
+      "line": 80,
+      "original_header": "@[simp] theorem proximal_gradient_backtracking_B2_previous_stepsize_succ\n    (s : PosReal) (L : \u2115 \u2192 PosReal) (k : \u2115) :\n    proximal_gradient_backtracking_B2_previous_stepsize s L (k + 1) = L k",
+      "natural_language_context": "At step `k + 1`, the previous B2 curvature estimate is `L_k`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-ef7fa23901c7810f09dc1220",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "is_backtracking_procedure_B2_index",
+      "kind": "class",
+      "line": 90,
+      "original_header": "class is_backtracking_procedure_B2_index\n    (f g : E \u2192 EReal) [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    (LPrev : PosReal) (\u03b7 : ProximalGradientBacktrackingGrowthFactor)\n    (x : interior (effective_domain f)) (i : \u2115) : Prop where\n  accepts :\n    proximal_gradient_backtracking_B2_accepts f g\n      (proximal_gradient_backtracking_trial_stepsize LPrev \u03b7 i) x\n  minimal (j : \u2115) (hj : j < i) :\n    \u00ac proximal_gradient_backtracking_B2_accepts f g\n        (proximal_gradient_backtracking_trial_stepsize LPrev \u03b7 j) x\n\n/-- An accepted B2 backtracking index yields the corresponding acceptance fact as a `Fact`\ninstance. -/",
+      "natural_language_context": "Algorithm 10.3: given a previous curvature estimate `LPrev > 0` and a growth factor `\u03b7 > 1`,\nan index `i` is a valid B2 backtracking output at the current iterate `x` when the trial\ncurvature `LPrev \u03b7^i` is the first geometric trial satisfying the quadratic upper-model\nacceptance test. At iteration `k`, this applies with `LPrev = L_(k-1)`, and at the initial step\nwith `LPrev = s = L_(-1)`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-3034b65272c22a5453a46528",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "is_backtracking_procedure_B2_index_accepts_fact",
+      "kind": "instance",
+      "line": 104,
+      "original_header": "instance is_backtracking_procedure_B2_index_accepts_fact\n    {f g : E \u2192 EReal} [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    {LPrev : PosReal} {\u03b7 : ProximalGradientBacktrackingGrowthFactor}\n    {x : interior (effective_domain f)} {i : \u2115}\n    [h : is_backtracking_procedure_B2_index f g LPrev \u03b7 x i] :\n    Fact\n      (proximal_gradient_backtracking_B2_accepts f g\n        (proximal_gradient_backtracking_trial_stepsize LPrev \u03b7 i) x)",
+      "natural_language_context": "An accepted B2 backtracking index yields the corresponding acceptance fact as a `Fact`\ninstance.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-953c08639fef455e9d3da5ec",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "is_backtracking_procedure_B2_index_accepts",
+      "kind": "theorem",
+      "line": 118,
+      "original_header": "theorem is_backtracking_procedure_B2_index_accepts\n    {f g : E \u2192 EReal} [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    {LPrev : PosReal} {\u03b7 : ProximalGradientBacktrackingGrowthFactor}\n    {x : interior (effective_domain f)} {i : \u2115}\n    (hi : is_backtracking_procedure_B2_index f g LPrev \u03b7 x i) :\n    proximal_gradient_backtracking_B2_accepts f g\n      (proximal_gradient_backtracking_trial_stepsize LPrev \u03b7 i) x",
+      "natural_language_context": "A valid B2 backtracking index has an accepted trial curvature `LPrev \u03b7^i`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b6dd1d1cec2a6ffb0a4f0bf5",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "is_backtracking_procedure_B2_index_minimal",
+      "kind": "theorem",
+      "line": 132,
+      "original_header": "theorem is_backtracking_procedure_B2_index_minimal\n    {f g : E \u2192 EReal} [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    {LPrev : PosReal} {\u03b7 : ProximalGradientBacktrackingGrowthFactor}\n    {x : interior (effective_domain f)} {i j : \u2115}\n    (hi : is_backtracking_procedure_B2_index f g LPrev \u03b7 x i)\n    (hj : j < i) :\n    \u00ac proximal_gradient_backtracking_B2_accepts f g\n        (proximal_gradient_backtracking_trial_stepsize LPrev \u03b7 j) x",
+      "natural_language_context": "A valid B2 backtracking index is minimal among the accepted geometric trials based on\n`LPrev`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a87622af1856fcc5948a0a5d",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "uses_proximal_gradient_backtracking_B2_rule",
+      "kind": "def",
+      "line": 147,
+      "original_header": "def uses_proximal_gradient_backtracking_B2_rule\n    (f g : E \u2192 EReal) [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    (x : \u2115 \u2192 E) (L : \u2115 \u2192 PosReal)\n    (htraj : is_proximal_gradient_trajectory f g x L)\n    (s : PosReal) (\u03b7 : ProximalGradientBacktrackingGrowthFactor) : Prop",
+      "natural_language_context": "A proximal-gradient trajectory uses backtracking procedure B2 when, at every iteration `k`,\nthe accepted curvature estimate `L_k` is the first accepted geometric trial based on `s` at\n`k = 0` and on `L_(k-1)` at later iterates. The regularity assumptions on `g` are ambient\ninstance data, matching the acceptance owner `proximal_gradient_backtracking_B2_accepts`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-1e49eb26460825f097e68242",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap10/Algorithm_10_3.lean",
+      "chapter": "Chap10",
+      "source_name": "uses_proximal_gradient_backtracking_B2_rule_accepts",
+      "kind": "theorem",
+      "line": 166,
+      "original_header": "theorem uses_proximal_gradient_backtracking_B2_rule_accepts\n    {f g : E \u2192 EReal} [IsProperExtendedRealFunction g]\n    [Fact (LowerSemicontinuous g)] [Fact (is_convex_function g)]\n    {x : \u2115 \u2192 E} {L : \u2115 \u2192 PosReal}\n    {htraj : is_proximal_gradient_trajectory f g x L}\n    {s : PosReal} {\u03b7 : ProximalGradientBacktrackingGrowthFactor}\n    (hrule : uses_proximal_gradient_backtracking_B2_rule\n      f g x L htraj s \u03b7)\n    (k : \u2115) :\n    proximal_gradient_backtracking_B2_accepts\n      f g (L k) (proximal_gradient_trajectory_iterate htraj k)",
+      "natural_language_context": "Under backtracking procedure B2, the chosen stepsize `L_k` satisfies the B2 acceptance\ninequality at the iterate `x^k`.",
+      "source_sha256": "b2916c85688db88007b2ef861b0d0af612e6f89983e4e0cfdbc4fcdd56fcec18",
+      "proof_debt_tokens": {},
+      "integration_status": "previous_decision_reused",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_2",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_9",
+        "Mathlib"
+      ]
+    }
+  ]
+}

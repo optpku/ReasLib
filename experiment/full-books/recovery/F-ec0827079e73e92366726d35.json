@@ -18,7 +18,7 @@
     {
       "source_name": "inner_eq_dotProduct",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_13.0.inner_eq_dotProduct\")",
+      "public_reference": "_root_.EuclideanSpace.inner_eq_star_dotProduct",
       "method": "original_type_proof"
     },
     {
@@ -48,7 +48,7 @@
     {
       "source_name": "convex_quadratic_function_conjugate_eq_top_of_not_mem_quadratic_affine_range",
       "certificate": "recovered_7",
-      "public_reference": "_root_.convex_quadratic_function_conjugate_eq_top",
+      "public_reference": "_root_.QuadraticConjugate.eq_top_of_not_mem_range",
       "method": "original_type_proof"
     },
     {
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "89194d1092bbf8ef6ae501f6335b43a9d40eb46b0045ab0fa1cc9724eccf2a39",
-  "source_target_sha256": "44d9e6b3ae70dc9a53e438741e21436749f876473c0dec9cd6efd3c63a65edc6"
+  "certificate_sha256": "bf875dfa6cfe0aff46239825118259165c14f4f2415d0576f70411254f61ad8f",
+  "source_target_sha256": "c30de795c8c94c52a2342fc2eeb91bf899d86d6ed5849ab7b53bd9d76fcf1bf2"
 }

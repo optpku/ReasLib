@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Function/MinimaClosedFunction.lean",
+  "source_sha256": "9bbc0e3eb8bb382ec17950303a9cd25263fb46bdfcdc3f2fc86fc60c23a240aa",
+  "target_baseline": "c8fd60d5af310fb4ea60d4b6e232b8d73a12f6fa",
+  "selected_source_ids": [
+    "OPTLIB-0705",
+    "OPTLIB-0708",
+    "OPTLIB-0709"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0705",
+      "source_name": "l0",
+      "source_kind": "lemma",
+      "source_header": "private lemma l0 {f : E → F}(y : F) (h : (f ⁻¹' Set.Iic y).Nonempty) :\n    sInf {f x | x ∈ f ⁻¹' Set.Iic y} = sInf {f x | x : E}",
+      "source_visibility": "private",
+      "target_name": "sInf_le_sInf_of_isCoinitialFor",
+      "target_file": ".lake/packages/mathlib/Mathlib/Order/CompleteLattice/Basic.lean"
+    },
+    {
+      "source_id": "OPTLIB-0708",
+      "source_name": "strong_quasi",
+      "source_kind": "def",
+      "source_header": "def strong_quasi (f : E → F) (𝕜 : Type _) [LinearOrderedRing 𝕜] [Module 𝕜 E] : Prop",
+      "source_visibility": "public",
+      "target_name": "StrictQuasiconvexOn",
+      "target_file": "ReasLib/Analysis/Convex/StrictQuasiconvex.lean"
+    },
+    {
+      "source_id": "OPTLIB-0709",
+      "source_name": "isMinOn_unique",
+      "source_kind": "theorem",
+      "source_header": "theorem isMinOn_unique {x y : E} (hf' : strong_quasi f 𝕜)\n    (hx : IsMinOn f univ x) (hy : IsMinOn f univ y) : x = y",
+      "source_visibility": "public",
+      "target_name": "StrictQuasiconvexOn.eq_of_isMinOn",
+      "target_file": "ReasLib/Analysis/Convex/StrictQuasiconvex.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean": [
+      "StrictQuasiconvexOn.eq_of_isMinOn"
+    ]
+  },
+  "public_new_definitions": {
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean": [
+      "StrictQuasiconvexOn"
+    ]
+  },
+  "public_interface_headers": {
+    "StrictQuasiconvexOn.eq_of_isMinOn": "theorem StrictQuasiconvexOn.eq_of_isMinOn {𝕜 E F : Type*}\n    [Ring 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [DenselyOrdered 𝕜]\n    [AddCommMonoid E] [SMul 𝕜 E] [LinearOrder F]\n    {s:Set E} {f:E→F} {x y:E} (hf:StrictQuasiconvexOn 𝕜 s f)\n    (hxMin:IsMinOn f s x) (hyMin:IsMinOn f s y) (hx:x∈s) (hy:y∈s) : x=y"
+  },
+  "public_helper_declarations": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "existing_interface_kinds": {
+    "sInf_le_sInf_of_isCoinitialFor": "theorem"
+  },
+  "supporting_existing_interfaces": {
+    "OPTLIB-0705": [
+      "sInf_le_sInf"
+    ]
+  },
+  "semantic_invariants": [
+    "Only3 remaining of5 original declarations; prior0706/707 accepted.",
+    "Private705 recovered privately,0 new public API for it.",
+    "Strictquasi inequality below max differs from strict Jensen convexity.",
+    "Definition no density/complete value order/module law; uniqueness dense ring weight chosen with exists_between, no division.",
+    "Original bundledLinearOrderedRing structurally transports to Ring+LinearOrder+IsStrictOrderedRing in fixed target mathlib."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/StrictQuasiconvex.lean": "0220bd76ae6ec46af83bd4130a1ee762b6cdc3d3513f8bf2434d48420a2bfbf8"
+  }
+}

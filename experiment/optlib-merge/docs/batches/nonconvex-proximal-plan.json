@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "plan_version": 3,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Differential/Subdifferential.lean",
+  "source_sha256": "8b66d87c5d0b442e57d7eff969d620d7e7f2a5ec54c9b3c666f9483f898e4bfd",
+  "target_baseline": "748d810c9e4b0e2c2f97b7d143c2614e02b8822a",
+  "selected_source_ids": [
+    "OPTLIB-0658",
+    "OPTLIB-0661",
+    "OPTLIB-0662"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0658",
+      "source_name": "f_subdiff_prox",
+      "source_kind": "lemma",
+      "target_name": "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+      "target_file": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0661",
+      "source_name": "f_subdiff_smul_prox",
+      "source_kind": "lemma",
+      "target_name": "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+      "target_file": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0662",
+      "source_name": "rela_proximal_operator_partial",
+      "source_kind": "theorem",
+      "target_name": "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+      "target_file": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+      "decision": "promote_or_abstract"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Optimization/NonconvexProximal.lean": [
+      "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "Three nonconvex proximal necessary conditions share one public vector Frechet support theorem for canonical prox[f.toEReal]. No convexity/completeness/continuity/existence assumption. Square-norm FDeriv and local Fermat plus point smooth translation give y-x. Source661 additionally uses accepted positive inverse scaling651;source662 additionally uses accepted Frechet-to-limiting inclusion647. Full original CompleteSpace contracts retained for all three;not a claim that the public primary alone independently implies all three."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Optimization/NonconvexProximal.lean": "218bc69d1bcfe35ff1336d08cbc471a802cbb73995dfefe00c02f594b0c8c1b5"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "NONCONVEX-PROXIMAL-NECESSARY",
+      "source_ids": [
+        "OPTLIB-0658",
+        "OPTLIB-0661",
+        "OPTLIB-0662"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "Three nonconvex proximal necessary conditions share one public vector Frechet support theorem for canonical prox[f.toEReal]. No convexity/completeness/continuity/existence assumption. Square-norm FDeriv and local Fermat plus point smooth translation give y-x. Source661 additionally uses accepted positive inverse scaling651;source662 additionally uses accepted Frechet-to-limiting inclusion647. Full original CompleteSpace contracts retained for all three;not a claim that the public primary alone independently implies all three.",
+      "preservation": "Original fulltypes kept including Complete;positive scaling and limiting inclusion are separate accepted dependencies.",
+      "group_notes": {
+        "OPTLIB-0658+OPTLIB-0661+OPTLIB-0662": "The common canonicalprox necessary condition yields vector Frechet support.658is direct,661 additionally usespositive inverse scaling651,662 additionally usesFrechet-to-limiting inclusion647. Originalthreefullcontracts andComplete preserved;oneprimary isshared butnotindependentlysufficientforallsource certificates."
+      },
+      "targets": [
+        {
+          "declaration": "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+          "file": "ReasLib/Analysis/Optimization/NonconvexProximal.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "cross_batch_group_notes": {},
+  "declaration_dependencies_by_unit": {
+    "NONCONVEX-PROXIMAL-NECESSARY": {
+      "statement": [
+        "PROX-REAL-DATA",
+        "FRECHET-LOCAL-SUPPORT-DATA",
+        "VECTOR-LIMITING-DATA"
+      ],
+      "proof": [
+        "FRECHET-LOCAL-MINIMUM",
+        "FRECHET-SMOOTH-SUM",
+        "FRECHET-NONNEGATIVE-SCALING",
+        "VECTOR-LIMITING-CONSTANT-WITNESSES",
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    }
+  },
+  "public_declaration_dependencies": {
+    "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox": [
+      "mem_prox_toEReal_iff",
+      "IsLocalMin.zero_mem_frechetSubdifferentialAt",
+      "HasFDerivAt.mem_frechetSubdifferentialAt_add_iff",
+      "HasFDerivAt.norm_sq"
+    ]
+  },
+  "private_helpers": [],
+  "private_helper_audit_policy": "No new private helpers.",
+  "source_recovery_dependencies": {
+    "OPTLIB-0658": [
+      "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox",
+      "OPTLIB-0710",
+      "OPTLIB-0646"
+    ],
+    "OPTLIB-0661": [
+      "OPTLIB-0658",
+      "OPTLIB-0651"
+    ],
+    "OPTLIB-0662": [
+      "OPTLIB-0658",
+      "OPTLIB-0647"
+    ]
+  },
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/limiting-smooth-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/Subdifferential.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/NonconvexProximalRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/NonconvexProximalSmoke.lean",
+    "namespace": "OptlibRecovery.Frechet",
+    "new_smoke_examples": 3,
+    "data_names": [],
+    "expected": {
+      "recovered_source_candidates": 415,
+      "recovered_theorem_lemma_candidates": 356,
+      "recovered_definition_candidates": 39,
+      "axiom_audits": 952,
+      "smoke_examples": 323,
+      "new_public_theorems_cumulative": 133
+    },
+    "regression_scope": "Newproximal owner+umbrella/alloldumbrella consumers serialrecompiled;othercore/certs exacthashretained.3fullsource recoveries3mixedconsumers,completepublic/source typeaxioms,5Bookslegacy fresh.OriginalComplete retained;source661requires651and662requires647."
+  },
+  "refreeze_reason": "Readonly pre-review required explicit limiting statement dependency for662 and source liminf bridge proof dependency for658;already present transitively. No mathematical interface/proof change.",
+  "metadata_reconciliation": "Statistics validator required dedicated per-group rationale already stated insemanticinvariants;no Lean/command/log/public/source mapping changes."
+}

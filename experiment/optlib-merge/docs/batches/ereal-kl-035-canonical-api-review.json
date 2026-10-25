@@ -1,0 +1,34 @@
+{
+  "verdict": "approved",
+  "scope": "ereal-kl-035 frozen mathematical source, test and corrected plan review",
+  "base_commit": "b9e0fd8abd3c938799e50bd0b129696c456de050",
+  "reviewer": "canonical_api_audit",
+  "blocking_findings": [],
+  "plan_review_pending": false,
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Basic.lean",
+      "sha256": "99e9eb4c919df5ce2bb93aaf594f2e916e54b64daed2a3c44c70cfc1f6f07863"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+      "sha256": "3d4dc007eb9a4cabd55b980e5f5bb0f339a566a873c889ba023652b75b61837b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealKLSmoke.lean",
+      "sha256": "6b9f93c41b41a9fcc7c9e717686f340bc3849a11bb827f97652a92f25c0e0a92"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-kl-035-plan.json",
+      "sha256": "0257dd05558ce37b84e42cacc086a00f071fdafa839f598f2f92ca0bc4068949"
+    }
+  ],
+  "review_notes": [
+    "Actualsource/test/planSHA matchfrozenplan; source/test unchanged fromfullmathreview.",
+    "Plan correctly distinguishesactual nonfinitebase tests from emptyOmega coverage bygeneralproof, no falseexplicit emptysettestclaim.",
+    "Finitebase/finitepositiveband/externalENNRealslope andrealcoeiff correct.",
+    "Uniform usesproof-localcommonlevel chart, no publicchart/globaltoReal/extrasubdifferentialidentification.",
+    "Old mathliteralprefix intact;negativebase/nearbyinfinitezeroslope consumer valid.",
+    "Stablemathsource/test/planapproval;runtimebinding separate. No reviewerwrites/Lean."
+  ]
+}

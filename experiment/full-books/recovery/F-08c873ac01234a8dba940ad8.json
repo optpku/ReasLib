@@ -18,121 +18,121 @@
     {
       "source_name": "dotProductPairing",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.dotProductPairing\")",
+      "public_reference": "_root_.dotProductBilin",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "mem_dual_negativeTransposeImage_iff",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.mem_dual_negativeTransposeImage_iff\")",
+      "public_reference": "_root_.Matrix.mem_dual_negativeTransposeImage_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "neg_mem_negativeTransposeImage_iff",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.neg_mem_negativeTransposeImage_iff\")",
+      "public_reference": "_root_.Matrix.neg_mem_negativeTransposeImage_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "positiveMap_eq_imageIci",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.positiveMap_eq_imageIci\")",
+      "public_reference": "_root_.PointedCone.coe_map",
       "method": "original_type_proof"
     },
     {
       "source_name": "existsMinNormNonnegativePreimage",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsMinNormNonnegativePreimage\")",
+      "public_reference": "_root_.NonnegativeOrthant.exists_minNorm_preimage",
       "method": "original_type_proof"
     },
     {
       "source_name": "linearMap_apply_eq_sum_single",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.linearMap_apply_eq_sum_single\")",
+      "public_reference": "_root_.LinearMap.pi_apply_eq_sum_univ",
       "method": "original_type_proof"
     },
     {
       "source_name": "coneSliceLinMap",
       "certificate": "recovered_8",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSliceLinMap\")",
+      "public_reference": "_root_.Fintype.linearCombination",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "coneSlice",
       "certificate": "recovered_9",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSlice\")",
+      "public_reference": "_root_.Set.image",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "coneSlice_isClosed",
       "certificate": "recovered_10",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.coneSlice_isClosed\")",
+      "public_reference": "_root_.Topology.IsClosedEmbedding.isClosedMap",
       "method": "original_type_proof"
     },
     {
       "source_name": "existsDependenceWithPositiveCoefficient",
       "certificate": "recovered_11",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsDependenceWithPositiveCoefficient\")",
+      "public_reference": "_root_.exists_sum_smul_eq_zero_pos_of_not_linearIndepOn",
       "method": "original_type_proof"
     },
     {
       "source_name": "sum_filter_pos_eq",
       "certificate": "recovered_12",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.sum_filter_pos_eq\")",
+      "public_reference": "_root_.Finset.sum_filter_of_ne",
       "method": "original_type_proof"
     },
     {
       "source_name": "linearMap_apply_eq_sum_positiveSupport",
       "certificate": "recovered_13",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.linearMap_apply_eq_sum_positiveSupport\")",
+      "public_reference": "_root_.NonnegativeOrthant.linearMap_apply_eq_sum_positiveSupport",
       "method": "original_type_proof"
     },
     {
       "source_name": "eventually_sub_half_limit_mem_Ici",
       "certificate": "recovered_14",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.eventually_sub_half_limit_mem_Ici\")",
+      "public_reference": "_root_.NonnegativeOrthant.eventually_sub_half_limit_mem_Ici",
       "method": "original_type_proof"
     },
     {
       "source_name": "existsLargeNormSubsequence_of_not_bounded",
       "certificate": "recovered_15",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsLargeNormSubsequence_of_not_bounded\")",
+      "public_reference": "_root_.exists_strictMono_norm_ge_of_unbounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "existsNormalizedKernelLimit_of_largeNormSubsequence",
       "certificate": "recovered_16",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.existsNormalizedKernelLimit_of_largeNormSubsequence\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.OrthantImage.0.NonnegativeOrthant.existsNormalizedKernelLimit_of_largeNormSubsequence\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "eventually_norm_sub_half_lt_one",
       "certificate": "recovered_17",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.eventually_norm_sub_half_lt_one\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.OrthantImage.0.NonnegativeOrthant.eventually_norm_sub_half_lt_one\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "boundedNonnegativePreimages_hasLimitPreimage",
       "certificate": "recovered_18",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.boundedNonnegativePreimages_hasLimitPreimage\")",
+      "public_reference": "_root_.NonnegativeOrthant.boundedPreimages_hasLimitPreimage",
       "method": "original_type_proof"
     },
     {
       "source_name": "minimalNormPreimageSequenceBounded",
       "certificate": "recovered_19",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.minimalNormPreimageSequenceBounded\")",
+      "public_reference": "_root_.NonnegativeOrthant.minimalNormPreimageSequenceBounded",
       "method": "original_type_proof"
     },
     {
       "source_name": "closure_imageIci_subset_imageIci",
       "certificate": "recovered_20",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.closure_imageIci_subset_imageIci\")",
+      "public_reference": "_root_.NonnegativeOrthant.isClosed_image",
       "method": "original_type_proof"
     },
     {
       "source_name": "negativeTransposeImage_isClosed",
       "certificate": "recovered_21",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap02.Lemma_2_5.0.negativeTransposeImage_isClosed\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.Farkas.0.Matrix.negativeTransposeImage_isClosed\")",
       "method": "original_type_proof"
     },
     {
@@ -153,7 +153,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "569ebde80706ddf0c118b90d495222b6baf238565b4fc6eeaf39fec288aa17ad",
-  "source_target_sha256": "ee6ac85604dbbb0cf49006e529e51f68c6bbbd3ebdcd4acaa3abb043d167d95f"
+  "certificate_sha256": "c705cb74fd7ec3c89ffc8b61ba5eddbd59136a326af2f5edca41acee5408226d",
+  "source_target_sha256": "5342d1120c419f3922dde6f1d9871e3115edd8bbaaac6f02dac67d42653466ae"
 }

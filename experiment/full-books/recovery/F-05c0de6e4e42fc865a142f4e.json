@@ -6,7 +6,7 @@
     {
       "source_name": "dist_antitone_of_fejer_point",
       "certificate": "recovered_0",
-      "public_reference": "_root_.dist_antitone_of_fejer_point",
+      "public_reference": "_root_.isFejerMonotoneWithRespectTo_iff_antitone_dist",
       "method": "original_type_proof"
     },
     {
@@ -33,7 +33,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "0b3c69ed48972402210a72aea7c170b999cbfbf7037457599fe86bd12836ff82",
-  "source_target_sha256": "4d8efed2ee8dd881221c91d9df536005edf8ca3dfdf0c2f56abdab749efe19a9"
+  "certificate_sha256": "b564c0bb374a9582d29ac90284400641cc123188e643c6917eee4456e411cd85",
+  "source_target_sha256": "b4f8652f1722d2a2c4f42c6123addceffa399d7602d2162856252b79c3569631"
 }

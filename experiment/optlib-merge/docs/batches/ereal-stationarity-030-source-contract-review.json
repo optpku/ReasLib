@@ -1,0 +1,138 @@
+{
+  "verdict": "approved",
+  "revision_id": "ereal-stationarity-030",
+  "base_commit": "60be0b5dcf21c4b3fddf246e34dbd9101feb53b4",
+  "scope": "Read-only mathematical, source-preservation and completed-execution review; pending validator/checkpoint is separate",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "original_admm_private_conclusions_preserved": 168,
+    "new_source_acceptances": 0,
+    "owner_exports_before": 26,
+    "owner_exports_after": 34,
+    "existing_complete_types_alpha_identical": 26,
+    "existing_definition_bodies_alpha_identical": 4,
+    "new_public_theorems": 8,
+    "new_definitions": 0,
+    "new_compiler_helpers": 0,
+    "changed_formal_modules": 4,
+    "other_formal_modules_byte_identical": 370,
+    "core_compilation_records": 8,
+    "consumer_compilation_records": 52,
+    "total_compilation_records": 60
+  },
+  "evidence_checks": [
+    "All60 compilation records and complete owner export exit0 with matching original-source, actual compiled-source and log hashes.",
+    "All26old complete types and4definition expressions are alpha-identical, ignoring only binder-name hints. Exactly8newexports are theorems; all axioms are propext, Classical.choice or Quot.sound.",
+    "Old owner source is a literal unchanged prefix after removing only3added imports in Frechet/EReal. Other370formal modules, including ADMM, are byte-identical.",
+    "All815source entries/contracts/targets/gates/graphs and historical statistics remain unchanged; only the ereal_stationarity_refinement root marker is added. Reports/AGENTS/CONTINUOUS keep previous bytes as prefixes; README and ReasLib.lean unchanged.",
+    "Five exact historical subjects passed with matching references. The8unaffected inherited old-type certificates were not rerun and no fresh-execution claim is made.",
+    "Automation evidence matches, and independent localTOMLread confirms heartbeat ACTIVE at60minutes. This verifies configuration, not future execution."
+  ],
+  "mathematical_review": [
+    "Finite-base Fermat, real perturbation and strictly positive scaling retain infinity semantics; no globaltoReal is used.",
+    "Constrained Fermat keeps x-in-C and a supplied derivative, without convexity/closedness/completeness.",
+    "Provided-derivative residual needs finite new value and positive step; no old-point derivative, convexity, LSC or small step.",
+    "Canonical residual sign and(1/t+L)bound are correct; tL=2 separates stationarity from descent.",
+    "Projection derives new-point feasibility without old-point feasibility; existing norm/weak-star sequential inclusions are reused."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Frechet/EReal.lean",
+      "sha256": "34b0ce1c8618a0594692ab35ed0ef1e494f6769b1b11706dc898741935e6729d"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/NormalCone.lean",
+      "sha256": "03c76ab87f3b4ec4b421eebcea56ad65d8b2e9813f61e10f868ad0e493e095c1"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/NonconvexEReal.lean",
+      "sha256": "41372ff4191eb7ad4a511084088b30bf43a19337e923ca9164c2430dd070bc02"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "sha256": "c0602b302019fd667e7d29c8ec84a8917327df5c90f889a4e70d024e208e8782"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealStationaritySmoke.lean",
+      "sha256": "1a07655695dd1bbb74175e3b48dcd4131bfac334e5d951fae1971190dfa8a0c0"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-stationarity-030-plan.json",
+      "sha256": "5aa2a6c8e9bec802b15e8440cbe77682b7b7df191520607c46e5452a7d92c24d"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-stationarity-030-effects.json",
+      "sha256": "22a5954baf61ab177abf2f263d0a3ffd109c2b681f3eadacb8f2922aff45e759"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/compile-results.json",
+      "sha256": "ba269d585cc94f92b275985aa41c3f557221d5e3d708fffc2462de34efbbca24"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/before-exports.json",
+      "sha256": "c6b252241f010ee7e4510e3a8b037f2008d2ee80a122bd20a8aacd8fff273ef3"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/after-exports.json",
+      "sha256": "0c7b9742a2c6650c09de3960dc24cdec381166814dc56e350adce01c44da4dc8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/export-check.json",
+      "sha256": "77f2ff541be3e1107b944b9ed06cee3384a33149b1a63af105018a8ff824edd1"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/historical-validation.json",
+      "sha256": "f8f8db56fdc7243dfa5147657a2e4f3dab45394842462fb2e7b6e284f9f79c18"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-stationarity-030/automation-resume.json",
+      "sha256": "f97c72489796d0dbb43da2144a5cc8cbd34f615e47da845207fee112d9fd413f"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "5108148eba1cc74f43cb157f0ce262e25a405268d1cbdf4a7f8d07fd7259718f"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "06f145b186638c45e46a456decb3888fa8e683621dadf12b78105b39b8a134c1"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "d3df94d1d272f2d2e95e27508f6c052e3d44eb9c5c323d184f2eb3c86c94456a"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "86fe92ca3647bb775bc67e6b6dc1a02115b78f8a5d598c80c47730fb786618a1"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "3347ade187cb5351b332a85f70babef617e2aeea0557ddce5092040156e49db2"
+    },
+    {
+      "path": "experiment/optlib-merge/MERGE_LIST.md",
+      "sha256": "01254ad4ccec010df6ae73f8c48c0afd8989a52b0001d1502e1375d249759a6f"
+    },
+    {
+      "path": "experiment/optlib-merge/MERGE_UNITS.md",
+      "sha256": "18ad7d13cd2e9f51dbae8cf3807e879a94aaec682269797b091dca26ed5a6c8c"
+    },
+    {
+      "path": "experiment/optlib-merge/MERGE_STATISTICS.md",
+      "sha256": "a83f4490461d5d113ff3c1f987437741416bcb7b7026175fb027e9b3612b9a8d"
+    }
+  ],
+  "limits": [
+    "Reviewer performed no writes or Lean executions.",
+    "Approval binds reviewed bytes and supplied evidence, not an unspecified future implementation commit.",
+    "Validator/checkpoint completion remains separate.",
+    "Eight new theorems are additive gains, not new source acceptances, definition replacements or compression."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "result": "passed",
+  "revision_id": "pg-rates-040",
+  "base_commit": "196943af03541eba112e3e75614000509ffba42b",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/pg-rates-040-plan.json",
+    "sha256": "a96b646d8633a1cc85c8d12c800d9472296eaa2e597bf97b01f56228e884c78d"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "no_core_content_reduction": true,
+  "owner_constants_before": 2,
+  "owner_constants_after": 4,
+  "full_types_retained": 2,
+  "non_theorem_bodies_retained": 0,
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "new_private_helpers": 1,
+  "new_compiler_helpers": 0,
+  "formal_modules": 377,
+  "unchanged_formal_modules_byte_exact": 376,
+  "core_checks": 3,
+  "consumer_checks": 53,
+  "compile": {
+    "path": "experiment/optlib-merge/runtime/pg-rates-040/compile-results.json",
+    "sha256": "070c8a1576f0c5048352e18b45a1b93186b21e514050717989f96db4497ee4b7"
+  },
+  "before_exports": {
+    "path": "experiment/optlib-merge/runtime/pg-rates-040/before-exports.json",
+    "sha256": "b5027df52d54a0cb1d3286e5dff59ec58682d10c788015d5f5e577e07c75a7c3"
+  },
+  "after_exports": {
+    "path": "experiment/optlib-merge/runtime/pg-rates-040/after-exports.json",
+    "sha256": "2dfa37d38ebaae501abf4a2cd5258426a652f84079118986a8ceab8d8275405c"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/pg-rates-040-effects.json",
+    "sha256": "b005a52b25828f8659593d86c0715e3cf94159fe3543605a5ffced0d574baf50"
+  },
+  "baseline": {
+    "path": "experiment/optlib-merge/runtime/pg-rates-040/baseline-receipt.json",
+    "sha256": "a401c265247151938d05e71c6071fb537bfb8bf7a7378a9be7b2c292c75903e7"
+  },
+  "history": {
+    "path": "experiment/optlib-merge/runtime/pg-rates-040/historical-validation.json",
+    "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+  },
+  "reviews": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/pg-rates-040-source-contract-review.json",
+      "sha256": "26e67ba18a01bc9ceda754e1bf6a8924b6312a34fb3c0130f26fed25e06dc060"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/pg-rates-040-canonical-api-review.json",
+      "sha256": "54a2d030455a5d4825251b215daae91cb5118010442bf7f06e126d95dc57f9ce"
+    }
+  ],
+  "readme_unchanged": true,
+  "local_only": true,
+  "pushed": false
+}

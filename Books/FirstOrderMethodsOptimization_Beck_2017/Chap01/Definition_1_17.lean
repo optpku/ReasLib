@@ -5,6 +5,10 @@ public import Mathlib.Analysis.Matrix.PosDef
 
 public import ReasLib.Analysis.Matrix.PosDef
 
+
+
+public import ReasLib.LinearAlgebra.Matrix.PosDef
+
 @[expose] public section
 
 open Matrix

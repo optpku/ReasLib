@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0494",
+    "OPTLIB-0495",
+    "OPTLIB-0496",
+    "OPTLIB-0497",
+    "OPTLIB-0498",
+    "OPTLIB-0499",
+    "OPTLIB-0500",
+    "OPTLIB-0501",
+    "OPTLIB-0502",
+    "OPTLIB-0503",
+    "OPTLIB-0504",
+    "OPTLIB-0505",
+    "OPTLIB-0520",
+    "OPTLIB-0521",
+    "OPTLIB-0522",
+    "OPTLIB-0523",
+    "OPTLIB-0524",
+    "OPTLIB-0525",
+    "OPTLIB-0526",
+    "OPTLIB-0527"
+  ],
+  "implementation_commit": "5b2f6c0bf6b71733d74cac324576b9b2f85ae0bf",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-source-4.13-contracts.json",
+      "sha256": "9b7e921d99b99e22042d518b527ecc6c7beea0a1449f220b6b7cc7886da824fe"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-view-validation.json",
+      "sha256": "b8bc6b50ee3998a4eaa4d8817ec989acbe603fc147d1fdef07ea9fc357f568c4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewDataRecovery.lean",
+      "sha256": "429e69417c53e0d40656583223a606bd801e63df3ca155fa7a577025ecb93eed"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewRecovery.lean",
+      "sha256": "fc0a933d1d832c50c4a2ab57c50a64c6756a8d6812e1a1f1ca532981129070b8"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientViewSmoke.lean",
+      "sha256": "bd7772ffef8183d793546b8f49a63563860fca3353e432bbd7430ae1578c48e7"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Basic.lean",
+      "sha256": "d132e8e3b46e0b5a7925d48691ff994e0ccd83ac20c229e69d9a448fc72cbc5c"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin.lean",
+      "sha256": "dd3cff4b34545d2de7937c501a15cf6a1a6810a7cb33a67f56d302f391027c74"
+    }
+  ],
+  "findings": [
+    "20 selected contracts approved:4 definitions,16 theorem/lemma; remaining21 explicitly excluded.",
+    "All4 exact source definition bodies and bridges retain inner-product supports.",
+    "All4 source Riesz bridges0502..0505 retain CompleteSpace; forward public toDualMap view legitimately weakens this.",
+    "0504/0505 independent s implicit binder commutes before CompleteSpace; named-argument semantic transport, not identical bare polymorphic order.",
+    "Zero supports/IsMinOn require no convexity, continuity, differentiability, CompleteSpace or base-domain membership.",
+    "0498/0526 are existing-definition reuse, distinct from theorem reuse.",
+    "Source41 and target310 full types plus18 data records have no ellipsis; source/core/Books certificate hashes match."
+  ]
+}

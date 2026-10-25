@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-017",
+  "base_commit": "248aed1b2f09cc888227eae06d9131dc361e94c3",
+  "implementation_commit": "c2d489b71030b690c1621df6e56fad8d5896e34c",
+  "verdict": "approved",
+  "reviewer": "/root/canonical_api_audit",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-017-plan.json",
+      "sha256": "7612907608557cbc0f97fad1e69d6af55911350b6caa36b39a1f0d7a87f8e6ab"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-017-candidate.json",
+      "sha256": "5b5ad821245cd2a924e273472c0a15d25b54568983ee62983b38fb8c9cd81c27"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-017-validation.json",
+      "sha256": "5609b41e3445ea917a380798a80f7ae7684eff51bc5f66f915c07a9b81001b8e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/bcd-public-independent-contract-review.json",
+      "sha256": "06dfbf646421195e2c47d4397eb227370472847bdd31192e103e765285e82d78"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+      "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/owner_revisions.py",
+      "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+    }
+  ],
+  "independent_receipt": {
+    "verdict": "approved",
+    "implementation_commit": "c2d489b71030b690c1621df6e56fad8d5896e34c",
+    "reviewed_files": [
+      {
+        "path": "experiment/optlib-merge/docs/architecture-017-plan.json",
+        "sha256": "7612907608557cbc0f97fad1e69d6af55911350b6caa36b39a1f0d7a87f8e6ab"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-017-candidate.json",
+        "sha256": "5b5ad821245cd2a924e273472c0a15d25b54568983ee62983b38fb8c9cd81c27"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/architecture-017-validation.json",
+        "sha256": "5609b41e3445ea917a380798a80f7ae7684eff51bc5f66f915c07a9b81001b8e"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/bcd-public-independent-contract-review.json",
+        "sha256": "06dfbf646421195e2c47d4397eb227370472847bdd31192e103e765285e82d78"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/public_refinement_guard.py",
+        "sha256": "805d9c600e152fce6cfd00427ef4bb4db20a839128e6cc1df0d9252617c6a804"
+      },
+      {
+        "path": "experiment/optlib-merge/tools/owner_revisions.py",
+        "sha256": "88de6f0175a60ae0396cb59240e60fffa6345e6c5b48539f7832679bce4fd788"
+      },
+      {
+        "path": "experiment/optlib-merge/docs/batches/bcd-public-refinement-manifest.json",
+        "sha256": "b142e3323b2d92a4b0dc1eb773942d1260e4e41dfec4611d7f4c13d37f71f428"
+      },
+      {
+        "path": "experiment/optlib-merge/tests/BCDPublicRecovery.lean",
+        "sha256": "0f454c5257d19cc3b6925ab418109d7a616e91de47031d32b3c7bc848506f57b"
+      },
+      {
+        "path": "experiment/optlib-merge/tests/BCDPublicSmoke.lean",
+        "sha256": "3658b384a67e4f69e97133c504d24bec2bfd04b230ce853616262995e80054c7"
+      }
+    ],
+    "review_notes": [
+      "Actual read-only refinement guard returned true.",
+      "All committed writes match live files and frozen authorized scope.",
+      "3763immutable artifacts,923execution records,10810context inputs matched hashes.",
+      "815original rows/439units/anchors/gates unchanged except append-only refinement reference.",
+      "578prior public exports unchanged;15additions=9math2defs4generated.",
+      "76complete audits,18data entries,6usageexamples bound to actual execution.",
+      "Subsequent strict17 registry validation not yet asserted."
+    ]
+  },
+  "scope": "Final public BCD transaction with normal full consumer verification and strict additional original-source refinement guard. No historical source gate or old check waived."
+}

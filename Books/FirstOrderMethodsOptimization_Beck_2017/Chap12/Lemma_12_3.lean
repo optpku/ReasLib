@@ -251,7 +251,7 @@ lemma mem_subdifferential_of_memEuclideanSubdifferentialAt_primalConjugate
     (hf_convex : is_convex_function f)
     (hfinite : ∀ z : E, (f∗) z ≠ ⊥ ∧ (f∗) z < ⊤)
     {x g : E}
-    (hx : x ∈ euclideanSubdifferentialAt (fun y : E ↦ ((f∗) y).toReal) g) :
+    (hx : x ∈ innerProductSubdifferentialAt (fun y : E ↦ ((f∗) y).toReal) g) :
     (toDualMap ℝ E g : Module.Dual ℝ E) ∈ ∂ f(x) := by
   let fStarLift : E → EReal := fun z ↦ (((f∗) z).toReal : EReal)
   have hfStarLift_eq (z : E) : fStarLift z = (f∗) z := by
@@ -268,7 +268,7 @@ lemma mem_subdifferential_of_memEuclideanSubdifferentialAt_primalConjugate
       exact (hfinite g).2
   have hx' : (toDualMap ℝ E x : Module.Dual ℝ E) ∈ ∂ fStarLift(g) := by
     -- Rewrite the Euclidean subgradient membership back to the owner subdifferential.
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hx
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential] at hx
     simpa [fStarLift] using hx
   have hpair :
       (((toDualMap ℝ E x : Module.Dual ℝ E) g : ℝ) : EReal) =
@@ -401,31 +401,31 @@ theorem conjugate_function_primal_is_l_smooth_on_of_proper_closed_strongConvexOn
       convexOn_toReal_of_is_convex_function hconj_convex
         (fun y _ ↦ (hfinite y).1)
   have hsingleton :
-      ∀ y : E, ∃ x : E, euclideanSubdifferentialAt fStarReal y = {x} := by
+      ∀ y : E, ∃ x : E, innerProductSubdifferentialAt fStarReal y = {x} := by
     intro y
     obtain ⟨φ, hφ⟩ := subdifferentialAt_nonempty_of_convexOn hconv y
     rcases (InnerProductSpace.toDual ℝ E).surjective φ with ⟨x0, hx0Eq⟩
-    have hx0 : x0 ∈ euclideanSubdifferentialAt fStarReal y := by
+    have hx0 : x0 ∈ innerProductSubdifferentialAt fStarReal y := by
       -- Pull the owner subgradient witness back to its unique Euclidean representative.
-      rw [mem_euclideanSubdifferentialAt_iff]
+      rw [mem_innerProductSubdifferentialAt_iff]
       simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hx0Eq ▸ hφ
     have hx0Sub :
         (toDualMap ℝ E y : Module.Dual ℝ E) ∈ ∂ f(x0) :=
       mem_subdifferential_of_memEuclideanSubdifferentialAt_primalConjugate
         f hf_proper hf_closed hf_convex hfinite hx0
-    have hx0Euclidean : y ∈ euclideanSubdifferential f x0 := by
+    have hx0Euclidean : y ∈ innerProductSubdifferential f x0 := by
       -- Re-express the owner subgradient on `f` through the Euclidean/Riesz bridge.
-      rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+      rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
       simpa using hx0Sub
-    have hunique : ∀ z ∈ euclideanSubdifferentialAt fStarReal y, z = x0 := by
+    have hunique : ∀ z ∈ innerProductSubdifferentialAt fStarReal y, z = x0 := by
       intro z hz
       have hzSub :
           (toDualMap ℝ E y : Module.Dual ℝ E) ∈ ∂ f(z) :=
         mem_subdifferential_of_memEuclideanSubdifferentialAt_primalConjugate
           f hf_proper hf_closed hf_convex hfinite hz
-      have hzEuclidean : y ∈ euclideanSubdifferential f z := by
+      have hzEuclidean : y ∈ innerProductSubdifferential f z := by
         -- Any other primal-conjugate subgradient induces the same primal subgradient of `f`.
-        rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+        rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
         simpa using hzSub
       have hmono_zero : (σ : ℝ) * ‖z - x0‖ ^ (2 : ℕ) ≤ 0 := by
         simpa using hmono z x0 y hzEuclidean y hx0Euclidean
@@ -457,9 +457,9 @@ theorem conjugate_function_primal_is_l_smooth_on_of_proper_closed_strongConvexOn
   · intro y1 hy1 y2 hy2
     rcases hsingleton y1 with ⟨x1, hx1⟩
     rcases hsingleton y2 with ⟨x2, hx2⟩
-    have hx1_mem : x1 ∈ euclideanSubdifferentialAt fStarReal y1 := by
+    have hx1_mem : x1 ∈ innerProductSubdifferentialAt fStarReal y1 := by
       simp [hx1]
-    have hx2_mem : x2 ∈ euclideanSubdifferentialAt fStarReal y2 := by
+    have hx2_mem : x2 ∈ innerProductSubdifferentialAt fStarReal y2 := by
       simp [hx2]
     have hx1Sub :
         (toDualMap ℝ E y1 : Module.Dual ℝ E) ∈ ∂ f(x1) :=
@@ -469,13 +469,13 @@ theorem conjugate_function_primal_is_l_smooth_on_of_proper_closed_strongConvexOn
         (toDualMap ℝ E y2 : Module.Dual ℝ E) ∈ ∂ f(x2) :=
       mem_subdifferential_of_memEuclideanSubdifferentialAt_primalConjugate
         f hf_proper hf_closed hf_convex hfinite hx2_mem
-    have hy1Euclidean : y1 ∈ euclideanSubdifferential f x1 := by
+    have hy1Euclidean : y1 ∈ innerProductSubdifferential f x1 := by
       -- The singleton subgradient point for `f∗` corresponds to the primal subgradient `y1`.
-      rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+      rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
       simpa using hx1Sub
-    have hy2Euclidean : y2 ∈ euclideanSubdifferential f x2 := by
+    have hy2Euclidean : y2 ∈ innerProductSubdifferential f x2 := by
       -- The same bridge applies at the second point.
-      rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+      rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
       simpa using hx2Sub
     have hgrad1 :
         x1 = gradient fStarReal y1 := by

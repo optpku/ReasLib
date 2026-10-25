@@ -1,0 +1,77 @@
+{
+  "revision_id": "sqrt-uniform-046",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "no_core_content_reduction": true,
+  "new_source_acceptances": 0,
+  "owner_constants_before": 16,
+  "owner_constants_after": 21,
+  "full_types_retained": 16,
+  "non_theorem_bodies_retained": 0,
+  "new_public_theorems": 3,
+  "new_definitions": 0,
+  "new_private_helpers": 0,
+  "new_compiler_helpers": 2,
+  "new_modules": 0,
+  "public_modules_before": 377,
+  "public_modules_after": 377,
+  "unchanged_formal_modules_byte_exact": 375,
+  "old_owner_proof_bytes_retained": true,
+  "core_modules_compiled": 6,
+  "consumers_compiled": 74,
+  "new_mathematical_interfaces": [
+    "IsCompact.exists_uniform_sqrt_kl_inequality",
+    "IsCompact.exists_uniform_sqrt_kl_inequality_ereal",
+    "tendsto_geometric_of_local_sqrt_kl_ereal_of_compact"
+  ],
+  "canonical_existing_interface_names": [
+    "IsCompact.elim_nhds_subcover_nhdsSet'",
+    "Metric.mem_nhdsSet_iff",
+    "Finset.sup'",
+    "Finset.inf'",
+    "tendsto_geometric_of_sqrt_kl_descent_tail",
+    "IsCompact.isComplete",
+    "IsComplete.completeSpace_coe"
+  ],
+  "mathematical_effect": "Preserve a common square-root exponent through compact local uniformization, then derive a common-coefficient geometric tail and actual same-point convergence/value identification from compact cluster data, without ambient completeness or pre-assumed primal convergence.",
+  "boundaries": [
+    "Local coefficients and positive energy bands merge by finite-cover max/min; arbitrary pointwise KL with unknown exponent is insufficient.",
+    "EReal proof-only chart preserves finite values and fills nonfinite points at common level; no globaltoReal/no infinite arithmetic/no subdifferential identity for chart.",
+    "Compact orbit closure subtype supplies completeness; metric theorem actual type has no CompleteSpace binder.",
+    "Finite orbit values, real energy convergence and matching cluster levels are explicit premises; LSC alone does not replace them.",
+    "Same produced limit p satisfies actual F p=finiteell. No criticality or optimality asserted.",
+    "Next-point slope control; finite prefix may precede local neighbourhood entry; zeroenergy andbeta0 inherited from044 without division bybeta.",
+    "Two-centre ray test supplies coefficients2and3 and bands1and2 on distinct neighbourhoods, proves actual returned positive band nonempty and infinite points in EVERY positive thickening.",
+    "Actual nonterminating orbit1+2^-n gives quantitative tail via newAPI. Rational finite compact orbit exercises beta0 without ambient CompleteSpace instance."
+  ],
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/compile-results.json",
+      "sha256": "48241be204ebcd5933d6b6146febc318cf3de298ecf65a99c8ca9c178a194f3d"
+    },
+    "comparison": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/expression-comparison.json",
+      "sha256": "a011b80b669453ba86ae4f0a4ea99101ada573a20533adb3370f226b0a3808ff"
+    },
+    "before_exports": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/before-exports.json",
+      "sha256": "20deeef687e4797688ddd2937b092d09b6b3c87c85b673add66ecdfded57aa92"
+    },
+    "after_exports": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/after-exports.json",
+      "sha256": "6ca8c1580a26a25e9889fd97fd0950c7cbe2c1a637947dcb1dc105bb85bc584b"
+    },
+    "proof_dependencies": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/proof-dependencies.json",
+      "sha256": "fc41b0b1b256391f66f0df2f3f82b4511baa9375726d1e510847d219c24f3741"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/baseline-receipt.json",
+      "sha256": "d3f5b8a3c93dd42d0111ef25500b2762f306e4953439940044d1843299434519"
+    }
+  },
+  "readme_unchanged": true
+}

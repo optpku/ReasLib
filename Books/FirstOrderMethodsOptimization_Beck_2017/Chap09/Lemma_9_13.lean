@@ -677,7 +677,7 @@ lemma mirrorDescent_subgradientGap_le_pairing
     (f (x k)).toReal - fOpt ≤ inner ℝ (g k) (x k - xStar) := by
   have hsub :=
     h_traj.subgradient_mem k
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hsub
   have hpointwise :
       (f xStar).toReal ≥ (f (x k)).toReal + inner ℝ (g k) (xStar - x k) :=

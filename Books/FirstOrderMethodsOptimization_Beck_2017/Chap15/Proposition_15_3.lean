@@ -42,9 +42,9 @@ theorem zero_mem_subdifferential_inner_perturbation_iff_neg_mem_euclideanSubdiff
     (h : E → EReal) (a x : E) :
     (0 : Module.Dual ℝ E) ∈
         subdifferential (fun u ↦ ((inner ℝ a u : ℝ) : EReal) + h u) x ↔
-      -a ∈ euclideanSubdifferential h x := by
+      -a ∈ innerProductSubdifferential h x := by
   let perturbation : E → EReal := fun u ↦ ((inner ℝ a u : ℝ) : EReal) + h u
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+  rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
   rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
   rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
   constructor
@@ -140,7 +140,7 @@ theorem mem_admm_x_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferen
     (hh₁_dom : (effective_domain h₁).Nonempty)
     (y : Y) (x : X) :
     x ∈ unconstrained_problem_solutions (admm_x_subproblem h₁ A y) ↔
-      -A.adjoint y ∈ euclideanSubdifferential h₁ x := by
+      -A.adjoint y ∈ innerProductSubdifferential h₁ x := by
   have hdom :
       (effective_domain (admm_x_subproblem h₁ A y)).Nonempty := by
     rcases hh₁_dom with ⟨x₀, hx₀⟩
@@ -168,7 +168,7 @@ theorem mem_admm_z_subproblem_solutions_iff_neg_adjoint_mem_euclideanSubdifferen
     (hh₂_dom : (effective_domain h₂).Nonempty)
     (y : Y) (z : Z) :
     z ∈ unconstrained_problem_solutions (admm_z_subproblem h₂ B y) ↔
-      -B.adjoint y ∈ euclideanSubdifferential h₂ z := by
+      -B.adjoint y ∈ innerProductSubdifferential h₂ z := by
   have hdom :
       (effective_domain (admm_z_subproblem h₂ B y)).Nonempty := by
     rcases hh₂_dom with ⟨z₀, hz₀⟩
@@ -200,9 +200,9 @@ theorem admm_dual_optimality_condition_iff_exists_primal_subgradient_and_affine_
     (hPair : IsADMMConvexObjectivePair h₁ h₂) :
     admm_dual_optimality_condition ρ h₁ h₂ A B c yk yNext ↔
       ∃ xNext,
-        -A.adjoint yNext ∈ euclideanSubdifferential h₁ xNext ∧
+        -A.adjoint yNext ∈ innerProductSubdifferential h₁ xNext ∧
           ∃ zNext,
-            -B.adjoint yNext ∈ euclideanSubdifferential h₂ zNext ∧
+            -B.adjoint yNext ∈ innerProductSubdifferential h₂ zNext ∧
               yNext = yk + ρ • (A xNext + B zNext - c) := by
   constructor
   · intro hdual

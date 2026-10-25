@@ -1,6 +1,8 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_7
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
+import ReasLib.Analysis.Convex.Subdifferential
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -9,7 +11,7 @@ namespace Recovery_F_e1a06ea2e7cdecfad52859a1
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 universe u
 
@@ -17,15 +19,15 @@ section
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
-/- Definition 8.7 is `source-facing`: the textbook introduces a deterministic rule that chooses,
-for each feasible point `x ∈ C`, one member of the owner set `subdifferential f x = ∂ f(x)`.
-This is genuine data, not merely an existence claim, so the public API is a function on `C`
-equipped with the pointwise membership property, without any existential wrapper or separate choice
-operator. -/
+                                                                                                
+                                                                                            
+                                                                                           
+                                                                                                   
+            
 
-/-  Definition 8.7: a subgradient selection for `f` on `C` is a deterministic rule assigning to
-each `x ∈ C` a chosen subgradient `f'(x) ∈ ∂ f(x)`, that is, a function `C → E*` whose value at
-every feasible point belongs to the subdifferential of `f` at that point. -/
+                                                                                               
+                                                                                               
+                                                                            
 
 
 instance recovered_1 {f : E → EReal} {C : Set E} :

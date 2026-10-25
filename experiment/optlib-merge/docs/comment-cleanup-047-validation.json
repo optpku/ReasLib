@@ -1,0 +1,37 @@
+{
+  "result": "passed",
+  "revision_id": "comment-cleanup-047",
+  "scope": "comments_only_not_acceptance_of_046",
+  "base_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/comment-cleanup-047-plan.json",
+    "sha256": "f6e9581b306424190bd82f711e2bbd645eab52b23dd97f1327af7b01927a71bb"
+  },
+  "formal_modules": 377,
+  "changed_files": 26,
+  "changed_comment_blocks": 36,
+  "reworded_occurrences": 36,
+  "unchanged_formal_modules_byte_exact": 351,
+  "all_bytes_outside_comments_exact": true,
+  "all_formal_line_counts_unchanged": true,
+  "formal_raw_placeholder_scan": "clean_including_word_variants",
+  "proof_changes": 0,
+  "new_theorems": 0,
+  "new_definitions": 0,
+  "lean_checks": 0,
+  "verification": "Complete formal-tree exact comment-only transformation; no mathematics changed; no new Lean compilation claimed",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_obligations": 168,
+  "all_ledger_entries_gates_and_existing_fields_retained": true,
+  "metadata_baseline": {
+    "path": "experiment/optlib-merge/runtime/comment-cleanup-047/registry-baseline.json",
+    "sha256": "17e2ccee82e83758ef70f8f5894ae163c8adeb92979e0f4ae674a6303c59f7b7"
+  },
+  "automation_status": "PAUSED",
+  "candidate046_still_pending": true,
+  "local_only": true,
+  "pushed": false
+}

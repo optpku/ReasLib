@@ -1,36 +1,18 @@
-import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.Convex.Conjugate
+public import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 
 universe u
 
-section
+/- Definition 4.2: the biconjugate of an extended-real-valued function is its twice-applied
+algebraic-dual conjugate restricted along the canonical double-dual evaluation. -/
+#check (biconjugate_function : ∀ {E : Type u} [AddCommGroup E] [Module ℝ E],
+    (E → EReal) → E → EReal)
 
-variable {E : Type u} [AddCommGroup E] [Module ℝ E]
-
-/-
-Definition 4.2 is `source-facing`: it introduces the biconjugate `f**`. The `core/canonical`
-owner abstraction is still the chapter Fenchel-conjugate operator `conjugate_function` from
-Definition 4.1, so the only primitive data here should be the canonical double-dual evaluation
-`x ↦ Module.Dual.eval ℝ E x` together with a second application of that owner. The textbook
-supremum formula is derived API.
--/
-/-- Definition 4.2: the biconjugate `f**` of an extended-real-valued function `f` is the
-extended-real-valued function on `E` obtained by applying the Chapter 4 owner
-`conjugate_function` from Definition 4.1 to `f*` on the dual space and then restricting along the
-canonical double-dual evaluation map `E → E**`. Equivalently, it is the supremum over the dual
-space `E* = Module.Dual ℝ E` of the values `y x - f*(y)`. -/
-noncomputable def biconjugate_function (f : E → EReal) : E → EReal :=
-  fun x ↦ conjugate_function (conjugate_function f) (Module.Dual.eval ℝ E x)
-
-/-- Evaluating the biconjugate at `x` gives the supremum of `y x - f*(y)` over all dual vectors
-`y`. -/
-theorem biconjugate_function_apply (f : E → EReal) (x : E) :
+/- Definition 4.2: evaluating the biconjugate at `x` gives the supremum of `y x` minus the
+conjugate at `y` over all algebraic dual vectors `y`. -/
+#check (biconjugate_function_apply : ∀ {E : Type u} [AddCommGroup E] [Module ℝ E]
+    (f : E → EReal) (x : E),
     biconjugate_function f x =
-      sSup (Set.range fun y : Module.Dual ℝ E ↦ (y x : EReal) - conjugate_function f y) :=
-  by
-    let g : Module.Dual ℝ E → EReal := conjugate_function f
-    simpa [biconjugate_function, g] using
-      conjugate_function_apply g (Module.Dual.eval ℝ E x)
-
-end
+      sSup (Set.range fun y : Module.Dual ℝ E ↦ (y x : EReal) - conjugate_function f y))

@@ -864,9 +864,9 @@ lemma evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalCo
     (hfinite : ∀ y : E, (f∗) y ≠ ⊥ ∧ (f∗) y < ⊤)
     {x g : E} :
     Module.Dual.eval ℝ E x ∈ subdifferential (conjugate_function f) (toDualMap ℝ E g) ↔
-      x ∈ euclideanSubdifferentialAt (fun y : E ↦ ((f∗) y).toReal) g := by
+      x ∈ innerProductSubdifferentialAt (fun y : E ↦ ((f∗) y).toReal) g := by
   -- Route correction: keep the owner Fenchel bridge separate from the Euclidean bookkeeping.
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
   exact
     (toDualMap_mem_subdifferential_primalConjugate_iff_eval_mem_subdifferential_conjugate
       hf_proper hf_closed hf_convex hfinite).symm
@@ -1037,7 +1037,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
       differentiableAt_primalConjugate_of_proper_closed_strongConvexOn
         hω.sigma_pos hfTilde_proper hfTilde_closed hfTilde_strong g0
     have hsingleton :
-        euclideanSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 =
+        innerProductSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 =
           {∇ (fun y : E ↦ (((fTilde∗) y).toReal)) g0} :=
       euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
         hconv_primal hdiff_primal
@@ -1059,7 +1059,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
         eval_mem_subdifferential_conjugate_of_mem_subdifferential
           hfTilde_proper hsub_owner
       have hsub_primal :
-          xNext ∈ euclideanSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 :=
+          xNext ∈ innerProductSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 :=
         (evalMemSubdifferentialConjugate_iff_memEuclideanSubdifferentialAt_primalConjugate
           hfTilde_proper hfTilde_closed hfTilde_convex hfinite_primal).1 heval_conj
       -- Proposition 3.14 collapses the Euclidean subdifferential to the conjugate gradient.
@@ -1069,7 +1069,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
           xNext = ∇ (fun y : E ↦ (((fTilde∗) y).toReal)) g0 := by
         simpa [fTilde, g0] using hxEq
       have hsub_primal :
-          xNext ∈ euclideanSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 := by
+          xNext ∈ innerProductSubdifferentialAt (fun y : E ↦ (((fTilde∗) y).toReal)) g0 := by
         -- Route correction: use the singleton-gradient description before returning to
         -- `∂ (ω + δ_C)`.
         rw [hsingleton]

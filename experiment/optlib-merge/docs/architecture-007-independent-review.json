@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-007",
+  "verdict": "approved",
+  "plan_version": 1,
+  "base_commit": "765ef7918f39e3ae767f15402f41e31b39584809",
+  "implementation_commit": "99b22bcf0da8982ac58ead93c2a2931f419f61aa",
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/architecture-007-plan.json",
+      "sha256": "994fb23f2fed71595178ff6f55af6d8e741dd7436a3d05f9c0cc7ead8df6111e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-007-candidate.json",
+      "sha256": "3e0b6c0e1d51cac942c827a242a444b6e71d7fb72c640e7550d0aae4bafe2d17"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/architecture-007-validation.json",
+      "sha256": "97ada7566c213fb39bf89e08a874029bf2bb3fbfa8534909325c12cdfee9dabe"
+    }
+  ],
+  "blocking_findings": [],
+  "approved_source_ids": [
+    "OPTLIB-0763",
+    "OPTLIB-0767",
+    "OPTLIB-0768",
+    "OPTLIB-0769"
+  ],
+  "verified_counts": {
+    "source_ids": 815,
+    "accepted_sources": 504,
+    "new_source_acceptances": 4,
+    "new_units": 4,
+    "checked_records": 852,
+    "exact_retained_records": 849,
+    "fresh_proof_nodes": 3,
+    "immutable_artifacts": 1957,
+    "fresh_complete_types_and_axioms": 13,
+    "fresh_compatibility_data_bodies": 0,
+    "source_theorem_lemma": 420,
+    "primary_interfaces": 268,
+    "new_public_this_batch": 0,
+    "cumulative_new_public_theorems": 141,
+    "usage_examples_cumulative": 385,
+    "file_changes": 3
+  },
+  "scope_note": "Exact four-source canonical candidate with complete dependency graph, unchanged old context; postappend chain/manifest/statistics checks remain.",
+  "reviewed_at_utc": "2026-10-22T18:17:48.565235+00:00",
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true
+}

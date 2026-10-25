@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0682"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-source-4.13-contracts.json",
+      "sha256": "ddd5cc5c5ee99b19c1078869c8098c744e86c36c3d8b9c8bc5aa74628644e3af"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-uniform-plan.json",
+      "sha256": "1eb4f24c5384a8fa6a5d8f0fb470eba8747f987669248160235e121f8bb8eeed"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/kl-uniform-validation.json",
+      "sha256": "d87349d8a465d0d503808e766b34c1159ff72c0dcce368170aa73da604c1e199"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLUniformRecovery.lean",
+      "sha256": "50a321fff44f94507e233abf51a6a83c94306bc41cedecd8b421098b314a7f8b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/KLUniformSmoke.lean",
+      "sha256": "9977d8f74e594ca7f1f8e1541e4cb4bb2759020ee2a0c39e97d5166d93028d49"
+    },
+    {
+      "path": "ReasLib/Analysis/Optimization/KurdykaLojasiewicz/Uniform.lean",
+      "sha256": "c5b45f0cdd60eb312a6dde0a5aa1928f7a460b48c0afadc04787546da7a1ba25"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-uniform-full-audit.lean",
+      "sha256": "94a180ff69bb49828037741492aff15defc1b4feb970b902e1de6abb1aea438d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_kl-uniform-full-audit.log",
+      "sha256": "39b8d08c98330e31c5f906fedfe45c89eb7650cfe7698d8e8026d27ed7713630"
+    }
+  ],
+  "dependency_review": {
+    "units": 1,
+    "closure_nodes": 12,
+    "acyclic": true,
+    "missing_nodes": [],
+    "depends_on_0677_or_0678": false,
+    "unit_catalog_sha256_before_acceptance": "9c6976bf2c08b1c235ac012e82ed0678c7b7d41d93f0bf5b52d8dc89a3efbc49"
+  },
+  "findings": [
+    "Originalfullsourcequantifiers/toRealneighborhood exact;nonemptyonlyafterhu;emptyΩvalid.",
+    "GenericPseudoMetriccompactproofcorrect,no677678;privatefinitefamilycompile/publictransitiveaxioms only.",
+    "3smokesexit0,realProdL2 instance;oneunnecessarySimpa/sourcealiasdeprecationwarnings.",
+    "996types106bodiesunelided,6fresh990types106bodiesexactretained.",
+    "338core336retained,newowner/root43oldumbrella5Bookslegacyfresh129certsretained."
+  ],
+  "implementation_commit": "617377a553b503de1e061b4d4ac4929def618149"
+}

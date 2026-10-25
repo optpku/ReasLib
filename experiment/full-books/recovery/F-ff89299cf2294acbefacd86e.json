@@ -54,13 +54,13 @@
     {
       "source_name": "realDual_apply_eq_mul_applyOne",
       "certificate": "recovered_8",
-      "public_reference": "_root_.realDual_apply_eq_mul_applyOne",
+      "public_reference": "_root_.Dual.apply_one_mul_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "negativeSqrtSmallWitness_ltLinearSlope",
       "certificate": "recovered_9",
-      "public_reference": "_root_.negativeSqrtSmallWitness_ltLinearSlope",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.NegativeSqrt.0.negativeSqrtSmallWitness_ltLinearSlope\")",
       "method": "original_type_proof"
     },
     {
@@ -87,7 +87,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "44162666e252519de6d901542c26e2c3c886c8f04ec0fe7f40e4e57051b33622",
-  "source_target_sha256": "57e0bf6b3b41049b3ac83cc7dec5c8a4ea3f10e9cc18a517ce95296b1a57be65"
+  "certificate_sha256": "fef243666509edbbcb7732b56142867933ee248c915f62e0f4ed490578143c6c",
+  "source_target_sha256": "05f0a7ec4238850abef5727a5cb9ba003457af9c6bb18e8e88435d24d1ff7106"
 }

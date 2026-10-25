@@ -12,7 +12,7 @@
     {
       "source_name": "symmetric_schatten_one_norm_def",
       "certificate": "recovered_1",
-      "public_reference": "_root_.symmetric_schatten_one_norm_def",
+      "public_reference": "_root_.symmetric_schatten_one_norm_apply",
       "method": "original_type_proof"
     },
     {
@@ -24,7 +24,7 @@
     {
       "source_name": "symmetric_schatten_one_norm_eq_sum_abs_eigenvalues",
       "certificate": "recovered_3",
-      "public_reference": "_root_.symmetric_schatten_one_norm_eq_sum_abs_eigenvalues",
+      "public_reference": "_root_.symmetric_schatten_one_norm_apply",
       "method": "original_type_proof"
     },
     {
@@ -45,7 +45,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "9575df100c8e9b1e6ca86ba5a8f422e7f7049898d235f0459332eaf1b358a235",
-  "source_target_sha256": "213b576db30cf4d47eb2f29d651b4ff9c0297ba08d3a47ff1aea395e184bb98c"
+  "certificate_sha256": "9a1279d4486b608a195e290a66eb5704629f1f61eec8ef07ba8c8e1d558f5949",
+  "source_target_sha256": "6e1cc3a3ec9d2ad8f26c426a49d154c9066d91f0cf43e95d169b731cf9642403"
 }

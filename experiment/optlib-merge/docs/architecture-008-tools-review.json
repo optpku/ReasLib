@@ -1,0 +1,49 @@
+{
+  "verdict": "approved_code_only",
+  "plan_version": 2,
+  "reviewer": "/root/canonical_api_audit",
+  "receipt_recorded_by": "/root from actual read-only v2 reviewer response",
+  "scope": "Independent public-header adapter repair; frozen certificate parser unchanged. Not source gate or final transaction approval.",
+  "files": [
+    {
+      "path": "experiment/optlib-merge/tools/source_resource_guard.py",
+      "sha256": "a6428ec96f8732171f54cff23ca5def93a92beb0c1df6c1078b8a9fe866caa3d"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/merge_statistics.py",
+      "sha256": "89676992f2417543dbc396552c36239a034eedc328105e2794754cd4486651ba"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_merge_statistics.py",
+      "sha256": "1822692664b06067809deca90dfb968859fe77a34fe79fb49c05030fa3d8e0db"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/check_source_resources.py",
+      "sha256": "9eae3ca3cbf2f4bb0499a8ebb981f69ad00bc254d26f95eea182481fb153c9cb"
+    }
+  ],
+  "actual_tests": [
+    {
+      "path": "experiment/optlib-merge/runtime/constrained-resources-v2/synthetic-tests.log",
+      "sha256": "b540b0478f94db1172fb41b933438dd33aba39a3d40d216117bad21810078f36"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/constrained-resources-v2/public-core-scan-v2.log",
+      "sha256": "c887ae43df8f66b703a6395ac6c44b671551826c2c08458402a3c86dcc9e05b4"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/constrained-resources-v2/real-baseline-check.log",
+      "sha256": "07e9b9426d3de02f28babba70cd9e3513c8903935c1c6675a58ff3ca3162d833"
+    }
+  ],
+  "synthetic_fixture_tests": 27,
+  "actual_public_modules_scanned": 352,
+  "retained_r7_no_resources_compatibility": {
+    "strict_chain": 7,
+    "statistics_and_markdown_exactly_unchanged": true,
+    "actual_catalog_negative_tests": 4,
+    "note": "Earlier actual r7 no-resource test retained under its original guard hash; v2 changes only resource-positive public import scanning. No rerun of this old test claimed."
+  },
+  "v1_rejection": "experiment/optlib-merge/docs/architecture-008-v1-rejected.json",
+  "limitations": "Actual v2 resource catalog+prospective/accepted Context integration still mandatory."
+}

@@ -18,19 +18,19 @@
     {
       "source_name": "helperForProposition_3_19_eventually_inv_sqrt_lt",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProposition_3_19_eventually_inv_sqrt_lt",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.eventually_inv_sqrt_natCast_lt\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_19_norm_sinScaledSeq_le_inv_sqrt",
       "certificate": "recovered_3",
-      "public_reference": "_root_.helperForProposition_3_19_norm_sinScaledSeq_le_inv_sqrt",
+      "public_reference": "_root_.norm_sinScaledSeq_le_inv_sqrt",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_19_deriv_sinScaledSeq",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_3_19_deriv_sinScaledSeq",
+      "public_reference": "_root_.deriv_sinScaledSeq",
       "method": "original_type_proof"
     },
     {
@@ -60,7 +60,7 @@
     {
       "source_name": "helperForProposition_3_20_sqrtShiftedSeq_zero_eq_absFun",
       "certificate": "recovered_9",
-      "public_reference": "_root_.helperForProposition_3_20_sqrtShiftedSeq_zero_eq_absFun",
+      "public_reference": "_root_.sqrtShiftedSeq_zero",
       "method": "original_type_proof"
     },
     {
@@ -108,19 +108,19 @@
     {
       "source_name": "helperForProposition_3_20_norm_sqrtShiftedSeq_sub_absFun_le_inv",
       "certificate": "recovered_17",
-      "public_reference": "_root_.helperForProposition_3_20_norm_sqrtShiftedSeq_sub_absFun_le_inv",
+      "public_reference": "_root_.norm_sqrtShiftedSeq_sub_abs_le_inv",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_20_inner_ne_zero_of_one_le",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForProposition_3_20_inner_ne_zero_of_one_le",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Calculus.UniformLimitExamples.0.sqrtShiftedSeq_inner_ne_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_3_20_differentiableAt_sqrtShiftedSeq_of_one_le",
       "certificate": "recovered_19",
-      "public_reference": "_root_.helperForProposition_3_20_differentiableAt_sqrtShiftedSeq_of_one_le",
+      "public_reference": "_root_.differentiableAt_sqrtShiftedSeq",
       "method": "original_type_proof"
     },
     {
@@ -162,13 +162,13 @@
     {
       "source_name": "helperForTheorem_3_9_integral_error_bound_on_uIcc",
       "certificate": "recovered_26",
-      "public_reference": "_root_.helperForTheorem_3_9_integral_error_bound_on_uIcc",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.integral_error_bound\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_9_dist_bound_fn_to_flim",
       "certificate": "recovered_27",
-      "public_reference": "_root_.helperForTheorem_3_9_dist_bound_fn_to_flim",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Calculus.UniformLimitsDeriv.0.UniformLimitsDeriv.dist_le_base_error_add_integral_error\")",
       "method": "original_type_proof"
     },
     {
@@ -204,19 +204,19 @@
     {
       "source_name": "helperForTheorem_3_10_continuous_subtype_derivPartialSum",
       "certificate": "recovered_33",
-      "public_reference": "_root_.helperForTheorem_3_10_continuous_subtype_derivPartialSum",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Calculus.IntervalExtension.0.IntervalExtension.continuous_derivPartialSum_restrict\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_10_hasDerivAt_liftedPartialSum",
       "certificate": "recovered_34",
-      "public_reference": "_root_.helperForTheorem_3_10_hasDerivAt_liftedPartialSum",
+      "public_reference": "_root_.hasDerivAt_derivPartialSumExtension",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForTheorem_3_10_deriv_liftedPartialSum",
       "certificate": "recovered_35",
-      "public_reference": "_root_.helperForTheorem_3_10_deriv_liftedPartialSum",
+      "public_reference": "_root_.deriv_derivPartialSumExtension",
       "method": "original_type_proof"
     },
     {
@@ -244,12 +244,18 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "e7876bc87d51bb25e3d47b611d82bf988c3dd4283017e8a977ea85b3f6e0eee5",
-  "source_target_sha256": "d3ba1b688d99080718e5e9532701404bf0cce03bcb2020d0007d51cbaa5a4009",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "1c177392bdf8e7b7fe867638da35cb3ea8722d1b409114d81cb63258c5c0ca84",
+  "source_target_sha256": "f6259a3363ce2db2d16f7902bc8da97361af04dc510108717305653445f5349b"
 }

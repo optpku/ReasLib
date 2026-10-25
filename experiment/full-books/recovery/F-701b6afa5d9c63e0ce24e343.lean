@@ -1,14 +1,16 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_3
+import ReasLib.Analysis.Matrix.OperatorNorm
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_701b6afa5d9c63e0ce24e343
 
+open _root_.Matrix
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 namespace Matrix
 
@@ -18,8 +20,8 @@ section
 
 variable {m n : ℕ}
 
-/-  The real-valued maximum absolute column sum of a real matrix. This is the source-facing
-quantity appearing in Proposition 1.3. -/
+                                                                                           
+                                         
 
 def recovered_0 (A : Matrix (Fin m) (Fin n) ℝ) : ℝ :=
   ((Finset.univ : Finset (Fin n)).sup fun j : Fin n ↦

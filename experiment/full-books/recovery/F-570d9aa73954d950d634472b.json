@@ -6,103 +6,103 @@
     {
       "source_name": "dual_projected_subgradient_lp_score_vector",
       "certificate": "recovered_0",
-      "public_reference": "_root_.dual_projected_subgradient_lp_score_vector",
+      "public_reference": "_root_.DualProjectedSubgradientLP.scoreVector",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_score_vector_apply",
       "certificate": "recovered_1",
-      "public_reference": "_root_.dual_projected_subgradient_lp_score_vector_apply",
+      "public_reference": "_root_.DualProjectedSubgradientLP.scoreVector_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_selected_index",
       "certificate": "recovered_2",
-      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index",
+      "public_reference": "_root_.DualProjectedSubgradientLP.selectedIndex",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_primal_vertex",
       "certificate": "recovered_3",
-      "public_reference": "_root_.dual_projected_subgradient_lp_primal_vertex",
+      "public_reference": "_root_.DualProjectedSubgradientLP.primalVertex",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_primal_vertex_eq",
       "certificate": "recovered_4",
-      "public_reference": "_root_.dual_projected_subgradient_lp_primal_vertex_eq",
+      "public_reference": "_root_.DualProjectedSubgradientLP.primalVertex_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_residual_vector",
       "certificate": "recovered_5",
-      "public_reference": "_root_.dual_projected_subgradient_lp_residual_vector",
+      "public_reference": "_root_.DualProjectedSubgradientLP.residualVector",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_residual_vector_apply",
       "certificate": "recovered_6",
-      "public_reference": "_root_.dual_projected_subgradient_lp_residual_vector_apply",
+      "public_reference": "_root_.DualProjectedSubgradientLP.residualVector_apply",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_multiplier_update",
       "certificate": "recovered_7",
-      "public_reference": "_root_.dual_projected_subgradient_lp_multiplier_update",
+      "public_reference": "_root_.DualProjectedSubgradientLP.multiplierUpdate",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_method",
       "certificate": "recovered_8",
-      "public_reference": "_root_.dual_projected_subgradient_lp_method",
+      "public_reference": "_root_.DualProjectedSubgradientLP.iterate",
       "method": "original_definition_equality"
     },
     {
       "source_name": "dual_projected_subgradient_lp_selected_index_iterate",
       "certificate": "recovered_9",
-      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate",
+      "public_reference": "_root_.DualProjectedSubgradientLP.selectedIndexIterate",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_primal_iterate",
       "certificate": "recovered_10",
-      "public_reference": "_root_.dual_projected_subgradient_lp_primal_iterate",
+      "public_reference": "_root_.DualProjectedSubgradientLP.primalIterate",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_index_rule_is_admissible",
       "certificate": "recovered_11",
-      "public_reference": "_root_.dual_projected_subgradient_lp_index_rule_is_admissible",
+      "public_reference": "_root_.DualProjectedSubgradientLP.IsAdmissible",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "dual_projected_subgradient_lp_method_zero",
       "certificate": "recovered_12",
-      "public_reference": "_root_.dual_projected_subgradient_lp_method_zero",
+      "public_reference": "_root_.DualProjectedSubgradientLP.iterate_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_selected_index_iterate_eq",
       "certificate": "recovered_13",
-      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate_eq",
+      "public_reference": "_root_.DualProjectedSubgradientLP.selectedIndexIterate_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_primal_iterate_eq",
       "certificate": "recovered_14",
-      "public_reference": "_root_.dual_projected_subgradient_lp_primal_iterate_eq",
+      "public_reference": "_root_.DualProjectedSubgradientLP.primalIterate_eq",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_method_succ",
       "certificate": "recovered_15",
-      "public_reference": "_root_.dual_projected_subgradient_lp_method_succ",
+      "public_reference": "_root_.DualProjectedSubgradientLP.iterate_succ",
       "method": "original_type_proof"
     },
     {
       "source_name": "dual_projected_subgradient_lp_selected_index_iterate_minimizes",
       "certificate": "recovered_16",
-      "public_reference": "_root_.dual_projected_subgradient_lp_selected_index_iterate_minimizes",
+      "public_reference": "_root_.DualProjectedSubgradientLP.selectedIndexIterate_minimizes",
       "method": "original_type_proof"
     }
   ],
@@ -111,7 +111,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "f9fbd94409855b1188f1b0637a16e09e794d4e3ecdf0934304004c7958c5ca19",
-  "source_target_sha256": "64c199895b679b6e479676ff6eceaeb6615728fb2caaaa173eb96985b516b026"
+  "certificate_sha256": "7af55365de65f59a99c6ca1c8c3e024a5bbbd139ad2c0428171420acb34063cf",
+  "source_target_sha256": "fa5b4bf863fb4bf070cc165878a88d6ef15a859c4f64f9813418cd73c32050dd"
 }

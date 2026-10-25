@@ -1,0 +1,40 @@
+{
+  "revision_id": "bcd-variable-029",
+  "status": "accepted",
+  "base_commit": "be2cacc005218fde46106ec048297a6bc06b1765",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/bcd-variable-029-validation.json",
+    "sha256": "47b0d0b1550a8e9f13954c793b2cd6cbd153188a03650d463bc430069494f724"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_bcd_variable.py",
+    "sha256": "c75a22273d2d14f7d6398dbeae4e441f5009a099fe112e2182860d93d6028a53"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/bcd-variable-029-effects.json",
+    "sha256": "870824f22f56b20782cb604c614c6ab556c08a7dbe42578383c73839d8d82506"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "affected_bcd_sources": 53,
+  "new_public_theorems": 6,
+  "new_public_definitions": 0,
+  "new_public_modules": 0,
+  "existing_complete_public_types_preserved": 17,
+  "inherited_full_old_type_certificates": 8,
+  "core_modules_compiled": 7,
+  "consumers_compiled": 66,
+  "variable_step_finite_length_and_same_point_critical_convergence": true,
+  "step_convergence_or_monotonicity_required": false,
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 35,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_utc": "2026-10-24T15:59:01.588919+00:00"
+}

@@ -1,0 +1,36 @@
+{
+  "verdict": "approved",
+  "revision_id": "kl-tail-044",
+  "plan_version": 3,
+  "base_commit": "b86488c23d88e08e80d33b9d78bee70f20e55309",
+  "reviewer": "canonical_api_audit",
+  "scope": "Frozen mathematical/API additions, final usage examples, final plan",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "sha256": "84c8a26591ab345b1f0a65695fc46f722843f98dccb9a0a19e700985186f99c2"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "sha256": "dbaf94f9b8a92c5e9c7237d2432672abeeacf19be16ff0af417894e35e626aa1"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LocalKLRateSmoke.lean",
+      "sha256": "20053343dc5497d8070a5a607dcb97141403e4fb78c6919580ebb434cb2c136e"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/kl-tail-044-plan.json",
+      "sha256": "e89509c6e339f0c5177f0c010b9ac15e94db11343d1514e602cd44939baceaae"
+    }
+  ],
+  "review_notes": [
+    "Both mathematical source hashes unchanged from approved version2; old statements/proofs retained. Final plan only adds example/compiler metadata.",
+    "Actual sequential BCD quadratic orbit on WithLp2(Real x Real), unequal steps1/2 and1/3, slice gradients and genuine proximal updates proved.",
+    "Every displacement is nonzero; true limiting singleton provides nonvacuous positive-energy sqrtKL. All same-limit convergence/local-rate hypotheses proved before API use.",
+    "Initial point outside supplied unit-ball neighbourhood, so no orbit-wide entry assumption.",
+    "Separate tail example has initial energy-7 and arbitrary initial point, then zero; tests invalid globaldescent prefix and beta0/zero-energy boundary.",
+    "Two Omega-generated proof constants are compiler auxiliaries, not mathematical gains. Two new public theorems; no new definition/manually introduced helper.",
+    "Approval covers math/API/examples/finalplan. Actual path compile/export acceptance is independently root/source reviewer scope; reviewer ran no Lean or writes."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "revision_id": "docs-publication-049",
+  "remote": "https://github.com/optpku/ReasLib.git",
+  "branch": "optlib-merge",
+  "original_local_tip": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "remote_parent": "a43f006ebcd291873f34a603968aad726cf4cad6",
+  "unpublished_commits_archived": 236,
+  "history_bundle": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/optlib-merge-prepublication.bundle",
+    "sha256": "2205dfea202285d3a062c36e88ab8101fdeada39fbe1b49ecf710939faa7340b"
+  },
+  "history_bundle_bytes": 28546245,
+  "history_bundle_complete_restore_verified": true,
+  "uncommitted_backup": {
+    "path": "experiment/optlib-merge/runtime/docs-publication-049/uncommitted-prepublication-manifest.json",
+    "sha256": "e050d684665a61ae1c033fcba4c5fde1791b187852bd2d7644aadd89cfc9cd55"
+  },
+  "validation_archive": {
+    "path": "experiment/optlib-merge/docs/history/validation-snapshots.tar.gz",
+    "sha256": "d88b4ce73bb769b63027bba3a3cdb2003529b38b7e4cc88e43ee9db31e1cee3a"
+  },
+  "validation_archive_entries": 58,
+  "validation_archive_restore_into_empty_tree_verified": true,
+  "mathematical_acceptance": {
+    "path": "experiment/optlib-merge/docs/sqrt-uniform-046-checkpoint.json",
+    "sha256": "add900c88f1cf728c225a275080429ff7ecd8a578016773291e9da26f2fa8c84"
+  },
+  "doc_validation": {
+    "path": "experiment/optlib-merge/docs/docs-publication-049-validation.json",
+    "sha256": "c487a64ecf580e0b36b20b7fba3a7d886968842c8970e9a9e46a691419b346c2"
+  },
+  "human_authorized_squash": true,
+  "force_push": false,
+  "other_branch_updates": false,
+  "automation_status": "PAUSED",
+  "push_refspec": "refs/heads/optlib-merge:refs/heads/optlib-merge",
+  "largest_planned_blob_bytes": 47940518
+}

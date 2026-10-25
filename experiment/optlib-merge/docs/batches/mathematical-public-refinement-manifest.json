@@ -1,0 +1,429 @@
+{
+  "schema_version": 1,
+  "revision_id": "architecture-020",
+  "base_commit": "c972c9cc6a1c42c21b9d99383de59895209ba2f1",
+  "kind": "already_accepted_sources_public_refinement",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "refined_source_ids": [
+    "OPTLIB-0244",
+    "OPTLIB-0245",
+    "OPTLIB-0251",
+    "OPTLIB-0252",
+    "OPTLIB-0253",
+    "OPTLIB-0254",
+    "OPTLIB-0257",
+    "OPTLIB-0772",
+    "OPTLIB-0773",
+    "OPTLIB-0774",
+    "OPTLIB-0775",
+    "OPTLIB-0779",
+    "OPTLIB-0780",
+    "OPTLIB-0786",
+    "OPTLIB-0815"
+  ],
+  "new_source_acceptances": 0,
+  "new_public_declarations": [
+    "HasStrictFDerivAt.exists_curve_lift",
+    "HasDerivAt.mem_posTangentConeAt",
+    "exists_feasible_curve_of_linearIndependent",
+    "IsLocalMinOn.exists_lagrange_multipliers_of_constraint_qualification",
+    "isMaxOn_lagrangian_dual_objective_of_isMinOn",
+    "BCD.IsOrbit.descent_with_coefficient",
+    "BCD.IsOrbit.tendsto_values_subseq",
+    "BCD.IsOrbit.isCritical_of_mapClusterPt",
+    "tendsto_of_norm_sub_div_norm_tendsto_zero",
+    "AntilipschitzWith.tendsto_of_dist_div_norm_tendsto_zero"
+  ],
+  "public_modules": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Implicit.lean",
+      "sha256": "4540cd85d7b8e732e38ad7fc18effc9cb0b6d78e51c585dc04512ee436d715b2"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Curve.lean",
+      "sha256": "da804fdb7a7e017d8fc5d47de4935ea1b3e4a233cbbca45732df37f774660aa5"
+    },
+    {
+      "path": "ReasLib/Optimization/Constraints/Qualification.lean",
+      "sha256": "54c71cfec0666481cec3efef1b9ebff09639c562f02a75342d31e5d4bea3426a"
+    },
+    {
+      "path": "ReasLib/Optimization/Optimality/KKT.lean",
+      "sha256": "bb26c57ae61d9bf9e865b6d4eb53117b626a49c9110cd1ac54afbd0fc09c348b"
+    },
+    {
+      "path": "ReasLib/Optimization/Duality/Lagrangian.lean",
+      "sha256": "acec18dbde4ee17c2fe0fce1cc9b8ff01787ca3b2160dc0cade66e9458f5d4d2"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "sha256": "4fec0f95d67926cd3e201abdef7c00ccc47efb49e8569830b3f66aeeec70b5dc"
+    },
+    {
+      "path": "ReasLib/Analysis/Normed/Convergence.lean",
+      "sha256": "cf3a61a756b7c4e7bfbfcad07fee1e345d6856d8fea573c84422ead15f3b1d8d"
+    }
+  ],
+  "original_contracts": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/final-convergence-source-4.13-contracts.json",
+      "sha256": "bd3c343b1268f542c06b692f7d6f0f382122d5a93a79cb698b603a12df9dd713"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+      "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/weak-duality-source-4.13-contracts.json",
+      "sha256": "7ad9c9b89e6e387c9f468bf4e0f48cca5dd563cf1a997e050a7e5489e10cd3bb"
+    }
+  ],
+  "bindings": [
+    {
+      "source_id": "OPTLIB-0244",
+      "source_entry_sha256": "46c5e1b5b5dab686b04fd3d23171f41cb45b95fec541e3cab47ca84ca356b366",
+      "original_contract_sha256": "e3d7a334218189f4c4801e648338082e5c1d0e1f921c8ff1c4ea686c923c5aee",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/OptlibSourceResources2.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.SourceResources.File2.source_0244"
+        ],
+        "commit": "352b69ae6b8e1d9acc4ade12f6f2767a9b093244",
+        "owner_revision": "architecture-015"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.descent_with_coefficient"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.Sufficient_Descent1",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Exact coefficient rho=(gamma-1)*L restored from (1/t-L)/2."
+    },
+    {
+      "source_id": "OPTLIB-0245",
+      "source_entry_sha256": "3658604610aff6d6a25c6b84582005bbda12bc12fb850e4808eb75baffbbc64d",
+      "original_contract_sha256": "73eb79dfada0ab44577e93ff5a618d9f4cab44c441866de69577d4634da86ba8",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/OptlibSourceResources2.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.SourceResources.File2.source_0245"
+        ],
+        "commit": "352b69ae6b8e1d9acc4ade12f6f2767a9b093244",
+        "owner_revision": "architecture-015"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.descent_with_coefficient"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.Sufficient_Descent2",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Squared block norm decomposition of the same exact descent coefficient."
+    },
+    {
+      "source_id": "OPTLIB-0251",
+      "source_entry_sha256": "bbb6e6040995e6e7484d66602c3c199bbcae419436b160adca6d393c174b417c",
+      "original_contract_sha256": "3f4320641c9752d1fb78557564643f89f9f8d159b513b132eb99c036ee912fd9",
+      "historical_target": {
+        "files": [
+          "ReasLib/Optimization/Proximal/Nonconvex.lean"
+        ],
+        "declarations": [
+          "tendsto_value_of_eventually_mem_prox"
+        ],
+        "commit": "21850e3850b44538f80f73b9d6b73668c857437f",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.tendsto_values_subseq"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.fconv",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "First component value convergence with only point lower semicontinuity in the formal core."
+    },
+    {
+      "source_id": "OPTLIB-0252",
+      "source_entry_sha256": "9ae6708936b8e09747d38981ab6459e9ecbe755ce23e67488ad7efb5d8965534",
+      "original_contract_sha256": "8c7c1deedfac15fceb573696041f92d327dd908db73525305d3eca7e3c6ae690",
+      "historical_target": {
+        "files": [
+          "ReasLib/Optimization/Proximal/Nonconvex.lean"
+        ],
+        "declarations": [
+          "tendsto_value_of_eventually_mem_prox"
+        ],
+        "commit": "21850e3850b44538f80f73b9d6b73668c857437f",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.tendsto_values_subseq"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.gconv",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Second component value convergence along the same source subsequence."
+    },
+    {
+      "source_id": "OPTLIB-0253",
+      "source_entry_sha256": "72cc28c4b926cd24d5b23cfc8b0d4a63a22aeb2f3ef450c28ef73f67af56dd4d",
+      "original_contract_sha256": "19ef7c18b15f070e4486ff8e39e392deabddb97e7dd0c81c85b9149092e0a072",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/OptlibSourceResources2.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.SourceResources.File2.source_0253"
+        ],
+        "commit": "352b69ae6b8e1d9acc4ade12f6f2767a9b093244",
+        "owner_revision": "architecture-015"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.tendsto_values_subseq"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.psiconv",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Total objective convergence from component values and the continuous coupling."
+    },
+    {
+      "source_id": "OPTLIB-0254",
+      "source_entry_sha256": "743c01e3da0874e2955fa4441e6deb0c9838f8d8250d6aaf8db0217d37f18256",
+      "original_contract_sha256": "3c4a404e6d24bacfe72b0d1435d80cffea2777a81f627c5c438ab7bafa4b71d2",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/OptlibSourceResources2.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.SourceResources.File2.source_0254"
+        ],
+        "commit": "352b69ae6b8e1d9acc4ade12f6f2767a9b093244",
+        "owner_revision": "architecture-015"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.isCritical_of_mapClusterPt"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.limitset_property_1",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Compact bounded-orbit cluster existence and KL-free formal criticality of each cluster."
+    },
+    {
+      "source_id": "OPTLIB-0257",
+      "source_entry_sha256": "b8c16c98e1e89610e1ff02b333170500fe598328f8f75d4ac280f34f66d0beac",
+      "original_contract_sha256": "c870de929e1cf296699fa51d26a9e578e7ad9a903e0caa985832bca63bd08bca",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/OptlibSourceResources2.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.SourceResources.File2.source_0257"
+        ],
+        "commit": "352b69ae6b8e1d9acc4ade12f6f2767a9b093244",
+        "owner_revision": "architecture-015"
+      },
+      "public_targets": [
+        "BCD.IsOrbit.tendsto_values_subseq"
+      ],
+      "recovery_declaration": "OptlibRecovery.BCDFinePublic.limitset_property_4",
+      "recovery_path": "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean",
+      "relationship": "Formal antitone objective limit and the matching cluster objective value."
+    },
+    {
+      "source_id": "OPTLIB-0772",
+      "source_entry_sha256": "699135e68212624b8178e40e47a4184b8f1e7a1e9357c255117d0c7f9f7339f9",
+      "original_contract_sha256": "533919c1a6b4e99db0da28fba6692e5bb60414011dda14effc4880947903c93d",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/ConstrainedSourceResources.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.Constrained.comap2"
+        ],
+        "commit": "b200116b1d8f76a5b3d2b160f99227f55137d4b2",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "tendsto_of_norm_sub_div_norm_tendsto_zero"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.comap2",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Canonical relative norm error criterion; source nonzero condition derived explicitly."
+    },
+    {
+      "source_id": "OPTLIB-0773",
+      "source_entry_sha256": "e8996187e2253145f08d0b6e5921a892b5e575700ddc852c70b80b9c6e6c1c14",
+      "original_contract_sha256": "ed76ef1323df1ea83677d56bf84eb34c4634d61412003f954bb22e9e2abdb7eb",
+      "historical_target": {
+        "files": [
+          "experiment/optlib-merge/tests/ConstrainedSourceResources.lean"
+        ],
+        "declarations": [
+          "OptlibRecovery.Constrained.LICQ_tendsto"
+        ],
+        "commit": "b200116b1d8f76a5b3d2b160f99227f55137d4b2",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "AntilipschitzWith.tendsto_of_dist_div_norm_tendsto_zero"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.LICQ_tendsto",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Antilipschitz relative residual criterion preserving weak pathwise Rz and explicit dtend; no strict derivative added."
+    },
+    {
+      "source_id": "OPTLIB-0774",
+      "source_entry_sha256": "fb1a8fd88e1782f7e116b875f095053e2689d78da8cc1a1964351e2ff226bd27",
+      "original_contract_sha256": "e871cb5a2782099c524799fc10ce06e15e727fa7798466c15456f05992842670",
+      "historical_target": {
+        "files": [
+          ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean"
+        ],
+        "declarations": [
+          "HasStrictFDerivAt.localInverse_apply_image",
+          "HasStrictFDerivAt.eventually_right_inverse",
+          "HasStrictFDerivAt.to_localInverse",
+          "HasDerivAt.tendsto_slope_zero_right"
+        ],
+        "commit": "1f98a0aab27166dab15e4e106cf2cd60812b68da",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "HasStrictFDerivAt.exists_curve_lift",
+        "HasDerivAt.mem_posTangentConeAt",
+        "exists_feasible_curve_of_linearIndependent"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.LICQ_linearized_feasible_directions_sub_posTangentCone",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Formal surjective strict derivative curve lift and independent active gradients supply a feasible curve; the same curve supplies both modern tangent usage and exact legacy sequence transport."
+    },
+    {
+      "source_id": "OPTLIB-0775",
+      "source_entry_sha256": "8b86ad0e7cf7b9eeda636f0e2923b2d0cd83a485b5f8c886e1abf83390bdc54f",
+      "original_contract_sha256": "7c837d4739b875456b20dd6a87022223b2f1382513947cc75e84fae40088c60e",
+      "historical_target": {
+        "files": [
+          ".lake/packages/mathlib/Mathlib/Analysis/Calculus/InverseFunctionTheorem/FDeriv.lean",
+          ".lake/packages/mathlib/Mathlib/Analysis/Calculus/Deriv/Slope.lean"
+        ],
+        "declarations": [
+          "HasStrictFDerivAt.localInverse_apply_image",
+          "HasStrictFDerivAt.eventually_right_inverse",
+          "HasStrictFDerivAt.to_localInverse",
+          "HasDerivAt.tendsto_slope_zero_right"
+        ],
+        "commit": "1f98a0aab27166dab15e4e106cf2cd60812b68da",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "exists_feasible_curve_of_linearIndependent"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.LICQ_linearized_feasible_directions_eq_posTangentCone",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Reverse canonical derivative tangent inclusion plus the same formal feasible-curve chain."
+    },
+    {
+      "source_id": "OPTLIB-0779",
+      "source_entry_sha256": "4a6f9bb208750d358f1153f79765b6a070fb874dc4f21ca88c74f3294d5c835d",
+      "original_contract_sha256": "106ac4046e6f651edd37eb63444397a1d145262cf6c2fdf9e086c68ea2e5c669",
+      "historical_target": {
+        "files": [
+          "ReasLib/Analysis/Convex/FarkasMixed.lean"
+        ],
+        "declarations": [
+          "farkas_lemma_mixed"
+        ],
+        "commit": "1b007f3ba424ad33f7d6836fd9156b13bdf57b36",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "IsLocalMinOn.exists_lagrange_multipliers_of_constraint_qualification"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.first_order_neccessary_general",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Formal CQ-to-KKT with explicit derivatives, free equality multipliers, nonnegative inequality multipliers and complementarity."
+    },
+    {
+      "source_id": "OPTLIB-0780",
+      "source_entry_sha256": "972753c4389df2896472c85378116ee133cf302ddd1f4a2ac5496f9a3c298df0",
+      "original_contract_sha256": "fd0d8b0ba15b48877262390712543daa9027cb2f914fd9d6831a10007bf6917c",
+      "historical_target": {
+        "files": [
+          "ReasLib/Analysis/Convex/FarkasMixed.lean"
+        ],
+        "declarations": [
+          "farkas_lemma_mixed"
+        ],
+        "commit": "1f98a0aab27166dab15e4e106cf2cd60812b68da",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "IsLocalMinOn.exists_lagrange_multipliers_of_constraint_qualification",
+        "exists_feasible_curve_of_linearIndependent"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.first_order_neccessary_LICQ",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "LICQ feasible-curve CQ followed by the same formal general KKT theorem."
+    },
+    {
+      "source_id": "OPTLIB-0786",
+      "source_entry_sha256": "137552ed9be2ad408c8f2ef58b358f3269e5bd020f6f553b58c8f4158316bb3e",
+      "original_contract_sha256": "b20bdd2f0d23f8d131a7fb617181aeb58e92660a041c354841986ebe2826bf32",
+      "historical_target": {
+        "files": [
+          "ReasLib/Analysis/Convex/FarkasMixed.lean"
+        ],
+        "declarations": [
+          "farkas_lemma_mixed"
+        ],
+        "commit": "1f98a0aab27166dab15e4e106cf2cd60812b68da",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "IsLocalMinOn.exists_lagrange_multipliers_of_constraint_qualification"
+      ],
+      "recovery_declaration": "OptlibRecovery.ConstrainedPublic.first_order_neccessary_LinearCQ",
+      "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+      "relationship": "Existing formal affine feasible-direction ray CQ followed by the same formal general KKT theorem."
+    },
+    {
+      "source_id": "OPTLIB-0815",
+      "source_entry_sha256": "693b6455485f94b15d3b1603910901c95158eeb0d5c50cc90b40a8281b210d28",
+      "original_contract_sha256": "445cbb8cdd088d8fcd179de15f7f40c71c37c034cc5245e7611530b0a43e1678",
+      "historical_target": {
+        "files": [
+          "ReasLib/Optimization/Duality/Lagrangian.lean"
+        ],
+        "declarations": [
+          "lagrangian_dual_objective_le_sInf_of_penalty_nonpos",
+          "lagrangian_dual_objective_eq_of_isMinOn_of_penalty_eq_zero"
+        ],
+        "commit": "c1b190182e5279a168946fc3fb3d8eaa85767938",
+        "owner_revision": "architecture-012"
+      },
+      "public_targets": [
+        "isMaxOn_lagrangian_dual_objective_of_isMinOn"
+      ],
+      "recovery_declaration": "OptlibRecovery.DualityPublic.optimal_multipliers_solution_dual_problem",
+      "recovery_path": "experiment/optlib-merge/tests/DualityPublicRefinementRecovery.lean",
+      "relationship": "Canonical convex Lagrangian minimizer, zero complementary penalty, and generic EReal dual argmax; original dual-domain toReal transport retains exclusion of bottom."
+    }
+  ],
+  "recovery_path": "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+  "recovery_paths": [
+    "experiment/optlib-merge/tests/ConstrainedPublicRefinementRecovery.lean",
+    "experiment/optlib-merge/tests/DualityPublicRefinementRecovery.lean",
+    "experiment/optlib-merge/tests/BCDFinePublicRecovery.lean"
+  ],
+  "smoke_path": "experiment/optlib-merge/tests/MathematicalPublicRefinementSmoke.lean",
+  "minimum_usage_examples": 10,
+  "semantic_boundaries": [
+    "No new problem/auxiliary data class or duplicated source definitions.",
+    "Full exact originaltypes restored including unused Complete/Proper/C1/Setting assumptions.",
+    "No new strict derivative assumption on0773 weak pathwise relative residual.",
+    "Old cone sequence transport explicit; modern/legacy cone not defeq.",
+    "KKT explicit gradients; no default-zero gradient shortcut for nondifferentiability.",
+    "Dual equalitymultipliersfree, EReal.toReal comparisons respect original exclude-bottom domain; include selectedmultiplierfeasibility.",
+    "BCD coefficient(1/t-L)/2 exact inclL0; noKL/Proper/bounded/global lower in givenclustercriticalorpointLSCvaluescore.",
+    "New core never imports source/test layer.",
+    "Every815ID and439units/gates/history retained; source-covered auxiliaries reused withrecords."
+  ]
+}

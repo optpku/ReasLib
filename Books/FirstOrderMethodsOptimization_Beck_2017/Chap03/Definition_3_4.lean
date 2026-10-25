@@ -1,70 +1,41 @@
-import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.LinearAlgebra.Matrix.DotProduct
-import Mathlib.Data.EReal.Operations
-import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+module
 
--- Declarations for this item will be appended below by the statement pipeline.
-
-noncomputable section
+public import ReasLib.Optimization.Duality.Lagrangian
 
 universe u
-
-/- Definition 3.4 is `source-facing` in the inequality-constrained duality API. Its primitive data
-are the Lagrangian and the resulting dual objective. Chapter 2's `effective_domain` remains the
-owner abstraction for finite-valued loci, but the multiplier nonnegativity condition belongs to
-the separate source-facing dual-domain layer rather than being folded into the dual objective
-itself. Accordingly, `q` is the raw Lagrangian infimum, while the admissible dual multipliers are
-described by coordinatewise nonnegativity together with lower-finiteness of `q`. -/
 
 section
 
 variable {E : Type u} {m : ℕ}
 variable (X : Set E) (f : E → ℝ) (g : E → EuclideanSpace ℝ (Fin m))
 
-local notation "MultiplierSpace" => EuclideanSpace ℝ (Fin m)
+#check (_root_.lagrangian : (E → ℝ) → (E → EuclideanSpace ℝ (Fin m)) →
+  EuclideanSpace ℝ (Fin m) → E → ℝ)
 
-/-- The Lagrangian associated to `f`, the inequality-constraint map `g`, and a multiplier vector. -/
-def lagrangian (multiplier : MultiplierSpace) : E → ℝ :=
-  fun x ↦ f x + dotProduct multiplier (g x)
+/- Definition 3.4: The Lagrangian is the objective value plus the Euclidean pairing of the
+multiplier with the constraint vector, L(λ, x) = f(x) + λᵀ g(x). -/
+#check (_root_.lagrangian_apply f g : ∀ (multiplier : EuclideanSpace ℝ (Fin m)) (x : E),
+  lagrangian f g multiplier x = f x + dotProduct multiplier (g x))
 
--- Proof sketch: unfold `lagrangian`; the statement is exactly its defining formula.
-/-- The Lagrangian is the objective value plus the Euclidean pairing of the multiplier with the
-constraint vector. -/
-@[simp] theorem lagrangian_apply (multiplier : MultiplierSpace) (x : E) :
-    lagrangian f g multiplier x = f x + dotProduct multiplier (g x) :=
-  rfl
+/- The dual objective is the unrestricted extended-real infimum of the Lagrangian over X;
+nonnegativity of multipliers is imposed separately in the dual effective domain. -/
+#check (_root_.lagrangian_dual_objective : Set E → (E → ℝ) →
+  (E → EuclideanSpace ℝ (Fin m)) → EuclideanSpace ℝ (Fin m) → EReal)
 
-/-- Definition 3.4: the Lagrangian dual objective function of the constrained problem
-`min {f x : g x ≤ 0, x ∈ X}`. It is the infimum of the Lagrangian over `X`; the coordinatewise
-nonnegativity restriction on multipliers is imposed separately in the dual-domain layer. -/
-def lagrangian_dual_objective (multiplier : MultiplierSpace) : EReal :=
-  sInf ((fun x : E ↦ (lagrangian f g multiplier x : EReal)) '' X)
-
--- Proof sketch: unfold `lagrangian_dual_objective`; the statement is exactly its defining
--- infimum formula.
-/-- Evaluating the dual objective at a multiplier gives the infimum of the `EReal`-valued
-Lagrangian over `X`. -/
-theorem lagrangian_dual_objective_eq_sInf
-    (multiplier : MultiplierSpace) :
+#check (_root_.lagrangian_dual_objective_eq_sInf X f g :
+  ∀ (multiplier : EuclideanSpace ℝ (Fin m)),
     lagrangian_dual_objective X f g multiplier =
-      sInf ((fun x : E ↦ (lagrangian f g multiplier x : EReal)) '' X) :=
-  rfl
+      sInf ((fun x : E ↦ (lagrangian f g multiplier x : EReal)) '' X))
 
-/-- The source-facing dual domain consists of the coordinatewise nonnegative multipliers at which
-the negated dual objective belongs to the Chapter 2 owner `effective_domain`. -/
-def lagrangian_dual_effective_domain : Set MultiplierSpace :=
-  {multiplier | ∀ i : Fin m, 0 ≤ multiplier i} ∩
-    effective_domain (fun μ ↦ -lagrangian_dual_objective X f g μ)
+/- The dual effective domain consists of the coordinatewise nonnegative multipliers in the
+effective domain of the negated dual objective. It excludes a dual value of -∞, while allowing
++∞, including the infimum over an empty set. -/
+#check (_root_.lagrangian_dual_effective_domain : Set E → (E → ℝ) →
+  (E → EuclideanSpace ℝ (Fin m)) → Set (EuclideanSpace ℝ (Fin m)))
 
--- Proof sketch: unfold `lagrangian_dual_effective_domain` to `effective_domain (-q)` and use the
--- `EReal` identity `-q(λ) < ⊤ ↔ q(λ) ≠ ⊥ ↔ ⊥ < q(λ)`.
-/-- A multiplier lies in `dom (-q)` exactly when it is coordinatewise nonnegative and the dual
-objective is greater than `-∞` there. -/
-@[simp] theorem mem_lagrangian_dual_effective_domain
-    (multiplier : MultiplierSpace) :
+#check (_root_.mem_lagrangian_dual_effective_domain X f g :
+  ∀ (multiplier : EuclideanSpace ℝ (Fin m)),
     multiplier ∈ lagrangian_dual_effective_domain X f g ↔
-      (∀ i : Fin m, 0 ≤ multiplier i) ∧ ⊥ < lagrangian_dual_objective X f g multiplier := by
-  simp [lagrangian_dual_effective_domain, effective_domain, lt_top_iff_ne_top,
-    EReal.neg_eq_top_iff, bot_lt_iff_ne_bot]
+      (∀ i : Fin m, 0 ≤ multiplier i) ∧ ⊥ < lagrangian_dual_objective X f g multiplier)
 
 end

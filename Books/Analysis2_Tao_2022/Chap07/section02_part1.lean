@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-public import Mathlib.MeasureTheory.OuterMeasure.OfFunction
+public import ReasLib.MeasureTheory.BoxOuterMeasure
 
 @[expose] public section
 
@@ -10,70 +9,57 @@ open scoped BigOperators
 section Chap07
 section Section02
 
-/-- Definition 7.2 (Open box and volume): an open box in `ℝ^n` is specified by coordinate
+/- Definition 7.2 (Open box and volume): an open box in `ℝ^n` is specified by coordinate
 bounds `a_i ≤ b_i`, corresponding to the product set `∏ i, (a_i, b_i)`. -/
-structure OpenBox (n : ℕ) where
-  lower : Fin n → ℝ
-  upper : Fin n → ℝ
-  lower_le_upper : ∀ i, lower i ≤ upper i
+#check (_root_.OpenBox : ℕ → Type)
 
-/-- The subset of `ℝ^n` represented by an open box. -/
-def OpenBox.toSet {n : ℕ} (B : OpenBox n) : Set (Fin n → ℝ) :=
-  {x | ∀ i, x i ∈ Set.Ioo (B.lower i) (B.upper i)}
+/- OpenBox.toSet
+The subset of `ℝ^n` represented by an open box. -/
+#check (_root_.OpenBox.toSet : ∀ {n : ℕ} (B : OpenBox n),
+    Set (Fin n → ℝ))
 
-/-- The volume of an open box, defined as the product of side lengths. -/
-def OpenBox.volume {n : ℕ} (B : OpenBox n) : ℝ :=
-  ∏ i, (B.upper i - B.lower i)
+/- OpenBox.volume
+The volume of an open box, defined as the product of side lengths. -/
+#check (_root_.OpenBox.volume : ∀ {n : ℕ} (B : OpenBox n),
+    ℝ)
 
-/-- Definition 7.3 (Covering by boxes): a family `(B_j)_{j ∈ J}` of boxes in `ℝ^n` covers
+/- Definition 7.3 (Covering by boxes): a family `(B_j)_{j ∈ J}` of boxes in `ℝ^n` covers
 `Ω` when `Ω ⊆ ⋃ j, B_j`. -/
-def IsCoveredByBoxes {n : ℕ} (Ω : Set (Fin n → ℝ)) {J : Type*} (B : J → OpenBox n) : Prop :=
-  Ω ⊆ ⋃ j, (B j).toSet
+#check (_root_.IsCoveredByBoxes : ∀ {n : ℕ} (Ω : Set (Fin n → ℝ)) {J : Type*} (B : J → OpenBox n),
+    Prop)
 
-/-- The raw cover-cost functional used to build `boxOuterMeasure`, normalized so that the
+/- boxOuterMeasureCoverCost
+The raw cover-cost functional used to build `boxOuterMeasure`, normalized so that the
 empty set has cost `0`. -/
-noncomputable def boxOuterMeasureCoverCost (d : ℕ) (Ω : Set (Fin d → ℝ)) : ENNReal :=
-  @ite ENNReal (Ω = (∅ : Set (Fin d → ℝ)))
-    (show Decidable (Ω = (∅ : Set (Fin d → ℝ))) from
-      (Classical.decEq (α := Set (Fin d → ℝ)) Ω (∅ : Set (Fin d → ℝ))))
-    0
-    (sInf
-      {r : ENNReal |
-        ∃ C : ℕ → OpenBox d,
-          IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)})
+#check (_root_.boxOuterMeasureCoverCost : ∀ (d : ℕ) (Ω : Set (Fin d → ℝ)),
+    ENNReal)
 
-/-- The normalized cover-cost functional vanishes on the empty set. -/
-lemma boxOuterMeasureCoverCost_empty (d : ℕ) :
-    boxOuterMeasureCoverCost d ∅ = 0 := by
-  simp [boxOuterMeasureCoverCost]
+/- boxOuterMeasureCoverCost_empty
+The normalized cover-cost functional vanishes on the empty set. -/
+#check (_root_.boxOuterMeasureCoverCost_empty : ∀ (d : ℕ),
+    boxOuterMeasureCoverCost d ∅ = 0)
 
-/-- On nonempty sets, the normalized cover-cost agrees with the raw cover infimum. -/
-lemma boxOuterMeasureCoverCost_eq_rawInf_of_nonempty
-    {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : Ω.Nonempty) :
+/- boxOuterMeasureCoverCost_eq_rawInf_of_nonempty
+On nonempty sets, the normalized cover-cost agrees with the raw cover infimum. -/
+#check (_root_.boxOuterMeasureCoverCost_eq_rawInf_of_nonempty : ∀ {d : ℕ} {Ω : Set (Fin d → ℝ)} (hΩ : Ω.Nonempty),
     boxOuterMeasureCoverCost d Ω =
       sInf
         {r : ENNReal |
           ∃ C : ℕ → OpenBox d,
-            IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)} := by
-  simp [boxOuterMeasureCoverCost, hΩ.ne_empty]
+            IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)})
 
-/-- Definition 7.4 (Outer measure): for `Ω ⊆ ℝ^d`, `boxOuterMeasure d Ω` is the extended
-real infimum of `∑ j, vol(B_j)` over all at-most-countable box covers `(B_j)` of `Ω`. -/
-noncomputable def boxOuterMeasure (d : ℕ) : MeasureTheory.OuterMeasure (Fin d → ℝ) :=
-  MeasureTheory.OuterMeasure.ofFunction
-    (boxOuterMeasureCoverCost d)
-    (boxOuterMeasureCoverCost_empty d)
+/- Definition 7.4 (Outer measure): `boxOuterMeasure d` is the outer-measure envelope
+of the empty-normalized cost of covers by sequences `ℕ → OpenBox d`. This sequence-cover
+convention gives infinite outer measure to the universal set in dimension zero. -/
+#check (_root_.boxOuterMeasure : ∀ (d : ℕ),
+    MeasureTheory.OuterMeasure (Fin d → ℝ))
 
-/-- Defining infimum formula for `boxOuterMeasure` evaluated on a set `Ω`. -/
-lemma boxOuterMeasure_apply (d : ℕ) (Ω : Set (Fin d → ℝ)) :
+/- boxOuterMeasure_apply
+Defining infimum formula for `boxOuterMeasure` evaluated on a set `Ω`. -/
+#check (_root_.boxOuterMeasure_apply : ∀ (d : ℕ) (Ω : Set (Fin d → ℝ)),
     boxOuterMeasure d Ω =
       ⨅ (t : ℕ → Set (Fin d → ℝ)) (_ : Ω ⊆ ⋃ i, t i),
-        ∑' n, boxOuterMeasureCoverCost d (t n) := by
-  simpa [boxOuterMeasure] using
-    (MeasureTheory.OuterMeasure.ofFunction_apply
-      (m := boxOuterMeasureCoverCost d)
-      (m_empty := boxOuterMeasureCoverCost_empty d)
-      (s := Ω))
+        ∑' n, boxOuterMeasureCoverCost d (t n))
 
 /-- Helper for Proposition 7.1: monotonicity of `boxOuterMeasure` under a box cover. -/
 lemma helperForProposition_7_1_coverMonotone
@@ -90,198 +76,64 @@ lemma helperForProposition_7_1_coverSubadditive
     (MeasureTheory.measure_iUnion_le (μ := boxOuterMeasure d)
       (s := fun j => (B j).toSet))
 
-/-- Helper for Proposition 7.1: identify `OpenBox.volume` with Lebesgue volume on `B.toSet`. -/
-lemma helperForProposition_7_1_openBoxVolume_eqMeasureVolume
-    {d : ℕ} (B : OpenBox d) :
-    MeasureTheory.volume (B.toSet) = ENNReal.ofReal (B.volume) := by
-  have hset : B.toSet = Set.pi Set.univ (fun i => Set.Ioo (B.lower i) (B.upper i)) := by
-    ext x
-    simp [OpenBox.toSet]
-  rw [hset, OpenBox.volume, Real.volume_pi_Ioo]
-  symm
-  exact ENNReal.ofReal_prod_of_nonneg
-    (s := Finset.univ)
-    (f := fun i : Fin d => B.upper i - B.lower i)
-    (fun i _ => sub_nonneg.mpr (B.lower_le_upper i))
+/- helperForProposition_7_1_openBoxVolume_eqMeasureVolume
+Helper for Proposition 7.1: identify `OpenBox.volume` with Lebesgue volume on `B.toSet`. -/
+#check (_root_.OpenBox.measure_toSet : ∀ {d : ℕ} (B : OpenBox d),
+    MeasureTheory.volume (B.toSet) = ENNReal.ofReal (B.volume))
 
-/-- The cover-cost dominates Lebesgue volume on all sets. -/
-lemma helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost
-    {d : ℕ} (Ω : Set (Fin d → ℝ)) :
-    MeasureTheory.volume Ω ≤ boxOuterMeasureCoverCost d Ω := by
-  by_cases hΩ : Ω = ∅
-  · simp [boxOuterMeasureCoverCost, hΩ]
-  · have hΩne : Ω ≠ ∅ := hΩ
-    simp [boxOuterMeasureCoverCost, hΩne]
-    intro r C hcover hr
-    rw [hr]
-    calc
-      MeasureTheory.volume Ω ≤ MeasureTheory.volume (⋃ j, (C j).toSet) :=
-        MeasureTheory.measure_mono hcover
-      _ ≤ ∑' j, MeasureTheory.volume ((C j).toSet) := by
-        simpa using
-          (MeasureTheory.measure_iUnion_le (μ := MeasureTheory.volume)
-            (s := fun j => (C j).toSet))
-      _ = ∑' j, ENNReal.ofReal ((C j).volume) := by
-        refine tsum_congr ?_
-        intro j
-        exact helperForProposition_7_1_openBoxVolume_eqMeasureVolume (B := C j)
+/- helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost
+The cover-cost dominates Lebesgue volume on all sets. -/
+#check (_root_.volume_le_boxOuterMeasureCoverCost : ∀ {d : ℕ} (Ω : Set (Fin d → ℝ)),
+    MeasureTheory.volume Ω ≤ boxOuterMeasureCoverCost d Ω)
 
-/-- Lebesgue volume is bounded above by `boxOuterMeasure`. -/
-lemma helperForProposition_7_1_volume_le_boxOuterMeasure
-    {d : ℕ} (Ω : Set (Fin d → ℝ)) :
-    MeasureTheory.volume Ω ≤ boxOuterMeasure d Ω := by
-  have hle :
-      (MeasureTheory.volume.toOuterMeasure : MeasureTheory.OuterMeasure (Fin d → ℝ)) ≤
-        boxOuterMeasure d := by
-    refine
-      (MeasureTheory.OuterMeasure.le_ofFunction
-        (m := boxOuterMeasureCoverCost d)
-        (m_empty := boxOuterMeasureCoverCost_empty d)
-        (μ := (MeasureTheory.volume.toOuterMeasure : MeasureTheory.OuterMeasure (Fin d → ℝ)))).2
-        ?_
-    intro s
-    simpa using helperForProposition_7_1_volume_le_boxOuterMeasureCoverCost (d := d) s
-  exact hle Ω
+/- helperForProposition_7_1_volume_le_boxOuterMeasure
+Lebesgue volume is bounded above by `boxOuterMeasure`. -/
+#check (_root_.volume_le_boxOuterMeasure : ∀ {d : ℕ} (Ω : Set (Fin d → ℝ)),
+    MeasureTheory.volume Ω ≤ boxOuterMeasure d Ω)
 
-/-- Helper for Proposition 7.1: any countable open-box cover of a box has total volume at
+/- helperForProposition_7_1_openBoxCoverVolumeLowerBound
+Helper for Proposition 7.1: any countable open-box cover of a box has total volume at
 least the covered box volume. -/
-lemma helperForProposition_7_1_openBoxCoverVolumeLowerBound
-    {d : ℕ} (B : OpenBox d) (C : ℕ → OpenBox d)
-    (hcover : IsCoveredByBoxes (B.toSet) C) :
-    ENNReal.ofReal (B.volume) ≤ ∑' j, ENNReal.ofReal ((C j).volume) := by
-  have hmono : MeasureTheory.volume (B.toSet) ≤ MeasureTheory.volume (⋃ j, (C j).toSet) :=
-    MeasureTheory.measure_mono hcover
-  have hsub :
-      MeasureTheory.volume (⋃ j, (C j).toSet) ≤ ∑' j, MeasureTheory.volume ((C j).toSet) := by
-    simpa using
-      (MeasureTheory.measure_iUnion_le (μ := MeasureTheory.volume) (s := fun j => (C j).toSet))
-  calc
-    ENNReal.ofReal (B.volume) = MeasureTheory.volume (B.toSet) := by
-      exact (helperForProposition_7_1_openBoxVolume_eqMeasureVolume (B := B)).symm
-    _ ≤ MeasureTheory.volume (⋃ j, (C j).toSet) := hmono
-    _ ≤ ∑' j, MeasureTheory.volume ((C j).toSet) := hsub
-    _ = ∑' j, ENNReal.ofReal ((C j).volume) := by
-      refine tsum_congr ?_
-      intro j
-      exact helperForProposition_7_1_openBoxVolume_eqMeasureVolume (B := C j)
+#check (_root_.OpenBox.volume_le_coverSum : ∀ {d : ℕ} (B : OpenBox d) (C : ℕ → OpenBox d)
+    (hcover : IsCoveredByBoxes (B.toSet) C),
+    ENNReal.ofReal (B.volume) ≤ ∑' j, ENNReal.ofReal ((C j).volume))
 
 /-- Helper for Proposition 7.1: a canonical zero-volume open box in positive dimension. -/
-def helperForProposition_7_1_zeroVolumeOpenBox (d : ℕ) : OpenBox (d + 1) where
-  lower := fun _ => 0
-  upper := fun _ => 0
-  lower_le_upper := fun _ => le_rfl
+def helperForProposition_7_1_zeroVolumeOpenBox (d : ℕ) : OpenBox (d + 1) :=
+  OpenBox.zero d
 
 /-- Helper for Proposition 7.1: the canonical positive-dimensional zero box has volume `0`. -/
 lemma helperForProposition_7_1_zeroVolumeOpenBox_volume (d : ℕ) :
     (helperForProposition_7_1_zeroVolumeOpenBox d).volume = 0 := by
-  simp [helperForProposition_7_1_zeroVolumeOpenBox, OpenBox.volume]
+  exact OpenBox.volume_zero d
 
 /-- Helper for Proposition 7.1: in positive dimension, each open box has outer measure equal
 to its box volume. -/
 lemma helperForProposition_7_1_openBoxOuterEqVolume
     (d : ℕ) (B : OpenBox (d + 1)) :
     boxOuterMeasure (d + 1) (B.toSet) = ENNReal.ofReal (B.volume) := by
-  let Z : OpenBox (d + 1) := helperForProposition_7_1_zeroVolumeOpenBox d
-  let C : ℕ → OpenBox (d + 1) := fun j => if j = 0 then B else Z
-  have hcoverC : IsCoveredByBoxes (B.toSet) C := by
-    intro x hx
-    refine Set.mem_iUnion.mpr ?_
-    refine ⟨0, ?_⟩
-    simpa [C] using hx
-  have hsumC : (∑' j, ENNReal.ofReal ((C j).volume)) = ENNReal.ofReal (B.volume) := by
-    rw [tsum_eq_single 0]
-    · simp [C]
-    · intro j hj
-      simp [C, hj, Z, helperForProposition_7_1_zeroVolumeOpenBox_volume]
-  have hCoverCostUpper :
-      boxOuterMeasureCoverCost (d + 1) (B.toSet) ≤ ENNReal.ofReal (B.volume) := by
-    by_cases hB : B.toSet = ∅
-    · simp [boxOuterMeasureCoverCost, hB]
-    · simp [boxOuterMeasureCoverCost, hB]
-      refine sInf_le ?_
-      exact ⟨C, hcoverC, hsumC.symm⟩
-  have hUpper : boxOuterMeasure (d + 1) (B.toSet) ≤ ENNReal.ofReal (B.volume) := by
-    have hOfLe :
-        boxOuterMeasure (d + 1) (B.toSet) ≤ boxOuterMeasureCoverCost (d + 1) (B.toSet) := by
-      simpa [boxOuterMeasure] using
-        (MeasureTheory.OuterMeasure.ofFunction_le
-          (m := boxOuterMeasureCoverCost (d + 1))
-          (m_empty := boxOuterMeasureCoverCost_empty (d + 1))
-          (s := B.toSet))
-    exact le_trans hOfLe hCoverCostUpper
-  have hLower : ENNReal.ofReal (B.volume) ≤ boxOuterMeasure (d + 1) (B.toSet) := by
-    calc
-      ENNReal.ofReal (B.volume) = MeasureTheory.volume (B.toSet) := by
-        symm
-        exact helperForProposition_7_1_openBoxVolume_eqMeasureVolume (B := B)
-      _ ≤ boxOuterMeasure (d + 1) (B.toSet) :=
-        helperForProposition_7_1_volume_le_boxOuterMeasure (d := d + 1) (Ω := B.toSet)
-  exact le_antisymm hUpper hLower
+  exact boxOuterMeasure_toSet d B
 
-/-- Any nonempty subset of `ℝ^0` has infinite normalized cover-cost. -/
-lemma boxOuterMeasureCoverCost_zeroDim_eq_top
-    {Ω : Set (Fin 0 → ℝ)} (hΩ : Ω.Nonempty) :
-    boxOuterMeasureCoverCost 0 Ω = (⊤ : ENNReal) := by
-  have hΩne : Ω ≠ ∅ := hΩ.ne_empty
-  simp [boxOuterMeasureCoverCost, hΩne]
-  intro r C _ hr
-  rw [hr]
-  have hconst :
-      (fun j : ℕ => ENNReal.ofReal ((C j).volume)) = fun _ : ℕ => (1 : ENNReal) := by
-    funext j
-    simp [OpenBox.volume]
-  rw [hconst, ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero]
+/- boxOuterMeasureCoverCost_zeroDim_eq_top
+Any nonempty subset of `ℝ^0` has infinite normalized cover-cost. -/
+#check (_root_.boxOuterMeasureCoverCost_zeroDim_eq_top : ∀ {Ω : Set (Fin 0 → ℝ)} (hΩ : Ω.Nonempty),
+    boxOuterMeasureCoverCost 0 Ω = (⊤ : ENNReal))
 
-/-- Helper for Proposition 7.1: in dimension `0`, the outer measure of `univ` is `⊤` for this
+/- helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top
+Helper for Proposition 7.1: in dimension `0`, the outer measure of `univ` is `⊤` for this
 box-cover model using `ℕ`-indexed covers. -/
-lemma helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top :
-    boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) = ⊤ := by
-  have hTopLe : (⊤ : ENNReal) ≤ boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) := by
-    rw [boxOuterMeasure_apply]
-    refine le_iInf ?_
-    intro t
-    refine le_iInf ?_
-    intro hcover
-    have hxCover : (Fin.elim0 : Fin 0 → ℝ) ∈ ⋃ i, t i := by
-      exact hcover (by simp)
-    rcases Set.mem_iUnion.mp hxCover with ⟨i, hi⟩
-    have htiNonempty : (t i).Nonempty := ⟨Fin.elim0, hi⟩
-    have htiTop :
-        boxOuterMeasureCoverCost 0 (t i) = (⊤ : ENNReal) :=
-      boxOuterMeasureCoverCost_zeroDim_eq_top htiNonempty
-    have htsumTop : (∑' n, boxOuterMeasureCoverCost 0 (t n)) = (⊤ : ENNReal) := by
-      exact ENNReal.tsum_eq_top_of_eq_top ⟨i, htiTop⟩
-    simpa [htsumTop]
-  exact top_le_iff.mp hTopLe
+#check (_root_.boxOuterMeasure_zero_univ : boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) = ⊤)
 
-/-- Helper for Proposition 7.1: the tsum identity `∑ m(B_j) = ∑ vol(B_j)` in dimension `0`. -/
-lemma helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim
-    (B : ℕ → OpenBox 0) :
-    (∑' j, boxOuterMeasure 0 ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume) := by
-  have hLeft : (∑' j, boxOuterMeasure 0 ((B j).toSet)) = ⊤ := by
-    apply ENNReal.tsum_eq_top_of_eq_top
-    refine ⟨0, ?_⟩
-    simpa [OpenBox.toSet] using helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top
-  have hRight : (∑' j, ENNReal.ofReal ((B j).volume)) = ⊤ := by
-    have hconst :
-        (fun j : ℕ => ENNReal.ofReal ((B j).volume)) = fun _ : ℕ => (1 : ENNReal) := by
-      funext j
-      simp [OpenBox.volume]
-    rw [hconst, ENNReal.tsum_const_eq_top_of_ne_zero one_ne_zero]
-  exact hLeft.trans hRight.symm
+/- helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim
+Helper for Proposition 7.1: the tsum identity `∑ m(B_j) = ∑ vol(B_j)` in dimension `0`. -/
+#check (_root_.tsum_boxOuterMeasure_toSet (d := 0) : ∀ (B : ℕ → OpenBox 0),
+    (∑' j, boxOuterMeasure 0 ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume))
 
-/-- Helper for Proposition 7.1: rewrite the tsum of outer measures of covering boxes
+/- helperForProposition_7_1_tsumOuterEqTsumVolume
+Helper for Proposition 7.1: rewrite the tsum of outer measures of covering boxes
 as the tsum of their volumes. -/
-lemma helperForProposition_7_1_tsumOuterEqTsumVolume
-    {d : ℕ} (B : ℕ → OpenBox d) :
-    (∑' j, boxOuterMeasure d ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume) := by
-  cases d with
-  | zero =>
-      exact helperForProposition_7_1_tsumOuterEqTsumVolume_zeroDim (B := B)
-  | succ d =>
-      refine tsum_congr ?_
-      intro j
-      exact helperForProposition_7_1_openBoxOuterEqVolume (d := d) (B := B j)
+#check (_root_.tsum_boxOuterMeasure_toSet : ∀ {d : ℕ} (B : ℕ → OpenBox d),
+    (∑' j, boxOuterMeasure d ((B j).toSet)) = ∑' j, ENNReal.ofReal ((B j).volume))
 
 /-- Helper for Proposition 7.1: `boxOuterMeasure d Ω` is bounded above by the defining infimum
 over countable box covers. -/
@@ -292,22 +144,7 @@ lemma helperForProposition_7_1_infimumBound
         {r : ENNReal |
           ∃ C : ℕ → OpenBox d,
             IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)} := by
-  have hOfLe : boxOuterMeasure d Ω ≤ boxOuterMeasureCoverCost d Ω := by
-    simpa [boxOuterMeasure] using
-      (MeasureTheory.OuterMeasure.ofFunction_le
-        (m := boxOuterMeasureCoverCost d)
-        (m_empty := boxOuterMeasureCoverCost_empty d)
-        (s := Ω))
-  have hCostLe :
-      boxOuterMeasureCoverCost d Ω ≤
-        sInf
-          {r : ENNReal |
-            ∃ C : ℕ → OpenBox d,
-              IsCoveredByBoxes Ω C ∧ r = ∑' j, ENNReal.ofReal ((C j).volume)} := by
-    by_cases hΩ : Ω = ∅
-    · simp [boxOuterMeasureCoverCost, hΩ]
-    · simp [boxOuterMeasureCoverCost, hΩ]
-  exact le_trans hOfLe hCostLe
+  exact boxOuterMeasure_le_rawInf Ω
 
 /-- Proposition 7.1: for a box cover of `Ω` indexed by `ℕ` (encoding an at most countable
 family), the associated outer measure satisfies
@@ -329,7 +166,7 @@ theorem proposition_7_1
     refine ⟨?_, ?_, ?_⟩
     · exact helperForProposition_7_1_coverMonotone (B := B) hcover
     · exact helperForProposition_7_1_coverSubadditive (B := B)
-    · exact helperForProposition_7_1_tsumOuterEqTsumVolume (B := B)
+    · exact tsum_boxOuterMeasure_toSet (B := B)
   · exact helperForProposition_7_1_infimumBound (Ω := Ω)
 
 /-- Helper for Lemma 7.1: every outer-measure value lies between `0` and `⊤`. -/
@@ -413,12 +250,11 @@ lemma helperForProposition_7_2_zeroDim_Icc_eq_univ (a b : Fin 0 → ℝ) :
   ext x
   simp
 
-/-- Helper for Proposition 7.2: in dimension `0`, every closed box has box outer measure `⊤`
+/- helperForProposition_7_2_zeroDim_Icc_measure_eq_top
+Helper for Proposition 7.2: in dimension `0`, every closed box has box outer measure `⊤`
 in the current model. -/
-lemma helperForProposition_7_2_zeroDim_Icc_measure_eq_top (a b : Fin 0 → ℝ) :
-    boxOuterMeasure 0 (Set.Icc a b) = (⊤ : ENNReal) := by
-  simpa [helperForProposition_7_2_zeroDim_Icc_eq_univ (a := a) (b := b)] using
-    helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top
+#check (_root_.boxOuterMeasure_zero_Icc : ∀ (a b : Fin 0 → ℝ),
+    boxOuterMeasure 0 (Set.Icc a b) = (⊤ : ENNReal))
 
 /-- Helper for Proposition 7.2: in dimension `0`, the right-hand side product is `1`. -/
 lemma helperForProposition_7_2_zeroDim_rhs_eq_one (a b : Fin 0 → ℝ) :
@@ -434,7 +270,7 @@ lemma helperForProposition_7_2_zeroDim_canonical_payload :
   refine ⟨?_, ?_, ?_⟩
   · intro i
     exact Fin.elim0 i
-  · exact helperForProposition_7_2_zeroDim_Icc_measure_eq_top (a := Fin.elim0) (b := Fin.elim0)
+  · exact boxOuterMeasure_zero_Icc (a := Fin.elim0) (b := Fin.elim0)
   · exact helperForProposition_7_2_zeroDim_rhs_eq_one (a := Fin.elim0) (b := Fin.elim0)
 
 /-- Helper for Proposition 7.2: in dimension `0`, the right-hand-side product term is not `⊤`. -/
@@ -465,7 +301,7 @@ lemma helperForProposition_7_2_zeroDim_univ_measure_ne_one :
   have hTopEqOne : (⊤ : ENNReal) = (1 : ENNReal) := by
     calc
       (⊤ : ENNReal) = boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) := by
-        simpa using helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top.symm
+        simpa using boxOuterMeasure_zero_univ.symm
       _ = (1 : ENNReal) := hEq
   exact ENNReal.top_ne_one hTopEqOne
 
@@ -476,23 +312,18 @@ lemma helperForProposition_7_2_zeroDim_Icc_measure_ne_one (a b : Fin 0 → ℝ) 
   simpa [helperForProposition_7_2_zeroDim_Icc_eq_univ (a := a) (b := b)] using
     helperForProposition_7_2_zeroDim_univ_measure_ne_one
 
-/-- Helper for Proposition 7.2: the closed-box identity is false in dimension `0`
+/- helperForProposition_7_2_zeroDim_formula_false
+Helper for Proposition 7.2: the closed-box identity is false in dimension `0`
 for the current `boxOuterMeasure` model. -/
-lemma helperForProposition_7_2_zeroDim_formula_false (a b : Fin 0 → ℝ) :
-    boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) := by
-  intro hEq
-  have hEqOne : boxOuterMeasure 0 (Set.Icc a b) = (1 : ENNReal) := by
-    calc
-      boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) := hEq
-      _ = (1 : ENNReal) := helperForProposition_7_2_zeroDim_rhs_eq_one (a := a) (b := b)
-  exact helperForProposition_7_2_zeroDim_Icc_measure_ne_one (a := a) (b := b) hEqOne
+#check (_root_.boxOuterMeasure_zero_Icc_ne_volume : ∀ (a b : Fin 0 → ℝ),
+    boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i)))
 
 /-- Helper for Proposition 7.2: even after adding the coordinate-wise bounds hypothesis,
 the dimension-`0` closed-box identity remains false in the current model. -/
 lemma helperForProposition_7_2_zeroDim_bounds_instance_false
     (a b : Fin 0 → ℝ) (_h : ∀ i, a i ≤ b i) :
     boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) := by
-  exact helperForProposition_7_2_zeroDim_formula_false (a := a) (b := b)
+  exact boxOuterMeasure_zero_Icc_ne_volume (a := a) (b := b)
 
 /-- Helper for Proposition 7.2: in dimension `0`, even the implication-shaped form
 `(∀ i, a i ≤ b i) → m*(Icc a b) = ...` is equivalent to `False` because the
@@ -504,7 +335,7 @@ lemma helperForProposition_7_2_zeroDim_implication_shape_iff_false (a b : Fin 0 
   · intro hImp
     have hLe : ∀ i, a i ≤ b i :=
       helperForProposition_7_2_zeroDim_vacuous_bounds (a := a) (b := b)
-    exact helperForProposition_7_2_zeroDim_formula_false (a := a) (b := b) (hImp hLe)
+    exact boxOuterMeasure_zero_Icc_ne_volume (a := a) (b := b) (hImp hLe)
   · intro hFalse
     exact False.elim hFalse
 
@@ -524,7 +355,7 @@ lemma helperForProposition_7_2_zeroDim_instance_implies_false
     (hEq :
       boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) :
     False := by
-  exact helperForProposition_7_2_zeroDim_formula_false (a := a) (b := b) hEq
+  exact boxOuterMeasure_zero_Icc_ne_volume (a := a) (b := b) hEq
 
 /-- Helper for Proposition 7.2: the dimension-`0` closed-box equality is contradictory,
 even without using any bounds hypothesis. -/
@@ -533,7 +364,7 @@ lemma helperForProposition_7_2_zeroDim_equality_implies_false
     (hEq :
       boxOuterMeasure 0 (Set.Icc a b) = ENNReal.ofReal (∏ i : Fin 0, (b i - a i))) :
     False := by
-  exact helperForProposition_7_2_zeroDim_formula_false (a := a) (b := b) hEq
+  exact boxOuterMeasure_zero_Icc_ne_volume (a := a) (b := b) hEq
 
 /-- Helper for Proposition 7.2: there is an explicit `n = 0` closed-box
 counterexample with vacuous coordinate-wise bounds. -/
@@ -542,7 +373,7 @@ lemma helperForProposition_7_2_zeroDim_counterexample :
       boxOuterMeasure 0 (Set.Icc a b) ≠ ENNReal.ofReal (∏ i : Fin 0, (b i - a i)) := by
   refine ⟨Fin.elim0, Fin.elim0, ?_, ?_⟩
   · exact helperForProposition_7_2_zeroDim_vacuous_bounds (a := Fin.elim0) (b := Fin.elim0)
-  · exact helperForProposition_7_2_zeroDim_formula_false (a := Fin.elim0) (b := Fin.elim0)
+  · exact boxOuterMeasure_zero_Icc_ne_volume (a := Fin.elim0) (b := Fin.elim0)
 
 /-- Helper for Proposition 7.2: the universal closed-box identity has a concrete
 counterexample in the family of all dimensions (again witnessed at `n = 0`). -/
@@ -551,7 +382,7 @@ lemma helperForProposition_7_2_exists_dimensionwise_counterexample :
       boxOuterMeasure n (Set.Icc a b) ≠ ENNReal.ofReal (∏ i, (b i - a i)) := by
   refine ⟨0, Fin.elim0, Fin.elim0, ?_, ?_⟩
   · exact helperForProposition_7_2_zeroDim_vacuous_bounds (a := Fin.elim0) (b := Fin.elim0)
-  · exact helperForProposition_7_2_zeroDim_formula_false (a := Fin.elim0) (b := Fin.elim0)
+  · exact boxOuterMeasure_zero_Icc_ne_volume (a := Fin.elim0) (b := Fin.elim0)
 
 /-- Helper for Proposition 7.2: the concrete `n = 0` specialization of the target equality
 forces the impossible identity `⊤ = 1`. -/
@@ -697,7 +528,7 @@ lemma helperForProposition_7_2_targetShape_forces_top_eq_one
     (⊤ : ENNReal) = (1 : ENNReal) := by
   have hTop :
       boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) = (⊤ : ENNReal) :=
-    helperForProposition_7_2_zeroDim_Icc_measure_eq_top (a := Fin.elim0) (b := Fin.elim0)
+    boxOuterMeasure_zero_Icc (a := Fin.elim0) (b := Fin.elim0)
   have hSpec :
       boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) =
         ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i)) :=
@@ -772,7 +603,7 @@ lemma singleInstance_zeroDim_contradiction
     (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
     False := by
   subst hn
-  exact helperForProposition_7_2_zeroDim_formula_false (a := a) (b := b) hEq
+  exact boxOuterMeasure_zero_Icc_ne_volume (a := a) (b := b) hEq
 
 /-- Helper for Proposition 7.2: any single closed-box equality instance in this model
 forces the ambient dimension to be positive. -/
@@ -788,19 +619,12 @@ lemma helperForProposition_7_2_singleInstance_forces_positive_dimension
   | succ d =>
       exact ⟨d, rfl⟩
 
-/-- Helper for Proposition 7.2: any single closed-box equality instance in this model
+/- helperForProposition_7_2_singleInstance_forces_nonzero
+Helper for Proposition 7.2: any single closed-box equality instance in this model
 already forces the ambient dimension to be nonzero. -/
-lemma helperForProposition_7_2_singleInstance_forces_nonzero
-    {n : ℕ} {a b : Fin n → ℝ}
-    (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))) :
-    n ≠ 0 := by
-  rcases
-      helperForProposition_7_2_singleInstance_forces_positive_dimension
-        (n := n) (a := a) (b := b) hEq with
-    ⟨d, hd⟩
-  intro hn
-  rw [hn] at hd
-  exact Nat.succ_ne_zero d hd.symm
+#check (_root_.boxOuterMeasure_Icc_eq_volume_imp_ne_zero : ∀ {n : ℕ} {a b : Fin n → ℝ}
+    (hEq : boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i))),
+    n ≠ 0)
 
 /-- Helper for Proposition 7.2: the full target quantifier shape yields the impossible
 identity `0 = d + 1` for some natural `d`. -/
@@ -838,7 +662,7 @@ lemma helperForProposition_7_2_targetShape_forces_all_dimensions_nonzero
       boxOuterMeasure n (Set.Icc a b) = ENNReal.ofReal (∏ i, (b i - a i)) :=
     hTarget n a b hLe
   exact
-    helperForProposition_7_2_singleInstance_forces_nonzero
+    boxOuterMeasure_Icc_eq_volume_imp_ne_zero
       (n := n) (a := a) (b := b) hEq
 
 /-- Helper for Proposition 7.2: the target quantifier shape simultaneously forces two
@@ -941,7 +765,7 @@ lemma helperForProposition_7_2_zeroDim_canonical_equality_ne :
     boxOuterMeasure 0 (Set.Icc (Fin.elim0 : Fin 0 → ℝ) Fin.elim0) ≠
       ENNReal.ofReal (∏ i : Fin 0, (Fin.elim0 i - Fin.elim0 i)) := by
   intro hEq
-  exact helperForProposition_7_2_zeroDim_formula_false (a := Fin.elim0) (b := Fin.elim0) hEq
+  exact boxOuterMeasure_zero_Icc_ne_volume (a := Fin.elim0) (b := Fin.elim0) hEq
 
 /-- Helper for Proposition 7.2: any inhabitant of the exact target quantifier shape
 contradicts the canonical dimension-`0` inequality witness. -/
@@ -989,7 +813,7 @@ lemma targetShape_forces_false_univ_eq_one
     helperForProposition_7_2_targetShape_forces_zeroDim_univ_measure_eq_one hTarget
   have hUnivEqTop :
       boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) = (⊤ : ENNReal) :=
-    helperForProposition_7_1_boxOuterMeasure_zero_univ_eq_top
+    boxOuterMeasure_zero_univ
   have hTopEqOne : (⊤ : ENNReal) = (1 : ENNReal) := by
     calc
       (⊤ : ENNReal) = boxOuterMeasure 0 (Set.univ : Set (Fin 0 → ℝ)) := hUnivEqTop.symm
@@ -1046,46 +870,14 @@ lemma helperForProposition_7_2_positiveDim_eq_succ
   rcases Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt hn) with ⟨d, hd⟩
   exact ⟨d, by simpa [Nat.succ_eq_add_one] using hd⟩
 
-/-- Helper for Proposition 7.2: any countable open-box cover of a closed box has total
+/- helperForProposition_7_2_closedBox_volume_le_coverSum
+Helper for Proposition 7.2: any countable open-box cover of a closed box has total
 covering volume at least the closed-box volume term. -/
-lemma helperForProposition_7_2_closedBox_volume_le_coverSum
-    {d : ℕ} (a b : Fin (d + 1) → ℝ) (h : ∀ i, a i ≤ b i)
+#check (_root_.closedBox_volume_le_coverSum : ∀ {d : ℕ} (a b : Fin (d + 1) → ℝ) (h : ∀ i, a i ≤ b i)
     (C : ℕ → OpenBox (d + 1))
-    (hcover : IsCoveredByBoxes (Set.Icc a b) C) :
+    (hcover : IsCoveredByBoxes (Set.Icc a b) C),
     ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) ≤
-      ∑' j, ENNReal.ofReal ((C j).volume) := by
-  have hIccVolume :
-      MeasureTheory.volume (Set.Icc a b) =
-        ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) := by
-    calc
-      MeasureTheory.volume (Set.Icc a b)
-          = ∏ i : Fin (d + 1), ENNReal.ofReal (b i - a i) := by
-            simpa using (Real.volume_Icc_pi (a := a) (b := b))
-      _ = ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) := by
-            symm
-            exact ENNReal.ofReal_prod_of_nonneg
-              (s := Finset.univ)
-              (f := fun i : Fin (d + 1) => b i - a i)
-              (fun i _ => sub_nonneg.mpr (h i))
-  have hmono :
-      MeasureTheory.volume (Set.Icc a b) ≤
-        MeasureTheory.volume (⋃ j, (C j).toSet) :=
-    MeasureTheory.measure_mono hcover
-  have hsub :
-      MeasureTheory.volume (⋃ j, (C j).toSet) ≤
-        ∑' j, MeasureTheory.volume ((C j).toSet) := by
-    simpa using
-      (MeasureTheory.measure_iUnion_le (μ := MeasureTheory.volume)
-        (s := fun j => (C j).toSet))
-  calc
-    ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i))
-        = MeasureTheory.volume (Set.Icc a b) := hIccVolume.symm
-    _ ≤ MeasureTheory.volume (⋃ j, (C j).toSet) := hmono
-    _ ≤ ∑' j, MeasureTheory.volume ((C j).toSet) := hsub
-    _ = ∑' j, ENNReal.ofReal ((C j).volume) := by
-          refine tsum_congr ?_
-          intro j
-          exact helperForProposition_7_1_openBoxVolume_eqMeasureVolume (B := C j)
+      ∑' j, ENNReal.ofReal ((C j).volume))
 
 /-- Helper for Proposition 7.2: the closed-box volume term is a lower bound for
 `boxOuterMeasure` in positive dimension. -/
@@ -1093,24 +885,7 @@ lemma helperForProposition_7_2_closedBox_outer_ge_volume
     {d : ℕ} (a b : Fin (d + 1) → ℝ) (h : ∀ i, a i ≤ b i) :
     ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) ≤
       boxOuterMeasure (d + 1) (Set.Icc a b) := by
-  have hIccVolume :
-      MeasureTheory.volume (Set.Icc a b) =
-        ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) := by
-    calc
-      MeasureTheory.volume (Set.Icc a b)
-          = ∏ i : Fin (d + 1), ENNReal.ofReal (b i - a i) := by
-            simpa using (Real.volume_Icc_pi (a := a) (b := b))
-      _ = ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i)) := by
-            symm
-            exact ENNReal.ofReal_prod_of_nonneg
-              (s := Finset.univ)
-              (f := fun i : Fin (d + 1) => b i - a i)
-              (fun i _ => sub_nonneg.mpr (h i))
-  calc
-    ENNReal.ofReal (∏ i : Fin (d + 1), (b i - a i))
-        = MeasureTheory.volume (Set.Icc a b) := hIccVolume.symm
-    _ ≤ boxOuterMeasure (d + 1) (Set.Icc a b) :=
-      helperForProposition_7_1_volume_le_boxOuterMeasure (d := d + 1) (Ω := Set.Icc a b)
+  exact closedBox_volume_le_boxOuterMeasure a b h
 
 
 end Section02

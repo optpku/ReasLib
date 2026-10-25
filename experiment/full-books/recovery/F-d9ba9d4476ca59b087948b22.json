@@ -1,0 +1,76 @@
+{
+  "item_key": "F-d9ba9d4476ca59b087948b22",
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap03/Theorem_3_21.lean",
+  "exit_code": 0,
+  "declarations": [
+    {
+      "source_name": "is_convexFunction_coe_of_convexOn",
+      "certificate": "recovered_0",
+      "public_reference": "_root_.is_convexFunction_coe_of_convexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "toContinuousLinearMap_apply_eq_eval",
+      "certificate": "recovered_1",
+      "public_reference": "_root_.toContinuousLinearMap_apply_eq_eval",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "directional_derivative_comp_eq_smul",
+      "certificate": "recovered_2",
+      "public_reference": "_root_.directional_derivative_comp_eq_smul",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "support_function_subdifferentialAt_eq_directional_derivative",
+      "certificate": "recovered_3",
+      "public_reference": "_root_.support_function_subdifferentialAt_eq_directional_derivative",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "continuousLinearFunctionalOnStrongDual_eq_evalAtPoint",
+      "certificate": "recovered_4",
+      "public_reference": "_root_.continuousLinearFunctionalOnStrongDual_eq_evalAtPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "isCompact_subdifferentialAt_of_convexOn",
+      "certificate": "recovered_5",
+      "public_reference": "_root_.isCompact_subdifferentialAt_of_convexOn",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "eq_of_supportFunction_eq_forall_evalPoint",
+      "certificate": "recovered_6",
+      "public_reference": "_root_.eq_of_supportFunction_eq_forall_evalPoint",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferentialAt_comp_eq_smul_subdifferentialAt",
+      "certificate": "recovered_7",
+      "public_reference": "_root_.subdifferentialAt_comp_eq_smul_subdifferentialAt",
+      "method": "original_type_proof"
+    },
+    {
+      "source_name": "subdifferentialAt_const_mul_eq_smul_subdifferentialAt",
+      "certificate": "recovered_8",
+      "public_reference": "_root_.subdifferentialAt_const_mul_eq_smul_subdifferentialAt",
+      "method": "original_type_proof"
+    }
+  ],
+  "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "5462ad48e1eca4f564d0fce09a855c3799771c0a4e551ff979da3b1d4d81716f",
+  "source_target_sha256": "3db4b8f38fb912d237e5d178e90b66eb72a4e80c654758db1f135a36d00a81a6"
+}

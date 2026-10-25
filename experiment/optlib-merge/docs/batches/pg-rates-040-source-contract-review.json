@@ -1,0 +1,121 @@
+{
+  "verdict": "approved",
+  "revision_id": "pg-rates-040",
+  "base_commit": "196943af03541eba112e3e75614000509ffba42b",
+  "reviewer": "source_contract_audit",
+  "scope": "readonly_mathematics_source_preservation_and_frozen_evidence_review",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations_preserved": 168,
+    "serial_compile_records": 56,
+    "core_checks": 3,
+    "consumer_checks": 53,
+    "owner_constants_before": 2,
+    "owner_constants_after": 4,
+    "old_complete_types_preserved": 2,
+    "old_non_theorem_bodies": 0,
+    "new_public_theorems": 1,
+    "new_private_mathematical_helpers": 1,
+    "new_definitions": 0,
+    "new_compiler_helpers": 0,
+    "formal_modules": 377,
+    "other_formal_modules_byte_exact": 376
+  },
+  "review_notes": [
+    "Private helper faithfully extracts oldnext-step norm-dual slope proof using Frechet residual,stronglimiting inclusion,positive lowersteps. No small-upperstep restriction, two actual consumers, no cycle.",
+    "New rate obtains finite orbit data from hu, derives positive descentmu, transports sameenergy to039 core. No globaltoReal,convexity,compactness,LSC,priorconv.",
+    "q explicitly uses the obtained positive mu and beta=mInv+L, not closed-formmu(T,L). Samep normrate, no F(p)=ell/criticality claim.",
+    "All2 old private-inclusive exported entries byte-exact withtypes,levelparams,axioms;exactly1 publictheorem+1 private mathematicalhelper new. No defs/removals/compilerextras;standard3axioms.",
+    "Actual nonterminating PG consumer proves moves/prox/providedFD/strong-dual singleton/gradientnorm slope bridge/all uniformsqrtKL hypotheses before newAPI.",
+    "56 records source,compiledcopy,logSHA,exit0,dependency order checked. Exactsuccessful core preflight retained once; failed diagnostics retained separately.",
+    "Only declared sharing block changes oldsource; both old fulltypes/remainingoldtext retained.376otherformal exact.815source-map entries unchanged,5ledgers commonrootmarker only,oldgates/graphs/recoveries/validators unchanged.",
+    "Actual readonly in-memory guard passed all checks includingcanonicalreceipt exceptnot-yet-written ownreceipt and itsoutputref. Rootmustsave then runcomplete unchangedguard separately.",
+    "Baseline039,trustedexporter,freshbeforeafter/history/effectsSHA checked. Reviewer did not write orrunLean."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/Convergence.lean",
+      "sha256": "f7cbc5134c75a197bb66ccd443d35e77352f294bb975efcadfb81dc70477736b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGSqrtRateSmoke.lean",
+      "sha256": "68352a722aba16b19f329b61f0a83d8edccbe51b786a47ba7ef930aaf5641f2e"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_pg_rates.py",
+      "sha256": "209d368bf88544f0d0cfb3aaa2590b21a3427de01f5f1a9f5f197de3dfc4f831"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/verify_pg_rates.py",
+      "sha256": "9188d112b62f89c5b422d82394882832c895a45960e8373bbc667670973212be"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/pg-rates-040-plan.json",
+      "sha256": "a96b646d8633a1cc85c8d12c800d9472296eaa2e597bf97b01f56228e884c78d"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/pg-rates-040-effects.json",
+      "sha256": "b005a52b25828f8659593d86c0715e3cf94159fe3543605a5ffced0d574baf50"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/compile-results.json",
+      "sha256": "070c8a1576f0c5048352e18b45a1b93186b21e514050717989f96db4497ee4b7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/before-exports.json",
+      "sha256": "b5027df52d54a0cb1d3286e5dff59ec58682d10c788015d5f5e577e07c75a7c3"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/after-exports.json",
+      "sha256": "2dfa37d38ebaae501abf4a2cd5258426a652f84079118986a8ceab8d8275405c"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/before-export-check.json",
+      "sha256": "6f29fde14e48a4e4fd28de98b65c59da81e6be0dcb843ef433040f43b504a2ae"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/after-export-check.json",
+      "sha256": "ac96a0428012c5b190eeb5ca27b7f0773a642607579cec945868dfad52bb4ace"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/expression-comparison.json",
+      "sha256": "3a921d1d1d686d72e8318a6edd76f7c662b8c0200c61768c38aeca0236f50834"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/baseline-receipt.json",
+      "sha256": "a401c265247151938d05e71c6071fb537bfb8bf7a7378a9be7b2c292c75903e7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "d193fd495e6f73abecd97498578f94564dfc913fca2697071093c0c591238d7b"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "db8c96ee0a73d336ac79f667b45ba78483cad2fe801d1b82341bc43b465ebb1a"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "83cb788615f55df836d6b3b359923243b11088c559fc2139ade46dda372bc2b8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "c0ff69c3ae843eb541e74c7a87229921fdeb683822a741a4fa3c2aac8f60f293"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "7e460a094538a270aaf981862ae7ca7d3045d83e44273ee838f009213f517eda"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "d0d02c1cbb68d349ee04cf34a650ae55efdeacf50b2e2589787fe7ee01dd474f"
+    }
+  ]
+}

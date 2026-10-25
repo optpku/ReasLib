@@ -27,12 +27,12 @@ local notation "P" => projectionPoint C hC_nonempty hC_closed hC_convex
 
 /- Proposition 3.22 is a `bridge/view` item for the chapter owner `subdifferentialAt`. Semantic
 recall was inconclusive, and local Chapter 3 precedent fixes the public surface: use
-`euclideanSubdifferentialAt` on the left and the point-valued projection `projectionPoint` from
+`innerProductSubdifferentialAt` on the left and the point-valued projection `projectionPoint` from
 Proposition 3.12 for `P_C`. On the feasible branch, the main source-facing statement uses the
 Euclidean feasible-displacement inequality equivalent to the chapter owner `N[C](x)`; the
 translated `polar_cone` formula remains a companion reformulation. -/
 
-#check euclideanSubdifferentialAt
+#check innerProductSubdifferentialAt
 #check projectionPoint
 #check polar_cone
 #check mem_polar_cone
@@ -122,14 +122,14 @@ private lemma deriv_halfSqPosPart_of_pos {t : ℝ} (ht : 0 < t) :
   exact hderiv.congr_of_eventuallyEq hEq |>.deriv
 
 /-- Helper for Proposition 3.22: transport the owner-side scalar chain rule from
-`subdifferentialAt` to `euclideanSubdifferentialAt`. -/
+`subdifferentialAt` to `innerProductSubdifferentialAt`. -/
 private lemma euclideanSubdifferentialAt_comp_eq_smul
     {f : E → ℝ} {g : ℝ → ℝ} {x : E}
     (hf : ConvexOn ℝ Set.univ f) (hg : ConvexOn ℝ Set.univ g) (hg_mono : Monotone g)
     (hg_diff : DifferentiableAt ℝ g (f x)) :
-    euclideanSubdifferentialAt (g ∘ f) x = (deriv g (f x)) • euclideanSubdifferentialAt f x := by
+    innerProductSubdifferentialAt (g ∘ f) x = (deriv g (f x)) • innerProductSubdifferentialAt f x := by
   ext z
-  rw [mem_euclideanSubdifferentialAt_iff,
+  rw [mem_innerProductSubdifferentialAt_iff,
     subdifferentialAt_comp_eq_smul_subdifferentialAt hf hg hg_mono hg_diff,
     Set.mem_smul_set, Set.mem_smul_set]
   constructor
@@ -137,14 +137,14 @@ private lemma euclideanSubdifferentialAt_comp_eq_smul
     -- Pull the strong-dual witness back to a vector by the Riesz map.
     rcases (toDual ℝ E).surjective φ with ⟨w, rfl⟩
     refine ⟨w, ?_, ?_⟩
-    · simpa [mem_euclideanSubdifferentialAt_iff,
+    · simpa [mem_innerProductSubdifferentialAt_iff,
         InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hφ
     · apply (toDualMap ℝ E).injective
       simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hEq
   · rintro ⟨w, hw, rfl⟩
     -- Push the Euclidean witness forward to the owner-side strong dual.
     refine ⟨toDualMap ℝ E w, ?_, ?_⟩
-    · simpa [mem_euclideanSubdifferentialAt_iff] using hw
+    · simpa [mem_innerProductSubdifferentialAt_iff] using hw
     · simp
 
 include hC_nonempty hC_closed hC_convex
@@ -152,7 +152,7 @@ include hC_nonempty hC_closed hC_convex
 /-- Helper for Proposition 3.22: the Euclidean subdifferential of
 `y ↦ (infDist y C)^2 / 2` is the singleton `{x - P_C(x)}`. -/
 private lemma euclideanSubdifferentialAt_halfSqInfDist_eq_singleton (x : E) :
-    euclideanSubdifferentialAt (fun y ↦ (infDist y C) ^ (2 : ℕ) / 2) x = {x - P x} := by
+    innerProductSubdifferentialAt (fun y ↦ (infDist y C) ^ (2 : ℕ) / 2) x = {x - P x} := by
   have hconvexHalfSq : ConvexOn ℝ Set.univ (fun y : E ↦ (infDist y C) ^ (2 : ℕ) / 2) := by
     -- Build convexity from the nonnegative convex distance function by squaring and scaling.
     have hsq :
@@ -178,9 +178,9 @@ private lemma euclideanSubdifferentialAt_halfSqInfDist_eq_singleton (x : E) :
 norm bound. -/
 private lemma mem_euclideanSubdifferentialAt_infDist_of_mem_iff
     {x v : E} (hx : x ∈ C) :
-    v ∈ euclideanSubdifferentialAt (fun y ↦ infDist y C) x ↔
+    v ∈ innerProductSubdifferentialAt (fun y ↦ infDist y C) x ↔
       (∀ z ∈ C, inner ℝ v (z - x) ≤ 0) ∧ ‖v‖ ≤ 1 := by
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff]
   have hdistx : infDist x C = 0 := by
     simpa using Metric.infDist_zero_of_mem hx
@@ -270,7 +270,7 @@ subdifferential of the distance function `y ↦ infDist y C` is the singleton co
 normalized residual `(x - P_C(x)) / infDist x C`. -/
 theorem euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem
     {x : E} (hx : x ∉ C) :
-    euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
       {((infDist x C)⁻¹ : ℝ) • (x - P x)} := by
   have hdist_pos : 0 < infDist x C := (hC_closed.notMem_iff_infDist_pos hC_nonempty).1 hx
   have hcompEq :
@@ -278,18 +278,18 @@ theorem euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem
     funext y
     simp [halfSqPosPart, max_eq_left (Metric.infDist_nonneg : 0 ≤ infDist y C)]
   have hscaled :
-      (infDist x C) • euclideanSubdifferentialAt (fun y ↦ infDist y C) x = {x - P x} := by
+      (infDist x C) • innerProductSubdifferentialAt (fun y ↦ infDist y C) x = {x - P x} := by
     -- Route correction: use the convex monotone positive-part square, not `t ↦ t^2 / 2`
     -- directly, so the chain rule applies on all of `ℝ`.
     calc
-      (infDist x C) • euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
-          euclideanSubdifferentialAt (halfSqPosPart ∘ fun y : E ↦ infDist y C) x := by
+      (infDist x C) • innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
+          innerProductSubdifferentialAt (halfSqPosPart ∘ fun y : E ↦ infDist y C) x := by
             symm
             simpa [deriv_halfSqPosPart_of_pos hdist_pos] using
               (euclideanSubdifferentialAt_comp_eq_smul
                 (convexOn_infDist C hC_convex) convexOn_halfSqPosPart monotone_halfSqPosPart
                 (differentiableAt_halfSqPosPart_of_pos hdist_pos))
-      _ = euclideanSubdifferentialAt (fun y ↦ (infDist y C) ^ (2 : ℕ) / 2) x := by
+      _ = innerProductSubdifferentialAt (fun y ↦ (infDist y C) ^ (2 : ℕ) / 2) x := by
             simp [hcompEq]
       _ = {x - P x} := euclideanSubdifferentialAt_halfSqInfDist_eq_singleton C hC_nonempty
         hC_closed hC_convex x
@@ -300,7 +300,7 @@ theorem euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem
     have hzscaled : (infDist x C) • z ∈ ({x - P x} : Set E) := by
       have :
           (infDist x C) • z ∈
-            (infDist x C) • euclideanSubdifferentialAt (fun y ↦ infDist y C) x := by
+            (infDist x C) • innerProductSubdifferentialAt (fun y ↦ infDist y C) x := by
         exact Set.mem_smul_set.mpr ⟨z, hz, rfl⟩
       simpa [hscaled] using this
     have hzEq : (infDist x C) • z = x - P x := by
@@ -313,7 +313,7 @@ theorem euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem
     rcases Set.mem_singleton_iff.1 hz with rfl
     have hr :
         x - P x ∈
-          (infDist x C) • euclideanSubdifferentialAt (fun y ↦ infDist y C) x := by
+          (infDist x C) • innerProductSubdifferentialAt (fun y ↦ infDist y C) x := by
       simp [hscaled]
     rcases Set.mem_smul_set.mp hr with ⟨w, hw, hwEq⟩
     have hw' : w = ((infDist x C)⁻¹ : ℝ) • (x - P x) := by
@@ -329,9 +329,9 @@ omit hC_nonempty
 /-- Proposition 3.22 (2): if `x ∈ C`, then the Euclidean/vector-side subdifferential of the
 distance function `y ↦ infDist y C` is the set of feasible-displacement normals of norm at most
 `1`. -/
-theorem euclidean_subdifferentialAt_infDist_eq_feasibleDisplacement_inter_closedBall_of_mem
+theorem euclidean_subdifferentialAt_infDist_eq_feasible_of_mem
     {x : E} (hx : x ∈ C) :
-    euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
       {v : E | ∀ z ∈ C, inner ℝ v (z - x) ≤ 0} ∩
         closedBall (0 : E) 1 := by
   have hC_nonempty : C.Nonempty := ⟨x, hx⟩
@@ -345,9 +345,9 @@ theorem euclidean_subdifferentialAt_infDist_eq_feasibleDisplacement_inter_closed
 -- `N[C](x)` using `mem_normal_cone`, then transport along `toDualMap`.
 /-- At a feasible point, Proposition 3.22 (2) can also be expressed through the chapter owner
 `N[C](x)`, with the Euclidean bridge given by `toDualMap`. -/
-theorem euclidean_subdifferentialAt_infDist_eq_normalCone_inter_closedBall_of_mem
+theorem euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem
     {x : E} (hx : x ∈ C) :
-    euclideanSubdifferentialAt (fun y ↦ infDist y C) x =
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
       (toDualMap ℝ E) ⁻¹'
           ((LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) ''
             N[C](x)) ∩

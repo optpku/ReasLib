@@ -28,12 +28,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "8aaa01d982af3b9c20f4f360b91cf4887219b51087be212b4b4a50b56f9bfa24",
-  "source_target_sha256": "fc63cb4dd3333953ef66b1767933f732b6baa4aad40aee95c578921281057358",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "0d29cc1da014f66a23a4946d156c401c4f93c9c1c3bae774d1c881d9aac0ceae",
+  "source_target_sha256": "fc63cb4dd3333953ef66b1767933f732b6baa4aad40aee95c578921281057358"
 }

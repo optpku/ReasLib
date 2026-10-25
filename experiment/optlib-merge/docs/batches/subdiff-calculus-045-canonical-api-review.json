@@ -1,0 +1,38 @@
+{
+  "verdict": "approved",
+  "revision_id": "subdiff-calculus-045",
+  "plan_version": 2,
+  "base_commit": "0c52a42fa6a5d5b1590943a7830b7b8dcb677b26",
+  "reviewer": "canonical_api_audit",
+  "scope": "Frozen formal mathematics, API, final examples, and plan",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Limiting/EReal.lean",
+      "sha256": "e4892d54ef4545b2b6c94384f80f351a9d32f50110a40a3ffd8f89cd2d8e4fe8"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/NormalCone.lean",
+      "sha256": "2d9fdb204e1b703b4c3d4e2a7caee084698c09f4e47a3a918981ded27448ee8e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubdifferentialCalculusSmoke.lean",
+      "sha256": "35f2c50ca5336468a40bf2dde05f06ee3e031b411f97bb3f82363ab16c7ebed3"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/subdiff-calculus-045-plan.json",
+      "sha256": "0b2e66f103261e66acbb181cbb1bdee9af4670f86ac50dc58ee741fa5284f827"
+    }
+  ],
+  "review_notes": [
+    "Actual formal hashes identical to approved v1; final plan adds only metadata for examples and compiler constants. Archived oldplan matches.",
+    "Generic consumers require no CompleteSpace/InnerProductSpace/FiniteDimensional; weakstar consumer only requires weakstar field continuity.",
+    "Both signs of infinite base values tested for both limiting topologies through new perturbation iff.",
+    "Two-point example proves nonconvexity and true norm-limiting stationarity at isolated feasiblepoint; infeasible halfpoint has no weakstar stationarity by empty normal.",
+    "Piecewise localAffine changes formula outside neighbourhood; proof supplies only eventual provided derivative nearzero.",
+    "Actual affine singletons prove5-3=2 translation direction independently of isolated-point normal example.",
+    "Four public mathematical theorems, no new definition or manually introduced helper; two simplifier proofs and two definition equation constants are separately four compiler auxiliaries.",
+    "Primal/value/dual witnesses transported simultaneously with finite-base semantics and topology distinction. Criticality is not sufficient optimality.",
+    "Approval covers math/API/examples/plan, not independent runtime evidence certification; reviewer ran no Lean or writes."
+  ]
+}

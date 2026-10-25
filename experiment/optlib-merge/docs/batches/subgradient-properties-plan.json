@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/Subgradient.lean",
+  "source_sha256": "efa09bf56a5f930e115fe283b520672b333a22bc8494718a9e77302575448361",
+  "target_baseline": "36a02e7272d09d1ca5afef60a1646ad22b1a96b2",
+  "selected_source_ids": [
+    "OPTLIB-0506",
+    "OPTLIB-0507",
+    "OPTLIB-0508",
+    "OPTLIB-0509",
+    "OPTLIB-0510",
+    "OPTLIB-0511",
+    "OPTLIB-0512",
+    "OPTLIB-0513",
+    "OPTLIB-0514",
+    "OPTLIB-0515",
+    "OPTLIB-0516",
+    "OPTLIB-0517",
+    "OPTLIB-0518",
+    "OPTLIB-0519"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0506",
+      "source_name": "SubderivAt.congr",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.congr (h : f₁ = f₂) : SubderivAt f₁ x = SubderivAt f₂ x",
+      "target_name": "subdifferentialWithinAt_congr",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0507",
+      "source_name": "SubderivWithinAt.congr",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt.congr (h : ∀ y ∈ s, f₁ y = f₂ y) (hf : f₁ x = f₂ x):\n    SubderivWithinAt f₁ s x = SubderivWithinAt f₂ s x",
+      "target_name": "subdifferentialWithinAt_congr",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0508",
+      "source_name": "SubderivWithinAt.congr_of_mem",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt.congr_of_mem (xs : x ∈ s) (h : ∀ y ∈ s, f₁ y = f₂ y) :\n    SubderivWithinAt f₁ s x = SubderivWithinAt f₂ s x",
+      "target_name": "subdifferentialWithinAt_congr",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0509",
+      "source_name": "SubderivAt.congr_mono",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.congr_mono (h : ∀ y ∈ s, f₁ y = f₂ y) (hx : f₁ x = f₂ x) (h₁ : t ⊆ s) :\n    SubderivWithinAt f₁ t x = SubderivWithinAt f₂ t x",
+      "target_name": "subdifferentialWithinAt_congr",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0510",
+      "source_name": "SubderivAt.isClosed",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.isClosed : ∀ x, IsClosed (SubderivAt f x)",
+      "target_name": "isClosed_subdifferential",
+      "target_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+    },
+    {
+      "source_id": "OPTLIB-0511",
+      "source_name": "SubderivWithinAt.isClosed",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt.isClosed : ∀ x, IsClosed (SubderivWithinAt f s x)",
+      "target_name": "isClosed_subdifferentialWithinAt",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0512",
+      "source_name": "SubderivAt.convex",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.convex : ∀ x, Convex ℝ (SubderivAt f x)",
+      "target_name": "convex_strongDualSubdifferential",
+      "target_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+    },
+    {
+      "source_id": "OPTLIB-0513",
+      "source_name": "SubderivWithinAt.convex",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt.convex : ∀ x ∈ s, Convex ℝ (SubderivWithinAt f s x)",
+      "target_name": "convex_subdifferentialWithinAt",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0514",
+      "source_name": "subgradientAt_mono",
+      "source_kind": "theorem",
+      "source_header": "theorem subgradientAt_mono {u v : E} {f : E → ℝ}{y : E}\n    (hu : u ∈ SubderivAt f x) (hv : v ∈ SubderivAt f y) : ⟪u - v, x - y⟫ ≥ (0 : ℝ)",
+      "target_name": "subdifferentialWithinAt_monotone",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean"
+    },
+    {
+      "source_id": "OPTLIB-0515",
+      "source_name": "SubderivWithinAt.Nonempty",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt.Nonempty  (hf : ConvexOn ℝ s f) (hc : ContinuousOn f (interior s)):\n    ∀ x ∈ interior s, (SubderivWithinAt f s x).Nonempty",
+      "target_name": "ConvexOn.euclideanSubdifferentialWithinAt_nonempty",
+      "target_file": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean"
+    },
+    {
+      "source_id": "OPTLIB-0516",
+      "source_name": "SubderivAt.nonempty",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.nonempty (hf : ConvexOn ℝ univ f) (hc : ContinuousOn f univ) :\n    ∀ x, Nonempty (SubderivAt f x)",
+      "target_name": "ConvexOn.euclideanSubdifferentialWithinAt_nonempty",
+      "target_file": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean"
+    },
+    {
+      "source_id": "OPTLIB-0517",
+      "source_name": "SubderivWithinAt_eq_gradient",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt_eq_gradient {f'x : E} (hx : x ∈ interior s)\n    (hf : ConvexOn ℝ s f) (h : HasGradientAt f (f'x) x) :\n    SubderivWithinAt f s x = {f'x}",
+      "target_name": "subdifferentialWithinAt_eq_singleton",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean"
+    },
+    {
+      "source_id": "OPTLIB-0518",
+      "source_name": "SubderivWithinAt_eq_FDeriv",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivWithinAt_eq_FDeriv {f' : E → (E →L[ℝ] ℝ)} (hx : x ∈ interior s)\n    (hf : ConvexOn ℝ s f) (h : HasFDerivAt f (f' x) x) :\n    SubderivWithinAt f s x = {(toDual ℝ E).symm (f' x)}",
+      "target_name": "subdifferentialWithinAt_eq_singleton",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean"
+    },
+    {
+      "source_id": "OPTLIB-0519",
+      "source_name": "SubderivAt_eq_gradient",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt_eq_gradient {f'x : E}\n    (hf : ConvexOn ℝ univ f) (h : HasGradientAt f (f'x) x) :\n    SubderivAt f x = {f'x}",
+      "target_name": "subdifferentialWithinAt_eq_singleton",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean": [
+      "subdifferentialWithinAt_congr",
+      "isClosed_subdifferentialWithinAt",
+      "convex_subdifferentialWithinAt",
+      "subdifferentialWithinAt_monotone"
+    ],
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean": [
+      "ConvexOn.euclideanSubdifferentialWithinAt_nonempty"
+    ],
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean": [
+      "subdifferentialWithinAt_eq_singleton"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_interface_headers": {
+    "subdifferentialWithinAt_congr": "theorem subdifferentialWithinAt_congr {E : Type*}\n    [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    {f g : E → ℝ} {s : Set E} {x : E} (hx : f x = g x) (hfg : EqOn f g s) :\n    subdifferentialWithinAt f s x = subdifferentialWithinAt g s x",
+    "isClosed_subdifferentialWithinAt": "theorem isClosed_subdifferentialWithinAt {E : Type*}\n    [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → ℝ) (s : Set E) (x : E) : IsClosed (subdifferentialWithinAt f s x)",
+    "convex_subdifferentialWithinAt": "theorem convex_subdifferentialWithinAt {E : Type*}\n    [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    (f : E → ℝ) (s : Set E) (x : E) : Convex ℝ (subdifferentialWithinAt f s x)",
+    "subdifferentialWithinAt_monotone": "theorem subdifferentialWithinAt_monotone {E : Type*}\n    [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : E → ℝ} {s : Set E} {p q : StrongDual ℝ E} {x y : E}\n    (hp : p ∈ subdifferentialWithinAt f s x) (hq : q ∈ subdifferentialWithinAt f s y)\n    (hx : x ∈ s) (hy : y ∈ s) : 0 ≤ (p-q) (x-y)",
+    "ConvexOn.euclideanSubdifferentialWithinAt_nonempty": "theorem ConvexOn.euclideanSubdifferentialWithinAt_nonempty {E : Type*}\n    [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]\n    {f : E → ℝ} {s : Set E} {x : E} (hf : ConvexOn ℝ s f)\n    (hc : ContinuousAt f x) (hx : x ∈ interior s) :\n    (euclideanSubdifferentialWithinAt f s x).Nonempty",
+    "subdifferentialWithinAt_eq_singleton": "theorem subdifferentialWithinAt_eq_singleton {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : E → ℝ} {s : Set E} {x : E} {fx' : StrongDual ℝ E}\n    (hx : x ∈ interior s) (hf : ConvexOn ℝ s f) (hd : HasFDerivAt f fx' x) :\n    subdifferentialWithinAt f s x = {fx'}"
+  },
+  "public_helper_declarations": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "existing_interface_kinds": {
+    "isClosed_subdifferential": "theorem",
+    "convex_strongDualSubdifferential": "theorem"
+  },
+  "semantic_invariants": [
+    "Only14 selected0506..0519 of41 original declarations.",
+    "All accepted owner bodies unchanged; six new theorems in three new owner modules.",
+    "Closedness and convexity require no regularity of f; within base point need not belong to s.",
+    "Monotonicity needs both base points in the shared support domain.",
+    "Singleton no completeness in core, source original CompleteSpace retained.",
+    "Nonempty vector core uses CompleteSpace, point continuity weakens original continuity on entire interior.",
+    "0516 subtype Nonempty retained separately from0515 Set.Nonempty."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean": "1f5de54bb0ffe04765d886735f347f6e5154da1e0a699e84ec4e450d70126c43",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean": "757496b1fd2979b21cb12b63e764d647a1b9e8261081c31d985ca6d3a8e28fa4",
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean": "5b8dbe1be564b5b3798faed3d598eed17e93a61b7ddd5409ea9197db0df6daf9"
+  }
+}

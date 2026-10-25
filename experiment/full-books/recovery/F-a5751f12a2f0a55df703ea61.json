@@ -54,7 +54,7 @@
     {
       "source_name": "helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff",
       "certificate": "recovered_8",
-      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_of_uniqueDiff",
+      "public_reference": "_root_.ReasLib.toMatrix_fderivWithin_comp",
       "method": "original_type_proof"
     },
     {
@@ -72,7 +72,7 @@
     {
       "source_name": "helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_matrixIdentity_of_uniqueDiff",
+      "public_reference": "_root_.ReasLib.toMatrix_fderivWithin_comp",
       "method": "original_type_proof"
     },
     {
@@ -114,7 +114,7 @@
     {
       "source_name": "helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses",
       "certificate": "recovered_18",
-      "public_reference": "_root_.helperForTheorem_6_4_matrixForm_chainRule_twoHasFDerivWithinAt_witnesses",
+      "public_reference": "_root_.ReasLib.hasFDerivWithinAt_comp_witnesses",
       "method": "original_type_proof"
     },
     {
@@ -219,7 +219,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "55ef7225c5210060e700af0f1bb1d8b5281fb311eff4a7bee9ed923f5ec291a1",
-  "source_target_sha256": "4f0f8606a6fc1fc4909469145e9302982bf59d25d3cca19c97e847c60ac8e392"
+  "certificate_sha256": "2ea94a279893be5b5607663f8a4b35aa8523be115e52ece8028fa7489249a5a7",
+  "source_target_sha256": "7973115ac4c6a6c336392569be9fb1b08dffe58bf733059b9d93e2a8d11b61b0"
 }

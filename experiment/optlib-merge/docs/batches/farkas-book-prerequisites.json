@@ -1,0 +1,92 @@
+[
+  {
+    "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_12.lean",
+    "sha256": "20db4f6aa961148a57b2394ccb61ca07412f2bb3596976b84ae61570f288fed6",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "Books",
+      "-o",
+      ".lake/build/lib/lean/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_12.olean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_12.lean"
+    ],
+    "exit_code": 0,
+    "log": "experiment/optlib-merge/runtime/farkas-book-prerequisite-FirstOrderMethodsOptimization_Beck_2017_Chap02_Definition_2_12.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Lemma_2_5.lean",
+    "sha256": "5342d1120c419f3922dde6f1d9871e3115edd8bbaaac6f02dac67d42653466ae",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "Books",
+      "-o",
+      ".lake/build/lib/lean/FirstOrderMethodsOptimization_Beck_2017/Chap02/Lemma_2_5.olean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Lemma_2_5.lean"
+    ],
+    "exit_code": 0,
+    "log": "experiment/optlib-merge/runtime/farkas-book-prerequisite-FirstOrderMethodsOptimization_Beck_2017_Chap02_Lemma_2_5.log",
+    "log_sha256": "c7fe84a167a90e8c5abbce15816bd861fcac13d55c3d85347b7f193c6419a802"
+  },
+  {
+    "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.lean",
+    "sha256": "10f7ddd93e4fd83a271ec88e3277be95aceda38ccbc5650c30bc7cf7cc053b0e",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "Books",
+      "-o",
+      ".lake/build/lib/lean/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.olean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Definition_2_11.lean"
+    ],
+    "exit_code": 0,
+    "log": "experiment/optlib-merge/runtime/farkas-book-prerequisite-FirstOrderMethodsOptimization_Beck_2017_Chap02_Definition_2_11.log",
+    "log_sha256": "0bc05d6321373b91071b55fceed17ac4f1b885af40056b562223f5bd6290f764"
+  },
+  {
+    "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.lean",
+    "sha256": "52464526100e2dc306a3fa5ada23e26f4decf936911e321f8dc4579740ed2e83",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "Books",
+      "-o",
+      ".lake/build/lib/lean/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.olean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Proposition_2_3.lean"
+    ],
+    "exit_code": 0,
+    "log": "experiment/optlib-merge/runtime/farkas-book-prerequisite-FirstOrderMethodsOptimization_Beck_2017_Chap02_Proposition_2_3.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean",
+    "sha256": "b48ad7208df6a270bc9a1f6402dbbde0a88c6c4c7e291ddbcbf6cecf41d93441",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "Books",
+      "-o",
+      ".lake/build/lib/lean/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.olean",
+      "Books/FirstOrderMethodsOptimization_Beck_2017/Chap02/Example_2_7.lean"
+    ],
+    "exit_code": 0,
+    "log": "experiment/optlib-merge/runtime/farkas-book-prerequisite-FirstOrderMethodsOptimization_Beck_2017_Chap02_Example_2_7.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

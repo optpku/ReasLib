@@ -1,0 +1,42 @@
+[
+  {
+    "module": "Mathlib.Algebra.Order.Group.DenselyOrdered",
+    "path": ".lake/packages/mathlib/Mathlib/Algebra/Order/Group/DenselyOrdered.lean",
+    "sha256": "19fc634fe825afb8289d9472d32f344fad13bf9c7dbc14a2cb75481b536d1c72",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib",
+      "-o",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Algebra/Order/Group/DenselyOrdered.olean",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/Mathlib/Algebra/Order/Group/DenselyOrdered.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 2.353,
+    "log": "experiment/optlib-merge/runtime/image-operations-dependencies/Mathlib_Algebra_Order_Group_DenselyOrdered.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "module": "Mathlib.Topology.Algebra.Order.LiminfLimsup",
+    "path": ".lake/packages/mathlib/Mathlib/Topology/Algebra/Order/LiminfLimsup.lean",
+    "sha256": "bfc130df3edf2746ad5fb68a5a0267f921eefa7267359e45f72c6dbdddda8e4e",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib",
+      "-o",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/Algebra/Order/LiminfLimsup.olean",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/Mathlib/Topology/Algebra/Order/LiminfLimsup.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 3.124,
+    "log": "experiment/optlib-merge/runtime/image-operations-dependencies/Mathlib_Topology_Algebra_Order_LiminfLimsup.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

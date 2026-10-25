@@ -24,13 +24,13 @@
     {
       "source_name": "partialInfimumOnSecondComboLeAddEps",
       "certificate": "recovered_3",
-      "public_reference": "_root_.partialInfimumOnSecondComboLeAddEps",
+      "public_reference": "_root_.partialInf_combo_le_addEps_of_epigraph",
       "method": "original_type_proof"
     },
     {
       "source_name": "partialInfimumOnSecondIsConvex",
       "certificate": "recovered_4",
-      "public_reference": "_root_.partialInfimumOnSecondIsConvex",
+      "public_reference": "_root_.partial_infimum_is_convex_function",
       "method": "original_type_proof"
     },
     {
@@ -81,7 +81,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "88d205687d2baf995f3647bf69d7121e03e5914bcd761edb40a8f5987dacf10b",
-  "source_target_sha256": "a4bbe0ac224395ee011b6a5964b8bd68e9dbc4e09a61f42f453845541c2926db"
+  "certificate_sha256": "3e43b1bafa625c1ff7b8bb6be54e8830fd28a05ea386e8f3e3e48f12d7f25eb2",
+  "source_target_sha256": "da9dd81d1ee90be4f09cb941debda30745f7e0cfe3b97b30222d71ab814c95ff"
 }

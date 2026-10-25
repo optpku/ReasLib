@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0506",
+    "OPTLIB-0507",
+    "OPTLIB-0508",
+    "OPTLIB-0509",
+    "OPTLIB-0510",
+    "OPTLIB-0511",
+    "OPTLIB-0512",
+    "OPTLIB-0513",
+    "OPTLIB-0514",
+    "OPTLIB-0515",
+    "OPTLIB-0516",
+    "OPTLIB-0517",
+    "OPTLIB-0518",
+    "OPTLIB-0519"
+  ],
+  "implementation_commit": "03792bd32fa9d9f15262c90caa2ffe202c577b78",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-source-4.13-contracts.json",
+      "sha256": "9b7e921d99b99e22042d518b527ecc6c7beea0a1449f220b6b7cc7886da824fe"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/subgradient-properties-validation.json",
+      "sha256": "cb031ff6733cb2c46e000d748f407cc01499b79facc58df9b614e75077cbc72b"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientPropertiesRecovery.lean",
+      "sha256": "5890b3e26ff412085f94a695c860d1b37490032181870b8849a686312c38a4ee"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/SubgradientPropertiesSmoke.lean",
+      "sha256": "b725a800f300e7266227f795b2f7e5032e0c61bad9d0ce6f3ccaa8d79e63fc57"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/BasicProperties.lean",
+      "sha256": "1f5de54bb0ffe04765d886735f347f6e5154da1e0a699e84ec4e450d70126c43"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/EuclideanSubdifferentialWithin/Existence.lean",
+      "sha256": "757496b1fd2979b21cb12b63e764d647a1b9e8261081c31d985ca6d3a8e28fa4"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/SubdifferentialWithin/Singleton.lean",
+      "sha256": "5b8dbe1be564b5b3798faed3d598eed17e93a61b7ddd5409ea9197db0df6daf9"
+    }
+  ],
+  "findings": [
+    "14 selected contracts0506..0519 approved; remaining7 excluded.",
+    "All14 source/target headers, full types, three owner hashes and source/core/Books certificate hashes match; no ellipsis.",
+    "0506..0514 noComplete;0515..0519 originalComplete preserved.",
+    "0515 Set.Nonempty and0516 subtype Nonempty kept separately.",
+    "0518 entire derivative function parameter and point-only derivative retained.",
+    "0507..0509 independent set binders reordered;0515..0519 independent Complete binder reordered and0519 grouping split. Named-argument semantic transport, not bare polymorphic order identity.",
+    "No added function regularity for closed/convex; no missing base value in congr; both base memberships in domain monotonicity.",
+    "Singleton generalized to normed continuous dual with noComplete by FirstOrder+Fermat."
+  ]
+}

@@ -1,0 +1,3089 @@
+{
+  "status": "statistics_scope_reconciliation_pending",
+  "source_acceptance": 675,
+  "strict_owner_chain": "passed12",
+  "failure": "Predecessor outside frozen transport: whole-module current declarations cross-producted with commits before their introduction.",
+  "actual_expanded_owner_audit": "experiment/optlib-merge/docs/batches/optlib-final-expanded-owner-catalog-audit.json",
+  "prospective_statistics": {
+    "metrics": {
+      "source_theorems": 547,
+      "distinct_public_source_interfaces": 343,
+      "new_public_source_interfaces": 146,
+      "existing_public_interfaces_reused": 197,
+      "existing_public_definition_interfaces_reused": 2,
+      "existing_public_theorem_interfaces_reused": 195,
+      "many_to_one_definition_reuse_groups": 2,
+      "many_to_one_theorem_groups": 105,
+      "extra_source_entrypoints_into_theorems": 179,
+      "new_public_helpers": 11,
+      "new_public_theorems_including_helpers": 157,
+      "many_to_one_groups": 107,
+      "sources_in_many_to_one_groups": 288,
+      "one_to_one_groups": 176,
+      "one_to_many_groups": 6,
+      "many_to_many_groups": 20,
+      "extra_source_entrypoints_consolidated": 181,
+      "interface_reduction_percent": null,
+      "groups": [
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0001"
+          ],
+          "target_declarations": [
+            "LinearMap.ker_eq_bot"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0002"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.ker_adjoint_comp_self"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0003",
+            "OPTLIB-0004"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.adjoint_comp_self_injective_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0005"
+          ],
+          "target_declarations": [
+            "LinearMap.surjective_of_injective"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0006",
+            "OPTLIB-0008",
+            "OPTLIB-0136",
+            "OPTLIB-0137"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.bound_of_antilipschitz",
+            "LinearMap.injective_iff_antilipschitz"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0007"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.bound"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0021",
+            "OPTLIB-0022",
+            "OPTLIB-0401",
+            "OPTLIB-0404"
+          ],
+          "target_declarations": [
+            "ConvexOn.continuousOn"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0023",
+            "OPTLIB-0024",
+            "OPTLIB-0025",
+            "OPTLIB-0026"
+          ],
+          "target_declarations": [
+            "ConvexOn.comp_affineMap",
+            "ConvexOn.smul",
+            "LinearMap.convexOn",
+            "half_norm_sq_convexOn_univ"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0027",
+            "OPTLIB-0049"
+          ],
+          "target_declarations": [
+            "hasGradientAt_const"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0028",
+            "OPTLIB-0033",
+            "OPTLIB-0037",
+            "OPTLIB-0040",
+            "OPTLIB-0043",
+            "OPTLIB-0050",
+            "OPTLIB-0053",
+            "OPTLIB-0055",
+            "OPTLIB-0058",
+            "OPTLIB-0061",
+            "OPTLIB-0517",
+            "OPTLIB-0518",
+            "OPTLIB-0519",
+            "OPTLIB-0532"
+          ],
+          "target_declarations": [
+            "subdifferentialAt_add_eq_of_continuousAt",
+            "subdifferentialWithinAt_eq_singleton"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0029",
+            "OPTLIB-0030",
+            "OPTLIB-0311",
+            "OPTLIB-0625"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.adjoint_inner_left",
+            "ContinuousLinearMap.hasFDerivAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0031",
+            "OPTLIB-0051",
+            "OPTLIB-0555",
+            "OPTLIB-0782",
+            "OPTLIB-0784"
+          ],
+          "target_declarations": [
+            "HasGradientAt.add_const"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0032",
+            "OPTLIB-0052"
+          ],
+          "target_declarations": [
+            "Continuous.inner"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0034"
+          ],
+          "target_declarations": [
+            "norm_sub_rev"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0035",
+            "OPTLIB-0036",
+            "OPTLIB-0054",
+            "OPTLIB-0310",
+            "OPTLIB-0312"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0044",
+            "OPTLIB-0048",
+            "OPTLIB-0062",
+            "OPTLIB-0063",
+            "OPTLIB-0064",
+            "OPTLIB-0065"
+          ],
+          "target_declarations": [
+            "isMinOn_augmentedLagrangian_iff_subgradient"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0045"
+          ],
+          "target_declarations": [
+            "add_assoc"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0046",
+            "OPTLIB-0047"
+          ],
+          "target_declarations": [
+            "Set.add_singleton",
+            "Set.image_add_right"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0070",
+            "OPTLIB-0071",
+            "OPTLIB-0514"
+          ],
+          "target_declarations": [
+            "subdifferentialWithinAt_monotone"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0083"
+          ],
+          "target_declarations": [
+            "norm_sub_sq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0086"
+          ],
+          "target_declarations": [
+            "ADMM.energy_lower_bound"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0087",
+            "OPTLIB-0090"
+          ],
+          "target_declarations": [
+            "real_inner_le_norm",
+            "two_mul_le_add_sq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0099"
+          ],
+          "target_declarations": [
+            "ADMM.potential_descent"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0105"
+          ],
+          "target_declarations": [
+            "Set.mem_range_self"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0149"
+          ],
+          "target_declarations": [
+            "nhds_prod_eq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0158"
+          ],
+          "target_declarations": [
+            "Finset.sum_range_sub'"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0159"
+          ],
+          "target_declarations": [
+            "summable_of_sum_range_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0160"
+          ],
+          "target_declarations": [
+            "Summable.of_nonneg_of_le"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0163",
+            "OPTLIB-0166",
+            "OPTLIB-0246"
+          ],
+          "target_declarations": [
+            "HasSum.tendsto_sum_nat",
+            "Real.summable_of_nonneg_of_le_sub"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0168",
+            "OPTLIB-0171",
+            "OPTLIB-0247"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.sqrt",
+            "Summable.tendsto_atTop_zero"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0184",
+            "OPTLIB-0185",
+            "OPTLIB-0483",
+            "OPTLIB-0484"
+          ],
+          "target_declarations": [
+            "isClosed_graph_subdifferentialWithinAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0186",
+            "OPTLIB-0188",
+            "OPTLIB-0202",
+            "OPTLIB-0203",
+            "OPTLIB-0686"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.continuous"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0196",
+            "OPTLIB-0197",
+            "OPTLIB-0198"
+          ],
+          "target_declarations": [
+            "tendsto_sub_nhds_zero_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0199",
+            "OPTLIB-0204",
+            "OPTLIB-0208"
+          ],
+          "target_declarations": [
+            "tendsto_zero_iff_norm_tendsto_zero"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0200",
+            "OPTLIB-0205",
+            "OPTLIB-0209"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.pow"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0201",
+            "OPTLIB-0206",
+            "OPTLIB-0210"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.const_mul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0215"
+          ],
+          "target_declarations": [
+            "squeeze_zero"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0216",
+            "OPTLIB-0460"
+          ],
+          "target_declarations": [
+            "tendsto_const_nhds"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0217"
+          ],
+          "target_declarations": [
+            "tendsto_nhds_unique"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0219"
+          ],
+          "target_declarations": [
+            "tendsto_atTop_ciInf"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0239"
+          ],
+          "target_declarations": [
+            "ADMM.tendsto_of_energy_tendsto_zero"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0241"
+          ],
+          "target_declarations": [
+            "Metric.infEDist_le_edist_of_mem"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0242",
+            "OPTLIB-0650"
+          ],
+          "target_declarations": [
+            "ContinuousLinearMap.comp_mem_frechetSubdifferentialAt",
+            "add_mem_frechetSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0243",
+            "OPTLIB-0695",
+            "OPTLIB-0697"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.upper_bound",
+            "proximal_descent_of_quadratic_upper_model"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0249",
+            "OPTLIB-0250"
+          ],
+          "target_declarations": [
+            "StrictMono.id_le"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0251",
+            "OPTLIB-0252"
+          ],
+          "target_declarations": [
+            "tendsto_value_of_eventually_mem_prox"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0255"
+          ],
+          "target_declarations": [
+            "IsCompact.tendsto_nhdsSet_of_mapClusterPt",
+            "Metric.continuous_infDist_pt"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0256"
+          ],
+          "target_declarations": [
+            "Bornology.IsBounded.isCompact_closure",
+            "Bornology.IsBounded.isConnected_setOf_mapClusterPt"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0258"
+          ],
+          "target_declarations": [
+            "ConcaveOn.deriv_le_slope",
+            "ConcaveOn.slope_le_deriv"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0261",
+            "OPTLIB-0682"
+          ],
+          "target_declarations": [
+            "IsCompact.exists_uniform_kl_inequality",
+            "IsKLDesingularizer.summable_of_descent_of_slope_bound"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0262"
+          ],
+          "target_declarations": [
+            "cauchySeq_of_summable_dist",
+            "cauchySeq_tendsto_of_complete"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0263",
+            "OPTLIB-0264",
+            "OPTLIB-0265"
+          ],
+          "target_declarations": [
+            "Differentiable.comp"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0272",
+            "OPTLIB-0273",
+            "OPTLIB-0274"
+          ],
+          "target_declarations": [
+            "HasGradientAt.comp_hasFDerivAt"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0275",
+            "OPTLIB-0276",
+            "OPTLIB-0292",
+            "OPTLIB-0634",
+            "OPTLIB-0635"
+          ],
+          "target_declarations": [
+            "WithLp.norm_fst_le",
+            "WithLp.norm_snd_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0282"
+          ],
+          "target_declarations": [
+            "ContDiff.differentiable"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0283"
+          ],
+          "target_declarations": [
+            "norm_fst_le",
+            "norm_snd_le"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0293",
+            "OPTLIB-0294",
+            "OPTLIB-0295"
+          ],
+          "target_declarations": [
+            "Finset.card_nsmul_le_sum"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0299",
+            "OPTLIB-0366",
+            "OPTLIB-0370"
+          ],
+          "target_declarations": [
+            "ConvexOn.firstOrder_of_hasFDerivAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0300"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.gradient_step_upper_bound"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0301"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.gradient_step_potential"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0302"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.gradient_descent_rate"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0303"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.strongConvex_gradient_pairing"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0304",
+            "OPTLIB-0788",
+            "OPTLIB-0789"
+          ],
+          "target_declarations": [
+            "IsLocalMin.hasFDerivAt_eq_zero"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0305"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.strongConvex_gradient_descent_rate"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0306"
+          ],
+          "target_declarations": [
+            "Matrix.dotProduct_mulVec"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0307"
+          ],
+          "target_declarations": [
+            "Matrix.mulVec_sub"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0308",
+            "OPTLIB-0309"
+          ],
+          "target_declarations": [
+            "EuclideanSpace.inner_eq_star_dotProduct"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0313",
+            "OPTLIB-0720"
+          ],
+          "target_declarations": [
+            "ConvexOn.pow",
+            "convexOn_dist"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0314"
+          ],
+          "target_declarations": [
+            "convexOn_univ_norm"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0315"
+          ],
+          "target_declarations": [
+            "sign_mul_abs"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0316"
+          ],
+          "target_declarations": [
+            "mem_prox_separableSum_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0317"
+          ],
+          "target_declarations": [
+            "Matrix.conjTranspose_mul_self_eq_zero"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0320",
+            "OPTLIB-0335"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.proximal_gradient_rate"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0322",
+            "OPTLIB-0325"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.accelerated_proximal_gradient_rate"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0327",
+            "OPTLIB-0330"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.averaged_proximal_gradient_rate"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0332"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.accelerated_gradient_step_potential"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0333"
+          ],
+          "target_declarations": [
+            "is_l_smooth_on.accelerated_gradient_rate"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0336",
+            "OPTLIB-0337",
+            "OPTLIB-0338"
+          ],
+          "target_declarations": [
+            "lipschitzWith_of_subdifferentialAt_norm_le",
+            "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0340",
+            "OPTLIB-0341",
+            "OPTLIB-0342"
+          ],
+          "target_declarations": [
+            "subgradient_weighted_lower_bound"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0343"
+          ],
+          "target_declarations": [
+            "subgradient_best_value_tendsto"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0344"
+          ],
+          "target_declarations": [
+            "mem_interior_epigraph_of_continuousAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0345"
+          ],
+          "target_declarations": [
+            "mem_frontier_epigraph"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0346"
+          ],
+          "target_declarations": [
+            "isOpen_lt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0352"
+          ],
+          "target_declarations": [
+            "ConvexOn.subdifferentialWithinAt_nonempty"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0355",
+            "OPTLIB-0381"
+          ],
+          "target_declarations": [
+            "Submodule.mem_span_image_finset_iff_exists_fun"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0356"
+          ],
+          "target_declarations": [
+            "Submodule.span_mono"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0357",
+            "OPTLIB-0363",
+            "OPTLIB-0364"
+          ],
+          "target_declarations": [
+            "PointedCone.exists_minimal_linearIndependent"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0358",
+            "OPTLIB-0359",
+            "OPTLIB-0395"
+          ],
+          "target_declarations": [
+            "PointedCone.isClosed_hull_finset_image"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0365"
+          ],
+          "target_declarations": [
+            "AffineMap.left_vsub_lineMap"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0367",
+            "OPTLIB-0371"
+          ],
+          "target_declarations": [
+            "convexOn_of_forall_linear_support"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0368",
+            "OPTLIB-0372"
+          ],
+          "target_declarations": [
+            "convexOn_iff_forall_fderiv_support"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0369",
+            "OPTLIB-0373",
+            "OPTLIB-0374",
+            "OPTLIB-0375",
+            "OPTLIB-0376",
+            "OPTLIB-0377"
+          ],
+          "target_declarations": [
+            "convexOn_iff_monotone_fderiv"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0378",
+            "OPTLIB-0379",
+            "OPTLIB-0380"
+          ],
+          "target_declarations": [
+            "strictConvexOn_iff_strictMono_fderiv"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0382",
+            "OPTLIB-0383"
+          ],
+          "target_declarations": [
+            "le_of_tendsto"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0384"
+          ],
+          "target_declarations": [
+            "posPart_sub_negPart"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0385"
+          ],
+          "target_declarations": [
+            "Finset.sum_image"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0386"
+          ],
+          "target_declarations": [
+            "lt_irrefl"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0387"
+          ],
+          "target_declarations": [
+            "Finset.le_max'"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0388"
+          ],
+          "target_declarations": [
+            "Finset.mem_image"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0389",
+            "OPTLIB-0390",
+            "OPTLIB-0391"
+          ],
+          "target_declarations": [
+            "Finset.disjoint_iff_inter_eq_empty"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0392",
+            "OPTLIB-0393",
+            "OPTLIB-0394"
+          ],
+          "target_declarations": [
+            "Submodule.fg_iff_exists_fin_generating_family"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0396",
+            "OPTLIB-0779",
+            "OPTLIB-0780",
+            "OPTLIB-0786"
+          ],
+          "target_declarations": [
+            "farkas_lemma_mixed"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0397"
+          ],
+          "target_declarations": [
+            "ConvexOn.isBounded_image_ball_of_bddAbove"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0398",
+            "OPTLIB-0399"
+          ],
+          "target_declarations": [
+            "ConvexOn.exists_lipschitzOnWith_of_isBounded"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0400",
+            "OPTLIB-0402"
+          ],
+          "target_declarations": [
+            "ConvexOn.continuousOn_tfae"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0403"
+          ],
+          "target_declarations": [
+            "ConvexOn.locallyLipschitzOn"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0406"
+          ],
+          "target_declarations": [
+            "Set.mem_image_of_mem"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0407",
+            "OPTLIB-0413"
+          ],
+          "target_declarations": [
+            "Set.image_subset_range"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0408",
+            "OPTLIB-0414"
+          ],
+          "target_declarations": [
+            "BddBelow.mono"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0409",
+            "OPTLIB-0436"
+          ],
+          "target_declarations": [
+            "csInf_le_of_le"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0410",
+            "OPTLIB-0468",
+            "OPTLIB-0472"
+          ],
+          "target_declarations": [
+            "BddAbove.range_mono"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0415"
+          ],
+          "target_declarations": [
+            "Set.image_nonempty"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0416"
+          ],
+          "target_declarations": [
+            "Set.image_mono"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0417"
+          ],
+          "target_declarations": [
+            "csInf_le_csInf"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0418",
+            "OPTLIB-0420"
+          ],
+          "target_declarations": [
+            "tendsto_atTop_ciSup"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0421",
+            "OPTLIB-0432"
+          ],
+          "target_declarations": [
+            "Exists.choose_spec"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0422"
+          ],
+          "target_declarations": [
+            "le_ciSup"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0423"
+          ],
+          "target_declarations": [
+            "one_div_pos"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0424"
+          ],
+          "target_declarations": [
+            "tendsto_order"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0425"
+          ],
+          "target_declarations": [
+            "Real.sInf_le_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0426"
+          ],
+          "target_declarations": [
+            "tendsto_one_div_add_atTop_nhds_zero_nat"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0427",
+            "OPTLIB-0465"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.const_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0428"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.const_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0429"
+          ],
+          "target_declarations": [
+            "tendsto_of_tendsto_of_tendsto_of_le_of_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0430"
+          ],
+          "target_declarations": [
+            "MapClusterPt.liminf"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0433"
+          ],
+          "target_declarations": [
+            "strictMono_nat_of_lt_succ"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0434"
+          ],
+          "target_declarations": [
+            "Filter.subseq_tendsto_of_neBot"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0435",
+            "OPTLIB-0443"
+          ],
+          "target_declarations": [
+            "csInf_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0437"
+          ],
+          "target_declarations": [
+            "ciInf_mono"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0438",
+            "OPTLIB-0475",
+            "OPTLIB-0476"
+          ],
+          "target_declarations": [
+            "Filter.liminf_le_liminf"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0439"
+          ],
+          "target_declarations": [
+            "BddBelow.range_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0440"
+          ],
+          "target_declarations": [
+            "BddAbove.range_add"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0442",
+            "OPTLIB-0452",
+            "OPTLIB-0471",
+            "OPTLIB-0473"
+          ],
+          "target_declarations": [
+            "Eq.refl"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0444",
+            "OPTLIB-0445"
+          ],
+          "target_declarations": [
+            "le_csInf"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0446"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.add"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0447",
+            "OPTLIB-0481",
+            "OPTLIB-0482"
+          ],
+          "target_declarations": [
+            "le_liminf_add"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0448",
+            "OPTLIB-0449",
+            "OPTLIB-0453"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.eventually"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0450"
+          ],
+          "target_declarations": [
+            "Filter.isBoundedUnder_of_eventually_ge"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0454",
+            "OPTLIB-0477"
+          ],
+          "target_declarations": [
+            "Filter.le_liminf_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0455"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.bddBelow_range"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0456",
+            "OPTLIB-0466",
+            "OPTLIB-0474"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.bddAbove_range"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0458",
+            "OPTLIB-0478",
+            "OPTLIB-0480"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.liminf_eq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0462"
+          ],
+          "target_declarations": [
+            "Filter.liminf_const"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0463",
+            "OPTLIB-0467"
+          ],
+          "target_declarations": [
+            "is_subgradient_at_coe_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0464"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.inner"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0479"
+          ],
+          "target_declarations": [
+            "add_le_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0485"
+          ],
+          "target_declarations": [
+            "IsLocalMaxOn.hasFDerivWithinAt_nonpos"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0486",
+            "OPTLIB-0487"
+          ],
+          "target_declarations": [
+            "StrongConvexOn"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0488",
+            "OPTLIB-0719"
+          ],
+          "target_declarations": [
+            "StrictConvexOn.eq_of_isMinOn"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0489"
+          ],
+          "target_declarations": [
+            "ConvexOn.strongConvexOn_add_quadratic"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0490",
+            "OPTLIB-0491",
+            "OPTLIB-0492"
+          ],
+          "target_declarations": [
+            "strongConvexOn_iff_monotone_fderiv"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0493"
+          ],
+          "target_declarations": [
+            "StrongConvexOn.firstOrder_of_hasFDerivAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0498",
+            "OPTLIB-0526"
+          ],
+          "target_declarations": [
+            "euclideanSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0499",
+            "OPTLIB-0501",
+            "OPTLIB-0721"
+          ],
+          "target_declarations": [
+            "euclideanSubdifferentialWithinAt_univ"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0500"
+          ],
+          "target_declarations": [
+            "subdifferentialWithinAt_antitone"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0502",
+            "OPTLIB-0503"
+          ],
+          "target_declarations": [
+            "mem_euclideanSubdifferentialAt_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0504",
+            "OPTLIB-0505"
+          ],
+          "target_declarations": [
+            "mem_euclideanSubdifferentialWithinAt_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0506",
+            "OPTLIB-0507",
+            "OPTLIB-0508",
+            "OPTLIB-0509"
+          ],
+          "target_declarations": [
+            "subdifferentialWithinAt_congr"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0510"
+          ],
+          "target_declarations": [
+            "isClosed_subdifferential"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0511"
+          ],
+          "target_declarations": [
+            "isClosed_subdifferentialWithinAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0512"
+          ],
+          "target_declarations": [
+            "convex_strongDualSubdifferential"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0513"
+          ],
+          "target_declarations": [
+            "convex_subdifferentialWithinAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0515",
+            "OPTLIB-0516"
+          ],
+          "target_declarations": [
+            "ConvexOn.euclideanSubdifferentialWithinAt_nonempty"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0520",
+            "OPTLIB-0521",
+            "OPTLIB-0522",
+            "OPTLIB-0523",
+            "OPTLIB-0524",
+            "OPTLIB-0525",
+            "OPTLIB-0527"
+          ],
+          "target_declarations": [
+            "zero_mem_subdifferentialWithinAt_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0528",
+            "OPTLIB-0529"
+          ],
+          "target_declarations": [
+            "subdifferentialWithinAt_pos_smul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0530"
+          ],
+          "target_declarations": [
+            "sum_subdifferential_subset_subdifferential_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0531"
+          ],
+          "target_declarations": [
+            "le_of_forall_pos_lt_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0533"
+          ],
+          "target_declarations": [
+            "strongDualSubdifferential_norm_zero_eq_closedBall"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0534"
+          ],
+          "target_declarations": [
+            "euclideanSubdifferentialAt_abs"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0535",
+            "OPTLIB-0538"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.comp"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0536"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.comp"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0537"
+          ],
+          "target_declarations": [
+            "HasGradientAt.comp_hasGradientWithinAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0539"
+          ],
+          "target_declarations": [
+            "HasGradientAt.comp"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0540"
+          ],
+          "target_declarations": [
+            "gradient_comp"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0541",
+            "OPTLIB-0545"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.const_smul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0542",
+            "OPTLIB-0546"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.const_smul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0543",
+            "OPTLIB-0547"
+          ],
+          "target_declarations": [
+            "HasGradientAt.const_smul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0544",
+            "OPTLIB-0548"
+          ],
+          "target_declarations": [
+            "gradient_const_smul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0549"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0550"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0551"
+          ],
+          "target_declarations": [
+            "HasGradientAt.add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0552"
+          ],
+          "target_declarations": [
+            "gradient_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0553"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.add_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0554"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.add_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0556"
+          ],
+          "target_declarations": [
+            "gradient_add_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0557"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.const_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0558"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.const_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0559"
+          ],
+          "target_declarations": [
+            "HasGradientAt.const_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0560"
+          ],
+          "target_declarations": [
+            "gradient_const_add"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0561"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.sum"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0562"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.sum"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0563"
+          ],
+          "target_declarations": [
+            "HasGradientAt.sum"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0564"
+          ],
+          "target_declarations": [
+            "gradient_sum"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0565"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.neg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0566"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.neg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0567"
+          ],
+          "target_declarations": [
+            "HasGradientAt.neg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0568"
+          ],
+          "target_declarations": [
+            "gradient_neg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0569"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0570"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.sub"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0571",
+            "OPTLIB-0628"
+          ],
+          "target_declarations": [
+            "HasGradientAt.sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0572"
+          ],
+          "target_declarations": [
+            "gradient_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0573"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.sub_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0574"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.sub_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0575"
+          ],
+          "target_declarations": [
+            "HasGradientAt.sub_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0576"
+          ],
+          "target_declarations": [
+            "gradient_sub_const"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0577"
+          ],
+          "target_declarations": [
+            "HasGradientAtFilter.const_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0578"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.const_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0579"
+          ],
+          "target_declarations": [
+            "HasGradientAt.const_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0580"
+          ],
+          "target_declarations": [
+            "gradient_const_sub"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0581",
+            "OPTLIB-0588",
+            "OPTLIB-0592"
+          ],
+          "target_declarations": [
+            "SemilinearMapClass.map_smul_inv",
+            "map_add"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0582",
+            "OPTLIB-0585"
+          ],
+          "target_declarations": [
+            "HasGradientAt.mul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0583",
+            "OPTLIB-0586"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.mul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0584"
+          ],
+          "target_declarations": [
+            "gradient_fun_mul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0587"
+          ],
+          "target_declarations": [
+            "gradient_mul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0589",
+            "OPTLIB-0596"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.mul_const"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0590",
+            "OPTLIB-0597"
+          ],
+          "target_declarations": [
+            "HasGradientAt.mul_const"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0591",
+            "OPTLIB-0598"
+          ],
+          "target_declarations": [
+            "gradient_mul_const"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0593",
+            "OPTLIB-0599"
+          ],
+          "target_declarations": [
+            "HasGradientWithinAt.const_mul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0594",
+            "OPTLIB-0600"
+          ],
+          "target_declarations": [
+            "HasGradientAt.const_mul"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0595",
+            "OPTLIB-0601"
+          ],
+          "target_declarations": [
+            "gradient_const_mul"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0602"
+          ],
+          "target_declarations": [
+            "abs_abs_sub_abs_le_abs_sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0603"
+          ],
+          "target_declarations": [
+            "norm_div"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0604",
+            "OPTLIB-0606"
+          ],
+          "target_declarations": [
+            "one_div_le_one_div_of_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0605"
+          ],
+          "target_declarations": [
+            "div_mul_cancel₀"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0607"
+          ],
+          "target_declarations": [
+            "hasDerivAt_inv"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0608"
+          ],
+          "target_declarations": [
+            "LowerSemicontinuous.isClosed_epigraph"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0609",
+            "OPTLIB-0610",
+            "OPTLIB-0611"
+          ],
+          "target_declarations": [
+            "Metric.continuousAt_iff_forall_closedBall"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0612"
+          ],
+          "target_declarations": [
+            "Metric.continuousAt_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0613",
+            "OPTLIB-0614",
+            "OPTLIB-0758",
+            "OPTLIB-0760"
+          ],
+          "target_declarations": [
+            "Filter.Tendsto.eventually_const_lt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0615"
+          ],
+          "target_declarations": [
+            "HasFDerivAt.comp_hasDerivAt"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0616",
+            "OPTLIB-0617",
+            "OPTLIB-0618",
+            "OPTLIB-0619"
+          ],
+          "target_declarations": [
+            "hasFDerivAt_iff_forall_norm_sub_le"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0620",
+            "OPTLIB-0621",
+            "OPTLIB-0622",
+            "OPTLIB-0623"
+          ],
+          "target_declarations": [
+            "hasGradientAt_iff_forall_norm_sub_le"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0624",
+            "OPTLIB-0626",
+            "OPTLIB-0627"
+          ],
+          "target_declarations": [
+            "hasGradientAt_const_mul_norm_sub_sq"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0629",
+            "OPTLIB-0630",
+            "OPTLIB-0752"
+          ],
+          "target_declarations": [
+            "ContDiffAt.continuousAt_gradient"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0631",
+            "OPTLIB-0632",
+            "OPTLIB-0633"
+          ],
+          "target_declarations": [
+            "exists_hasGradientAt_eq_sub_on_segment"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0636"
+          ],
+          "target_declarations": [
+            "norm_add_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0637"
+          ],
+          "target_declarations": [
+            "WithLp.norm_toLp_fst"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0638"
+          ],
+          "target_declarations": [
+            "WithLp.norm_toLp_snd"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0646"
+          ],
+          "target_declarations": [
+            "mem_euclideanFrechetSubdifferentialAt_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0647",
+            "OPTLIB-0653"
+          ],
+          "target_declarations": [
+            "euclideanFrechetSubdifferentialAt_subset_limiting"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0648"
+          ],
+          "target_declarations": [
+            "ConvexOn.frechetSubdifferentialAt_eq_subdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0649"
+          ],
+          "target_declarations": [
+            "eq_neg_of_mem_frechetSubdifferentialAt_neg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0651"
+          ],
+          "target_declarations": [
+            "smul_mem_frechetSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0652"
+          ],
+          "target_declarations": [
+            "IsLocalMin.zero_mem_frechetSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0654"
+          ],
+          "target_declarations": [
+            "hasFDerivAt_iff_mem_frechetSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0655"
+          ],
+          "target_declarations": [
+            "HasFDerivAt.frechetSubdifferentialAt_eq_singleton"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0656"
+          ],
+          "target_declarations": [
+            "euclideanLimitingSubdifferentialAt_eq_singleton"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0657",
+            "OPTLIB-0659"
+          ],
+          "target_declarations": [
+            "HasFDerivAt.mem_frechetSubdifferentialAt_add_iff"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0658",
+            "OPTLIB-0661",
+            "OPTLIB-0662"
+          ],
+          "target_declarations": [
+            "sub_mem_euclideanFrechetSubdifferentialAt_of_mem_prox"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0660"
+          ],
+          "target_declarations": [
+            "mem_euclideanLimitingSubdifferentialAt_add_iff"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0665"
+          ],
+          "target_declarations": [
+            "mem_euclideanLimitingSubdifferentialAt_iff_mem_closure"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0666"
+          ],
+          "target_declarations": [
+            "IsClosed.mem_of_tendsto"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0668"
+          ],
+          "target_declarations": [
+            "IsKLDesingularizer.pos"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0673"
+          ],
+          "target_declarations": [
+            "deriv_const_mul_id"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0674"
+          ],
+          "target_declarations": [
+            "IsKLDesingularizer.linear"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0675"
+          ],
+          "target_declarations": [
+            "ENNReal.ofReal_div_of_pos"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0676",
+            "OPTLIB-0679"
+          ],
+          "target_declarations": [
+            "mul_le_mul'"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0677"
+          ],
+          "target_declarations": [
+            "exists_pos_le_infEDist_euclideanLimitingSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0678"
+          ],
+          "target_declarations": [
+            "hasKLAt_of_not_mem_euclideanLimitingSubdifferentialAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0681"
+          ],
+          "target_declarations": [
+            "Set.exists_eq_singleton_iff_nonempty_subsingleton"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0687",
+            "OPTLIB-0688",
+            "OPTLIB-0689"
+          ],
+          "target_declarations": [
+            "Module.Basis.constrL_basis"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0690"
+          ],
+          "target_declarations": [
+            "Fintype.sum_ite_eq'"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0691"
+          ],
+          "target_declarations": [
+            "Module.Basis.constrL_apply"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0692"
+          ],
+          "target_declarations": [
+            "PiLp.norm_eq_of_L1"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0693"
+          ],
+          "target_declarations": [
+            "sum_mem_convexHull_range_union_neg_of_sum_abs_le_one"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0694"
+          ],
+          "target_declarations": [
+            "Module.Basis.injective_constr_of_linearIndependent"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0696"
+          ],
+          "target_declarations": [
+            "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0698"
+          ],
+          "target_declarations": [
+            "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0699"
+          ],
+          "target_declarations": [
+            "convexOn_quadratic_sub_iff_fderiv_upper_model"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0700",
+            "OPTLIB-0701",
+            "OPTLIB-0702",
+            "OPTLIB-0703",
+            "OPTLIB-0704"
+          ],
+          "target_declarations": [
+            "convexOn_quadratic_sub_iff_gradient_cocoercive",
+            "is_l_smooth_on_univ_iff_gradient_cocoercive"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0705"
+          ],
+          "target_declarations": [
+            "sInf_le_sInf_of_isCoinitialFor"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0706",
+            "OPTLIB-0707"
+          ],
+          "target_declarations": [
+            "LowerSemicontinuous.nonempty_isCompact_isMinOn_of_isCompact_sublevel"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0709"
+          ],
+          "target_declarations": [
+            "StrictQuasiconvexOn.eq_of_isMinOn"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0713",
+            "OPTLIB-0715"
+          ],
+          "target_declarations": [
+            "prox_toEReal_nonempty_isCompact_of_lowerSemicontinuous_bddBelow"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0714",
+            "OPTLIB-0716"
+          ],
+          "target_declarations": [
+            "prox_eq_singleton_of_proper_closed_convex"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0722",
+            "OPTLIB-0723"
+          ],
+          "target_declarations": [
+            "proximal_mapping_scaling_translation"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0724",
+            "OPTLIB-0725"
+          ],
+          "target_declarations": [
+            "proximal_mapping_quadratic_perturbation"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0726",
+            "OPTLIB-0729"
+          ],
+          "target_declarations": [
+            "mem_prox_toEReal_iff_dual_subgradient"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0727",
+            "OPTLIB-0728"
+          ],
+          "target_declarations": [
+            "mem_prox_toEReal_iff_fderiv_eq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0739"
+          ],
+          "target_declarations": [
+            "Finset.subset_union_left"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0744"
+          ],
+          "target_declarations": [
+            "Iff.rfl"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0745",
+            "OPTLIB-0781",
+            "OPTLIB-0783"
+          ],
+          "target_declarations": [
+            "real_inner_comm"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0747"
+          ],
+          "target_declarations": [
+            "PointedCone.convex"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0748",
+            "OPTLIB-0749",
+            "OPTLIB-0750",
+            "OPTLIB-0751",
+            "OPTLIB-0776",
+            "OPTLIB-0777"
+          ],
+          "target_declarations": [
+            "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0753"
+          ],
+          "target_declarations": [
+            "ContDiffAt.differentiableAt_one"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0754"
+          ],
+          "target_declarations": [
+            "ContinuousAt.eventually_lt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0755"
+          ],
+          "target_declarations": [
+            "ContDiffAt.eventually"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0756",
+            "OPTLIB-0759"
+          ],
+          "target_declarations": [
+            "Filter.eventually_all_finset"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0757"
+          ],
+          "target_declarations": [
+            "ContDiffAt.hasStrictFDerivAt'"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0761"
+          ],
+          "target_declarations": [
+            "LinearIndependent.fintype_card_le_finrank"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0762"
+          ],
+          "target_declarations": [
+            "LinearIndependent.rank_matrix"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0763"
+          ],
+          "target_declarations": [
+            "LinearMap.finrank_range_add_finrank_ker"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0764"
+          ],
+          "target_declarations": [
+            "Matrix.ofLp_toLpLin"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0765",
+            "OPTLIB-0766",
+            "OPTLIB-0767"
+          ],
+          "target_declarations": [
+            "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0768"
+          ],
+          "target_declarations": [
+            "ContDiffAt.hasStrictFDerivAt"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0769"
+          ],
+          "target_declarations": [
+            "HasStrictFDerivAt.map_implicitFunction_eq"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0771"
+          ],
+          "target_declarations": [
+            "AntilipschitzWith.comap_nhds_le"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0774",
+            "OPTLIB-0775"
+          ],
+          "target_declarations": [
+            "HasDerivAt.tendsto_slope_zero_right",
+            "HasStrictFDerivAt.eventually_right_inverse",
+            "HasStrictFDerivAt.localInverse_apply_image",
+            "HasStrictFDerivAt.to_localInverse"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0778"
+          ],
+          "target_declarations": [
+            "Fintype.sum_of_injective"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0785"
+          ],
+          "target_declarations": [
+            "exists_pos_forall_mem_feasible_ray"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0790",
+            "OPTLIB-0791",
+            "OPTLIB-0805",
+            "OPTLIB-0806",
+            "OPTLIB-0807",
+            "OPTLIB-0812",
+            "OPTLIB-0813",
+            "OPTLIB-0814",
+            "OPTLIB-0815"
+          ],
+          "target_declarations": [
+            "ConvexOn.isMinOn_univ_iff_fderiv_eq_zero",
+            "lagrangian_dual_objective_eq_of_isMinOn_of_penalty_eq_zero",
+            "lagrangian_dual_objective_le_sInf_of_penalty_nonpos"
+          ]
+        },
+        {
+          "shape": "many_to_one",
+          "source_ids": [
+            "OPTLIB-0797",
+            "OPTLIB-0798"
+          ],
+          "target_declarations": [
+            "sInf_empty"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0799",
+            "OPTLIB-0802",
+            "OPTLIB-0804"
+          ],
+          "target_declarations": [
+            "EReal.coe_le_coe_iff",
+            "le_sSup",
+            "sInf_le"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0800"
+          ],
+          "target_declarations": [
+            "iInf_lt_top"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0801"
+          ],
+          "target_declarations": [
+            "iInf_emptyset"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0803"
+          ],
+          "target_declarations": [
+            "IsMinOn.iInf_eq"
+          ]
+        },
+        {
+          "shape": "many_to_many",
+          "source_ids": [
+            "OPTLIB-0808",
+            "OPTLIB-0809"
+          ],
+          "target_declarations": [
+            "ConcaveOn.finset_sum",
+            "ConcaveOn.smul",
+            "ConvexOn.sub"
+          ]
+        },
+        {
+          "shape": "one_to_many",
+          "source_ids": [
+            "OPTLIB-0810"
+          ],
+          "target_declarations": [
+            "DifferentiableAt.const_mul",
+            "DifferentiableAt.fun_sum",
+            "DifferentiableAt.sub"
+          ]
+        },
+        {
+          "shape": "one_to_one",
+          "source_ids": [
+            "OPTLIB-0811"
+          ],
+          "target_declarations": [
+            "lagrangian_apply"
+          ]
+        }
+      ]
+    },
+    "accepted_pending_final_review": 675,
+    "public_mapped": 547,
+    "resources": 8,
+    "source_resources_remaining": 140
+  },
+  "not_claimed": "Final statistics rendering not yet passed; no original anchors or checks were weakened."
+}

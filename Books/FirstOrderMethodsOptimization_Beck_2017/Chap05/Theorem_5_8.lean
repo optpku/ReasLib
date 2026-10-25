@@ -153,15 +153,15 @@ lemma convexGradientFirstOrderLowerBound
   intro x y
   -- Identify the unique Euclidean subgradient at `x` with the ambient gradient `∇ f x`.
   have hsingleton :
-      euclideanSubdifferentialAt f x = {∇ f x} :=
+      innerProductSubdifferentialAt f x = {∇ f x} :=
     euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
       hf_convex (hf_diff x)
-  have hsub : ∇ f x ∈ euclideanSubdifferentialAt f x := by
+  have hsub : ∇ f x ∈ innerProductSubdifferentialAt f x := by
     rw [hsingleton]
     simp
   have hsub' :
       InnerProductSpace.toDualMap ℝ E (∇ f x) ∈ subdifferentialAt f x :=
-    (mem_euclideanSubdifferentialAt_iff.mp hsub)
+    (mem_innerProductSubdifferentialAt_iff.mp hsub)
   -- Unpack subgradient membership into the first-order support inequality.
   rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
     is_subgradient_at_coe_iff] at hsub'
@@ -522,7 +522,7 @@ differences, (iv) the gradient is `1 / L`-cocoercive, and (v) the convex-combina
 relaxed by the quadratic error term `L / 2 * λ * (1 - λ) * ‖x - y‖²`. The ambient
 differentiability hypothesis ensures that `∇ f` agrees everywhere with the actual derivative,
 rather than with mathlib's default zero value at nondifferentiable points. -/
-theorem convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+theorem convex_l_smooth_tfae
     [FiniteDimensional ℝ E]
     (f : E → ℝ) (hf_convex : ConvexOn ℝ Set.univ f) (hf_diff : Differentiable ℝ f)
     (L : NNReal) (hL : 0 < L) :
@@ -570,7 +570,7 @@ theorem convex_l_smooth_iff_quadratic_upper_model
   by_cases hL : 0 < L
   · exact
       List.TFAE.out
-        (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+        (convex_l_smooth_tfae
           f hf_convex hf_diff L hL)
         0 1
         (by rfl)
@@ -584,16 +584,16 @@ theorem convex_l_smooth_iff_quadratic_upper_model
       have hsupport : ∀ x y : E, f y ≥ f x + inner ℝ (∇ f x) (y - x) := by
         intro x y
         have hsingleton :
-            euclideanSubdifferentialAt f x = {∇ f x} :=
+            innerProductSubdifferentialAt f x = {∇ f x} :=
           euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
             hf_convex (hf_diff x)
         have hsub :
-            ∇ f x ∈ euclideanSubdifferentialAt f x := by
+            ∇ f x ∈ innerProductSubdifferentialAt f x := by
           rw [hsingleton]
           simp
         have hsub' :
             InnerProductSpace.toDualMap ℝ E (∇ f x) ∈ subdifferentialAt f x :=
-          (mem_euclideanSubdifferentialAt_iff.mp hsub)
+          (mem_innerProductSubdifferentialAt_iff.mp hsub)
         rw [subdifferentialAt, mem_strongDualSubdifferential, mem_subdifferential,
           is_subgradient_at_coe_iff] at hsub'
         simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hsub' y
@@ -632,7 +632,7 @@ theorem convex_l_smooth_iff_gradient_quadratic_lower_bound
     is_l_smooth_on f Set.univ L ↔ gradient_quadratic_lower_bound f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 2
       (by rfl)
@@ -647,7 +647,7 @@ theorem convex_l_smooth_iff_gradient_cocoercive
     is_l_smooth_on f Set.univ L ↔ gradient_cocoercive f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 3
       (by rfl)
@@ -662,7 +662,7 @@ theorem convex_l_smooth_iff_convex_combination_quadratic_lower_bound
     is_l_smooth_on f Set.univ L ↔ convex_combination_quadratic_lower_bound f L := by
   exact
     List.TFAE.out
-      (convex_l_smooth_tfae_descent_gradient_lower_bound_cocoercive_convex_combo
+      (convex_l_smooth_tfae
         f hf_convex hf_diff L hL)
       0 4
       (by rfl)

@@ -1,5 +1,4 @@
 import Mathlib.Analysis.InnerProductSpace.Adjoint
-import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Proposition_2_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
@@ -43,6 +42,8 @@ variable [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ
 
 variable (f : E → EReal) (g : V → EReal) (A : E →ₗ[ℝ] V)
 
+-- Local declaration justification (source-local notation): these abbreviations preserve the
+-- repeated Chapter 12 split dual terms and optimal values without creating public aliases.
 local notation "F" => fun z : V ↦ dual_based_proximal_gradient_dual_F_term f A (toDualMap ℝ V z)
 local notation "G" => fun z : V ↦ dual_based_proximal_gradient_dual_G_term g (toDualMap ℝ V z)
 local notation "pOpt" => dual_based_proximal_gradient_primal_optimal_value f g A
@@ -1154,8 +1155,12 @@ lemma splitGraphFenchelDualObjective_onGraphDual
         (graphDual A y) =
       dual_based_proximal_gradient_lagrange_dual_objective f g A y := by
   -- Combine the split-objective conjugate bridge with the graph-support rewrite.
+  have hgraphSupport :
+      SupportFunction.support_function (Set.univ.graphOn A) =
+        extendedIndicator (Set.range (graphDual A)) :=
+    supportFunction_graphOn_eqIndicator_graphDualRange A
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function,
-    supportFunction_graphOn_eqIndicator_graphDualRange,
+    hgraphSupport,
     negConjugate_splitObjective_graphDual_eqDualObjective (f := f) (g := g) (A := A) h_problem]
   have hneg_mem : -graphDual A y ∈ Set.range (graphDual A) := by
     refine ⟨-y, ?_⟩
@@ -1174,8 +1179,12 @@ lemma splitGraphFenchelDualObjective_eqBot_of_notMemGraphDualRange
   have hneg : -ψ ∉ Set.range (graphDual A) := by
     intro hmem
     exact hψ ((neg_mem_graphDualRange_iff (A := A) ψ).mp hmem)
+  have hgraphSupport :
+      SupportFunction.support_function (Set.univ.graphOn A) =
+        extendedIndicator (Set.range (graphDual A)) :=
+    supportFunction_graphOn_eqIndicator_graphDualRange A
   rw [fenchel_dual_objective_apply, conjugate_function_extendedIndicator_apply_eq_support_function,
-    supportFunction_graphOn_eqIndicator_graphDualRange]
+    hgraphSupport]
   simp [extendedIndicator, hneg]
 
 /-- Helper for Theorem 12.8: the unrestricted Fenchel dual value of the split graph formulation

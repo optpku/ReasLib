@@ -1,0 +1,56 @@
+{
+  "revision_id": "ereal-kl-035",
+  "status": "accepted",
+  "base_commit": "b9e0fd8abd3c938799e50bd0b129696c456de050",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/ereal-kl-035-validation.json",
+    "sha256": "038c26665f0c2361f88adff93060b5c4940880d8c27848eaffe09ca526f0be13"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_ereal_kl.py",
+    "sha256": "f60434b224e57fe457d53a233c661c8b11e078eea1957557937d8f6f2a2748ce"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-kl-035-effects.json",
+    "sha256": "6cde0c10795138de903c4701c6c6b44893c0941e92f46b9ece75d57ae161bb62"
+  },
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "source_map_entries_unchanged": true,
+  "existing_complete_public_types_preserved": 2,
+  "existing_definition_bodies_preserved": 1,
+  "all_old_proof_bodies_preserved": true,
+  "unchanged_other_formal_modules_byte_exact": 372,
+  "new_public_theorems": 2,
+  "new_public_definitions": 1,
+  "new_definition_bodies_audited": 1,
+  "new_definition_body_sha256": "f916782912a49884a41e33972f34c85fb945ee8c0a7f56c2df05e192ce8dd30d",
+  "new_public_modules": 0,
+  "core_modules_compiled": 7,
+  "consumers_compiled": 68,
+  "finite_band_kl_defined": true,
+  "uniform_ereal_kl_established": true,
+  "finite_length_established": false,
+  "trajectory_convergence_established": false,
+  "cluster_existence_established": false,
+  "continuous_refinement_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 41,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_local_date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "accepted_at_utc": "2026-10-24T21:01:53.418510+00:00"
+}

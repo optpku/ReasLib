@@ -1,0 +1,57 @@
+{
+  "revision_id": "ereal-power-037",
+  "status": "accepted",
+  "base_commit": "2f6ee6bba89b2f7e60ef1cf8b150f8cb0824c0df",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/ereal-power-037-validation.json",
+    "sha256": "2c054aa68228a79eba6540107e204e22ed1cd93d9950dbe0388afffd4b86fa1d"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_ereal_power.py",
+    "sha256": "d92e5e79215211968d8a81e42d389e4f4f1093486dbb55341d6954cb41ca7d4d"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-power-037-effects.json",
+    "sha256": "0de9be47b2f3b4b6bb7ba7c3c8f0dd94869c33d58c4acf3bc74431219f2e746b"
+  },
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "source_map_entries_unchanged": true,
+  "existing_complete_public_types_preserved": 5,
+  "existing_definition_bodies_preserved": 1,
+  "old_vector_forward_reuses_local_dual_core": true,
+  "unchanged_other_old_formal_modules_byte_exact": 372,
+  "new_public_theorems": 4,
+  "new_public_definitions": 0,
+  "new_private_mathematical_helpers": 1,
+  "new_public_modules": 2,
+  "public_modules": 377,
+  "core_modules_compiled": 13,
+  "consumers_compiled": 72,
+  "nonlinear_desingularizer_family_established": true,
+  "local_dual_smooth_singleton_established": true,
+  "quadratic_kl_model_established": true,
+  "actual_nonterminating_consumer_verified": true,
+  "accepted036_algorithm_interfaces_reused": true,
+  "new_general_algorithm_convergence_results": 0,
+  "continuous_refinement_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 45,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_local_date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "accepted_at_utc": "2026-10-24T23:10:03.312403+00:00"
+}

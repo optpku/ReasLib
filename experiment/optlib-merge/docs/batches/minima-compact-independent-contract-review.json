@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0706",
+    "OPTLIB-0707"
+  ],
+  "implementation_commit": "cb717e926d41b9a9dd991ad577ba49284f307630",
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/minimaclosedfunction-source-4.13-contracts.json",
+      "sha256": "ccfd1325e11f2de4be06b652281baa22029e85ec26c4b106c66478962a9dc67b"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/minima-compact-validation.json",
+      "sha256": "8df3c487dfca516f9bf58747ce31591545938213505bb09d4cf6a4f05e046c4f"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/MinimaCompactRecovery.lean",
+      "sha256": "33805455264a268979659b9927aa939032342eae65ddf62424f175d80129f678"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/MinimaCompactSmoke.lean",
+      "sha256": "1e1c3c0bd17d071f527594bd436ae10d29d528898fd3127fbb840ca9c6f4559c"
+    },
+    {
+      "path": "ReasLib/Topology/Semicontinuity/CompactMinimizers.lean",
+      "sha256": "ebc9e189ac5e806bb4cf6123925c9df2b33727b66186a0b8748eb0c5aaca0b23"
+    }
+  ],
+  "findings": [
+    "Only0706/0707 approved;0705/0708/0709 remain pending.",
+    "OriginalCompleteLinearOrder/DenselyOrdered/F Topology+OrderTopology/E,F FirstCountable all preserved.",
+    "Independent f binder reordering, anonymous unused instance names and universe alpha-renaming only.",
+    "Generalized TopologicalSpaceE+LinearOrderF core legitimately restores both original contracts; no F topology or sequential/sInf proof.",
+    "All349 full types no ellipsis; source/core/certificate/Books hashes match."
+  ]
+}

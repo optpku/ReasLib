@@ -1,0 +1,60 @@
+{
+  "revision_id": "ereal-stationarity-030",
+  "base_commit": "60be0b5dcf21c4b3fddf246e34dbd9101feb53b4",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "no_core_content_reduction": true,
+  "scope": "Additive EReal Frechet calculus and genuine constrained/nonconvex proximal-gradient stationarity consumers",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/Calculus/NormalCone.lean",
+      "before_sha256": "2b78aa3867092230ec38c188b28af372b2d67835be06a0a6887dcdfd550514af",
+      "candidate_sha256": "03c76ab87f3b4ec4b421eebcea56ad65d8b2e9813f61e10f868ad0e493e095c1"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/Subdifferential/Frechet/EReal.lean",
+      "before_sha256": "4579d5acb141ccf22a0ee1ad03f8ff2f129e781d0d359e089803abc887736b7a",
+      "candidate_sha256": "34b0ce1c8618a0594692ab35ed0ef1e494f6769b1b11706dc898741935e6729d"
+    },
+    {
+      "path": "ReasLib/Optimization/Proximal/NonconvexEReal.lean",
+      "before_sha256": "1bdb6a01d3bb772ecb7ca5551bfdba28200984529a9238c76083d12e8e495019",
+      "candidate_sha256": "41372ff4191eb7ad4a511084088b30bf43a19337e923ca9164c2430dd070bc02"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "before_sha256": "48731ccb12fe38eecd07e492624c8adec1ed0f6f5f019a148594146295460781",
+      "candidate_sha256": "c0602b302019fd667e7d29c8ec84a8917327df5c90f889a4e70d024e208e8782"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealStationaritySmoke.lean",
+      "before_sha256": null,
+      "candidate_sha256": "1a07655695dd1bbb74175e3b48dcd4131bfac334e5d951fae1971190dfa8a0c0"
+    }
+  ],
+  "new_public_theorems": [
+    "IsLocalMin.zero_mem_frechetSubdifferential",
+    "add_real_mem_frechetSubdifferential",
+    "HasFDerivAt.mem_frechetSubdifferential_add_real_iff",
+    "smul_mem_frechetSubdifferential",
+    "mem_frechetSubdifferential_pos_mul_iff",
+    "IsLocalMinOn.neg_mem_frechetNormalCone",
+    "proximal_frechet_residual_of_hasFDerivAt",
+    "is_l_smooth_on.proximal_gradient_frechet_residual_ereal"
+  ],
+  "invariants": [
+    "All original public types and definitions preserved; all other formal modules byte-identical",
+    "Finite base required for Fermat; positive finite scalar for scaling iff",
+    "No arbitrary infinite-value subtraction or global toReal relaxation",
+    "Low-level provided vector derivative needs no completeness/convexity/LSC/small step",
+    "Canonical gradient residual needs no convexity or small-step hypothesis",
+    "Existing norm/weakstar limiting inclusions reused in consumers",
+    "No new public module, definition, orbit class, compatibility alias or global instance",
+    "All815original source records and439units/gates remain immutable",
+    "README unchanged, serial fixed Lean, no remote writes"
+  ]
+}

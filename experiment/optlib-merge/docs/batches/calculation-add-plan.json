@@ -1,0 +1,625 @@
+{
+  "schema_version": 1,
+  "plan_version": 3,
+  "status": "implemented_pending_source_contract_audit",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "target_baseline": "9eea57f3d9884e0281eb8a25ea556fbc0178f7d2",
+  "write_set": [
+    "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+    "tests/OptlibIntegration/CalculationAddRecovery.lean",
+    "tests/OptlibIntegration/CalculationAddSmoke.lean",
+    "ReasLib.lean",
+    "tools/optlib_integration/check_calculation_add.py"
+  ],
+  "canonical_inputs": [
+    "Mathlib.Analysis.Calculus.Gradient.Basic",
+    "Mathlib.Analysis.Calculus.FDeriv.Add"
+  ],
+  "design_revision": "Remove CALC-BRIDGES prerequisite for CALC-ADD: existing Mathlib map_add/map_neg/map_sum suffice; no source equiv_lemma_* is used.",
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0549",
+      "source_name": "HasGradientAtFilter.add",
+      "target_name": "HasGradientAtFilter.add",
+      "source_header": "theorem HasGradientAtFilter.add (hf : HasGradientAtFilter f f' x L)\n    (hg : HasGradientAtFilter g g' x L) :\n    HasGradientAtFilter (fun y => f y + g y) (f' + g') x L"
+    },
+    {
+      "source_id": "OPTLIB-0550",
+      "source_name": "HasGradientWithinAt.add",
+      "target_name": "HasGradientWithinAt.add",
+      "source_header": "theorem HasGradientWithinAt.add (hf : HasGradientWithinAt f f' s x)\n    (hg : HasGradientWithinAt g g' s x) :\n    HasGradientWithinAt (fun y => f y + g y) (f' + g') s x"
+    },
+    {
+      "source_id": "OPTLIB-0551",
+      "source_name": "HasGradientAt.add",
+      "target_name": "HasGradientAt.add",
+      "source_header": "theorem HasGradientAt.add (hf : HasGradientAt f f' x) (hg : HasGradientAt g g' x) :\n    HasGradientAt (fun x => f x + g x) (f' + g') x"
+    },
+    {
+      "source_id": "OPTLIB-0552",
+      "source_name": "gradient_add",
+      "target_name": "gradient_add",
+      "source_header": "theorem gradient_add (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :\n    ∇ (fun y => f y + g y) x = ∇ f x + ∇ g x"
+    },
+    {
+      "source_id": "OPTLIB-0553",
+      "source_name": "HasGradientAtFilter.add_const",
+      "target_name": "HasGradientAtFilter.add_const",
+      "source_header": "theorem HasGradientAtFilter.add_const (hf : HasGradientAtFilter f f' x L) (c : 𝕜) :\n    HasGradientAtFilter (fun y => f y + c) f' x L"
+    },
+    {
+      "source_id": "OPTLIB-0554",
+      "source_name": "HasGradientWithinAt.add_const",
+      "target_name": "HasGradientWithinAt.add_const",
+      "source_header": "theorem HasGradientWithinAt.add_const (hf : HasGradientWithinAt f f' s x) (c : 𝕜) :\n    HasGradientWithinAt (fun y => f y + c) f' s x"
+    },
+    {
+      "source_id": "OPTLIB-0555",
+      "source_name": "HasGradientAt.add_const",
+      "target_name": "HasGradientAt.add_const",
+      "source_header": "theorem HasGradientAt.add_const (hf : HasGradientAt f f' x) (c : 𝕜) :\n    HasGradientAt (fun x => f x + c) f' x"
+    },
+    {
+      "source_id": "OPTLIB-0556",
+      "source_name": "gradient_add_const",
+      "target_name": "gradient_add_const",
+      "source_header": "theorem gradient_add_const (c : 𝕜) : ∇ (fun y => f y + c) x = ∇ f x"
+    },
+    {
+      "source_id": "OPTLIB-0557",
+      "source_name": "HasGradientAtFilter.const_add",
+      "target_name": "HasGradientAtFilter.const_add",
+      "source_header": "theorem HasGradientAtFilter.const_add (hf : HasGradientAtFilter f f' x L) (c : 𝕜) :\n    HasGradientAtFilter (fun y => c + f y) f' x L"
+    },
+    {
+      "source_id": "OPTLIB-0558",
+      "source_name": "HasGradientWithinAt.const_add",
+      "target_name": "HasGradientWithinAt.const_add",
+      "source_header": "theorem HasGradientWithinAt.const_add (hf : HasGradientWithinAt f f' s x) (c : 𝕜) :\n    HasGradientWithinAt (fun y => c + f y) f' s x"
+    },
+    {
+      "source_id": "OPTLIB-0559",
+      "source_name": "HasGradientAt.const_add",
+      "target_name": "HasGradientAt.const_add",
+      "source_header": "theorem HasGradientAt.const_add (hf : HasGradientAt f f' x) (c : 𝕜) :\n    HasGradientAt (fun x => c + f x) f' x"
+    },
+    {
+      "source_id": "OPTLIB-0560",
+      "source_name": "Gradient_const_add",
+      "target_name": "gradient_const_add",
+      "source_header": "theorem Gradient_const_add (c : 𝕜) : ∇ (fun y => c + f y) x = ∇ f x"
+    },
+    {
+      "source_id": "OPTLIB-0561",
+      "source_name": "HasGradientAtFilter.sum",
+      "target_name": "HasGradientAtFilter.sum",
+      "source_header": "theorem HasGradientAtFilter.sum (h : ∀ i ∈ u, HasGradientAtFilter (A i) (A' i) x L) :\n    HasGradientAtFilter (fun y => ∑ i in u, A i y) (∑ i in u, A' i) x L"
+    },
+    {
+      "source_id": "OPTLIB-0562",
+      "source_name": "HasGradientWithinAt.sum",
+      "target_name": "HasGradientWithinAt.sum",
+      "source_header": "theorem HasGradientWithinAt.sum (h : ∀ i ∈ u, HasGradientWithinAt (A i) (A' i) s x) :\n    HasGradientWithinAt (fun y => ∑ i in u, A i y) (∑ i in u, A' i) s x"
+    },
+    {
+      "source_id": "OPTLIB-0563",
+      "source_name": "HasGradientAt.sum",
+      "target_name": "HasGradientAt.sum",
+      "source_header": "theorem HasGradientAt.sum (h : ∀ i ∈ u, HasGradientAt (A i) (A' i) x) :\n    HasGradientAt (fun y => ∑ i in u, A i y) (∑ i in u, A' i) x"
+    },
+    {
+      "source_id": "OPTLIB-0564",
+      "source_name": "gradient_sum",
+      "target_name": "gradient_sum",
+      "source_header": "theorem gradient_sum (h : ∀ i ∈ u, DifferentiableAt 𝕜 (A i) x) :\n    ∇ (fun y => ∑ i in u, A i y) x = ∑ i in u, ∇ (A i) x"
+    },
+    {
+      "source_id": "OPTLIB-0565",
+      "source_name": "HasGradientAtFilter.neg",
+      "target_name": "HasGradientAtFilter.neg",
+      "source_header": "theorem HasGradientAtFilter.neg (h : HasGradientAtFilter f f' x L) :\n    HasGradientAtFilter (fun x => -f x) (-f') x L"
+    },
+    {
+      "source_id": "OPTLIB-0566",
+      "source_name": "HasGradientWithinAt.neg",
+      "target_name": "HasGradientWithinAt.neg",
+      "source_header": "theorem HasGradientWithinAt.neg (h : HasGradientWithinAt f f' s x) :\n    HasGradientWithinAt (fun x => -f x) (-f') s x"
+    },
+    {
+      "source_id": "OPTLIB-0567",
+      "source_name": "HasGradientAt.neg",
+      "target_name": "HasGradientAt.neg",
+      "source_header": "theorem HasGradientAt.neg (h : HasGradientAt f f' x) :\n    HasGradientAt (fun x => -f x) (-f') x"
+    },
+    {
+      "source_id": "OPTLIB-0568",
+      "source_name": "gradient_neg",
+      "target_name": "gradient_neg",
+      "source_header": "theorem gradient_neg : ∇ (fun y => - f y) x = - ∇ f x"
+    },
+    {
+      "source_id": "OPTLIB-0569",
+      "source_name": "HasGradientAtFilter.sub",
+      "target_name": "HasGradientAtFilter.sub",
+      "source_header": "theorem HasGradientAtFilter.sub (hf : HasGradientAtFilter f f' x L)\n    (hg : HasGradientAtFilter g g' x L) :\n    HasGradientAtFilter (fun x => f x - g x) (f' - g') x L"
+    },
+    {
+      "source_id": "OPTLIB-0570",
+      "source_name": "HasGradientWithinAt.sub",
+      "target_name": "HasGradientWithinAt.sub",
+      "source_header": "theorem HasGradientWithinAt.sub (hf : HasGradientWithinAt f f' s x)\n    (hg : HasGradientWithinAt g g' s x) :\n    HasGradientWithinAt (fun x => f x - g x) (f' - g') s x"
+    },
+    {
+      "source_id": "OPTLIB-0571",
+      "source_name": "HasGradientAt.sub",
+      "target_name": "HasGradientAt.sub",
+      "source_header": "theorem HasGradientAt.sub (hf : HasGradientAt f f' x) (hg : HasGradientAt g g' x) :\n    HasGradientAt (fun x => f x - g x) (f' - g') x"
+    },
+    {
+      "source_id": "OPTLIB-0572",
+      "source_name": "gradient_sub",
+      "target_name": "gradient_sub",
+      "source_header": "theorem gradient_sub (hf : DifferentiableAt 𝕜 f x) (hg : DifferentiableAt 𝕜 g x) :\n    ∇ (fun y => f y - g y) x = ∇ f x - ∇ g x"
+    },
+    {
+      "source_id": "OPTLIB-0573",
+      "source_name": "HasGradientAtFilter.sub_const",
+      "target_name": "HasGradientAtFilter.sub_const",
+      "source_header": "theorem HasGradientAtFilter.sub_const (hf : HasGradientAtFilter f f' x L) (c : 𝕜) :\n    HasGradientAtFilter (fun x => f x - c) f' x L"
+    },
+    {
+      "source_id": "OPTLIB-0574",
+      "source_name": "HasGradientWithinAt.sub_const",
+      "target_name": "HasGradientWithinAt.sub_const",
+      "source_header": "theorem HasGradientWithinAt.sub_const (hf : HasGradientWithinAt f f' s x) (c : 𝕜) :\n    HasGradientWithinAt (fun x => f x - c) f' s x"
+    },
+    {
+      "source_id": "OPTLIB-0575",
+      "source_name": "HasGradientAt.sub_const",
+      "target_name": "HasGradientAt.sub_const",
+      "source_header": "theorem HasGradientAt.sub_const (hf : HasGradientAt f f' x) (c : 𝕜) :\n    HasGradientAt (fun x => f x - c) f' x"
+    },
+    {
+      "source_id": "OPTLIB-0576",
+      "source_name": "Gradient_sub_const",
+      "target_name": "gradient_sub_const",
+      "source_header": "theorem Gradient_sub_const (c : 𝕜) : ∇ (fun y => f y - c) x = ∇ f x"
+    },
+    {
+      "source_id": "OPTLIB-0577",
+      "source_name": "HasGradientAtFilter.const_sub",
+      "target_name": "HasGradientAtFilter.const_sub",
+      "source_header": "theorem HasGradientAtFilter.const_sub (hf : HasGradientAtFilter f f' x L) (c : 𝕜) :\n    HasGradientAtFilter (fun x => c - f x) (-f') x L"
+    },
+    {
+      "source_id": "OPTLIB-0578",
+      "source_name": "HasGradientWithinAt.const_sub",
+      "target_name": "HasGradientWithinAt.const_sub",
+      "source_header": "theorem HasGradientWithinAt.const_sub (hf : HasGradientWithinAt f f' s x) (c : 𝕜) :\n    HasGradientWithinAt (fun x => c - f x) (-f') s x"
+    },
+    {
+      "source_id": "OPTLIB-0579",
+      "source_name": "HasGradientAt.const_sub",
+      "target_name": "HasGradientAt.const_sub",
+      "source_header": "theorem HasGradientAt.const_sub (hf : HasGradientAt f f' x) (c : 𝕜) :\n    HasGradientAt (fun x => c - f x) (-f') x"
+    },
+    {
+      "source_id": "OPTLIB-0580",
+      "source_name": "gradient_const_sub",
+      "target_name": "gradient_const_sub",
+      "source_header": "theorem gradient_const_sub (c : 𝕜) : ∇ (fun y => c - f y) x = - ∇ f x"
+    }
+  ],
+  "proof_policy": "Complete proof terms only; no placeholders; source recovery tested separately; no remote publication.",
+  "semantic_invariants": [
+    "Preserve RCLike generality and all source hypotheses.",
+    "Do not add differentiability assumptions to unconditional translation or negation identities.",
+    "Finite-sum syntax transport only: old sum-in syntax to sum-membership syntax.",
+    "Public core imports no Optlib, Books, or recovery layer."
+  ],
+  "candidate_source_sha256_at_freeze": "a4afc0b404d18357bdc2d312d77ff817198682cf19456885b46389cedf015022",
+  "final_source_sha256": "18e035c2edf1422adfddc40cbdf165b016efef27c4a00a0106e0fa1bc15da0c6",
+  "revision_note": "Proof-only API fix fderiv_fun_neg; no public statement changes. Freeze validation runner and tracking write set before execution. Full source 4.13 type export/independent contract review is still pending.",
+  "tracking_write_set": [
+    "NOTICE",
+    "MERGE_LIST.md",
+    "MERGE_UNITS.md",
+    "tools/optlib_integration/merge_list.py",
+    "docs/optlib-integration/merge-list.json",
+    "docs/optlib-integration/integration-units.json",
+    "docs/optlib-integration/calculation-plan.json",
+    "docs/optlib-integration/CALCULATION.zh-CN.md",
+    "docs/optlib-integration/CALCULATION_DECLARATIONS.md",
+    "docs/optlib-integration/DECOMPOSITION.zh-CN.md",
+    "docs/optlib-integration/README.zh-CN.md",
+    "docs/optlib-integration/batches/calculation-add-plan.json",
+    "docs/optlib-integration/batches/calculation-add-validation.json",
+    "docs/optlib-integration/batches/CALCULATION_ADD_PROGRESS.zh-CN.md"
+  ],
+  "proof_units": [
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0549",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.add",
+      "source_ids": [
+        "OPTLIB-0549"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0550",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.add",
+      "source_ids": [
+        "OPTLIB-0550"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0551",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.add",
+      "source_ids": [
+        "OPTLIB-0551"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0552",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_add",
+      "source_ids": [
+        "OPTLIB-0552"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0553",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.add_const",
+      "source_ids": [
+        "OPTLIB-0553"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0554",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.add_const",
+      "source_ids": [
+        "OPTLIB-0554"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0555",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.add_const",
+      "source_ids": [
+        "OPTLIB-0555"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0556",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_add_const",
+      "source_ids": [
+        "OPTLIB-0556"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0557",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.const_add",
+      "source_ids": [
+        "OPTLIB-0557"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0558",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.const_add",
+      "source_ids": [
+        "OPTLIB-0558"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0559",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.const_add",
+      "source_ids": [
+        "OPTLIB-0559"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0560",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_const_add",
+      "source_ids": [
+        "OPTLIB-0560"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0561",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.sum",
+      "source_ids": [
+        "OPTLIB-0561"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0562",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.sum",
+      "source_ids": [
+        "OPTLIB-0562"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0563",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.sum",
+      "source_ids": [
+        "OPTLIB-0563"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0564",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_sum",
+      "source_ids": [
+        "OPTLIB-0564"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0565",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.neg",
+      "source_ids": [
+        "OPTLIB-0565"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0566",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.neg",
+      "source_ids": [
+        "OPTLIB-0566"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0567",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.neg",
+      "source_ids": [
+        "OPTLIB-0567"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0568",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_neg",
+      "source_ids": [
+        "OPTLIB-0568"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0569",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.sub",
+      "source_ids": [
+        "OPTLIB-0569"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0570",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.sub",
+      "source_ids": [
+        "OPTLIB-0570"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0571",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.sub",
+      "source_ids": [
+        "OPTLIB-0571"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0572",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_sub",
+      "source_ids": [
+        "OPTLIB-0572"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0573",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.sub_const",
+      "source_ids": [
+        "OPTLIB-0573"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0574",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.sub_const",
+      "source_ids": [
+        "OPTLIB-0574"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0575",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.sub_const",
+      "source_ids": [
+        "OPTLIB-0575"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0576",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_sub_const",
+      "source_ids": [
+        "OPTLIB-0576"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0577",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAtFilter.const_sub",
+      "source_ids": [
+        "OPTLIB-0577"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0578",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientWithinAt.const_sub",
+      "source_ids": [
+        "OPTLIB-0578"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0579",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "HasGradientAt.const_sub",
+      "source_ids": [
+        "OPTLIB-0579"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    },
+    {
+      "id": "PU-CALC-ADD-OPTLIB-0580",
+      "kind": "Prop",
+      "owner": "ReasLib/Analysis/Calculus/Gradient/Add.lean",
+      "declaration": "gradient_const_sub",
+      "source_ids": [
+        "OPTLIB-0580"
+      ],
+      "status": "kernel_checked",
+      "typed_evidence": "calculation-add-validation.json (contracts_and_axioms)",
+      "dependencies": "Existing FDeriv/map API plus preceding additive rules; no CALC-BRIDGES dependency."
+    }
+  ]
+}

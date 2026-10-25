@@ -1,0 +1,585 @@
+{
+  "scope": "existing_formal_core_composition_review_not_new_acceptance",
+  "verdict": "all_59_have_complete_existing_formal_mathematical_coverage",
+  "reviewer": "/root/canonical_api_audit",
+  "transcription": "Actual independent review confirmed both exact root draft hashes and all59source IDs, with the five formal-target corrections and supporting-interface clarifications transcribed here. This is explicitly a selected-fields excerpt, not a verbatim full receipt.",
+  "reviewed_root_drafts": [
+    {
+      "workspace_path": "/Users/chenyi/Documents/Codex/2026-10-20/neng/work/mathematics20/root-lasso-lsmooth-23-review-draft.json",
+      "sha256": "7af255970b5ef9f26163d3bafb0850413a4ba42fe85d9e1337ac749182527b43"
+    },
+    {
+      "workspace_path": "/Users/chenyi/Documents/Codex/2026-10-20/neng/work/mathematics20/root-constraints-36-review-draft.json",
+      "sha256": "53426653eebfe123146edc4200ef3bcdf6a13256dc2df0e88c4c5362ef3437e0"
+    }
+  ],
+  "records": [
+    {
+      "source_id": "OPTLIB-0306",
+      "formal_targets": [
+        "Matrix.dotProduct_mulVec"
+      ],
+      "reason": "Canonical dotProduct_mulVec and vecMul_transpose, preserving the original transpose orientation.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0307",
+      "formal_targets": [
+        "Matrix.mulVec_sub"
+      ],
+      "reason": "Symmetry of Matrix.mulVec_sub; no new linear algebra.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0308",
+      "formal_targets": [
+        "EuclideanSpace.inner_eq_star_dotProduct"
+      ],
+      "reason": "Real inner-self norm square and Euclidean star-dot pairing with trivial real star.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0309",
+      "formal_targets": [
+        "EuclideanSpace.inner_eq_star_dotProduct"
+      ],
+      "reason": "Euclidean pairing plus dotProduct_comm; only WithLp coordinate representation.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0310",
+      "formal_targets": [
+        "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq",
+        "Matrix.toEuclideanLin_conjTranspose_eq_adjoint",
+        "LinearMap.adjoint_toContinuousLinearMap"
+      ],
+      "reason": "General formal squared affine-residual gradient with coefficient1 and offset0, plus the canonical matrix-adjoint identification.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0311",
+      "formal_targets": [
+        "ContinuousLinearMap.hasFDerivAt",
+        "Matrix.toEuclideanLin_conjTranspose_eq_adjoint",
+        "LinearMap.adjoint_toContinuousLinearMap"
+      ],
+      "reason": "Original private linear gradient follows from continuous-linear inner functional composed with the matrix map and its adjoint. Preserve private visibility; no public wrapper.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0312",
+      "formal_targets": [
+        "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq",
+        "Matrix.toEuclideanLin_conjTranspose_eq_adjoint",
+        "LinearMap.adjoint_toContinuousLinearMap"
+      ],
+      "reason": "The same general squared affine-residual gradient with coefficient1/2 and arbitrary offset b; no injectivity needed.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0313",
+      "formal_targets": [
+        "ConvexOn.pow",
+        "convexOn_dist",
+        "ConvexOn.smul",
+        "ConvexOn.comp_linearMap"
+      ],
+      "reason": "Convex distance composed with the matrix linear map, nonnegative square and scaling by1/2; the entire convex proof is canonical.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0314",
+      "formal_targets": [
+        "convexOn_univ_norm",
+        "ConvexOn.comp_linearMap",
+        "PiLp.norm_eq_of_L1"
+      ],
+      "reason": "Convex norm on PiLp1 composed with the linear coordinate identity from PiLp2; L1 coefficient norm, not ambient Hilbert norm.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0315",
+      "formal_targets": [
+        "sign_mul_abs"
+      ],
+      "reason": "Real.sign versus SignType is a three-sign representation bridge to sign_mul_abs, including zero.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0316",
+      "formal_targets": [
+        "mem_prox_separableSum_iff",
+        "prox_absolute_value_penalty_eq_singleton_soft_thresholding",
+        "mem_prox_toEReal_iff"
+      ],
+      "reason": "Full formal finite separable proximal iff plus the scalar absolute-value singleton soft-threshold formula; finite EReal-coercion and sign conventions transported. Source t>0 and mu>0 retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0,
+      "independent_mapping_correction_applied": true
+    },
+    {
+      "source_id": "OPTLIB-0317",
+      "formal_targets": [
+        "Matrix.conjTranspose_mul_self_eq_zero"
+      ],
+      "reason": "Matrix.conjTranspose_mul_self_eq_zero over real trivial star gives transpose statement directly.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0320",
+      "formal_targets": [
+        "is_l_smooth_on.proximal_gradient_rate"
+      ],
+      "reason": "Complete formal proximal-gradient monotonicity/potential telescope/rate specializes to LASSO. Given gradient, Hessian Lipschitz bound, convex terms and explicit threshold steps supplied canonically; reciprocal positive Gram norm uses A!=0; final coefficient field arithmetic only.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0695",
+      "formal_targets": [
+        "is_l_smooth_on.upper_bound"
+      ],
+      "reason": "The formal Banach smooth upper model applied after identifying specified derivatives with fderiv; no inner-product/complete assumptions added.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0696",
+      "formal_targets": [
+        "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner"
+      ],
+      "reason": "Full formal inner-product cocoercivity-to-Lipschitz result on univ, positive NNReal constant retained; no gradient or convex assumption required.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0697",
+      "formal_targets": [
+        "is_l_smooth_on.upper_bound"
+      ],
+      "reason": "The same general formal smooth upper model via explicit HasGradientAt to canonical derivative; source Complete retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0698",
+      "formal_targets": [
+        "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model"
+      ],
+      "reason": "The full formal quadratic-upper-model gradient-gap theorem at the original global minimizer; exact1/(2L) and L>0 retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0699",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_fderiv_upper_model"
+      ],
+      "reason": "Formal derivative quadratic-shift convexity iff upper model on the same arbitrary convex domain, supplied by formal smooth upper bound. Specified local gradients and source positive constant retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0700",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive"
+      ],
+      "reason": "Complete formal quadratic-shift iff gradient-cocoercivity on a complete real Hilbert space, with original global convexity and point gradients; constants unchanged.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0701",
+      "formal_targets": [
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Complete formal global smoothness iff differentiability and cocoercive gradient; specified-gradient identity provides the original statement.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0702",
+      "formal_targets": [
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Both directions of the same formal smoothness/cocoercivity equivalence; differentiability stays explicit, never use gradient default zero.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0703",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive",
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Compose the two formal iff results through the same cocoercivity condition, preserving l>0, global convexity and complete-space binders.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0704",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive"
+      ],
+      "reason": "Direct formal quadratic-shift iff cocoercivity with gradient field identity; no extra assumptions.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0739",
+      "formal_targets": [
+        "Finset.subset_union_left"
+      ],
+      "reason": "Active index set is a finite union containing every equality index; pure Finset membership, with all inner/complete assumptions omitted exactly as source.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0744",
+      "formal_targets": [
+        "Iff.rfl"
+      ],
+      "reason": "Definition unfolding of the original affine (misnamed IsLinear) predicate.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0745",
+      "formal_targets": [
+        "real_inner_comm"
+      ],
+      "reason": "Real inner symmetry transports the same affine representation; do not turn the source predicate into a purely linear one.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0747",
+      "formal_targets": [
+        "PointedCone.convex"
+      ],
+      "reason": "The original intersection of equality kernels and active nonnegative pairings is exactly the dual pointed cone of the positive and negative equality-gradient family union the active inequality family. Full formal PointedCone.convex then proves convexity; remaining work is predicate/family representation.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0748",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+      ],
+      "reason": "Modern local-min derivative nonnegativity on the positive tangent cone plus explicit forward legacy-cone transport and Riesz pairing. No unjustified equality of old/new tangent definitions.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0749",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg",
+        "IsLocalMaxOn.hasFDerivWithinAt_nonpos"
+      ],
+      "reason": "Equality constraint is both min and max on FeasSet, so its tangent derivative vanishes. Active inequality is minimized at its zero value, hence derivative nonnegative. Entire core is native local-extr derivative sign; disjoint source index sets and legacy-to-modern cone bridge retained.",
+      "new_public_declarations": 0,
+      "independent_mapping_correction_applied": true
+    },
+    {
+      "source_id": "OPTLIB-0750",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+      ],
+      "reason": "Specialize the same native derivative sign to the supplied local objective minimum and global differentiability.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0751",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+      ],
+      "reason": "The nonnegative derivative excludes intersection with strict negative derivative directions, by order logic and source local-min result.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0752",
+      "formal_targets": [
+        "ContDiffAt.continuousAt_gradient"
+      ],
+      "reason": "C1 near the point gives eventual genuine HasGradientAt and continuous canonical gradient using the formal gradient-continuity theorem. Preserve source Complete binder.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0753",
+      "formal_targets": [
+        "ContDiffAt.differentiableAt_one"
+      ],
+      "reason": "Each C1 constraint differentiates at the same point using differentiableAt_one; original Complete binder retained even if unused.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0754",
+      "formal_targets": [
+        "ContinuousAt.eventually_lt"
+      ],
+      "reason": "Inactive feasible inequality is strictly positive at x; point continuity, finite eventually_all_finset and neighborhood-ball basis give a common radius. No compactness or independence is needed.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0755",
+      "formal_targets": [
+        "ContDiffAt.eventually"
+      ],
+      "reason": "C1 is eventual C1, hence eventual genuine HasGradientAt. Complete binder explicitly retained.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0756",
+      "formal_targets": [
+        "Filter.eventually_all_finset"
+      ],
+      "reason": "Intersect the finitely many eventual gradient facts for both index families using canonical finite-filter conjunction; same point and gradients.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0757",
+      "formal_targets": [
+        "ContDiffAt.hasStrictFDerivAt'"
+      ],
+      "reason": "Formal ContDiffAt.hasStrictFDerivAt with the supplied canonical derivative, then its exact pair-filter isLittleO statement and Riesz pairing.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0758",
+      "formal_targets": [
+        "Filter.Tendsto.eventually_const_lt"
+      ],
+      "reason": "Continuity of the affine parameter ray and point continuity of each inactive constraint give a positive closed parameter interval. Source explicitly omits Complete; preserve that.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0759",
+      "formal_targets": [
+        "Filter.eventually_all_finset"
+      ],
+      "reason": "Finite intersection of eventual interval bounds, then positive neighborhood radius; original nonempty s premise remains though the filter construction handles empty families.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0760",
+      "formal_targets": [
+        "Filter.Tendsto.eventually_const_lt"
+      ],
+      "reason": "Apply the common finite interval construction to inactive constraints, handling the empty inactive family separately with radius1. No missing optimization mathematics.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0761",
+      "formal_targets": [
+        "LinearIndependent.fintype_card_le_finrank"
+      ],
+      "reason": "Canonical linearly-independent finite-card bound in Euclidean dimension; no positivity of dimension added.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0762",
+      "formal_targets": [
+        "LinearIndependent.rank_matrix"
+      ],
+      "reason": "Map the gradient family through the coordinate linear equivalence, then apply LinearIndependent.rank_matrix. Source coordinate representation only.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0763",
+      "formal_targets": [
+        "LinearMap.finrank_range_add_finrank_ker",
+        "Module.finBasis",
+        "LinearIndependent.rank_matrix",
+        "Matrix.rank_transpose"
+      ],
+      "reason": "Rank-nullity determines kernel dimension n-m; finite kernel basis and its independent coordinate matrix give MZ=0 and rankZ=n-m. Complete canonical linear-algebra construction, not a new auxiliary definition.",
+      "new_public_declarations": 0,
+      "independent_mapping_correction_applied": true
+    },
+    {
+      "source_id": "OPTLIB-0764",
+      "formal_targets": [
+        "Matrix.ofLp_toLpLin"
+      ],
+      "reason": "Matrix multiplication and the Euclidean linear map have the same coordinate evaluation; representation equality.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0765",
+      "formal_targets": [
+        "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank"
+      ],
+      "reason": "Square dimension identifies injectivity with surjectivity and full rank using canonical ker/range and finrank-span-column identities.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0766",
+      "formal_targets": [
+        "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank"
+      ],
+      "reason": "Apply the same square full-rank equivalence to M and its transpose, then rank_transpose. Both directions are complete canonical linear algebra.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0767",
+      "formal_targets": [
+        "LinearMap.ker_eq_bot_iff_range_eq_top_of_finrank_eq_finrank",
+        "Matrix.rank_self_mul_transpose",
+        "Matrix.rank_transpose_mul_self",
+        "Matrix.rank_transpose"
+      ],
+      "reason": "Current complete block proof uses square rank/injectivity, Gram rank and AZ=0 to split the concatenated-transpose kernel, then recover original z=0. All dimensions, meq, mlen, Afull, Zfull and AZorth retained. A proposed rangeZ=kerA rewrite is optional and not counted as executed.",
+      "new_public_declarations": 0,
+      "independent_mapping_correction_applied": true
+    },
+    {
+      "source_id": "OPTLIB-0768",
+      "formal_targets": [
+        "ContDiffAt.hasStrictFDerivAt"
+      ],
+      "reason": "Each C1 scalar row has its native strict derivative; coordinate evaluation and the Euclidean matrix/gradient pairing identify the specified row functional. No new strict differentiability hypothesis.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0769",
+      "formal_targets": [
+        "HasStrictFDerivAt.map_implicitFunction_eq",
+        "HasStrictFDerivAt.tendsto_implicitFunction"
+      ],
+      "reason": "Native complemented-kernel implicit function supplies eventual right inverse along Rt(1/k) and convergence to the same original center. The explicit strict derivative Rzgrad already exists in this source statement; do not conflate it with weaker0773.",
+      "new_public_declarations": 0,
+      "independent_mapping_correction_applied": true
+    },
+    {
+      "source_id": "OPTLIB-0770",
+      "formal_targets": [
+        "norm_smul",
+        "smul_smul",
+        "smul_sub"
+      ],
+      "reason": "Norm-scaling and distributive scalar algebra after deriving n!=0 and normy!=0 from the original premise; exact purely algebraic conclusion, not skipped because it is a helper.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0771",
+      "formal_targets": [
+        "AntilipschitzWith.comap_nhds_le",
+        "ContinuousLinearMap.bijective_iff_dense_range_and_antilipschitz",
+        "comap_norm_nhds_zero"
+      ],
+      "reason": "Bijective continuous linear map is Antilipschitz; native comap neighborhood theorem plus comap_norm_nhds_zero gives the original norm-preimage statement. Unused vne0 source parameter remains.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0776",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+      ],
+      "reason": "Transport supplied CQ equality into the complete local-min native tangent derivative sign, excluding strict descent directions.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0777",
+      "formal_targets": [
+        "IsLocalMinOn.hasFDerivWithinAt_nonneg"
+      ],
+      "reason": "Unfold original linearized-direction membership in the same no-descent statement, preserving equality and nonnegative active inequality signs.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0778",
+      "formal_targets": [
+        "Fintype.sum_of_injective"
+      ],
+      "reason": "Fintype.sum_of_injective on the subtype inclusion, with zero summands outside the smaller source family; exact finite reindexing.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0781",
+      "formal_targets": [
+        "real_inner_comm"
+      ],
+      "reason": "Use source affine LinearCQ representation on every equality index, which is always active; inner-product order switched canonically.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0782",
+      "formal_targets": [
+        "HasGradientAt.add_const",
+        "ContinuousLinearMap.hasFDerivAt"
+      ],
+      "reason": "Canonical HasGradientAt of a continuous linear inner functional followed by add_const computes exactly the affine equality gradient.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0783",
+      "formal_targets": [
+        "real_inner_comm"
+      ],
+      "reason": "The same source affine representation for active inequality indices; no claim for inactive inequalities.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0784",
+      "formal_targets": [
+        "HasGradientAt.add_const",
+        "ContinuousLinearMap.hasFDerivAt"
+      ],
+      "reason": "Canonical affine inner-functional gradient calculation for the active inequality family.",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0785",
+      "formal_targets": [
+        "exists_pos_forall_mem_feasible_ray"
+      ],
+      "reason": "Full formal finite affine feasible-ray theorem handles equalities, active inequalities and inactive continuity; explicit inverse-radius sequence gives the original legacy cone. Reverse inclusion is native constraint derivative sign. No new C1 or neighborhood assumptions added.",
+      "new_public_declarations": 0
+    }
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/LassoAlgebraRecovery.lean": "8fab9fac167c4ffc53306e59149e5eb2129e3d7bad1171164cfddb042e0bb881",
+    "experiment/optlib-merge/tests/LassoAnalysisRecovery.lean": "d0c623be4368c943317a97a79e038046e975f5f935066f44bc08d3b24759e85c",
+    "experiment/optlib-merge/tests/LassoProxRecovery.lean": "b2f2050c149cc8c380f5d0b4dfb8ad7a3acd26d3432fbc7250519e8f5678a797",
+    "experiment/optlib-merge/tests/LassoDataRecovery.lean": "cf1ae759b1ab59f0b6a05e5b6f479f5fa595c2a83f86a57089f1176f5995c011",
+    "experiment/optlib-merge/tests/PGRecovery.lean": "8ddc4060e2dff2c621ec98892e7fe44a6e720d58efebd19abfa59da504e690e5",
+    "experiment/optlib-merge/tests/LSmoothRecovery.lean": "52d216b28420377d6957b056d0130c2662631d73b122b6279451fedc302264ba",
+    "ReasLib/Analysis/Calculus/LeastSquares.lean": "f1d91180922c9a22e6adff1f28cc6f7fc5ece79a99ade71da87de525ee2caa2b",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean": "3f8d5e603431366293bb71e8c59722de62eea4e4a73d5465a2890db5cb4ee4a2",
+    "ReasLib/Optimization/Proximal/Separable.lean": "d6588dbd2255084bbe1965f20807c6defe3d28ca276ec52910965ab35bf78b4a",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean": "4ba88899de51d02147408005087b3b4dd43c43dc7bd3922b8348d2c275caf078",
+    "experiment/optlib-merge/tests/ConstrainedFoundationRecovery.lean": "d16a14b48395e406034be4e7f75064f9d10c0fdcc0175c32e0c1c4c22c0e160e",
+    "experiment/optlib-merge/tests/ConstrainedLocalRecovery.lean": "0f161c4b32e046fe2b0e429eadd6e8b711b5890a9bea53353d571899cee878e1",
+    "experiment/optlib-merge/tests/ConstrainedLinearRecovery.lean": "3685323c0ff714b71385ba6396ed394d9190b323efbb9ff89564c2db0d26dcb9",
+    "experiment/optlib-merge/tests/ConstrainedRegularMapRecovery.lean": "8c40acffed47198fe99e716a9ec9151704591a0a6a3fa0787f1ff390b8bed51c",
+    "experiment/optlib-merge/tests/ConstrainedAuxRecovery.lean": "2564af858495e1fa012e2593693359b821953ffeff234e3efb1bb2314c7f5b1c",
+    "experiment/optlib-merge/tests/ConstrainedCompletionRecovery.lean": "6eff1c81b3249eb0f8948420231fdffb48b5d2b05299e39a4917b6f54c0c84ff",
+    "experiment/optlib-merge/tests/ConstrainedSourceResources.lean": "3a7a31d0c0b27fba28f1732f27b8d9549648c5d7bcad2bafe4ac1e8b00c8c9dc",
+    "ReasLib/Optimization/Constraints/FeasibleSet.lean": "93931fb28b324d050f9b054f6215708e2736b43ebe30172b06e20f7c1e6afb9c",
+    "ReasLib/Analysis/Calculus/Gradient/ContDiff.lean": "a506d84a09fd5f9cc932e7ee300c41aadfbf73e02f76e3023c1bdb3d73053105",
+    "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2",
+    "experiment/optlib-merge/docs/batches/lasso-source-4.13-contracts.json": "bc23e6ecf3b0142ec97c60810798840627e6ca97cec71e50a0e648382699cd0b",
+    "experiment/optlib-merge/docs/batches/lsmooth-source-4.13-contracts.json": "04ab2d68be9619f6c3ca9135c28bc2eb18bf651aaa66bb604c057be5ee1347ce",
+    "ReasLib/Analysis/Calculus/LSmooth/UpperBound.lean": "914a0e4056fd942d0c508fdcbc061b99f53e44c5fee6a626ff55bed0b38587d9",
+    "ReasLib/Analysis/InnerProductSpace/Cocoercive.lean": "a38083fd7b79c3cabfd4c15643347c59161b5a24e86022f842387e42db8b4d68",
+    "ReasLib/Analysis/InnerProductSpace/QuadraticUpperModel.lean": "dd7226e2ba09e595af6aee2653ab7e58a2cd7c1daca78ac651ef26a1eb908c90",
+    "ReasLib/Analysis/Convex/QuadraticUpperModel.lean": "e4094050f078cd736c94ef0cdc6b6b60536e20b6c1f8a5d0abb6558cd9f07cb7",
+    "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean": "5420e3efb5f8587ba180658c9bcf0709bd9e6392150f842eca97feed378b90d9",
+    "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean": "51bc9ae3a2146d872ef53f8f286bd84380d06835fb986694edc8431926abe216",
+    "ReasLib/Optimization/Proximal/Real/Basic.lean": "1b7595fb6a240334e8bc6fa40d192b4008a42758b27d5118ecae3c815532dd78"
+  },
+  "new_mathematical_core_required": false,
+  "limits": [
+    "No new Lean, file modification, coverage update or gate by reviewer.",
+    "No unexecuted rangeZ=kerA rewrite claimed.",
+    "0767 retains both Gram ranks, zero blocks, meq/mlen and AZorth;0770 preserves distinct dimension and scalar binders.",
+    "Original Complete omissions/presence, differentiability and positive reciprocal constants retained."
+  ],
+  "descriptive_correction_from_actual_reviewer": "0306 uses vecMul_transpose, not the mulVec_transpose typo retained in the independently reviewed immutable root draft; main target remains Matrix.dotProduct_mulVec."
+}

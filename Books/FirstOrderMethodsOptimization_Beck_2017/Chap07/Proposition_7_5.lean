@@ -491,7 +491,7 @@ lemma rectangularDiagonalProfile_left_sign_eq
 
 /-- The raw rectangular diagonal profile is an orthogonal image of the canonical sorted
 absolute-value profile `|x|↓`. -/
-lemma rectangularDiagonalProfile_eq_orthogonalRectangularDiagonalProfileMap_abs_descending
+lemma rectangularDiagonalProfile_eq_orthogonal_abs_descending
     (x : Fin (min m n) → ℝ) :
     ∃ U : Matrix.orthogonalGroup (Fin m) ℝ,
       ∃ V : Matrix.orthogonalGroup (Fin n) ℝ,
@@ -621,12 +621,12 @@ lemma descendingRearrangement_abs_nonneg
   simpa [L, hj] using abs_nonneg (x j)
 
 /-- The singular values of `rectangularDiagonalProfile x` are `|x|↓`. -/
-lemma singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearrangement
+lemma singular_value_function_rectangularDiagonalProfile_eq_abs_descending
     (x : Fin (min m n) → ℝ) :
     singular_value_function (rectangularDiagonalProfile x) =
       Function.descendingRearrangement (fun i ↦ |x i|) := by
   rcases
-    rectangularDiagonalProfile_eq_orthogonalRectangularDiagonalProfileMap_abs_descending
+    rectangularDiagonalProfile_eq_orthogonal_abs_descending
       (m := m) (n := n) x with
     ⟨U, V, hUV⟩
   -- The orthogonal packaging reduces the singular values to the canonical sorted absolute profile.
@@ -639,7 +639,7 @@ lemma singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearra
 
 /-- If an orthogonal precomposition preserves the canonical absolute-sorted representative `|x|↓`,
 then an absolutely permutation symmetric function is invariant under that precomposition. -/
-lemma absolutelySymmetric_precompose_eq_of_preserves_abs_descendingRearrangement
+lemma absolutelySymmetric_precompose_eq_of_abs_descending
     (f : (Fin (min m n) → ℝ) → EReal) (hf : Function.IsAbsolutelyPermutationSymmetric f)
     (A : Matrix.orthogonalGroup (Fin (min m n)) ℝ)
     (hA :
@@ -812,7 +812,7 @@ lemma dotProduct_conjugate_profile_is_absolutely_permutation_symmetric
     have hpre :
         (fun z : Fin (min m n) → ℝ ↦
           f (((A : Matrix (Fin (min m n)) (Fin (min m n)) ℝ)).mulVec z)) = f :=
-      absolutelySymmetric_precompose_eq_of_preserves_abs_descendingRearrangement
+      absolutelySymmetric_precompose_eq_of_abs_descending
         f hf A hA_preserves
     have hconj_transport :
         conjugate_function
@@ -1112,7 +1112,7 @@ lemma orthogonal_transport_orthogonalRectangularDiagonalMap_eq
 
 /-- Helper for Proposition 7.5: conjugating the orthogonal rectangular diagonal model back by the
 same orthogonal factors recovers the bare rectangular diagonal matrix. -/
-lemma orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal
+lemma orthogonalRectangularDiagonalMap_conjugate_eq
     (U : Matrix.orthogonalGroup (Fin m) ℝ) (V : Matrix.orthogonalGroup (Fin n) ℝ)
     (x : Fin (min m n) → ℝ) :
     ((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V x * (V : Mₙ) =
@@ -1178,10 +1178,10 @@ lemma singularValueFunction_orthogonalRectangularDiagonalMap_eq_absDescending
           exact singular_value_function_orthogonal_rectangular_eq U V
             (orthogonalRectangularDiagonalMap U V z)
     _ = singular_value_function (rectangularDiagonal z) := by
-          rw [orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal]
+          rw [orthogonalRectangularDiagonalMap_conjugate_eq]
     _ = Function.descendingRearrangement (fun i ↦ |z i|) := by
           simpa [rectangularDiagonal_eq_profile] using
-            (singular_value_function_rectangularDiagonalProfile_eq_abs_descendingRearrangement
+            (singular_value_function_rectangularDiagonalProfile_eq_abs_descending
               (m := m) (n := n) z)
 
 /-- Helper for Proposition 7.5: the Frobenius norm is invariant under left/right orthogonal
@@ -1344,8 +1344,8 @@ lemma orthogonalRectangularDiagonal_distance_eq
             ((U : Mₘ)ᵀ) * orthogonalRectangularDiagonalMap U V y * (V : Mₙ) := by
               rw [Matrix.sub_mul]
       _ = rectangularDiagonal x - rectangularDiagonal y := by
-            rw [orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal,
-              orthogonal_conjugate_orthogonalRectangularDiagonalMap_eq_rectangularDiagonal]
+            rw [orthogonalRectangularDiagonalMap_conjugate_eq,
+              orthogonalRectangularDiagonalMap_conjugate_eq]
   -- Orthogonal transport preserves the Frobenius norm, so only the diagonal difference remains.
   calc
     ‖orthogonalRectangularDiagonalMap U V x - orthogonalRectangularDiagonalMap U V y‖
@@ -1468,7 +1468,7 @@ set of a real `m × n` matrix `X` onto the rectangular spectral set
 singular value decomposition `X = U * rectangularDiagonal (σ(X)) * Vᵀ` to the projection set of
 the singular-value vector `σ(X)` onto `C`. This is the chapter's set-valued rendering of the
 textbook identity `P_T(X) = U dg(P_C(σ(X))) Vᵀ`. -/
-theorem projection_mapping_rectangularSpectralSet_eq_image_projection_mapping_singular_values
+theorem projection_rectangularSpectralSet_eq_image_projection_singular_values
     (C : Set (Fin (min m n) → ℝ))
     (hC_abs : Function.IsAbsolutelyPermutationSymmetric (extendedIndicator C))
     (hC_nonempty : C.Nonempty) (hC_closed : IsClosed C) (hC_convex : Convex ℝ C)

@@ -1,0 +1,106 @@
+{
+  "verdict": "approved",
+  "revision_id": "ereal-transport-031",
+  "base_commit": "229542ab2a9b448d703fbf9d23d58ec1c6755f8a",
+  "scope": "Frozen source/math preservation and supplied execution review; final guard/checkpoint separate",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_source_obligations_preserved": 168,
+    "new_source_acceptances": 0,
+    "owner_exports_before": 10,
+    "owner_exports_after": 12,
+    "existing_complete_types_alpha_identical": 10,
+    "new_public_theorems": 2,
+    "new_definitions": 0,
+    "changed_formal_modules": 2,
+    "other_formal_modules_byte_identical": 372,
+    "core_compilation_records": 4,
+    "consumer_compilation_records": 52,
+    "total_compilation_records": 56
+  },
+  "checks": [
+    "All56 execution records and complete export exit0 with matching source/compiled-source/log hashes.",
+    "Ten old complete types alpha-identical; two new exports are theorems; axioms only propext/Classical.choice/Quot.sound.",
+    "Old owners remain literal prefixes and other372formal modules byte-identical.",
+    "All815source entries/contracts/gates/targets/graphs and old ledgers remain unchanged except new root marker.",
+    "Six historical subjects passed with checked log/snapshot/audit hashes. Reports/AGENTS append-only; README and continuous policy unchanged."
+  ],
+  "mathematical_notes": [
+    "Finite-base LSC and normalized centre bound give EReal value transport; bottom upper-bound branch is safe, scalar extraction only after finiteness.",
+    "Convergence is an explicit premise, not a conclusion; no step upper bound/convexity/small-step/KL.",
+    "Tail indices consistently match new-point finiteness, proximal relations, residuals and primal/value/norm-dual limiting witnesses at the same p; no circularity.",
+    "Concrete singleton-constrained linear objective consumer is nonvacuous with unbounded steps and diverging centres.",
+    "No explicit global no-bottom premise is required, but actual bottom values elsewhere are incompatible with the finite-LSC-limit global-prox hypotheses for a nontrivial filter."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Proximal/NonconvexEReal.lean",
+      "sha256": "434f06e0481a777d3f946bf04943a6d011b23de7a175a4cd76ecc468af17c5ba"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean",
+      "sha256": "55642aaf24dd2b8c6734215a77e4cfcddb23edc847a4ffc4d4dfa4d59420f597"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ERealTransportSmoke.lean",
+      "sha256": "0d7c304a7bbfeffbcaf7f3887f05dc57536cdd5d93856c82bd421583b312d0ba"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-transport-031-plan.json",
+      "sha256": "97b46c82c82954da3be9df68170ea13a45d72909ef59dcdd67c10f7363007ecc"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/ereal-transport-031-effects.json",
+      "sha256": "09d6a0a634eece56b05809404b048e00a559aead31aca0a008135a8374d942f8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-transport-031/compile-results.json",
+      "sha256": "d4ff6a32f128f213a917313281c4fb3b2392a59d69ed8ad0d3381bb7788c03f8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-transport-031/before-exports.json",
+      "sha256": "8640cf88cf4eed5260f1430ff442ffd2f6ac71a51c5ff5245487b929034e655c"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-transport-031/after-exports.json",
+      "sha256": "5e74c8ba93368cd8fb9d0738ed2c3de03e9b3d2e6fae2be5c23cae72cffd5f96"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-transport-031/export-check.json",
+      "sha256": "3c0ae9040a14e756c7baac9b4cf42adf2d390d3193d9d3747f01552ab6eeb6e5"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/ereal-transport-031/historical-validation.json",
+      "sha256": "1e20624c7515ec43277b64ee7e873db40537416a3d9222bc61ea1ab56fd63def"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "87b31c21df6862619c80a5c48e1494dccbeb3413d59d57ed8d3da283018db163"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "5ba42e59b620589d7e72b25e83af16f333d834f3fd718123d9ba656b6065a913"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "8083613ca5d5417227575a9ca078fb6ef94aafbc8123a889168195e86ccffe81"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "c2d1e7482e42d7ba32800a74ab3816ea83383ac7e0b7b671383b69edd0d966e7"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "9f0ed3819c9f898ab759b90a1b4df7c22f481d2eb780d1b562885959eebadfd0"
+    }
+  ],
+  "limits": [
+    "Reviewer did not write files or run Lean.",
+    "Approval binds these bytes and records, not an unspecified future commit.",
+    "Final strict acceptance remains pending."
+  ]
+}

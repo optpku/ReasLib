@@ -6,7 +6,7 @@
     {
       "source_name": "support_function_unit_simplex_eq_coordinate_sup'",
       "certificate": "recovered_0",
-      "public_reference": "_root_.support_function_unit_simplex_eq_coordinate_sup'",
+      "public_reference": "_root_.support_function_unit_simplex_eq_coordinate_max",
       "method": "original_type_proof"
     }
   ],
@@ -21,7 +21,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "4463187d10422ddc35223c3fb99dfd771d2749419a344061288f789f86dda701",
-  "source_target_sha256": "ef6d760f3ba21843dcebc132b44aacc4b1846997d5576dd61d666791d96b219f"
+  "certificate_sha256": "089d80ec5ff8354fb49f78ca18e7099589ddb6ffdb2b402e140bbd2f2769ecf0",
+  "source_target_sha256": "1170a09e011902a5e7db5dbb2be3430fdf7779a18a847e1a52ea9295350a019e"
 }

@@ -1,6 +1,18 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_15
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_8
+import ReasLib.Analysis.Convex.DirectionalDerivative
+import ReasLib.Analysis.Convex.FiniteDomain
+import ReasLib.Analysis.Convex.Subdifferential
+import ReasLib.Analysis.Convex.SubdifferentialSum
+import ReasLib.Analysis.Convex.Sublinear
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -51,6 +63,7 @@ theorem recovered_0
   | exact _root_.sum_subdifferential_subset_subdifferential_add
   | exact _root_.sum_subdifferential_subset_subdifferential_add (f₁ := f₁) (f₂ := f₂) (x := x)
   | solve | apply _root_.sum_subdifferential_subset_subdifferential_add <;> assumption
+  | solve | symm; apply _root_.sum_subdifferential_subset_subdifferential_add <;> assumption
 
 #print axioms recovered_0
 
@@ -67,6 +80,7 @@ theorem recovered_1
   | exact _root_.sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain
   | exact _root_.sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain (f₁ := f₁) (f₂ := f₂) (x := x) (h_ne_bot₁ := h_ne_bot₁) (h_ne_bot₂ := h_ne_bot₂) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂)
   | solve | apply _root_.sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain <;> assumption
+  | solve | symm; apply _root_.sum_subdifferential_subset_subdifferential_add_of_convex_effectiveDomain <;> assumption
 
 #print axioms recovered_1
 end
@@ -109,6 +123,7 @@ lemma recovered_2
   | exact _root_.memInterior_finiteDomain_add_of_memInteriors
   | exact _root_.memInterior_finiteDomain_add_of_memInteriors (f₁ := f₁) (f₂ := f₂) (x := x) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂)
   | solve | apply _root_.memInterior_finiteDomain_add_of_memInteriors <;> assumption
+  | solve | symm; apply _root_.memInterior_finiteDomain_add_of_memInteriors <;> assumption
 
 #print axioms recovered_2
 
@@ -124,6 +139,7 @@ lemma recovered_3
   | exact _root_.directionalDerivativeToReal_add_le_of_memInteriors
   | exact _root_.directionalDerivativeToReal_add_le_of_memInteriors (f₁ := f₁) (f₂ := f₂) (x := x) (d := d) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂)
   | solve | apply _root_.directionalDerivativeToReal_add_le_of_memInteriors <;> assumption
+  | solve | symm; apply _root_.directionalDerivativeToReal_add_le_of_memInteriors <;> assumption
 
 #print axioms recovered_3
 
@@ -142,6 +158,7 @@ lemma recovered_4
   | exact _root_.exists_linearSplit_le_sublinearSum
   | exact _root_.exists_linearSplit_le_sublinearSum (p₁ := p₁) (p₂ := p₂) (g := g) (hp₁_hom := hp₁_hom) (hp₁_add := hp₁_add) (hp₂_hom := hp₂_hom) (hp₂_add := hp₂_add) (hg := hg)
   | solve | apply _root_.exists_linearSplit_le_sublinearSum <;> assumption
+  | solve | symm; apply _root_.exists_linearSplit_le_sublinearSum <;> assumption
 
 #print axioms recovered_4
 end
@@ -166,6 +183,7 @@ lemma recovered_5
   | exact _root_.mem_sum_subdifferential_of_mem_subdifferential_add
   | exact _root_.mem_sum_subdifferential_of_mem_subdifferential_add (f₁ := f₁) (f₂ := f₂) (x := x) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂) (g := g) (hg := hg)
   | solve | apply _root_.mem_sum_subdifferential_of_mem_subdifferential_add <;> assumption
+  | solve | symm; apply _root_.mem_sum_subdifferential_of_mem_subdifferential_add <;> assumption
 
 #print axioms recovered_5
 
@@ -180,6 +198,7 @@ theorem recovered_6
   | exact _root_.subdifferential_add_eq_sum_subdifferential_of_mem_interiors
   | exact _root_.subdifferential_add_eq_sum_subdifferential_of_mem_interiors (f₁ := f₁) (f₂ := f₂) (x := x) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂)
   | solve | apply _root_.subdifferential_add_eq_sum_subdifferential_of_mem_interiors <;> assumption
+  | solve | symm; apply _root_.subdifferential_add_eq_sum_subdifferential_of_mem_interiors <;> assumption
 
 #print axioms recovered_6
 
@@ -194,6 +213,7 @@ theorem recovered_7
   | exact _root_.subdifferential_add_eq_sum_subdifferential_of_proper_convex
   | exact _root_.subdifferential_add_eq_sum_subdifferential_of_proper_convex (f₁ := f₁) (f₂ := f₂) (x := x) (hconvex₁ := hconvex₁) (hconvex₂ := hconvex₂) (hx₁ := hx₁) (hx₂ := hx₂)
   | solve | apply _root_.subdifferential_add_eq_sum_subdifferential_of_proper_convex <;> assumption
+  | solve | symm; apply _root_.subdifferential_add_eq_sum_subdifferential_of_proper_convex <;> assumption
 
 #print axioms recovered_7
 end

@@ -1,0 +1,75 @@
+{
+  "revision_id": "sqrt-uniform-046",
+  "plan_version": 3,
+  "base_commit": "d659aa674e30f46ad8c3b81bff0e894c158fedca",
+  "files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Uniform.lean",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Uniform",
+      "before_sha256": "927219aeb7efd2bd15408b01e28a74fc36217d4ff315c8570e364cd25220e2ec",
+      "candidate_sha256": "a4755cffb24d28f73340233a5f95bf507a93134c106291c4b6ae0111c139fefc",
+      "addition": "\n/-- Compact uniformization preserves a common square-root exponent while\nmerging local coefficients and energy bands. The slope may be infinite. -/\ntheorem IsCompact.exists_uniform_sqrt_kl_inequality {X : Type*} [PseudoMetricSpace X]\n    {f : X → ℝ} {slope : X → ENNReal} {Ω : Set X} (hcompact : IsCompact Ω)\n    (hlocal : ∀ u ∈ Ω, ∃ A > 0, ∃ η > 0, ∃ U ∈ 𝓝 u,\n      ∀ y ∈ U, f u < f y → f y < f u+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (f y-f u)))*slope y)\n    (hconst : ∀ u ∈ Ω, ∀ v ∈ Ω, f u=f v) :\n    ∃ ε > 0, ∃ η > 0, ∃ A > 0, ∀ u ∈ Ω,\n      ∀ y ∈ Metric.thickening ε Ω, f u < f y → f y < f u+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (f y-f u)))*slope y := by\n  classical\n  by_cases he : Ω=∅\n  · refine ⟨1,by norm_num,1,by norm_num,1,by norm_num,?_⟩\n    simp only [he,mem_empty_iff_false,false_implies,implies_true]\n  have hn : Ω.Nonempty := Set.nonempty_iff_ne_empty.mpr he\n  have hl : ∀ i : Ω, ∃ A > 0, ∃ η > 0, ∃ U ∈ 𝓝 (i:X),\n      ∀ y ∈ U, f i < f y → f y < f i+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (f y-f i)))*slope y :=\n    fun i => hlocal i i.property\n  choose A hA η hη U hU hineq using hl\n  obtain ⟨s,hs⟩ := hcompact.elim_nhds_subcover_nhdsSet' (fun x hx => U ⟨x,hx⟩)\n    (fun x hx => hU ⟨x,hx⟩)\n  have hsne : s.Nonempty := by\n    obtain ⟨x,hx⟩ := hn\n    obtain ⟨i,hi,_⟩ := mem_iUnion₂.mp (subset_of_mem_nhdsSet hs hx)\n    exact ⟨i,hi⟩\n  obtain ⟨ε,hε,hεU⟩ := (Metric.mem_nhdsSet_iff hcompact).mp hs\n  let δ := s.inf' hsne η\n  let B := s.sup' hsne A\n  have hδ : 0 < δ := (Finset.lt_inf'_iff hsne).mpr (fun i _ => hη i)\n  have hB : 0 < B := by\n    obtain ⟨i,hi⟩ := hsne\n    exact (hA i).trans_le (Finset.le_sup' A hi)\n  refine ⟨ε,hε,δ,hδ,B,hB,?_⟩\n  intro u hu y hy hlow hhigh\n  obtain ⟨i,hi,hyU⟩ := mem_iUnion₂.mp (hεU hy)\n  have heq : f i=f u := hconst i i.property u hu\n  have hηi : δ ≤ η i := Finset.inf'_le _ hi\n  have hh := hineq i y hyU (by simpa only [heq] using hlow)\n    (by rw [heq];linarith)\n  rw [heq] at hh\n  exact hh.trans (mul_le_mul_left\n    (ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right\n      (Finset.le_sup' A hi) (by positivity))) _)\n\n/-- At a common finite EReal level, local square-root inequalities admit one\ncoefficient and one neighbourhood. Infinite nearby values remain outside the\nexplicit finite positive band; no total real representative is exposed. -/\ntheorem IsCompact.exists_uniform_sqrt_kl_inequality_ereal {X : Type*} [PseudoMetricSpace X]\n    {F : X → EReal} {slope : X → ENNReal} {Ω : Set X} {ℓ : ℝ}\n    (hcompact : IsCompact Ω) (hlevel : ∀ u ∈ Ω, F u=(ℓ:EReal))\n    (hlocal : ∀ u ∈ Ω, ∃ A > 0, ∃ η > 0, ∃ U ∈ 𝓝 u,\n      ∀ y ∈ U, ∀ b : ℝ, F y=(b:EReal) → ℓ < b → b < ℓ+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (b-ℓ)))*slope y) :\n    ∃ ε > 0, ∃ η > 0, ∃ A > 0,\n      ∀ y ∈ Metric.thickening ε Ω, ∀ b : ℝ, F y=(b:EReal) → ℓ < b → b < ℓ+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (b-ℓ)))*slope y := by\n  classical\n  let R : X → ℝ := fun y => if h : ∃ b : ℝ, F y=(b:EReal) then Classical.choose h else ℓ\n  have hR (y : X) (b : ℝ) (hb : F y=(b:EReal)) : R y=b := by\n    have hh : ∃ c : ℝ, F y=(c:EReal) := ⟨b,hb⟩\n    dsimp only [R]\n    rw [dif_pos hh]\n    exact EReal.coe_injective ((Classical.choose_spec hh).symm.trans hb)\n  have hfinite (y : X) (hy : ℓ < R y) : F y=(R y:EReal) := by\n    by_cases h : ∃ b : ℝ, F y=(b:EReal)\n    · rw [hR y (Classical.choose h) (Classical.choose_spec h)]\n      exact Classical.choose_spec h\n    · simp [R,h] at hy\n  have hl : ∀ u ∈ Ω, ∃ A > 0, ∃ η > 0, ∃ U ∈ 𝓝 u,\n      ∀ y ∈ U, R u < R y → R y < R u+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (R y-R u)))*slope y := by\n    intro u hu\n    obtain ⟨A,hA,η,hη,U,hU,h⟩ := hlocal u hu\n    refine ⟨A,hA,η,hη,U,hU,?_⟩\n    intro y hy hlow hhigh\n    have huR : R u=ℓ := hR u ℓ (hlevel u hu)\n    rw [huR] at hlow hhigh ⊢\n    exact h y hy (R y) (hfinite y hlow) hlow hhigh\n  obtain ⟨ε,hε,η,hη,A,hA,h⟩ := hcompact.exists_uniform_sqrt_kl_inequality hl\n    (fun u hu v hv => (hR u ℓ (hlevel u hu)).trans (hR v ℓ (hlevel v hv)).symm)\n  refine ⟨ε,hε,η,hη,A,hA,?_⟩\n  intro y hy b hb hlow hhigh\n  obtain ⟨u,hu,_⟩ := Metric.mem_thickening_iff.mp hy\n  have huR : R u=ℓ := hR u ℓ (hlevel u hu)\n  have hyR : R y=b := hR y b hb\n  simpa only [huR,hyR] using h u hu y hy (by simpa only [huR,hyR] using hlow)\n    (by simpa only [huR,hyR] using hhigh)\n",
+      "transform": "append"
+    },
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Convergence",
+      "before_sha256": "84c8a26591ab345b1f0a65695fc46f722843f98dccb9a0a19e700985186f99c2",
+      "candidate_sha256": "7f628d9104c9fae01784b71bcb89ce676f3c422fda5bf9bc8228fb1740a1b16a",
+      "addition": "\n/-- Local square-root KL estimates at all cluster points give a geometric tail\nfor a compact trajectory, at a common finite objective level. Compactness\nprovides completeness on the orbit closure, so the ambient space need not be\ncomplete. Neither a uniform coefficient nor primal convergence is assumed. -/\ntheorem tendsto_geometric_of_local_sqrt_kl_ereal_of_compact\n    {X : Type*} [MetricSpace X] {z : ℕ → X} {F : X → EReal}\n    {slope : X → ENNReal} {u : ℕ → ℝ} {μ β ℓ : ℝ}\n    (hcompact : IsCompact (closure (range z))) (hμ : 0 < μ) (hβ : 0 ≤ β)\n    (hfinite : ∀ n, F (z n)=(u n:EReal))\n    (hdescent : ∀ n, μ*dist (z (n+1)) (z n)^2 ≤ u n-u (n+1))\n    (hslope : ∀ n, slope (z (n+1)) ≤ ENNReal.ofReal (β*dist (z (n+1)) (z n)))\n    (hvalue : Tendsto u atTop (𝓝 ℓ))\n    (hcluster : ∀ p, MapClusterPt p atTop z → F p=(ℓ:EReal))\n    (hKL : ∀ p, MapClusterPt p atTop z → ∃ A > 0, ∃ η > 0, ∃ U ∈ 𝓝 p,\n      ∀ y ∈ U, ∀ b : ℝ, F y=(b:EReal) → ℓ < b → b < ℓ+η →\n        1 ≤ ENNReal.ofReal (A/(2*Real.sqrt (b-ℓ)))*slope y) :\n    ∃ A > 0, ∃ N : ℕ,\n      let r := A^2*β^2/(4*μ+A^2*β^2)\n      0 ≤ r ∧ r < 1 ∧ (∀ n, u (N+n)-ℓ ≤ (u N-ℓ)*r^n) ∧\n        ∃ p, Tendsto z atTop (𝓝 p) ∧ F p=(ℓ:EReal) ∧\n          ∀ n, dist (z (N+n)) p ≤\n            Real.sqrt ((u N-ℓ)/μ)*(Real.sqrt r)^n/(1-Real.sqrt r) := by\n  let Ω := {p | MapClusterPt p atTop z}\n  have hmem : ∀ᶠ n in atTop, z n ∈ closure (range z) :=\n    Eventually.of_forall (fun n => subset_closure (mem_range_self n))\n  have hΩ : IsCompact Ω := hcompact.of_isClosed_subset isClosed_setOf_clusterPt\n    (fun _ hp => isClosed_closure.mem_of_mapClusterPt hp hmem)\n  obtain ⟨ε,hε,η,hη,A,hA,hunif⟩ := hΩ.exists_uniform_sqrt_kl_inequality_ereal\n    (fun p hp => hcluster p hp) (fun p hp => hKL p hp)\n  have hnear : ∀ᶠ n in atTop, z n ∈ Metric.thickening ε Ω :=\n    (hcompact.tendsto_nhdsSet_of_mapClusterPt hmem (fun _ _ hx => hx)).eventually\n      (Metric.thickening_mem_nhdsSet Ω hε)\n  obtain ⟨N,hN⟩ := eventually_atTop.mp (hnear.and\n    (hvalue.eventually_lt_const (by linarith : ℓ < ℓ+η)))\n  have hmono : Antitone u := antitone_nat_of_succ_le (fun n => by\n    have hh := hdescent n\n    have hn := mul_nonneg hμ.le (sq_nonneg (dist (z (n+1)) (z n)))\n    linarith)\n  have hge (n : ℕ) : ℓ ≤ u n := hmono.le_of_tendsto hvalue n\n  let S := closure (range z)\n  letI : CompleteSpace S := hcompact.isComplete.completeSpace_coe\n  let w : ℕ → S := fun n => ⟨z n,subset_closure (mem_range_self n)⟩\n  obtain ⟨hr0,hr1,he,p,hp,hd⟩ := tendsto_geometric_of_sqrt_kl_descent_tail\n    (z := w) (e := fun n => u n-ℓ) (slope := fun n => slope (z n)) N hμ hβ hA\n    (fun n _ => sub_nonneg.mpr (hge n))\n    (fun n _ => by simpa only [Subtype.dist_eq,sub_sub_sub_cancel_right] using hdescent n)\n    (fun n _ => hslope n)\n    (fun n hn hpos => hunif (z (n+1)) (hN (n+1) (by omega)).1\n      (u (n+1)) (hfinite (n+1)) (by linarith) (hN (n+1) (by omega)).2)\n  have hpX : Tendsto z atTop (𝓝 (p:X)) :=\n    continuous_subtype_val.continuousAt.tendsto.comp hp\n  exact ⟨A,hA,N,hr0,hr1,he,(p:X),hpX,hcluster p (ClusterPt.of_le_nhds hpX),hd⟩\n",
+      "transform": "append"
+    }
+  ],
+  "new_public_theorems": [
+    "IsCompact.exists_uniform_sqrt_kl_inequality",
+    "IsCompact.exists_uniform_sqrt_kl_inequality_ereal",
+    "tendsto_geometric_of_local_sqrt_kl_ereal_of_compact"
+  ],
+  "new_definitions": [],
+  "new_private_helpers": [],
+  "active_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+  },
+  "parent_checkpoint": {
+    "path": "experiment/optlib-merge/docs/subdiff-calculus-045-checkpoint.json",
+    "sha256": "ecba7a23dee6c34f2c7e8c1d031d3aac97614c6617b049e1e7cb43bebe3f38d6"
+  },
+  "parent_validation": {
+    "path": "experiment/optlib-merge/docs/subdiff-calculus-045-validation.json",
+    "sha256": "bb13b7fa1dccbf54d2bb8f09f5c0ad75538a17345a3674ce9b83e8f400f94693"
+  },
+  "trusted_exporter": {
+    "path": "experiment/optlib-merge/runtime/subdiff-calculus-045/after-exports.lean",
+    "sha256": "381c96d4b6b7a7265d8495259b7656c297f66cc0a1e0fb66da49a614c8829cf0"
+  },
+  "quota_at_start": {
+    "used_percent": 54,
+    "window_duration_minutes": 10080,
+    "resets_at": 1793382106
+  },
+  "invariants": [
+    "Append-only two existing mathematical owners; all815/695/120/439/168 and core content retained.",
+    "Only local sqrtKL at each compact common-level point, not arbitrary exponent; actual finite cover max coefficient/min energyband.",
+    "EReal proof-only finite chart fills nonfinite points with level, never globaltoReal or subdifferential identification.",
+    "Actual metric consumer derives common-coefficient tail and primal convergence, not assumed primal limit or uniform orbit coefficient.",
+    "No ambient CompleteSpace: compact orbit closure supplies complete subtype, then actual projection.",
+    "Finite orbit representatives and matching clusterlevel remain explicit; zeroenergy/beta0 retained by044; no sufficient optimality assertion.",
+    "No new predicate/definition/module/compatibility alias/manualhelper."
+  ],
+  "canonical_name_cleanup": "Replace deprecated mul_le_mul_right alias by canonical mul_le_mul_left, same lemma type and proof. Successful initial preflight retained separately.",
+  "new_test": {
+    "path": "experiment/optlib-merge/tests/CompactSqrtRateSmoke.lean",
+    "sha256": "0595f868f2a848de75625e250eb6e3248baa6ec1adf681ab04d0eb538860eede"
+  },
+  "new_compiler_helpers": [
+    "_private.ReasLib.Analysis.KurdykaLojasiewicz.Convergence.0.tendsto_geometric_of_local_sqrt_kl_ereal_of_compact._proof_1_1",
+    "_private.ReasLib.Analysis.KurdykaLojasiewicz.Uniform.0.IsCompact.exists_uniform_sqrt_kl_inequality._simp_1_1"
+  ],
+  "mathematical_plan_v2": {
+    "path": "experiment/optlib-merge/runtime/sqrt-uniform-046/mathematical-plan-v2.json",
+    "sha256": "41177043f898fda5a3a169e093c1c8a275939651190792b957a88e0dc6ddce25"
+  },
+  "post_compile_plan_delta": "Only final usage-example manifest and two actual generated proof names added; mathematical files remain frozenv2.",
+  "preflight_model_repairs": "Archived2 example-only elaboration attempts; final corrects the last reflexive scalar inequality and adds nonempty-output-band/beta0/nearby-infinity checks."
+}

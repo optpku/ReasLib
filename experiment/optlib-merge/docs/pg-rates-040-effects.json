@@ -1,0 +1,87 @@
+{
+  "revision_id": "pg-rates-040",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "source_map_entries_unchanged": true,
+  "no_core_content_reduction": true,
+  "owner_constants_before": 2,
+  "owner_constants_after": 4,
+  "full_types_retained": 2,
+  "non_theorem_bodies_retained": 0,
+  "new_public_theorems": 1,
+  "new_definitions": 0,
+  "new_private_helpers": 1,
+  "new_compiler_helpers": 0,
+  "new_modules": 0,
+  "formal_modules": 377,
+  "unchanged_formal_modules_byte_exact": 376,
+  "core_modules_compiled": 3,
+  "consumers_compiled": 53,
+  "canonical_existing_interface_reuses": 4,
+  "canonical_existing_interface_names": [
+    "is_l_smooth_on.proximal_gradient_sufficient_descent_ereal",
+    "is_l_smooth_on.proximal_gradient_frechet_residual_ereal",
+    "frechetSubdifferential_subset_strongLimitingSubdifferential",
+    "tendsto_geometric_of_sqrt_kl_descent"
+  ],
+  "new_public_declarations": [
+    {
+      "name": "is_l_smooth_on.proximal_gradient_geometric_rate_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.Convergence",
+      "kind": "theorem"
+    }
+  ],
+  "mathematical_effects": [
+    "Actual ERealPG geometric energy and same-point norm convergence rates for variable steps m<=t_n<=T, m>0,TL<1 and explicit uniformsqrtKL using the true norm-dual stronglimiting slope.",
+    "Finite real orbit energies only, no globaltoReal,compactness,convexity,LSC orstepconvergence assumption.",
+    "One private next-step slope core is extracted from the accepted036 proof and shared with the new algorithm rate proof. Original full interfaces retained."
+  ],
+  "shared_proof_groups": [
+    {
+      "core": "is_l_smooth_on.proximal_gradient_limiting_slope_bound_ereal",
+      "visibility": "private",
+      "consumers": [
+        "is_l_smooth_on.proximal_gradient_summable_steps_kl_ereal",
+        "is_l_smooth_on.proximal_gradient_geometric_rate_ereal"
+      ],
+      "role": "One actual norm-dual relative slope proof for positive lower variable steps and finite next g values; no upper small steps required for this helper."
+    }
+  ],
+  "boundaries": [
+    "UniformsqrtKL explicitly assumed along positive next-energies, not inferred from arbitrary pointwiseKL.",
+    "The descent coefficient mu is a positive witness from the existing sufficient-descent interface. The statement gives q explicitly in terms of this witness; it does not expose a closed-form mu(T,L).",
+    "No claim that F(p)=ell or that p is critical without separate finite/LSC value hypotheses; rate is samep norm convergence.",
+    "All815/695/120/439/168 original contracts/gates/graphs preserved."
+  ],
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/compile-results.json",
+      "sha256": "070c8a1576f0c5048352e18b45a1b93186b21e514050717989f96db4497ee4b7"
+    },
+    "comparison": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/expression-comparison.json",
+      "sha256": "3a921d1d1d686d72e8318a6edd76f7c662b8c0200c61768c38aeca0236f50834"
+    },
+    "before_exports": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/before-exports.json",
+      "sha256": "b5027df52d54a0cb1d3286e5dff59ec58682d10c788015d5f5e577e07c75a7c3"
+    },
+    "after_exports": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/after-exports.json",
+      "sha256": "2dfa37d38ebaae501abf4a2cd5258426a652f84079118986a8ceab8d8275405c"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/baseline-receipt.json",
+      "sha256": "a401c265247151938d05e71c6071fb537bfb8bf7a7378a9be7b2c292c75903e7"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/pg-rates-040/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    }
+  },
+  "readme_unchanged": true
+}

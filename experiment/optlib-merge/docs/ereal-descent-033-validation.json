@@ -1,0 +1,64 @@
+{
+  "result": "passed",
+  "revision_id": "ereal-descent-033",
+  "base_commit": "2688b52aa8afd82cae91dc6f242af798d74cce4f",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/ereal-descent-033-plan.json",
+    "sha256": "85d492ef060a4d016ffbc8d4c85b1f300c829e166efc546433169b9e5fd1e664"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "no_core_content_reduction": true,
+  "source_map_entries_unchanged": true,
+  "old_public_scope": 7,
+  "new_public_scope": 9,
+  "existing_full_types_alpha_exact": 7,
+  "existing_definition_bodies_preserved": 0,
+  "new_public_theorems": 2,
+  "new_public_definitions": 0,
+  "public_modules": 374,
+  "unchanged_formal_modules_byte_exact": 373,
+  "fresh_core_modules": 3,
+  "consumers": 54,
+  "compile": {
+    "path": "experiment/optlib-merge/runtime/ereal-descent-033/compile-results.json",
+    "sha256": "3447c2fc1cd426b43937d58163e43d172fbb5af935c8e569c1fa80af3e3ae3d1"
+  },
+  "exports": {
+    "path": "experiment/optlib-merge/runtime/ereal-descent-033/after-exports.json",
+    "sha256": "df538ea299e9d60c1c1d556cf12d2ca12e2890a8b694a54c64dc960c4928a107"
+  },
+  "history": {
+    "path": "experiment/optlib-merge/runtime/ereal-descent-033/historical-validation.json",
+    "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-descent-033-effects.json",
+    "sha256": "f75dedc875a01fb2cc9e379f8f0cf21015c9fee9e644b865affbc315d0ed6874"
+  },
+  "reviews": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/ereal-descent-033-source-contract-review.json",
+      "sha256": "adb0f71ea92fd17e1b8005baf6227df5bda90a3c4965b8bf7d23123751ca3953"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/ereal-descent-033-canonical-api-review.json",
+      "sha256": "62e701d4fdc410710b11eda93c433ac91bf6a553dd291ad4326812c7ef5a26fa"
+    }
+  ],
+  "continuous_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "trajectory_convergence_established": false,
+  "cluster_existence_established": false,
+  "old_proofs_byte_preserved": true,
+  "square_summability_established": true,
+  "vanishing_displacement_established": true,
+  "finite_length_established": false,
+  "readme_unchanged": true,
+  "historical_contracts_gates_and_guards_unchanged": true,
+  "local_only": true,
+  "pushed": false
+}

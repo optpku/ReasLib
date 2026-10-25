@@ -1,4 +1,12 @@
-import Mathlib
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.LinearAlgebra.AffineSpace.AffineMap
+import Mathlib.Tactic.Abel
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Module
+import Mathlib.Tactic.Positivity
+import Mathlib.Tactic.Ring
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Proposition_6_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_24

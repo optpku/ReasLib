@@ -1,0 +1,131 @@
+{
+  "verdict": "approved",
+  "revision_id": "pg-explicit-041",
+  "base_commit": "302d15f4967efbdc4da5a4b62e56195ae9e7af18",
+  "reviewer": "source_contract_audit",
+  "scope": "readonly_mathematics_complete_old_contract_recovery_and_evidence_review",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations_preserved": 168,
+    "serial_compile_records": 57,
+    "core_checks": 3,
+    "consumer_checks": 54,
+    "owner_constants_before": 4,
+    "owner_constants_after": 4,
+    "old_complete_types_exact": 3,
+    "complete_old_types_recovered": 1,
+    "strengthened_interfaces": 1,
+    "new_formal_declaration_names": 0,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "new_compiler_helpers": 0,
+    "formal_modules": 377,
+    "other_formal_modules_byte_exact": 376
+  },
+  "review_notes": [
+    "Original positive step/upperbound imply T>0, TL<1 gives explicitmu>0. Inverse monotonicity yields coefficient no larger than orbit-energy coefficient. No added hypotheses.",
+    "Source exactly three planned header/block/final replacements; private slopecore andtwoearlierpublic proofs unchanged,nocycle.",
+    "Complete exported constantset4to4,threeoldentries byte-exact,onepublictype strengthened. Levelparams/standard3axioms preserved,no defs/compilerextras.",
+    "ActualRecovery fulltype_expr equals old040type afteronlybinderalpha,levelparams match withallsectioninstances/implicitexplicitparams. Explicitmu witness invokes newAPI,notalias/placeholder,runtimewritefree.",
+    "Actual nonterminating quadraticPG only adds mu1/2 witness; alloldhyp/prox/normdual/movesproof preserved.",
+    "All57 source/compiledcopy/logSHA/exit0/topological records checked;successfulsamecorepreflight once. Recoverymetaexport separately successful.",
+    "Archived meta failure verified: currentrecoverymeta source exactly removes modulefirstline toimportlegacytest. No changes tomath/plan/tests/57compiledrecords/afterexport.",
+    "All815entries unchanged,5ledgers only commonrootmarker,695/120/439/168oldcontracts/gates/graphs/guards and376otherformal exact.",
+    "UniformsqrtKL andfiniteorbitalu remainexplicit,no F(p)=ell/criticality/generalKLrate/globaltoReal claim.",
+    "Actualreadonly in-memoryguard passed all except ownnot-yet-writtenreceipt anditsoutputref;canonicalreceipt included. Rootmustsaveandrunfullunchangedguard. No reviewerwrites/Lean."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Optimization/Algorithms/ProximalGradient/Convergence.lean",
+      "sha256": "80a798f48d2737f4d50904bf4c00d45b6596eb55c596413f9bae9d258f15b6fd"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGSqrtRateSmoke.lean",
+      "sha256": "573d5cc4c3f9c457f581c33b58b00b196f425ceaad786a5fdeb7a9eea9b23fd0"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/PGExplicitRateRecovery.lean",
+      "sha256": "3095448af6714baae93930aa6a264abacc073c4ecc3d1a25c1d594923755eaa1"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_pg_explicit.py",
+      "sha256": "747c25bda85866ffb4942bbf18d3515eab9e18002143aab647c10109b80f11b4"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/pg-explicit-041-plan.json",
+      "sha256": "fa4918c0acb28edd2d8dced94bb3b4cb4e7ac27e5c8785abd6fe3f1f24b6682f"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/pg-explicit-041-effects.json",
+      "sha256": "b2277cd275e43862c0b92a0f17724c5155e432fab3b3724375b6a914d6aca117"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/compile-results.json",
+      "sha256": "08356dcd1dc6132f876bbf1a2c54e57ceb2cce9e3c4301a44bce7022a5adf7e0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/before-exports.json",
+      "sha256": "2dfa37d38ebaae501abf4a2cd5258426a652f84079118986a8ceab8d8275405c"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/after-exports.json",
+      "sha256": "d4ddece66a9c70ad74ca7a046191f2e43ae804fd17f2628994873ac9594aa3b8"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/before-export-check.json",
+      "sha256": "6ee601e13fb7efcace466ac0f028b1bd4767526ced909347de8880478ef7d9c4"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/after-export-check.json",
+      "sha256": "b1318ee40c15041ddcc826b4e91438da984f37a602e634c708d05a18e65e2b86"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/expression-comparison.json",
+      "sha256": "f907715893ea9482e9a01bd331895359f90e851475cbd350736f9cbb5b05dad0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/recovery-exports.json",
+      "sha256": "2ff3a1a651663e374fdb1cb19c2d045e499f0a4153fda3e965bb96537c2ff360"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/recovery-export-check.json",
+      "sha256": "e9a50122afb70cd258addfb1b5ceeda6b63bf0ca585e5473697cf5de5f64c380"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/baseline-receipt.json",
+      "sha256": "fd263a81bfbb2cc0206885782fe50779a354e5d9ee4c0a0c76b1e424e6d59c67"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "bc7e0e4e739c3f891a9cac3e6fd224a4dd49cdea54a25c4a8c718f12ef955ef4"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "dc1b7a7d8a83204af71525188b492dfb93619c4179b94dda8aaa78e10d6bcb10"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "24aa4180e6af94b5d6ca56222b28f5e98b45b561bc19a573030abeb3e1d1de92"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "27c0fece7de130f56f8fb5aca3f254d6a130e1f727b228b38813b689a3ea9645"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "83564dac4b1df7e4c6d47fdfaf9f81f0bf710651fa7e21e5eb92607552eef391"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "16289c26846266c13e599edb9b2a4d9a912340a6594007f5530f7add0b18bc4c"
+    }
+  ]
+}

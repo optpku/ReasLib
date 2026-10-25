@@ -1,0 +1,80 @@
+{
+  "revision_id": "pg-explicit-041",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "source_map_entries_unchanged": true,
+  "no_core_content_reduction": true,
+  "owner_constants_before": 4,
+  "owner_constants_after": 4,
+  "full_types_exact": 3,
+  "full_old_types_recovered": 1,
+  "non_theorem_bodies_retained": 0,
+  "new_public_theorems": 0,
+  "new_definitions": 0,
+  "new_private_helpers": 0,
+  "strengthened_interfaces": 1,
+  "new_compiler_helpers": 0,
+  "new_modules": 0,
+  "formal_modules": 377,
+  "unchanged_formal_modules_byte_exact": 376,
+  "core_modules_compiled": 3,
+  "consumers_compiled": 54,
+  "canonical_existing_interface_reuses": 3,
+  "canonical_existing_interface_names": [
+    "is_l_smooth_on.proximal_gradient_orbit_energy_ereal",
+    "one_div_le_one_div_of_le",
+    "tendsto_geometric_of_sqrt_kl_descent"
+  ],
+  "new_public_declarations": [],
+  "mathematical_effects": [
+    "Strengthen the existing040 public ERealPG rate conclusion by exposing mu=(1/T-L)/2,positive under the original small-upperstep assumptions. No additional hypothesis.",
+    "Contraction factor now expressed entirely in provided T,L,m,A. Existing orbit-energy core gives the same coefficient estimate as the accepted sufficient-descent proof.",
+    "Complete old040 forall type recovered by an actual public Lean consumer with the explicit mu witness; original existential quadratic consumer retained with mu=1/2."
+  ],
+  "shared_proof_groups": [],
+  "boundaries": [
+    "UniformsqrtKL remains an explicit next-energy orbit hypothesis, not inferred from arbitraryKL.",
+    "No F(p)=ell orcriticality claim without separate value/LSC assumptions.",
+    "No new declarations or aliases. Three old owner types exact,one strengthened interface with complete old-type proof.",
+    "All815/695/120/439/168 source records and all376 other formal modules unchanged."
+  ],
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/compile-results.json",
+      "sha256": "08356dcd1dc6132f876bbf1a2c54e57ceb2cce9e3c4301a44bce7022a5adf7e0"
+    },
+    "comparison": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/expression-comparison.json",
+      "sha256": "f907715893ea9482e9a01bd331895359f90e851475cbd350736f9cbb5b05dad0"
+    },
+    "before_exports": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/before-exports.json",
+      "sha256": "2dfa37d38ebaae501abf4a2cd5258426a652f84079118986a8ceab8d8275405c"
+    },
+    "after_exports": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/after-exports.json",
+      "sha256": "d4ddece66a9c70ad74ca7a046191f2e43ae804fd17f2628994873ac9594aa3b8"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/baseline-receipt.json",
+      "sha256": "fd263a81bfbb2cc0206885782fe50779a354e5d9ee4c0a0c76b1e424e6d59c67"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    "old_type_recovery": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/recovery-exports.json",
+      "sha256": "2ff3a1a651663e374fdb1cb19c2d045e499f0a4153fda3e965bb96537c2ff360"
+    },
+    "recovery_export_check": {
+      "path": "experiment/optlib-merge/runtime/pg-explicit-041/recovery-export-check.json",
+      "sha256": "e9a50122afb70cd258addfb1b5ceeda6b63bf0ca585e5473697cf5de5f64c380"
+    }
+  },
+  "readme_unchanged": true
+}

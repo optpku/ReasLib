@@ -113,8 +113,8 @@ theorem is_l1_regularized_stationary_point_iff_coordinatewise
     rw [Set.mem_smul_set] at hsub
     rcases hsub with ⟨φ, hφ, hEqφ⟩
     rcases (toDual ℝ E).surjective φ with ⟨w, rfl⟩
-    have hw : w ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
-      simpa [mem_euclideanSubdifferentialAt_iff,
+    have hw : w ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
+      simpa [mem_innerProductSubdifferentialAt_iff,
         InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hφ
     have hwEq : lam • w = -gradx := by
       apply (toDualMap ℝ E).injective
@@ -174,19 +174,19 @@ theorem is_l1_regularized_stationary_point_iff_coordinatewise
               have hge := (Set.mem_Icc.mp hmem).1
               simpa [hlam0] using le_antisymm hle (by simpa [hlam0] using hge)
             exact hzero
-      have hw : toLp 2 (sgn (ofLp x)) ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
+      have hw : toLp 2 (sgn (ofLp x)) ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
         rw [subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints]
         exact ⟨sgn (ofLp x), sign_vector_mem_l1CoordinateSubgradientVectors (ofLp x), by simp⟩
       have hw' :
           toDualMap ℝ E (toLp 2 (sgn (ofLp x))) ∈
             subdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
-        simpa [mem_euclideanSubdifferentialAt_iff] using hw
+        simpa [mem_innerProductSubdifferentialAt_iff] using hw
       refine Set.mem_smul_set.mpr ?_
       refine ⟨toDualMap ℝ E (toLp 2 (sgn (ofLp x))), hw', ?_⟩
       simp [hlam0, hgrad_zero, gradx, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
     · have hlam_pos : 0 < lam := lt_of_le_of_ne hlam (Ne.symm hlam0)
       let w : E := (-lam⁻¹) • gradx
-      have hw : w ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
+      have hw : w ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
         rw [mem_euclideanSubdifferentialAt_l1_norm_iff]
         constructor
         · intro i hxi
@@ -217,7 +217,7 @@ theorem is_l1_regularized_stationary_point_iff_coordinatewise
       have hw' :
           toDualMap ℝ E w ∈
             subdifferentialAt (fun y : E ↦ ‖y‖₁) x := by
-        simpa [mem_euclideanSubdifferentialAt_iff] using hw
+        simpa [mem_innerProductSubdifferentialAt_iff] using hw
       have hwEq : lam • w = -gradx := by
         ext i
         calc

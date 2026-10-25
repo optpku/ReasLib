@@ -1,0 +1,51 @@
+{
+  "revision_id": "ereal-cluster-032",
+  "status": "accepted",
+  "base_commit": "f2b300c3ee50b0f8bf596dfffad8bd44d155c2c1",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/ereal-cluster-032-validation.json",
+    "sha256": "b7b1e5491acb5cee43d087c96d6de80170cb618b6fad845ac038de8cd36fffb2"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_ereal_cluster.py",
+    "sha256": "6a94d086267f49f70ebe649a41eb021322d21c82398bc481da56679e0598f12f"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-cluster-032-effects.json",
+    "sha256": "bff89e43e1a3212588de0762942b0aa2ba97e07828f12a1c8bb900a25a512752"
+  },
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "source_map_entries_unchanged": true,
+  "existing_complete_public_types_preserved": 5,
+  "unchanged_other_formal_modules_byte_exact": 373,
+  "new_public_theorems": 2,
+  "new_public_definitions": 0,
+  "new_public_modules": 0,
+  "old_proofs_shared_through_stronger_pair_core": 1,
+  "core_modules_compiled": 3,
+  "consumers_compiled": 53,
+  "trajectory_convergence_established": false,
+  "cluster_existence_established": false,
+  "continuous_refinement_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 39,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080,
+    "temporary_endpoint_failures_before_success": 2
+  },
+  "accepted_at_local_date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "accepted_at_utc": "2026-10-24T19:39:43.509486+00:00"
+}

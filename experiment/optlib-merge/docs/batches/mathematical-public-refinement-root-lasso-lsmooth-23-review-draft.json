@@ -1,0 +1,253 @@
+{
+  "scope": "root_actual_body_review_candidate_for_independent_review_not_acceptance",
+  "reviewer": "/root",
+  "observed_HEAD": "ab5f7844bd88d047f53ef56ebf225ae340826824",
+  "source_ids": [
+    "OPTLIB-0306",
+    "OPTLIB-0307",
+    "OPTLIB-0308",
+    "OPTLIB-0309",
+    "OPTLIB-0310",
+    "OPTLIB-0311",
+    "OPTLIB-0312",
+    "OPTLIB-0313",
+    "OPTLIB-0314",
+    "OPTLIB-0315",
+    "OPTLIB-0316",
+    "OPTLIB-0317",
+    "OPTLIB-0320",
+    "OPTLIB-0695",
+    "OPTLIB-0696",
+    "OPTLIB-0697",
+    "OPTLIB-0698",
+    "OPTLIB-0699",
+    "OPTLIB-0700",
+    "OPTLIB-0701",
+    "OPTLIB-0702",
+    "OPTLIB-0703",
+    "OPTLIB-0704"
+  ],
+  "records": [
+    {
+      "source_id": "OPTLIB-0306",
+      "formal_targets": [
+        "Matrix.dotProduct_mulVec"
+      ],
+      "reason": "Canonical dotProduct_mulVec and mulVec_transpose, preserving the original transpose orientation.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0307",
+      "formal_targets": [
+        "Matrix.mulVec_sub"
+      ],
+      "reason": "Symmetry of Matrix.mulVec_sub; no new linear algebra.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0308",
+      "formal_targets": [
+        "EuclideanSpace.inner_eq_star_dotProduct"
+      ],
+      "reason": "Real inner-self norm square and Euclidean star-dot pairing with trivial real star.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0309",
+      "formal_targets": [
+        "EuclideanSpace.inner_eq_star_dotProduct"
+      ],
+      "reason": "Euclidean pairing plus dotProduct_comm; only WithLp coordinate representation.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0310",
+      "formal_targets": [
+        "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq"
+      ],
+      "reason": "General formal squared affine-residual gradient with coefficient1 and offset0, plus the canonical matrix-adjoint identification.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0311",
+      "formal_targets": [
+        "ContinuousLinearMap.hasFDerivAt"
+      ],
+      "reason": "Original private linear gradient follows from continuous-linear inner functional composed with the matrix map and its adjoint. Preserve private visibility; no public wrapper.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0312",
+      "formal_targets": [
+        "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq"
+      ],
+      "reason": "The same general squared affine-residual gradient with coefficient1/2 and arbitrary offset b; no injectivity needed.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0313",
+      "formal_targets": [
+        "ConvexOn.pow"
+      ],
+      "reason": "Convex distance composed with the matrix linear map, nonnegative square and scaling by1/2; the entire convex proof is canonical.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0314",
+      "formal_targets": [
+        "convexOn_univ_norm"
+      ],
+      "reason": "Convex norm on PiLp1 composed with the linear coordinate identity from PiLp2; L1 coefficient norm, not ambient Hilbert norm.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0315",
+      "formal_targets": [
+        "sign_mul_abs"
+      ],
+      "reason": "Real.sign versus SignType is a three-sign representation bridge to sign_mul_abs, including zero.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0316",
+      "formal_targets": [
+        "mem_prox_separableSum_iff"
+      ],
+      "reason": "Full formal finite separable proximal iff plus the scalar absolute-value singleton soft-threshold formula; finite EReal-coercion and sign conventions transported. Source t>0 and mu>0 retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0317",
+      "formal_targets": [
+        "Matrix.conjTranspose_mul_self_eq_zero"
+      ],
+      "reason": "Matrix.conjTranspose_mul_self_eq_zero over real trivial star gives transpose statement directly.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0320",
+      "formal_targets": [
+        "is_l_smooth_on.proximal_gradient_rate"
+      ],
+      "reason": "Complete formal proximal-gradient monotonicity/potential telescope/rate specializes to LASSO. Given gradient, Hessian Lipschitz bound, convex terms and explicit threshold steps supplied canonically; reciprocal positive Gram norm uses A!=0; final coefficient field arithmetic only.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0695",
+      "formal_targets": [
+        "is_l_smooth_on.upper_bound"
+      ],
+      "reason": "The formal Banach smooth upper model applied after identifying specified derivatives with fderiv; no inner-product/complete assumptions added.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0696",
+      "formal_targets": [
+        "lipschitzOnWith_of_inv_mul_norm_sub_sq_le_inner"
+      ],
+      "reason": "Full formal inner-product cocoercivity-to-Lipschitz result on univ, positive NNReal constant retained; no gradient or convex assumption required.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0697",
+      "formal_targets": [
+        "is_l_smooth_on.upper_bound"
+      ],
+      "reason": "The same general formal smooth upper model via explicit HasGradientAt to canonical derivative; source Complete retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0698",
+      "formal_targets": [
+        "inv_two_mul_norm_sq_le_sub_of_quadratic_upper_model"
+      ],
+      "reason": "The full formal quadratic-upper-model gradient-gap theorem at the original global minimizer; exact1/(2L) and L>0 retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0699",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_fderiv_upper_model"
+      ],
+      "reason": "Formal derivative quadratic-shift convexity iff upper model on the same arbitrary convex domain, supplied by formal smooth upper bound. Specified local gradients and source positive constant retained.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0700",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive"
+      ],
+      "reason": "Complete formal quadratic-shift iff gradient-cocoercivity on a complete real Hilbert space, with original global convexity and point gradients; constants unchanged.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0701",
+      "formal_targets": [
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Complete formal global smoothness iff differentiability and cocoercive gradient; specified-gradient identity provides the original statement.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0702",
+      "formal_targets": [
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Both directions of the same formal smoothness/cocoercivity equivalence; differentiability stays explicit, never use gradient default zero.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0703",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive",
+        "is_l_smooth_on_univ_iff_gradient_cocoercive"
+      ],
+      "reason": "Compose the two formal iff results through the same cocoercivity condition, preserving l>0, global convexity and complete-space binders.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    },
+    {
+      "source_id": "OPTLIB-0704",
+      "formal_targets": [
+        "convexOn_quadratic_sub_iff_gradient_cocoercive"
+      ],
+      "reason": "Direct formal quadratic-shift iff cocoercivity with gradient field identity; no extra assumptions.",
+      "classification": "complete_existing_formal_composition",
+      "new_public_declarations": 0
+    }
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/LassoAlgebraRecovery.lean": "8fab9fac167c4ffc53306e59149e5eb2129e3d7bad1171164cfddb042e0bb881",
+    "experiment/optlib-merge/tests/LassoAnalysisRecovery.lean": "d0c623be4368c943317a97a79e038046e975f5f935066f44bc08d3b24759e85c",
+    "experiment/optlib-merge/tests/LassoProxRecovery.lean": "b2f2050c149cc8c380f5d0b4dfb8ad7a3acd26d3432fbc7250519e8f5678a797",
+    "experiment/optlib-merge/tests/LassoDataRecovery.lean": "cf1ae759b1ab59f0b6a05e5b6f479f5fa595c2a83f86a57089f1176f5995c011",
+    "experiment/optlib-merge/tests/PGRecovery.lean": "8ddc4060e2dff2c621ec98892e7fe44a6e720d58efebd19abfa59da504e690e5",
+    "experiment/optlib-merge/tests/LSmoothRecovery.lean": "52d216b28420377d6957b056d0130c2662631d73b122b6279451fedc302264ba",
+    "ReasLib/Analysis/Calculus/LeastSquares.lean": "f1d91180922c9a22e6adff1f28cc6f7fc5ece79a99ade71da87de525ee2caa2b",
+    "ReasLib/Analysis/Calculus/LSmooth/Cocoercive.lean": "3f8d5e603431366293bb71e8c59722de62eea4e4a73d5465a2890db5cb4ee4a2",
+    "ReasLib/Optimization/Proximal/Separable.lean": "d6588dbd2255084bbe1965f20807c6defe3d28ca276ec52910965ab35bf78b4a",
+    "ReasLib/Optimization/Algorithms/ProximalGradient/ProximalGradient.lean": "4ba88899de51d02147408005087b3b4dd43c43dc7bd3922b8348d2c275caf078"
+  },
+  "limitation": "No new Lean run or source gate claimed by this body review; final architecture020 consumer evidence to be bound only after it actually completes."
+}

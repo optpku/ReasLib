@@ -1,13 +1,11 @@
 module
 
 public import ReasLib.Analysis.InnerProductSpace.Hyperplane
-public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section
 
 universe u
 
-open WithLp
 open scoped RealInnerProductSpace
 
 section
@@ -26,22 +24,14 @@ section
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The Chapter 1 hyperplane owner transported to the coordinate model `ι → ℝ` through the
-canonical `L²` equivalence `toLp 2`. -/
-noncomputable def coordinateHyperplane (a : ι → ℝ) (b : ℝ) : Set (ι → ℝ) :=
-  (toLp 2) ⁻¹' (hyperplane (toLp 2 a) b : Set (EuclideanSpace ℝ ι))
+/- Definition 1.10: the coordinate hyperplane is the pullback of an affine hyperplane
+along the canonical `L²` equivalence. -/
+#check (coordinateHyperplane : (ι → ℝ) → ℝ → Set (ι → ℝ))
 
--- Proof sketch: membership in the pulled-back hyperplane is membership in the Euclidean
--- hyperplane, which is the inner-product equation `⟪toLp 2 a, toLp 2 x⟫ = b`; the standard
--- `toLp` inner-product bridge identifies that equation with `dotProduct a x = b`.
-/-- A coordinate vector `x` lies in `coordinateHyperplane a b` exactly when
-`dotProduct a x = b`. -/
-@[simp] theorem mem_coordinateHyperplane_iff (a x : ι → ℝ) (b : ℝ) :
-    x ∈ coordinateHyperplane a b ↔ dotProduct a x = b := by
-  change toLp 2 x ∈ hyperplane (toLp 2 a) b ↔ dotProduct a x = b
-  rw [mem_hyperplane_iff]
-  rw [show inner ℝ (toLp 2 a) (toLp 2 x) = dotProduct a x by
-    simpa [dotProduct_comm] using (EuclideanSpace.inner_toLp_toLp a x)]
+/- Definition 1.10: a coordinate vector lies in the coordinate hyperplane exactly when
+its dot product with the normal vector equals the offset. -/
+#check (mem_coordinateHyperplane_iff : ∀ (a x : ι → ℝ) (b : ℝ),
+  x ∈ coordinateHyperplane a b ↔ dotProduct a x = b)
 
 end
 

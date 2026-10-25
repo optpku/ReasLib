@@ -1,0 +1,505 @@
+{
+  "scope": "adjacent_auxiliary_definition_reuse_and_exact_adapter_body_review",
+  "reviewer": "/root/canonical_api_audit",
+  "verdict": "no_new_public_concept_gap_identified",
+  "transcription": "Selected grouped data dispositions from the actual independent109review response and its two earlier data follow-ups; expanded53exact data IDs, explicitly condensed excerpt, not verbatim full receipt.",
+  "records": [
+    {
+      "source_id": "OPTLIB-0240",
+      "disposition": "canonical_set_expression",
+      "canonical_concepts": [
+        "MapClusterPt"
+      ],
+      "reason": "All orbit cluster points, no new public alias."
+    },
+    {
+      "source_id": "OPTLIB-0266",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0267",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0268",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0269",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0270",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0271",
+      "disposition": "canonical_gradient_views",
+      "canonical_concepts": [
+        "gradient",
+        "WithLp.toLp",
+        "WithLp.gradient_fst_eq_slice",
+        "WithLp.gradient_snd_eq_slice"
+      ],
+      "reason": "Coordinate slices/paired gradient views already covered, preserve exact source representation."
+    },
+    {
+      "source_id": "OPTLIB-0277",
+      "disposition": "existing_mathlib_instance_reuse",
+      "canonical_concepts": [
+        "WithLp Proper transport"
+      ],
+      "reason": "Reuse existing Proper transport, do not register competing global instance."
+    },
+    {
+      "source_id": "OPTLIB-0278",
+      "disposition": "preserved_source_data_bundle",
+      "canonical_concepts": [
+        "BCD.IsOrbit",
+        "BCD.objective"
+      ],
+      "reason": "Keep original fields as adapter; canonical public orbit plus per-theorem assumptions. Second block uses x(k+1); no bundle↔weak-orbit equivalence."
+    },
+    {
+      "source_id": "OPTLIB-0279",
+      "disposition": "preserved_source_data_bundle",
+      "canonical_concepts": [
+        "BCD.IsOrbit",
+        "BCD.objective"
+      ],
+      "reason": "Keep original fields as adapter; canonical public orbit plus per-theorem assumptions. Second block uses x(k+1); no bundle↔weak-orbit equivalence."
+    },
+    {
+      "source_id": "OPTLIB-0280",
+      "disposition": "canonical_orbit_objective_expression",
+      "canonical_concepts": [
+        "WithLp.toLp",
+        "BCD.objective"
+      ],
+      "reason": "Paired trajectory and composite objective reuse formal expressions."
+    },
+    {
+      "source_id": "OPTLIB-0281",
+      "disposition": "canonical_orbit_objective_expression",
+      "canonical_concepts": [
+        "WithLp.toLp",
+        "BCD.objective"
+      ],
+      "reason": "Paired trajectory and composite objective reuse formal expressions."
+    },
+    {
+      "source_id": "OPTLIB-0287",
+      "disposition": "exact_source_witness_expression",
+      "canonical_concepts": [
+        "canonical support/algebra expressions"
+      ],
+      "reason": "Specific selected support witness formulas remain recorded; no public alias needed."
+    },
+    {
+      "source_id": "OPTLIB-0288",
+      "disposition": "exact_source_witness_expression",
+      "canonical_concepts": [
+        "canonical support/algebra expressions"
+      ],
+      "reason": "Specific selected support witness formulas remain recorded; no public alias needed."
+    },
+    {
+      "source_id": "OPTLIB-0289",
+      "disposition": "exact_source_witness_expression",
+      "canonical_concepts": [
+        "canonical support/algebra expressions"
+      ],
+      "reason": "Specific selected support witness formulas remain recorded; no public alias needed."
+    },
+    {
+      "source_id": "OPTLIB-0290",
+      "disposition": "exact_source_witness_expression",
+      "canonical_concepts": [
+        "canonical support/algebra expressions"
+      ],
+      "reason": "Specific selected support witness formulas remain recorded; no public alias needed."
+    },
+    {
+      "source_id": "OPTLIB-0353",
+      "disposition": "existing_canonical_set",
+      "canonical_concepts": [
+        "Set.Ici"
+      ],
+      "reason": "Nonnegative coefficient orthant, retain finite coefficient representation."
+    },
+    {
+      "source_id": "OPTLIB-0360",
+      "disposition": "existing_canonical_set",
+      "canonical_concepts": [
+        "Set.Ici"
+      ],
+      "reason": "Nonnegative coefficient orthant, retain finite coefficient representation."
+    },
+    {
+      "source_id": "OPTLIB-0354",
+      "disposition": "existing_canonical_cone_with_representation_bridge",
+      "canonical_concepts": [
+        "PointedCone.hull"
+      ],
+      "reason": "No parallel hull/cone definition; keep proved original finite coefficient bridge."
+    },
+    {
+      "source_id": "OPTLIB-0362",
+      "disposition": "existing_canonical_cone_with_representation_bridge",
+      "canonical_concepts": [
+        "PointedCone.hull"
+      ],
+      "reason": "No parallel hull/cone definition; keep proved original finite coefficient bridge."
+    },
+    {
+      "source_id": "OPTLIB-0361",
+      "disposition": "existing_canonical_coercion",
+      "canonical_concepts": [
+        "Subtype.val"
+      ],
+      "reason": "Original coercion body retained."
+    },
+    {
+      "source_id": "OPTLIB-0663",
+      "disposition": "canonical_value_matched_graph_expression",
+      "canonical_concepts": [
+        "frechetSubdifferentialAt",
+        "euclideanLimitingSubdifferentialAt",
+        "closure"
+      ],
+      "reason": "Full point/value/support graph representation, never drop the value coordinate."
+    },
+    {
+      "source_id": "OPTLIB-0664",
+      "disposition": "canonical_value_matched_graph_expression",
+      "canonical_concepts": [
+        "frechetSubdifferentialAt",
+        "euclideanLimitingSubdifferentialAt",
+        "closure"
+      ],
+      "reason": "Full point/value/support graph representation, never drop the value coordinate."
+    },
+    {
+      "source_id": "OPTLIB-0667",
+      "disposition": "existing_formal_definition",
+      "canonical_concepts": [
+        "IsKLDesingularizer"
+      ],
+      "reason": "Original predicate fields restored through exact bridge."
+    },
+    {
+      "source_id": "OPTLIB-0670",
+      "disposition": "existing_formal_definition_with_specific_slope",
+      "canonical_concepts": [
+        "HasKLAt"
+      ],
+      "reason": "Specific limiting-subgradient ENNReal slope and original predicate bridge."
+    },
+    {
+      "source_id": "OPTLIB-0671",
+      "disposition": "canonical_quantified_expression",
+      "canonical_concepts": [
+        "HasKLAt",
+        "active domain"
+      ],
+      "reason": "Universal KL condition over original active domain."
+    },
+    {
+      "source_id": "OPTLIB-0669",
+      "disposition": "exact_source_composite_predicate",
+      "canonical_concepts": [
+        "EReal/ENNReal.toReal",
+        "active-domain predicate"
+      ],
+      "reason": "Do not force original toReal/active-domain semantics into the distinct HasKLAt/ENNReal predicate."
+    },
+    {
+      "source_id": "OPTLIB-0672",
+      "disposition": "exact_source_composite_predicate",
+      "canonical_concepts": [
+        "subdifferential of phi composed with f",
+        "slope"
+      ],
+      "reason": "Retain exact composed-function slope; not an unconditional alias of0670."
+    },
+    {
+      "source_id": "OPTLIB-0680",
+      "disposition": "canonical_constancy_predicate",
+      "canonical_concepts": [
+        "pairwise constant on set"
+      ],
+      "reason": "Original source predicate is the existing pairwise function equality expression."
+    },
+    {
+      "source_id": "OPTLIB-0683",
+      "disposition": "existing_canonical_space",
+      "canonical_concepts": [
+        "PiLp 1"
+      ],
+      "reason": "L1 coefficient norm, not ambient Hilbert norm; zero dimension allowed."
+    },
+    {
+      "source_id": "OPTLIB-0684",
+      "disposition": "canonical_weighted_coordinate_expression",
+      "canonical_concepts": [
+        "PiLp.single",
+        "WithLp.toLp"
+      ],
+      "reason": "Exact weights norm(basis_i), including zero dimension."
+    },
+    {
+      "source_id": "OPTLIB-0685",
+      "disposition": "canonical_continuous_linear_map",
+      "canonical_concepts": [
+        "Module.finBasis.constrL"
+      ],
+      "reason": "Exact basis reconstruction/coordinate map; only source0693 later needs nonzero finrank."
+    },
+    {
+      "source_id": "OPTLIB-0708",
+      "disposition": "existing_strict_quasiconvex_predicate",
+      "canonical_concepts": [
+        "StrictQuasiconvexOn"
+      ],
+      "reason": "Original strong_quasi means strict quasiconvex, not stronger strict convex or strong convex."
+    },
+    {
+      "source_id": "OPTLIB-0730",
+      "disposition": "source_format_adapter",
+      "canonical_concepts": [
+        "finite constraint families",
+        "feasible set",
+        "signed Lagrangian"
+      ],
+      "reason": "Keep domain/objective/two finite index families and disjointness; no new public problem class."
+    },
+    {
+      "source_id": "OPTLIB-0731",
+      "disposition": "canonical_feasibility_expression",
+      "canonical_concepts": [
+        "feasible predicate",
+        "feasible set"
+      ],
+      "reason": "Membership and signed finite constraint representation already express the same mathematics."
+    },
+    {
+      "source_id": "OPTLIB-0732",
+      "disposition": "canonical_feasibility_expression",
+      "canonical_concepts": [
+        "feasible predicate",
+        "feasible set"
+      ],
+      "reason": "Membership and signed finite constraint representation already express the same mathematics."
+    },
+    {
+      "source_id": "OPTLIB-0733",
+      "disposition": "canonical_extremum_expression",
+      "canonical_concepts": [
+        "IsMinOn",
+        "feasibility"
+      ],
+      "reason": "Retain original feasible membership conjunct and extrema semantics."
+    },
+    {
+      "source_id": "OPTLIB-0734",
+      "disposition": "canonical_extremum_expression",
+      "canonical_concepts": [
+        "IsMaxOn",
+        "feasibility"
+      ],
+      "reason": "Retain original feasible membership conjunct and extrema semantics."
+    },
+    {
+      "source_id": "OPTLIB-0735",
+      "disposition": "canonical_extremum_expression",
+      "canonical_concepts": [
+        "IsLocalMinOn",
+        "feasibility"
+      ],
+      "reason": "Retain original feasible membership conjunct and extrema semantics."
+    },
+    {
+      "source_id": "OPTLIB-0736",
+      "disposition": "canonical_extremum_expression",
+      "canonical_concepts": [
+        "IsLocalMaxOn",
+        "feasibility"
+      ],
+      "reason": "Retain original feasible membership conjunct and extrema semantics."
+    },
+    {
+      "source_id": "OPTLIB-0737",
+      "disposition": "preserved_misnamed_source_predicate",
+      "canonical_concepts": [
+        "strict local maximum"
+      ],
+      "reason": "Original strict greater-than objective is a strict local MAX, despite old Minimum name. Preserve and annotate, do not silently change inequality."
+    },
+    {
+      "source_id": "OPTLIB-0738",
+      "disposition": "canonical_finite_set_expression",
+      "canonical_concepts": [
+        "Finset.filter",
+        "finite active-set union"
+      ],
+      "reason": "Original equality-index union and zero-inequality filter preserved."
+    },
+    {
+      "source_id": "OPTLIB-0740",
+      "disposition": "canonical_intersection_of_pairing_halfspaces",
+      "canonical_concepts": [
+        "inner-product kernels and nonnegative pairing halfspaces"
+      ],
+      "reason": "Existing set/dual cone concepts cover the entire linearized predicate."
+    },
+    {
+      "source_id": "OPTLIB-0741",
+      "disposition": "canonical_linear_independence_expression",
+      "canonical_concepts": [
+        "LinearIndependent"
+      ],
+      "reason": "Original active mixed gradient family, not an extra public LICQ class."
+    },
+    {
+      "source_id": "OPTLIB-0742",
+      "disposition": "canonical_signed_lagrangian_expression",
+      "canonical_concepts": [
+        "lagrangian",
+        "Sum reindexing"
+      ],
+      "reason": "Both original minus signs preserved using signed constraint vector; equality multipliers remain free."
+    },
+    {
+      "source_id": "OPTLIB-0743",
+      "disposition": "preserved_misnamed_affine_source_predicate",
+      "canonical_concepts": [
+        "affine inner functional plus constant"
+      ],
+      "reason": "Original IsLinear means affine, not homogeneous linear; preserve old adapter and semantics."
+    },
+    {
+      "source_id": "OPTLIB-0746",
+      "disposition": "canonical_active_affine_constraint_expression",
+      "canonical_concepts": [
+        "AffineMap",
+        "active finite family"
+      ],
+      "reason": "Original active constraint affine condition; no new public class."
+    },
+    {
+      "source_id": "OPTLIB-0787",
+      "disposition": "canonical_negative_pairing_predicate",
+      "canonical_concepts": [
+        "gradient",
+        "inner product"
+      ],
+      "reason": "Given-point gradient/direction negative pairing, source predicate retained."
+    },
+    {
+      "source_id": "OPTLIB-0792",
+      "disposition": "canonical_extended_real_infimum_expression",
+      "canonical_concepts": [
+        "lagrangian_dual_objective",
+        "iInf"
+      ],
+      "reason": "Original domain infimum with free/equality multiplier representation retained."
+    },
+    {
+      "source_id": "OPTLIB-0793",
+      "disposition": "preserved_legacy_dual_problem_adapter",
+      "canonical_concepts": [
+        "dual value",
+        "EReal.toReal",
+        "q not bottom"
+      ],
+      "reason": "Original domain excludes only bottom. Empty primal domain gives top, which remains allowed and has toReal0; never silently change to finite-dual domain."
+    },
+    {
+      "source_id": "OPTLIB-0794",
+      "disposition": "canonical_extended_real_extremum_expression",
+      "canonical_concepts": [
+        "sInf",
+        "sSup",
+        "feasible objective image"
+      ],
+      "reason": "Exact original EReal feasible image infimum/supremum."
+    },
+    {
+      "source_id": "OPTLIB-0795",
+      "disposition": "canonical_extended_real_extremum_expression",
+      "canonical_concepts": [
+        "sInf",
+        "sSup",
+        "feasible objective image"
+      ],
+      "reason": "Exact original EReal feasible image infimum/supremum."
+    },
+    {
+      "source_id": "OPTLIB-0796",
+      "disposition": "preserved_legacy_kkt_predicate",
+      "canonical_concepts": [
+        "gradient zero",
+        "feasibility",
+        "nonnegative multipliers",
+        "complementarity"
+      ],
+      "reason": "Default gradient zero is not genuine stationary derivative without point differentiability. Retain old expression; only with explicit derivative evidence bridge to formal HasGradientAt KKT."
+    }
+  ],
+  "reviewed_files": {
+    "experiment/optlib-merge/tests/BCDSchemeRecovery.lean": "4a0bdef1bcc046f923da6014bc2d40d895f641ef69d4e47787200306324f8e83",
+    "experiment/optlib-merge/tests/BCDConvergenceRecovery.lean": "c34562003f7841ce6869982a39360768d7f63006a3169ac70453808d0778cc15",
+    "experiment/optlib-merge/tests/KLFoundationRecovery.lean": "0f3af1b5cf9f0192ba64c7883e290ed3414013f2f8d553dc491164f3f86bf5da",
+    "experiment/optlib-merge/tests/DesingularizerRecovery.lean": "8c8d79969369d8b57bc382ac6b1197230288750cc216974e79b7b2ea05b06f80",
+    "experiment/optlib-merge/tests/KLNoncriticalRecovery.lean": "da14d3a9de802a353884d15b0cbd1103d39bb7a0e56df8c6c95457ceec12139f",
+    "experiment/optlib-merge/tests/KLUniformRecovery.lean": "8e748c89f86b9c241eb1776a411e116a9463e16facd993d77521f853d217d575",
+    "experiment/optlib-merge/tests/L1SpaceRecovery.lean": "6e4836790ab4e4008c51fe49ab4ba1ec02a802deba3eeeb2eff0138bd734dbf4",
+    "experiment/optlib-merge/tests/ClosedConeRecovery.lean": "bef52a2d7e89f1f28a30aa9b79ff0678f07016e606f6d398d53572a9920a66ff",
+    "experiment/optlib-merge/tests/ConicRecovery.lean": "a1bded5432ab92ac5e2440457e4988a9f44cda584025a37c6d2b45ebf02c5dc0",
+    "experiment/optlib-merge/tests/FarkasAuxRecovery.lean": "dd1a873174441b02402aa50a49c1554cd8bd96f99b9de3b508c69ec0b93e0d40",
+    "experiment/optlib-merge/tests/ConstrainedFoundationRecovery.lean": "d16a14b48395e406034be4e7f75064f9d10c0fdcc0175c32e0c1c4c22c0e160e",
+    "experiment/optlib-merge/tests/WeakDualityRecovery.lean": "2dfc933bee612dde42876c738b83579376c06f1020f78f93b703080218885404",
+    "experiment/optlib-merge/tests/OptimalityRecovery.lean": "b2ce12b53a1b750c4b2d6497d91ec499e82a1f4142d82532e25d684895b13313",
+    "experiment/optlib-merge/tests/MinimaFinalRecovery.lean": "f7dda90b342b5fdfa1f96b93dfceb5dfc8375b08a5d75926a1273e6bd20a5516"
+  },
+  "new_public_definitions_required": 0,
+  "limits": [
+    "No sourcegate/newdefinition/Lean or file write by reviewer.",
+    "Original expressions/choice/data and misleading source names preserved with explicit semantics; no invented class equivalence."
+  ]
+}

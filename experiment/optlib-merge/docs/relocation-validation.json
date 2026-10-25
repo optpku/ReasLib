@@ -1,0 +1,41 @@
+{
+  "baseline_commit": "e1303693e1b9f290314440d1286104be26fe0269",
+  "branch": "optlib-merge",
+  "public_lean_files_unchanged": 277,
+  "moved_tracked_files": 33,
+  "frozen_files_byte_identical": 10,
+  "source_entries_and_statuses_unchanged": 815,
+  "states": {
+    "pending": 729,
+    "designing": 34,
+    "verifying": 52
+  },
+  "checks": {
+    "inventory_regeneration": "passed; byte identical",
+    "ledger_validation_and_render": "passed",
+    "python_syntax": "passed, all 5 scripts",
+    "local_markdown_targets": "passed, zero missing",
+    "target_recovery_proofs": 52,
+    "usage_examples": 15,
+    "book_consumers": 3,
+    "target_axiom_audits": 94,
+    "source_4_13_type_and_axiom_exports": 67
+  },
+  "commands": [
+    "python3 experiment/optlib-merge/tools/merge_list.py",
+    "python3 experiment/optlib-merge/tools/scan_source.py /path/to/pinned-optlib",
+    "python3 experiment/optlib-merge/tools/check_calculation_smul.py",
+    "python3 experiment/optlib-merge/tools/check_calculation_source.py /path/to/source-project"
+  ],
+  "logs": [
+    {
+      "path": "experiment/optlib-merge/runtime/relocation-check.log",
+      "sha256": "8f0b3267b29c4bbdef41377febe3bb859562c470c34a2924fa62926795c67d7a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/relocation-source-check.log",
+      "sha256": "4088283f840f70d19952525823494bc7e4ff6fc6f1bd4b6247563be8f7f71d91"
+    }
+  ],
+  "note": "File layout/tool paths changed only. Core compilation results reused only for identical public source hashes. No acceptance states promoted."
+}

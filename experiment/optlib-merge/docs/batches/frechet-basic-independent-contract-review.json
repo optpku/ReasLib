@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0643",
+    "OPTLIB-0644",
+    "OPTLIB-0645",
+    "OPTLIB-0647",
+    "OPTLIB-0650",
+    "OPTLIB-0651",
+    "OPTLIB-0652",
+    "OPTLIB-0653"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+      "sha256": "2dbef4ffd68e4ae0ae21011f922430e7133310a71e44fb83ae38fb0ec6c46cd6"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-basic-plan.json",
+      "sha256": "f8c9da73c736bc08368617cab216381f26d6632db053c40c88e7a54ec55bb112"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-basic-validation.json",
+      "sha256": "6289e6557617c6274cf4fba646f617c4fc944f213bf57e0d87851d75e31f0fd8"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "sha256": "a793b68e35239cf5617d372e330e1e216ca96fec5aee6a83082ffff88e5eb60e"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetBasicSmoke.lean",
+      "sha256": "d5b427f7c0a692a78f54d403be516ae9fde91be2d0a86b72e973046918d527b3"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/frechet-basic-full-audit.lean",
+      "sha256": "846526389c8027a2ea5b45efedeab79691da2d470babb43cc9d164434ac39b51"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_frechet-basic-full-audit.log",
+      "sha256": "498a9e2266e478bd3d831f0de6ee79ddc3ce1fec835239d0afb8f03d796b43d2"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+      "sha256": "6a928c7c99a3b3be62451017d0673f04825d768568c9508aa4ac381bc2e21ccf"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+      "sha256": "c5bdc44fcc6883a5409499a7c9d0e651c944c87138a4b287a77977409223593b"
+    }
+  ],
+  "dependency_review": {
+    "closure_nodes": 10,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "5dd33bd1f9afbd13cc45ba0ac842915ce1def96b25aea555a44c23bac025a50e"
+  },
+  "findings": [
+    "8fulltypes3sourcebodies preserved,noComplete/convexity;sourceforallnTendsto placement retained.",
+    "Vector limiting retainsbase,value,witnessconvergence;setbridge explicit,no dualpreimage substitution.",
+    "Add/nonnegscaleinclzero/localmin core;647653shareinclusion with653additional652dependency;7units10nodeDAGcomplete.",
+    "4consumers exit0nowarnings,peak guardsvalueconvergence independent ofotherwitness conditions.",
+    "931types96bodies unelided;14types4bodies fresh,prior917/92exact.",
+    "329core326retained;2newowners/root,35oldumbrella5Bookslegacy fresh;113oldcerts exacthashretained."
+  ],
+  "implementation_commit": "4a6af57db42fccb3260a3ee7414b1f63fe345420"
+}

@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "frozen_for_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "target_baseline": "7aee7ae6d63f683354a7efe3dc2c0e630e566d39",
+  "local_only_no_push_without_explicit_user_authorization": true,
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0535",
+      "source_name": "HasGradientAtFilter.comp",
+      "source_header": "theorem HasGradientAtFilter.comp\n    (hg : HasGradientAtFilter g g' (f x) L') (hf : HasGradientAtFilter f f' x L)\n    (hL : Tendsto f L L') : HasGradientAtFilter (g ∘ f) (g' • f') x L",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "HasGradientAtFilter.comp"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0536",
+      "source_name": "HasGradientWithinAt.comp",
+      "source_header": "theorem HasGradientWithinAt.comp\n    (hg : HasGradientWithinAt g g' t (f x)) (hf : HasGradientWithinAt f f' s x)\n    (hst : MapsTo f s t) : HasGradientWithinAt (g ∘ f) (g' • f') s x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "HasGradientWithinAt.comp"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0537",
+      "source_name": "HasGradientAt.comp_hasGradientWithinAt",
+      "source_header": "theorem HasGradientAt.comp_hasGradientWithinAt\n    (hg : HasGradientAt g g' (f x)) (hf : HasGradientWithinAt f f' s x) :\n    HasGradientWithinAt (g ∘ f) (g' • f') s x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "HasGradientAt.comp_hasGradientWithinAt"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0538",
+      "source_name": "HasGradientWithinAt.comp_of_mem",
+      "source_header": "theorem HasGradientWithinAt.comp_of_mem\n    (hg : HasGradientWithinAt g g' t (f x)) (hf : HasGradientWithinAt f f' s x)\n    (hst : Tendsto f (𝓝[s] x) (𝓝[t] f x)) : HasGradientWithinAt (g ∘ f) (g' • f') s x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "HasGradientAtFilter.comp"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0539",
+      "source_name": "HasGradientAt.comp",
+      "source_header": "theorem HasGradientAt.comp (hg : HasGradientAt g g' (f x))\n    (hf : HasGradientAt f f' x) : HasGradientAt (g ∘ f) (g' • f') x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "HasGradientAt.comp"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0540",
+      "source_name": "gradient.comp",
+      "source_header": "theorem gradient.comp (hg : DifferentiableAt 𝕜 g (f x)) (hf : DifferentiableAt 𝕜 f x) :\n    ∇ (g ∘ f) x = (∇ g (f x)) • (∇ f x)",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+          "declaration": "gradient_comp"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0581",
+      "source_name": "equiv_lemma_mul",
+      "source_header": "lemma equiv_lemma_mul : c x • (toDual 𝕜 F) d' + d x • (toDual 𝕜 F) c'\n    = (toDual 𝕜 F) ((starRingEnd 𝕜) (c x) • d' + (starRingEnd 𝕜) (d x) • c')",
+      "targets": [
+        {
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/Group/Hom/Defs.lean",
+          "declaration": "map_add"
+        },
+        {
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+          "declaration": "SemilinearMapClass.map_smul_inv"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0582",
+      "source_name": "HasGradientAt.mul",
+      "source_header": "theorem HasGradientAt.mul (hc : HasGradientAt c c' x) (hd : HasGradientAt d d' x) :\n    HasGradientAt (fun y => c y * d y)\n    ((starRingEnd 𝕜) (c x) • d' + (starRingEnd 𝕜) (d x) • c') x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+          "declaration": "HasGradientAt.mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0583",
+      "source_name": "HasGradientWithinAt.mul",
+      "source_header": "theorem HasGradientWithinAt.mul (hc : HasGradientWithinAt c c' s x)\n    (hd : HasGradientWithinAt d d' s x) :\n    HasGradientWithinAt (fun y => c y * d y) ((starRingEnd 𝕜) (c x) • d'\n      + (starRingEnd 𝕜) (d x) • c') s x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+          "declaration": "HasGradientWithinAt.mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0584",
+      "source_name": "gradient_mul",
+      "source_header": "theorem gradient_mul (hc : DifferentiableAt 𝕜 c x) (hd : DifferentiableAt 𝕜 d x) :\n    ∇ (fun y => c y * d y) x = (starRingEnd 𝕜) (c x) • ∇ d x\n      + (starRingEnd 𝕜) (d x) • ∇ c x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+          "declaration": "gradient_fun_mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0585",
+      "source_name": "HasGradientAt.mul'",
+      "source_header": "theorem HasGradientAt.mul' (hc : HasGradientAt c c' x) (hd : HasGradientAt d d' x) :\n    HasGradientAt (fun y => c y * d y) ((c x) • d' + (d x) • c') x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+          "declaration": "HasGradientAt.mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0586",
+      "source_name": "HasGradientWithinAt.mul'",
+      "source_header": "theorem HasGradientWithinAt.mul' (hc : HasGradientWithinAt c c' s x)\n    (hd : HasGradientWithinAt d d' s x) :\n    HasGradientWithinAt (fun y => c y * d y) ((c x) • d' + (d x) • c') s x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+          "declaration": "HasGradientWithinAt.mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0587",
+      "source_name": "gradient_mul'",
+      "source_header": "theorem gradient_mul' (hc : DifferentiableAt ℝ c x) (hd : DifferentiableAt ℝ d x) :\n    ∇ (fun y => c y * d y) x = (c x) • ∇ d x + (d x) • ∇ c x",
+      "targets": [
+        {
+          "file": "ReasLib/Analysis/Calculus/Gradient.lean",
+          "declaration": "gradient_mul"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0588",
+      "source_name": "equiv_lemma_mul_const",
+      "source_header": "lemma equiv_lemma_mul_const : d • (toDual 𝕜 F) c' = (toDual 𝕜 F) ((starRingEnd 𝕜) d • c')",
+      "targets": [
+        {
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+          "declaration": "SemilinearMapClass.map_smul_inv"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0592",
+      "source_name": "equiv_lemma_const_mul",
+      "source_header": "lemma equiv_lemma_const_mul : b • (toDual 𝕜 F) a' = (toDual 𝕜 F) ((starRingEnd 𝕜) b • a')",
+      "targets": [
+        {
+          "file": ".lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Defs.lean",
+          "declaration": "SemilinearMapClass.map_smul_inv"
+        }
+      ]
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Calculus/Gradient/Mul.lean": [
+      "HasGradientWithinAt.mul",
+      "HasGradientAt.mul",
+      "gradient_fun_mul"
+    ],
+    "ReasLib/Analysis/Calculus/Gradient/Comp.lean": [
+      "HasGradientAtFilter.comp",
+      "HasGradientWithinAt.comp",
+      "HasGradientAt.comp_hasGradientWithinAt",
+      "HasGradientAt.comp",
+      "gradient_comp"
+    ]
+  },
+  "public_existing": {
+    "ReasLib/Analysis/Calculus/Gradient.lean": [
+      "gradient_mul"
+    ],
+    ".lake/packages/mathlib/Mathlib/Algebra/Group/Hom/Defs.lean": [
+      "map_add"
+    ],
+    ".lake/packages/mathlib/Mathlib/Algebra/Module/LinearMap/Defs.lean": [
+      "SemilinearMapClass.map_smul_inv"
+    ]
+  },
+  "semantic_invariants": [
+    "RCLike generality and conjugation preserved; no new gradient definition.",
+    "Existing real gradient_mul type and summand order unchanged.",
+    "Source comp_of_mem has a Tendsto hypothesis, not membership; recover from the general filter theorem without a duplicate wrapper.",
+    "Three source equiv_lemma helpers restored by existing semilinear/additive laws; no new public helper.",
+    "Filter composition uses the current nondeprecated product-filter API.",
+    "No new UniqueDiffWithinAt or differentiability assumptions in source recovery."
+  ],
+  "proof_dependencies": {
+    "CALC-MUL": [
+      "CALC-BRIDGES"
+    ],
+    "CALC-COMP": [],
+    "CALC-BRIDGES": []
+  },
+  "write_set": [
+    "ReasLib/Analysis/Calculus/Gradient/Mul.lean",
+    "ReasLib/Analysis/Calculus/Gradient/Comp.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge/tests/CalculationCompletionRecovery.lean",
+    "experiment/optlib-merge/tests/CalculationCompletionSmoke.lean",
+    "experiment/optlib-merge/tools/check_calculation_completion.py"
+  ],
+  "tracking_scope": [
+    "experiment/optlib-merge"
+  ],
+  "acceptance": "Target Lean checks do not replace independent source-contract review; keep verifying until five source gates and all child-unit acceptance gates pass.",
+  "candidate_sha256": {
+    "ReasLib/Analysis/Calculus/Gradient/Mul.lean": "7d8a62a9e8741e8c7ad9efd6801cb98fe2478690cd1f8ae26dcbb7af9f13a8b1",
+    "ReasLib/Analysis/Calculus/Gradient/Comp.lean": "38835dc2c99bdf86a96e13219ea0ccd61cb0cea5720e992a199fd43ca764b0dc"
+  },
+  "source_contract_export": "experiment/optlib-merge/docs/batches/calculation-source-4.13-contracts.json"
+}

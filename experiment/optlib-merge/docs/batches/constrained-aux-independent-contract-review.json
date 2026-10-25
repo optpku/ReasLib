@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "plan_version": 2,
+  "reviewer": "/root/canonical_api_audit",
+  "receipt_recorded_by": "/root from actual read-only reviewer final response",
+  "implementation_commit": "1b007f3ba424ad33f7d6836fd9156b13bdf57b36",
+  "source_ids": [
+    "OPTLIB-0771",
+    "OPTLIB-0776",
+    "OPTLIB-0777",
+    "OPTLIB-0778",
+    "OPTLIB-0781",
+    "OPTLIB-0783",
+    "OPTLIB-0782",
+    "OPTLIB-0784",
+    "OPTLIB-0779"
+  ],
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/docs/architecture-006-plan.json",
+    "sha256": "53cebde35b3b7f967cd7633a951db57fb85adee050ab86622259d4e7fe898209"
+  },
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/constrained-foundation-source-4.13-contracts.json",
+    "sha256": "2da5a1b352079e6bddc82dd9779d05921b2831777d3febf46c2ff31da245bbe2"
+  },
+  "recovery": {
+    "path": "experiment/optlib-merge/tests/ConstrainedAuxRecovery.lean",
+    "sha256": "2564af858495e1fa012e2593693359b821953ffeff234e3efb1bb2314c7f5b1c"
+  },
+  "smoke": {
+    "path": "experiment/optlib-merge/tests/ConstrainedAuxSmoke.lean",
+    "sha256": "749c0e5a2577d913b182ee15d93736bd659bb34a195c76ac11d44f8d57c91f5b"
+  },
+  "fulltype_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/constrained-aux/compile/experiment_optlib-merge_runtime_constrained-aux_full-audit.lean.log",
+    "sha256": "a215b69ea5f1fe360c9d1a170c16b83e6cb6f06577348e7b9ffcad7a6780287d"
+  },
+  "proof_source_manifest": {
+    "path": "experiment/optlib-merge/runtime/constrained-aux/proof-source-manifest.json",
+    "sha256": "d6663dd117797d80541d6e603765a7ae95abf3161b27242b75f6f05af967d36a"
+  },
+  "reviewed_at_utc": "2026-10-22T16:42:28.231750+00:00",
+  "findings": [],
+  "verified_counts": {
+    "source_contracts": 9,
+    "units": 6,
+    "fresh_full_types_and_axioms": 16,
+    "source_compatibility_data_bodies": 0,
+    "new_public": 0,
+    "usage_examples": 6
+  },
+  "semantic_notes": [
+    "771 originalv/hv/m preserved;776/777legacyCQ/globalDifferentiable unchanged.",
+    "781–784affine b retained; two representationextractions, not new mathematical theorem claims.",
+    "779 composition reuse mixedFarkas via accepted Riesz bridge, support zeroextension, finite sums and gradient rules; original arbitrarydomain/objectiveglobalDifferentiable and all multiplierrequirements preserved.",
+    "770/772 not selected."
+  ],
+  "scope": "Nine source contracts only; final transaction review still required.",
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true
+}

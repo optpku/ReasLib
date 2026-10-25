@@ -1,0 +1,36 @@
+{
+  "revision_id": "architecture-008",
+  "plan_version": 1,
+  "verdict": "blocked",
+  "implementation_commit": "203ce1abe288aa5f6b2c2541758eff919e1be26d",
+  "accepted_base": "0c7e367092e6b3f533f5c5643209fe8c1706a760",
+  "reviewer": "/root/source_contract_audit",
+  "approved_source_ids": [],
+  "blocking_findings": [
+    "Public-core import scan used certificate-only parser and rejected legal public theorem in ReasLib/Topology/Polynomial.lean:10. Prospective resource build failed; no r8 acceptance."
+  ],
+  "preserved_runtime": "experiment/optlib-merge/runtime/constrained-resources",
+  "preserved_files": [
+    {
+      "name": "architecture-008-tools-review.json",
+      "sha256": "c212837f2d62d6a5a683ba7812cb83df0218cf6d0217a1407df6dd735e8a65b8"
+    },
+    {
+      "name": "architecture-008-plan.json",
+      "sha256": "fc3d690027b2d99200a0851d227a54fd0d13be53fcbf50b24ad35a6ebd04fe97"
+    },
+    {
+      "name": "source-contract-review.json",
+      "sha256": "7c9e8991a846328b3f0be9abcfdf104eacbeeb5bfae27b6d720797fd28e288a3"
+    },
+    {
+      "name": "architecture-008-validation.json",
+      "sha256": "f57b0ef384cd1f481edff6123257ae81bd9843ee1e3b1750e96910ec7e421675"
+    },
+    {
+      "name": "architecture-008-candidate.json",
+      "sha256": "40039a7a5ea21c7328f8f94346de6af9c6cbf1b4a9ae39eb0f4d74742bd6121a"
+    }
+  ],
+  "repair": "Independent public-module header adapter, frozen certificate parser unchanged; re-freeze planv2/newruntime/recompile."
+}

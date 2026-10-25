@@ -54,8 +54,7 @@
     {
       "source_name": "valueFunctionFeasibleSetMemDecidable",
       "certificate": "recovered_8",
-      "public_reference": "_root_.valueFunctionFeasibleSetMemDecidable",
-      "method": "original_definition_rfl"
+      "method": "complete_original_removed_local_instance_and_kernel_axiom_audit"
     },
     {
       "source_name": "jointFeasibleObjective",
@@ -111,7 +110,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "79aa8dba6fa09154b3606850b6b0ccf42c5f43d8695e11ea0c3e930008381572",
-  "source_target_sha256": "727e7f8c085dd2e76125c972d223d496d94167011aa6db6c0b70a62ae6808fb6"
+  "certificate_sha256": "4aa48f1fdf47d230805b3411b9843a49dab8f1b82409ea463cc62d672c2f2523",
+  "source_target_sha256": "435f23b9ed4f15150695cf95bf396166bbe2406caed52d50c22f7981d6944bb9"
 }

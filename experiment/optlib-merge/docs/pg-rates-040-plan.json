@@ -1,0 +1,55 @@
+{
+  "revision_id": "pg-rates-040",
+  "plan_version": 3,
+  "base_commit": "196943af03541eba112e3e75614000509ffba42b",
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.Convergence",
+  "path": "ReasLib/Optimization/Algorithms/ProximalGradient/Convergence.lean",
+  "before_sha256": "be3e8d1c24d9308c9a80b4633189dc476de375ed8f6f9377ef854981ccf3ac90",
+  "candidate_sha256": "f7cbc5134c75a197bb66ccd443d35e77352f294bb975efcadfb81dc70477736b",
+  "new_public_theorems": [
+    "is_l_smooth_on.proximal_gradient_geometric_rate_ereal"
+  ],
+  "new_private_mathematical_helpers": [
+    "is_l_smooth_on.proximal_gradient_limiting_slope_bound_ereal"
+  ],
+  "sharing": {
+    "old_block": "  have hslope (n : ℕ) : Metric.infEDist 0\n      (strongLimitingSubdifferential (fun v => g v+(f v:EReal)) (z (n+1))) ≤\n      ENNReal.ofReal (β*dist (z (n+1)) (z n)) := by\n    obtain ⟨hmem,hnorm⟩ := hf.proximal_gradient_frechet_residual_ereal (hpos n) ⟨r (n+1),hr (n+1)⟩ (hp n)\n    have hmem' := frechetSubdifferential_subset_strongLimitingSubdifferential _ _ hmem\n    have h := Metric.infEDist_le_edist_of_mem (x := (0 : StrongDual ℝ E)) hmem'\n    rw [edist_dist,dist_zero_left,(toDualMap ℝ E).norm_map] at h\n    have hi : 1/t n ≤ m⁻¹ := by simpa only [one_div] using one_div_le_one_div_of_le hm (ht n)\n    have hb : (1/t n+(L:ℝ))*‖z (n+1)-z n‖ ≤ β*dist (z (n+1)) (z n) := by\n      dsimp only [β]\n      rw [dist_eq_norm]\n      exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)\n    exact h.trans (ENNReal.ofReal_le_ofReal (hnorm.trans hb))\n",
+    "new_block": "  have hslope := hf.proximal_gradient_limiting_slope_bound_ereal hm ht\n    (fun n => ⟨r (n+1),hr (n+1)⟩) hp\n",
+    "helper": "/-- Shared norm-dual relative slope estimate for finite EReal proximal steps. -/\nprivate theorem is_l_smooth_on.proximal_gradient_limiting_slope_bound_ereal\n    (hf : is_l_smooth_on f univ L) {z : ℕ → E} {t : ℕ → ℝ} {m : ℝ}\n    (hm : 0 < m) (ht : ∀ n, m ≤ t n)\n    (hfinite : ∀ n, ∃ r : ℝ, g (z (n+1)) = (r:EReal))\n    (hp : ∀ n, z (n+1) ∈ prox[fun v => (t n:EReal)*g v]\n      (z n-t n • gradient f (z n))) :\n    ∀ n, Metric.infEDist 0\n      (strongLimitingSubdifferential (fun v => g v+(f v:EReal)) (z (n+1))) ≤\n      ENNReal.ofReal ((m⁻¹+(L:ℝ))*dist (z (n+1)) (z n)) := by\n  intro n\n  obtain ⟨hmem,hnorm⟩ := hf.proximal_gradient_frechet_residual_ereal (lt_of_lt_of_le hm (ht n)) (hfinite n) (hp n)\n  have hmem' := frechetSubdifferential_subset_strongLimitingSubdifferential _ _ hmem\n  have h := Metric.infEDist_le_edist_of_mem (x := (0 : StrongDual ℝ E)) hmem'\n  rw [edist_dist,dist_zero_left,(toDualMap ℝ E).norm_map] at h\n  have hi : 1/t n ≤ m⁻¹ := by simpa only [one_div] using one_div_le_one_div_of_le hm (ht n)\n  have hb : (1/t n+(L:ℝ))*‖z (n+1)-z n‖ ≤ (m⁻¹+(L:ℝ))*dist (z (n+1)) (z n) := by\n    rw [dist_eq_norm]\n    exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)\n  exact h.trans (ENNReal.ofReal_le_ofReal (hnorm.trans hb))\n\n"
+  },
+  "new_definitions": 0,
+  "new_modules": 0,
+  "quota_at_start": {
+    "used_percent": 46,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "planned_consumer": "experiment/optlib-merge/tests/PGSqrtRateSmoke.lean",
+  "invariants": [
+    "Extract old036norm-dual slope proof into one private shared core; old full statements/remaining proofs exact.",
+    "One new public actual ERealPG geometric rate theorem consumes accepted039 scalar/metric chain.",
+    "Explicit finite real orbit energies and uniformsqrtKL atnextindex; no globaltoReal,pointwiseKL shortcut,convexity,compactness,LSC orstepconvergence assumption.",
+    "Providedreal energies lower bounded atell; no claim limit value equals F(p) or critical without separateLSC/value hypotheses.",
+    "Helper uses only positive lower steps and finite nextg; no small uppersteps needed.",
+    "All815/695/120/439/168source rows/gates/graphs/oldguards unchanged;no core reduction."
+  ],
+  "preflight_layout_correction": "Dedent extracted helper body to the same tactic indentation as intro; no mathematical or interface change.",
+  "trusted_exporter": {
+    "path": "experiment/optlib-merge/runtime/kl-rates-039/after-exports.lean",
+    "sha256": "4b051b1b663d6376a1bb4ffae8224237c3f1b8562d5725d2f402bacb59b2db34"
+  },
+  "consumer": {
+    "path": "experiment/optlib-merge/tests/PGSqrtRateSmoke.lean",
+    "sha256": "68352a722aba16b19f329b61f0a83d8edccbe51b786a47ba7ef930aaf5641f2e"
+  },
+  "consumer_cases": [
+    "actual_nonterminating_PG_normdual",
+    "every_step_moves",
+    "all_uniform_sqrt_KL_hypotheses_proved",
+    "no_prior_convergence"
+  ],
+  "frozen_after_preflight": true
+}

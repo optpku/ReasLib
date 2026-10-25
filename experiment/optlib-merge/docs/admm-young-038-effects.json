@@ -1,0 +1,85 @@
+{
+  "revision_id": "admm-young-038",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "no_core_content_reduction": true,
+  "owner_constants_before": 432,
+  "owner_constants_after": 432,
+  "full_types_retained": 432,
+  "non_theorem_bodies_retained": 160,
+  "private_constants_retained": 427,
+  "new_public_theorems": 0,
+  "new_definitions": 0,
+  "new_private_helpers": 0,
+  "new_compiler_helpers": 0,
+  "new_modules": 0,
+  "mathematical_statement_changes": 0,
+  "proof_bodies_refactored": 1,
+  "proof_lines_before": 27,
+  "proof_lines_after": 7,
+  "public_modules_before": 377,
+  "public_modules_after": 377,
+  "unchanged_formal_modules_byte_exact": 376,
+  "core_modules_compiled": 3,
+  "consumers_compiled": 57,
+  "canonical_existing_interface_reuses": 2,
+  "canonical_existing_interface_names": [
+    "real_inner_le_norm",
+    "two_mul_le_add_mul_sq"
+  ],
+  "source_conclusion": "OPTLIB-0090",
+  "actual_downstream_source": "OPTLIB-0091",
+  "shared_proof_resources": {
+    "consumers": [
+      "ADMM.Proof.basic_inequ₂",
+      "ADMM.energy_large_relaxation"
+    ],
+    "resources": [
+      "real_inner_le_norm",
+      "two_mul_le_add_mul_sq"
+    ]
+  },
+  "mathematical_effect": "Eliminate duplicate square-root and inverse-scaling proof through existing Cauchy–Schwarz and weighted Young. Proof reuse, not theorem consolidation or deletion.",
+  "boundaries": [
+    "Original tau>0 from admm.htau.1; no tau>1 strengthening.",
+    "All168 private identities and full owner types retained; non-theorem bodies alpha-exact.",
+    "Current source-map owner SHA advances168 rows; only0090 proof revision advances; all historical source data/gates/maps unchanged.",
+    "No new module/helper/alias or new mathematical theorem."
+  ],
+  "parser_correction": "Failed parser attempt archived; escape named b argument to avoid local notation b. Same mathematics, final full closure passed.",
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/compile-results.json",
+      "sha256": "54b8a2b48fe816b27c9ca6f15adc02e04d1cf8bdb2cce94559c5c4b1992711d7"
+    },
+    "comparison": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/expression-comparison.json",
+      "sha256": "ee009ec87798d63c6dae87a5844ec90176826d55b582e166eb788ba480f81446"
+    },
+    "before_exports": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/before-exports.json",
+      "sha256": "74908fa6bdea4aa9b1c17cb61b2d90347a7fe00eca3ebc07f6080ba238f5cbc3"
+    },
+    "after_exports": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/after-exports.json",
+      "sha256": "74908fa6bdea4aa9b1c17cb61b2d90347a7fe00eca3ebc07f6080ba238f5cbc3"
+    },
+    "private_matches": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/private-source-matches.json",
+      "sha256": "e1bffcdb9c295fe2b35ddac766076dda300873f71b3ecb93e17dcc1620a5b73c"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/baseline-receipt.json",
+      "sha256": "910f64b02188a96e9c3a74f40e87f09a4f33a5594ff570c41509692506802e7a"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/admm-young-038/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    }
+  },
+  "readme_unchanged": true
+}

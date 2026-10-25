@@ -1,0 +1,204 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+  "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+  "units": [
+    {
+      "item_key": "C-2ffa66e6bc0c37ffcbe9b78e",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "mem_realEpigraph_norm_penalty_one_iff",
+      "kind": "theorem",
+      "line": 38,
+      "original_header": "@[simp] theorem mem_realEpigraph_norm_penalty_one_iff (x : E) (t : ℝ) :\n    (x, t) ∈ realEpigraph (norm_penalty 1) ↔ ‖x‖ ≤ t",
+      "natural_language_context": "A pair `(x, t)` belongs to the Lorentz cone exactly when it lies in the real epigraph of the\nnorm, equivalently when `‖x‖ ≤ t`.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-d55fc5820eed14f900aa8926",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_mem",
+      "kind": "theorem",
+      "line": 47,
+      "original_header": "theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_mem\n    (x : E) (s : ℝ) (hxs : ‖x‖ ≤ s) :\n    P[realEpigraph (norm_penalty 1)] (x, s) = {(x, s)}",
+      "natural_language_context": "If `(x, s)` already lies in the Lorentz cone `realEpigraph (norm_penalty 1)`, then its\nprojection onto that cone is the singleton `{(x, s)}`. This is the norm specialization of the\ncanonical feasible-branch epigraph projection theorem.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-044c9fc9ed956e7b1c335d0f",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "convex_realEpigraph_norm_penalty_one",
+      "kind": "lemma",
+      "line": 65,
+      "original_header": "lemma convex_realEpigraph_norm_penalty_one :\n    Convex ℝ (realEpigraph (norm_penalty 1 : E → EReal))",
+      "natural_language_context": "Helper for Example 6.37: the Lorentz cone `realEpigraph (norm_penalty 1)` is convex because it\nis the epigraph of the convex norm function.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-c00cca288cf3b0020beb38b9",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_branch",
+      "kind": "theorem",
+      "line": 76,
+      "original_header": "theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_neg_branch\n    (x : E) (s : ℝ) (hzero : s < -‖x‖) :\n    P[realEpigraph (norm_penalty 1)] (x, s) = {((0 : E), (0 : ℝ))}",
+      "natural_language_context": "Helper for Example 6.37: in the branch `s < -‖x‖`, the origin is the unique projection of\n`(x, s)` onto the Lorentz cone.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-43272892db7581dd8aa45543",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "active_branch_candidate_mem_realEpigraph_norm_penalty_one",
+      "kind": "theorem",
+      "line": 164,
+      "original_header": "theorem active_branch_candidate_mem_realEpigraph_norm_penalty_one\n    (x : E) (s : ℝ) (hfeas : ¬ ‖x‖ ≤ s) (hzero : ¬ s < -‖x‖) :\n    ((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2) ∈ realEpigraph (norm_penalty 1)",
+      "natural_language_context": "Helper for Example 6.37: the balanced active-branch point lies in the Lorentz cone whenever\n`(x, s)` is infeasible but not in the negative branch.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-49a9b215c9bb5603604a6ad4",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "lorentz_cone_distance_lower_bound",
+      "kind": "theorem",
+      "line": 193,
+      "original_header": "theorem lorentz_cone_distance_lower_bound\n    (x y : E) (s t : ℝ)\n    (hy : (y, t) ∈ realEpigraph (norm_penalty 1)) :\n    (‖x‖ - s) / 2 ≤ ‖(y, t) - (x, s)‖",
+      "natural_language_context": "Helper for Example 6.37: every point of the Lorentz cone is at distance at least\n`(‖x‖ - s) / 2` from `(x, s)` in the ambient max norm.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-a610591110a0835b62dd8c2a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "active_branch_candidate_distance_eq_half_gap",
+      "kind": "theorem",
+      "line": 220,
+      "original_header": "theorem active_branch_candidate_distance_eq_half_gap\n    (x : E) (s : ℝ) (hfeas : ¬ ‖x‖ ≤ s) (hzero : ¬ s < -‖x‖) :\n    ‖(x, s) - ((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2)‖ = (‖x‖ - s) / 2",
+      "natural_language_context": "Helper for Example 6.37: on the active branch, the balanced boundary point is exactly\n`(‖x‖ - s) / 2` away from `(x, s)` in the ambient max norm.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-41422438c35a9360db8b9b45",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_branch",
+      "kind": "theorem",
+      "line": 262,
+      "original_header": "theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_of_active_branch\n    (x : E) (s : ℝ) (hfeas : ¬ ‖x‖ ≤ s) (hzero : ¬ s < -‖x‖) :\n    P[realEpigraph (norm_penalty 1)] (x, s) =\n      {((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2)}",
+      "natural_language_context": "Helper for Example 6.37: on the active branch `-‖x‖ ≤ s < ‖x‖`, the balanced boundary point\nis the unique projection of `(x, s)` onto the Lorentz cone.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-15c5261f76cafa4ce37ced7a",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Example_6_37.lean",
+      "chapter": "Chap06",
+      "source_name": "projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_piecewise",
+      "kind": "theorem",
+      "line": 413,
+      "original_header": "theorem projection_mapping_realEpigraph_norm_penalty_one_eq_singleton_piecewise\n    (x : E) (s : ℝ) :\n    P[realEpigraph (norm_penalty 1)] (x, s) =\n      {if hfeas : ‖x‖ ≤ s then\n        (x, s)\n      else if hzero : s < -‖x‖ then\n        (0, 0)\n      else\n        ((((‖x‖ + s) / (2 * ‖x‖)) • x), (‖x‖ + s) / 2)}",
+      "natural_language_context": "Example 6.37: for the Lorentz cone\n`{(x, t) ∈ E × ℝ | ‖x‖ ≤ t} = realEpigraph (norm_penalty 1)`, the orthogonal projection of\n`(x, s)` onto that cone is the singleton given by the textbook piecewise formula: it is\n`(((‖x‖ + s) / (2 ‖x‖)) • x, (‖x‖ + s) / 2)` when `|s| ≤ ‖x‖`, `(0, 0)` when\n`s < -‖x‖`, and `(x, s)` when `‖x‖ ≤ s`. This explicit formula is stated at the real\ninner-product-space level, with no finite-dimensional hypothesis in the public API.",
+      "source_sha256": "3d85ff0c557870d22139bc7f33a7cd91697c56dcc2a809a921c2fd8ddcad8ff9",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_26",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_36",
+        "Mathlib"
+      ]
+    }
+  ]
+}

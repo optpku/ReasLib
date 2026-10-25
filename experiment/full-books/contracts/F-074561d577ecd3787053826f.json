@@ -1,0 +1,123 @@
+{
+  "file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+  "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+  "units": [
+    {
+      "item_key": "C-ac8cd975c9633239435afa64",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+      "chapter": "Chap06",
+      "source_name": "scaled_scaled_function_eq_sum_scale",
+      "kind": "lemma",
+      "line": 29,
+      "original_header": "lemma scaled_scaled_function_eq_sum_scale (f : E \u2192 EReal) (\u03bc lam : PosReal) :\n    (((((\u03bc : \u211d) / (lam : \u211d) + 1 : \u211d) : EReal) \u2022 ((lam : EReal) \u2022 f)) : E \u2192 EReal) =\n      ((((\u03bc + lam : \u211d) : EReal) \u2022 f) : E \u2192 EReal)",
+      "natural_language_context": "Helper for Corollary 6.64: after scaling `f` by `\u03bb`, the `(\u03bc / \u03bb + 1)`-scaled function is\nexactly the original function scaled by `\u03bc + \u03bb`.",
+      "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+      "proof_debt_tokens": {},
+      "integration_status": "previously_accepted",
+      "recovery_status": "pending",
+      "previous_decisions": [
+        {
+          "action": "keep_item_local",
+          "final_name": null,
+          "owner_file": null,
+          "source_name": "scaled_scaled_function_eq_sum_scale"
+        }
+      ],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67602db5561f6729b9c53ef2",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+      "chapter": "Chap06",
+      "source_name": "moreau_weight_div_eq",
+      "kind": "lemma",
+      "line": 40,
+      "original_header": "lemma moreau_weight_div_eq (\u03bc lam : PosReal) :\n    (((\u03bc : \u211d) / (lam : \u211d) + 1 : \u211d))\u207b\u00b9 = (lam : \u211d) / (\u03bc + lam : \u211d)",
+      "natural_language_context": "Helper for Corollary 6.64: the affine weight from Theorem 6.63 simplifies to the textbook\ncoefficient `\u03bb / (\u03bc + \u03bb)`.",
+      "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-755db8600dd7c5b4298fa5d8",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+      "chapter": "Chap06",
+      "source_name": "scaled_moreau_prox_owner_rewrite",
+      "kind": "lemma",
+      "line": 48,
+      "original_header": "lemma scaled_moreau_prox_owner_rewrite (f : E \u2192 EReal) (\u03bc lam : PosReal) (x : E) :\n    prox[(lam : EReal) \u2022 M[\u03bc, f]] x = prox[M[\u03bc / lam, (lam : EReal) \u2022 f]] x",
+      "natural_language_context": "Helper for Corollary 6.64: scaling the Moreau envelope owner by `\u03bb` rewrites the proximal set\nto the proximal set of the correspondingly rescaled Moreau envelope.",
+      "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-67416f0c7b34921bd4ff3f07",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_scaled_moreau_envelope_eq_singleton_of_proper_closed_convex",
+      "kind": "theorem",
+      "line": 65,
+      "original_header": "theorem prox_scaled_moreau_envelope_eq_singleton_of_proper_closed_convex\n    (f : E \u2192 EReal) (\u03bc lam : PosReal) (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) (x : E) :\n    \u2203 u : E,\n      prox[(((\u03bc + lam : \u211d) : EReal) \u2022 f)] x = {u} \u2227\n      prox[(lam : EReal) \u2022 M[\u03bc, f]] x =\n        {lineMap x u ((lam : \u211d) / (\u03bc + lam : \u211d))}",
+      "natural_language_context": "Corollary 6.64: if `f` is a proper closed convex extended-real-valued function and `\u03bc, \u03bb > 0`,\nthen at every point `x` there is a unique proximal point `u` of the scaled function `(\u03bc + \u03bb) f`,\nand the proximal set of the scaled Moreau envelope `\u03bb M[\u03bc, f]` at `x` is the singleton containing\n`lineMap x u (\u03bb / (\u03bc + \u03bb))`. This is the chapter's set-valued rendering of the textbook formula\n`prox_{\u03bb M_f^\u03bc}(x) = x + (\u03bb / (\u03bc + \u03bb)) (prox_{(\u03bc + \u03bb) f}(x) - x)`.",
+      "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "Mathlib"
+      ]
+    },
+    {
+      "item_key": "C-b9eaeb7934f885d720714432",
+      "book": "FirstOrderMethodsOptimization_Beck_2017",
+      "target_file": "Books/FirstOrderMethodsOptimization_Beck_2017/Chap06/Corollary_6_64.lean",
+      "chapter": "Chap06",
+      "source_name": "prox_scaled_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton",
+      "kind": "theorem",
+      "line": 115,
+      "original_header": "theorem prox_scaled_moreau_envelope_eq_singleton_of_scaled_prox_eq_singleton\n    {f : E \u2192 EReal} {\u03bc lam : PosReal} (hf_proper : IsProperExtendedRealFunction f)\n    (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) {x u : E}\n    (hprox : prox[(((\u03bc + lam : \u211d) : EReal) \u2022 f)] x = {u}) :\n    prox[(lam : EReal) \u2022 M[\u03bc, f]] x =\n      {lineMap x u ((lam : \u211d) / (\u03bc + lam : \u211d))}",
+      "natural_language_context": "If the proximal set of the scaled function `(\u03bc + \u03bb) f` at `x` is the singleton `{u}`, then\nthe proximal set of the scaled Moreau envelope `\u03bb M[\u03bc, f]` at `x` is the singleton containing\n`lineMap x u (\u03bb / (\u03bc + \u03bb))`, equivalently `x + (\u03bb / (\u03bc + \u03bb)) \u2022 (u - x)`. This is the chapter's\nsingleton-valued rendering of the textbook formula from Corollary 6.64.",
+      "source_sha256": "7b2e8b27fa750a048c3d1fb1b5a7274359137388f181e8eda11126fb3d9f0513",
+      "proof_debt_tokens": {},
+      "integration_status": "pending",
+      "recovery_status": "pending",
+      "previous_decisions": [],
+      "dependency_modules": [
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Lemma_6_57",
+        "FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_63",
+        "Mathlib"
+      ]
+    }
+  ]
+}

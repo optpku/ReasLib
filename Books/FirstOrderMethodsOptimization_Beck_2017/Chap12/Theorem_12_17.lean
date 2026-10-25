@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_16
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
@@ -2068,7 +2068,7 @@ lemma dualBlockMinimizationViewFinalResidualCoordinate_mem_euclideanSubdifferent
                 hblock
                 (hblock.interior_effective_domain_point y0Eff)
                 (n + 1) i) ∈
-      euclideanSubdifferential (fun z : E ↦ ((g j)∗) (-z))
+      innerProductSubdifferential (fun z : E ↦ ((g j)∗) (-z))
         ((cyclic_block_proximal_gradient_method
             hblock
             (hblock.interior_effective_domain_point y0Eff)
@@ -2223,9 +2223,9 @@ lemma dualBlockMinimizationViewFinalResidualCoordinate_mem_euclideanSubdifferent
   have hstage_mem :
       hblock.toIsBlockProximalGradientProblem.gradient_mapping (σ⁻¹) j xStage -
           gradient (fun z : E ↦ (((f∗) z).toReal)) (∑ i : Fin p, xStage i) ∈
-        euclideanSubdifferential (fun z : E ↦ ((g j)∗) (-z)) xNext := by
+        innerProductSubdifferential (fun z : E ↦ ((g j)∗) (-z)) xNext := by
     -- Pass from the owner dual subgradient to the Euclidean/vector-side subgradient.
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
     simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hscaled_sub
   have hafter_eq :
       xNext = xCbpg (n + 1) j := by
@@ -2252,7 +2252,7 @@ lemma dualBlockMinimizationViewFinalResidualCoordinate_mem_euclideanSubdifferent
   have hstage_mem' :
       hblock.toIsBlockProximalGradientProblem.gradient_mapping (σ⁻¹) j xStage -
           gradient (fun z : E ↦ (((f∗) z).toReal)) (∑ i : Fin p, xStage i) ∈
-        euclideanSubdifferential (fun z : E ↦ ((g j)∗) (-z)) (xCbpg (n + 1) j) := by
+        innerProductSubdifferential (fun z : E ↦ ((g j)∗) (-z)) (xCbpg (n + 1) j) := by
     simpa [hafter_eq] using hstage_mem
   rw [hresidual_eq]
   exact hstage_mem'
@@ -2521,7 +2521,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
     have hmem :
         r j -
             gradient (fun z : E ↦ (((f∗) z).toReal)) (∑ i : Fin p, xCbpg (n + 1) i) ∈
-          euclideanSubdifferential (fun z : E ↦ ((g j)∗) (-z)) (xCbpg (n + 1) j) := by
+          innerProductSubdifferential (fun z : E ↦ ((g j)∗) (-z)) (xCbpg (n + 1) j) := by
       simpa [r, xCbpg] using
         dualBlockMinimizationViewFinalResidualCoordinate_mem_euclideanSubdifferential
           (σ := σ)
@@ -2546,7 +2546,7 @@ lemma dualBlockMinimizationViewObjectiveGapLeResidualMulDist
               gradient (fun z : E ↦ (((f∗) z).toReal)) (∑ i : Fin p, xCbpg (n + 1) i)))
             (wStar j - xCbpg (n + 1) j) ≤
           (((g j)∗) (-wStar j)).toReal - (((g j)∗) (-(xCbpg (n + 1) j))).toReal := by
-      rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hmem
+      rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hmem
       exact
         subgradient_eval_le_toReal_sub
           (fun z : E ↦ ((g j)∗) (-z))

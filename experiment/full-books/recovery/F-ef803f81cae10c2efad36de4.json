@@ -6,37 +6,37 @@
     {
       "source_name": "negativeSqrtOneSubNormSqExtension_neBot",
       "certificate": "recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.negativeSqrtOneSubNormSqExtension_neBot\")",
+      "public_reference": "_root_.negative_sqrt_one_sub_norm_sq_extension_ne_bot",
       "method": "original_type_proof"
     },
     {
       "source_name": "memEffectiveDomain_negativeSqrtOneSubNormSqExtension_iff",
       "certificate": "recovered_1",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.memEffectiveDomain_negativeSqrtOneSubNormSqExtension_iff\")",
+      "public_reference": "_root_.memEffectiveDomain_negativeSqrtOneSubNormSqExtension_iff",
       "method": "original_type_proof"
     },
     {
       "source_name": "effectiveDomain_negativeSqrtOneSubNormSqExtension",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.effectiveDomain_negativeSqrtOneSubNormSqExtension\")",
+      "public_reference": "_root_.effectiveDomain_negativeSqrtOneSubNormSqExtension",
       "method": "original_type_proof"
     },
     {
       "source_name": "ballPenShiftedProfile_convexOn",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.ballPenShiftedProfile_convexOn\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.UnitBallBarrier.0.ballPenShiftedProfile_convexOn\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ballPenShiftedProfile_monotoneOn",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.ballPenShiftedProfile_monotoneOn\")",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.UnitBallBarrier.0.ballPenShiftedProfile_monotoneOn\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ballPenStrongConvexOnClosedBall",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap05.Proposition_5_16.0.ballPenStrongConvexOnClosedBall\")",
+      "public_reference": "_root_.ballPenStrongConvexOnClosedBall",
       "method": "original_type_proof"
     },
     {
@@ -75,7 +75,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "10cad8c5f674ee8fea23fb8575264bfc6e16fd7d01905c86fee835237109ae5f",
-  "source_target_sha256": "133e8f4293462e022029dfa78c4984604d2401438d2051d9a7112b662a4663e2"
+  "certificate_sha256": "70364af633de6db887a46ba6fc0e8ac8b1000f6a4e0857cd913da59411a2fd36",
+  "source_target_sha256": "ee92be5d2b62477889d849571d4ec8eedb9ffb7ce8c6d945bfb119cd62592e15"
 }

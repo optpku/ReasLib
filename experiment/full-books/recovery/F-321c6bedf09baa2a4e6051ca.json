@@ -12,13 +12,13 @@
     {
       "source_name": "ordered_hermitian_eigenvalues",
       "certificate": "recovered_1",
-      "public_reference": "_root_.ordered_hermitian_eigenvalues",
+      "public_reference": "_root_.symmetric_eigenvalue_function",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "ordered_hermitian_eigenvalues_antitone",
       "certificate": "recovered_2",
-      "public_reference": "_root_.ordered_hermitian_eigenvalues_antitone",
+      "public_reference": "_root_.symmetric_eigenvalue_function_antitone",
       "method": "original_type_proof"
     },
     {
@@ -84,13 +84,13 @@
     {
       "source_name": "fan_equality_implies_positive_weight_perm_monovary_ordered",
       "certificate": "recovered_13",
-      "public_reference": "_root_.fan_equality_implies_positive_weight_perm_monovary_ordered",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.fan_equality_implies_positive_weight_perm_monovary_ordered\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "fin_prefix_card",
       "certificate": "recovered_14",
-      "public_reference": "_root_.fin_prefix_card",
+      "public_reference": "_root_.Fin.card_Iic",
       "method": "original_type_proof"
     },
     {
@@ -138,7 +138,7 @@
     {
       "source_name": "ordered_orthostochastic_entry_eq_zero_of_zero_pattern",
       "certificate": "recovered_22",
-      "public_reference": "_root_.ordered_orthostochastic_entry_eq_zero_of_zero_pattern",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_orthostochastic_entry_eq_zero_of_zero_pattern\")",
       "method": "original_type_proof"
     },
     {
@@ -174,31 +174,31 @@
     {
       "source_name": "ordered_zero_pattern_to_prefix_projector_off_block_zero_of_strict_cut",
       "certificate": "recovered_28",
-      "public_reference": "_root_.ordered_zero_pattern_to_prefix_projector_off_block_zero_of_strict_cut",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_zero_pattern_to_prefix_projector_off_block_zero_of_strict_cut\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_zero_pattern_to_prefix_projector_off_block_zero",
       "certificate": "recovered_29",
-      "public_reference": "_root_.ordered_zero_pattern_to_prefix_projector_off_block_zero",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_zero_pattern_to_prefix_projector_off_block_zero\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_prefix_projector_commutes_with_diagonal",
       "certificate": "recovered_30",
-      "public_reference": "_root_.ordered_prefix_projector_commutes_with_diagonal",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_prefix_projector_commutes_with_diagonal\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_prefix_projector_trace_eq_prefix_sum",
       "certificate": "recovered_31",
-      "public_reference": "_root_.ordered_prefix_projector_trace_eq_prefix_sum",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_prefix_projector_trace_eq_prefix_sum\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_conjugate_commutes_with_ordered_y_diagonal",
       "certificate": "recovered_32",
-      "public_reference": "_root_.ordered_conjugate_commutes_with_ordered_y_diagonal",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_conjugate_commutes_with_ordered_y_diagonal\")",
       "method": "original_type_proof"
     },
     {
@@ -228,19 +228,19 @@
     {
       "source_name": "ordered_y_block_restriction_symmetric",
       "certificate": "recovered_37",
-      "public_reference": "_root_.ordered_y_block_restriction_symmetric",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Spectrum.0.ordered_y_block_restriction_symmetric\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_y_block_collected_simultaneous_basis",
       "certificate": "recovered_38",
-      "public_reference": "_root_.ordered_y_block_collected_simultaneous_basis",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Spectrum.0.ordered_y_block_collected_simultaneous_basis\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_conjugate_off_block_zero_of_y_distinct",
       "certificate": "recovered_39",
-      "public_reference": "_root_.ordered_conjugate_off_block_zero_of_y_distinct",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_conjugate_off_block_zero_of_y_distinct\")",
       "method": "original_type_proof"
     },
     {
@@ -354,25 +354,25 @@
     {
       "source_name": "permMatrix_mem_orthogonalGroup",
       "certificate": "recovered_58",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_1.0.permMatrix_mem_orthogonalGroup\")",
+      "public_reference": "_root_.permMatrix_mem_orthogonalGroup",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_transport_common_diagonalization_to_theorem_coordinates",
       "certificate": "recovered_59",
-      "public_reference": "_root_.ordered_transport_common_diagonalization_to_theorem_coordinates",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_transport_common_diagonalization_to_theorem_coordinates\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "ordered_fan_equality_common_diagonalization",
       "certificate": "recovered_60",
-      "public_reference": "_root_.ordered_fan_equality_common_diagonalization",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.ordered_fan_equality_common_diagonalization\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "common_orthogonal_diagonalization_implies_fan_equality",
       "certificate": "recovered_61",
-      "public_reference": "_root_.common_orthogonal_diagonalization_implies_fan_equality",
+      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Fan.0.common_orthogonal_diagonalization_implies_fan_equality\")",
       "method": "original_type_proof"
     },
     {
@@ -393,7 +393,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "5c0788999acb5c1fdddfa9f402310989bd5cf4b43fe948195e7bec1ae1900bdb",
-  "source_target_sha256": "ab762b210269fb8d292112109635eb2b1ae196f0c945050225ac793af82c15d5"
+  "certificate_sha256": "d2c98247a89e41f652a1ff895e000b6934537d4ec71fc25eea1237080bd3ff9d",
+  "source_target_sha256": "64d825e151a1516ee9df4b75c58e2551e76bb1f55dd7922591bc264d46af6bde"
 }

@@ -6,7 +6,7 @@
     {
       "source_name": "Matrix.frobeniusToLp",
       "certificate": "Matrix.recovered_0",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Matrix.Frobenius.0.Matrix.frobeniusToLp\")",
+      "public_reference": "_root_.Matrix.frobeniusToLp",
       "method": "original_definition_rfl"
     },
     {
@@ -28,12 +28,19 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "d14746ee7cf2e5d12d5ab008dd5ffc4da6cff8c8fc6f83ba3577c888e4a445e5",
-  "source_target_sha256": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
+  "status": "source_recovery_passed",
+  "certificate_sha256": "42b072fb7ac7e70d42c402607a285877dca914551907615ee33b5024d838f2d7",
+  "source_target_sha256": "bb73de8617f317f35a7961362246cd15d08bf4d852df2c149171def94982a518"
 }

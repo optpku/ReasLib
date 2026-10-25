@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Differential/Subdifferential.lean",
+  "source_sha256": "8b66d87c5d0b442e57d7eff969d620d7e7f2a5ec54c9b3c666f9483f898e4bfd",
+  "target_baseline": "ce13db970d2e6fc2409080f90061095dd3269d96",
+  "selected_source_ids": [
+    "OPTLIB-0643",
+    "OPTLIB-0644",
+    "OPTLIB-0645",
+    "OPTLIB-0647",
+    "OPTLIB-0650",
+    "OPTLIB-0651",
+    "OPTLIB-0652",
+    "OPTLIB-0653"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0643",
+      "source_name": "subdifferential",
+      "source_kind": "def",
+      "target_name": "euclideanLimitingSubdifferentialAt",
+      "target_file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0644",
+      "source_name": "active_domain",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.Frechet.active_domain",
+      "target_file": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0645",
+      "source_name": "critial_point",
+      "source_kind": "def",
+      "target_name": "OptlibRecovery.Frechet.critial_point",
+      "target_file": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+      "decision": "keep_source"
+    },
+    {
+      "source_id": "OPTLIB-0647",
+      "source_name": "subdifferential_subset",
+      "source_kind": "theorem",
+      "target_name": "euclideanFrechetSubdifferentialAt_subset_limiting",
+      "target_file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0650",
+      "source_name": "f_subdiff_add",
+      "source_kind": "theorem",
+      "target_name": "add_mem_frechetSubdifferentialAt",
+      "target_file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0651",
+      "source_name": "f_subdiff_smul",
+      "source_kind": "theorem",
+      "target_name": "smul_mem_frechetSubdifferentialAt",
+      "target_file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0652",
+      "source_name": "first_order_optimality_condition",
+      "source_kind": "theorem",
+      "target_name": "IsLocalMin.zero_mem_frechetSubdifferentialAt",
+      "target_file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+      "decision": "promote_or_abstract"
+    },
+    {
+      "source_id": "OPTLIB-0653",
+      "source_name": "first_order_optimality_condition'",
+      "source_kind": "theorem",
+      "target_name": "euclideanFrechetSubdifferentialAt_subset_limiting",
+      "target_file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+      "decision": "promote_or_abstract"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean": [
+      "add_mem_frechetSubdifferentialAt",
+      "smul_mem_frechetSubdifferentialAt",
+      "IsLocalMin.zero_mem_frechetSubdifferentialAt"
+    ],
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean": [
+      "euclideanFrechetSubdifferentialAt_subset_limiting"
+    ]
+  },
+  "public_new_definitions": {
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean": [
+      "euclideanLimitingSubdifferentialAt"
+    ]
+  },
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "Nonconvex support rules generalized to arbitrary real normed continuous dual;nonnegative scaling includeszero. Sequential limiting is a vector construction retaining both basepoint andfunction-value convergence,not a dual limiting preimage. Original source643/644/645 bodies retained;forall-indexed convergence normalization has explicit two-way certificate.647/653 share constant-witness inclusion,653 additionallyneeds localminZero652. NoComplete/convexity added,no redundantpublic domain/critical aliases."
+  ],
+  "write_set": [
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean": "6a928c7c99a3b3be62451017d0673f04825d768568c9508aa4ac381bc2e21ccf",
+    "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean": "c5bdc44fcc6883a5409499a7c9d0e651c944c87138a4b287a77977409223593b"
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "FRECHET-ADDITION",
+      "source_ids": [
+        "OPTLIB-0650"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "Nonconvex support rules generalized to arbitrary real normed continuous dual;nonnegative scaling includeszero. Sequential limiting is a vector construction retaining both basepoint andfunction-value convergence,not a dual limiting preimage. Original source643/644/645 bodies retained;forall-indexed convergence normalization has explicit two-way certificate.647/653 share constant-witness inclusion,653 additionallyneeds localminZero652. NoComplete/convexity added,no redundantpublic domain/critical aliases.",
+      "preservation": "Dual generalization or sourcevectorconstantsequence composition;all exactoriginaltypes recovered.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "add_mem_frechetSubdifferentialAt",
+          "file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "FRECHET-NONNEGATIVE-SCALING",
+      "source_ids": [
+        "OPTLIB-0651"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "Nonconvex support rules generalized to arbitrary real normed continuous dual;nonnegative scaling includeszero. Sequential limiting is a vector construction retaining both basepoint andfunction-value convergence,not a dual limiting preimage. Original source643/644/645 bodies retained;forall-indexed convergence normalization has explicit two-way certificate.647/653 share constant-witness inclusion,653 additionallyneeds localminZero652. NoComplete/convexity added,no redundantpublic domain/critical aliases.",
+      "preservation": "Dual generalization or sourcevectorconstantsequence composition;all exactoriginaltypes recovered.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "smul_mem_frechetSubdifferentialAt",
+          "file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "FRECHET-LOCAL-MINIMUM",
+      "source_ids": [
+        "OPTLIB-0652"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "Nonconvex support rules generalized to arbitrary real normed continuous dual;nonnegative scaling includeszero. Sequential limiting is a vector construction retaining both basepoint andfunction-value convergence,not a dual limiting preimage. Original source643/644/645 bodies retained;forall-indexed convergence normalization has explicit two-way certificate.647/653 share constant-witness inclusion,653 additionallyneeds localminZero652. NoComplete/convexity added,no redundantpublic domain/critical aliases.",
+      "preservation": "Dual generalization or sourcevectorconstantsequence composition;all exactoriginaltypes recovered.",
+      "group_notes": {},
+      "targets": [
+        {
+          "declaration": "IsLocalMin.zero_mem_frechetSubdifferentialAt",
+          "file": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Basic.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    },
+    {
+      "unit_id": "VECTOR-LIMITING-CONSTANT-WITNESSES",
+      "source_ids": [
+        "OPTLIB-0647",
+        "OPTLIB-0653"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "Nonconvex support rules generalized to arbitrary real normed continuous dual;nonnegative scaling includeszero. Sequential limiting is a vector construction retaining both basepoint andfunction-value convergence,not a dual limiting preimage. Original source643/644/645 bodies retained;forall-indexed convergence normalization has explicit two-way certificate.647/653 share constant-witness inclusion,653 additionallyneeds localminZero652. NoComplete/convexity added,no redundantpublic domain/critical aliases.",
+      "preservation": "Dual generalization or sourcevectorconstantsequence composition;all exactoriginaltypes recovered.",
+      "group_notes": {
+        "OPTLIB-0647+OPTLIB-0653": "647 is direct Frechet-to-limiting inclusion;653 first applies local-minimum zero rule652 and then the same inclusion. This sharedprimary requires both separately listed supporting dependencies."
+      },
+      "targets": [
+        {
+          "declaration": "euclideanFrechetSubdifferentialAt_subset_limiting",
+          "file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ],
+  "definition_annotations": [
+    {
+      "unit_id": "VECTOR-LIMITING-DATA",
+      "source_ids": [
+        "OPTLIB-0643"
+      ],
+      "meaning": "Original vector limiting becomes explicit public vector construction,with value convergence;old forall/Tendsto placement preserved in adapter andproved equivalent.",
+      "targets": [
+        {
+          "declaration": "euclideanLimitingSubdifferentialAt",
+          "file": "ReasLib/Analysis/Calculus/EuclideanLimitingSubdifferential.lean",
+          "role": "public_definition"
+        }
+      ]
+    },
+    {
+      "unit_id": "VECTOR-DOMAIN-CRITICAL-DATA",
+      "source_ids": [
+        "OPTLIB-0644",
+        "OPTLIB-0645"
+      ],
+      "meaning": "Source domain/critical set builders retained,including original spelling;no public aliases introduced.",
+      "targets": [
+        {
+          "declaration": "OptlibRecovery.Frechet.active_domain",
+          "file": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+          "role": "source_adapter_definition"
+        },
+        {
+          "declaration": "OptlibRecovery.Frechet.critial_point",
+          "file": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+          "role": "source_adapter_definition"
+        }
+      ]
+    }
+  ],
+  "cross_batch_group_notes": {},
+  "declaration_dependencies_by_unit": {
+    "VECTOR-LIMITING-DATA": {
+      "statement": [],
+      "proof": [
+        "FRECHET-LOCAL-SUPPORT-DATA"
+      ]
+    },
+    "VECTOR-DOMAIN-CRITICAL-DATA": {
+      "statement": [],
+      "proof": [
+        "VECTOR-LIMITING-DATA"
+      ]
+    },
+    "VECTOR-LIMITING-SOURCE-BRIDGE": {
+      "statement": [
+        "VECTOR-LIMITING-DATA"
+      ],
+      "proof": [
+        "VECTOR-LIMITING-DATA",
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    },
+    "FRECHET-ADDITION": {
+      "statement": [
+        "FRECHET-LOCAL-SUPPORT-DATA"
+      ],
+      "proof": [
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    },
+    "FRECHET-NONNEGATIVE-SCALING": {
+      "statement": [
+        "FRECHET-LOCAL-SUPPORT-DATA"
+      ],
+      "proof": [
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    },
+    "FRECHET-LOCAL-MINIMUM": {
+      "statement": [
+        "FRECHET-LOCAL-SUPPORT-DATA"
+      ],
+      "proof": [
+        "FRECHET-LIMINF-EPSILON-BRIDGE"
+      ]
+    },
+    "VECTOR-LIMITING-CONSTANT-WITNESSES": {
+      "statement": [
+        "FRECHET-LOCAL-SUPPORT-DATA",
+        "VECTOR-LIMITING-DATA"
+      ],
+      "proof": [
+        "VECTOR-LIMITING-SOURCE-BRIDGE",
+        "FRECHET-LIMINF-EPSILON-BRIDGE",
+        "FRECHET-LOCAL-MINIMUM"
+      ]
+    }
+  },
+  "representation_guard": "experiment/optlib-merge/docs/FRECHET_REPRESENTATION_GUARD.md",
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/frechet-foundation-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/Subdifferential.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/FrechetBasicRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/FrechetBasicSmoke.lean",
+    "namespace": "OptlibRecovery.Frechet",
+    "new_smoke_examples": 4,
+    "data_names": [
+      "euclideanLimitingSubdifferentialAt",
+      "OptlibRecovery.Frechet.subdifferential",
+      "OptlibRecovery.Frechet.active_domain",
+      "OptlibRecovery.Frechet.critial_point"
+    ],
+    "extra_audit_names": [
+      "OptlibRecovery.Frechet.subdifferential_eq"
+    ],
+    "expected": {
+      "recovered_source_candidates": 404,
+      "recovered_theorem_lemma_candidates": 345,
+      "recovered_definition_candidates": 39,
+      "axiom_audits": 931,
+      "smoke_examples": 311,
+      "new_public_theorems_cumulative": 125
+    },
+    "regression_scope": "Two new public owners+umbrella serialcompiled;alloldumbrella consumers freshlyrecompiled;unchangedothercore/certificates exacthashretained.8originalsourcecontracts,4newconsumers,complete type/axiom/dataaudit;5Bookslegacy freshlychecked.3source data bodies and1newvectorlimiting definition printed.4newpublictheorems,0helpers;647653oneprimarywith653explicitFermatdependency;sourceforallTendsto normalization actualbidirectionalcertificate;noComplete/duallimiting substitution."
+  }
+}

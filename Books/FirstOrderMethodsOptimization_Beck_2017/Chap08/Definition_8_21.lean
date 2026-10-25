@@ -14,12 +14,10 @@ universe u v
 open scoped BigOperators
 
 /- Definition 8.21: full_averaging_weight -/
-#check (full_averaging_weight : ∀ {E : Type u} {G : Type v} [AddCommMonoid E] [Module ℝ E]
-  [Norm G], (ℕ → ℝ) → (ℕ → G) → (k : ℕ) → (n : Fin (k + 1)) → ℝ)
+#check (full_averaging_weight : ∀ {G : Type v} [Norm G], (ℕ → ℝ) → (ℕ → G) → (k : ℕ) → (n : Fin (k + 1)) → ℝ)
 
 /- Definition 8.21: full_averaging_weight_eq -/
-#check (full_averaging_weight_eq : ∀ {E : Type u} {G : Type v} [AddCommMonoid E] [Module ℝ E]
-  [Norm G] (γ : ℕ → ℝ) (g : ℕ → G) (k : ℕ) (n : Fin (k + 1)),
+#check (full_averaging_weight_eq : ∀ {G : Type v} [Norm G] (γ : ℕ → ℝ) (g : ℕ → G) (k : ℕ) (n : Fin (k + 1)),
     full_averaging_weight γ g k n =
       (γ n / ‖g n‖) / ∑ j : Fin (k + 1), γ j / ‖g j‖)
 

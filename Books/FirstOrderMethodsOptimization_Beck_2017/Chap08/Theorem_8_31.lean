@@ -205,8 +205,8 @@ private lemma stronglyConvexGapAddQuadratic_le_inner_at_iterate
   have hxStar_bot : f xStar ≠ ⊥ := h_problem.ne_bot xStar
   have hxn_top : f x̄[n] ≠ ⊤ := ne_of_lt hxn_dom
   have hxn_bot : f x̄[n] ≠ ⊥ := h_problem.ne_bot (x̄[n])
-  have hsub_euclidean : g n (x[n]) ∈ euclideanSubdifferential f x̄[n] := by
-    rw [mem_euclideanSubdifferential_iff]
+  have hsub_euclidean : g n (x[n]) ∈ innerProductSubdifferential f x̄[n] := by
+    rw [mem_innerProductSubdifferential_iff]
     simpa using h_subgrad n
   have hquadratic :=
     euclideanSubgradientQuadraticLowerBound_of_strongConvexOn

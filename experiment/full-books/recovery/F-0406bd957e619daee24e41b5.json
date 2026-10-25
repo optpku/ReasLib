@@ -6,7 +6,7 @@
     {
       "source_name": "convexFunctionNeBotOfMemInteriorFiniteDomain",
       "certificate": "recovered_0",
-      "public_reference": "_root_.convexFunctionNeBotOfMemInteriorFiniteDomain",
+      "public_reference": "_root_.valueNeBotOfMemInteriorFiniteDomain",
       "method": "original_type_proof"
     },
     {
@@ -69,7 +69,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "eef3ebcf1788961afda32ae4e119e65039686065786961c104b894e69d06c31a",
-  "source_target_sha256": "2e8bc62a818cb250e8893e51b45e576672dc09ea06a75f4f276c4054cacda7b6"
+  "certificate_sha256": "dd05a1033b2f85dc7e80786ea9b0719db6f8fc1ab01a4bc9031c3efde3bf9078",
+  "source_target_sha256": "b50bbbc671ee39e23903baa1d3e1de3effb59b8d636f728a5dcaa8178c4143ed"
 }

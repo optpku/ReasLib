@@ -1,8 +1,6 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_7
-import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_7
-
--- Declarations for this item will be appended below by the statement pipeline.
+import ReasLib.Analysis.Convex.Subdifferential.Existence
 
 universe u
 
@@ -10,66 +8,29 @@ section
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/- Proposition 3.7.1 is a `bridge/view` item in the chapter convex-analysis API. The owner notions
-`effective_domain`, `IsProperExtendedRealFunction`, `is_convex_function`, and
-`subdifferential_domain` already live upstream; the chapter-level bridge theorem is
-`relativeInterior_effective_domain_subset_subdifferential_domain`. This file combines that owner
-theorem with the canonical convex-geometry nonemptiness theorem for `intrinsicInterior ℝ`. The
-owner-level result therefore uses only the primitive data needed for the argument: convexity of
-`f` and nonemptiness of `effective_domain f`. The textbook proper-convex formulation is kept only
-as a thin source-facing corollary, since properness contributes here solely through
-`hf.effective_domain_nonempty`. -/
-#check effective_domain
-#check IsProperExtendedRealFunction
-#check is_convex_function
-#check intrinsicInterior
-#check subdifferential_domain
-#check mem_subdifferential_domain
-#check intrinsicInterior_nonempty
-#check subdifferential_domain_subset_effective_domain
+/- Proposition 3.7.1: a convex function with nonempty effective domain has nonempty
+algebraic subdifferential domain. -/
+#check (_root_.subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty :
+  ∀ (f : E → EReal), is_convex_function f → (effective_domain f).Nonempty →
+    (subdifferential_domain f).Nonempty)
 
--- Proof sketch: `effective_domain f` is convex because `f` is convex, and it is nonempty by
--- hypothesis. Hence mathlib's owner theorem `intrinsicInterior_nonempty` gives nonemptiness of
--- `intrinsicInterior ℝ (effective_domain f)`, and Proposition 3.7 pushes that set into
--- `subdifferential_domain f`.
-/-- Owner-level bridge: a convex extended-real-valued function with nonempty effective domain has
-nonempty subdifferential domain. -/
-theorem subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty
-    (f : E → EReal) (hconv : is_convex_function f) (hdom : (effective_domain f).Nonempty) :
-    (subdifferential_domain f).Nonempty := by
-  exact
-    ((intrinsicInterior_nonempty (effective_domain_convex_of_is_convex_function hconv)).2
-      hdom).mono
-      (relativeInterior_effective_domain_subset_subdifferential_domain f hconv)
+/- Proposition 3.7.1: a proper convex function has nonempty algebraic subdifferential domain. -/
+#check (_root_.subdifferential_domain_nonempty_of_proper_convex :
+  ∀ (f : E → EReal), IsProperExtendedRealFunction f → is_convex_function f →
+    (subdifferential_domain f).Nonempty)
 
-/-- Proposition 3.7.1: any proper convex extended-real-valued function has a point where the
-subdifferential is nonempty. Equivalently, `dom(∂ f)` is nonempty. -/
-theorem subdifferential_domain_nonempty_of_proper_convex
-    (f : E → EReal) (hf : IsProperExtendedRealFunction f) (hconv : is_convex_function f) :
-    (subdifferential_domain f).Nonempty :=
-  subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty f hconv
-    hf.effective_domain_nonempty
+/- Proposition 3.7.1: a convex function with nonempty effective domain has an effective-domain
+point with nonempty algebraic subdifferential. -/
+#check (_root_.exists_subdifferentiable_point_in_effective_domain_of_convex :
+  ∀ (f : E → EReal), is_convex_function f → (effective_domain f).Nonempty →
+    ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty)
 
--- Proof sketch: extract `x ∈ subdifferential_domain f` from the owner theorem, rewrite it as
--- `(subdifferential f x).Nonempty`, and recover `x ∈ effective_domain f` because the
--- subdifferential is empty off the effective domain.
-/-- Owner-level companion: a convex extended-real-valued function with nonempty effective domain
-has a point of its effective domain where the subdifferential is nonempty. -/
-theorem exists_subdifferentiable_point_in_effective_domain_of_convex
-    (f : E → EReal) (hconv : is_convex_function f) (hdom : (effective_domain f).Nonempty) :
-    ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty := by
-  rcases subdifferential_domain_nonempty_of_convex_of_effective_domain_nonempty f hconv hdom with
-      ⟨x, hx⟩
-  refine ⟨x, subdifferential_domain_subset_effective_domain hx, ?_⟩
-  exact (mem_subdifferential_domain).1 hx
 alias exists_subdifferentiable_point_in_effective_domain_of_convex_of_effective_domain_nonempty := exists_subdifferentiable_point_in_effective_domain_of_convex
 
-/-- Source-facing corollary: any proper convex extended-real-valued function has a point of its
-effective domain where the subdifferential is nonempty. -/
-theorem exists_subdifferentiable_point_in_effective_domain_of_proper_convex
-    (f : E → EReal) (hf : IsProperExtendedRealFunction f) (hconv : is_convex_function f) :
-    ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty :=
-  exists_subdifferentiable_point_in_effective_domain_of_convex f
-    hconv hf.effective_domain_nonempty
+/- Proposition 3.7.1: a proper convex function has an effective-domain point with nonempty
+algebraic subdifferential. -/
+#check (_root_.exists_subdifferentiable_point_in_effective_domain_of_proper_convex :
+  ∀ (f : E → EReal), IsProperExtendedRealFunction f → is_convex_function f →
+    ∃ x ∈ effective_domain f, (subdifferential f x).Nonempty)
 
 end

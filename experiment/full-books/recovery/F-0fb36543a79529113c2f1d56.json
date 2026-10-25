@@ -6,7 +6,7 @@
     {
       "source_name": "RowVector",
       "certificate": "recovered_0",
-      "public_reference": "_root_.RowVector",
+      "public_reference": "_root_.Matrix",
       "method": "original_definition_rfl"
     },
     {
@@ -36,25 +36,25 @@
     {
       "source_name": "ColumnVector",
       "certificate": "recovered_5",
-      "public_reference": "_root_.ColumnVector",
+      "public_reference": "_root_.Matrix",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "rowVectorTranspose",
       "certificate": "recovered_6",
-      "public_reference": "_root_.rowVectorTranspose",
+      "public_reference": "_root_.Matrix.transpose",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "columnVector_exists_as_transpose",
       "certificate": "recovered_7",
-      "public_reference": "_root_.columnVector_exists_as_transpose",
+      "public_reference": "_root_.Matrix.transposeLinearEquiv",
       "method": "original_type_proof"
     },
     {
       "source_name": "standardBasisRowVector",
       "certificate": "recovered_8",
-      "public_reference": "_root_.standardBasisRowVector",
+      "public_reference": "_root_.Matrix.single",
       "method": "original_definition_rfl"
     },
     {
@@ -72,25 +72,25 @@
     {
       "source_name": "IsLinearTransformation",
       "certificate": "recovered_11",
-      "public_reference": "_root_.IsLinearTransformation",
+      "public_reference": "_root_.IsLinearMap",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "MatrixOver",
       "certificate": "recovered_12",
-      "public_reference": "_root_.MatrixOver",
+      "public_reference": "_root_.Matrix",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "matrixProduct",
       "certificate": "recovered_13",
-      "public_reference": "_root_.matrixProduct",
+      "public_reference": "_root_.HMul.hMul",
       "method": "original_definition_rfl"
     },
     {
       "source_name": "helperForLemma_6_2_linearMapFromIsLinearTransformation",
       "certificate": "recovered_14",
-      "public_reference": "_root_.helperForLemma_6_2_linearMapFromIsLinearTransformation",
+      "public_reference": "_root_.IsLinearMap.mk'",
       "method": "original_definition_rfl"
     },
     {
@@ -114,19 +114,19 @@
     {
       "source_name": "linearTransformation_existsUnique_matrixRepresentation",
       "certificate": "recovered_18",
-      "public_reference": "_root_.linearTransformation_existsUnique_matrixRepresentation",
+      "public_reference": "_root_.IsLinearMap.existsUnique_matrix",
       "method": "original_type_proof"
     },
     {
       "source_name": "leftMultiplication_comp_eq_leftMultiplication_mul",
       "certificate": "recovered_19",
-      "public_reference": "_root_.leftMultiplication_comp_eq_leftMultiplication_mul",
+      "public_reference": "_root_.Matrix.mulVecLin_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_1_fixedScalar_add",
       "certificate": "recovered_20",
-      "public_reference": "_root_.helperForProposition_6_1_fixedScalar_add",
+      "public_reference": "_root_.smul_add",
       "method": "original_type_proof"
     },
     {
@@ -138,13 +138,13 @@
     {
       "source_name": "helperForProposition_6_1_fixedScalar_isLinear",
       "certificate": "recovered_22",
-      "public_reference": "_root_.helperForProposition_6_1_fixedScalar_isLinear",
+      "public_reference": "_root_.IsLinearMap.isLinearMap_smul",
       "method": "original_type_proof"
     },
     {
       "source_name": "t1_isLinearTransformation",
       "certificate": "recovered_23",
-      "public_reference": "_root_.t1_isLinearTransformation",
+      "public_reference": "_root_.IsLinearMap.isLinearMap_smul",
       "method": "original_type_proof"
     },
     {
@@ -222,25 +222,25 @@
     {
       "source_name": "helperForProposition_6_5_identity_isLinear",
       "certificate": "recovered_36",
-      "public_reference": "_root_.helperForProposition_6_5_identity_isLinear",
+      "public_reference": "_root_.LinearMap.isLinear",
       "method": "original_type_proof"
     },
     {
       "source_name": "identityMap_isLinearTransformation",
       "certificate": "recovered_37",
-      "public_reference": "_root_.identityMap_isLinearTransformation",
+      "public_reference": "_root_.LinearMap.isLinear",
       "method": "original_type_proof"
     },
     {
       "source_name": "composition_isLinearTransformation",
       "certificate": "recovered_38",
-      "public_reference": "_root_.composition_isLinearTransformation",
+      "public_reference": "_root_.IsLinearMap.comp",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_7_bound_by_opNorm",
       "certificate": "recovered_39",
-      "public_reference": "_root_.helperForProposition_6_7_bound_by_opNorm",
+      "public_reference": "_root_.ContinuousLinearMap.le_opNorm",
       "method": "original_type_proof"
     },
     {
@@ -258,13 +258,13 @@
     {
       "source_name": "helperForProposition_6_7_continuous_apply",
       "certificate": "recovered_42",
-      "public_reference": "_root_.helperForProposition_6_7_continuous_apply",
+      "public_reference": "_root_.LinearMap.continuous_of_finiteDimensional",
       "method": "original_type_proof"
     },
     {
       "source_name": "linearTransformation_exists_pos_bound_and_continuous",
       "certificate": "recovered_43",
-      "public_reference": "_root_.linearTransformation_exists_pos_bound_and_continuous",
+      "public_reference": "_root_.LinearMap.exists_pos_bound_and_continuous",
       "method": "original_type_proof"
     }
   ],
@@ -273,7 +273,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "82a8514094fba5cdbb0036b25fd9f42d7bdd3d7bf113edbdc349bdac890072fe",
-  "source_target_sha256": "6c8a7f366623b2d9d8af04e99c132e6448026612fa92af51ee6f1454efdefa64"
+  "certificate_sha256": "af8908eb53e318a09a4e42b127061f33b2cb8769bc957fad170980fe8747442c",
+  "source_target_sha256": "2a176aec551d5819a12c4f83f5b575763d712cb052f752a5025af51ba9675e96"
 }

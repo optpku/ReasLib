@@ -34,12 +34,18 @@
       "method": "original_type_proof"
     }
   ],
-  "status": "source_recovery_passed",
-  "certificate_sha256": "9d5461dc647e585c485ad87a7ba013ebba43c567300a730dbfdfbda737b4a6ac",
-  "source_target_sha256": "c71db468725d77bc02002c04db3a2e3bb4925c1e12361d43842424525385d1f0",
   "axioms": [
     "Classical.choice",
     "Quot.sound",
     "propext"
-  ]
+  ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "status": "source_recovery_passed",
+  "certificate_sha256": "8bde2a3fe7586e3235c82a1d1597325819f8b4fc958a45c257c5ead7409e4963",
+  "source_target_sha256": "98e81260204741d65ebe868a175eaa808f9e667017f40d6428a23641bb71d33c"
 }

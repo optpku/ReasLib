@@ -1,0 +1,175 @@
+/-
+Copyright (c) 2023 Chenyi Li, Ziyu Wang, Zaiwen Wen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li, Ziyu Wang, Penghao Yu, Zhipeng Cao, Shengyang Xu, Zaiwen Wen
+-/
+module
+
+public import Mathlib.Analysis.Convex.Deriv
+public import Mathlib.Analysis.Calculus.Deriv.Comp
+public import Mathlib.Analysis.Calculus.Deriv.AffineMap
+
+/-! # First-order characterizations of convexity
+
+Linear support is an algebraic condition. Derivative versions use affine paths
+and the scalar convex derivative API, without completeness or dimension assumptions.
+-/
+
+public section
+
+open Set
+
+/-- A linear support at each point of a convex set implies convexity. -/
+theorem convexOn_of_forall_linear_support {E : Type*} [AddCommGroup E] [Module ℝ E]
+    {f : E → ℝ} {g : E → Module.Dual ℝ E} {s : Set E} (hs : Convex ℝ s)
+    (h : ∀ x ∈ s, ∀ y ∈ s, f x + g x (y - x) ≤ f y) : ConvexOn ℝ s f := by
+  refine ⟨hs, ?_⟩
+  intro x hx y hy a b ha hb hab
+  let z := a • x + b • y
+  have hz : z ∈ s := hs hx hy ha hb hab
+  have hzx := h z hz x hx
+  have hzy := h z hz y hy
+  have hv : a • (x - z) + b • (y - z) = 0 := by
+    calc
+      _ = (a • x + b • y) - (a + b) • z := by
+        simp only [smul_sub, add_smul]; abel
+      _ = 0 := by rw [hab, one_smul]; exact sub_self z
+  have hg : a * g z (x - z) + b * g z (y - z) = 0 := by
+    rw [← smul_eq_mul, ← smul_eq_mul, ← map_smul, ← map_smul, ← map_add, hv, map_zero]
+  have hx' := mul_le_mul_of_nonneg_left hzx ha
+  have hy' := mul_le_mul_of_nonneg_left hzy hb
+  change f z ≤ a * f x + b * f y
+  have hsum : (a + b) * f z = f z := by rw [hab, one_mul]
+  nlinarith [add_le_add hx' hy']
+
+section Normed
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {f : E → ℝ} {s : Set E}
+
+/-- The derivative at one point of a convex function is a global support on its set. -/
+theorem ConvexOn.firstOrder_of_hasFDerivAt {x y : E} {f' : E →L[ℝ] ℝ}
+    (hf : ConvexOn ℝ s f) (hfx : HasFDerivAt f f' x) (hx : x ∈ s) (hy : y ∈ s) :
+    f x + f' (y - x) ≤ f y := by
+  let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+  have hl : HasDerivAt l (y - x) (0 : ℝ) := AffineMap.hasDerivAt_lineMap
+  have h0 : HasFDerivAt f f' (l 0) := by simpa [l] using hfx
+  have hg := h0.comp_hasDerivAt 0 hl
+  have hle := (hf.comp_affineMap l).le_slope_of_hasDerivAt
+    (by simpa [l] using hx) (by simpa [l] using hy) (by norm_num : (0 : ℝ) < 1) hg
+  dsimp [l] at hle
+  simp only [slope_def_field, sub_zero, div_one, Function.comp_apply,
+    AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] at hle
+  linarith
+
+/-- Convexity is equivalent to the derivative support inequalities. -/
+theorem convexOn_iff_forall_fderiv_support {f' : E → E →L[ℝ] ℝ}
+    (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) :
+    ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, f x + f' x (y - x) ≤ f y := by
+  refine ⟨fun h x hx y hy ↦ h.firstOrder_of_hasFDerivAt (hf x hx) hx hy, ?_⟩
+  exact convexOn_of_forall_linear_support (g := fun x ↦ (f' x).toLinearMap) hs
+
+private lemma lineMap_mem {x y : E} (hs : Convex ℝ s) (hx : x ∈ s) (hy : y ∈ s)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : AffineMap.lineMap x y t ∈ s := by
+  simpa [AffineMap.lineMap_apply_module', add_comm] using hs.add_smul_sub_mem hx hy ht
+
+private lemma hasDerivAt_comp_lineMap {f' : E → E →L[ℝ] ℝ} {x y : E}
+    (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x)
+    (hx : x ∈ s) (hy : y ∈ s) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    HasDerivAt (f ∘ AffineMap.lineMap x y) (f' (AffineMap.lineMap x y t) (y - x)) t :=
+  (hf _ (lineMap_mem hs hx hy ht)).comp_hasDerivAt t AffineMap.hasDerivAt_lineMap
+
+/-- Convexity is equivalent to nonnegative derivative difference pairings. -/
+theorem convexOn_iff_monotone_fderiv {f' : E → E →L[ℝ] ℝ}
+    (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) :
+    ConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, 0 ≤ (f' x - f' y) (x - y) := by
+  constructor
+  · intro h x hx y hy
+    have hxy := h.firstOrder_of_hasFDerivAt (hf x hx) hx hy
+    have hyx := h.firstOrder_of_hasFDerivAt (hf y hy) hy hx
+    have hneg : f' x (y - x) = - f' x (x - y) := by rw [← neg_sub x y, map_neg]
+    change 0 ≤ f' x (x - y) - f' y (x - y)
+    linarith
+  · intro hmono
+    apply (convexOn_iff_forall_fderiv_support hs hf).mpr
+    intro x hx y hy
+    let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+    have hd := fun t ht ↦ hasDerivAt_comp_lineMap hs hf hx hy (t := t) ht
+    obtain ⟨c, hc, he⟩ := exists_hasDerivAt_eq_slope (f ∘ l) (fun t ↦ f' (l t) (y - x)) (by norm_num : (0 : ℝ) < 1)
+      (HasDerivAt.continuousOn hd) (fun t ht ↦ hd t (Ioo_subset_Icc_self ht))
+    have hm := hmono (l c) (lineMap_mem hs hx hy (Ioo_subset_Icc_self hc)) x hx
+    have hm' : 0 ≤ c * ((f' (l c) - f' x) (y - x)) := by
+      simpa [l, AffineMap.lineMap_apply_module', map_smul] using hm
+    have hp := nonneg_of_mul_nonneg_right hm' hc.1
+    change 0 ≤ f' (l c) (y - x) - f' x (y - x) at hp
+    simp only [l, Function.comp_apply, AffineMap.lineMap_apply_zero,
+      AffineMap.lineMap_apply_one, sub_zero, div_one] at he
+    change f' (l c) (y - x) = f y - f x at he
+    linarith
+
+private lemma lineMap_sub_lineMap (x y : E) (t u : ℝ) :
+    AffineMap.lineMap x y t - AffineMap.lineMap x y u = (t - u) • (y - x) := by
+  simp only [AffineMap.lineMap_apply_module', sub_smul]
+  abel
+
+private lemma strictConvexOn_comp_lineMap {x y : E} (hf : StrictConvexOn ℝ s f)
+    (hne : x ≠ y) :
+    StrictConvexOn ℝ ((AffineMap.lineMap x y : ℝ →ᵃ[ℝ] E) ⁻¹' s)
+      (f ∘ AffineMap.lineMap x y) := by
+  refine ⟨(hf.convexOn.comp_affineMap (AffineMap.lineMap x y)).1, ?_⟩
+  intro t ht u hu htu a b ha hb hab
+  change f (AffineMap.lineMap x y (a • t + b • u)) < _
+  rw [Convex.combo_affine_apply hab]
+  exact hf.2 ht hu (fun he ↦ htu (AffineMap.lineMap_injective ℝ hne he)) ha hb hab
+
+/-- Strict convexity is equivalent to positive derivative difference pairings at distinct points. -/
+theorem strictConvexOn_iff_strictMono_fderiv {f' : E → E →L[ℝ] ℝ}
+    (hs : Convex ℝ s) (hf : ∀ x ∈ s, HasFDerivAt f (f' x) x) :
+    StrictConvexOn ℝ s f ↔ ∀ x ∈ s, ∀ y ∈ s, x ≠ y → 0 < (f' x - f' y) (x - y) := by
+  constructor
+  · intro h x hx y hy hne
+    let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+    have hd (t : ℝ) (ht : l t ∈ s) :
+        HasDerivAt (f ∘ l) (f' (l t) (y - x)) t :=
+      (hf _ ht).comp_hasDerivAt t AffineMap.hasDerivAt_lineMap
+    have hm := (strictConvexOn_comp_lineMap h hne).strictMonoOn_deriv
+      (fun t ht ↦ (hd t ht).differentiableAt)
+      (show (0 : ℝ) ∈ l ⁻¹' s by simpa [l] using hx)
+      (show (1 : ℝ) ∈ l ⁻¹' s by simpa [l] using hy) (by norm_num : (0 : ℝ) < 1)
+    rw [(hd 0 (by simpa [l] using hx)).deriv,
+      (hd 1 (by simpa [l] using hy)).deriv] at hm
+    simp only [l, AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] at hm
+    have hneg : f' x (x - y) = - f' x (y - x) := by rw [← neg_sub y x, map_neg]
+    have hneg' : f' y (x - y) = - f' y (y - x) := by rw [← neg_sub y x, map_neg]
+    change 0 < f' x (x - y) - f' y (x - y)
+    linarith
+  · intro hmono
+    refine ⟨hs, ?_⟩
+    intro x hx y hy hne a b ha hb hab
+    let l : ℝ →ᵃ[ℝ] E := AffineMap.lineMap x y
+    let g : ℝ → ℝ := f ∘ l
+    have hd (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+        HasDerivAt g (f' (l t) (y - x)) t := hasDerivAt_comp_lineMap hs hf hx hy ht
+    have hdm : StrictMonoOn (deriv g) (interior (Icc (0 : ℝ) 1)) := by
+      intro t ht u hu htu
+      have ht' := interior_subset ht
+      have hu' := interior_subset hu
+      have hne' : l u ≠ l t := fun he ↦ (ne_of_gt htu) (AffineMap.lineMap_injective ℝ hne he)
+      have hm := hmono (l u) (lineMap_mem hs hx hy hu')
+        (l t) (lineMap_mem hs hx hy ht') hne'
+      have hm' : 0 < (u - t) * ((f' (l u) - f' (l t)) (y - x)) := by
+        simpa only [l, lineMap_sub_lineMap, map_smul, smul_eq_mul] using hm
+      have hp := pos_of_mul_pos_right hm' (sub_pos.mpr htu).le
+      rw [(hd t ht').deriv, (hd u hu').deriv]
+      change 0 < f' (l u) (y - x) - f' (l t) (y - x) at hp
+      linarith
+    have hg := hdm.strictConvexOn_of_deriv (convex_Icc (0 : ℝ) 1)
+      (HasDerivAt.continuousOn hd)
+    have hc := hg.2 (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 by norm_num)
+      (show (1 : ℝ) ∈ Icc (0 : ℝ) 1 by norm_num) (by norm_num : (0 : ℝ) ≠ 1) ha hb hab
+    have hl : l (a • (0 : ℝ) + b • (1 : ℝ)) = a • x + b • y := by
+      rw [Convex.combo_affine_apply hab]
+      simp [l]
+    simpa only [g, Function.comp_apply, hl, l,
+      AffineMap.lineMap_apply_zero, AffineMap.lineMap_apply_one] using hc
+
+end Normed

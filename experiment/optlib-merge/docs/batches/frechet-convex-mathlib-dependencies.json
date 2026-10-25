@@ -1,0 +1,22 @@
+[
+  {
+    "module": "Mathlib.Analysis.Convex.Extrema",
+    "path": ".lake/packages/mathlib/Mathlib/Analysis/Convex/Extrema.lean",
+    "sha256": "5453bbeeb2c73b38b7b91f2209f578ef6d9f8ed81fb281ae3e680fc7b129d1d9",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "-DrelaxedAutoImplicit=false",
+      "-R",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib",
+      "-o",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Convex/Extrema.olean",
+      "/Users/chenyi/Desktop/ReasLib/.lake/packages/mathlib/Mathlib/Analysis/Convex/Extrema.lean"
+    ],
+    "exit_code": 0,
+    "seconds": 2.262,
+    "log": "experiment/optlib-merge/runtime/frechet-convex-dependencies/Mathlib_Analysis_Convex_Extrema.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+]

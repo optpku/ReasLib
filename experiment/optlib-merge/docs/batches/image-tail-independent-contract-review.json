@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0469",
+    "OPTLIB-0470",
+    "OPTLIB-0471",
+    "OPTLIB-0472",
+    "OPTLIB-0473",
+    "OPTLIB-0474",
+    "OPTLIB-0475",
+    "OPTLIB-0476",
+    "OPTLIB-0477",
+    "OPTLIB-0478",
+    "OPTLIB-0479",
+    "OPTLIB-0480",
+    "OPTLIB-0481",
+    "OPTLIB-0482"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/imagesubgradientclosed-source-4.13-contracts.json",
+      "sha256": "2a31f562fcfe0d317ae5d3c5629b063bb9dede10d59aafff7e5efb24256e11b9"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-tail-plan.json",
+      "sha256": "229983f8418eaf48a2c51d61002907825f4d5dee9886e4af4e795d5ab6d45af4"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/image-tail-validation.json",
+      "sha256": "957924312ae517556a68998601543ab6b266cd7747c599e1f2f2d9bc57311709"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ImageLiminfTailRecovery.lean",
+      "sha256": "d1110d4f8374e04df8578aaaf57a3c66ed8439e49b04658a49f216ce2202b2ff"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ImageLiminfTailSmoke.lean",
+      "sha256": "847bafb11bb73972976ba29042d84461a0c48f3d0f73f0675adf5293c2fd5c84"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/image-tail-full-audit.lean",
+      "sha256": "c7d6cca4ce7ea62e9807151f20517890d528c536d16b2002a0d53f23f7d0f96e"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_image-tail-full-audit.log",
+      "sha256": "9b24806dfee4fc25dd968aefb68725ea67eeddeb7ca9f6c8a1c774a14e9ef84a"
+    }
+  ],
+  "dependency_review": {
+    "unit_catalog_sha256_before_acceptance": "5cfab73b4ef35332264099f670270abbf3ee622c83e10612121e00fabb19ee5f",
+    "closure_nodes": 37,
+    "acyclic": true,
+    "missing_nodes": []
+  },
+  "findings": [
+    "14exact fulltypes+2data bodies preserved,binder/proof field fidelity;gy no f/LSC/support;no added Convex/Complete.",
+    "10unit/37nodeDAG complete acyclic,proof no483484closedgraph calls;4consumers reconstruct support/graph closure fromtrace.",
+    "890types88bodies unelided,23types2bodiesfresh and867types86bodies retained exact prior;3checks exit0.",
+    "326core136oldcert36Booksclosure5Bookslegacy exactsource/log hashes retained,not recompiled;80/80file covered."
+  ],
+  "implementation_commit": "1f90eb99e4bef30913c1c3866b0be880c5328754"
+}

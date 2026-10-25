@@ -5,8 +5,7 @@ public import Mathlib.Topology.Order.DenselyOrdered
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 public import Mathlib.Algebra.Module.Defs
-
--- Declarations for this item will be appended below by the statement pipeline.
+public import ReasLib.Analysis.Calculus.DirectionalDerivative
 
 @[expose] public section
 
@@ -19,33 +18,20 @@ section
 
 variable {E : Type u} [AddCommMonoid E] [Module ℝ E]
 
-/- Definition 3.8 is `source-facing` in the chapter directional-derivative API. Its
-`core/canonical` owner abstractions are the right-hand filter `𝓝[>] (0 : ℝ)`, convergence
-`Tendsto`, and the canonical right-limit operator `limUnder`. The bridge/view theorem below is
-just the generic Hausdorff uniqueness statement for `limUnder`, specialized to the directional
-difference quotient. -/
+/- Definition 3.8: directional convergence is convergence of the right-hand difference
+quotients to the proposed extended-real value. -/
+#check (has_directional_derivative_at : (E → EReal) → E → E → EReal → Prop)
 
-/-- A directional derivative of `f` at `x` in the direction `d` exists with value `ℓ` when the
-directional difference quotients converge to `ℓ` as `α → 0⁺`. -/
-def has_directional_derivative_at (f : E → EReal) (x d : E) (ℓ : EReal) : Prop :=
-  Tendsto (fun α : ℝ ↦ (f (x + α • d) - f x) / (α : EReal)) (𝓝[>] (0 : ℝ)) (𝓝 ℓ)
+/- Definition 3.8: the directional derivative is the right-hand limit of the difference
+quotient. The book introduces it at interior points of the effective domain of a proper
+function. -/
+#check (directional_derivative : (E → EReal) → E → E → EReal)
 
-/-- Definition 3.8: the directional derivative of an extended-real-valued function at `x` in the
-direction `d` is the right-hand limit of the difference quotient
-`α ↦ (f (x + α • d) - f x) / α`. The book introduces this at interior points of the effective
-domain of a proper function. -/
-noncomputable def directional_derivative (f : E → EReal) (x d : E) : EReal :=
-  limUnder (𝓝[>] (0 : ℝ)) (fun α : ℝ ↦ (f (x + α • d) - f x) / (α : EReal))
-
--- Proof sketch: if the difference quotient tends to `ℓ` along `𝓝[>] 0`, then Hausdorff
--- uniqueness of limits identifies `limUnder` with that same value.
-/-- If the directional difference quotients converge to `ℓ` as `α → 0⁺`, then the directional
-derivative is equal to `ℓ`. -/
-theorem directional_derivative_eq_of_has_directional_derivative_at
-    {f : E → EReal} {x d : E} {ℓ : EReal}
-    (h : has_directional_derivative_at f x d ℓ) :
-    directional_derivative f x d = ℓ := by
-  simpa [directional_derivative] using h.limUnder_eq
+/- Definition 3.8: convergence of the directional difference quotients identifies the
+directional derivative with the limit. -/
+#check (directional_derivative_eq_of_has_directional_derivative_at :
+  ∀ {f : E → EReal} {x d : E} {ℓ : EReal},
+    has_directional_derivative_at f x d ℓ → directional_derivative f x d = ℓ)
 
 end
 

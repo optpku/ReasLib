@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "working_branch": "optlib-merge",
+  "execution_policy": "local_only_no_push",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "status": "source_import_topological_plan_only",
+  "limitations": "This is a conservative source-file order, not an elaborated declaration/proof DAG. Reuse and abstraction require recomputing the target dependencies.",
+  "entries": [
+    {
+      "position": 1,
+      "path": "Optlib/Differential/Calculation.lean",
+      "source_sha256": "211f34d596678928371f613f73cb120c05cbd12c765ffe135449621e7a5bcbe1",
+      "declaration_candidates": 67,
+      "prerequisite_source_files": []
+    },
+    {
+      "position": 2,
+      "path": "Optlib/Differential/Lemmas.lean",
+      "source_sha256": "4e8a3e6db3d34c4774f053ebe3af3eb5711f27036c608c673fb3888d8396c90a",
+      "declaration_candidates": 33,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean"
+      ]
+    },
+    {
+      "position": 3,
+      "path": "Optlib/Convex/ConvexFunction.lean",
+      "source_sha256": "9392d4084833fe2ed0f380096d06f61c6c875d71bb7e34aafdf51fc31993e7ef",
+      "declaration_candidates": 16,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean",
+        "Optlib/Differential/Lemmas.lean"
+      ]
+    },
+    {
+      "position": 4,
+      "path": "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean",
+      "source_sha256": "44b77d829991c72d3c7940643dd1769611b36730af498e6cf27bad5e8b6b9221",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": [
+        "Optlib/Convex/ConvexFunction.lean"
+      ]
+    },
+    {
+      "position": 5,
+      "path": "Optlib/Function/Lsmooth.lean",
+      "source_sha256": "d8aac87ade5a1c15d6c8aa982258ba3005223cbdd314cf9d12702f76204faee0",
+      "declaration_candidates": 10,
+      "prerequisite_source_files": [
+        "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean",
+        "Optlib/Differential/Lemmas.lean"
+      ]
+    },
+    {
+      "position": 6,
+      "path": "Optlib/Algorithm/GD/GradientDescent.lean",
+      "source_sha256": "3500869138b16ed7f35f3b10dd47015bfd1d47c5adde4a17f83817ebdfeafb43",
+      "declaration_candidates": 10,
+      "prerequisite_source_files": [
+        "Optlib/Function/Lsmooth.lean"
+      ]
+    },
+    {
+      "position": 7,
+      "path": "Optlib/Convex/StronglyConvex.lean",
+      "source_sha256": "dd19a535294c599a4ac828326c4b74b284fd6af686e526e28e7d41b4f2592a4e",
+      "declaration_candidates": 8,
+      "prerequisite_source_files": [
+        "Optlib/Function/Lsmooth.lean"
+      ]
+    },
+    {
+      "position": 8,
+      "path": "Optlib/Algorithm/GD/GradientDescentStronglyConvex.lean",
+      "source_sha256": "9ad391f67526441ca81d4729df6b4260f82b98ad7d07155a4f84dad16e660a7e",
+      "declaration_candidates": 3,
+      "prerequisite_source_files": [
+        "Optlib/Convex/StronglyConvex.lean",
+        "Optlib/Algorithm/GD/GradientDescent.lean"
+      ]
+    },
+    {
+      "position": 9,
+      "path": "Optlib/Convex/BanachSubgradient.lean",
+      "source_sha256": "2a1774c4f1b73064ae3afc901d3b6b2e2ffd49697d889010b1744b203d976f5f",
+      "declaration_candidates": 9,
+      "prerequisite_source_files": []
+    },
+    {
+      "position": 10,
+      "path": "Optlib/Convex/Subgradient.lean",
+      "source_sha256": "efa09bf56a5f930e115fe283b520672b333a22bc8494718a9e77302575448361",
+      "declaration_candidates": 41,
+      "prerequisite_source_files": [
+        "Optlib/Convex/BanachSubgradient.lean",
+        "Optlib/Convex/ConvexFunction.lean"
+      ]
+    },
+    {
+      "position": 11,
+      "path": "Optlib/Function/MinimaClosedFunction.lean",
+      "source_sha256": "9bbc0e3eb8bb382ec17950303a9cd25263fb46bdfcdc3f2fc86fc60c23a240aa",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": []
+    },
+    {
+      "position": 12,
+      "path": "Optlib/Function/Proximal.lean",
+      "source_sha256": "e99e3a81c1c764bf9fb26773afb6a31c7c3e9fbded8459b63371a42cbed9913d",
+      "declaration_candidates": 20,
+      "prerequisite_source_files": [
+        "Optlib/Convex/Subgradient.lean",
+        "Optlib/Function/Lsmooth.lean",
+        "Optlib/Convex/StronglyConvex.lean",
+        "Optlib/Function/MinimaClosedFunction.lean"
+      ]
+    },
+    {
+      "position": 13,
+      "path": "Optlib/Algorithm/ProximalGradient.lean",
+      "source_sha256": "6d058cce28c88b0f53989a13531756161474f7c2947de54abd1e07c56078e6d1",
+      "declaration_candidates": 2,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 14,
+      "path": "Optlib/Algorithm/Nesterov/NesterovSmooth.lean",
+      "source_sha256": "bec856ed42cf3fdf505aa515f904c5e00f86f8fdd6a20965d573947bec70ed1e",
+      "declaration_candidates": 3,
+      "prerequisite_source_files": [
+        "Optlib/Function/Lsmooth.lean"
+      ]
+    },
+    {
+      "position": 15,
+      "path": "Optlib/Algorithm/Nesterov/NesterovAccelerationFirst.lean",
+      "source_sha256": "1514cc256be77f16d25620beddba783ebfacb3a42e043e56b1410c8865df8780",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 16,
+      "path": "Optlib/Algorithm/Nesterov/NesterovAccelerationSecond.lean",
+      "source_sha256": "3a8dfa6c8fd2f87a322df7e6b0009b574063d61c232319cdad8ec7b921671b12",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 17,
+      "path": "Optlib/Algorithm/ADMM/Inv_bounded.lean",
+      "source_sha256": "bbf6fe54cc1d0b9f7901051cf5f05f88f7d57da85a5f55bcc7957be602d31db7",
+      "declaration_candidates": 8,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 18,
+      "path": "Optlib/Algorithm/ADMM/Scheme.lean",
+      "source_sha256": "63b612ea1cc5742ae2bca212bc4640e7c4e16575a830e19b26b8a3a4a1dce3f9",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 19,
+      "path": "Optlib/Algorithm/LASSO.lean",
+      "source_sha256": "75f13f761c3ac7fcf8feb2c07405ae6b39fd4a4cc56eecdaa0d21f36580487e0",
+      "declaration_candidates": 15,
+      "prerequisite_source_files": [
+        "Optlib/Algorithm/ProximalGradient.lean"
+      ]
+    },
+    {
+      "position": 20,
+      "path": "Optlib/Algorithm/SubgradientMethod.lean",
+      "source_sha256": "861b10bd51964d590a3c8e7cf87dd58a4966a08852d8c847d2bbe481187cc703",
+      "declaration_candidates": 8,
+      "prerequisite_source_files": [
+        "Optlib/Convex/Subgradient.lean"
+      ]
+    },
+    {
+      "position": 21,
+      "path": "Optlib/Convex/ConicCaratheodory.lean",
+      "source_sha256": "6570bc14a89f576924c57b830109b2505cde053f5a9833e9d0e1c192ce288d1f",
+      "declaration_candidates": 5,
+      "prerequisite_source_files": []
+    },
+    {
+      "position": 22,
+      "path": "Optlib/Convex/ClosedCone.lean",
+      "source_sha256": "1ac22528dd62bc41f615c37e454c966d0ad8a4d536d2aa54b0068832187b8206",
+      "declaration_candidates": 7,
+      "prerequisite_source_files": [
+        "Optlib/Convex/ConicCaratheodory.lean"
+      ]
+    },
+    {
+      "position": 23,
+      "path": "Optlib/Convex/Farkas.lean",
+      "source_sha256": "b3239899790a06a428fb6ef7971eabe7fd109fb598c2c635c5d78d8564288282",
+      "declaration_candidates": 16,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean",
+        "Optlib/Convex/ClosedCone.lean"
+      ]
+    },
+    {
+      "position": 24,
+      "path": "Optlib/Convex/ImageSubgradientClosed.lean",
+      "source_sha256": "7c88969c0bd6cbff1b60039df349922ab9cc5538c45d549cac3123258780edb4",
+      "declaration_candidates": 80,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 25,
+      "path": "Optlib/Convex/QuasiConvexFirstOrder.lean",
+      "source_sha256": "ff747609d685022dbcbb211aa2c584d1d7f653cdbb75e44374fc0c8287368cf4",
+      "declaration_candidates": 1,
+      "prerequisite_source_files": [
+        "Optlib/Convex/ConvexFunction.lean"
+      ]
+    },
+    {
+      "position": 26,
+      "path": "Optlib/Differential/GradientDiv.lean",
+      "source_sha256": "2ac04bc7aecc1b29d6ac4b253bde0ceff1f6cc144ae43ebab3c50959976d0aaf",
+      "declaration_candidates": 6,
+      "prerequisite_source_files": [
+        "Optlib/Convex/ConvexFunction.lean",
+        "Optlib/Differential/Lemmas.lean"
+      ]
+    },
+    {
+      "position": 27,
+      "path": "Optlib/Differential/Subdifferential.lean",
+      "source_sha256": "8b66d87c5d0b442e57d7eff969d620d7e7f2a5ec54c9b3c666f9483f898e4bfd",
+      "declaration_candidates": 22,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean",
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 28,
+      "path": "Optlib/Function/KL.lean",
+      "source_sha256": "5e09f0ef2ef7e906052e12a14dee54614f2b90d4c816b66e749c193de3a9a134",
+      "declaration_candidates": 20,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean",
+        "Optlib/Differential/Subdifferential.lean"
+      ]
+    },
+    {
+      "position": 29,
+      "path": "Optlib/Algorithm/BCD/Scheme.lean",
+      "source_sha256": "f37ffa8b5f96f28efc1547ca46f3a607f60dbd43bedbd25fb590bfbac1bdcee8",
+      "declaration_candidates": 30,
+      "prerequisite_source_files": [
+        "Optlib/Function/KL.lean",
+        "Optlib/Function/Proximal.lean",
+        "Optlib/Differential/Subdifferential.lean"
+      ]
+    },
+    {
+      "position": 30,
+      "path": "Optlib/Algorithm/BCD/Convergence.lean",
+      "source_sha256": "fbd32eec44d1b75612b6f86c84ad09970b5616f3c5da1ceaf724f8bb506e3449",
+      "declaration_candidates": 23,
+      "prerequisite_source_files": [
+        "Optlib/Algorithm/BCD/Scheme.lean"
+      ]
+    },
+    {
+      "position": 31,
+      "path": "Optlib/Function/L1Space.lean",
+      "source_sha256": "e53aecc862aaa3fce5710a0aced47789171d2c2583ffca6e01ae737a77cb3a21",
+      "declaration_candidates": 12,
+      "prerequisite_source_files": []
+    },
+    {
+      "position": 32,
+      "path": "Optlib/Convex/FiniteDimensionalConvexFunctionsLocallyLipschitz.lean",
+      "source_sha256": "bb3de92d87f2345d538b2e99b246c72b18538515ed25190eef1f50c8f4fc3b2b",
+      "declaration_candidates": 8,
+      "prerequisite_source_files": [
+        "Optlib/Function/L1Space.lean"
+      ]
+    },
+    {
+      "position": 33,
+      "path": "Optlib/Algorithm/ADMM/Lemma.lean",
+      "source_sha256": "097c1e1dcc8bdf678ec675157d69423c0aeb30794a86e894c4c15ec33a9c85ca",
+      "declaration_candidates": 91,
+      "prerequisite_source_files": [
+        "Optlib/Algorithm/ADMM/Scheme.lean",
+        "Optlib/Algorithm/ADMM/Inv_bounded.lean",
+        "Optlib/Convex/FiniteDimensionalConvexFunctionsLocallyLipschitz.lean",
+        "Optlib/Convex/Subgradient.lean"
+      ]
+    },
+    {
+      "position": 34,
+      "path": "Optlib/Algorithm/ADMM/Theroem_converge.lean",
+      "source_sha256": "a228f6b3fd3ce0773b8447a43503fae5985d33b2c3ff03a8898ce8564fc4c582",
+      "declaration_candidates": 135,
+      "prerequisite_source_files": [
+        "Optlib/Function/Proximal.lean",
+        "Optlib/Algorithm/ADMM/Lemma.lean",
+        "Optlib/Algorithm/ADMM/Scheme.lean",
+        "Optlib/Convex/ImageSubgradientClosed.lean"
+      ]
+    },
+    {
+      "position": 35,
+      "path": "Optlib/Optimality/Constrained_Problem.lean",
+      "source_sha256": "aff31973733d6a4fd78ba3f62e72ce1b1d1f6907b56dad2909d11df2c7ce5a4f",
+      "declaration_candidates": 57,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean",
+        "Optlib/Convex/Farkas.lean",
+        "Optlib/Differential/Lemmas.lean"
+      ]
+    },
+    {
+      "position": 36,
+      "path": "Optlib/Optimality/Weak_Duality.lean",
+      "source_sha256": "0862da595fb503c6fb2df5d89be0fb80c163ba620b0778f6980836cde8b2d6e2",
+      "declaration_candidates": 24,
+      "prerequisite_source_files": [
+        "Optlib/Optimality/Constrained_Problem.lean",
+        "Optlib/Convex/ConvexFunction.lean"
+      ]
+    },
+    {
+      "position": 37,
+      "path": "Optlib/Algorithm.lean",
+      "source_sha256": "bc62012a26a116244454e56134a41e0bd5258709ef5239f88e21c61dfceeb7d3",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Algorithm/ADMM/Inv_bounded.lean",
+        "Optlib/Algorithm/ADMM/Lemma.lean",
+        "Optlib/Algorithm/ADMM/Scheme.lean",
+        "Optlib/Algorithm/ADMM/Theroem_converge.lean",
+        "Optlib/Algorithm/BCD/Convergence.lean",
+        "Optlib/Algorithm/BCD/Scheme.lean",
+        "Optlib/Algorithm/GD/GradientDescent.lean",
+        "Optlib/Algorithm/GD/GradientDescentStronglyConvex.lean",
+        "Optlib/Algorithm/LASSO.lean",
+        "Optlib/Algorithm/Nesterov/NesterovAccelerationFirst.lean",
+        "Optlib/Algorithm/Nesterov/NesterovAccelerationSecond.lean",
+        "Optlib/Algorithm/Nesterov/NesterovSmooth.lean",
+        "Optlib/Algorithm/ProximalGradient.lean",
+        "Optlib/Algorithm/SubgradientMethod.lean"
+      ]
+    },
+    {
+      "position": 38,
+      "path": "Optlib/Convex.lean",
+      "source_sha256": "9bc11b5b3dca32407efa2b8ad616b1ef5e4b91bffcf074202785fef555f86846",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Convex/BanachSubgradient.lean",
+        "Optlib/Convex/ClosedCone.lean",
+        "Optlib/Convex/ConicCaratheodory.lean",
+        "Optlib/Convex/ConvexFunction.lean",
+        "Optlib/Convex/Farkas.lean",
+        "Optlib/Convex/ImageSubgradientClosed.lean",
+        "Optlib/Convex/QuasiConvexFirstOrder.lean",
+        "Optlib/Convex/StronglyConvex.lean",
+        "Optlib/Convex/Subgradient.lean"
+      ]
+    },
+    {
+      "position": 39,
+      "path": "Optlib/Differential.lean",
+      "source_sha256": "9b61707c0285bd838993cbbc33b744717b3d4371b3b19189cb30b6324e9b93b1",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Differential/Calculation.lean",
+        "Optlib/Differential/GradientDiv.lean",
+        "Optlib/Differential/Lemmas.lean",
+        "Optlib/Differential/Subdifferential.lean"
+      ]
+    },
+    {
+      "position": 40,
+      "path": "Optlib/Function.lean",
+      "source_sha256": "7d5f545e2b235497f3df5a4fb3f6f7ef31bd7dcc6f7cbcc3f7b0a823a4e473ce",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Function/KL.lean",
+        "Optlib/Function/L1Space.lean",
+        "Optlib/Function/Lsmooth.lean",
+        "Optlib/Function/MinimaClosedFunction.lean",
+        "Optlib/Function/Proximal.lean"
+      ]
+    },
+    {
+      "position": 41,
+      "path": "Optlib/Optimality.lean",
+      "source_sha256": "7c4b479bc78b9ee9d6c4df6a27826776776736fc94b4b40b8cdd90084acb1810",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Optimality/Constrained_Problem.lean",
+        "Optlib/Optimality/OptimalityConditionOfUnconstrainedProblem.lean",
+        "Optlib/Optimality/Weak_Duality.lean"
+      ]
+    },
+    {
+      "position": 42,
+      "path": "Optlib.lean",
+      "source_sha256": "a04af6ded62517c6fcc96d7b8745da671f21b4bcc6236e0f98751fd77b371add",
+      "declaration_candidates": 0,
+      "prerequisite_source_files": [
+        "Optlib/Algorithm.lean",
+        "Optlib/Convex.lean",
+        "Optlib/Differential.lean",
+        "Optlib/Function.lean",
+        "Optlib/Optimality.lean"
+      ]
+    }
+  ]
+}

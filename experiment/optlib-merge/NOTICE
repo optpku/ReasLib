@@ -1,0 +1,20 @@
+Optlib integration attribution
+
+The local Optlib integration plan retains an unchanged source contract snapshot
+of Optlib/Differential/Calculation.lean from optsuite/optlib revision
+5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3 under
+experiment/optlib-merge/docs/contracts/Calculation.source.lean.txt.
+Its original copyright and author attribution are preserved. Optlib distributes
+this source under Apache-2.0. This planning snapshot is not an accepted proof
+migration or an additional public library dependency.
+
+The additive gradient rules in ReasLib/Analysis/Calculus/Gradient/Add.lean
+are adapted from the same Optlib Calculation source. Original authors:
+Chenyi Li, Ziyu Wang and Zaiwen Wen; copyright (c) 2023 Chenyi Li.
+The Apache-2.0 attribution is retained in the module. Proofs use the pinned
+Mathlib API; Optlib is not an additional build dependency. Compilation and
+source-contract acceptance are tracked separately in the Optlib merge ledger.
+
+The scalar rules in ReasLib/Analysis/Calculus/Gradient/SMul.lean are adapted
+from the same Optlib Calculation source and retain its author/copyright notice.
+Real specializations use the generic interfaces rather than duplicate public rules.

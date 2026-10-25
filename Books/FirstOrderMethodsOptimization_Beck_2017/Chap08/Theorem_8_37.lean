@@ -91,10 +91,10 @@ objective. -/
 lemma toDualMap_mem_subdifferential_of_mem_euclideanSubdifferentialAt_toReal
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
     {x v : E} (hx : x ∈ effective_domain f)
-    (hv : v ∈ euclideanSubdifferentialAt (fun y ↦ (f y).toReal) x) :
+    (hv : v ∈ innerProductSubdifferentialAt (fun y ↦ (f y).toReal) x) :
     (toDualMap ℝ E v : Module.Dual ℝ E) ∈ subdifferential f x := by
   -- Rewrite the Euclidean membership into the real-valued subgradient inequality.
-  rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+  rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
     mem_subdifferential, is_subgradient_at_coe_iff] at hv
   rw [mem_subdifferential, is_subgradient_at_iff_forall_mem_effective_domain]
   refine ⟨hx, ?_⟩
@@ -118,7 +118,7 @@ lemma strongly_convex_support_at_optimal_point
     (h_problem : IsConstrainedConvexProblem f C XStar fOpt)
     (h_strong : StrongConvexOn (effective_domain f) σ (fun x ↦ (f x).toReal))
     (hσ : 0 < σ) {x xStar v : E} (hxC : x ∈ C) (hxStar : xStar ∈ XStar)
-    (hv : v ∈ euclideanSubdifferentialAt (fun y ↦ (f y).toReal) x) :
+    (hv : v ∈ innerProductSubdifferentialAt (fun y ↦ (f y).toReal) x) :
     ((f x).toReal - fOpt) + (σ / 2) * ‖x - xStar‖ ^ (2 : ℕ) ≤ inner ℝ v (x - xStar) := by
   -- Route correction: avoid the broken Chapter 5 first-order-support file by shifting `f` by the
   -- affine functional `y ↦ -⟪v, y⟫`. The Euclidean subgradient inequality then says `x`
@@ -131,7 +131,7 @@ lemma strongly_convex_support_at_optimal_point
   have hxStar_dom : xStar ∈ effective_domain f := by
     exact interior_subset (h_problem.feasible_subset_interior_effective_domain hxStar_data.1)
   have hv_support : ∀ y : E, (f y).toReal ≥ (f x).toReal + inner ℝ v (y - x) := by
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff] at hv
     exact hv
   -- The affine shift preserves the effective domain because the added term is always finite.

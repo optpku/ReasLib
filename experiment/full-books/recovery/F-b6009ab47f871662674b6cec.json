@@ -18,7 +18,7 @@
     {
       "source_name": "mem_effective_domain_conjugate_function_strongDual",
       "certificate": "recovered_2",
-      "public_reference": "_root_.mem_effective_domain_conjugate_function_strongDual",
+      "public_reference": "_root_.mem_effective_domain",
       "method": "original_type_proof"
     },
     {
@@ -39,7 +39,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "6b2c4c5b537061a34aed02398384a6b3c3c737dbe4dbecd722e8ae83c6276fe4",
-  "source_target_sha256": "47e5d035002ad815ebe1ad8cb8b3786bf63dfe07ef877ce9eff6c648abc799cc"
+  "certificate_sha256": "c2e69c2321d8a2f0ce7770a7776869ca338acc57869de91e7b37d0e25684cf83",
+  "source_target_sha256": "9024e6ea186fff172c3a4dee4a8182d82123fa0cb2866d07504c7fdbf9cf8daf"
 }

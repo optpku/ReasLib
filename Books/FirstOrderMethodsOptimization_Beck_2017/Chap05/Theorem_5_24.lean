@@ -278,7 +278,7 @@ scalar slope in the Euclidean subdifferential of the line restriction. -/
 lemma lineSlope_mem_euclideanSubdifferential_of_mem_subdifferential
     {f : E → EReal} {x y : E} {t : ℝ} {g : Module.Dual ℝ E}
     (hg : g ∈ ∂f(AffineMap.lineMap x y t)) :
-    g (y - x) ∈ euclideanSubdifferential (fun τ : ℝ ↦ f (AffineMap.lineMap x y τ)) t := by
+    g (y - x) ∈ innerProductSubdifferential (fun τ : ℝ ↦ f (AffineMap.lineMap x y τ)) t := by
   rw [real_slope_mem_euclideanSubdifferential_iff]
   have hz : AffineMap.lineMap x y t ∈ effective_domain f := (mem_subdifferential.mp hg).1
   refine ⟨by simpa [effective_domain] using hz, ?_⟩
@@ -368,7 +368,7 @@ lemma lineRestriction_endpointLowerBound_of_rightDerivLowerBound
     -- Closed convex one-dimensional restrictions are continuous on every finite interval inside
     -- the effective domain.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun z _ ↦ h_ne_bot z)).mono hdom
   have hhasDeriv :
       ∀ t ∈ Set.Ioo (0 : ℝ) 1,
@@ -460,11 +460,11 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 -- Semantic recall: Chapter 5 already provides the source-facing owner
 -- `is_strongly_convex_function`, and Chapter 3 already provides the vector-side owner
--- `euclideanSubdifferential`; the dual-pairing predicates above remain companion bridge forms.
+-- `innerProductSubdifferential`; the dual-pairing predicates above remain companion bridge forms.
 
 /-- The Euclidean/vector-side quadratic lower support inequality from source clause (ii). -/
 def euclidean_subgradient_quadratic_lower_bound (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x : E, ∀ g ∈ euclideanSubdifferential f x, ∀ y ∈ effective_domain f,
+  ∀ x : E, ∀ g ∈ innerProductSubdifferential f x, ∀ y ∈ effective_domain f,
     f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal)
 
 /-- Unfolding `euclidean_subgradient_quadratic_lower_bound` gives exactly the displayed
@@ -472,14 +472,14 @@ first-order lower quadratic support inequality. -/
 theorem euclidean_subgradient_quadratic_lower_bound_iff
     {f : E → EReal} {σ : ℝ} :
     euclidean_subgradient_quadratic_lower_bound f σ ↔
-      ∀ x : E, ∀ g ∈ euclideanSubdifferential f x, ∀ y ∈ effective_domain f,
+      ∀ x : E, ∀ g ∈ innerProductSubdifferential f x, ∀ y ∈ effective_domain f,
         f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
   -- This clause is definitionally the displayed Euclidean quadratic support inequality.
   rfl
 
 /-- The Euclidean/vector-side strong monotonicity inequality from source clause (iii). -/
 def euclidean_subdifferential_strong_monotonicity (f : E → EReal) (σ : ℝ) : Prop :=
-  ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
+  ∀ x y : E, ∀ gₓ ∈ innerProductSubdifferential f x, ∀ gᵧ ∈ innerProductSubdifferential f y,
     σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y)
 
 /-- Unfolding `euclidean_subdifferential_strong_monotonicity` gives exactly the displayed
@@ -487,7 +487,7 @@ strong monotonicity inequality for Euclidean subgradients. -/
 theorem euclidean_subdifferential_strong_monotonicity_iff
     {f : E → EReal} {σ : ℝ} :
     euclidean_subdifferential_strong_monotonicity f σ ↔
-      ∀ x y : E, ∀ gₓ ∈ euclideanSubdifferential f x, ∀ gᵧ ∈ euclideanSubdifferential f y,
+      ∀ x y : E, ∀ gₓ ∈ innerProductSubdifferential f x, ∀ gᵧ ∈ innerProductSubdifferential f y,
         σ * ‖x - y‖ ^ (2 : ℕ) ≤ inner ℝ (gₓ - gᵧ) (x - y) := by
   -- This clause is definitionally the displayed Euclidean strong-monotonicity inequality.
   rfl
@@ -497,14 +497,14 @@ pairings. -/
 lemma existsEuclideanSubgradient_of_memSubdifferential
     [FiniteDimensional ℝ E] {f : E → EReal} {x : E} {g : Module.Dual ℝ E}
     (hg : g ∈ ∂f(x)) :
-    ∃ w ∈ euclideanSubdifferential f x, ∀ u : E, g u = inner ℝ w u := by
+    ∃ w ∈ innerProductSubdifferential f x, ∀ u : E, g u = inner ℝ w u := by
   -- Choose the Riesz vector representing the owner dual witness in the continuous-dual model.
   let gcont : StrongDual ℝ E := LinearMap.toContinuousLinearMap g
   rcases (InnerProductSpace.toDual ℝ E).surjective gcont with
     ⟨w, hw⟩
   refine ⟨w, ?_, ?_⟩
   · -- Rewrite Euclidean membership to the owner subdifferential and recover the original witness.
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential]
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential]
     have hw_dual : (((InnerProductSpace.toDualMap ℝ E w : StrongDual ℝ E) : Module.Dual ℝ E)) = g := by
       ext u
       have hu := congrArg (fun h : StrongDual ℝ E ↦ h u) hw
@@ -522,7 +522,7 @@ Euclidean subgradient at an interior point is bounded above by the canonical rig
 lemma leRightDeriv_of_memEuclideanSubdifferentialOnIoo
     {φ : ℝ → EReal} {a b t s : ℝ} (h_convex : is_convex_function φ)
     (h_ne_bot : ∀ z, φ z ≠ ⊥) (hdom : Set.Icc a b ⊆ effective_domain φ)
-    (ht : t ∈ Set.Ioo a b) (hs : s ∈ euclideanSubdifferential φ t) :
+    (ht : t ∈ Set.Ioo a b) (hs : s ∈ innerProductSubdifferential φ t) :
     s ≤ derivWithin (fun x ↦ (φ x).toReal) (Set.Ioi t) t := by
   let g : ℝ → ℝ := fun x ↦ (φ x).toReal
   have hconv : ConvexOn ℝ (effective_domain φ) g :=
@@ -576,7 +576,7 @@ lemma euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
   -- Convert the Euclidean witness to the owner subgradient used by the already-proved owner-level
   -- quadratic support estimate.
   have hg_owner : (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hg
     exact hg
   have howner :=
     subgradientQuadraticLowerBound_of_strongConvexOn
@@ -588,7 +588,7 @@ lemma euclideanSubgradientQuadraticLowerBound_of_strongConvexOn
 
 /-- Helper for Theorem 5.24: the Euclidean quadratic lower support inequality implies Euclidean
 strong monotonicity after adding the two directional estimates. -/
-lemma euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound
+lemma euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
     {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
     (hquad : euclidean_subgradient_quadratic_lower_bound f σ) :
     euclidean_subdifferential_strong_monotonicity f σ := by
@@ -596,11 +596,11 @@ lemma euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadrati
   -- Recover the owner-domain memberships of the two base points from the Euclidean witnesses.
   have hgₓ_owner :
       (((InnerProductSpace.toDualMap ℝ E gₓ : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hgₓ
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hgₓ
     exact hgₓ
   have hgᵧ_owner :
       (((InnerProductSpace.toDualMap ℝ E gᵧ : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(y) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hgᵧ
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hgᵧ
     exact hgᵧ
   have hx : x ∈ effective_domain f := (mem_subdifferential.mp hgₓ_owner).1
   have hy : y ∈ effective_domain f := (mem_subdifferential.mp hgᵧ_owner).1
@@ -662,6 +662,9 @@ lemma euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadrati
     linarith
   exact hpairing'
 
+
+@[deprecated euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound (since := "2026-10-19")] alias euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound := euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
+
 /-- Helper for Theorem 5.24: the quadratic correction rewrites the shifted affine support term
 into the norm-square difference needed for the half-squared-norm shift. -/
 lemma quadraticShiftCorrection_eq
@@ -680,13 +683,13 @@ support inequality becomes an ordinary affine support inequality. -/
 lemma quadraticShiftSupport_of_euclideanSubgradientQuadraticLowerBound
     {f : E → EReal} {σ : ℝ} (h_ne_bot : ∀ z, f z ≠ ⊥)
     (hquad : euclidean_subgradient_quadratic_lower_bound f σ)
-    {x y u : E} (hu : u ∈ euclideanSubdifferential f x) (hy : y ∈ effective_domain f) :
+    {x y u : E} (hu : u ∈ innerProductSubdifferential f x) (hy : y ∈ effective_domain f) :
     f y - ((((σ / 2) * ‖y‖ ^ (2 : ℕ) : ℝ) : EReal)) ≥
       f x - ((((σ / 2) * ‖x‖ ^ (2 : ℕ) : ℝ) : EReal)) +
         ((inner ℝ (u - σ • x) (y - x) : ℝ) : EReal) := by
   have hu_owner :
       (((InnerProductSpace.toDualMap ℝ E u : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hu
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hu
     exact hu
   have hx : x ∈ effective_domain f := (mem_subdifferential.mp hu_owner).1
   have hxy :
@@ -750,7 +753,7 @@ lemma ambientSlopeLowerBound_of_euclideanStrongMonotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hmono : euclidean_subdifferential_strong_monotonicity f σ)
     {x y : E} {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1)
-    {g : E} (hg : g ∈ euclideanSubdifferential f x)
+    {g : E} (hg : g ∈ innerProductSubdifferential f x)
     {ξ : Module.Dual ℝ E} (hξ : ξ ∈ ∂f(AffineMap.lineMap x y t)) :
     inner ℝ g (y - x) + σ * t * ‖y - x‖ ^ (2 : ℕ) ≤ ξ (y - x) := by
   rcases existsEuclideanSubgradient_of_memSubdifferential hξ with ⟨w, hw, hw_eval⟩
@@ -784,7 +787,7 @@ lemma lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f) (hf_convex : is_convex_function f)
     (hmono : euclidean_subdifferential_strong_monotonicity f σ)
-    {x y : E} {g : E} (hg : g ∈ euclideanSubdifferential f x)
+    {x y : E} {g : E} (hg : g ∈ innerProductSubdifferential f x)
     (hy : y ∈ intrinsicInterior ℝ (effective_domain f)) :
     ∀ t ∈ Set.Ioo (0 : ℝ) 1,
       inner ℝ g (y - x) + σ * t * ‖y - x‖ ^ (2 : ℕ) ≤
@@ -792,7 +795,7 @@ lemma lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicity
   let φ : ℝ → EReal := fun s ↦ f (AffineMap.lineMap x y s)
   have hx_owner :
       (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hg
     exact hg
   have hx : x ∈ effective_domain f := (mem_subdifferential.mp hx_owner).1
   have hy_dom : y ∈ effective_domain f := intrinsicInterior_subset hy
@@ -813,7 +816,7 @@ lemma lineRestriction_rightDerivLowerBound_of_euclideanStrongMonotonicity
   rcases subdifferential_nonempty_at_relativeInterior_point f (AffineMap.lineMap x y t)
       hf_convex hx_t_ri with ⟨ξ, hξ⟩
   have hslope :
-      ξ (y - x) ∈ euclideanSubdifferential φ t :=
+      ξ (y - x) ∈ innerProductSubdifferential φ t :=
     lineSlope_mem_euclideanSubdifferential_of_mem_subdifferential hξ
   have hslope_le :
       ξ (y - x) ≤ derivWithin (fun s ↦ (φ s).toReal) (Set.Ioi t) t :=
@@ -849,13 +852,13 @@ lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
     (hmono : euclidean_subdifferential_strong_monotonicity f σ)
-    {x y g : E} (hg : g ∈ euclideanSubdifferential f x)
+    {x y g : E} (hg : g ∈ innerProductSubdifferential f x)
     (hy : y ∈ intrinsicInterior ℝ (effective_domain f)) :
     f y ≥ f x + ((inner ℝ g (y - x) + (σ / 2) * ‖y - x‖ ^ (2 : ℕ) : ℝ) : EReal) := by
   let φ : ℝ → EReal := fun t ↦ f (AffineMap.lineMap x y t)
   have hx_owner :
       (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hg
     exact hg
   have hx : x ∈ effective_domain f := (mem_subdifferential.mp hx_owner).1
   have hy_dom : y ∈ effective_domain f := intrinsicInterior_subset hy
@@ -911,7 +914,7 @@ lemma euclideanSubgradientQuadraticLowerBound_at_intrinsicInterior
 -- remaining blocker is the endpoint assembly and the `α → 0+` limit back to the boundary point.
 /-- Helper for Theorem 5.24: Euclidean strong monotonicity should imply the Euclidean quadratic
 lower support inequality. -/
-lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity
+lemma euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ}
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f)
@@ -922,7 +925,7 @@ lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongM
   -- toward one relative-interior point, then close the resulting scalar inequality at `α = 0`.
   have hx_owner :
       (((InnerProductSpace.toDualMap ℝ E g : StrongDual ℝ E) : Module.Dual ℝ E)) ∈ ∂ f(x) := by
-    rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential] at hg
+    rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential] at hg
     exact hg
   have hx : x ∈ effective_domain f := (mem_subdifferential.mp hx_owner).1
   rcases intrinsicInterior_effectiveDomain_nonempty_of_proper_convex hf_proper hf_convex with
@@ -959,7 +962,7 @@ lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongM
         Set.Icc (0 : ℝ) 1 ⊆ effective_domain φ :=
       lineMap_mem_effectiveDomain hf_convex hy hz_dom
     simpa [R, φ, yα] using
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (yα α))).mono hφ_dom
   have hinterior_bound : ∀ α ∈ Set.Ioc (0 : ℝ) 1, L α ≤ R α := by
     intro α hα
@@ -1004,6 +1007,9 @@ lemma euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongM
   -- Convert the closed real inequality back to the source quadratic support statement.
   rw [ge_iff_le, hfx, hfy]
   simpa [EReal.coe_add, add_assoc, add_left_comm, add_comm] using hboundaryE
+
+
+@[deprecated euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity (since := "2026-10-19")] alias euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity := euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
 
 /-- Helper for Theorem 5.24: after subtracting `(σ / 2) ‖·‖²`, the Euclidean quadratic support
 inequality yields Jensen's inequality at perturbed interior chord points. -/
@@ -1158,7 +1164,7 @@ lemma isStronglyConvexFunction_of_euclideanSubgradientQuadraticLowerBound
     have htoReal_cont :
         ContinuousOn (fun α ↦ (φ α).toReal) (Set.Icc (0 : ℝ) 1) := by
       exact
-        (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+        (continuousOn_toReal_effective_domain
           hφ_closed hφ_convex (fun α _ ↦ hf_proper.ne_bot (AffineMap.lineMap p q α))).mono hφ_dom
     have hquad_cont :
         ContinuousOn (fun α : ℝ ↦ (σ / 2) * ‖AffineMap.lineMap p q α‖ ^ (2 : ℕ))
@@ -1239,7 +1245,7 @@ extended-real-valued function and a fixed modulus `σ > 0`, the following are eq
 (ii) every Euclidean subgradient gives the quadratic lower support model, and
 (iii) the Euclidean subdifferential is `σ`-strongly monotone. This is the source-facing rendering
 of the textbook first-order characterization of strong convexity. -/
-theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+theorem strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
     [FiniteDimensional ℝ E] (f : E → EReal) (σ : ℝ) (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1260,7 +1266,7 @@ theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicit
     intro hquad
     -- Add the two Euclidean support inequalities directly.
     exact
-      euclideanSubdifferentialStrongMonotonicity_of_euclideanSubgradientQuadraticLowerBound
+      euclidean_subdifferential_strong_monotonicity_of_quadratic_lower_bound
         hf_proper.ne_bot hquad
   tfae_have 2 → 1 := by
     intro hquad
@@ -1272,14 +1278,17 @@ theorem strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicit
     intro hmono
     -- Use the direct Euclidean converse `(iii) → (ii)`.
     exact
-      euclideanSubgradientQuadraticLowerBound_of_euclideanSubdifferentialStrongMonotonicity
+      euclidean_subgradient_quadratic_lower_bound_of_strong_monotonicity
         hf_proper hf_closed hf_convex hmono
   tfae_finish
+
+
+@[deprecated strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity (since := "2026-10-19")] alias strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity := strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
 
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, strong convexity is equivalent to the Euclidean
 subgradient quadratic lower-support inequality. -/
-theorem is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bound
+theorem is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1287,16 +1296,19 @@ theorem is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bo
   -- Read off the first and second clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       0 1
       (by rfl)
       (by rfl)
 
+
+@[deprecated is_strongly_convex_function_iff_euclidean_quadratic_lower_bound (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subgradient_quadratic_lower_bound := is_strongly_convex_function_iff_euclidean_quadratic_lower_bound
+
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, strong convexity is equivalent to strong monotonicity
 of the Euclidean subdifferential. -/
-theorem is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity
+theorem is_strongly_convex_function_iff_euclidean_strong_monotonicity
     [FiniteDimensional ℝ E] {f : E → EReal} {σ : ℝ} (hσ : 0 < σ)
     (hf_proper : IsProperExtendedRealFunction f)
     (hf_closed : LowerSemicontinuous f) (hf_convex : is_convex_function f) :
@@ -1304,11 +1316,14 @@ theorem is_strongly_convex_function_iff_euclidean_subdifferential_strong_monoton
   -- Read off the first and third clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       0 2
       (by rfl)
       (by rfl)
+
+
+@[deprecated is_strongly_convex_function_iff_euclidean_strong_monotonicity (since := "2026-10-19")] alias is_strongly_convex_function_iff_euclidean_subdifferential_strong_monotonicity := is_strongly_convex_function_iff_euclidean_strong_monotonicity
 
 /-- Companion theorem: for a proper closed convex extended-real-valued function on a
 finite-dimensional real inner-product space, the Euclidean subgradient quadratic lower-support
@@ -1323,7 +1338,7 @@ theorem
   -- Read off the second and third clauses from the assembled TFAE.
   exact
     List.TFAE.out
-      (strongConvexOn_tfae_subgradient_quadratic_lower_bound_strong_monotonicity
+      (strong_convexity_tfae_quadratic_lower_bound_strong_monotonicity
         f σ hσ hf_proper hf_closed hf_convex)
       1 2
       (by rfl)

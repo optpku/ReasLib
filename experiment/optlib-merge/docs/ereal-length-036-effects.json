@@ -1,0 +1,136 @@
+{
+  "revision_id": "ereal-length-036",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "source_map_entries_unchanged": true,
+  "no_core_content_reduction": true,
+  "complete_owner_exports_before": 19,
+  "complete_owner_exports_after": 24,
+  "existing_full_types_alpha_exact": 19,
+  "existing_definition_bodies_preserved": 2,
+  "new_public_theorems": 5,
+  "new_public_definitions": 0,
+  "new_compiler_helpers": 0,
+  "new_global_instances": 0,
+  "new_compatibility_aliases": 0,
+  "new_public_modules": 1,
+  "new_mathematical_module": "ReasLib.Optimization.Algorithms.ProximalGradient.Convergence",
+  "public_modules_before": 374,
+  "public_modules_after": 375,
+  "changed_existing_formal_modules": 5,
+  "new_formal_modules": 1,
+  "unchanged_formal_modules_byte_exact": 369,
+  "core_modules_compiled": 9,
+  "consumers_compiled": 74,
+  "old_proof_fragments_shared_faithfully": 2,
+  "old_complete_statements_changed": 0,
+  "finite_length_established": true,
+  "trajectory_convergence_established": true,
+  "cluster_existence_established": true,
+  "same_limit_value_and_criticality": true,
+  "canonical_existing_interface_reuses": 5,
+  "canonical_existing_interface_names": [
+    "summable_dist_of_kl_of_compact",
+    "is_l_smooth_on.proximal_gradient_orbit_energy_ereal",
+    "is_l_smooth_on.proximal_gradient_frechet_residual_ereal",
+    "is_l_smooth_on.proximal_gradient_tendsto_value_of_mapClusterPt_of_descent_ereal",
+    "is_l_smooth_on.proximal_gradient_critical_of_tendsto_ereal"
+  ],
+  "new_public_declarations": [
+    {
+      "name": "HasKLAtEReal.hasKLAt_of_finite_band",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Basic",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.proximal_gradient_summable_steps_kl_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.Convergence",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.proximal_gradient_sufficient_descent_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.ExtendedReal",
+      "kind": "theorem"
+    },
+    {
+      "name": "summable_dist_of_kl_ereal_of_compact",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Convergence",
+      "kind": "theorem"
+    },
+    {
+      "name": "is_l_smooth_on.proximal_gradient_tendsto_critical_kl_ereal",
+      "owner": "ReasLib.Optimization.Algorithms.ProximalGradient.Convergence",
+      "kind": "theorem"
+    }
+  ],
+  "shared_proof_groups": [
+    {
+      "core": "HasKLAtEReal.hasKLAt_of_finite_band",
+      "consumers": [
+        "IsCompact.exists_uniform_kl_inequality_ereal",
+        "summable_dist_of_kl_ereal_of_compact"
+      ],
+      "mathematical_role": "Faithfully moves the former Uniform hscalar argument to a finite-band transport theorem, preserving finitevalues/upperbandfiniteness and retainingexternal slope."
+    },
+    {
+      "core": "is_l_smooth_on.proximal_gradient_sufficient_descent_ereal",
+      "consumers": [
+        "is_l_smooth_on.proximal_gradient_summable_step_squares_ereal",
+        "is_l_smooth_on.proximal_gradient_summable_steps_kl_ereal"
+      ],
+      "mathematical_role": "Faithfully shares original realorbitenergy/positivecoefficient/quadraticdescent blocks; original square-sum lowerbound stilldischargesorbitnoBottom."
+    }
+  ],
+  "mathematical_effects": [
+    "EReal metric KL finite-length core transports finiteorbitrepresentatives andcommonfiniteclusterlevel through aproof-local chart andinvokesoldrealmetriccriterion. PseudoMetricSpaceonly,nocompleteassumption.",
+    "CanonicalgradientPG residual gives the normStrongDual slope atz(n+1) withbeta=1/m+L viaFréchet-to-strong inclusion andtoDualMapisometry. SameF/slope throughout.",
+    "AtALLclusterpoints KL itselfprovidesfiniteF, thenfiniteg byfinite f andCanLift; noextraclusterfinitenesshypothesis.034value matching identifies commonlevel.",
+    "Uniformsmallsteps/positive lowersteps,finiteinitialg/finite real orbitlowerbound,compactclosure,clusterLSC g andERealKL yield finite total normlength. No stepconvergence/convexity/finite-dimensionalityassumption.",
+    "CompleteSpace plus finite length yieldsactualnormconvergence; terminalp has SAMEobjectivevalueconvergence andstronglimitingcriticality."
+  ],
+  "boundaries": [
+    "Convergence conclusions are conditional on the explicit KL/compactness/descent/finiteenergy assumptions, not unconditional algorithm guarantees.",
+    "Compact orbitclosure remains explicit in infinite dimensions; boundedness is not substituted.",
+    "Strong limiting subdifferential is norm-sequential/value-attentive; weak-star closure is not identified.",
+    "No globaltoReal,publicchart,chartregularity orchartsubdifferentialidentification.",
+    "Actual discrete projection test uses a local energy gap forKL; it is not a nonempty-band test."
+  ],
+  "consumer_evidence": [
+    "Actualnonconstant z0=1 thenz_n=0,nonconvexC={0,1},linear f=id,g=extendedindicator,steps2/1alternate andcentresoscillate.",
+    "Testproves ALLproxupdates,finiteinitialvalue/finite realenergybound,compactclosure,clusterLSC andallclusterKL, thenappliesnewfinite-length ANDsamepointterminaltheorems.",
+    "Existingrecoveryconsumers rerun throughaffectedclosure,including originalOptlibsourceproof/resources andBCD contracts."
+  ],
+  "core_preservation": "19oldcompletepublictypes and2olddefinitionbodies alphaexact. Uniform hscalar andoldPGsquare-sum proof fragments faithfully moved tosharedcores; allotheroldformalcontent exact apartfromoneOptimizationimport.369otheroldformalmodules byteexact, all815sourceentries/contracts/gates/effectgraphs unchanged.",
+  "historical_evidence_policy": "Fresh035baseline validator passed on exact25776bf thenfreshbeforeexport of4oldmathowners19constants/2definitions. NewPGmathownerhasnooldbaseline;rootOptimizationimport-onlyseparatelybyteguarded. Exporterboundtobase035reviewedtrustedexportcheck. Historicalreceipts reused notrerun; current036delta fullyserialcompiled/audited.",
+  "readme_unchanged": true,
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/ereal-length-036/compile-results.json",
+      "sha256": "9893f1680b8edf75cf81c4cf1a4b4a6f4e285a78888534b5b618b6c23a4a62cf"
+    },
+    "exports": {
+      "path": "experiment/optlib-merge/runtime/ereal-length-036/after-exports.json",
+      "sha256": "2f851155e390881ac16fdd6c0e0052040f6bf7f1ab746a461ab2b1b58ebad61b"
+    },
+    "before_export_check": {
+      "path": "experiment/optlib-merge/runtime/ereal-length-036/before-export-check.json",
+      "sha256": "769551b8c6d31fde66a441810d1727756dbe44b924ce8c50060ca90ae57b3d45"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/ereal-length-036/baseline-receipt.json",
+      "sha256": "aa648b5a29f6a22b62c2c923b50eb41a78998bc696d1731abe98e06af1f25d5a"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/ereal-length-036/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    }
+  },
+  "comment_only_correction": {
+    "path": "experiment/optlib-merge/runtime/ereal-length-036/comment-correction-1/audit.json",
+    "sha256": "3540fb86ccc5dcced24484908352361e48c3850e015a8012301007abca308e8d"
+  }
+}

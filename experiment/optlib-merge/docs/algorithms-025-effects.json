@@ -1,0 +1,45 @@
+{
+  "revision_id": "algorithms-025",
+  "original_source_count": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_integration_units": 439,
+  "new_source_acceptances": 0,
+  "private_source_conclusions_retained": 168,
+  "new_public_mathematical_helpers": 1,
+  "new_public_definitions": 0,
+  "new_private_joint_core": 1,
+  "new_compiler_auxiliaries": 0,
+  "existing_public_full_types_rechecked": 11,
+  "shared_rate": {
+    "former_proof_sites": 2,
+    "shared_core": 1,
+    "actual_callers": [
+      "is_l_smooth_on.gradient_descent_rate",
+      "is_l_smooth_on.proximal_gradient_rate"
+    ],
+    "helper": "Antitone.le_div_mul_succ_of_mul_le_sub",
+    "signed_gap_allowed": true
+  },
+  "admm": {
+    "old_terminal_conclusions": 18,
+    "retained_terminal_conclusions": 18,
+    "joint_limit_corollaries": 14,
+    "potential_multiple_limit": 1,
+    "independent_pointwise_bounds": 3,
+    "rewritten_proofs_including_terminal": 19,
+    "phantom_class_removed": 1,
+    "old_context_records": 2,
+    "new_orbit_records": 1,
+    "redundant_lsc_fields_removed": 2,
+    "unneeded_center_parameters_removed": 16,
+    "lines_before": 2533,
+    "lines_after": 2379
+  },
+  "historical_primary_graphs_and_counts_unchanged": true,
+  "meaning": "真实证明复用：GD/PG共用有符号目标差的平均/望远镜率核心；ADMM固定同一聚点后只证明一次联合收敛。18原结论仍完整保留，不将私有推论减少或新增helper虚计为新增来源归并。",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/algorithms-025-plan.json",
+    "sha256": "feacf6f939941bd0e386e206eeb9e4bb59593d1f5cc93f4189c237ee0290343f"
+  }
+}

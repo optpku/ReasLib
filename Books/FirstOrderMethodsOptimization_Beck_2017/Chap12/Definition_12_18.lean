@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Analysis.Normed.Lp.PiLp
+import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Analysis.Normed.Group.Basic
+import Mathlib.Data.ENNReal.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_17
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_15
@@ -61,7 +64,7 @@ class IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem
     ∃ Rα : PosReal,
       DualBlockProximalGradient.IsSuperlevelRadius f g α Rα
 
-namespace IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem
+namespace DualBlockProximalGradient
 
 variable {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}
 
@@ -84,6 +87,6 @@ theorem bounded_dual_superlevel_distance_to_optimal_set
   refine (Metric.infDist_le_dist_of_mem hyStarLp_mem).trans ?_
   simpa [dist_eq_norm] using hRα y yStarLp hy hyStarLp
 
-end IsDualBlockProximalGradientSuperlevelDistanceBoundedProblem
+end DualBlockProximalGradient
 
 end

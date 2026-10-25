@@ -412,7 +412,7 @@ theorem coordinatewise_negative_gradient_mem_euclideanSubdifferential_of_coordin
     (hcoord : is_coordinatewise_minimum F xStar) :
     ∀ i : Fin p,
       -((∇ (fun y : (i : Fin p) → Ei i ↦ (f y).toReal) xStar) i) ∈
-        euclideanSubdifferential (g i) (xStar i) := by
+        innerProductSubdifferential (g i) (xStar i) := by
   intro i
   have hxSep :
       xStar ∈ effective_domain (separableSum g) :=
@@ -555,7 +555,7 @@ theorem coordinatewise_negative_gradient_mem_euclideanSubdifferential_of_coordin
     -- Rewrite the stationary dual vector into the Euclidean subgradient spelling on `Ei i`.
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
-  rw [mem_euclideanSubdifferential_iff]
+  rw [mem_innerProductSubdifferential_iff]
   simpa [hnegDual] using hstationary.2
 
 /-- Lemma 14.2: under the standing composite-model assumptions from Assumption 14.6, every

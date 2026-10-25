@@ -1,0 +1,43 @@
+{
+  "revision_id": "architecture-003",
+  "status": "accepted",
+  "implementation_commit": "8318f78a93eea9d5b12f799d0b9ec19b7be74acf",
+  "accepted_sources": 473,
+  "all_source_ids": 815,
+  "source_theorem_lemma": 389,
+  "primary_interfaces": 253,
+  "new_primary": 131,
+  "existing_theorem_interfaces": 120,
+  "existing_definitions": 2,
+  "public_helpers": 10,
+  "new_public": 0,
+  "fresh_full_types": 24,
+  "fresh_data_bodies": 14,
+  "new_usage_examples": 10,
+  "new_named_interface_bridges": 2,
+  "historical_smoke_count_delta_correction_pending": 1,
+  "next_source_ids": [
+    "OPTLIB-0748",
+    "OPTLIB-0749",
+    "OPTLIB-0750",
+    "OPTLIB-0751",
+    "OPTLIB-0752",
+    "OPTLIB-0753",
+    "OPTLIB-0754",
+    "OPTLIB-0755",
+    "OPTLIB-0756",
+    "OPTLIB-0757"
+  ],
+  "next_source_semantic_gate": "748–751 preserve source4.13 sequencecone and prove forward inclusion into modern positive tangent cone;752–757retainunusedComplete.",
+  "quota_used_percent": 80,
+  "local_only": true,
+  "pushed": false,
+  "final_checks_passed": [
+    "check_architecture.py",
+    "merge_list.py",
+    "check_source_manifest_integrity.py (8)",
+    "check_merge_statistics.py",
+    "check_owner_revision_integrity.py (14)"
+  ],
+  "test_fixture_review": "experiment/optlib-merge/docs/architecture-003-test-review.json"
+}

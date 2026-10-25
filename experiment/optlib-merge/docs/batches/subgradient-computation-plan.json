@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/Subgradient.lean",
+  "source_sha256": "efa09bf56a5f930e115fe283b520672b333a22bc8494718a9e77302575448361",
+  "target_baseline": "b1ae2051cddd11ef90ef002797c95c1eefab5c5d",
+  "selected_source_ids": [
+    "OPTLIB-0528",
+    "OPTLIB-0529",
+    "OPTLIB-0530",
+    "OPTLIB-0531",
+    "OPTLIB-0532",
+    "OPTLIB-0533",
+    "OPTLIB-0534"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0528",
+      "source_name": "HasSubgradientAt.pos_smul",
+      "source_kind": "theorem",
+      "source_header": "theorem HasSubgradientAt.pos_smul {c : ℝ} (h : HasSubgradientAt f g x) (hc : 0 < c) :\n    HasSubgradientAt (c • f) (c • g) x",
+      "target_name": "subdifferentialWithinAt_pos_smul",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean"
+    },
+    {
+      "source_id": "OPTLIB-0529",
+      "source_name": "SubderivAt.pos_smul",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.pos_smul {c : ℝ} (hc : 0 < c) :\n    SubderivAt (c • f) x = c • (SubderivAt f x)",
+      "target_name": "subdifferentialWithinAt_pos_smul",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean"
+    },
+    {
+      "source_id": "OPTLIB-0530",
+      "source_name": "SubderivAt.add_subset",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.add_subset {f₁ f₂ : E → ℝ} :\n    ∀ (x : E), SubderivAt f₁ x + SubderivAt f₂ x ⊆ SubderivAt (f₁ + f₂) x",
+      "target_name": "sum_subdifferential_subset_subdifferential_add",
+      "target_file": "ReasLib/Analysis/Convex/Subdifferential.lean"
+    },
+    {
+      "source_id": "OPTLIB-0531",
+      "source_name": "leq_tendsto_zero",
+      "source_kind": "lemma",
+      "source_header": "private lemma leq_tendsto_zero {a : ℝ} (h : ∀ t > 0, 0 < a + t) : 0 ≤ a",
+      "target_name": "le_of_forall_pos_lt_add",
+      "target_file": ".lake/packages/mathlib/Mathlib/Algebra/Order/Group/Unbundled/Basic.lean"
+    },
+    {
+      "source_id": "OPTLIB-0532",
+      "source_name": "SubderivAt.add",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt.add {f₁ f₂ : E → ℝ} (h₁ : ConvexOn ℝ univ f₁) (h₂: ConvexOn ℝ univ f₂)\n    (hcon : ContinuousOn f₁ univ) :\n    ∀ (x : E), SubderivAt f₁ x + SubderivAt f₂ x = SubderivAt (f₁ + f₂) x",
+      "target_name": "subdifferentialAt_add_eq_of_continuousAt",
+      "target_file": "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean"
+    },
+    {
+      "source_id": "OPTLIB-0533",
+      "source_name": "SubderivAt_of_norm_at_zero",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt_of_norm_at_zero : SubderivAt (fun (x : E) => ‖x‖) 0 = {g | ‖g‖ ≤ 1}",
+      "target_name": "strongDualSubdifferential_norm_zero_eq_closedBall",
+      "target_file": "ReasLib/Analysis/Convex/StrongDualSubdifferential.lean"
+    },
+    {
+      "source_id": "OPTLIB-0534",
+      "source_name": "SubderivAt_abs",
+      "source_kind": "theorem",
+      "source_header": "theorem SubderivAt_abs (x : ℝ) :\n    SubderivAt abs x = if x = 0 then Icc (-1) 1 else {Real.sign x}",
+      "target_name": "euclideanSubdifferentialAt_abs",
+      "target_file": "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean": [
+      "subdifferentialWithinAt_pos_smul"
+    ],
+    "ReasLib/Analysis/Convex/SupportContinuous.lean": [
+      "LinearMap.continuous_of_support_at_continuousAt"
+    ],
+    "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean": [
+      "subdifferentialAt_add_eq_of_continuousAt"
+    ],
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean": [
+      "euclideanSubdifferentialAt_abs"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_interface_headers": {
+    "subdifferentialWithinAt_pos_smul": "theorem subdifferentialWithinAt_pos_smul {E : Type*}\n    [SeminormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : E → ℝ} {s : Set E} {x : E} {c : ℝ} (hc : 0 < c) :\n    subdifferentialWithinAt (c • f) s x = c • subdifferentialWithinAt f s x",
+    "LinearMap.continuous_of_support_at_continuousAt": "theorem LinearMap.continuous_of_support_at_continuousAt {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f : E → ℝ} {x : E} (p : Module.Dual ℝ E) (hc : ContinuousAt f x)\n    (hp : ∀ y, f x + p (y-x) ≤ f y) : Continuous p",
+    "subdifferentialAt_add_eq_of_continuousAt": "theorem subdifferentialAt_add_eq_of_continuousAt {E : Type*}\n    [NormedAddCommGroup E] [NormedSpace ℝ E]\n    {f₁ f₂ : E → ℝ} {x : E} (h₁ : ConvexOn ℝ univ f₁)\n    (h₂ : ConvexOn ℝ univ f₂) (hc : ContinuousAt f₁ x) :\n    subdifferentialAt (f₁+f₂) x = subdifferentialAt f₁ x + subdifferentialAt f₂ x",
+    "euclideanSubdifferentialAt_abs": "theorem euclideanSubdifferentialAt_abs (x : ℝ) :\n    euclideanSubdifferentialAt abs x = if x=0 then Icc (-1) 1 else {Real.sign x}"
+  },
+  "public_helper_declarations": [
+    "LinearMap.continuous_of_support_at_continuousAt"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "existing_interface_kinds": {
+    "sum_subdifferential_subset_subdifferential_add": "theorem",
+    "le_of_forall_pos_lt_add": "theorem",
+    "strongDualSubdifferential_norm_zero_eq_closedBall": "theorem"
+  },
+  "semantic_invariants": [
+    "Seven remaining source declarations; source531 remains private in recovery.",
+    "Strictly positive scalar, arbitrary domain/basepoint.",
+    "Sum core normed without finite-dimensional or completeness assumptions; only first summand point-continuous.",
+    "Algebraic to continuous helper proven independently of sum by squeeze at zero, so no circular recovery.",
+    "Source inverse Riesz stays in original CompleteSpace environment.",
+    "All previous owner files unchanged."
+  ],
+  "proof_dag": {
+    "LinearMap.continuous_of_support_at_continuousAt": [
+      "Filter.Tendsto.squeeze",
+      "continuous_of_tendsto_nhds_zero"
+    ],
+    "subdifferentialAt_add_eq_of_continuousAt": [
+      "subdifferential_add_eq_sum_subdifferential_at_commonInterior",
+      "LinearMap.continuous_of_support_at_continuousAt",
+      "sum_subdifferential_subset_subdifferential_add"
+    ],
+    "euclideanSubdifferentialAt_abs": [
+      "subdifferentialWithinAt_eq_singleton",
+      "strongDualSubdifferential_norm_zero_eq_closedBall",
+      "hasDerivAt_abs"
+    ]
+  },
+  "write_set": [
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean",
+    "ReasLib/Analysis/Convex/SupportContinuous.lean",
+    "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/SubdifferentialWithin/Scalar.lean": "c8d1917656879ad72e0fdf538ad7e0d37e92f18c0789a51f1f530ee712feeb49",
+    "ReasLib/Analysis/Convex/SupportContinuous.lean": "4cfb5ffed425f1dbdcef3f7f9781a9cb264305a8036e87a751aac54dacfc7ddf",
+    "ReasLib/Analysis/Convex/ContinuousSubdifferentialSum.lean": "4806765e8b194be53be8d3593941abe88037cc662b16ab9a3f12c768c9c45476",
+    "ReasLib/Analysis/Convex/EuclideanSubdifferentialAbs.lean": "d04edca577efc2ca87b7db0f33008d5cdf55df6045a7aab57cd7e2bb10c13009"
+  }
+}

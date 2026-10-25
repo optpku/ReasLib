@@ -194,11 +194,11 @@ lemma l1_norm_le_one_of_dotProduct_le_linf
 `ℓ₁`-unit vectors that attain the support value at the base point. -/
 lemma mem_euclideanSubdifferentialAt_linf_iff
     {x z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x ↔
       ‖z‖₁ ≤ 1 ∧ (toDualMap ℝ E z) x = ‖ofLp x‖ := by
   constructor
   · intro hz
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff] at hz
     -- Test the subgradient inequality at `0` and `2 • x` to recover the support equality.
     have hzero : ‖ofLp (0 : E)‖ ≥ ‖ofLp x‖ + (toDualMap ℝ E z) (0 - x) := hz 0
@@ -245,7 +245,7 @@ lemma mem_euclideanSubdifferentialAt_linf_iff
           simp
     exact ⟨l1_norm_le_one_of_dotProduct_le_linf z hsupport, hpairEq⟩
   · rintro ⟨hzNorm, hpairEq⟩
-    rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
       mem_subdifferential, is_subgradient_at_coe_iff]
     intro y
     -- Combine the dual support bound with the attained support value at `x`.
@@ -271,7 +271,7 @@ lemma mem_euclideanSubdifferentialAt_linf_iff
 the `ℓ₁` unit-ball condition. -/
 lemma mem_euclideanSubdifferentialAt_linf_zero_iff_l1_norm_le_one
     {z : E} :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) (0 : E) ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) (0 : E) ↔
       ‖z‖₁ ≤ 1 := by
   -- Specialize the support-value characterization to the origin.
   rw [mem_euclideanSubdifferentialAt_linf_iff]
@@ -295,7 +295,7 @@ lemma signedActiveVector_mem_euclideanSubdifferentialAt_linf_of_mem_activeCoordi
     {x : E} (hx : x ≠ 0) {coeff : ι → ℝ}
     (hcoeff : coeff ∈ activeCoordinateFace (fun i ↦ |ofLp x i|)) :
     toLp 2 (fun i ↦ coeff i * Real.sign (ofLp x i)) ∈
-      euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x := by
+      innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x := by
   classical
   letI : Nonempty ι := nonemptyIndex_of_ne_zero hx
   rcases mem_activeCoordinateFace_iff.mp hcoeff with ⟨hSimplex, hInactive⟩
@@ -361,7 +361,7 @@ lemma signedActiveVector_mem_euclideanSubdifferentialAt_linf_of_mem_activeCoordi
 taking the absolute coefficients, which form the active-coordinate simplex face. -/
 lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf
     {x z : E} (hx : x ≠ 0)
-    (hz : z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x) :
+    (hz : z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x) :
     let coeff : ι → ℝ := fun i ↦ |ofLp z i|
     coeff ∈ activeCoordinateFace (fun i ↦ |ofLp x i|) ∧
       z = toLp 2 (fun i ↦ coeff i * Real.sign (ofLp x i)) := by
@@ -526,7 +526,7 @@ lemma absCoeff_mem_activeCoordinateFace_of_mem_euclideanSubdifferentialAt_linf
   simpa using hz_coord i
 
 /- Proposition 3.24 is a `bridge/view` item for the Chapter 3 owner `subdifferentialAt`, and its
-public vector-side owner is `euclideanSubdifferentialAt`. Proposition 3.23 already identifies the
+public vector-side owner is `innerProductSubdifferentialAt`. Proposition 3.23 already identifies the
 coordinatewise-max Euclidean subdifferential with `activeCoordinateFace`; the only additional
 source-facing content here is the signed active-coordinate description of the `ℓ∞`
 subdifferential. The zero case is stated directly using the canonical Euclidean `ℓ₁` unit ball on
@@ -546,7 +546,7 @@ combinations `∑_{i ∈ I(x)} λ_i sign (x_i) e_i` supported on the active coor
 `I(x) = {i | |x i| = ‖x‖∞}`. -/
 theorem euclidean_subdifferentialAt_linf_eq_piecewise
     (x : E) :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x =
+    innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x =
       if x = 0 then
         {z : E | ‖z‖₁ ≤ 1}
       else
@@ -578,7 +578,7 @@ theorem euclidean_subdifferentialAt_linf_eq_piecewise
 is exactly the signed active-coordinate parametrization from Proposition 3.23. -/
 theorem mem_euclideanSubdifferentialAt_linf_iff_exists_signed_activeCoordinateFace
     {x z : E} (hx : x ≠ 0) :
-    z ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x ↔
+    z ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x ↔
       ∃ coeff : ι → ℝ,
         coeff ∈ activeCoordinateFace (fun i ↦ |ofLp x i|) ∧
           z = toLp 2 (fun i ↦ coeff i * Real.sign (ofLp x i)) := by
@@ -592,7 +592,7 @@ theorem mem_euclideanSubdifferentialAt_linf_iff_exists_signed_activeCoordinateFa
 /-- At the origin, the Euclidean/vector-side subdifferential of `x ↦ ‖x‖∞` is the canonical
 `ℓ₁` unit ball in `EuclideanSpace ℝ ι`. -/
 @[simp] theorem euclidean_subdifferentialAt_linf_zero_eq_l1_unitBall :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) (0 : E) =
+    innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) (0 : E) =
       {z : E | ‖z‖₁ ≤ 1} := by
   simpa using euclidean_subdifferentialAt_linf_eq_piecewise (0 : E)
 
@@ -600,7 +600,7 @@ theorem mem_euclideanSubdifferentialAt_linf_iff_exists_signed_activeCoordinateFa
 active-coordinate face from Proposition 3.23. -/
 theorem euclidean_subdifferentialAt_linf_eq_signed_activeCoordinateFace
     (x : E) (hx : x ≠ 0) :
-    euclideanSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x =
+    innerProductSubdifferentialAt (fun y : E ↦ ‖ofLp y‖) x =
       (fun coeff : ι → ℝ ↦ toLp 2 fun i ↦ coeff i * Real.sign (ofLp x i)) ''
         activeCoordinateFace (fun i ↦ |ofLp x i|) := by
   simpa [hx] using euclidean_subdifferentialAt_linf_eq_piecewise x

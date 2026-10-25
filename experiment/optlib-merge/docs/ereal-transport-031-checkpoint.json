@@ -1,0 +1,47 @@
+{
+  "revision_id": "ereal-transport-031",
+  "status": "accepted",
+  "base_commit": "229542ab2a9b448d703fbf9d23d58ec1c6755f8a",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/ereal-transport-031-validation.json",
+    "sha256": "ae407c4a2991c868e0b697023d67cbf33378a7d2adcae4fce66f5c55ff651a25"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_ereal_transport.py",
+    "sha256": "9d0600347f96e7624ccc1f5e5c542b6f26b9392d30e3c63332c55585dfc78e26"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/ereal-transport-031-effects.json",
+    "sha256": "09d6a0a634eece56b05809404b048e00a559aead31aca0a008135a8374d942f8"
+  },
+  "no_core_content_reduction": true,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "source_map_entries_unchanged": true,
+  "existing_complete_public_types_preserved": 10,
+  "unchanged_other_formal_modules_byte_exact": 372,
+  "new_public_theorems": 2,
+  "new_public_definitions": 0,
+  "new_public_modules": 0,
+  "core_modules_compiled": 4,
+  "consumers_compiled": 52,
+  "convergent_orbit_is_assumed": true,
+  "continuous_refinement_policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+  },
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_observation": {
+    "used_percent": 38,
+    "resets_at": 1793382106,
+    "window_duration_minutes": 10080
+  },
+  "accepted_at_local_date": "2026-10-25",
+  "timezone": "Asia/Shanghai",
+  "accepted_at_utc": "2026-10-24T18:39:38.520238+00:00"
+}

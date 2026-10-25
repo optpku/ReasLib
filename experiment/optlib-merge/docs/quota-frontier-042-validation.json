@@ -1,0 +1,40 @@
+{
+  "result": "passed",
+  "revision_id": "quota-frontier-042",
+  "base_commit": "b53f78d0f11289d6980bb89de14a70638a073d49",
+  "plan": {
+    "path": "experiment/optlib-merge/docs/quota-frontier-042-plan.json",
+    "sha256": "caa186c0f5f41aeef6eadd73348d839556681e8f65a33c2b6de8976abfc060ac"
+  },
+  "policy": {
+    "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+    "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/quota-frontier-042-effects.json",
+    "sha256": "19beb31ab691e3413c01cc14e7706c0680e0e1651f42afa7c6621d16d681a93c"
+  },
+  "mathematical_baseline_checkpoint": {
+    "path": "experiment/optlib-merge/docs/pg-explicit-041-checkpoint.json",
+    "sha256": "23bd6c1fcfc7cef475545c5d901a77d563ec529dcbc0476023fac09eac4f76bf"
+  },
+  "mathematical_baseline_validation": {
+    "path": "experiment/optlib-merge/docs/pg-explicit-041-validation.json",
+    "sha256": "e5a35b7d6811cab3bb9198a6c935cb1c8204c5caf65e02f811bdf8c3316ed36b"
+  },
+  "mathematical_changes": 0,
+  "formal_modules_byte_exact": 377,
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_obligations_preserved": 168,
+  "compile_checks": 0,
+  "old_guards_unchanged": true,
+  "source_entries_gates_graphs_unchanged": true,
+  "used_percent_ceiling": 75,
+  "stop_new_proofs_at_used_percent": 73,
+  "active_status": "ACTIVE",
+  "local_only": true,
+  "pushed": false
+}

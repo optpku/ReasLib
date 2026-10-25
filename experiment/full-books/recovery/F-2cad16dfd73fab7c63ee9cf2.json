@@ -6,20 +6,17 @@
     {
       "source_name": "instTheorem72NormedAddCommGroupMatrix",
       "certificate": "recovered_0",
-      "public_reference": "_root_.instTheorem72NormedAddCommGroupMatrix",
-      "method": "original_definition_rfl"
+      "method": "complete_original_removed_local_instance_and_kernel_axiom_audit"
     },
     {
       "source_name": "instTheorem72NormedSpaceMatrix",
       "certificate": "recovered_1",
-      "public_reference": "_root_.instTheorem72NormedSpaceMatrix",
-      "method": "original_definition_rfl"
+      "method": "complete_original_removed_local_instance_and_kernel_axiom_audit"
     },
     {
       "source_name": "instTheorem72InnerProductSpaceMatrix",
       "certificate": "recovered_2",
-      "public_reference": "_root_.instTheorem72InnerProductSpaceMatrix",
-      "method": "original_definition_rfl"
+      "method": "complete_original_removed_local_instance_and_kernel_axiom_audit"
     },
     {
       "source_name": "matrix_inner_eq_sum_mul",
@@ -96,31 +93,31 @@
     {
       "source_name": "hermitian_eigenvalues_monovary",
       "certificate": "recovered_15",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2.0.hermitian_eigenvalues_monovary\")",
+      "public_reference": "_root_.hermitian_eigenvalues_monovary",
       "method": "original_type_proof"
     },
     {
       "source_name": "orthogonal_entrywise_sq_mem_doubly_stochastic",
       "certificate": "recovered_16",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2.0.orthogonal_entrywise_sq_mem_doubly_stochastic\")",
+      "public_reference": "_root_.orthogonal_entrywise_sq_mem_doubly_stochastic",
       "method": "original_type_proof"
     },
     {
       "source_name": "diagonal_conj_entry",
       "certificate": "recovered_17",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2.0.diagonal_conj_entry\")",
+      "public_reference": "_root_.diagonal_conj_entry",
       "method": "original_type_proof"
     },
     {
       "source_name": "orthogonal_trace_reduction",
       "certificate": "recovered_18",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2.0.orthogonal_trace_reduction\")",
+      "public_reference": "_root_.orthogonal_trace_reduction",
       "method": "original_type_proof"
     },
     {
       "source_name": "doubly_stochastic_dotProduct_le_of_monovary",
       "certificate": "recovered_19",
-      "public_reference": "(recoveryPrivate% \"_private.Books.FirstOrderMethodsOptimization_Beck_2017.Chap07.Theorem_7_2.0.doubly_stochastic_dotProduct_le_of_monovary\")",
+      "public_reference": "_root_.doubly_stochastic_dotProduct_le_of_monovary",
       "method": "original_type_proof"
     },
     {
@@ -183,7 +180,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "2d1ebb8c2f1cfa4f9b9f1f603be7b47a8d4751cf2742be8e10e9a9ce98c28eff",
-  "source_target_sha256": "c6afe2f3eb0a3f1091a68bb3e8cda7507c6237c0b27b9582992d4715cef53389"
+  "certificate_sha256": "2600e872d31cdf8448f41191802cf5e1702aba624543b769bcb5aff556dc1aa6",
+  "source_target_sha256": "8b11ace0f13d35bfd09aef924df26dfa3744184df1da8ec447fd738788e2d3b6"
 }

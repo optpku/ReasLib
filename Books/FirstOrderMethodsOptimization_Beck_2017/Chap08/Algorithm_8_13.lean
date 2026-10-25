@@ -159,7 +159,7 @@ def incremental_projected_subgradient_method_is_admissible {m : ℕ}
               C hC_nonempty hC_closed hC_convex t g x0 k)
             i)
           i ∈
-        euclideanSubdifferentialAt (f i)
+        innerProductSubdifferentialAt (f i)
           (incremental_projected_subgradient_inner_iterate
             C hC_nonempty hC_closed hC_convex t g k
             (incremental_projected_subgradient_method
@@ -245,7 +245,7 @@ theorem incremental_projected_subgradient_method_component_mem
         f C hC_nonempty hC_closed hC_convex t g x0)
     (k : ℕ) (i : Fin m) :
     g k x[k, (i : ℕ)] i ∈
-      euclideanSubdifferentialAt (f i) (x[k, (i : ℕ)] : E) := by
+      innerProductSubdifferentialAt (f i) (x[k, (i : ℕ)] : E) := by
   -- The admissibility predicate stores the componentwise subgradient clause in its second field.
   exact h.2 k i
 

@@ -24,7 +24,7 @@ member through Proposition 3.17's owner-set identification
 viewed in the dual via the Euclidean identification belongs to the subdifferential `∂ f(x)`. -/
 theorem sign_vector_mem_subdifferentialAt_l1_norm
     (x : E) :
-    toLp 2 (sgn (ofLp x)) ∈ euclideanSubdifferentialAt (fun y : E ↦ ‖toLp 1 (ofLp y)‖) x := by
+    toLp 2 (sgn (ofLp x)) ∈ innerProductSubdifferentialAt (fun y : E ↦ ‖toLp 1 (ofLp y)‖) x := by
   rw [subdifferentialAt_l1_norm_eq_coordinatewise_sign_constraints]
   exact ⟨sgn (ofLp x), sign_vector_mem_l1CoordinateSubgradientVectors (ofLp x), by simp⟩
 

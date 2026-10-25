@@ -1,0 +1,23 @@
+{
+  "verdict":"approved",
+  "scope":"ereal-stationarity-030 frozen mathematical source and interface review; complete regression and final acceptance are separate obligations",
+  "base_commit":"60be0b5dcf21c4b3fddf246e34dbd9101feb53b4",
+  "blocking_findings":[],
+  "reviewed_files":[
+    {"path":"experiment/optlib-merge/docs/ereal-stationarity-030-plan.json","sha256":"5aa2a6c8e9bec802b15e8440cbe77682b7b7df191520607c46e5452a7d92c24d"},
+    {"path":"ReasLib/Analysis/Calculus/Subdifferential/Frechet/EReal.lean","sha256":"34b0ce1c8618a0594692ab35ed0ef1e494f6769b1b11706dc898741935e6729d"},
+    {"path":"ReasLib/Analysis/Calculus/NormalCone.lean","sha256":"03c76ab87f3b4ec4b421eebcea56ad65d8b2e9813f61e10f868ad0e493e095c1"},
+    {"path":"ReasLib/Optimization/Proximal/NonconvexEReal.lean","sha256":"41372ff4191eb7ad4a511084088b30bf43a19337e923ca9164c2430dd070bc02"},
+    {"path":"ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean","sha256":"c0602b302019fd667e7d29c8ec84a8917327df5c90f889a4e70d024e208e8782"},
+    {"path":"experiment/optlib-merge/tests/ERealStationaritySmoke.lean","sha256":"1a07655695dd1bbb74175e3b48dcd4131bfac334e5d951fae1971190dfa8a0c0"}
+  ],
+  "review_notes":[
+    "Four owners and tests were reread against the frozen plan. Apart from three added imports in Frechet/EReal, all old source remains a literal unchanged prefix; exactly8theorems are appended, no definitions, orbit classes or compatibility shells.",
+    "Finite-base Fermat, real-support addition, smooth real perturbation and strictly positive finite scaling preserve infinity semantics; no infinite-value subtraction or global toReal is used.",
+    "Constrained Fermat composes the indicator local minimum, finite Fermat and perturbation; x-in-C is explicit, with no convexity, closedness or completeness.",
+    "Provided residual uses HasFDerivAt f (toDualMap w) y, avoiding the hidden CompleteSpace requirement of HasGradientAt. No old-point differentiability, convexity, LSC or small-step condition is added.",
+    "The canonical-gradient layer uses completeness only for its canonical gradient; the residual sign and(1/t+L)norm bound are correct, with a t=2,L=1 consumer separating stationarity from descent.",
+    "Existing norm/weak-star-sequential inclusions are reused. The nonconvex projection consumer needs neither old-point feasibility nor convexity/closedness.",
+    "This source approval does not bind changing runtime records or assert final acceptance. Reviewer did not run Lean, edit files or modify README."
+  ]
+}

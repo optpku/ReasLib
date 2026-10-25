@@ -506,11 +506,11 @@ real-valued support inequality on every feasible comparison block. -/
 private lemma alternatingMinimizationBlockSubgradientEvalLeToRealSub
     (hmodel : IsAlternatingMinimizationCompositeModel f.toEReal g)
     {z : (i : Fin p) → Ei i} {i : Fin p}
-    (hsub : -((∇ f z) i) ∈ euclideanSubdifferential (g i) (z i))
+    (hsub : -((∇ f z) i) ∈ innerProductSubdifferential (g i) (z i))
     {yi : Ei i} (hyi : yi ∈ effective_domain (g i)) :
     inner ℝ (-((∇ f z) i)) (yi - z i) ≤
       (g i yi).toReal - (g i (z i)).toReal := by
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
+  rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential,
     is_subgradient_at_iff_forall_mem_effective_domain] at hsub
   rcases hsub with ⟨hzi, hineq⟩
   have hzi_ne_bot : g i (z i) ≠ ⊥ := (hmodel.g_proper i).ne_bot (z i)
@@ -692,7 +692,7 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
     {z : (i : Fin p) → Ei i} (i : Fin p)
     (hz : z ∈ effective_domain F)
     (hargmin : z i ∈ alternating_minimization_argmin F z i) :
-    -((∇ f z) i) ∈ euclideanSubdifferential (g i) (z i) := by
+    -((∇ f z) i) ∈ innerProductSubdifferential (g i) (z i) := by
   have hzSep :
       z ∈ effective_domain (separableSum g) :=
     compositeObjectiveEffectiveDomainSubsetSeparable (f := f) (g := g) hmodel hz
@@ -849,7 +849,7 @@ private lemma negativeGradientMemEuclideanSubdifferential_ofExactBlockArgmin
     -- Rewrite the stationary dual vector into the Euclidean block-gradient spelling.
     ext d
     simp [InnerProductSpace.toDual_apply_eq_toDualMap_apply, hupdateGradient]
-  rw [mem_euclideanSubdifferential_iff]
+  rw [mem_innerProductSubdifferential_iff]
   simpa [hnegDual] using hstationary.2
 
 /-- Helper for Theorem 14.5: a convex differentiable real-valued function on the whole product

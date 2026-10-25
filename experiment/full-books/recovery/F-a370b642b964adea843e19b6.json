@@ -6,19 +6,19 @@
     {
       "source_name": "helperForProposition_6_10_gradientProduct_pointwiseIdentity",
       "certificate": "recovered_0",
-      "public_reference": "_root_.helperForProposition_6_10_gradientProduct_pointwiseIdentity",
+      "public_reference": "_root_.gradient_mul",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_10_gradientProduct_pointwiseRule",
       "certificate": "recovered_1",
-      "public_reference": "_root_.helperForProposition_6_10_gradientProduct_pointwiseRule",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap06.section04_part3.0.helperForProposition_6_10_gradientProduct_pointwiseRule\")",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_10_gradientProduct_globalRule",
       "certificate": "recovered_2",
-      "public_reference": "_root_.helperForProposition_6_10_gradientProduct_globalRule",
+      "public_reference": "(recoveryPrivate% \"_private.Books.Analysis2_Tao_2022.Chap06.section04_part3.0.helperForProposition_6_10_gradientProduct_globalRule\")",
       "method": "original_type_proof"
     },
     {
@@ -30,13 +30,13 @@
     {
       "source_name": "helperForProposition_6_11_hasFDerivWithinAt_linearMap_comp",
       "certificate": "recovered_4",
-      "public_reference": "_root_.helperForProposition_6_11_hasFDerivWithinAt_linearMap_comp",
+      "public_reference": "_root_.HasFDerivAt.comp_hasFDerivWithinAt",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_differentiableWithinAt_linearMap_comp",
       "certificate": "recovered_5",
-      "public_reference": "_root_.helperForProposition_6_11_differentiableWithinAt_linearMap_comp",
+      "public_reference": "_root_.DifferentiableAt.comp_differentiableWithinAt",
       "method": "original_type_proof"
     },
     {
@@ -48,13 +48,13 @@
     {
       "source_name": "helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt",
       "certificate": "recovered_7",
-      "public_reference": "_root_.pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt",
+      "public_reference": "_root_.helperForProposition_6_11_pointCanonicity_linearMap_comp_of_uniqueDiffWithinAt",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt",
       "certificate": "recovered_8",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_of_uniqueDiffWithinAt",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_of_uniqueDiffWithinAt",
       "method": "original_type_proof"
     },
     {
@@ -72,61 +72,61 @@
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity",
       "certificate": "recovered_11",
-      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_of_pointCanonicity",
+      "public_reference": "_root_.HasFDerivWithinAt.fderivWithin_of_unique",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero",
       "certificate": "recovered_12",
-      "public_reference": "_root_.hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero",
+      "public_reference": "_root_.helperForProposition_6_11_hasFDerivWithinAt_zero_linearMap_comp_of_hasFDerivWithinAt_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_eq_zero_of_hasFDerivWithinAt_zero",
       "certificate": "recovered_13",
-      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_eq_zero_of_hasFDerivWithinAt_zero",
+      "public_reference": "_root_.HasFDerivWithinAt.fderivWithin_eq_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero",
       "certificate": "recovered_14",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_eq_zero_of_hasFDerivWithinAt_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero",
       "certificate": "recovered_15",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_of_hasFDerivWithinAt_zero",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity",
       "certificate": "recovered_16",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_of_not_uniqueDiff_of_zeroOrPointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity",
       "certificate": "recovered_17",
-      "public_reference": "_root_.pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_pairResult_of_not_uniqueDiff_of_zeroOrPointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity",
       "certificate": "recovered_18",
-      "public_reference": "_root_.not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_not_zeroAndNotCanonicity_of_not_zeroOrPointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointCanonicity",
       "certificate": "recovered_19",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_residual_noncanonical_branch",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_residual_of_pointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp",
       "certificate": "recovered_20",
-      "public_reference": "_root_.selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp",
+      "public_reference": "_root_.helperForProposition_6_11_selectedAndChainRuleCandidate_hasFDerivWithinAt_linearMap_comp",
       "method": "original_type_proof"
     },
     {
@@ -150,7 +150,7 @@
     {
       "source_name": "helperForProposition_6_11_existsWitnessNeChainRuleCandidate_of_notPointCanonicity",
       "certificate": "recovered_24",
-      "public_reference": "_root_.existsWitnessNeChainRuleCandidate_of_notPointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_existsWitnessNeChainRuleCandidate_of_notPointCanonicity",
       "method": "original_type_proof"
     },
     {
@@ -162,61 +162,61 @@
     {
       "source_name": "helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity",
       "certificate": "recovered_26",
-      "public_reference": "_root_.selectedEq_chainRuleCandidate_of_pointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_selectedEq_chainRuleCandidate_of_pointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicity",
       "certificate": "recovered_27",
-      "public_reference": "_root_.false_of_notPointCanonicity_and_pointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_false_of_notPointCanonicity_and_pointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity",
       "certificate": "recovered_28",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_of_selectedCandidate_and_pointCanonicity",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_11_fderivWithin_linearMap_comp_residual_noncanonical_branch",
       "certificate": "recovered_29",
-      "public_reference": "_root_.fderivWithin_linearMap_comp_residual_noncanonical_branch",
+      "public_reference": "_root_.helperForProposition_6_11_fderivWithin_linearMap_comp_residual_noncanonical_branch",
       "method": "original_type_proof"
     },
     {
       "source_name": "derivative_linearMap_comp_differentiableMap",
       "certificate": "recovered_30",
-      "public_reference": "_root_.derivative_linearMap_comp_differentiableMap",
+      "public_reference": "_root_.LinearMap.differentiableWithinAt_comp_and_fderivWithin",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_12_gammaDifferentiable",
       "certificate": "recovered_31",
-      "public_reference": "_root_.helperForProposition_6_12_gammaDifferentiable",
+      "public_reference": "_root_.differentiable_pi''",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_12_derivGamma_apply",
       "certificate": "recovered_32",
-      "public_reference": "_root_.helperForProposition_6_12_derivGamma_apply",
+      "public_reference": "_root_.deriv_pi",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_12_clmApply_eq_sumPiSingle",
       "certificate": "recovered_33",
-      "public_reference": "_root_.helperForProposition_6_12_clmApply_eq_sumPiSingle",
+      "public_reference": "_root_.LinearMap.pi_apply_eq_sum_univ",
       "method": "original_type_proof"
     },
     {
       "source_name": "helperForProposition_6_12_chainRule_vectorForm",
       "certificate": "recovered_34",
-      "public_reference": "_root_.helperForProposition_6_12_chainRule_vectorForm",
+      "public_reference": "_root_.fderiv_comp_deriv",
       "method": "original_type_proof"
     },
     {
       "source_name": "chainRule_along_differentiableCurve",
       "certificate": "recovered_35",
-      "public_reference": "_root_.chainRule_along_differentiableCurve",
+      "public_reference": "_root_.differentiable_comp_coordinate_curve",
       "method": "original_type_proof"
     }
   ],
@@ -225,7 +225,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "43bcd0589657340b90d2ec2758607da56b395de2ae80155bdf86dd208b8c3556",
-  "source_target_sha256": "259abe41765aae51b8d9a5ad9486c91453267c01be447878034a03da447d8bb1"
+  "certificate_sha256": "f4aa38c65079461f2b75761a9057e1e13f157beefed2614b9e9765214c6afe76",
+  "source_target_sha256": "1c1bdaf0f321946769526e781b2239496fbce5d3126db5154e6eeb4b5d3c2906"
 }

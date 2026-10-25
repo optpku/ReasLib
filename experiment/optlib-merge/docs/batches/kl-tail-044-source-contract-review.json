@@ -1,0 +1,128 @@
+{
+  "verdict": "approved",
+  "revision_id": "kl-tail-044",
+  "base_commit": "b86488c23d88e08e80d33b9d78bee70f20e55309",
+  "reviewer": "source_contract_audit",
+  "scope": "readonly_mathematics_source_preservation_and_frozen_evidence_review",
+  "blocking_findings": [],
+  "verified_counts": {
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations_preserved": 168,
+    "serial_compile_records": 76,
+    "core_checks": 5,
+    "consumer_checks": 71,
+    "owner_constants_before": 41,
+    "owner_constants_after": 45,
+    "old_complete_types_preserved": 41,
+    "old_level_parameter_lists_preserved": 41,
+    "old_axiom_sets_unchanged": 41,
+    "old_non_theorem_bodies": 0,
+    "new_public_mathematical_theorems": 2,
+    "new_compiler_proof_helpers": 2,
+    "new_definitions": 0,
+    "new_private_mathematical_helpers": 0,
+    "formal_modules": 377,
+    "other_formal_modules_byte_exact": 375
+  },
+  "review_notes": [
+    "Tail theorem faithfully shifts039 and only requires n>=N. Energy amplitude eN, arbitrary prefix allowed; full convergence recovered by canonical shift equivalence.",
+    "BCD explicitly upgrades known z->p. True prox updates and LSC atp derive matching value limit; antitonicity gives nonnegative gaps; a common threshold supplies neighbourhood and upper band at the next point.",
+    "WithLp2 and sequential second update retained, steps need not converge; descent/error constants are honest positive witnesses. Uniqueness identifies the same limitp.",
+    "No arbitraryKL-to-sqrt-exponent inference; zero-energy and generic beta0 boundary retained.",
+    "Independent full private-inclusive exports preserve41 old full types/level lists/axiom sets and all old proof bytes. Two real new mathematical theorems and two actual Omega proof constants counted separately.",
+    "Actual dependency summaries match exported Expr dependencies exactly; rate uses prior descent/error/value transport and tail; tail uses039, no cycle.",
+    "Genuine quadratic BCD test proves all hypotheses, real gradients/prox, every move nonzero, and initial point outside local ball. Test uses unequal constant steps, does not claim those test steps fail to converge. Negative-prefix/zero-tail example separately verified.",
+    "All76 real source/copy/command/log hashes, exits and complete affected dependency order passed. v3 adds actual accepted example metadata; formal bytes retain approved v2. Failed examples archived, not counted as success.",
+    "All815 source entries unchanged; five ledgers root-marker-only;695/120/439/168 obligations, contracts/gates/graphs/guards/recoveries preserved; four reports append-only; README exact.",
+    "Readonly in-memory guard passed with only this absent source receipt/output ref omitted; root must execute full unchanged guard after saving this receipt. Reviewer ran no Lean and wrote no files."
+  ],
+  "reviewed_files": [
+    {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Convergence.lean",
+      "sha256": "84c8a26591ab345b1f0a65695fc46f722843f98dccb9a0a19e700985186f99c2"
+    },
+    {
+      "path": "ReasLib/Optimization/Algorithms/BCD/Convergence.lean",
+      "sha256": "dbaf94f9b8a92c5e9c7237d2432672abeeacf19be16ff0af417894e35e626aa1"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/LocalKLRateSmoke.lean",
+      "sha256": "20053343dc5497d8070a5a607dcb97141403e4fb78c6919580ebb434cb2c136e"
+    },
+    {
+      "path": "experiment/optlib-merge/tools/validate_kl_tail.py",
+      "sha256": "b40db16829d8005af3caf26923720a53d29ed5eda88170190c0f0c8007fa9350"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/kl-tail-044-plan.json",
+      "sha256": "e89509c6e339f0c5177f0c010b9ac15e94db11343d1514e602cd44939baceaae"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/kl-tail-044-effects.json",
+      "sha256": "d16ab94b5a9c81f18ad0b30ec05f8124e8c89ba040323cb40acc840627c73748"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/compile-results.json",
+      "sha256": "2d90c0c83cc9d40e1aedb58eb1bd01c3f0ee92499b3b523282d4522cfcd0acf6"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/before-exports.json",
+      "sha256": "a435bf92ab306cab2de37e060f4c7e7ead022f0ce7edc934cdce3ba9089cfcd1"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/after-exports.json",
+      "sha256": "e63a033fc46b4acff47b1128683189d397ad647b95befb9a708e00c147dd4cde"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/before-export-check.json",
+      "sha256": "01f52b4bd25b003addefefb45b59ef8da675debe8747f22f3b187a2d6511944d"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/after-export-check.json",
+      "sha256": "5aae9cdf743c05554f3435a090f122a668bbe10454fe19bee2fcb9846f43a747"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/expression-comparison.json",
+      "sha256": "fe7b217843f9d81f0a097a69c5c046905cdcf7e8e496b4398af2887e31b06d40"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/proof-dependencies.json",
+      "sha256": "e964d7a75cac494dd8eaf160deb5cf3c73694b6bc5e97bc625ef2361b743883c"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/kl-tail-044/baseline-receipt.json",
+      "sha256": "688c3bae6c256b8dab8b1efbb3ebc7c707ff77e0874b1cd7557bbc5e2e1e0792"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/admm-shared-043/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    {
+      "path": "docs/integration/optlib/source-map.json",
+      "sha256": "a2b039e144415130b1d55f2824c07cdfc99f19e3e2c36c46fbd90ade8c25afe1"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-list.json",
+      "sha256": "6338c7568e704a37e8197321dd0c62cd8a27e2bc799384e2a75a6d9b8ce7c074"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/integration-units.json",
+      "sha256": "8be5ee9d237052e7b2a7f3be47595dddc93efbacc1869f213ff51d2315086bc8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-effects.json",
+      "sha256": "e2bf4c025054e5dcd5988a88b1a1acc566f51bc65dc9d99bd19db46c4509bbfa"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/merge-statistics.json",
+      "sha256": "a975fcfed634178b9da99792a187b8966a71b76b5c29e042023fbd4ae6911ef2"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/continuous-execution.json",
+      "sha256": "cc1dd17d202efb571d07c9999a9ce6d1b151fe81ed25bcfba58d35ae5ac72ed4"
+    }
+  ]
+}

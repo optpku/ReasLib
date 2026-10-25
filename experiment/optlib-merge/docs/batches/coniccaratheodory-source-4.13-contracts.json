@@ -1,0 +1,158 @@
+{
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Convex/ConicCaratheodory.lean",
+  "source_sha256": "6570bc14a89f576924c57b830109b2505cde053f5a9833e9d0e1c192ce288d1f",
+  "lean_version": "Lean (version 4.13.0, arm64-apple-darwin23.6.0, commit 6d22e0e5cc5a, Release)",
+  "export_strategy": "identical_frozen_body_with_appended_checks",
+  "mathematical_dependency_pins": [
+    {
+      "name": "batteries",
+      "rev": "31a10a332858d6981dbcf55d54ee51680dd75f18"
+    },
+    {
+      "name": "Qq",
+      "rev": "1357f4f49450abb9dfd4783e38219f4ce84f9785"
+    },
+    {
+      "name": "aesop",
+      "rev": "5f934891e11d70a1b86e302fdf9cecfc21e8de46"
+    },
+    {
+      "name": "proofwidgets",
+      "rev": "23268f52d3505955de3c26a42032702c25cfcbf8"
+    },
+    {
+      "name": "Cli",
+      "rev": "2cf1030dc2ae6b3632c84a09350b675ef3e347d0"
+    },
+    {
+      "name": "importGraph",
+      "rev": "984d7ee170b75d6b03c0903e0b750ee2c6d1e3fb"
+    },
+    {
+      "name": "LeanSearchClient",
+      "rev": "7bedaed1ef024add1e171cc17706b012a9a37802"
+    },
+    {
+      "name": "plausible",
+      "rev": "d212dd74414e997653cd3484921f4159c955ccca"
+    },
+    {
+      "name": "mathlib",
+      "rev": "d7317655e2826dc1f1de9a0c138db2775c4bb841"
+    }
+  ],
+  "resolved_source_names": {
+    "OPTLIB-0360": "quadrant",
+    "OPTLIB-0361": "coe",
+    "OPTLIB-0362": "cone",
+    "OPTLIB-0363": "mem_conic_erase",
+    "OPTLIB-0364": "conic_Caratheodory"
+  },
+  "data_declarations": [
+    {
+      "source_id": "OPTLIB-0360",
+      "declaration": "quadrant",
+      "body_display": "def quadrant : Set.{0} (Nat → Real) :=\n@setOf.{0} (Nat → Real) fun x => ∀ (i : Nat), @LE.le.{0} Real Real.instLE 0 (x i)"
+    },
+    {
+      "source_id": "OPTLIB-0361",
+      "declaration": "coe",
+      "body_display": "def coe : (s : Finset.{0} Nat) →\n  (@Subtype.{1} Nat fun x => @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) s x) → Nat :=\nfun s i => ↑i"
+    },
+    {
+      "source_id": "OPTLIB-0362",
+      "declaration": "cone",
+      "body_display": "def cone : {n : Nat} →\n  Finset.{0} Nat → (Nat → EuclideanSpace.{0, 0} Real (Fin n)) → Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)) :=\nfun {n} s V =>\n  @Set.image.{0, 0} (Nat → Real) (EuclideanSpace.{0, 0} Real (Fin n))\n    (fun x =>\n      ∑ i ∈ s,\n        @HSMul.hSMul.{0, 0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n)) (EuclideanSpace.{0, 0} Real (Fin n))\n          (@instHSMul.{0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n))\n            (@SMulZeroClass.toSMul.{0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n))\n              (@AddMonoid.toZero.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                (@AddCommMonoid.toAddMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                  (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                    (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n                      (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))))\n              (@SMulWithZero.toSMulZeroClass.{0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n))\n                (@MonoidWithZero.toZero.{0} Real Real.instMonoidWithZero)\n                (@AddMonoid.toZero.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                  (@AddCommMonoid.toAddMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                    (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                      (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n                        (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))))\n                (@MulActionWithZero.toSMulWithZero.{0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n))\n                  Real.instMonoidWithZero\n                  (@AddMonoid.toZero.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                    (@AddCommMonoid.toAddMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                      (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                        (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n                          (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))))\n                  (@Module.toMulActionWithZero.{0, 0} Real (EuclideanSpace.{0, 0} Real (Fin n)) Real.semiring\n                    (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                      (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n                        (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))\n                    (@WithLp.instModule.{0, 0} 2 Real ((i : Fin n) → (fun x => Real) i) Real.semiring\n                      (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)\n                      (@Pi.Function.module.{0, 0, 0} (Fin n) Real Real Real.semiring\n                        (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real\n                          (@NonUnitalSemiring.toNonUnitalNonAssocSemiring.{0} Real\n                            (@Semiring.toNonUnitalSemiring.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))))\n                        (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                          (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                            (@RCLike.innerProductSpace.{0} Real Real.instRCLike))))))))))\n          (x i) (V i))\n    quadrant"
+    }
+  ],
+  "name_map_sha256": null,
+  "compiled_original_closure": [
+    "Optlib/Convex/ConicCaratheodory.lean"
+  ],
+  "checks": [
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/Optlib/Convex/ConicCaratheodory.olean",
+        "Optlib/Convex/ConicCaratheodory.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 6.531,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ConicCaratheodory/ConicCaratheodory-compile.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "ExportOriginal.lean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.53,
+      "log": "experiment/optlib-merge/runtime/source-4.13/ConicCaratheodory/export.log",
+      "log_sha256": "0b11c87c2dbcdb2c531925429ef5b5b8d51b57fc79da5daf5ca49e140fd78bae"
+    }
+  ],
+  "contracts": [
+    {
+      "source_id": "OPTLIB-0360",
+      "name": "quadrant",
+      "kind": "def",
+      "elaborated_type_display": "quadrant : Set.{0} (Nat → Real)",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0361",
+      "name": "coe",
+      "kind": "def",
+      "elaborated_type_display": "coe : (s : Finset.{0} Nat) →\n  (@Subtype.{1} Nat fun x => @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) s x) → Nat",
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0362",
+      "name": "cone",
+      "kind": "def",
+      "elaborated_type_display": "@cone : {n : Nat} →\n  Finset.{0} Nat → (Nat → EuclideanSpace.{0, 0} Real (Fin n)) → Set.{0} (EuclideanSpace.{0, 0} Real (Fin n))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0363",
+      "name": "mem_conic_erase",
+      "kind": "lemma",
+      "elaborated_type_display": "@mem_conic_erase : ∀ {n : Nat} {x : EuclideanSpace.{0, 0} Real (Fin n)} (s : Finset.{0} Nat)\n  (V : Nat → EuclideanSpace.{0, 0} Real (Fin n)),\n  Not\n      (@LinearIndependent.{0, 0, 0}\n        (@Subtype.{1} Nat fun x => @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) s x)\n        Real (EuclideanSpace.{0, 0} Real (Fin n))\n        (@Function.comp.{1, 1, 1}\n          (@Subtype.{1} Nat fun x => @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) s x)\n          Nat (EuclideanSpace.{0, 0} Real (Fin n)) V (coe s))\n        Real.semiring\n        (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n          (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n            (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))\n        (@WithLp.instModule.{0, 0} 2 Real ((i : Fin n) → (fun x => Real) i) Real.semiring\n          (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)\n          (@Pi.Function.module.{0, 0, 0} (Fin n) Real Real Real.semiring\n            (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real\n              (@NonUnitalSemiring.toNonUnitalNonAssocSemiring.{0} Real\n                (@Semiring.toNonUnitalSemiring.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))))\n            (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n              (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                  (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                    (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n              (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                  (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                    (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                      (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                (@RCLike.innerProductSpace.{0} Real Real.instRCLike)))))) →\n    @Membership.mem.{0, 0} (EuclideanSpace.{0, 0} Real (Fin n)) (Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n        (@Set.instMembership.{0} (EuclideanSpace.{0, 0} Real (Fin n))) (@cone n s V) x →\n      ∃ y,\n        @Membership.mem.{0, 0} (EuclideanSpace.{0, 0} Real (Fin n)) (Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n          (@Set.instMembership.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n          (@cone n (@Finset.erase.{0} Nat instDecidableEqNat s ↑y) V) x",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0364",
+      "name": "conic_Caratheodory",
+      "kind": "theorem",
+      "elaborated_type_display": "@conic_Caratheodory : ∀ {n : Nat} (s : Finset.{0} Nat) (V : Nat → EuclideanSpace.{0, 0} Real (Fin n))\n  (x : EuclideanSpace.{0, 0} Real (Fin n)),\n  @Membership.mem.{0, 0} (EuclideanSpace.{0, 0} Real (Fin n)) (Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n      (@Set.instMembership.{0} (EuclideanSpace.{0, 0} Real (Fin n))) (@cone n s V) x →\n    ∃ τ,\n      And (@HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) τ s)\n        (And\n          (@Membership.mem.{0, 0} (EuclideanSpace.{0, 0} Real (Fin n)) (Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n            (@Set.instMembership.{0} (EuclideanSpace.{0, 0} Real (Fin n))) (@cone n τ V) x)\n          (And\n            (@LinearIndependent.{0, 0, 0}\n              (@Subtype.{1} Nat fun x =>\n                @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) τ x)\n              Real (EuclideanSpace.{0, 0} Real (Fin n))\n              (@Function.comp.{1, 1, 1}\n                (@Subtype.{1} Nat fun x =>\n                  @Membership.mem.{0, 0} Nat (Finset.{0} Nat) (@Finset.instMembership.{0} Nat) τ x)\n                Nat (EuclideanSpace.{0, 0} Real (Fin n)) V (coe τ))\n              Real.semiring\n              (@AddCommGroup.toAddCommMonoid.{0} (EuclideanSpace.{0, 0} Real (Fin n))\n                (@WithLp.instAddCommGroup.{0} 2 ((i : Fin n) → (fun x => Real) i)\n                  (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)))\n              (@WithLp.instModule.{0, 0} 2 Real ((i : Fin n) → (fun x => Real) i) Real.semiring\n                (@Pi.addCommGroup.{0, 0} (Fin n) (fun x => Real) fun i => Real.instAddCommGroup)\n                (@Pi.Function.module.{0, 0, 0} (Fin n) Real Real Real.semiring\n                  (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real\n                    (@NonUnitalSemiring.toNonUnitalNonAssocSemiring.{0} Real\n                      (@Semiring.toNonUnitalSemiring.{0} Real (@Ring.toSemiring.{0} Real Real.instRing))))\n                  (@NormedSpace.toModule.{0, 0} Real Real Real.normedField\n                    (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                      (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                        (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                          (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                    (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                      (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real\n                        (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real\n                          (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real\n                            (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))\n                      (@RCLike.innerProductSpace.{0} Real Real.instRCLike))))))\n            (∀ (σ : Finset.{0} Nat),\n              @HasSubset.Subset.{0} (Finset.{0} Nat) (@Finset.instHasSubset.{0} Nat) σ s →\n                @Membership.mem.{0, 0} (EuclideanSpace.{0, 0} Real (Fin n))\n                    (Set.{0} (EuclideanSpace.{0, 0} Real (Fin n)))\n                    (@Set.instMembership.{0} (EuclideanSpace.{0, 0} Real (Fin n))) (@cone n σ V) x →\n                  @LE.le.{0} Nat instLENat (@Finset.card.{0} Nat τ) (@Finset.card.{0} Nat σ))))",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "scope": "Original source closure compiled under pinned Lean 4.13; this is not target recovery or independent cross-version acceptance."
+}

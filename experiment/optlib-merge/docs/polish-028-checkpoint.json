@@ -1,0 +1,35 @@
+{
+  "revision_id": "polish-028",
+  "status": "accepted",
+  "base_commit": "541408cd4718e4dad5b9a73267686976d85b1f3e",
+  "validation": {
+    "path": "experiment/optlib-merge/docs/polish-028-validation.json",
+    "sha256": "5311df21dabf7de65678548f0d786c82222e7c99336517524a37d7ac85204ea4"
+  },
+  "validator": {
+    "path": "experiment/optlib-merge/tools/validate_polish028.py",
+    "sha256": "0364eb52cfc2dc08e16ef2fc076869ca051447970f72178263e912f26343751d"
+  },
+  "effects": {
+    "path": "experiment/optlib-merge/docs/polish-028-effects.json",
+    "sha256": "4487d763816848f3ed390b6d7e1a50c9390f3e8150f0109b20f63fddea8d5b33"
+  },
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_units": 439,
+  "new_public_theorems": 30,
+  "new_public_definitions": 5,
+  "compiler_generated_helpers_excluded": 6,
+  "old_full_types_recovered": 6,
+  "public_types_exact": 10,
+  "core_modules_compiled": 9,
+  "consumers_compiled": 59,
+  "admm_private_source_conclusions_preserved": 168,
+  "variable_step_terminal_convergence_claimed": false,
+  "readme_unchanged": true,
+  "branch": "optlib-merge",
+  "local_only": true,
+  "pushed": false,
+  "weekly_usage_used_percent": 34,
+  "accepted_at_utc": "2026-10-24T15:24:32.697504+00:00"
+}

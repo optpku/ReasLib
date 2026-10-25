@@ -1,0 +1,771 @@
+{
+  "schema_version": 1,
+  "thread_id": "01a1584e-5fee-7c80-9562-89017cf768ff",
+  "persistent_goal": "not_registered_in_current_runtime",
+  "automation_id": "optlib",
+  "automation_creation_result": "ACTIVE",
+  "heartbeat_minutes": 60,
+  "execution_policy": "local_only_optlib-merge_no_push_without_explicit_human_authorization",
+  "resume_from_commit": "e01e52e073c446e4cddcf57929334546b3d8532b",
+  "next_source_file": null,
+  "complete_only_when": "All815source declarations have reviewed formal mathematical destinations; every original mathematical conclusion is recovered from mathlib/ReasLib formal APIs with no substantive mathematical proof left only in source recovery; full public algorithm terminal chains, compilation, original contracts, regression and axiom audits pass.",
+  "usage_budget": {
+    "window": "codex.primary",
+    "window_duration_minutes": 10080,
+    "observed_used_percent": 26,
+    "maximum_used_percent": 50,
+    "checkpoint_reserve_percent": 2,
+    "policy": "Natural refresh actually observed93to2 with reset identity changed; no reset invoked. Current and future naturally refreshed windows max50used, stop newproofs48, reserve2. Never reset/card/purchase. Fast unverified.",
+    "fast_mode_requested": true,
+    "fast_mode_activated_by_assistant": false,
+    "fast_mode_note": "Computer-use tool forbids controlling Codex itself. User may enable Fast in the model menu; current tier unverified.",
+    "stop_new_proofs_at_used_percent": 48,
+    "observed_at_utc": "2026-10-24T11:20:22.007240+00:00",
+    "phase": "verified_natural_window_max50_stop48",
+    "authorized_current_window": {
+      "limit_id": "codex",
+      "window": "primary",
+      "window_duration_minutes": 10080,
+      "resets_at_unix": 1793382106
+    },
+    "observed_window_resets_at_unix": 1793382106,
+    "natural_reset_future_window_policy": {
+      "maximum_used_percent": 50,
+      "stop_new_proofs_at_used_percent": 48,
+      "checkpoint_reserve_percent": 2,
+      "automatically_resume_after_verified_natural_refresh": true,
+      "apply_to_subsequent_natural_windows_until_human_changes": true
+    },
+    "active_reset_card_use_forbidden": true,
+    "reset_invocation_forbidden": true,
+    "purchase_credits_forbidden": true,
+    "natural_refresh_history": [
+      {
+        "previous_window_resets_at_unix": 1793083511,
+        "previous_used_percent": 83,
+        "new_window_resets_at_unix": 1793293773,
+        "new_used_percent": 0,
+        "confirmed_by_two_get_usage_limits_calls": true,
+        "reset_card_available_count": 1,
+        "no_reset_invoked_by_assistant": true,
+        "observed_at_utc": "2026-10-22T17:15:04.361303+00:00"
+      },
+      {
+        "previous_window_resets_at_unix": 1793293773,
+        "previous_used_percent": 93,
+        "new_window_resets_at_unix": 1793382107,
+        "new_used_percent": 2,
+        "reset_card_available_count": 1,
+        "no_reset_invoked_by_assistant": true,
+        "observed_at_utc": "2026-10-23T19:00:07.077722+00:00"
+      }
+    ],
+    "active_window": {
+      "limit_id": "codex",
+      "window": "primary",
+      "window_duration_minutes": 10080,
+      "resets_at_unix": 1793382106
+    }
+  },
+  "automation_status": "PAUSED",
+  "execution_state": "canonical_api_cleanup_accepted",
+  "continuous_objective_status": "complete",
+  "usage_authorization": "当前窗口取消此前百分比上限；禁止重置卡/主动重置/购买；确认自然刷新后每窗口最多50%，48%停止新证明并预留收尾。",
+  "usage_stop_history": [
+    {
+      "observed_used_percent": 48,
+      "threshold_used_percent": 48,
+      "maximum_used_percent": 50,
+      "observed_at_utc": "2026-10-21T14:53:35.772459+00:00",
+      "automation_paused_to_prevent_repeated_quota_consumption": true,
+      "next_source": "Optlib/Algorithm/SubgradientMethod.lean",
+      "accepted_sources": 270,
+      "no_new_proofs_after_threshold": true,
+      "goal_incomplete": true
+    }
+  ],
+  "pause_reason": null,
+  "pause_requested_at_utc": "2026-10-22T06:55:21.677318+00:00",
+  "accepted_source_count": 815,
+  "checkpoint_implementation_commit": "e01e52e073c446e4cddcf57929334546b3d8532b",
+  "new_proofs_allowed": true,
+  "next_batch_preparation_only": [],
+  "resume_requires": null,
+  "new_optlib_content_allowed": true,
+  "architecture_revision": "architecture-023",
+  "architecture_authorization": "用户2026-10-22明确授权按审查方案整理目录和模块，保持编译与来源映射；本地optlib-merge、不push。",
+  "architecture_implementation_commit": "7245e7619167d8787b9905bce8ebaf004348b9e4",
+  "architecture_validation": "experiment/optlib-merge/docs/architecture-022-validation.json",
+  "architecture_owner_revision": "architecture-022",
+  "last_mathematical_integration_commit": "507fb64187e7023ddd39f2efab8e647a6735acb3",
+  "checkpoint_record": "experiment/optlib-merge/docs/architecture-016-final-checkpoint.json",
+  "latest_user_authorization": "Current window: previous percentage cap removed. Never reset/card/purchase; verified natural new windows max50percent used.",
+  "automation_pause_reason": "Whole Optlib integration completed and current user-requested subdifferential polishing accepted.",
+  "candidate_source_count": 0,
+  "new_batch_preparation_only": [],
+  "candidate_implementation_commit": null,
+  "candidate_revision": null,
+  "candidate_checkpoint": null,
+  "source_contract_candidates_approved": 0,
+  "background_status": "experiment/optlib-merge/runtime/subdifferential-022-v2-final/background-status.json",
+  "usage_authorization_history": [
+    {
+      "superseded_policy": {
+        "window": "codex.primary",
+        "window_duration_minutes": 10080,
+        "observed_used_percent": 80,
+        "maximum_used_percent": 85,
+        "checkpoint_reserve_percent": 2,
+        "policy": "User explicitly authorized remaining15percent, i.e.85percent total used. Check usage before significant work and checkpoints;at83percent stop new proofs and save verified local checkpoint before85percent. No purchase/reset.",
+        "fast_mode_requested": true,
+        "fast_mode_activated_by_assistant": false,
+        "fast_mode_note": "Computer-use tool forbids controlling Codex itself. User may enable Fast in the model menu; current tier unverified.",
+        "stop_new_proofs_at_used_percent": 83,
+        "observed_at_utc": "2026-10-22T13:44:53.646915+00:00"
+      },
+      "reason": "Human explicitly changed current window to remaining3percent and natural-reset future window to40percent; no active reset card."
+    },
+    {
+      "superseded_policy": {
+        "window": "codex.primary",
+        "window_duration_minutes": 10080,
+        "observed_used_percent": 78,
+        "maximum_used_percent": null,
+        "checkpoint_reserve_percent": 2,
+        "policy": "Latest human authorization: continue current existing window without the prior percentage ceiling; never use reset/card or purchase. After verified natural refresh max50percent, reserve2points and stop newproofs48. Fast remains unverified.",
+        "fast_mode_requested": true,
+        "fast_mode_activated_by_assistant": false,
+        "fast_mode_note": "Computer-use tool forbids controlling Codex itself. User may enable Fast in the model menu; current tier unverified.",
+        "stop_new_proofs_at_used_percent": null,
+        "observed_at_utc": "2026-10-23T13:31:29.959508+00:00",
+        "phase": "human_authorized_current_window_without_user_percentage_ceiling",
+        "authorized_current_window": {
+          "limit_id": "codex",
+          "window": "primary",
+          "window_duration_minutes": 10080,
+          "resets_at_unix": 1793293773
+        },
+        "observed_window_resets_at_unix": 1793293773,
+        "natural_reset_future_window_policy": {
+          "maximum_used_percent": 50,
+          "stop_new_proofs_at_used_percent": 48,
+          "checkpoint_reserve_percent": 2,
+          "automatically_resume_after_verified_natural_refresh": true,
+          "apply_to_subsequent_natural_windows_until_human_changes": true
+        },
+        "active_reset_card_use_forbidden": true,
+        "reset_invocation_forbidden": true,
+        "purchase_credits_forbidden": true,
+        "natural_refresh_history": [
+          {
+            "previous_window_resets_at_unix": 1793083511,
+            "previous_used_percent": 83,
+            "new_window_resets_at_unix": 1793293773,
+            "new_used_percent": 0,
+            "confirmed_by_two_get_usage_limits_calls": true,
+            "reset_card_available_count": 1,
+            "no_reset_invoked_by_assistant": true,
+            "observed_at_utc": "2026-10-22T17:15:04.361303+00:00"
+          }
+        ],
+        "active_window": {
+          "limit_id": "codex",
+          "window": "primary",
+          "window_duration_minutes": 10080,
+          "resets_at_unix": 1793293773
+        },
+        "authorization_history_resume_2026_10_23": {
+          "previous_cap": 40,
+          "observed_used_percent": 42,
+          "temporary_confirmed_cap": 50,
+          "additional_twenty_percent_meaning_pending": true
+        }
+      },
+      "reason": "Human 2026-10-23: current weekly ceiling removed; no reset card; after verified natural refresh use at most50percent."
+    }
+  ],
+  "automation_quota_stop_behavior": "KeepACTIVE for low-frequency read-only checks only at a service limit or naturally refreshed-window48/50cap; never invoke reset.",
+  "approved_current_revision": "architecture-023",
+  "approved_current_source_count": 815,
+  "last_fully_checked_source_count": 815,
+  "postacceptance_checks": {
+    "status": "passed",
+    "strict_owner_chain": "architecture-016",
+    "expanded_owner_audit": {
+      "path": "experiment/optlib-merge/runtime/expanded-owner-audits/architecture-016/20261023T095808991356Z/audit.json",
+      "sha256": "2a606ef2a830870f1de48fdab9ddccd7494a96ccb0010fa12209b83b42dde50c"
+    },
+    "statistics": "original merge_list.py passed after mandatory additional audit"
+  },
+  "next_source_ids": [],
+  "next_preparation": "No remaining required work; await a new human request.",
+  "candidate_source_contract_review": "experiment/optlib-merge/docs/batches/optlib-final-independent-contract-review.json",
+  "candidate_actual_verified_scope": "363core/11fresh/560actual consumers/40fulltypes/15exact original pairs/10formal-only usage examples;612→622 preserves121data bodies; final independent acceptance pending.",
+  "updated_at_utc": "2026-10-24T11:20:22.007236+00:00",
+  "latest_user_direction": "Integrate every original Optlib mathematical conclusion into formal ReasLib; source coverage alone is not completion.",
+  "bulk_regression_stopped_by_latest_user_direction": false,
+  "pending_math_owner": null,
+  "verification_strategy": "larger_dependency_batches_targeted_compile_existing_final_acceptance_once",
+  "verification_tools_unchanged": true,
+  "implemented_new_public_theorems_pending_acceptance": 10,
+  "compiled_source_candidates": 15,
+  "statistics_status": "passed",
+  "expanded_owner_audit": {
+    "path": "experiment/optlib-merge/runtime/expanded-owner-audits/architecture-016/20261023T095808991356Z/audit.json",
+    "sha256": "2a606ef2a830870f1de48fdab9ddccd7494a96ccb0010fa12209b83b42dde50c"
+  },
+  "all_source_acceptances_complete": true,
+  "completed_at_utc": "2026-10-24T08:14:54.694039+00:00",
+  "public_refinement_final_checkpoint": "experiment/optlib-merge/docs/architecture-017-final-checkpoint.json",
+  "public_refinement_verifier_status": "experiment/optlib-merge/runtime/bcd-public-v7/background-status.json",
+  "latest_public_refinement": {
+    "revision_id": "architecture-017",
+    "refined_source_count": 9,
+    "new_source_acceptances": 0,
+    "new_public_mathematical_theorems": 9,
+    "new_public_definitions": 2,
+    "generated_auxiliaries": 4
+  },
+  "auxiliary_definition_policy": "reuse existing mathlib/ReasLib when covered; no duplicated public source definitions",
+  "conclusion_policy": "every mathematical conclusion has complete formal existing/new mathematics; no experiment-only terminal proof",
+  "checkpoint_resolution_policy": "Resolve accepted020final checkpoint plus strict owner registry first. This continuous-execution candidate is an implementation-time snapshot; final accepted checkpoint resolves whole completion.",
+  "latest_human_inclusion_rule": "Covered auxiliary definitions reuse canonical content without duplicate APIs; every original mathematical conclusion needs a complete formal mathematical destination and exact recovery. No skipped conclusion solely because it is called a helper.",
+  "candidate_whole_mathematics_assessment": {
+    "path": "experiment/optlib-merge/docs/batches/mathematical-public-refinement-whole-assessment.json",
+    "sha256": "04989f1914a497b28abf71d1fbbc6acbd2cbc7d0cb73c8043649515f0ad4f6f4"
+  },
+  "unreviewed_original_conclusions": 0,
+  "unreviewed_original_auxiliary_data": 0,
+  "whole_goal_completion_requires": "Final independent C/V, strict owner registration and final checkpoint; only then stop heartbeat.",
+  "candidate_whole_goal_final_checkpoint": "experiment/optlib-merge/docs/architecture-020-final-checkpoint.json",
+  "pending_canonical_api_cleanup": null,
+  "canonical_api_revision": "architecture-023",
+  "canonical_api_checkpoint": "experiment/optlib-merge/docs/architecture-023-final-checkpoint.json",
+  "canonical_api_cleanup_status": "accepted",
+  "current_validation_resolver": "experiment/optlib-merge/docs/canonical-api-revisions.json",
+  "file_header_revision": "file-headers-024",
+  "file_header_checkpoint": "experiment/optlib-merge/docs/file-headers-024-checkpoint.json",
+  "algorithm_refinement": "algorithms-025",
+  "copyright_header_revision": "copyright-026",
+  "bcd_refinement": {
+    "revision_id": "bcd-027",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/bcd-027-plan.json",
+      "sha256": "fa88c41954c5e6ad5f0091fc4e4c40d5d4013fb202b533b603a3ce47ae6d1529"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/bcd-027-effects.json",
+      "sha256": "89d19e583bf129b5282a3d3169db4cfe950b80e1559a3e45592951023d68a6d7"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/bcd-027-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_helpers": 1,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "quota_observation": {
+      "used_percent": 32,
+      "resets_at_unix": 1793382106,
+      "window_minutes": 10080,
+      "max_used_percent": 50,
+      "stop_new_proofs_percent": 48,
+      "reset_invoked": false,
+      "observed_at_utc": "2026-10-24T14:33:11.772459+00:00"
+    }
+  },
+  "polish_refinement": {
+    "revision_id": "polish-028",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/polish-028-plan.json",
+      "sha256": "8f1075fbdb2c72a0e8ae2bbbb59b47470d74e7096a6332ece9a10298dce32ec3"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/polish-028-effects.json",
+      "sha256": "4487d763816848f3ed390b6d7e1a50c9390f3e8150f0109b20f63fddea8d5b33"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/polish-028-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 30,
+    "new_public_definitions": 5,
+    "compiler_helpers_excluded_from_mathematical_counts": 6,
+    "original_contracts_gates_graphs_anchors_unchanged": true
+  },
+  "variable_bcd_refinement": {
+    "revision_id": "bcd-variable-029",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/bcd-variable-029-plan.json",
+      "sha256": "e685874d1fe9643559932c00fc90445042f27dd688dd26d87ccf194d83e0e86f"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/bcd-variable-029-effects.json",
+      "sha256": "870824f22f56b20782cb604c614c6ab556c08a7dbe42578383c73839d8d82506"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/bcd-variable-029-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 6,
+    "new_public_definitions": 0,
+    "existing_full_types_preserved": 17,
+    "variable_step_finite_length_and_terminal_convergence": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true
+  },
+  "ereal_stationarity_refinement": {
+    "revision_id": "ereal-stationarity-030",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-stationarity-030-plan.json",
+      "sha256": "5aa2a6c8e9bec802b15e8440cbe77682b7b7df191520607c46e5452a7d92c24d"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-stationarity-030-effects.json",
+      "sha256": "22a5954baf61ab177abf2f263d0a3ffd109c2b681f3eadacb8f2922aff45e759"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-stationarity-030-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 8,
+    "new_public_definitions": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 26,
+    "existing_definition_bodies_preserved": 4,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_transport_refinement": {
+    "revision_id": "ereal-transport-031",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-transport-031-plan.json",
+      "sha256": "97b46c82c82954da3be9df68170ea13a45d72909ef59dcdd67c10f7363007ecc"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-transport-031-effects.json",
+      "sha256": "09d6a0a634eece56b05809404b048e00a559aead31aca0a008135a8374d942f8"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-transport-031-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 2,
+    "new_public_definitions": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 10,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_cluster_refinement": {
+    "revision_id": "ereal-cluster-032",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-cluster-032-plan.json",
+      "sha256": "2f020cf47aa3cfa9acedde8832cea91672232b8f0c257517f2fd05c4986077bc"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-cluster-032-effects.json",
+      "sha256": "bff89e43e1a3212588de0762942b0aa2ba97e07828f12a1c8bb900a25a512752"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-cluster-032-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 2,
+    "new_public_definitions": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 5,
+    "shared_old_proof_via_stronger_pair_core": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_descent_refinement": {
+    "revision_id": "ereal-descent-033",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-descent-033-plan.json",
+      "sha256": "85d492ef060a4d016ffbc8d4c85b1f300c829e166efc546433169b9e5fd1e664"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-descent-033-effects.json",
+      "sha256": "f75dedc875a01fb2cc9e379f8f0cf21015c9fee9e644b865affbc315d0ed6874"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-descent-033-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 2,
+    "new_public_definitions": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 7,
+    "old_proof_bodies_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_value_refinement": {
+    "revision_id": "ereal-value-034",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-value-034-plan.json",
+      "sha256": "721ce59134eccdc6732c134b72f649a257c583a42b7b22ed97f6c2a1e8038da3"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-value-034-effects.json",
+      "sha256": "6c6501be6f79d07000f3f72e4c4e64d0c677312b655b85650536819893e4ba17"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-value-034-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 3,
+    "new_public_definitions": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 9,
+    "one_old_proof_prefix_shared_faithfully": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_kl_refinement": {
+    "revision_id": "ereal-kl-035",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-kl-035-plan.json",
+      "sha256": "0257dd05558ce37b84e42cacc086a00f071fdafa839f598f2f92ca0bc4068949"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-kl-035-effects.json",
+      "sha256": "6cde0c10795138de903c4701c6c6b44893c0941e92f46b9ece75d57ae161bb62"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-kl-035-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 2,
+    "new_public_definitions": 1,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 2,
+    "existing_definition_bodies_preserved": 1,
+    "new_definition_body_sha256": "f916782912a49884a41e33972f34c85fb945ee8c0a7f56c2df05e192ce8dd30d",
+    "old_proof_bodies_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_length_refinement": {
+    "revision_id": "ereal-length-036",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-length-036-plan.json",
+      "sha256": "d7e002ab990b928d47fe0e7422836b3c8d23891a09d2ac2ca97fbcb8676af40e"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-length-036-effects.json",
+      "sha256": "8f7f210604a111a782057d20d27514600eed6233180c70de235599b237bd0101"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-length-036-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 5,
+    "new_public_definitions": 0,
+    "new_public_modules": 1,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 19,
+    "existing_definition_bodies_preserved": 2,
+    "two_old_proof_fragments_shared_faithfully": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "finite_length_and_same_point_convergence": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "ereal_power_refinement": {
+    "revision_id": "ereal-power-037",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/ereal-power-037-plan.json",
+      "sha256": "32eb483de51e510dc3f6118c82f1214ec7f02468f1564e6b93a0bea83334cb2f"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/ereal-power-037-effects.json",
+      "sha256": "0de9be47b2f3b4b6bb7ba7c3c8f0dd94869c33d58c4acf3bc74431219f2e746b"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/ereal-power-037-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 4,
+    "new_public_definitions": 0,
+    "new_private_mathematical_helpers": 1,
+    "new_public_modules": 2,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 5,
+    "existing_definition_bodies_preserved": 1,
+    "old_vector_forward_reuses_local_dual_core": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "actual_infinite_positive_band_consumer_verified": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "admm_young_refinement": {
+    "revision_id": "admm-young-038",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/admm-young-038-plan.json",
+      "sha256": "d352991c38658c1b6c8395eb7afbc80c6a423c2d728e539a2fb1856c577d3c05"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/admm-young-038-effects.json",
+      "sha256": "2fdc4f71c927bb7227c916e581b5bee37e70c098794a0ae8026cb327f84ff766"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/admm-young-038-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 0,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "new_compiler_helpers": 0,
+    "new_modules": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 432,
+    "existing_non_theorem_bodies_preserved": 160,
+    "all168private_source_obligations_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "current_owner_view": {
+      "path": "ReasLib/Optimization/Algorithms/ADMM/Convex.lean",
+      "before_sha256": "a0eb23f61bce5d642654741167c0df81abb1dfaffdab330b794ab920de9c676b",
+      "sha256": "914aaf4f497892219f9a2260c053f7715812c19e8a7c826c7a85db8e60ebb37a",
+      "row_count": 168,
+      "proof_refinement_row": "OPTLIB-0090"
+    },
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "kl_rates_refinement": {
+    "revision_id": "kl-rates-039",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/kl-rates-039-plan.json",
+      "sha256": "d472d7b2b54e5f54020ec1fda4a36445d7ed6f1a2b672530a88f01aeff5b7060"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/kl-rates-039-effects.json",
+      "sha256": "fd44d7ea65bbf9303e122d0e43262a0de1cc9a13ec6d3055a57822c81cd0d9cd"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/kl-rates-039-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 2,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "new_compiler_helpers": 0,
+    "new_modules": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 7,
+    "source_map_entries_unchanged": true,
+    "all168private_source_obligations_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "uniform_sqrt_kl_required": true,
+    "zero_beta_and_zero_energy_included": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "pg_rates_refinement": {
+    "revision_id": "pg-rates-040",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/pg-rates-040-plan.json",
+      "sha256": "a96b646d8633a1cc85c8d12c800d9472296eaa2e597bf97b01f56228e884c78d"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/pg-rates-040-effects.json",
+      "sha256": "b005a52b25828f8659593d86c0715e3cf94159fe3543605a5ffced0d574baf50"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/pg-rates-040-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 1,
+    "new_definitions": 0,
+    "new_private_helpers": 1,
+    "new_compiler_helpers": 0,
+    "new_modules": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_preserved": 2,
+    "source_map_entries_unchanged": true,
+    "all168private_source_obligations_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "uniform_sqrt_kl_required": true,
+    "old_slope_proof_shared_faithfully": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "pg_explicit_refinement": {
+    "revision_id": "pg-explicit-041",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/pg-explicit-041-plan.json",
+      "sha256": "fa4918c0acb28edd2d8dced94bb3b4cb4e7ac27e5c8785abd6fe3f1f24b6682f"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/pg-explicit-041-effects.json",
+      "sha256": "b2277cd275e43862c0b92a0f17724c5155e432fab3b3724375b6a914d6aca117"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/pg-explicit-041-checkpoint.json",
+    "new_source_acceptances": 0,
+    "new_public_theorems": 0,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "strengthened_interfaces": 1,
+    "new_compiler_helpers": 0,
+    "new_modules": 0,
+    "no_core_content_reduction": true,
+    "existing_full_types_exact": 3,
+    "full_old_types_recovered": 1,
+    "source_map_entries_unchanged": true,
+    "all168private_source_obligations_preserved": true,
+    "original_contracts_gates_graphs_anchors_unchanged": true,
+    "uniform_sqrt_kl_required": true,
+    "closed_form_mu_exposed": true,
+    "continuous_refinement_policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "6a1f43ea4b141de0b5944116a3625c1f13095edbe49c9011071fc416a39df6db"
+    }
+  },
+  "quota_frontier_revision_042": {
+    "revision_id": "quota-frontier-042",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/quota-frontier-042-plan.json",
+      "sha256": "caa186c0f5f41aeef6eadd73348d839556681e8f65a33c2b6de8976abfc060ac"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/quota-frontier-042-effects.json",
+      "sha256": "19beb31ab691e3413c01cc14e7706c0680e0e1651f42afa7c6621d16d681a93c"
+    },
+    "checkpoint": "experiment/optlib-merge/docs/quota-frontier-042-checkpoint.json",
+    "active_status": "ACTIVE",
+    "quota": {
+      "used_percent_ceiling": 75,
+      "stop_new_proofs_at_used_percent": 73,
+      "reserve_for_verified_checkpoint": 2,
+      "observed_used_percent": 48,
+      "window_resets_at": 1793382106
+    },
+    "policy": {
+      "path": "experiment/optlib-merge/docs/continuous-refinement.json",
+      "sha256": "9e1c1c2980d51387b05ef1b75bdcc6830d09181297347643aebb7b93cf57c06f"
+    },
+    "new_source_acceptances": 0,
+    "new_public_theorems": 0,
+    "new_definitions": 0,
+    "new_private_mathematical_helpers": 0,
+    "all_core_content_preserved": true
+  },
+  "admm_shared_refinement": {
+    "revision_id": "admm-shared-043",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/admm-shared-043-plan.json",
+      "sha256": "1cb857c91b457c33a7b01b10bcea6e3b7c831ee1d41fa18bb13d09596a4e8a79"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/admm-shared-043-effects.json",
+      "sha256": "404f40ddfc09cdb396e6707cf53a3b538789a29c70fc11ba2079eaa9e85628b2"
+    },
+    "status": "implemented_pending_full_acceptance",
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "new_public_theorems": 0,
+    "new_private_mathematical_helpers": 1,
+    "proof_bodies_refactored": 8,
+    "full_old_types_preserved": 432,
+    "data_bodies_preserved": 160,
+    "no_core_content_reduction": true
+  },
+  "kl_tail_refinement": {
+    "revision_id": "kl-tail-044",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/kl-tail-044-plan.json",
+      "sha256": "e89509c6e339f0c5177f0c010b9ac15e94db11343d1514e602cd44939baceaae"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/kl-tail-044-effects.json",
+      "sha256": "d16ab94b5a9c81f18ad0b30ec05f8124e8c89ba040323cb40acc840627c73748"
+    },
+    "status": "implemented_evidence_acceptance_in_separate_checkpoint",
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "new_public_theorems": 2,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "old_complete_types_retained": 41,
+    "all_old_proof_bytes_retained": true,
+    "no_core_content_reduction": true
+  },
+  "subdiff_calculus_refinement": {
+    "revision_id": "subdiff-calculus-045",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/subdiff-calculus-045-plan.json",
+      "sha256": "0b2e66f103261e66acbb181cbb1bdee9af4670f86ac50dc58ee741fa5284f827"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/subdiff-calculus-045-effects.json",
+      "sha256": "8f3fa359de59fc71f2618b7c7306c1af04de556b6f57ac9e1a4f124e235803fc"
+    },
+    "status": "implemented_evidence_acceptance_in_separate_checkpoint",
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "new_public_theorems": 4,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "new_compiler_helpers": 4,
+    "old_complete_types_retained": 32,
+    "old_definition_bodies_retained": 5,
+    "all_old_proof_bytes_retained": true,
+    "no_core_content_reduction": true
+  },
+  "sqrt_uniform_refinement": {
+    "revision_id": "sqrt-uniform-046",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/sqrt-uniform-046-plan.json",
+      "sha256": "31d6cfc1c7c78c6823b925d7f3a3b9688aaa1d4b7c2b69bb62523c9eeb1d6514"
+    },
+    "effects": {
+      "path": "experiment/optlib-merge/docs/sqrt-uniform-046-effects.json",
+      "sha256": "b9c7fc3489060f2cd0f811bd1846616b8443adc22126066fab7332dc47aeb50e"
+    },
+    "status": "implemented_evidence_acceptance_in_separate_checkpoint",
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "new_public_theorems": 3,
+    "new_definitions": 0,
+    "new_private_helpers": 0,
+    "new_compiler_helpers": 2,
+    "old_complete_types_retained": 16,
+    "all_old_proof_bytes_retained": true,
+    "no_core_content_reduction": true
+  },
+  "comment_cleanup_revision": {
+    "revision_id": "comment-cleanup-047",
+    "scope": "comments_only_not_acceptance_of_046",
+    "plan": {
+      "path": "experiment/optlib-merge/docs/comment-cleanup-047-plan.json",
+      "sha256": "f6e9581b306424190bd82f711e2bbd645eab52b23dd97f1327af7b01927a71bb"
+    },
+    "validation_path": "experiment/optlib-merge/docs/comment-cleanup-047-validation.json",
+    "status": "accepted_comment_only_subject_to_exact_delta_guard",
+    "changed_files": 26,
+    "changed_comment_blocks": 36,
+    "reworded_occurrences": 36,
+    "proof_changes": 0,
+    "new_theorems": 0,
+    "new_definitions": 0,
+    "lean_checks": 0,
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "automation_status": "PAUSED"
+  }
+}

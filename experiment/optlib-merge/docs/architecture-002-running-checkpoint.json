@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "state": "implementation_and_source_contract_approved_full_regression_pending",
+  "implementation_commit": "7245e7619167d8787b9905bce8ebaf004348b9e4",
+  "base_commit": "8b6cda2e84c86bc4afd485849266a5cba333a66c",
+  "accepted_source_count": 447,
+  "candidate_source_count": 8,
+  "candidate_theorem_effects": {
+    "original": 8,
+    "primary": 5,
+    "new": 1,
+    "existing": 4,
+    "new_helpers": 0
+  },
+  "completed_checks": {
+    "public_modules_and_root": 352,
+    "affected_recompiled": 22,
+    "old_exported_types_preserved": 553,
+    "old_data_bodies_preserved": 115,
+    "source_recoveries": 8,
+    "new_usage_examples": 7,
+    "new_type_axiom_audits": 13
+  },
+  "source_review": {
+    "path": "experiment/optlib-merge/docs/batches/finite-convex-independent-contract-review.json",
+    "sha256": "3956eea0001b6dacc1dc3f142f20b72d68e32f55e28c085b157f6a5cca4a2d8f"
+  },
+  "plan": {
+    "path": "experiment/optlib-merge/docs/architecture-002-plan.json",
+    "sha256": "38150306d93812b42d12e753fec93c48446720224392b80094ef67bff2ea1de9"
+  },
+  "runtime": "experiment/optlib-merge/runtime/indicator",
+  "background_command": [
+    "python3",
+    "-B",
+    "experiment/optlib-merge/runtime/indicator/run_verification.py"
+  ],
+  "unique_executor_lock": "experiment/optlib-merge/runtime/indicator/verifier.lock",
+  "background_status": "experiment/optlib-merge/runtime/indicator/background-status.json",
+  "remaining_acceptance_steps": [
+    "Wait for background-status verification_passed_acceptance_pending;do notrunanyLeanwhilelockheld.",
+    "Run python3 -B runtime/indicator/prepare_ledgers.py IMPLEMENTATION then runtime/indicator/finalize_evidence.py IMPLEMENTATION underexperiment/optlib-merge.",
+    "Get read-only independent review of exact architecture-002-plan/candidate/validation;write actual receipt,never inventapproval.",
+    "Run runtime/indicator/publish_revision.py onlyafterapproved;run check_architecture.py,check_owner_revision_integrity.py,merge_list.py;update3reportsandcontinuousstatus;localcommitonly.",
+    "ProceedConstrained_Problem0730-0747;first freezeoriginalsource andexport4.13fullcontracts.733-737includeFeasPoint;737actuallystrictmax;743inneraffine;>=0/negativeLagrangian;retainfullNatfamilies."
+  ],
+  "local_only_no_push": true,
+  "usage_stop_new_proofs_at": 83,
+  "usage_ceiling": 85,
+  "automation_status": "ACTIVE",
+  "background_driver": "experiment/optlib-merge/runtime/indicator/run_verification.py",
+  "verification_session_id": 76609,
+  "usage_observed_percent": 77
+}

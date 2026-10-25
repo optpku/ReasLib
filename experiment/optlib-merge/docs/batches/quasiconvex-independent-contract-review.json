@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0485"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/quasiconvexfirstorder-source-4.13-contracts.json",
+      "sha256": "974346d20e8021307220bae1c7d7aa09eed9469daa429b6c3d3590078ae9def1"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/quasiconvex-plan.json",
+      "sha256": "20b8bc7b8c40a7419e80412a63dd1528df8e108e7f686954fb9ad76d512aa660"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/quasiconvex-validation.json",
+      "sha256": "fb42f5310df3711a1c1c91ddcf952c834fb241f48b6f16b498df713bad786d06"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/QuasiconvexRecovery.lean",
+      "sha256": "1dac073d99546fde8b2b4ce5fb872c324139a035f8f73792f1d38bb044d5cec4"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/QuasiconvexSmoke.lean",
+      "sha256": "794399287ccef3e70005f2e3e8002343145d6f876a99806b7419b3028321dcce"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/quasiconvex-full-audit.lean",
+      "sha256": "b72004d68ec31d1e41880875e3cb66a9991e9eef839867d1c071cf6f143160c7"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_quasiconvex-full-audit.log",
+      "sha256": "60e3c4c0308cd25d03c1559c88c11cc39d936d487d55f58d0fba05f21af5b539"
+    }
+  ],
+  "dependency_review": {
+    "closure_nodes": 1,
+    "acyclic": true,
+    "missing_nodes": []
+  },
+  "findings": [
+    "Original fulltype including CompleteSpace,derivative family and nonstrict comparison preserved;no interior/openness added.",
+    "Canonical sublevel convex→segment→positive tangent→localmax derivative proof correct;2consumers boundary/equalvalue.",
+    "895types88bodies unelided;5typesfresh,prior890/88exact retained;3exit0checks.",
+    "326core139oldcert36Booksclosure5Bookslegacy exacthash retained,notrecompiled;source4.13fivechecks pass."
+  ],
+  "implementation_commit": "a21459fb69019b02c318e47fa29fde7214f465d2"
+}

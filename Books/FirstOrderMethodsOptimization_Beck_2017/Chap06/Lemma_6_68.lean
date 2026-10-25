@@ -1,5 +1,8 @@
-import Mathlib
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
+import Mathlib.Analysis.InnerProductSpace.Adjoint
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Analysis.InnerProductSpace.Positive
+import Mathlib.Analysis.InnerProductSpace.StarOrder
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_19
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39

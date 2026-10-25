@@ -16,7 +16,7 @@ variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDi
 
 /- Proposition 3.14 is `source-facing` on the Euclidean/vector side of the chapter API. The owner
 subdifferential remains `subdifferentialAt`, but the textbook statement is formulated through the
-canonical bridge `euclideanSubdifferentialAt` and the gradient `∇ f x`, not through a strong-dual
+canonical bridge `innerProductSubdifferentialAt` and the gradient `∇ f x`, not through a strong-dual
 `fderiv` surface. -/
 
 -- Proof sketch: Theorem 3.13 already supplies the owner-level pattern for this chapter: the
@@ -30,7 +30,7 @@ singleton containing the gradient `∇ f x`. -/
 theorem euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
     {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x : E}
     (hdiff : DifferentiableAt ℝ f x) :
-    euclideanSubdifferentialAt f x = {∇ f x} := by
+    innerProductSubdifferentialAt f x = {∇ f x} := by
   have hconvex : is_convex_function (fun y ↦ (f y : EReal)) := by
     refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
     · intro y hy
@@ -44,7 +44,7 @@ theorem euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
       subdifferential_eq_singleton_gradient_of_differentiableAt
         (fun y ↦ (f y : EReal)) x hconvex hdiff'
   ext z
-  rw [Set.mem_singleton_iff, mem_euclideanSubdifferentialAt_iff, hstrong, Set.mem_singleton_iff]
+  rw [Set.mem_singleton_iff, mem_innerProductSubdifferentialAt_iff, hstrong, Set.mem_singleton_iff]
   constructor
   · intro hz
     apply (toDualMap ℝ E).injective
@@ -55,9 +55,9 @@ theorem euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt
 /-- Proposition 3.14 (2): if a convex real-valued function on a finite-dimensional inner-product
 space has Euclidean/vector-side subdifferential `{g}` at `x`, then the function is differentiable
 at `x` and `g` is the gradient `∇ f x`. -/
-theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton
+theorem differentiableAt_and_eq_gradient_of_singleton_subdifferential
     {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x g : E}
-    (hsub : euclideanSubdifferentialAt f x = {g}) :
+    (hsub : innerProductSubdifferentialAt f x = {g}) :
     DifferentiableAt ℝ f x ∧ g = ∇ f x := by
   have hconvex : is_convex_function (fun y ↦ (f y : EReal)) := by
     refine (is_convex_function_iff_convexOn_toReal ?_).2 ?_
@@ -68,11 +68,11 @@ theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_single
     intro φ hφ ψ hψ
     rcases (toDual ℝ E).surjective φ with ⟨u, rfl⟩
     rcases (toDual ℝ E).surjective ψ with ⟨v, rfl⟩
-    have hu : u ∈ euclideanSubdifferentialAt f x := by
-      simpa [mem_euclideanSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
+    have hu : u ∈ innerProductSubdifferentialAt f x := by
+      simpa [mem_innerProductSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
         using hφ
-    have hv : v ∈ euclideanSubdifferentialAt f x := by
-      simpa [mem_euclideanSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
+    have hv : v ∈ innerProductSubdifferentialAt f x := by
+      simpa [mem_innerProductSubdifferentialAt_iff, InnerProductSpace.toDual_apply_eq_toDualMap_apply]
         using hψ
     have hu_eq : u = g := by
       simpa [hsub] using hu
@@ -86,24 +86,26 @@ theorem differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_single
       (fun y ↦ (f y : EReal)) x hconvex hx (by simpa [subdifferentialAt] using hsubsingleton)
   have hdiff : DifferentiableAt ℝ f x := by
     simpa [is_differentiable_at, finite_domain, effective_domain] using hdiff'
-  have hgrad : euclideanSubdifferentialAt f x = {∇ f x} :=
+  have hgrad : innerProductSubdifferentialAt f x = {∇ f x} :=
     euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt hf hdiff
-  have hg : g ∈ euclideanSubdifferentialAt f x := by
+  have hg : g ∈ innerProductSubdifferentialAt f x := by
     simp [hsub]
   have hg_eq : g = ∇ f x := by
     simpa [hgrad] using hg
   exact ⟨hdiff, hg_eq⟩
+
+alias differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton := differentiableAt_and_eq_gradient_of_singleton_subdifferential
 
 /-- Proposition 3.14 packaged as the Euclidean singleton criterion: for a convex real-valued
 function, differentiability at `x` is equivalent to the Euclidean/vector-side subdifferential
 being the singleton containing `∇ f x`. -/
 theorem euclideanSubdifferentialAt_eq_singleton_gradient_iff_differentiableAt
     {f : E → ℝ} (hf : ConvexOn ℝ Set.univ f) {x : E} :
-    euclideanSubdifferentialAt f x = {∇ f x} ↔ DifferentiableAt ℝ f x := by
+    innerProductSubdifferentialAt f x = {∇ f x} ↔ DifferentiableAt ℝ f x := by
   constructor
   · intro hsub
     exact
-      (differentiableAt_and_eq_gradient_of_euclideanSubdifferentialAt_eq_singleton hf hsub).1
+      (differentiableAt_and_eq_gradient_of_singleton_subdifferential hf hsub).1
   · intro hdiff
     exact euclideanSubdifferentialAt_eq_singleton_gradient_of_differentiableAt hf hdiff
 

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/SubgradientMethod.lean",
+  "source_sha256": "861b10bd51964d590a3c8e7cf87dd58a4966a08852d8c847d2bbe481187cc703",
+  "target_baseline": "c3192ae863c9146d0781b9b0b4b7ff108e23a055",
+  "selected_source_ids": [
+    "OPTLIB-0336",
+    "OPTLIB-0337",
+    "OPTLIB-0338"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0336",
+      "source_name": "bounded_subgradient_to_Lipschitz",
+      "source_kind": "theorem",
+      "target_name": "lipschitzWith_of_subdifferentialAt_norm_le",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+      "targets": [
+        {
+          "declaration": "lipschitzWith_of_subdifferentialAt_norm_le",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0337",
+      "source_name": "Lipschitz_to_bounded_subgradient",
+      "source_kind": "theorem",
+      "target_name": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialBounded.lean",
+      "targets": [
+        {
+          "declaration": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialBounded.lean"
+        }
+      ]
+    },
+    {
+      "source_id": "OPTLIB-0338",
+      "source_name": "bounded_subgradient_iff_Lipschitz",
+      "source_kind": "theorem",
+      "target_name": "lipschitzWith_of_subdifferentialAt_norm_le",
+      "target_file": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+      "targets": [
+        {
+          "declaration": "lipschitzWith_of_subdifferentialAt_norm_le",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean"
+        },
+        {
+          "declaration": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialBounded.lean"
+        }
+      ]
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean": [
+      "lipschitzWith_of_subdifferentialAt_norm_le"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "一般实赋范空间在各点有连续线性支撑且支撑范数有界时推出Lipschitz，无Complete/FiniteDim/inner/额外严格G>0。原Hilbert反向由Riesz满射运输；Lipschitz到范数界复用既有open-closure canonical，允许G=0且不需凸性/Complete。原iff拆成两个方向，三来源两目标构成多对多，不另造公开iff。"
+  ],
+  "frozen_public_interface": "{E}[NormedAddCommGroup E][NormedSpace ℝ E]{f:E→ℝ}{G:NNReal}(hex:∀x,(subdifferentialAt f x).Nonempty)(hbound:∀{x}{p:StrongDual ℝ E},p∈subdifferentialAt f x→‖p‖≤G):LipschitzWith G f",
+  "write_set": [
+    "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean": "f4cbf9042112d781ba9dfc3851df5ee74571fe14606753697a4f2b71a0122863"
+  },
+  "validation": {
+    "prior_validation": "experiment/optlib-merge/docs/batches/lasso-data-validation.json",
+    "original_contract": "experiment/optlib-merge/docs/batches/subgradientmethod-source-4.13-contracts.json",
+    "snapshot": "experiment/optlib-merge/docs/contracts/SubgradientMethod.source.lean.txt",
+    "recovery": "experiment/optlib-merge/tests/SGMLipschitzRecovery.lean",
+    "smoke": "experiment/optlib-merge/tests/SGMLipschitzSmoke.lean",
+    "namespace": "OptlibRecovery.SGMLipschitz",
+    "new_smoke_examples": 5,
+    "expected": {
+      "recovered_source_candidates": 273,
+      "recovered_theorem_lemma_candidates": 237,
+      "axiom_audits": 671,
+      "smoke_examples": 250,
+      "new_public_theorems_cumulative": 113
+    },
+    "regression_scope": "320core/root;270 prior recoveries under exact owner/source/log hashes or root consumers rerun;3 original Lipschitz/subgradient statements recovered. One new general normed-space bounded-continuous-support→Lipschitz owner;reverse canonical closure bound needs no convexity/Complete and G0 allowed. Source0336/38 retainComplete/hf/hc;0337 omitsComplete. Iff split through2 primaryowners,3sources formmany-to-many.5examples include nonHilbert normed forward,noComplete reverse,norm nonsmooth point andzeroG constant objective.5Books+legacybody rerun;algorithmclass/rates notclaimed."
+  },
+  "effect_annotations": [
+    {
+      "unit_id": "SGM-LIPSCHITZ",
+      "source_ids": [
+        "OPTLIB-0336",
+        "OPTLIB-0337",
+        "OPTLIB-0338"
+      ],
+      "consolidation_kind": "canonical_composition",
+      "meaning": "一般实赋范空间在各点有连续线性支撑且支撑范数有界时推出Lipschitz，无Complete/FiniteDim/inner/额外严格G>0。原Hilbert反向由Riesz满射运输；Lipschitz到范数界复用既有open-closure canonical，允许G=0且不需凸性/Complete。原iff拆成两个方向，三来源两目标构成多对多，不另造公开iff。",
+      "preservation": "0336/38原Complete/hf/hc全保留，经Riesz逆映射将所有dual支持转成向量支持；0337无Complete/convex/continuity，Riesz正向isometry仅需inner。G=0可用；现有FiniteDim iff与strictpositive包装不能代替。0338分成两方向，因此3源2owner记多对多，不宣称机械压成2定理。",
+      "group_notes": {
+        "OPTLIB-0336+OPTLIB-0337+OPTLIB-0338": "原两个方向与iff同属一组；iff分解后重用前向一般支撑定理及既有反向closedBall界，三原合同分别恢复。"
+      },
+      "targets": [
+        {
+          "declaration": "lipschitzWith_of_subdifferentialAt_norm_le",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialLipschitz.lean",
+          "origin": "new_public",
+          "role": "source_interface"
+        },
+        {
+          "declaration": "strongDualSubdifferential_subset_closedBall_of_lipschitzOnWith_closure",
+          "file": "ReasLib/Analysis/Convex/SubdifferentialBounded.lean",
+          "origin": "existing_public",
+          "role": "source_interface"
+        }
+      ]
+    }
+  ]
+}

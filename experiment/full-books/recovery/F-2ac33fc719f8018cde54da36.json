@@ -117,7 +117,8 @@
       "exit_code": 0
     }
   ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "45fff18c9bea1ed79645d654688942107761ee0dd779ac00ce929f8f63a0d16f",
-  "source_target_sha256": "6f126ad85e0b3ecf70f89d7429d6ed8ca8b747432e39a979ccda401e81f4e69b"
+  "certificate_sha256": "6acfc80de3be0379b2275fb6acad29cbbfa10a91056cc104791601bfb49337bf",
+  "source_target_sha256": "3c6daefc062e16077d41cc592f96d29440f8a80bc6a89636a4a542824802cf47"
 }

@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "plan_version": 2,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/LASSO.lean",
+  "source_sha256": "75f13f761c3ac7fcf8feb2c07405ae6b39fd4a4cc56eecdaa0d21f36580487e0",
+  "target_baseline": "bd5184ceb297b4eeff4dae7e2d40c341caafedeb",
+  "selected_source_ids": [
+    "OPTLIB-0310",
+    "OPTLIB-0311",
+    "OPTLIB-0312",
+    "OPTLIB-0313",
+    "OPTLIB-0314"
+  ],
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0310",
+      "source_name": "quadratic_gradient",
+      "source_kind": "lemma",
+      "target_name": "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq",
+      "target_file": "ReasLib/Analysis/Calculus/LeastSquares.lean"
+    },
+    {
+      "source_id": "OPTLIB-0311",
+      "source_name": "linear_gradient",
+      "source_kind": "lemma",
+      "target_name": "ContinuousLinearMap.hasFDerivAt",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/FDeriv/Linear.lean"
+    },
+    {
+      "source_id": "OPTLIB-0312",
+      "source_name": "affine_sq_gradient",
+      "source_kind": "theorem",
+      "target_name": "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq",
+      "target_file": "ReasLib/Analysis/Calculus/LeastSquares.lean"
+    },
+    {
+      "source_id": "OPTLIB-0313",
+      "source_name": "affine_sq_convex",
+      "source_kind": "lemma",
+      "target_name": "ConvexOn.pow",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Convex/Mul.lean"
+    },
+    {
+      "source_id": "OPTLIB-0314",
+      "source_name": "norm_one_convex",
+      "source_kind": "lemma",
+      "target_name": "convexOn_univ_norm",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Convex.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Calculus/LeastSquares.lean": [
+      "ContinuousLinearMap.hasGradientAt_const_mul_norm_sub_sq"
+    ]
+  },
+  "public_new_definitions": {},
+  "public_helper_declarations": [],
+  "existing_interface_kinds": {},
+  "existing_supporting_interfaces": [
+    "HasFDerivAt.norm_sq",
+    "ContinuousLinearMap.innerSL_apply_comp",
+    "Matrix.toEuclideanLin_conjTranspose_eq_adjoint",
+    "LinearMap.adjoint_toContinuousLinearMap",
+    "convexOn_dist",
+    "ConvexOn.comp_linearMap",
+    "PiLp.norm_eq_of_L1"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "0310/0312统一为一般实Hilbert空间CLM残差平方范数梯度：A任意含零，c任意含负，b任意，双方Complete为当前adjoint API所需；可供ADMM二次罚项直接复用。0311只服务来源的线性梯度通过既有CLM微分与adjoint/Riesz运输，不新增公开包装。0313不依赖梯度，直接距离凸性+非负平方/缩放+线性预合成。0314通过L2到L1的线性换范数及既有norm凸性，坐标和确为L1。五原合同逐项恢复，prox和算法尚未验收。"
+  ],
+  "frozen_public_interface": "{E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (A : E →L[ℝ] F) (c : ℝ) (b : F) (x : E) : HasGradientAt (fun u : E => c * ‖A u-b‖^2) ((2*c) • A.adjoint (A x-b)) x",
+  "write_set": [
+    "ReasLib/Analysis/Calculus/LeastSquares.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Calculus/LeastSquares.lean": "f1d91180922c9a22e6adff1f28cc6f7fc5ece79a99ade71da87de525ee2caa2b"
+  },
+  "proof_dependency_refinement": {
+    "reason": "Frozen public/source interfaces unchanged; precise proof reuse now names already accepted source-adapter foundations.",
+    "LASSO-QUADRATIC-GRADIENT": [
+      "LASSO-INNER-DOT"
+    ],
+    "LASSO-LINEAR-GRADIENT": [
+      "LASSO-DOT-MUL"
+    ]
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "verdict": "approved",
+  "scope": "source_contract_only",
+  "plan_version": 7,
+  "reviewer": "/root/source_contract_audit",
+  "receipt_recorded_by": "root from actual read-only approval message",
+  "implementation_commit": "21850e3850b44538f80f73b9d6b73668c857437f",
+  "source_ids": [
+    "OPTLIB-0044",
+    "OPTLIB-0045",
+    "OPTLIB-0046",
+    "OPTLIB-0047",
+    "OPTLIB-0048",
+    "OPTLIB-0049",
+    "OPTLIB-0050",
+    "OPTLIB-0051",
+    "OPTLIB-0052",
+    "OPTLIB-0053",
+    "OPTLIB-0054",
+    "OPTLIB-0055",
+    "OPTLIB-0058",
+    "OPTLIB-0061",
+    "OPTLIB-0062",
+    "OPTLIB-0063",
+    "OPTLIB-0064",
+    "OPTLIB-0065",
+    "OPTLIB-0070",
+    "OPTLIB-0071",
+    "OPTLIB-0083",
+    "OPTLIB-0086",
+    "OPTLIB-0087",
+    "OPTLIB-0090",
+    "OPTLIB-0099",
+    "OPTLIB-0105",
+    "OPTLIB-0136",
+    "OPTLIB-0137",
+    "OPTLIB-0146",
+    "OPTLIB-0147",
+    "OPTLIB-0149",
+    "OPTLIB-0154",
+    "OPTLIB-0158",
+    "OPTLIB-0159",
+    "OPTLIB-0160",
+    "OPTLIB-0163",
+    "OPTLIB-0166",
+    "OPTLIB-0168",
+    "OPTLIB-0171",
+    "OPTLIB-0184",
+    "OPTLIB-0185",
+    "OPTLIB-0186",
+    "OPTLIB-0188",
+    "OPTLIB-0195",
+    "OPTLIB-0196",
+    "OPTLIB-0197",
+    "OPTLIB-0198",
+    "OPTLIB-0199",
+    "OPTLIB-0200",
+    "OPTLIB-0201",
+    "OPTLIB-0202",
+    "OPTLIB-0203",
+    "OPTLIB-0204",
+    "OPTLIB-0205",
+    "OPTLIB-0206",
+    "OPTLIB-0208",
+    "OPTLIB-0209",
+    "OPTLIB-0210",
+    "OPTLIB-0215",
+    "OPTLIB-0216",
+    "OPTLIB-0217",
+    "OPTLIB-0219",
+    "OPTLIB-0239",
+    "OPTLIB-0240",
+    "OPTLIB-0241",
+    "OPTLIB-0242",
+    "OPTLIB-0243",
+    "OPTLIB-0246",
+    "OPTLIB-0247",
+    "OPTLIB-0249",
+    "OPTLIB-0250",
+    "OPTLIB-0251",
+    "OPTLIB-0252",
+    "OPTLIB-0255",
+    "OPTLIB-0256",
+    "OPTLIB-0258",
+    "OPTLIB-0261",
+    "OPTLIB-0262",
+    "OPTLIB-0263",
+    "OPTLIB-0264",
+    "OPTLIB-0265",
+    "OPTLIB-0266",
+    "OPTLIB-0267",
+    "OPTLIB-0268",
+    "OPTLIB-0269",
+    "OPTLIB-0270",
+    "OPTLIB-0271",
+    "OPTLIB-0272",
+    "OPTLIB-0273",
+    "OPTLIB-0274",
+    "OPTLIB-0275",
+    "OPTLIB-0276",
+    "OPTLIB-0277",
+    "OPTLIB-0278",
+    "OPTLIB-0279",
+    "OPTLIB-0280",
+    "OPTLIB-0281",
+    "OPTLIB-0282",
+    "OPTLIB-0283",
+    "OPTLIB-0287",
+    "OPTLIB-0288",
+    "OPTLIB-0289",
+    "OPTLIB-0290",
+    "OPTLIB-0292"
+  ],
+  "frozen_plan": {
+    "path": "experiment/optlib-merge/docs/architecture-012-plan.json",
+    "sha256": "ad4925838c15e8972b54479a6ec3ce0ac9ba74087eb0dee4dea36a1d082e9a29"
+  },
+  "original_contract": {
+    "path": "experiment/optlib-merge/docs/batches/optlib-final-original-contracts.json",
+    "sha256": "be8b797332391a59be239aff893a89adbd5581e079f1420a98b52991bf7f3674"
+  },
+  "recovery": {
+    "path": "experiment/optlib-merge/tests/OptlibFinalRecovery.lean",
+    "sha256": "fefff17f4142564a32307c22464fd87e18114c49d2d0a1b90d3c5d16275c8106"
+  },
+  "fulltype_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/optlib-final-public-v7/compile/experiment_optlib-merge_runtime_optlib-final-public-v7_full-audit.lean.log",
+    "sha256": "6a17eb54d9b90b369767b0addac9cf22d1fcacde9887d0598e2295b67f1f2533"
+  },
+  "fresh_full_type_axiom_audit": {
+    "path": "experiment/optlib-merge/runtime/optlib-final-public-v7/full-proof-audit.json",
+    "sha256": "f55065e7f05e68c5a32eb6f596c874ce8e8548dfcf5e848978f08075f9881835"
+  },
+  "findings": [],
+  "verified_counts": {
+    "source_contracts": 104,
+    "complete_types": 308,
+    "source_data_bodies": 20
+  },
+  "semantic_notes": [
+    "Actual source_contract_audit approved rebind of exactly104 source-contract-only gates to21850e3850b44538f80f73b9d6b73668c857437f.",
+    "P7/13fixednodes/math/tests/full308types20data/audit source+rawlog unchanged from actual v7 execution; all previous receipts retained in Git.",
+    "Only history relocation into frozen authorized evidence scope; no Lean rerun claimed, no140resources or final-transaction approval implied."
+  ],
+  "reviewed_at_utc": "2026-10-23T09:25:13.043354+00:00",
+  "no_edits_by_reviewer": true,
+  "no_lean_run_by_reviewer": true,
+  "recovery_dependencies": [
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBlockRecovery.lean",
+      "sha256": "b36e6d5561b147e2f020df25495adff3377713a4d69567fcea64ea19c7b20579"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBlockResources.lean",
+      "sha256": "33815ba50ee08d03852ce91c1239cdedb5a6e74422e88c6668321660c9ad3081"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMEnergyRecovery.lean",
+      "sha256": "a47260c38aadc7d3e7f2c936c167f4e945281ee646dbc21c4af5400386dd8492"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMAsymptoticRecovery.lean",
+      "sha256": "dfc0170660ee3427d48589083896c543972e8a21e339bc26873f5bd354f2d73a"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBoundedRecovery.lean",
+      "sha256": "121e31405975785f05451c3165ec5f08672b16970992d333ec01ee746a4e1bc9"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMClusterRecovery.lean",
+      "sha256": "a303ee050ec33aeeb6ea1e879a431e954c335fd43f713aff91149b34e21a41f6"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMConvergenceRecovery.lean",
+      "sha256": "4066ac8fcd811f906605c4f010ca041c584215b7d2410b284dc5546ac73111cf"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDSchemeRecovery.lean",
+      "sha256": "4a0bdef1bcc046f923da6014bc2d40d895f641ef69d4e47787200306324f8e83"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/BCDConvergenceRecovery.lean",
+      "sha256": "c34562003f7841ce6869982a39360768d7f63006a3169ac70453808d0778cc15"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ResolveBCDTarget.lean",
+      "sha256": "71570c83b59c8dbc09feb1aa5111b92af08271c892634f4e537f0874f9a0c351"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/OptlibFinalRecovery.lean",
+      "sha256": "fefff17f4142564a32307c22464fd87e18114c49d2d0a1b90d3c5d16275c8106"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/ADMMBlockSmoke.lean",
+      "sha256": "e4708642953ddfd1240a9f43fa76524ce7b96c82456a30db3efca2e9da3ab96c"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/OptlibFinalSmoke.lean",
+      "sha256": "72205845c3b0470c91e1a8d3286dc0ea8ecb6dfce2fbda86f6a590d30ab5d6fc"
+    }
+  ]
+}

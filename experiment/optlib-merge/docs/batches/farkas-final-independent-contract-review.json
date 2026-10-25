@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0396"
+  ],
+  "findings": [
+    "Full original binders,unrestricted real lambda,weakly nonnegative mu and exact sum recovered.",
+    "Riesz two directions preservezero/nonnegative/strictnegative pairing and Finset subtype domains.",
+    "Generic public Hausdorff locallyconvex realTVS interface has noComplete/Inner/ambientFiniteDim.",
+    "745unelidedtypes,75bodies,only3allowedaxioms;exactRecoveryauditprefix.",
+    "325core,121certs,36Booksclosure,5Books+legacy hashes currentmatch;newmodule/root and25oldroot consumers freshlycompiled.",
+    "OldFarkas module byteequalec11116;5Booksprerequisite sources also unchanged,source/log/exitchecks pass.",
+    "Missing Definition2_12.olean failure preserved andresolved byexistingimportcompilation;2targetBooks pass,Books sourceunchanged.",
+    "Reviewed metadata-only amendment from new_general_interface to supported interface_normalization;allLean/recovery/validation hashes unchanged."
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-source-4.13-contracts.json",
+      "sha256": "97cab3e150337ecd69ece1c7a7b8819bfdbae5a87f19681a9618cb99911511c8"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-final-plan.json",
+      "sha256": "77051dce6ade64e3e86ed3ef2877c4aebabdf96d444437542959e58ab5e1eafe"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-final-validation.json",
+      "sha256": "e2649e0822634cd220307610f8b57146c2fd1af7f1067af45a10efac85e488fa"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FarkasRecovery.lean",
+      "sha256": "08fed4706b2c2fbebcdaa00ea45dd77dec2e44d244b4f87940bc34e17a87db70"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FarkasSmoke.lean",
+      "sha256": "c47670f72d9334daea89456005bf9f3a1572d1efcb6c5b3523d61b0a0ce8a908"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/farkas-final-full-audit.lean",
+      "sha256": "945b446928d9527764082a067d941f870f574c6aa63277e503601745a3c7df4a"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_farkas-final-full-audit.log",
+      "sha256": "4de51c86e23da61d9ea7064ce757aa06762c5fee09fa3e7dec7fc2adc1e5dd98"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-book-prerequisites.json",
+      "sha256": "658d9e83c6b522143b2129cf1ea178468a5e743fee98cab909b418715e755501"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/farkas-final-cache-failure.json",
+      "sha256": "90fa3ab875136c3be946fff6f643785d8f9f4ecd630c318d79efd5688440c5c0"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/farkas-final-first-example-missing-cache.log",
+      "sha256": "5b24e64ac25393f9790c69710a406796a1a21ac91af6fe91a5c012cda8f1e15b"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/FarkasMixed.lean",
+      "sha256": "fd3511668308cf7c6664a0d3e4b7ba37a4aebf10843c586e26b8d568d0c9c0fc"
+    },
+    {
+      "path": "ReasLib/Analysis/Convex/Farkas.lean",
+      "sha256": "4ebd00daf2cb5d9cbf9a902c1912cb878aa59cdf3fd022606f322f6a7886731a"
+    }
+  ],
+  "implementation_commit": "eecb26bdc4d9ce7dd15b280679d4a5956baa028d"
+}

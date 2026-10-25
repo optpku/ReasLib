@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_contract_audit",
+  "mode": "independent_readonly_no_writes_no_compiles",
+  "approved_gate": "source_contract",
+  "approved_source_ids": [
+    "OPTLIB-0648",
+    "OPTLIB-0649"
+  ],
+  "reviewed_files": [
+    {
+      "path": "experiment/optlib-merge/docs/batches/subdifferential-source-4.13-contracts.json",
+      "sha256": "2dbef4ffd68e4ae0ae21011f922430e7133310a71e44fb83ae38fb0ec6c46cd6"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-convex-plan.json",
+      "sha256": "4a3c0418b1325d8fbb17b7316ca103a6bfc56873d0fb8368b304fb7e7223f3cb"
+    },
+    {
+      "path": "experiment/optlib-merge/docs/batches/frechet-convex-validation.json",
+      "sha256": "e72ec6efaf55799a75a62d64313e1339a4ef5aa28f75f00ff3161a0836fbfea3"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetConvexRecovery.lean",
+      "sha256": "ad06595bc99d5a5b43d2e6d809db1b68e8585b7f2e0ce8a6a140d5da87196efa"
+    },
+    {
+      "path": "experiment/optlib-merge/tests/FrechetConvexSmoke.lean",
+      "sha256": "80b9448abd167298fa90f164d9dd2e6196cb1888112d280ebca4b6501269e575"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/frechet-convex-full-audit.lean",
+      "sha256": "bc79ee515a5d7f75601191ff9be2b93480f1bb07cc8f56f9ea77a7c0cc3bd1ed"
+    },
+    {
+      "path": "experiment/optlib-merge/runtime/experiment_optlib-merge_runtime_frechet-convex-full-audit.log",
+      "sha256": "520e53daebe3cc8b33f17bd97372e766ab5dc257e39b81a0749b04a4c5d4746e"
+    },
+    {
+      "path": "ReasLib/Analysis/Calculus/FrechetSubdifferential/Convex.lean",
+      "sha256": "e51d079d492241a257b5dd1d55b5b2cf8b38e6c5b54bedd0299a0ea0096197ed"
+    }
+  ],
+  "dependency_review": {
+    "closure_nodes": 10,
+    "acyclic": true,
+    "missing_nodes": [],
+    "unit_catalog_sha256_before_acceptance": "9717d6438346daf7ad36df79cbcc3d85ac38d0a47a22a28c422f1ebdee4e0974"
+  },
+  "findings": [
+    "2fulltypes preserved,sourceu=-v exact;public generalnormeddual noComplete/inner/continuity.",
+    "Convex perturbation localglobal epsilonproof valid;privatezero existingSingleton andadd yieldsopposite uniqueness.",
+    "Privatezero compiledfullbody,publictransitiveaxioms allowed;NOprivateindependenttypeexport claimed.",
+    "936types96bodies unelided;6typesdirect,prior930types96bodiesexact;3consumers exit0nowarnings.",
+    "330core328retained;newowner/root36oldumbrella5Bookslegacy fresh;115oldcerts exacthashretained;10nodeDAGcomplete."
+  ],
+  "implementation_commit": "f39c7a1937aa0493fb2e932431f1a9a57366c172"
+}

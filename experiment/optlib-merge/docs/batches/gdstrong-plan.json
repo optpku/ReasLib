@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "plan_version": 1,
+  "status": "interfaces_frozen_before_implementation",
+  "source_commit": "5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3",
+  "source_path": "Optlib/Algorithm/GD/GradientDescentStronglyConvex.lean",
+  "source_sha256": "9ad391f67526441ca81d4729df6b4260f82b98ad7d07155a4f84dad16e660a7e",
+  "target_baseline": "2c65b685cfc79eb6c7846f1d9be4602cadc988e4",
+  "mapping": [
+    {
+      "source_id": "OPTLIB-0303",
+      "source_name": "Strong_convex_Lipschitz_smooth",
+      "source_kind": "theorem",
+      "source_header": "theorem Strong_convex_Lipschitz_smooth (hsc: StrongConvexOn univ m f) (mp : m > 0)\n    (hf : ∀ x, HasGradientAt f (f' x) x) (h₂ : LipschitzWith l f') (hl : l > (0 : ℝ)):\n    inner (f' x - f' y) (x - y) ≥ m * l / (m + l) * ‖x - y‖ ^ 2\n    + 1 / (m + l) * ‖f' x - f' y‖ ^ 2",
+      "target_name": "is_l_smooth_on.strongConvex_gradient_pairing",
+      "target_file": "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean"
+    },
+    {
+      "source_id": "OPTLIB-0304",
+      "source_name": "lipschitz_derivxm_eq_zero",
+      "source_kind": "lemma",
+      "source_header": "lemma lipschitz_derivxm_eq_zero (h₁ : ∀ x : E, HasGradientAt f (f' x) x)\n    (h₂ : LipschitzWith l f') (min: IsMinOn f Set.univ xm) (hl: l > (0 : ℝ)) : f' xm = 0",
+      "target_name": "IsLocalMin.hasFDerivAt_eq_zero",
+      "target_file": ".lake/packages/mathlib/Mathlib/Analysis/Calculus/LocalExtr/Basic.lean"
+    },
+    {
+      "source_id": "OPTLIB-0305",
+      "source_name": "gradient_method_strong_convex",
+      "source_kind": "lemma",
+      "source_header": "lemma gradient_method_strong_convex (hm : m > 0) (min : IsMinOn f univ xm)\n    (step₂ : alg.a ≤ 2 / (m + alg.l)) (hsc: StrongConvexOn univ m f) :\n    ∀ k : ℕ , ‖alg.x k - xm‖ ^ 2 ≤ (1 - alg.a *\n    (2 * m * alg.l / (m + alg.l))) ^ k * ‖x₀ - xm‖ ^ 2",
+      "target_name": "is_l_smooth_on.strongConvex_gradient_descent_rate",
+      "target_file": "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean"
+    }
+  ],
+  "public_new": {
+    "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean": [
+      "is_l_smooth_on.strongConvex_gradient_pairing",
+      "is_l_smooth_on.strongConvex_gradient_step_contract",
+      "is_l_smooth_on.strongConvex_gradient_descent_rate"
+    ]
+  },
+  "public_interface_headers": {
+    "is_l_smooth_on.strongConvex_gradient_pairing": "theorem is_l_smooth_on.strongConvex_gradient_pairing {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {m : ℝ} {L : NNReal} (hf : is_l_smooth_on f univ L)\n    (hsc : StrongConvexOn univ m f) (hm : 0 < m) (hL : 0 < L) (x y : E) :\n    m * (L : ℝ) / (m + L) * ‖x-y‖^2 +\n      1 / (m + L) * ‖gradient f x-gradient f y‖^2 ≤\n        inner ℝ (gradient f x-gradient f y) (x-y)",
+    "is_l_smooth_on.strongConvex_gradient_step_contract": "theorem is_l_smooth_on.strongConvex_gradient_step_contract {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {m : ℝ} {L : NNReal}\n    (hf : is_l_smooth_on f univ L) (hsc : StrongConvexOn univ m f)\n    (hm : 0 < m) (hL : 0 < L) {a : ℝ} (ha : 0 ≤ a)\n    (hstep : a ≤ 2/(m+L)) (x y : E) :\n    ‖(x-a • gradient f x)-(y-a • gradient f y)‖^2 ≤\n      (1-a*(2*m*(L : ℝ)/(m+L)))*‖x-y‖^2",
+    "is_l_smooth_on.strongConvex_gradient_descent_rate": "theorem is_l_smooth_on.strongConvex_gradient_descent_rate {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E] {f : E → ℝ} {m : ℝ} {L : NNReal}\n    (hf : is_l_smooth_on f univ L) (hsc : StrongConvexOn univ m f)\n    (hm : 0 < m) (hL : 0 < L) {a : ℝ} (ha : 0 ≤ a)\n    (hstep : a ≤ 2/(m+L)) {x : ℕ → E}\n    (hupdate : ∀ k, x (k+1)=x k-a • gradient f (x k)) {z : E}\n    (hz : gradient f z=0) (k : ℕ) :\n    ‖x k-z‖^2 ≤ (1-a*(2*m*(L : ℝ)/(m+L)))^k*‖x 0-z‖^2"
+  },
+  "public_helper_declarations": [
+    "is_l_smooth_on.strongConvex_gradient_step_contract"
+  ],
+  "readonly_canonical_reviewer": "/root/canonical_api_audit",
+  "semantic_invariants": [
+    "m,L positive as source; no m≤L restriction.",
+    "C compares two arbitrary points, no minimizer.",
+    "R uses explicit trajectory and stationary comparison, admits a=0.",
+    "Original fixed-step source class stays test-only, existing nine-field transport reused.",
+    "C is an additional public helper and counted in total API, not hidden behind fewer primary targets."
+  ],
+  "source_recovery_dependencies": [
+    "GD-SOURCE-ADAPTER",
+    "OPT-FERMAT"
+  ],
+  "proof_dag": {
+    "is_l_smooth_on.strongConvex_gradient_pairing": [
+      "SC-MONOTONE",
+      "SMOOTH-COCOERCIVITY",
+      "SMOOTH-QUADRATIC-MODEL",
+      "LMM-QUADRATIC",
+      "CALC-ADD"
+    ],
+    "is_l_smooth_on.strongConvex_gradient_step_contract": [
+      "is_l_smooth_on.strongConvex_gradient_pairing"
+    ],
+    "is_l_smooth_on.strongConvex_gradient_descent_rate": [
+      "is_l_smooth_on.strongConvex_gradient_step_contract",
+      "le_geom"
+    ]
+  },
+  "write_set": [
+    "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean",
+    "ReasLib.lean",
+    "experiment/optlib-merge"
+  ],
+  "candidate_sha256": {
+    "ReasLib/Analysis/Optimization/GradientDescentStrongConvex.lean": "bc4b662997cb929c079259c1d71826b7e81fa1ac35b88f20cb0726d19b4265e4"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "revision_id": "ereal-power-037",
+  "original_sources": 815,
+  "original_conclusions": 695,
+  "original_auxiliary_data": 120,
+  "original_units": 439,
+  "admm_private_source_obligations_preserved": 168,
+  "new_source_acceptances": 0,
+  "source_map_entries_unchanged": true,
+  "no_core_content_reduction": true,
+  "complete_owner_exports_before": 5,
+  "complete_owner_exports_after": 9,
+  "existing_full_types_alpha_exact": 5,
+  "existing_definition_bodies_preserved": 1,
+  "new_public_theorems": 4,
+  "new_public_definitions": 0,
+  "new_private_mathematical_helpers": 1,
+  "new_compiler_helpers": 0,
+  "new_global_instances": 0,
+  "new_compatibility_aliases": 0,
+  "new_public_modules": 2,
+  "new_mathematical_modules": [
+    "ReasLib.Analysis.Calculus.Subdifferential.Limiting.Smooth",
+    "ReasLib.Analysis.KurdykaLojasiewicz.Quadratic"
+  ],
+  "public_modules_before": 375,
+  "public_modules_after": 377,
+  "changed_existing_formal_modules": 3,
+  "new_formal_modules": 2,
+  "unchanged_formal_modules_byte_exact": 372,
+  "core_modules_compiled": 13,
+  "consumers_compiled": 72,
+  "old_vector_forward_proof_refactored": true,
+  "old_complete_statements_changed": 0,
+  "nonlinear_desingularizer_family_established": true,
+  "local_dual_smooth_singleton_established": true,
+  "quadratic_kl_model_established": true,
+  "actual_nonterminating_consumer_verified": true,
+  "every_step_nonzero_verified": true,
+  "every_energy_in_positive_kl_band_verified": true,
+  "accepted036_algorithm_interfaces_reused": true,
+  "new_general_algorithm_convergence_results": 0,
+  "convergence_scope": "Actual infinite geometric consumer, reusing accepted036 generalalgorithmtheorems; no newgeneralconvergence theorem.",
+  "canonical_existing_interface_reuses": 5,
+  "canonical_existing_interface_names": [
+    "hasStrictFDerivAt_norm_sq",
+    "strongLimitingSubdifferential_coe",
+    "mem_strongLimitingSubdifferentialAt_toDualMap",
+    "is_l_smooth_on.proximal_gradient_summable_steps_kl_ereal",
+    "is_l_smooth_on.proximal_gradient_tendsto_critical_kl_ereal"
+  ],
+  "new_public_declarations": [
+    {
+      "name": "is_l_smooth_on_half_norm_sq",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Quadratic",
+      "kind": "theorem"
+    },
+    {
+      "name": "hasKLAtEReal_half_norm_sq",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Quadratic",
+      "kind": "theorem"
+    },
+    {
+      "name": "IsKLDesingularizer.rpow",
+      "owner": "ReasLib.Analysis.KurdykaLojasiewicz.Desingularizer",
+      "kind": "theorem"
+    },
+    {
+      "name": "strongLimitingSubdifferentialAt_eq_singleton_of_hasFDerivAt",
+      "owner": "ReasLib.Analysis.Calculus.Subdifferential.Limiting.Smooth",
+      "kind": "theorem"
+    }
+  ],
+  "shared_proof_groups": [
+    {
+      "core": "strongLimitingSubdifferentialAt_eq_singleton_of_hasFDerivAt",
+      "consumers": [
+        "innerProductLimitingSubdifferentialAt_eq_singleton",
+        "hasKLAtEReal_half_norm_sq"
+      ],
+      "mathematical_role": "Localnorm-dualC1 singleton independentofInnerProduct/Complete/FiniteDim;oldvectorforwardusesunconditionalwitnessbridgeandinjectivity,notinverseRiesz."
+    },
+    {
+      "core": "half_norm_sq_hasFDerivAt",
+      "visibility": "private",
+      "consumers": [
+        "is_l_smooth_on_half_norm_sq",
+        "hasKLAtEReal_half_norm_sq"
+      ],
+      "mathematical_role": "One actual quadratic derivative proof sharedbytwo publicmodelresults;counted separately frompublictheorems/compilerhelpers."
+    },
+    {
+      "core": "IsKLDesingularizer.rpow",
+      "consumers": [
+        "hasKLAtEReal_half_norm_sq"
+      ],
+      "mathematical_role": "Nonlinear sqrt desingularizer obtained frompositive concavepowerfamily,notmerelylinear/vacuousband."
+    }
+  ],
+  "mathematical_effects": [
+    "Positivea and0<q<=1 givephi=a*t^q foranyeta. Continuousatzero,ContDiffonlyopenpositiveinterval;nofalseC1atzeroassumption.",
+    "A derivativefieldprovidedEVENTUALLYnearx andnormcontinuousatx givesstrongnormdualsingleton onanyrealnormedspace, withoutInnerProduct/Complete/FiniteDim.",
+    "Halfnormsquared hasLipschitzderivativeconstant1 andERealKLatzero,normStrongDualslopetoactualstronglimitingDF,φ2sqrt;noComplete/FiniteDim.",
+    "Actualz_n=(1/2)^n hasEVERYstepnonzero andEVERYenergyin(0,1). TestprovesallPGhypotheses beforeaccepted036length+samepointnorm/value/criticalinterfaces."
+  ],
+  "boundaries": [
+    "η positivity belongs to KL neighborhood, notpowerpredicate;etaanydoesnotassertnonemptypositiveinterval.",
+    "Zero-dimensional quadraticspace mayhaveemptypositiveband;theuniversalmodeldoesnotassertnonemptyband forALLspaces. Actualrealgeometrictest doesprovepositivebandforeachn.",
+    "Geometricpowlimit isindependentlyproved to establishcompactclosure/uniquecluster,notusingterminalconclusioncircularly.",
+    "Norm-dual strong/value-attentive statement,notweak-starclosure;noinverseRiesz orglobaltoReal.",
+    "No newgeneralalgorithmconvergencetheorem counted;actualmodelconsumes036."
+  ],
+  "consumer_evidence": [
+    "Genericlocalnormeddualcore consumedbyexistingvectorSmooth andquadraticKL.",
+    "Actualnormmodelregularity/KL dependonsharedprivateFDhelper.",
+    "InfinitegeometricPG withg0,t1/2,z_n=2^-n;fullproxupdates,compactclosure,clusterKL/LSC,finiteenergybound,allstepsmove/allenergiespositive,finite length andsamepointterminalproved."
+  ],
+  "core_preservation": "All5old complete publictypes/1definitionbody alphaexact. Desingularizeroldcontent retainedafter2imports;oldvectoronlyforwardblockreplacedthroughnormdualcore. Oldheader/privatehelpers/reverse/otherproof exact. Rootonly2imports;372otheroldformalmodulesbyteexact,all815sourcecontracts/gates/graphs unchanged.",
+  "historical_evidence_policy": "Fresh036baseline checkedonexact2f6ee6b,actualfresh2oldownerbeforeexport5 boundtotrusted036exporter/checkpoint/validation/baseownerSHA. After4owners9. Oldacceptedhistoryreceiptsreused notrerun;current037delta strictlyserialcompiled/reviewed.",
+  "readme_unchanged": true,
+  "evidence": {
+    "compile": {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/compile-results.json",
+      "sha256": "58ee069a4d6513a86f4618843a2e91113074f1711830eca0db5331d9d67b03b7"
+    },
+    "exports": {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/after-exports.json",
+      "sha256": "bbac9327e3d806db2487e83d43e5c2c78f6b7db8624d52be087a5b98bc0d7ba0"
+    },
+    "before_export_check": {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/before-export-check.json",
+      "sha256": "68f7c7a80910c00f429d57141d11d5335847e6a6b8dcb154e3e22f96cb80bca1"
+    },
+    "baseline": {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/baseline-receipt.json",
+      "sha256": "8c22602a9c822547ed5a49ab035bb59c1c7e7901ce907b80090039a213153b8a"
+    },
+    "history": {
+      "path": "experiment/optlib-merge/runtime/ereal-power-037/historical-validation.json",
+      "sha256": "9dbdf9d884c64f8e27654b8b6faaa30c0a83965d2bfb360abc8e5e79af03b861"
+    },
+    "private_helper_source": {
+      "path": "ReasLib/Analysis/KurdykaLojasiewicz/Quadratic.lean",
+      "sha256": "687e51ea1c2a56ee171b349a265136723d57b30fcc73c1e45872117e91329543"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Runtime and historical integration evidence stay in the full development checkout.
+/experiment export-ignore
+/experiment/** export-ignore
+/logs export-ignore
+/logs/** export-ignore
+/AGENTS.md export-ignore

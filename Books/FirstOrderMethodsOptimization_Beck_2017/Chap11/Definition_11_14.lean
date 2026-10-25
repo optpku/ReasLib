@@ -1,3 +1,7 @@
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Probability.Independence.Basic
+import Mathlib.Probability.Notation
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_37
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
 import Mathlib.Probability.Independence.Kernel.IndepFun

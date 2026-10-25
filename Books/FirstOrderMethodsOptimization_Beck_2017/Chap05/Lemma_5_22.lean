@@ -18,17 +18,17 @@ section
 /- Lemma 5.22 is `source-facing`: it asks for a scalar-valued selection of one-dimensional
 subgradients along an interval. The owner abstractions already exist upstream as Chapter 2's
 `is_convex_function` and Chapter 3's `subdifferential`; on `ℝ`, the canonical reusable public
-surface is the vector-side bridge `euclideanSubdifferential`, so the slope `g : ℝ` should appear
+surface is the vector-side bridge `innerProductSubdifferential`, so the slope `g : ℝ` should appear
 directly as a point of that set rather than through a parallel strong-dual wrapper. -/
 
 /-- A real slope `g` belongs to the one-dimensional Euclidean subdifferential of `f` at `t`
 exactly when the supporting-line inequality with slope `g` holds at every point. -/
 theorem real_slope_mem_euclideanSubdifferential_iff
     {f : ℝ → EReal} {t g : ℝ} :
-    g ∈ euclideanSubdifferential f t ↔
+    g ∈ innerProductSubdifferential f t ↔
       t ∈ effective_domain f ∧ ∀ y : ℝ, f y ≥ f t + ((g * (y - t) : ℝ) : EReal) := by
   -- Rewrite Euclidean subgradient membership into the owner affine-support inequality.
-  rw [mem_euclideanSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential]
+  rw [mem_innerProductSubdifferential_iff, mem_strongDualSubdifferential, mem_subdifferential]
   have happly : ∀ y : ℝ, (InnerProductSpace.toDualMap ℝ ℝ g : Module.Dual ℝ ℝ) (y - t) = g * (y - t) := by
     intro y
     simpa [InnerProductSpace.toDualMap_apply_apply] using (RCLike.inner_apply' g (y - t))
@@ -39,7 +39,7 @@ integrable on `[a, b]` and every interior value `h t` belongs to the one-dimensi
 subdifferential of `f` at `t`. -/
 def IsSubgradientSelectionOnInterval (f : ℝ → EReal) (a b : ℝ) (h : ℝ → ℝ) : Prop :=
   IntervalIntegrable h MeasureTheory.volume a b ∧
-    ∀ t ∈ Set.Ioo a b, h t ∈ euclideanSubdifferential f t
+    ∀ t ∈ Set.Ioo a b, h t ∈ innerProductSubdifferential f t
 
 namespace IsSubgradientSelectionOnInterval
 
@@ -55,7 +55,7 @@ subdifferential at every interior point. -/
 theorem mem_euclideanSubdifferential
     {f : ℝ → EReal} {a b : ℝ} {h : ℝ → ℝ}
     (hh : IsSubgradientSelectionOnInterval f a b h) {t : ℝ} (ht : t ∈ Set.Ioo a b) :
-    h t ∈ euclideanSubdifferential f t :=
+    h t ∈ innerProductSubdifferential f t :=
   hh.2 t ht
 
 end IsSubgradientSelectionOnInterval
@@ -76,7 +76,7 @@ lemma mem_interior_effectiveDomain_of_mem_Ioo
 lemma euclideanSubdifferential_nonempty_of_mem_Ioo
     (f : ℝ → EReal) (h_convex : is_convex_function f) {a b t : ℝ}
     (hdom : Set.Icc a b ⊆ effective_domain f) (ht : t ∈ Set.Ioo a b) :
-    Set.Nonempty (euclideanSubdifferential f t) := by
+    Set.Nonempty (innerProductSubdifferential f t) := by
   have ht_int : t ∈ interior (effective_domain f) :=
     mem_interior_effectiveDomain_of_mem_Ioo hdom ht
   rcases strongDualSubdifferential_nonempty_at_interior_point (f := f) h_convex ht_int with
@@ -84,7 +84,7 @@ lemma euclideanSubdifferential_nonempty_of_mem_Ioo
   rcases (InnerProductSpace.toDual ℝ ℝ).surjective φ with ⟨z, rfl⟩
   refine ⟨z, ?_⟩
   -- Convert the strong-dual witness back through the Riesz map.
-  rw [mem_euclideanSubdifferential_iff]
+  rw [mem_innerProductSubdifferential_iff]
   simpa [InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hφ
 
 /-- Helper for Lemma 5.22: if `g x = (f x).toReal` is absolutely continuous on `[a, b]`, then
@@ -106,7 +106,7 @@ theorem exists_subgradient_selection_of_absolutelyContinuousToReal
       Classical.choose (euclideanSubdifferential_nonempty_of_mem_Ioo f h_convex hdom ht)
     else
       0
-  have hh_subgrad : ∀ t ∈ Set.Ioo a b, h t ∈ euclideanSubdifferential f t := by
+  have hh_subgrad : ∀ t ∈ Set.Ioo a b, h t ∈ innerProductSubdifferential f t := by
     intro t ht
     by_cases htdiff : DifferentiableAt ℝ g t
     · -- At differentiability points, the convex extended-real function has the gradient singleton
@@ -121,10 +121,10 @@ theorem exists_subgradient_selection_of_absolutelyContinuousToReal
         simpa [g] using
           subdifferential_eq_singleton_gradient_of_differentiableAt f t h_convex hdiff_ext
       have hmem :
-          deriv g t ∈ euclideanSubdifferential f t := by
+          deriv g t ∈ innerProductSubdifferential f t := by
         have hstrong : InnerProductSpace.toDual ℝ ℝ (∇ g t) ∈ strongDualSubdifferential f t := by
           simp [hsingle]
-        rw [mem_euclideanSubdifferential_iff]
+        rw [mem_innerProductSubdifferential_iff]
         simpa [g, gradient_eq_deriv', InnerProductSpace.toDual_apply_eq_toDualMap_apply] using hstrong
       simpa only [h, htdiff] using hmem
     · -- At the exceptional interior points, use the arbitrary Euclidean subgradient witness.
@@ -158,7 +158,7 @@ theorem exists_subgradient_selection_of_absolutelyContinuousToReal
 lemma rightDeriv_mem_euclideanSubdifferentialOnIoo
     (f : ℝ → EReal) (hne_bot : ∀ x, f x ≠ ⊥) (h_convex : is_convex_function f)
     {a b t : ℝ} (hdom : Set.Icc a b ⊆ effective_domain f) (ht : t ∈ Set.Ioo a b) :
-    derivWithin (fun x ↦ (f x).toReal) (Set.Ioi t) t ∈ euclideanSubdifferential f t := by
+    derivWithin (fun x ↦ (f x).toReal) (Set.Ioi t) t ∈ innerProductSubdifferential f t := by
   let g : ℝ → ℝ := fun x ↦ (f x).toReal
   have hconv : ConvexOn ℝ (effective_domain f) g :=
     convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
@@ -250,7 +250,7 @@ theorem exists_subgradient_selection_of_rightDerivIntervalIntegrable
     -- The Chapter 2 bridge supplies continuity of the finite-valued restriction on the effective
     -- domain, and the interval hypothesis restricts that continuity to `[a, b]`.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hderiv :
       ∀ x ∈ Set.Ioo a b, HasDerivWithinAt g (derivWithin g (Set.Ioi x) x) (Set.Ioi x) x := by
@@ -290,7 +290,7 @@ lemma rightDeriv_intervalIntegrableOnLeftHalf
   have hcont : ContinuousOn g (Set.Icc a b) := by
     -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hconv : ConvexOn ℝ (effective_domain f) g :=
     convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
@@ -369,7 +369,7 @@ lemma rightDeriv_intervalIntegrableOnRightHalf
   have hcont : ContinuousOn g (Set.Icc a b) := by
     -- Continuity of the finite-valued restriction is the ambient regularity input for the FTC.
     exact
-      (continuousOn_toReal_effective_domain_of_lowerSemicontinuous_convex_univariate
+      (continuousOn_toReal_effective_domain
         h_closed h_convex (fun x _ ↦ hne_bot x)).mono hdom
   have hconv : ConvexOn ℝ (effective_domain f) g :=
     convexOn_toReal_of_is_convex_function h_convex (fun x _ ↦ hne_bot x)
