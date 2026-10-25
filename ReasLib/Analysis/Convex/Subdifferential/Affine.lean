@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 Chenyi Li. All rights reserved.
+Copyright (c) 2026 Wanli Ma. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Chenyi Li
+Authors: Wanli Ma
 -/
 
 /- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
