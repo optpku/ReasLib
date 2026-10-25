@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li, Ziyu Wang, Yuxuan Wu, Shengyang Xu
 -/
 module
+public import ReasLib.Analysis.Calculus.LSmooth.UpperBound
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import ReasLib.Analysis.Calculus.LSmooth.StrongConvex
 public import ReasLib.Analysis.Convex.StrongConvex
 public import ReasLib.Analysis.Calculus.LSmooth.Cocoercive
@@ -98,3 +100,31 @@ theorem is_l_smooth_on.strongConvex_gradient_descent_tendsto
   apply tendsto_sub_nhds_zero_iff.mp
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   simpa using hsq.sqrt
+
+/-- Quantitative strongly convex GD rates to a minimizer. The contraction factor
+is proved to lie in `[0,1)`. Both squared distance and objective gap are bounded;
+stationarity is derived from the minimizer, and no convergence is assumed. -/
+theorem is_l_smooth_on.strongConvex_gradient_descent_rates
+    (hf : is_l_smooth_on f univ L) (hsc : StrongConvexOn univ m f)
+    (hm : 0 < m) (hL : 0 < L) {a : ℝ} (ha : 0 < a)
+    (hstep : a ≤ 2/(m+L)) {x : ℕ → E}
+    (hupdate : ∀ k, x (k+1)=x k-a • gradient f (x k)) {z : E}
+    (hz : IsMinOn f univ z) :
+    let q := 1-a*(2*m*(L : ℝ)/(m+L))
+    0 ≤ q ∧ q < 1 ∧ ∀ k,
+      ‖x k-z‖^2 ≤ q^k*‖x 0-z‖^2 ∧
+      0 ≤ f (x k)-f z ∧
+      f (x k)-f z ≤ (L : ℝ)/2*q^k*‖x 0-z‖^2 := by
+  have hloc : IsLocalMin f z := Eventually.of_forall (fun y => hz (mem_univ y))
+  have hgrad : gradient f z=0 := by
+    simp only [gradient, hloc.fderiv_eq_zero, map_zero]
+  refine ⟨strongConvex_rate_nonneg hm hL hstep, ?_, ?_⟩
+  · have hp : 0 < a*(2*m*(L : ℝ)/(m+L)) := by positivity
+    linarith
+  · intro k
+    have hd := hf.strongConvex_gradient_descent_rate hsc hm hL ha.le hstep hupdate hgrad k
+    have hu := hf.upper_bound convex_univ (mem_univ z) (mem_univ (x k))
+    simp only [hloc.fderiv_eq_zero, ContinuousLinearMap.zero_apply, add_zero] at hu
+    refine ⟨hd, sub_nonneg.mpr (hz (mem_univ _)), ?_⟩
+    have hscaled := mul_le_mul_of_nonneg_left hd (show 0 ≤ (L : ℝ)/2 by positivity)
+    nlinarith

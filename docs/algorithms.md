@@ -2,10 +2,37 @@
 
 本页区分算法定义、收敛率、目标值极限、驻定性与整条轨道收敛。表中假设均是相应定理的显式条件；不能只凭算法名或更新式声称收敛。
 
+## GD与凸PG的定量保证
+
+设 `z` 为极小点，`R₀ = ‖x₀-z‖`。GD使用实际递推 `xₖ₊₁ = xₖ-a∇f(xₖ)`；凸PG使用 `xₖ₊₁ ∈ prox[a h] (xₖ-a∇f(xₖ))`。对凸、L光滑的 `f`，PG另外要求凸实值 `h`，固定步长满足 `a>0`、`La≤1` 时，每个整数 `k≥1` 都有
+
+\[
+0\le f(x_k)-f(z)\le\frac{R_0^2}{2ak}\quad\text{（GD）},\qquad
+0\le (f+h)(x_k)-(f+h)(z)\le\frac{R_0^2}{2ak}\quad\text{（凸PG）}.
+\]
+
+当 `L>0`、`a=1/L` 时，右侧就是 `L R₀²/(2k)`。要把目标值误差降到 `ε>0`，取整数 `k≥1` 且 `k≥R₀²/(2aε)` 即可；标准步长下为 `k≥L R₀²/(2ε)`。这是最后迭代点的目标值界，不能据此宣称一般凸情形的迭代点距离也有 `O(1/k)` 率。
+
+- GD：`gradient_method_rate`、`gradient_method_inverse_smoothness_rate`、`gradient_method_gap_le_of_iteration_budget`；直接用于 `gradient_method`，不要求用户另证递推等式。
+- 凸PG：`proximal_gradient_gap_bounds`、`proximal_gradient_inverse_smoothness_gap_bounds`、`proximal_gradient_gap_le_of_iteration_budget`；输入为近端更新式和数学假设，输出为误差界。
+- 原通用轨道版本 `gradient_descent_rate`、`proximal_gradient_rate` 完整保留，允许任意比较点；它们与PG的新接口适用于完备实内积空间。实际 `gradient_method` 定义及上述直接GD接口沿用其有限维条件。
+
+对于 `m>0` 的强凸GD，`L>0` 且 `0<a≤2/(m+L)` 时，`strongConvex_gradient_descent_rates` 和实际递推版本 `strongConvex_gradient_method_rates` 证明
+
+\[
+q=1-\frac{2amL}{m+L}\in[0,1),\qquad
+\|x_k-z\|^2\le q^kR_0^2,\qquad
+0\le f(x_k)-f(z)\le\frac L2q^kR_0^2.
+\]
+
+取 `a=2/(m+L)`，则 `q=((L-m)/(L+m))²`。这里梯度为零由极小点推出，几何因子的范围及两个率界均在Lean中证明。
+
+[定量调用示例](../test/GradientRates.lean)包括GD与PG的精度预算、标准步长常数、强凸的平衡步长因子，以及 `L=a=1`、`R₀²≤1` 时500次更新保证误差不超过 `1/1000` 的核验。所有接口都从更新式和数学条件推出率界，无需先验收敛或先验率假设。
+
 | 算法 | 已证明的终端结论 | 主要假设与边界 |
 | --- | --- | --- |
 | GD | `O(1/k)`目标值界及目标值趋于最小值；有限维时整轨收敛到某个极小点 | 凸、L光滑、极小点存在、固定正步长且`La ≤ 1`；实际`gradient_method`递推也已接入，无需预先给定极限 |
-| 强凸GD | 几何平方距离界及范数收敛；实际递推收敛到给定极小点 | 强凸常数`m>0`、`L>0`、`0<a≤2/(m+L)`；由极小点推出梯度为零，不额外假定迭代点收敛 |
+| 强凸GD | 几何平方距离界、目标值几何界及范数收敛；实际递推收敛到给定极小点 | 强凸常数`m>0`、`L>0`、`0<a≤2/(m+L)`；由极小点推出梯度为零，不额外假定迭代点收敛 |
 | 凸PG | `O(1/k)`目标值界及目标值收敛；有限维实值复合目标的整轨收敛 | 凸、L光滑部分、极小点存在、`0<a`且`La≤1`；无需KL、先验轨道有界或先验步长消失 |
 | Nesterov光滑加速 | 标准权重`2/(k+2)`下的显式`O(1/k²)`界及目标值收敛 | 凸、`L>0`、极小点存在及实际仿射/梯度更新；权重递推与趋零已证明。此结论不宣称迭代点收敛 |
 | 加速PG、平均型加速PG | 标准权重下的显式`O(1/k²)`界及目标值收敛 | 凸复合目标、固定`a>0`且`La≤1`、极小点存在及实际近端/仿射更新；不宣称一般加速轨道整点收敛 |

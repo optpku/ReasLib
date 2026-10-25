@@ -177,3 +177,54 @@ theorem is_l_smooth_on.proximal_gradient_exists_minimizer_tendsto
   have hsq : ‖x (n+1)-p‖^2 ≤ ‖x n-p‖^2 := by nlinarith
   simpa only [dist_eq_norm] using (sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 end Finite
+
+section CompleteRates
+variable [CompleteSpace E]
+
+/-- Convex PG has a nonnegative objective gap bounded by the explicit `1/(2ak)`
+constant at every positive iterate. No value or primal convergence is assumed. -/
+theorem is_l_smooth_on.proximal_gradient_gap_bounds
+    (hf : is_l_smooth_on f univ L) (hc : ConvexOn ℝ univ f) (hh : ConvexOn ℝ univ h)
+    {x : ℕ → E} {a : ℝ} (ha : 0 < a) (hstep : (L : ℝ)*a ≤ 1)
+    (hx : ∀ n, x (n+1) ∈ prox[(a • h).toEReal] (x n-a • gradient f (x n)))
+    {z : E} (hz : IsMinOn (f+h) univ z) {k : ℕ} (hk : 1 ≤ k) :
+    0 ≤ (f (x k)+h (x k))-(f z+h z) ∧
+      (f (x k)+h (x k))-(f z+h z) ≤ ‖x 0-z‖^2/(2*a*(k : ℝ)) := by
+  refine ⟨sub_nonneg.mpr (hz (mem_univ _)), ?_⟩
+  cases k with
+  | zero => omega
+  | succ n =>
+    exact (hf.proximal_gradient_rate hc hh ha hstep hx n z).trans_eq (by
+      simp only [Nat.cast_succ, div_eq_mul_inv, mul_inv_rev, one_mul]
+      ring)
+
+/-- The standard PG step `1/L` has the explicit `L/(2k)` gap coefficient. -/
+theorem is_l_smooth_on.proximal_gradient_inverse_smoothness_gap_bounds
+    (hf : is_l_smooth_on f univ L) (hc : ConvexOn ℝ univ f) (hh : ConvexOn ℝ univ h)
+    (hL : 0 < L) {x : ℕ → E}
+    (hx : ∀ n, x (n+1) ∈ prox[((1/(L : ℝ)) • h).toEReal]
+      (x n-(1/(L : ℝ)) • gradient f (x n)))
+    {z : E} (hz : IsMinOn (f+h) univ z) {k : ℕ} (hk : 1 ≤ k) :
+    0 ≤ (f (x k)+h (x k))-(f z+h z) ∧
+      (f (x k)+h (x k))-(f z+h z) ≤ (L : ℝ)*‖x 0-z‖^2/(2*(k : ℝ)) := by
+  have hLr : (0 : ℝ) < L := hL
+  have hr := hf.proximal_gradient_gap_bounds hc hh (one_div_pos.mpr hLr)
+    (by simp [div_eq_mul_inv, ne_of_gt hLr]) hx hz hk
+  have hk0 : (k : ℝ) ≠ 0 := by exact_mod_cast (show k ≠ 0 by omega)
+  exact ⟨hr.1, hr.2.trans_eq (by field_simp [ne_of_gt hLr, hk0])⟩
+
+/-- A finite iteration budget gives an explicit convex-PG accuracy guarantee. -/
+theorem is_l_smooth_on.proximal_gradient_gap_le_of_iteration_budget
+    (hf : is_l_smooth_on f univ L) (hc : ConvexOn ℝ univ f) (hh : ConvexOn ℝ univ h)
+    {x : ℕ → E} {a : ℝ} (ha : 0 < a) (hstep : (L : ℝ)*a ≤ 1)
+    (hx : ∀ n, x (n+1) ∈ prox[(a • h).toEReal] (x n-a • gradient f (x n)))
+    {z : E} (hz : IsMinOn (f+h) univ z) {k : ℕ} (hk : 1 ≤ k) {ε : ℝ}
+    (hbudget : ‖x 0-z‖^2 ≤ 2*a*(k : ℝ)*ε) :
+    0 ≤ (f (x k)+h (x k))-(f z+h z) ∧
+      (f (x k)+h (x k))-(f z+h z) ≤ ε := by
+  have hkpos : 0 < (k : ℝ) := by exact_mod_cast (show 0 < k by omega)
+  have hr := hf.proximal_gradient_gap_bounds hc hh ha hstep hx hz hk
+  refine ⟨hr.1, hr.2.trans ?_⟩
+  apply (div_le_iff₀ (show 0 < 2*a*(k : ℝ) by positivity)).mpr
+  simpa only [mul_comm] using hbudget
+end CompleteRates

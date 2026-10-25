@@ -39467,5 +39467,27 @@
     "status": "implemented_acceptance_in_separate_checkpoint",
     "local_only": true,
     "push_allowed": false
+  },
+  "gradient_rates_refinement": {
+    "revision_id": "gradient-rates-054",
+    "scope": "Expose quantitative GD and convex-PG rates on actual algorithms, standard steps and iteration budgets; add strong-GD objective geometric bound.",
+    "checkpoint": "experiment/optlib-merge/docs/gradient-rates-054-checkpoint.json",
+    "validation": "experiment/optlib-merge/docs/gradient-rates-054-validation.json",
+    "public_guide": "docs/algorithms.md",
+    "consumers": "test/GradientRates.lean",
+    "new_public_mathematical_theorem_APIs": 8,
+    "new_public_definitions": 0,
+    "new_compiler_helpers": 21,
+    "existing_rate_proofs_reused": 3,
+    "new_source_acceptances": 0,
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "no_core_content_reduction": true,
+    "status": "implemented_acceptance_in_separate_checkpoint",
+    "local_only": true,
+    "push_allowed": false
   }
 }
