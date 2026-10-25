@@ -36,31 +36,31 @@
     {
       "source_name": "imageIic_subset_filter_le",
       "certificate": "recovered_5",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Order.Median.0.imageIic_subset_filter_le\")",
+      "public_reference": "_root_.imageIic_subset_filter_le",
       "method": "original_type_proof"
     },
     {
       "source_name": "imageIci_subset_filter_ge",
       "certificate": "recovered_6",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Order.Median.0.imageIci_subset_filter_ge\")",
+      "public_reference": "_root_.imageIci_subset_filter_ge",
       "method": "original_type_proof"
     },
     {
       "source_name": "filterLe_subset_imageIio",
       "certificate": "recovered_7",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Order.Median.0.filterLe_subset_imageIio\")",
+      "public_reference": "_root_.filterLe_subset_imageIio",
       "method": "original_type_proof"
     },
     {
       "source_name": "filterGe_subset_imageIoi",
       "certificate": "recovered_8",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Order.Median.0.filterGe_subset_imageIoi\")",
+      "public_reference": "_root_.filterGe_subset_imageIoi",
       "method": "original_type_proof"
     },
     {
       "source_name": "card_image_eq_card_of_strictMono",
       "certificate": "recovered_9",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Order.Median.0.card_image_eq_card_of_strictMono\")",
+      "public_reference": "_root_.card_image_eq_card_of_strictMono",
       "method": "original_type_proof"
     },
     {
@@ -81,7 +81,13 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "5eaf2f35feade9c0115601614e244ffcaf2edb9626d8d19e8c4bf711b1ac8c4b",
+  "certificate_sha256": "e10d7303bba9e50fc01ca6d7b3667cecd4d91b39b28b016777fb79f016c43bdf",
   "source_target_sha256": "ce0b274df5a367b846934a4c56e91073531fb51315af798741c8cd7abed15f43"
 }

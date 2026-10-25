@@ -34,7 +34,7 @@ def recovered_0 (lam : α) : α → α :=
 
                                                             
 
-example : @recovered_0 = @_root_.soft_thresholding := rfl
+example : @recovered_0 = (by first | exact @_root_.soft_thresholding | (apply _root_.soft_thresholding <;> assumption) | (intros; apply _root_.soft_thresholding <;> assumption)) := rfl
 #print axioms recovered_0
 
                                                                                                 
@@ -47,6 +47,7 @@ example : @recovered_0 = @_root_.soft_thresholding := rfl
   | exact _root_.soft_thresholding_apply
   | exact _root_.soft_thresholding_apply (lam := lam) (y := y)
   | solve | apply _root_.soft_thresholding_apply <;> assumption
+  | solve | symm; apply _root_.soft_thresholding_apply <;> assumption
 
 #print axioms recovered_1
 end
@@ -68,6 +69,7 @@ theorem recovered_2 {lam : α} (hlam : 0 ≤ lam) (y : α) :
   | exact _root_.soft_thresholding_eq_piecewise
   | exact _root_.soft_thresholding_eq_piecewise (lam := lam) (hlam := hlam) (y := y)
   | solve | apply _root_.soft_thresholding_eq_piecewise <;> assumption
+  | solve | symm; apply _root_.soft_thresholding_eq_piecewise <;> assumption
 
 #print axioms recovered_2
 end

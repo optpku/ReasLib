@@ -21,7 +21,14 @@
     "Quot.sound",
     "propext"
   ],
+  "external_check_attempts": [
+    {
+      "attempt": 1,
+      "exit_code": 0
+    }
+  ],
+  "reused": true,
   "status": "source_recovery_passed",
-  "certificate_sha256": "81f3785b9e9c71594685c82ede55dfc1303077ca4ff9ab543def5b04ee02199d",
+  "certificate_sha256": "72cad8b6e36293c9d9b2b3005911cadb1c5a6d51034ea534c95f00cbb107ed0c",
   "source_target_sha256": "b8a04e839f2081962d74befa5834b9208406eec72979a9f2f9b87b496a1e8063"
 }

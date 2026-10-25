@@ -2,6 +2,7 @@ module
 public import Mathlib.Algebra.Order.Group.PosPart
 public import Mathlib.Data.Sign.Defs
 public import Mathlib.Algebra.Order.Ring.Basic
+public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Tactic.Abel
 
 @[expose] public section
@@ -22,6 +23,21 @@ def soft_thresholding (lam : α) : α → α :=
 /-- Evaluating the soft-thresholding operator gives its defining positive-part/sign formula. -/
 @[simp] theorem soft_thresholding_apply (lam y : α) :
     soft_thresholding lam y = (|y| - lam)⁺ * sign y := rfl
+
+end
+
+section
+
+variable {ι : Type*} {α : Type*} [Ring α] [LinearOrder α]
+
+/-- Soft thresholding on a coordinate product applies scalar soft thresholding to each
+coordinate. -/
+def softThreshold (lam : α) : PiLp 2 (fun _ : ι => α) → PiLp 2 (fun _ : ι => α) :=
+  WithLp.map 2 (Pi.map (fun _ => soft_thresholding lam))
+
+/-- Each coordinate of soft thresholding is the scalar soft thresholding of that coordinate. -/
+@[simp] theorem softThreshold_apply (lam : α) (x : PiLp 2 (fun _ : ι => α)) (i : ι) :
+    softThreshold lam x i = soft_thresholding lam (x i) := rfl
 
 end
 
