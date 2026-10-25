@@ -2,7 +2,7 @@
 
 [English](README.md) | 简体中文
 
-正式库使用见[次微分接口指南](docs/subdifferential.md)，Optlib来源追溯见[精简整合记录](docs/integration/optlib/README.md)。`experiment/`是完整Git工作树中的历史证据；发行归档不包含它。下方三书300项表格为历史批次范围。
+本版本已整合Optlib，范围见[合库说明](OPTLIB_MERGE.md)。正式库使用见[次微分接口指南](docs/subdifferential.md)，来源追溯见[来源记录](docs/integration/optlib/README.md)。开发证据保存在本地归档；下方三书300项表格为历史批次范围。
 
 教材形式化能够得到机器检查的证明，但其中的声明往往依赖局部记号、具体假设和表示方式。ReasLib 从这些已有成果中构建共同 Lean 定理库，形成可复用的数学接口，并保留它们与来源陈述及证明之间的对应关系。
 

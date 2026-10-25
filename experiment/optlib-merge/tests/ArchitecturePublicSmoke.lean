@@ -1,7 +1,0 @@
-import ReasLib.Optimization
-
-#check @is_l_smooth_on.strongConvex_gradient_pairing
-#check @is_l_smooth_on.strongConvex_gradient_descent_rate
-#check @mem_prox_toEReal_iff
-#check @prox_absolute_value_penalty_eq_singleton_soft_thresholding
-#check @prox_scalar_log_barrier_penalty_eq_singleton

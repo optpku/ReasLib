@@ -35,7 +35,7 @@
 
 ## 检查
 
-`test/Subdifferential.lean`提供泛型赋范/内积空间与旧新入口检查。完整来源证书和历史日志在完整Git工作树中保留；数学库不导入它们。固定Lean4.30.0及lake-manifest中的mathlib版本。
+`test/Subdifferential.lean`提供泛型赋范/内积空间与旧新入口检查。完整来源证书和历史日志在本地开发档案中保留；数学库不导入它们。固定Lean4.30.0及lake-manifest中的mathlib版本。
 
 
 ## 表示、拓扑与维数

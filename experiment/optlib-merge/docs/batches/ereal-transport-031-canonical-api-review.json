@@ -1,9 +1,0 @@
-{
- "verdict":"approved","scope":"ereal-transport-031 frozen source/API/consumer review; final execution and strict acceptance remain separate","base_commit":"229542ab2a9b448d703fbf9d23d58ec1c6755f8a","blocking_findings":[],
- "reviewed_files":[
- {"path":"ReasLib/Optimization/Proximal/NonconvexEReal.lean","sha256":"434f06e0481a777d3f946bf04943a6d011b23de7a175a4cd76ecc468af17c5ba"},
- {"path":"ReasLib/Optimization/Algorithms/ProximalGradient/ExtendedReal.lean","sha256":"55642aaf24dd2b8c6734215a77e4cfcddb23edc847a4ffc4d4dfa4d59420f597"},
- {"path":"experiment/optlib-merge/tests/ERealTransportSmoke.lean","sha256":"0d7c304a7bbfeffbcaf7f3887f05dc57536cdd5d93856c82bd421583b312d0ba"},
- {"path":"experiment/optlib-merge/docs/ereal-transport-031-plan.json","sha256":"97b46c82c82954da3be9df68170ea13a45d72909ef59dcdd67c10f7363007ecc"}],
- "review_notes":["Both old owners remain literal prefixes; exactly two theorems appended, no old statements/definitions/proofs/imports modified.","Transport handles bottom values via the upper bound and excludes top using a finite competitor before scalar extraction. No globaltoReal or explicit global no-bottom premise.","Criticality explicitly assumes orbit convergence; positive lower steps suffice, without upper bound, small steps, convexity, KL or step/centre convergence.","hN(n+N),hp(n+N),residual and primal witness z(n+N+1) match. Primal/value/norm-dual limits refer to the same p.","Generic filter/NAG, unbounded steps, arbitrary closed nonconvex projected constraints and concrete linear/singleton/constant-orbit consumers are valid.","This receipt does not bind in-progress runtime or claim final validation. Reviewer did not write files or run Lean."]
-}

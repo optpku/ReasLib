@@ -2,7 +2,7 @@
 
 English | [简体中文](README.zh-CN.md)
 
-See the [subdifferential API guide](docs/subdifferential.md) and [compact Optlib provenance](docs/integration/optlib/README.md). Historical evidence stays in the full Git checkout under `experiment/` and is excluded from release archives. The three-book 300-item table below describes its historical batch.
+This version includes the [Optlib integration](OPTLIB_MERGE.md). See the [subdifferential API guide](docs/subdifferential.md) and [source provenance](docs/integration/optlib/README.md). Development evidence is retained in local archives. The three-book 300-item table below describes its historical batch.
 
 Formalizing a textbook produces checked proofs, but its declarations often remain tied to local notation, assumptions, and representations. ReasLib develops a shared Lean library from these existing formalizations: reusable interfaces retain a traceable connection to their source specifications and proofs.
 

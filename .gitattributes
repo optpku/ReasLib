@@ -1,4 +1,4 @@
-# Runtime and historical integration evidence stay in the full development checkout.
+# Local development records are excluded from library source archives.
 /experiment export-ignore
 /experiment/** export-ignore
 /logs export-ignore

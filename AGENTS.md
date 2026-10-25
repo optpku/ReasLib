@@ -1,6 +1,8 @@
-# ReasLib multibook experiment
+# ReasLib development
 
-Use the pinned external M2F multibook branch. Preserve source provenance and existing proofs. Keep runtime logs, credentials, dependencies and caches outside Git. Do not run lake build. Check modules with lake env lean and prepare the required import closure serially. No axiom, sorry, sorryAx or admit may enter accepted proof units. Full textbook coverage and a small pilot are separate acceptance scopes. The ongoing Lebl task in ReasLibSources is independent and must not be altered.
-
-For any Optlib integration work, including edits under ReasLib/, first read and follow
-`experiment/optlib-merge/AGENTS.md`. The task files are centralized there.
+- Mathematical content belongs in `ReasLib/`; preserve existing results, source attribution and licenses.
+- Use pinned Lean4.30.0 and mathlib from `lake-manifest.json`. Run targeted `lake env lean` checks serially; do not run `lake build`.
+- Accepted formal modules must have complete proofs and no new axioms.
+- This task operates only on `optlib-merge`; the user authorized publishing this library cleanup to the same remote branch. Do not modify other branches or force-push.
+- Integration records and runtime evidence remain in local, ignored `experiment/` and `logs/`; do not add them to publication commits. If auditing the local Optlib work, also read `experiment/optlib-merge/AGENTS.md` when present.
+- The scheduled Optlib task remains paused. This cleanup does not resume mathematical optimization.
