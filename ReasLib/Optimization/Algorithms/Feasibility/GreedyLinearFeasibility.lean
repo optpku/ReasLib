@@ -11,6 +11,15 @@ public import Mathlib.Analysis.Normed.Group.Real
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.Order.Group.PosPart
 
+/-! # Historical supremum-norm row formula
+
+This raw formula is preserved as its source definition. It is not the Euclidean
+projection algorithm: on the feasible row `(1,1) · x = 1` it cycles between zero
+and one, as proved in `test/GreedyLinearFeasibilityCounterexample.lean`.
+For the norm-correct method and its convergence theorem, use
+`EuclideanGreedyLinearFeasibility.iterate` and `iterate_tendsto_feasible`.
+-/
+
 namespace GreedyLinearFeasibility
 
 noncomputable section

@@ -39444,5 +39444,28 @@
     "original_units": 439,
     "admm_private_obligations": 168,
     "automation_status": "PAUSED"
+  },
+  "algorithm_terminal_refinement": {
+    "revision_id": "algorithm-terminal-053",
+    "scope": "Add algorithm terminal theorems; preserve original source coverage",
+    "checkpoint": "experiment/optlib-merge/docs/algorithm-terminal-053-checkpoint.json",
+    "validation": "experiment/optlib-merge/docs/algorithm-terminal-053-validation.json",
+    "public_guide": "docs/algorithms.md",
+    "new_public_mathematical_theorems": 38,
+    "new_public_definitions": 7,
+    "new_private_proof_helpers": 2,
+    "new_compiler_or_parser_auxiliaries": 54,
+    "new_source_acceptances": 0,
+    "original_sources": 815,
+    "original_conclusions": 695,
+    "original_auxiliary_data": 120,
+    "original_units": 439,
+    "admm_private_obligations": 168,
+    "terminal_types_with_no_Tendsto_input": 14,
+    "serial_current_checks": 17,
+    "no_core_content_reduction": true,
+    "status": "implemented_acceptance_in_separate_checkpoint",
+    "local_only": true,
+    "push_allowed": false
   }
 }

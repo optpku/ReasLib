@@ -8,3 +8,5 @@
 - The scheduled Optlib task remains paused. This cleanup does not resume mathematical optimization.
 
 - Copyright attribution follows provenance: original ReasLib content is attributed to Wanli Ma by explicit user instruction. Preserve Optlib source authors and do not add one name globally.
+
+- Current algorithm-convergence refinements are local only; do not push or update the PR until the user explicitly authorizes publication.

@@ -6,6 +6,13 @@ Authors: Chenyi Li
 
 module
 
+public import ReasLib.Optimization.Algorithms.GradientDescent.Convergence
+public import ReasLib.Optimization.Algorithms.ProximalGradient.ConvexConvergence
+public import ReasLib.Optimization.Algorithms.Stepsize.Acceleration
+public import ReasLib.Optimization.Algorithms.MirrorDescent.Convergence
+public import ReasLib.Optimization.Algorithms.MirrorDescent.NonEuclideanConvergence
+public import ReasLib.Optimization.Algorithms.Feasibility.GreedyProjectionConvergence
+public import ReasLib.Optimization.Algorithms.Feasibility.EuclideanGreedyLinearFeasibility
 public import ReasLib.Optimization.Proximal.NonconvexEReal
 public import ReasLib.Optimization.Algorithms.ProximalGradient.ExtendedReal
 public import ReasLib.Optimization.Algorithms.ProximalGradient.Convergence

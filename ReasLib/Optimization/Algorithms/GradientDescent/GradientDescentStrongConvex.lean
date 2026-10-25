@@ -74,3 +74,27 @@ theorem is_l_smooth_on.strongConvex_gradient_descent_rate
   intro i _
   have h := hf.strongConvex_gradient_step_contract hsc hm hL ha hstep (x i) z
   simpa only [hz,smul_zero,sub_zero,← hupdate i] using h
+
+open Filter Topology
+
+/-- Positive-step strongly convex GD converges in norm to its stationary point.
+The geometric factor is proved to lie in `[0,1)`; neither primal convergence
+nor convergence of the squared distances is an input. -/
+theorem is_l_smooth_on.strongConvex_gradient_descent_tendsto
+    (hf : is_l_smooth_on f univ L) (hsc : StrongConvexOn univ m f)
+    (hm : 0 < m) (hL : 0 < L) {a : ℝ} (ha : 0 < a)
+    (hstep : a ≤ 2/(m+L)) {x : ℕ → E}
+    (hupdate : ∀ k, x (k+1)=x k-a • gradient f (x k)) {z : E}
+    (hz : gradient f z=0) : Tendsto x atTop (𝓝 z) := by
+  have hq0 := strongConvex_rate_nonneg hm hL hstep
+  have hq1 : 1-a*(2*m*(L : ℝ)/(m+L)) < 1 := by
+    have hp : 0 < a*(2*m*(L : ℝ)/(m+L)) := by positivity
+    linarith
+  have hlim := (tendsto_pow_atTop_nhds_zero_of_lt_one hq0 hq1).mul_const (‖x 0-z‖^2)
+  have hsq : Tendsto (fun k => ‖x k-z‖^2) atTop (𝓝 0) :=
+    squeeze_zero (fun _ => sq_nonneg _)
+      (hf.strongConvex_gradient_descent_rate hsc hm hL ha.le hstep hupdate hz)
+      (by simpa only [zero_mul] using hlim)
+  apply tendsto_sub_nhds_zero_iff.mp
+  apply tendsto_zero_iff_norm_tendsto_zero.mpr
+  simpa using hsq.sqrt
