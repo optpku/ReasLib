@@ -19,6 +19,8 @@ variable {E : Type u}
 
 #check (_root_.finite_domain : (E → EReal) → Set E)
 
+/- Definition 3.10: a point lies in the finite domain when it lies in the effective domain and
+the value is not `⊥`. -/
 #check (_root_.mem_finite_domain :
   ∀ {f : E → EReal} {x : E}, x ∈ finite_domain f ↔ x ∈ effective_domain f ∧ f x ≠ ⊥)
 

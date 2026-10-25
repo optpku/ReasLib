@@ -34,6 +34,9 @@ def recovered_0 (f : E → EReal) (x : E) : Set (Module.Dual ℝ E) :=
 
 example : @recovered_0 = (by first | exact @_root_.subdifferential | (apply _root_.subdifferential <;> assumption) | (intros; apply _root_.subdifferential <;> assumption)) := rfl
 #print axioms recovered_0
+abbrev subdifferential (f : E → EReal) (x : E) : Set (Module.Dual ℝ E) :=
+  is_subgradient_at f x
+
 
                                                                                                  
                                                               
@@ -48,6 +51,7 @@ example : @recovered_0 = (by first | exact @_root_.subdifferential | (apply _roo
   | solve | symm; apply _root_.mem_subdifferential <;> assumption
 
 #print axioms recovered_1
+alias «mem_subdifferential» := recovered_1
 
 @[simp] theorem recovered_2
     {f : E → EReal} {x : E} (hx : x ∉ effective_domain f) :
@@ -59,18 +63,15 @@ example : @recovered_0 = (by first | exact @_root_.subdifferential | (apply _roo
   | solve | symm; apply _root_.subdifferential_eq_empty_of_not_mem_effective_domain <;> assumption
 
 #print axioms recovered_2
+alias «subdifferential_eq_empty_of_not_mem_effective_domain» := recovered_2
 
 lemma recovered_3
     {g₁ g₂ : Module.Dual ℝ E} {z : E} {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
     ((a • g₁ + b • g₂) z) ≤ max (g₁ z) (g₂ z) := by
-  first
-  | exact _root_.evalConvexCombo_le_max
-  | exact _root_.evalConvexCombo_le_max (g₁ := g₁) (g₂ := g₂) (z := z) (a := a) (b := b) (ha := ha) (hb := hb) (hab := hab)
-  | solve | apply _root_.evalConvexCombo_le_max <;> assumption
-  | solve | symm; apply _root_.evalConvexCombo_le_max <;> assumption
-
+  simpa [smul_eq_mul] using (Convex.combo_le_max (g₁ z) (g₂ z) ha hb hab)
 #print axioms recovered_3
+alias «evalConvexCombo_le_max» := recovered_3
 
 theorem recovered_4 (f : E → EReal) (x : E) :
     Convex ℝ (∂ f(x)) := by
@@ -81,6 +82,7 @@ theorem recovered_4 (f : E → EReal) (x : E) :
   | solve | symm; apply _root_.convex_subdifferential <;> assumption
 
 #print axioms recovered_4
+alias «convex_subdifferential» := recovered_4
 end
 
 

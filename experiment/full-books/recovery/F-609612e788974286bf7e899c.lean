@@ -9,14 +9,6 @@ open scoped Matrix
 set_option maxHeartbeats 2000000
 namespace Recovery_F_609612e788974286bf7e899c
 
-open Lean Elab Term in
-elab "recoveryPrivate% " key:str : term => do
-  let env ← getEnv
-  let requested := key.getString
-  let some (name, _) := env.constants.toList.find? (fun (name, _) => name.toString == requested)
-    | throwError "Private proof was not found"
-  Lean.Meta.mkConstWithFreshMVarLevels name
-
 
 
                                                                                
@@ -29,15 +21,6 @@ open Bornology
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-                                                                                                
-                                                                                                
-                                                                                                  
-                                                  
-                                                              
-                                                                         
-recall subdifferential
-recall convex_subdifferential
-
                                                                                             
                                                                                                  
 
@@ -47,6 +30,9 @@ abbrev recovered_0 (f : E → EReal) (x : E) : Set (StrongDual ℝ E) :=
 
 example : @recovered_0 = (by first | exact @_root_.strongDualSubdifferential | (apply _root_.strongDualSubdifferential <;> assumption) | (intros; apply _root_.strongDualSubdifferential <;> assumption)) := rfl
 #print axioms recovered_0
+abbrev strongDualSubdifferential (f : E → EReal) (x : E) : Set (StrongDual ℝ E) :=
+  ((↑) : StrongDual ℝ E → Module.Dual ℝ E) ⁻¹' ∂ f(x)
+
 
                                                                                           
                                                                          
@@ -61,40 +47,45 @@ example : @recovered_0 = (by first | exact @_root_.strongDualSubdifferential | (
   | solve | symm; apply _root_.mem_strongDualSubdifferential <;> assumption
 
 #print axioms recovered_1
+alias «mem_strongDualSubdifferential» := recovered_1
 
 private lemma recovered_2
     (f : E → EReal) (x y : E) :
     IsClosed {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y} := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.isClosed_subgradientSupportHalfspace")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.isClosed_subgradientSupportHalfspace") (f := f) (x := x) (y := y)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.isClosed_subgradientSupportHalfspace") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.isClosed_subgradientSupportHalfspace") <;> assumption
-
+  let φ : StrongDual ℝ E → EReal := fun g ↦ f x + (((g (y - x) : ℝ) : EReal))
+  have hconst : LowerSemicontinuous (fun _ : StrongDual ℝ E ↦ f x) :=
+    continuous_const.lowerSemicontinuous
+  have heval : Continuous fun g : StrongDual ℝ E ↦ (((g (y - x) : ℝ) : EReal)) :=
+    continuous_coe_real_ereal.comp (continuous_eval_const (y - x))
+  have hφ : LowerSemicontinuous φ := by
+    -- Addition by the constant `f x` is lower semicontinuous because the second term is always a
+    -- finite real value, so `EReal` addition is continuous at every evaluation point.
+    refine hconst.add' heval.lowerSemicontinuous ?_
+    intro g
+    simpa [φ] using
+      (EReal.continuousAt_add (p := (f x, (((g (y - x) : ℝ) : EReal))))
+        (Or.inr (EReal.coe_ne_bot _)) (Or.inr (EReal.coe_ne_top _)))
+  -- Closedness is the standard `Iic` preimage criterion for lower semicontinuous functions.
+  simpa [φ] using hφ.isClosed_preimage (f y)
 #print axioms recovered_2
+alias «isClosed_subgradientSupportHalfspace» := recovered_2
 
 private lemma recovered_3
     (f : E → EReal) (x : E) (hx : x ∈ effective_domain f) :
     ∂ₛ f(x) = ⋂ y : E, {g : StrongDual ℝ E | f x + (((g (y - x) : ℝ) : EReal)) ≤ f y} := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_eq_iInter_supportHalfspaces")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_eq_iInter_supportHalfspaces") (f := f) (x := x) (hx := hx)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_eq_iInter_supportHalfspaces") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_eq_iInter_supportHalfspaces") <;> assumption
-
+  ext g
+  rw [Set.mem_iInter, mem_strongDualSubdifferential, mem_subdifferential]
+  simp [is_subgradient_at, hx, ge_iff_le]
 #print axioms recovered_3
+alias «strongDualSubdifferential_eq_iInter_supportHalfspaces» := recovered_3
 
 private lemma recovered_4
     (f : E → EReal) (x : E) :
     ∂ₛ f(x) =
       (ContinuousLinearMap.coeLM ℝ : StrongDual ℝ E →ₗ[ℝ] Module.Dual ℝ E) ⁻¹' ∂ f(x) := by
-  first
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_linearPreimage")
-  | exact (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_linearPreimage") (f := f) (x := x)
-  | solve | apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_linearPreimage") <;> assumption
-  | solve | symm; apply (recoveryPrivate% "_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_linearPreimage") <;> assumption
-
+  rfl
 #print axioms recovered_4
+alias «strongDualSubdifferential_linearPreimage» := recovered_4
 
 theorem recovered_5 (f : E → EReal) (x : E) :
     IsClosed (∂ₛ f(x)) := by
@@ -105,6 +96,7 @@ theorem recovered_5 (f : E → EReal) (x : E) :
   | solve | symm; apply _root_.isClosed_subdifferential <;> assumption
 
 #print axioms recovered_5
+alias «isClosed_subdifferential» := recovered_5
 
 theorem recovered_6 (f : E → EReal) (x : E) :
     Convex ℝ (∂ₛ f(x)) := by
@@ -115,6 +107,7 @@ theorem recovered_6 (f : E → EReal) (x : E) :
   | solve | symm; apply _root_.convex_strongDualSubdifferential <;> assumption
 
 #print axioms recovered_6
+alias «convex_strongDualSubdifferential» := recovered_6
 end
 
 section
@@ -137,6 +130,7 @@ theorem recovered_7
   | solve | symm; apply _root_.strongDualSubdifferential_eq_image_subdifferential <;> assumption
 
 #print axioms recovered_7
+alias «strongDualSubdifferential_eq_image_subdifferential» := recovered_7
 end
 
 section
@@ -157,6 +151,11 @@ abbrev recovered_8 (f : E → EReal) (x : E) : Set E :=
 
 example : @recovered_8 = (by first | exact @_root_.euclideanSubdifferential | (apply _root_.euclideanSubdifferential <;> assumption) | (intros; apply _root_.euclideanSubdifferential <;> assumption)) := rfl
 #print axioms recovered_8
+abbrev euclideanSubdifferential (f : E → EReal) (x : E) : Set E :=
+  (toDualMap ℝ E) ⁻¹' strongDualSubdifferential f x
+
+                                                                                                  
+                                                       
 
 @[simp] theorem recovered_9
     {f : E → EReal} {x z : E} :
@@ -169,6 +168,7 @@ example : @recovered_8 = (by first | exact @_root_.euclideanSubdifferential | (a
   | solve | symm; apply _root_.mem_euclideanSubdifferential_iff <;> assumption
 
 #print axioms recovered_9
+alias «mem_euclideanSubdifferential_iff» := recovered_9
 end
 
 

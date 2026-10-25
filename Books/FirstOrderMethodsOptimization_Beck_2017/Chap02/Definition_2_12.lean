@@ -1,11 +1,8 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import Mathlib.Geometry.Convex.Cone.Dual
+public import ReasLib.Analysis.Convex.PolarCone
 
 @[expose] public section
-
--- Declarations for this item will be appended below by the statement pipeline.
 
 universe u
 
@@ -15,18 +12,15 @@ section
 
 variable {E : Type u} [AddCommGroup E] [Module ℝ E]
 
-/-- Definition 2.12: the polar cone of a set `K ⊆ E` is the pointed cone of dual vectors `y`
-whose pairing with every `x ∈ K` is nonpositive. -/
-def polar_cone (K : Set E) : PointedCone ℝ (Module.Dual ℝ E) :=
-  -PointedCone.dual (Module.Dual.eval ℝ E) K
+/- Definition 2.12 -/
+#check (mem_polar_cone : ∀ (K : Set E) (y : Module.Dual ℝ E),
+    y ∈ polar_cone K ↔ ∀ x ∈ K, y x ≤ 0)
 
-/-- Membership in the polar cone means being nonpositive on every point of `K`. -/
-@[simp] lemma mem_polar_cone (K : Set E) (y : Module.Dual ℝ E) :
-    y ∈ polar_cone K ↔ ∀ x ∈ K, y x ≤ 0 := by
-  simp [polar_cone, PointedCone.mem_dual]
+/- Definition 2.12 -/
+#check (polar_cone : Set E → PointedCone ℝ (Module.Dual ℝ E))
 
-/-- The polar cone is the negative of the dual cone for the evaluation pairing. -/
-lemma polar_cone_eq_neg_dual (K : Set E) :
-    polar_cone K = -PointedCone.dual (Module.Dual.eval ℝ E) K := rfl
+/- Definition 2.12 -/
+#check (polar_cone_eq_neg_dual : ∀ (K : Set E),
+    polar_cone K = -PointedCone.dual (Module.Dual.eval ℝ E) K)
 
 end

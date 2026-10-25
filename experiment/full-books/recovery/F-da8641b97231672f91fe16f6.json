@@ -178,6 +178,6 @@
     }
   ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "d05be1f0680ba8cba2bbf92cf0ad9e08be8768761ad27f0642e96b6d9ad8f73d",
+  "certificate_sha256": "31220142aa62a7365f2d16c99fec9c6576d67193b871e2bcbf8b25f2eab871b7",
   "source_target_sha256": "fb8913a1b32e819369d4897ac0c8e1bf1dc2bf578df1fbeee4498243f89531c9"
 }

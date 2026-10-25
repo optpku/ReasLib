@@ -1,38 +1,10 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
-
--- Declarations for this item will be appended below by the statement pipeline.
+import ReasLib.Analysis.Optimization.ProjectedSubgradientAssumptions
 
 universe u
 
-section
-
-variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
-
-/- Assumption 8.38 is `source-facing`: the textbook fixes a finite family of component objectives
-for the incremental projected subgradient method and requires one common subgradient bound on the
-feasible set `C`. The canonical owners already present in the project are
-`IsProperExtendedRealFunction`, `LowerSemicontinuous`, `is_convex_function`, and
-`strongDualSubdifferential`, so the public API packages exactly that componentwise convex-analysis
-data together with the chosen common bound constant. -/
-
-/-- Assumption 8.38: a finite family of component functions `f i`, indexed by `i = 1, …, m`,
-admits a common constant `L > 0` such that (a) each `f i` is proper, closed, and convex, and (b)
-every continuous-dual subgradient of every `f i` at every point of `C` has norm at most `L`. -/
-structure IncrementalProjectedSubgradientAssumptions {m : ℕ}
-    (f : Fin m → E → EReal) (C : Set E) where
-  L : ℝ
-  L_pos : 0 < L
-  proper (i : Fin m) : IsProperExtendedRealFunction (f i)
-  closed (i : Fin m) : LowerSemicontinuous (f i)
-  convex (i : Fin m) : is_convex_function (f i)
-  norm_le {i : Fin m} {x : E} {g : StrongDual ℝ E}
-      (hx : x ∈ C) (hg : g ∈ strongDualSubdifferential (f i) x) : ‖g‖ ≤ L
-
-/-- The common bound constant `L` of an incremental projected subgradient assumption package. -/
-def IncrementalProjectedSubgradientAssumptions.bound {m : ℕ} {f : Fin m → E → EReal} {C : Set E}
-    (h : IncrementalProjectedSubgradientAssumptions f C) : ℝ :=
-  h.L
-
-end
+/- Assumption 8.38 -/
+#check (IncrementalProjectedSubgradientAssumptions : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {m : ℕ}, (Fin m → E → EReal) → Set E → Type)
+#check (IncrementalProjectedSubgradientAssumptions.bound : ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] {m : ℕ} {f : Fin m → E → EReal} {C : Set E}, IncrementalProjectedSubgradientAssumptions f C → ℝ)

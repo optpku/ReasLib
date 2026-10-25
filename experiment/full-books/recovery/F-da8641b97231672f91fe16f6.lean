@@ -1,6 +1,10 @@
 import Lean
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_24
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Lemma_3_4
+import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 set_option pp.fullNames true
 open scoped Matrix
 set_option maxHeartbeats 2000000
@@ -11,7 +15,7 @@ namespace Recovery_F_da8641b97231672f91fe16f6
 
 
 
--- Declarations for this item will be appended below by the statement pipeline.
+                                                                               
 
 noncomputable section
 
@@ -27,16 +31,16 @@ variable {m n p : ℕ}
 local notation "PerturbationSpace" =>
   EuclideanSpace ℝ (Fin m) × EuclideanSpace ℝ (Fin p)
 
-/- Theorem 3.24 is `source-facing` in the affine-constrained perturbation/duality API. Its
-`core/canonical` owners are already the earlier chapter declarations `effective_domain`,
-`IsProperExtendedRealFunction`, `is_convex_function`, the continuous-dual bridge
-`strongDualSubdifferential`, and the perturbation owner `value_function` from `Lemma_3_4`. The
-source theorem takes the constraint family `g₁, …, gₘ` to be extended-real-valued convex
-functions, so this file keeps that owner-compatible surface directly instead of inserting a
-real-valued coercion layer. -/
--- Leansearch did not surface a directly reusable owner theorem for this affine perturbation/duality
--- statement, so this item stays on the local chapter owners `value_function` and
--- `strongDualSubdifferential`.
+                                                                                          
+                                                                                        
+                                                                                
+                                                                                              
+                                                                                        
+                                                                                           
+                              
+                                                                                                    
+                                                                                 
+                               
 recall effective_domain
 recall IsProperExtendedRealFunction
 recall is_convex_function
@@ -44,9 +48,9 @@ recall strongDualSubdifferential
 recall value_function_feasible_set
 recall value_function
 
-/-  The feasible set of the primal problem consists of the points of `X` satisfying the
-coordinatewise inequality constraints `g x ≤ 0` and the affine equality constraint `A x + b = 0`.
--/
+                                                                                       
+                                                                                                 
+  
 
 def recovered_0
     (X : Set (Fin n → ℝ))
@@ -55,10 +59,10 @@ def recovered_0
     Set (Fin n → ℝ) :=
   {x | x ∈ X ∧ (∀ i : Fin m, g i x ≤ 0) ∧ A *ᵥ x + b = 0}
 
-/-  Membership in the primal feasible set is exactly the textbook conjunction of set membership,
-coordinatewise inequality feasibility, and affine equality feasibility. -/
+                                                                                                
+                                                                          
 
-example : @recovered_0 = @_root_.primalFeasibleSet := rfl
+example : @recovered_0 = (by first | exact @_root_.primalFeasibleSet | (apply _root_.primalFeasibleSet <;> assumption) | (intros; apply _root_.primalFeasibleSet <;> assumption)) := rfl
 #print axioms recovered_0
 
 @[simp] theorem recovered_1
@@ -72,6 +76,7 @@ example : @recovered_0 = @_root_.primalFeasibleSet := rfl
   | exact _root_.mem_primalFeasibleSet
   | exact _root_.mem_primalFeasibleSet (X := X) (g := g) (A := A) (b := b) (x := x)
   | solve | apply _root_.mem_primalFeasibleSet <;> assumption
+  | solve | symm; apply _root_.mem_primalFeasibleSet <;> assumption
 
 #print axioms recovered_1
 
@@ -93,6 +98,7 @@ example : @recovered_0 = @_root_.primalFeasibleSet := rfl
   | exact _root_.toLp_mem_value_function_feasible_set_zero_iff
   | exact _root_.toLp_mem_value_function_feasible_set_zero_iff (X := X) (g := g) (A := A) (b := b) (x := x)
   | solve | apply _root_.toLp_mem_value_function_feasible_set_zero_iff <;> assumption
+  | solve | symm; apply _root_.toLp_mem_value_function_feasible_set_zero_iff <;> assumption
 
 #print axioms recovered_2
 
@@ -110,9 +116,9 @@ def recovered_3
     else
       ⊤) '' X)
 
-/-  The dual objective values attained by nonnegative inequality multipliers. -/
+                                                                                
 
-example : @recovered_3 = @_root_.lagrangianDualObjective := rfl
+example : @recovered_3 = (by first | exact @_root_.lagrangianDualObjective | (apply _root_.lagrangianDualObjective <;> assumption) | (intros; apply _root_.lagrangianDualObjective <;> assumption)) := rfl
 #print axioms recovered_3
 
 def recovered_4
@@ -124,10 +130,10 @@ def recovered_4
   {q | ∃ y : Fin m → ℝ, ∃ z : Fin p → ℝ,
       (∀ i : Fin m, 0 ≤ y i) ∧ lagrangianDualObjective X f g A b y z = q}
 
-/-  Membership in `dualObjectiveValues X f g A b` means that the value is attained by a multiplier
-pair `(y, z)` with coordinatewise nonnegative inequality component `y`. -/
+                                                                                                  
+                                                                          
 
-example : @recovered_4 = @_root_.dualObjectiveValues := rfl
+example : @recovered_4 = (by first | exact @_root_.dualObjectiveValues | (apply _root_.dualObjectiveValues <;> assumption) | (intros; apply _root_.dualObjectiveValues <;> assumption)) := rfl
 #print axioms recovered_4
 
 @[simp] theorem recovered_5
@@ -143,6 +149,7 @@ example : @recovered_4 = @_root_.dualObjectiveValues := rfl
   | exact _root_.mem_dualObjectiveValues
   | exact _root_.mem_dualObjectiveValues (X := X) (f := f) (g := g) (A := A) (b := b) (q := q)
   | solve | apply _root_.mem_dualObjectiveValues <;> assumption
+  | solve | symm; apply _root_.mem_dualObjectiveValues <;> assumption
 
 #print axioms recovered_5
 
@@ -153,10 +160,10 @@ def recovered_6
     (A : Matrix (Fin p) (Fin n) ℝ) (b : Fin p → ℝ) (fOpt : ℝ) : Prop :=
   IsGLB (f '' primalFeasibleSet X g A b) (fOpt : EReal)
 
-/-  `IsPrimalOptimalValue X f g A b fOpt` is exactly the greatest-lower-bound condition on the
-objective values attained on the primal feasible set. -/
+                                                                                              
+                                                        
 
-example : @recovered_6 = @_root_.IsPrimalOptimalValue := rfl
+example : @recovered_6 = (by first | exact @_root_.IsPrimalOptimalValue | (apply _root_.IsPrimalOptimalValue <;> assumption) | (intros; apply _root_.IsPrimalOptimalValue <;> assumption)) := rfl
 #print axioms recovered_6
 
 @[simp] theorem recovered_7
@@ -170,6 +177,7 @@ example : @recovered_6 = @_root_.IsPrimalOptimalValue := rfl
   | exact _root_.isPrimalOptimalValue_iff
   | exact _root_.isPrimalOptimalValue_iff (X := X) (f := f) (g := g) (A := A) (b := b) (fOpt := fOpt)
   | solve | apply _root_.isPrimalOptimalValue_iff <;> assumption
+  | solve | symm; apply _root_.isPrimalOptimalValue_iff <;> assumption
 
 #print axioms recovered_7
 
@@ -183,10 +191,10 @@ def recovered_8
     lagrangianDualObjective X f g A b y z = (qOpt : EReal) ∧
     IsLUB (dualObjectiveValues X f g A b) (qOpt : EReal)
 
-/-  `IsDualOptimalSolution X f g A b qOpt y z` expands to the nonnegativity, attainment, and
-least-upper-bound conditions in the textbook definition of a dual optimal multiplier pair. -/
+                                                                                            
+                                                                                             
 
-example : @recovered_8 = @_root_.IsDualOptimalSolution := rfl
+example : @recovered_8 = (by first | exact @_root_.IsDualOptimalSolution | (apply _root_.IsDualOptimalSolution <;> assumption) | (intros; apply _root_.IsDualOptimalSolution <;> assumption)) := rfl
 #print axioms recovered_8
 
 @[simp] theorem recovered_9
@@ -203,6 +211,7 @@ example : @recovered_8 = @_root_.IsDualOptimalSolution := rfl
   | exact _root_.isDualOptimalSolution_iff
   | exact _root_.isDualOptimalSolution_iff (X := X) (f := f) (g := g) (A := A) (b := b) (qOpt := qOpt) (y := y) (z := z)
   | solve | apply _root_.isDualOptimalSolution_iff <;> assumption
+  | solve | symm; apply _root_.isDualOptimalSolution_iff <;> assumption
 
 #print axioms recovered_9
 
@@ -219,10 +228,10 @@ abbrev recovered_10
     A.toEuclideanLin
     (toLp 2 b)
 
-/-  The continuous-dual element corresponding to the negated multiplier pair `-(y, z)` in the
-perturbation space `ℝ^m × ℝ^p`. -/
+                                                                                             
+                                  
 
-example : @recovered_10 = @_root_.valueFunction := rfl
+example : @recovered_10 = (by first | exact @_root_.valueFunction | (apply _root_.valueFunction <;> assumption) | (intros; apply _root_.valueFunction <;> assumption)) := rfl
 #print axioms recovered_10
 
 abbrev recovered_11 (y : Fin m → ℝ) (z : Fin p → ℝ) :
@@ -232,7 +241,7 @@ abbrev recovered_11 (y : Fin m → ℝ) (z : Fin p → ℝ) :
     (toDualMap ℝ (EuclideanSpace ℝ (Fin p)) (toLp 2 (-z)))
 
 
-example : @recovered_11 = @_root_.negPerturbationDualPair := rfl
+example : @recovered_11 = (by first | exact @_root_.negPerturbationDualPair | (apply _root_.negPerturbationDualPair <;> assumption) | (intros; apply _root_.negPerturbationDualPair <;> assumption)) := rfl
 #print axioms recovered_11
 section Theorem_3_24
 
@@ -243,8 +252,8 @@ variable
   (A : Matrix (Fin p) (Fin n) ℝ) (b : Fin p → ℝ)
   (fOpt : ℝ)
 
-/-  Helper for Theorem 3.24: the zero perturbation slice of `valueFunction` recovers the primal
-optimal value. -/
+                                                                                               
+                 
 
 lemma recovered_12
     (hPrimal : IsPrimalOptimalValue X f g A b fOpt) :
@@ -253,6 +262,7 @@ lemma recovered_12
   | exact _root_.valueFunction_zero_eq_primalOptimalValue
   | exact _root_.valueFunction_zero_eq_primalOptimalValue (hPrimal := hPrimal)
   | solve | apply _root_.valueFunction_zero_eq_primalOptimalValue <;> assumption
+  | solve | symm; apply _root_.valueFunction_zero_eq_primalOptimalValue <;> assumption
 
 #print axioms recovered_12
 
@@ -265,6 +275,7 @@ lemma recovered_13
   | exact _root_.negPerturbationDualPair_apply
   | exact _root_.negPerturbationDualPair_apply (y := y) (z := z) (u := u) (t := t)
   | solve | apply _root_.negPerturbationDualPair_apply <;> assumption
+  | solve | symm; apply _root_.negPerturbationDualPair_apply <;> assumption
 
 #print axioms recovered_13
 
@@ -287,6 +298,7 @@ lemma recovered_14
   | exact _root_.dualLowerBoundAtValueFunctionFeasiblePoint
   | exact _root_.dualLowerBoundAtValueFunctionFeasiblePoint (y := y) (z := z) (hDual := hDual) (u := u) (t := t) (x := x) (hx := hx)
   | solve | apply _root_.dualLowerBoundAtValueFunctionFeasiblePoint <;> assumption
+  | solve | symm; apply _root_.dualLowerBoundAtValueFunctionFeasiblePoint <;> assumption
 
 #print axioms recovered_14
 
@@ -298,6 +310,7 @@ lemma recovered_15
   | exact _root_.negPerturbationDualPair_single_apply
   | exact _root_.negPerturbationDualPair_single_apply (y := y) (z := z) (i := i)
   | solve | apply _root_.negPerturbationDualPair_single_apply <;> assumption
+  | solve | symm; apply _root_.negPerturbationDualPair_single_apply <;> assumption
 
 #print axioms recovered_15
 
@@ -312,6 +325,7 @@ lemma recovered_16
   | exact _root_.valueFunction_le_selfPerturbationSlice
   | exact _root_.valueFunction_le_selfPerturbationSlice (x := x) (hxX := hxX) (hTop := hTop) (hBot := hBot)
   | solve | apply _root_.valueFunction_le_selfPerturbationSlice <;> assumption
+  | solve | symm; apply _root_.valueFunction_le_selfPerturbationSlice <;> assumption
 
 #print axioms recovered_16
 
@@ -328,6 +342,7 @@ lemma recovered_17
   | exact _root_.primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero
   | exact _root_.primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero (y := y) (z := z) (hPrimal := hPrimal) (hSub := hSub)
   | solve | apply _root_.primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero <;> assumption
+  | solve | symm; apply _root_.primalOptimalValue_add_pairing_le_valueFunction_of_subdifferentialZero <;> assumption
 
 #print axioms recovered_17
 
@@ -342,6 +357,7 @@ lemma recovered_18
   | exact _root_.multiplierNonneg_of_mem_subdifferentialValueFunctionZero
   | exact _root_.multiplierNonneg_of_mem_subdifferentialValueFunctionZero (y := y) (z := z) (hPrimal := hPrimal) (hSub := hSub)
   | solve | apply _root_.multiplierNonneg_of_mem_subdifferentialValueFunctionZero <;> assumption
+  | solve | symm; apply _root_.multiplierNonneg_of_mem_subdifferentialValueFunctionZero <;> assumption
 
 #print axioms recovered_18
 
@@ -355,6 +371,7 @@ lemma recovered_19
   | exact _root_.finiteConstraintWeightedSum_eq_toRealWeightedSum
   | exact _root_.finiteConstraintWeightedSum_eq_toRealWeightedSum (y := y) (x := x) (hTop := hTop) (hBot := hBot)
   | solve | apply _root_.finiteConstraintWeightedSum_eq_toRealWeightedSum <;> assumption
+  | solve | symm; apply _root_.finiteConstraintWeightedSum_eq_toRealWeightedSum <;> assumption
 
 #print axioms recovered_19
 
@@ -374,6 +391,7 @@ lemma recovered_20
   | exact _root_.primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero
   | exact _root_.primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero (y := y) (z := z) (x := x) (hxX := hxX) (hTop := hTop) (hBot := hBot) (hPrimal := hPrimal) (hSub := hSub)
   | solve | apply _root_.primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero <;> assumption
+  | solve | symm; apply _root_.primalOptimalValue_le_lagrangianFiniteBranch_of_mem_subdifferentialZero <;> assumption
 
 #print axioms recovered_20
 
@@ -389,6 +407,7 @@ lemma recovered_21
   | exact _root_.primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero
   | exact _root_.primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero (y := y) (z := z) (hg_ne_bot := hg_ne_bot) (hPrimal := hPrimal) (hSub := hSub)
   | solve | apply _root_.primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero <;> assumption
+  | solve | symm; apply _root_.primalOptimalValue_le_lagrangianDualObjective_of_subdifferentialZero <;> assumption
 
 #print axioms recovered_21
 
@@ -402,6 +421,7 @@ lemma recovered_22
   | exact _root_.dualOptimalSolution_mem_subdifferentialValueFunctionZero
   | exact _root_.dualOptimalSolution_mem_subdifferentialValueFunctionZero (y := y) (z := z) (hPrimal := hPrimal) (hDual := hDual)
   | solve | apply _root_.dualOptimalSolution_mem_subdifferentialValueFunctionZero <;> assumption
+  | solve | symm; apply _root_.dualOptimalSolution_mem_subdifferentialValueFunctionZero <;> assumption
 
 #print axioms recovered_22
 
@@ -420,6 +440,7 @@ lemma recovered_23
   | exact _root_.dualOptimalSolution_of_mem_subdifferentialValueFunctionZero
   | exact _root_.dualOptimalSolution_of_mem_subdifferentialValueFunctionZero (y := y) (z := z) (hf_ne_bot := hf_ne_bot) (hg_ne_bot := hg_ne_bot) (hPrimal := hPrimal) (hDualExists := hDualExists) (hSub := hSub)
   | solve | apply _root_.dualOptimalSolution_of_mem_subdifferentialValueFunctionZero <;> assumption
+  | solve | symm; apply _root_.dualOptimalSolution_of_mem_subdifferentialValueFunctionZero <;> assumption
 
 #print axioms recovered_23
 
@@ -438,6 +459,7 @@ theorem recovered_24
   | exact _root_.valueFunction_isProper_of_dualOptimalSolution_exists
   | exact _root_.valueFunction_isProper_of_dualOptimalSolution_exists (hX_nonempty := hX_nonempty) (hX := hX) (hf := hf) (hf_ne_bot := hf_ne_bot) (hg := hg) (hg_ne_bot := hg_ne_bot) (hPrimal := hPrimal) (hDualExists := hDualExists)
   | solve | apply _root_.valueFunction_isProper_of_dualOptimalSolution_exists <;> assumption
+  | solve | symm; apply _root_.valueFunction_isProper_of_dualOptimalSolution_exists <;> assumption
 
 #print axioms recovered_24
 
@@ -456,6 +478,7 @@ theorem recovered_25
   | exact _root_.valueFunction_is_convex_of_convex_primal_problem
   | exact _root_.valueFunction_is_convex_of_convex_primal_problem (hX_nonempty := hX_nonempty) (hX := hX) (hf := hf) (hf_ne_bot := hf_ne_bot) (hg := hg) (hg_ne_bot := hg_ne_bot) (hPrimal := hPrimal) (hDualExists := hDualExists)
   | solve | apply _root_.valueFunction_is_convex_of_convex_primal_problem <;> assumption
+  | solve | symm; apply _root_.valueFunction_is_convex_of_convex_primal_problem <;> assumption
 
 #print axioms recovered_25
 
@@ -477,6 +500,7 @@ theorem recovered_26
   | exact _root_.isDualOptimalSolution_iff_neg_pair_mem_subdifferential_zero
   | exact _root_.isDualOptimalSolution_iff_neg_pair_mem_subdifferential_zero (y := y) (z := z) (hX_nonempty := hX_nonempty) (hX := hX) (hf := hf) (hf_ne_bot := hf_ne_bot) (hg := hg) (hg_ne_bot := hg_ne_bot) (hPrimal := hPrimal) (hDualExists := hDualExists)
   | solve | apply _root_.isDualOptimalSolution_iff_neg_pair_mem_subdifferential_zero <;> assumption
+  | solve | symm; apply _root_.isDualOptimalSolution_iff_neg_pair_mem_subdifferential_zero <;> assumption
 
 #print axioms recovered_26
 end Theorem_3_24

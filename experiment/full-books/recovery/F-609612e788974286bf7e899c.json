@@ -18,19 +18,19 @@
     {
       "source_name": "isClosed_subgradientSupportHalfspace",
       "certificate": "recovered_2",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.isClosed_subgradientSupportHalfspace\")",
+      "public_reference": "_root_.isClosed_subgradientSupportHalfspace",
       "method": "original_type_proof"
     },
     {
       "source_name": "strongDualSubdifferential_eq_iInter_supportHalfspaces",
       "certificate": "recovered_3",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_eq_iInter_supportHalfspaces\")",
+      "public_reference": "_root_.strongDualSubdifferential_eq_iInter_supportHalfspaces",
       "method": "original_type_proof"
     },
     {
       "source_name": "strongDualSubdifferential_linearPreimage",
       "certificate": "recovered_4",
-      "public_reference": "(recoveryPrivate% \"_private.ReasLib.Analysis.Convex.StrongDualSubdifferential.0.strongDualSubdifferential_linearPreimage\")",
+      "public_reference": "_root_.strongDualSubdifferential_linearPreimage",
       "method": "original_type_proof"
     },
     {
@@ -76,6 +76,6 @@
     }
   ],
   "status": "source_recovery_passed",
-  "certificate_sha256": "2ea1ef6ef31d27f61fdd185b55fb341b9e77bf075130c5343165fe7024446d9f",
+  "certificate_sha256": "65e98d333cbcf7bc983638cc920080ad43620f76c597d4506ffeec9e8392ae43",
   "source_target_sha256": "b3e9da1e56dfcc7015f1111196a7406f170c8a56694a9137aef03079f63a05a7"
 }
