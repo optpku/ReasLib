@@ -2,6 +2,7 @@ module
 
 public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
 public import ReasLib.Analysis.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.Symmetric
 
 @[expose] public section
 

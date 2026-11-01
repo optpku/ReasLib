@@ -1,5 +1,10 @@
 module
 
+public import Mathlib.Topology.UrysohnsLemma
+import Lean.Elab.Tactic.Omega
+import Mathlib.Tactic.Push
+import Mathlib.Tactic.NormNum
+
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.MonotoneConvergence
@@ -488,3 +493,98 @@ public theorem Metric.tendsto_iff_exists_distance_bound {ι X : Type*} [PseudoMe
   · rintro ⟨a, ha, hat⟩
     exact tendsto_iff_dist_tendsto_zero.mpr
       (squeeze_zero (fun _ => dist_nonneg) ha hat)
+
+open Set Filter Topology Bornology
+
+/-- A bounded sequence with vanishing successive distances has a connected cluster
+set in any proper metric space. The statement is independent of optimization,
+linear structure, and the particular norm chosen on a product. -/
+public theorem Bornology.IsBounded.isConnected_clusterSet_of_tendsto_dist_succ
+    {X : Type*} [MetricSpace X] [ProperSpace X] {u : ℕ → X}
+    (hb : IsBounded (range u))
+    (hstep : Tendsto (fun n => dist (u (n+1)) (u n)) atTop (𝓝 0)) :
+    IsConnected {x | MapClusterPt x atTop u} := by
+  let K : Set X := {x | MapClusterPt x atTop u}
+  have hclosed : IsClosed K := isClosed_setOf_clusterPt
+  have hC : IsCompact (closure (range u)) := hb.isCompact_closure
+  have hmem : ∀ᶠ n in atTop, u n ∈ closure (range u) :=
+    Eventually.of_forall (fun n => subset_closure (mem_range_self n))
+  have hKsub : K ⊆ closure (range u) := by
+    intro x hx
+    exact isClosed_closure.mem_of_mapClusterPt hx hmem
+  have hK : IsCompact K := hC.of_isClosed_subset hclosed hKsub
+  have hne : K.Nonempty := by
+    obtain ⟨x,_,hx⟩ := hC.exists_mapClusterPt_of_frequently hmem.frequently
+    exact ⟨x,hx⟩
+  have ht : Tendsto u atTop (𝓝ˢ K) :=
+    hC.tendsto_nhdsSet_of_mapClusterPt hmem (fun x _ hx => hx)
+  refine ⟨hne, ?_⟩
+  rw [isPreconnected_closed_iff]
+  by_contra hn
+  push_neg at hn
+  obtain ⟨a,b,ha,hb,hcover,hna,hnb,hdisj⟩ := hn
+  let A := K ∩ a
+  let B := K ∩ b
+  have hA : IsClosed A := hclosed.inter ha
+  have hB : IsClosed B := hclosed.inter hb
+  have hAB : Disjoint A B := by
+    rw [Set.disjoint_iff_inter_eq_empty]
+    simpa only [A,B,←inter_inter_distrib_left] using hdisj
+  obtain ⟨w,hwA,hwB,_⟩ := exists_continuous_zero_one_of_isClosed hA hB hAB
+  have hopen : IsOpen {x | w x < (1/4:ℝ) ∨ (3/4:ℝ) < w x} :=
+    (isOpen_lt w.continuous continuous_const).union (isOpen_lt continuous_const w.continuous)
+  have hUV : ∀ᶠ n in atTop, w (u n) < (1/4:ℝ) ∨ (3/4:ℝ) < w (u n) := by
+    apply ht (hopen.mem_nhdsSet.mpr ?_)
+    intro x hx
+    rcases hcover hx with hxa | hxb
+    · left; rw [hwA ⟨hx,hxa⟩]; norm_num
+    · right; rw [hwB ⟨hx,hxb⟩]; norm_num
+  have huc := hC.uniformContinuousOn_of_continuous w.continuous.continuousOn
+  obtain ⟨δ,hδ,hbound⟩ := Metric.uniformContinuousOn_iff.mp huc (1/2) (by norm_num)
+  have hsmall : ∀ᶠ n in atTop, |w (u (n+1))-w (u n)| < (1/2:ℝ) := by
+    filter_upwards [hstep.eventually (eventually_lt_nhds hδ)] with n hn
+    have hh := hbound (u (n+1)) (subset_closure (mem_range_self (n+1)))
+      (u n) (subset_closure (mem_range_self n)) hn
+    simpa only [Real.dist_eq] using hh
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (hUV.and hsmall)
+  have hsides : (∀ n ≥ N, w (u n) < (1/4:ℝ)) ∨ (∀ n ≥ N, (3/4:ℝ) < w (u n)) := by
+    rcases (hN N le_rfl).1 with hleft | hright
+    · left
+      have hi : ∀ k, w (u (N+k)) < (1/4:ℝ) := by
+        intro k; induction k with
+        | zero => simpa using hleft
+        | succ k ih =>
+          rcases (hN (N+k+1) (by omega)).1 with hl | hr
+          · exact hl
+          · have hh := (abs_lt.mp (hN (N+k) (by omega)).2).2
+            norm_num only [Nat.succ_eq_add_one] at *
+            linarith
+      intro n hn; simpa only [Nat.add_sub_of_le hn] using hi (n-N)
+    · right
+      have hi : ∀ k, (3/4:ℝ) < w (u (N+k)) := by
+        intro k; induction k with
+        | zero => simpa using hright
+        | succ k ih =>
+          rcases (hN (N+k+1) (by omega)).1 with hl | hr
+          · have hh := (abs_lt.mp (hN (N+k) (by omega)).2).1
+            norm_num only [Nat.succ_eq_add_one] at *
+            linarith
+          · exact hr
+      intro n hn; simpa only [Nat.add_sub_of_le hn] using hi (n-N)
+  rcases hsides with hl | hr
+  · obtain ⟨x,hxK,hxb⟩ := hnb
+    obtain ⟨φ,hφ,hconv⟩ := MapClusterPt.tendsto_subseq hxK
+    have hlim := (w.continuous.tendsto x).comp hconv
+    have hle : w x ≤ (1/4:ℝ) := le_of_tendsto hlim (by
+      filter_upwards [hφ.tendsto_atTop.eventually_ge_atTop N] with n hn
+      exact (hl _ hn).le)
+    rw [hwB ⟨hxK,hxb⟩] at hle
+    norm_num at hle
+  · obtain ⟨x,hxK,hxa⟩ := hna
+    obtain ⟨φ,hφ,hconv⟩ := MapClusterPt.tendsto_subseq hxK
+    have hlim := (w.continuous.tendsto x).comp hconv
+    have hle : (3/4:ℝ) ≤ w x := ge_of_tendsto hlim (by
+      filter_upwards [hφ.tendsto_atTop.eventually_ge_atTop N] with n hn
+      exact (hr _ hn).le)
+    rw [hwA ⟨hxK,hxa⟩] at hle
+    norm_num at hle

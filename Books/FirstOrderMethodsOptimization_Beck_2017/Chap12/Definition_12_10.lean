@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.Denoising
+import ReasLib.Optimization.Applications.Denoising
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_1
 
 universe u v

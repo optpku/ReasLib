@@ -10,6 +10,7 @@ import Mathlib.Analysis.InnerProductSpace.Positive
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
 import ReasLib.Analysis.Optimization.QuadraticProximal
+import ReasLib.Optimization.Proximal.Quadratic
 
 open Matrix
 open scoped RealInnerProductSpace

@@ -448,6 +448,287 @@ unit interval induced by `swapEndpointsOnUnitInterval`. -/
 #check (one_div_mem_Icc_zero_one_of_nat_pos : ∀ (n : ℕ) (hn : n ≠ 0),
     ((1 : ℝ) / (n : ℝ)) ∈ Set.Icc (0 : ℝ) 1)
 
+/- Source branch declarations, retained alongside the target interface checks. -/
+
+lemma sum_neg_mul_eq_neg_sum_mul (n : ℕ) (a b : Fin n → ℝ) :
+    Finset.univ.sum (fun i : Fin n => (-a i) * b i) =
+      - Finset.univ.sum (fun i : Fin n => a i * b i) := by
+  calc
+    Finset.univ.sum (fun i : Fin n => (-a i) * b i)
+        = Finset.univ.sum (fun i : Fin n => -(a i * b i)) := by
+          simp [neg_mul]
+    _ = - Finset.univ.sum (fun i : Fin n => a i * b i) := by
+          simp
+
+lemma sum_neg_sq_eq_sum_sq (n : ℕ) (a : Fin n → ℝ) :
+    Finset.univ.sum (fun i : Fin n => (-a i) ^ (2 : ℕ)) =
+      Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ)) := by
+  refine Finset.sum_congr rfl ?_
+  intro i hi
+  simp
+
+lemma cauchySchwarz_sum_mul_upper (n : ℕ) (a b : Fin n → ℝ) :
+    Finset.univ.sum (fun i : Fin n => a i * b i) ≤
+      Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) *
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ))) := by
+  exact Real.sum_mul_le_sqrt_mul_sqrt Finset.univ a b
+
+lemma cauchySchwarz_sum_mul_lower (n : ℕ) (a b : Fin n → ℝ) :
+    -(Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) *
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ)))) ≤
+      Finset.univ.sum (fun i : Fin n => a i * b i) := by
+  exact Real.neg_sqrt_mul_sqrt_le_sum_mul Finset.univ a b
+
+lemma cauchySchwarz_abs_sum_mul (n : ℕ) (a b : Fin n → ℝ) :
+    |Finset.univ.sum (fun i : Fin n => a i * b i)| ≤
+      Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) *
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ))) := by
+  exact Real.abs_sum_mul_le_sqrt_mul_sqrt Finset.univ a b
+
+lemma helperForTheorem_1_2_sum_add_sq (n : ℕ) (a b : Fin n → ℝ) :
+    Finset.univ.sum (fun i : Fin n => (a i + b i) ^ (2 : ℕ)) =
+      Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ)) +
+        Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ)) +
+        2 * Finset.univ.sum (fun i : Fin n => a i * b i) := by
+  exact Real.sum_add_sq Finset.univ a b
+
+lemma helperForTheorem_1_2_sum_add_sq_le_rhs_sq (n : ℕ) (a b : Fin n → ℝ) :
+    Finset.univ.sum (fun i : Fin n => (a i + b i) ^ (2 : ℕ)) ≤
+      (Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) +
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ)))) ^ (2 : ℕ) := by
+  exact Real.sum_add_sq_le_rhs_sq Finset.univ a b
+
+theorem cauchySchwarz_fin_sum_real (n : ℕ) (hn : 1 ≤ n) (a b : Fin n → ℝ) :
+    |Finset.univ.sum (fun i : Fin n => a i * b i)| ≤
+      Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) *
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ))) := by
+  exact Real.abs_sum_mul_le_sqrt_mul_sqrt Finset.univ a b
+
+theorem triangle_inequality_euclidean_norm_fin (n : ℕ) (hn : 1 ≤ n) (a b : Fin n → ℝ) :
+    Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i + b i) ^ (2 : ℕ))) ≤
+      Real.sqrt (Finset.univ.sum (fun i : Fin n => (a i) ^ (2 : ℕ))) +
+        Real.sqrt (Finset.univ.sum (fun i : Fin n => (b i) ^ (2 : ℕ))) := by
+  exact Real.sqrt_sum_add_sq_le Finset.univ a b
+
+abbrev realDist (x y : ℝ) : ℝ := dist x y
+
+lemma realSeqConvergesFrom_iff_realDist_tendsto_zero (m : Nat) (x : Nat → Real) (x0 : Real) :
+    RealSeqConvergesFrom x m x0 ↔
+      RealSeqConvergesFrom (fun n => realDist (x n) x0) m 0 := by
+  exact RealSeqConvergesFrom.dist_iff m x x0
+
+abbrev TaoMetricAxioms {X : Type*} (d : X → X → ℝ) : Prop := MetricAxioms d
+
+lemma eq_zero_iff_of_self_of_eq_zero_imp {X : Type*} {d : X → X → ℝ}
+    (hself : ∀ x, d x x = 0) (himp : ∀ x y, d x y = 0 → x = y) :
+    ∀ x y, d x y = 0 ↔ x = y := by
+  exact MetricAxioms.zero_iff.mp ⟨hself, himp⟩
+
+lemma self_of_eq_zero_iff {X : Type*} {d : X → X → ℝ}
+    (hiff : ∀ x y, d x y = 0 ↔ x = y) : ∀ x, d x x = 0 := by
+  intro x
+  exact (hiff x x).2 rfl
+
+lemma eq_of_eq_zero_of_eq_zero_iff {X : Type*} {d : X → X → ℝ}
+    (hiff : ∀ x y, d x y = 0 ↔ x = y) : ∀ x y, d x y = 0 → x = y := by
+  intro x y hxy
+  exact (hiff x y).1 hxy
+
+lemma proposition_1_1 {X : Type*} {d : X → X → ℝ} :
+    ((∀ x, d x x = 0) ∧ (∀ x y, d x y = 0 → x = y)) ↔
+      (∀ x y, d x y = 0 ↔ x = y) := by
+  exact MetricAxioms.zero_iff
+
+lemma metricAxioms_dist {X : Type*} [MetricSpace X] :
+    TaoMetricAxioms (fun x y : X => dist x y) := by
+  exact MetricAxioms.dist
+
+lemma metricAxioms_realDist : TaoMetricAxioms (fun x y : ℝ => realDist x y) := by
+  exact MetricAxioms.dist
+
+lemma TaoMetricAxioms.self {X : Type*} {d : X → X → ℝ} (h : TaoMetricAxioms d) (x : X) :
+    d x x = 0 := by
+  exact MetricAxioms.self h x
+
+lemma realDist_eq_abs_sub (x y : ℝ) : realDist x y = |x - y| := by
+  simpa [realDist] using (Real.dist_eq x y)
+
+lemma abs_sub_eq_realDist (x y : ℝ) : |x - y| = realDist x y := by
+  exact (realDist_eq_abs_sub x y).symm
+
+def standardMetric (x y : ℝ) : ℝ := |x - y|
+
+lemma standardMetric_eq_realDist (x y : ℝ) : standardMetric x y = realDist x y := by
+  simp [standardMetric, abs_sub_eq_realDist]
+
+lemma metricAxioms_standardMetric : TaoMetricAxioms (fun x y : ℝ => standardMetric x y) := by
+  simpa [standardMetric_eq_realDist] using (metricAxioms_realDist)
+
+def inducedMetric {X : Type*} [MetricSpace X] (Y : Set X) :
+    Subtype Y → Subtype Y → ℝ :=
+  fun y1 y2 => dist (y1 : X) (y2 : X)
+
+abbrev subspaceMetricSpace {X : Type*} [MetricSpace X] (Y : Set X) :
+    MetricSpace (Subtype Y) :=
+  inferInstance
+
+noncomputable abbrev euclideanMetric (n : ℕ) :
+    EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n) → ℝ :=
+  dist
+
+lemma sum_abs_sub_sq_le_sq_sum_abs_sub (n : ℕ) (x y : Fin n → ℝ) :
+    (Finset.univ.sum (fun i => |x i - y i| ^ (2 : ℕ))) ≤
+      (Finset.univ.sum (fun i => |x i - y i|)) ^ (2 : ℕ) := by
+  classical
+  have hnonneg :
+      ∀ i ∈ (Finset.univ : Finset (Fin n)), 0 ≤ |x i - y i| := by
+    intro i hi
+    exact abs_nonneg (x i - y i)
+  simpa using
+    (Finset.sum_sq_le_sq_sum_of_nonneg
+      (s := (Finset.univ : Finset (Fin n)))
+      (f := fun i => |x i - y i|) hnonneg)
+
+theorem source0_l2Distance_le_l1Distance_le_sqrt_n_l2Distance
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    l2Distance n x y ≤ taxicabMetric n x y ∧
+      taxicabMetric n x y ≤ Real.sqrt (n : ℝ) * l2Distance n x y := by
+  constructor
+  · exact l2Distance_le_taxicabMetric n x y
+  · exact taxicabMetric_le_sqrt_n_mul_l2Distance n x y
+
+lemma prop_1_3_range_abs_sub_nonempty (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    (Set.range (fun i : Fin n => |x i - y i|)).Nonempty := by
+  have h0 : (0 : ℕ) < n := Nat.lt_of_lt_of_le Nat.zero_lt_one hn
+  refine ⟨|x ⟨0, h0⟩ - y ⟨0, h0⟩|, ?_⟩
+  exact ⟨⟨0, h0⟩, rfl⟩
+
+lemma prop_1_3_bddAbove_range_abs_sub (n : ℕ) (x y : Fin n → ℝ) :
+    BddAbove (Set.range (fun i : Fin n => |x i - y i|)) := by
+  exact (Set.finite_range _).bddAbove
+
+lemma prop_1_3_abs_sub_le_supNormMetric (n : ℕ) (x y : Fin n → ℝ) :
+    ∀ i : Fin n, |x i - y i| ≤ supNormMetric n x y := by
+  exact abs_sub_le_supNormMetric n x y
+
+lemma prop_1_3_supNormMetric_nonneg (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    0 ≤ supNormMetric n x y := by
+  exact supNormMetric_nonneg n hn x y
+
+lemma prop_1_3_abs_sub_le_l2Distance (n : ℕ) (x y : Fin n → ℝ) :
+    ∀ i : Fin n, |x i - y i| ≤ l2Distance n x y := by
+  exact abs_sub_le_l2Distance n x y
+
+lemma prop_1_3_l2Distance_le_sqrt_n_mul_supNormMetric
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    l2Distance n x y ≤ Real.sqrt (n : ℝ) * supNormMetric n x y := by
+  exact l2Distance_le_sqrt_n_mul_supNormMetric n hn x y
+
+theorem source0_one_div_sqrt_n_l2Distance_le_supNormMetric_le_l2Distance
+    (n : ℕ) (hn : 1 ≤ n) (x y : Fin n → ℝ) :
+    (1 / Real.sqrt (n : ℝ)) * l2Distance n x y ≤ supNormMetric n x y ∧
+      supNormMetric n x y ≤ l2Distance n x y := by
+  classical
+  constructor
+  · have hmain :
+        l2Distance n x y ≤ Real.sqrt (n : ℝ) * supNormMetric n x y :=
+      l2Distance_le_sqrt_n_mul_supNormMetric n hn x y
+    have hnpos : 0 < (n : ℝ) :=
+      (Nat.cast_pos).2 (Nat.lt_of_lt_of_le Nat.zero_lt_one hn)
+    have hsqrt_pos : 0 < Real.sqrt (n : ℝ) := (Real.sqrt_pos).2 hnpos
+    have hdiv :
+        l2Distance n x y / Real.sqrt (n : ℝ) ≤ supNormMetric n x y := by
+      apply (div_le_iff₀' hsqrt_pos).2
+      exact hmain
+    simpa [div_eq_mul_inv, one_div, mul_comm, mul_left_comm, mul_assoc] using hdiv
+  · unfold supNormMetric
+    have hnonempty :
+        (Set.range (fun i : Fin n => |x i - y i|)).Nonempty :=
+      Set.range_nonempty_iff_nonempty.mpr ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one hn⟩⟩
+    apply csSup_le hnonempty
+    intro b hb
+    rcases hb with ⟨i, rfl⟩
+    exact abs_sub_le_l2Distance n x y i
+
+theorem tail_converges_of_converges {X : Type*} [MetricSpace X]
+    (x : ℤ → X) (m : ℤ) (x0 : X) :
+    MetricSeqConvergesFrom x m x0 → ∀ m' ≥ m, MetricSeqConvergesFrom x m' x0 := by
+  exact MetricSeqConvergesFrom.tail x m x0
+
+lemma exists_uniform_index_forall_fin (n : ℕ) (m : ℕ) {P : Fin n → ℕ → Prop}
+    (h : ∀ j : Fin n, ∃ Nj ≥ m, ∀ k ≥ Nj, P j k) :
+    ∃ N ≥ m, ∀ k ≥ N, ∀ j : Fin n, P j k := by
+  classical
+  cases n with
+  | zero =>
+      refine ⟨m, le_rfl, ?_⟩
+      intro k hk j
+      exact (Fin.elim0 j)
+  | succ n' =>
+      let Nfun : Fin (Nat.succ n') → ℕ := fun j => Classical.choose (h j)
+      have hNfun_m : ∀ j, m ≤ Nfun j := by
+        intro j
+        exact (Classical.choose_spec (h j)).1
+      have hNfun_prop : ∀ j, ∀ k ≥ Nfun j, P j k := by
+        intro j
+        exact (Classical.choose_spec (h j)).2
+      let N : ℕ := (Finset.univ : Finset (Fin (Nat.succ n'))).sup Nfun
+      have hN_le : ∀ j, Nfun j ≤ N := by
+        intro j
+        have hj : j ∈ (Finset.univ : Finset (Fin (Nat.succ n'))) := Finset.mem_univ j
+        exact
+          Finset.le_sup (s := (Finset.univ : Finset (Fin (Nat.succ n')))) (f := Nfun) hj
+      have hNm : m ≤ N := by
+        have j0 : Fin (Nat.succ n') := ⟨0, Nat.succ_pos n'⟩
+        exact le_trans (hNfun_m j0) (hN_le j0)
+      refine ⟨N, hNm, ?_⟩
+      intro k hk j
+      have hk' : Nfun j ≤ k := le_trans (hN_le j) hk
+      exact hNfun_prop j k hk'
+
+lemma discreteMetric_eventually_eq_of_converges {X : Type*} (x : ℕ → X) (m : ℕ) (x0 : X) :
+    SeqConvergesFromWith (discreteMetric (X := X)) x m x0 →
+      ∃ N ≥ m, ∀ n ≥ N, x n = x0 := by
+  exact (discreteMetric_converges_iff_eventually_eq x m x0).mp
+
+lemma discreteMetric_converges_of_eventually_eq {X : Type*} (x : ℕ → X) (m : ℕ) (x0 : X) :
+    (∃ N ≥ m, ∀ n ≥ N, x n = x0) →
+      SeqConvergesFromWith (discreteMetric (X := X)) x m x0 := by
+  exact (discreteMetric_converges_iff_eventually_eq x m x0).mpr
+
+theorem metric_limit_unique {X : Type*} [MetricSpace X]
+    (x : ℕ → X) (m : ℕ) (x0 x1 : X) :
+    SeqConvergesFromWith (d := dist) x m x0 →
+      SeqConvergesFromWith (d := dist) x m x1 →
+      x0 = x1 := by
+  intro hx0 hx1
+  exact tendsto_nhds_unique
+    ((SeqConvergesFromWith.dist_iff_tendsto x m x0).mp hx0)
+    ((SeqConvergesFromWith.dist_iff_tendsto x m x1).mp hx1)
+
+theorem metricAxioms_comp_bijective {X : Type*} {d : X → X → ℝ}
+    (hd : TaoMetricAxioms d) {f : X → X} (hf : Function.Bijective f) :
+    TaoMetricAxioms (fun x y => d (f x) (f y)) := by
+  exact hd.comap f hf.1
+
+lemma source0_zero_mem_Icc_zero_one_and_one_mem_Icc_zero_one :
+    (0 : ℝ) ∈ Set.Icc (0 : ℝ) 1 ∧ (1 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := by
+  exact ⟨unitInterval.zero_mem, unitInterval.one_mem⟩
+
+noncomputable def source0_swapEndpointsOnUnitInterval :
+    {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1} → {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1} :=
+  fun x =>
+    if _ : (x : ℝ) = 0 then
+      ⟨1, (source0_zero_mem_Icc_zero_one_and_one_mem_Icc_zero_one).2⟩
+    else if _ : (x : ℝ) = 1 then
+      ⟨0, (source0_zero_mem_Icc_zero_one_and_one_mem_Icc_zero_one).1⟩
+    else
+      x
+
+noncomputable def source0_swapEndpointsMetric
+    (x y : {x : ℝ // x ∈ Set.Icc (0 : ℝ) 1}) : ℝ :=
+  |(source0_swapEndpointsOnUnitInterval x : ℝ) - (source0_swapEndpointsOnUnitInterval y : ℝ)|
+
 end Section01
 end Chap01
 

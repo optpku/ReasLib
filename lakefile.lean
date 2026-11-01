@@ -21,3 +21,8 @@ lean_lib ReasLibExperiment where
 
 lean_lib Analysis2_Tao_2022 where
   srcDir := "Books"
+
+-- Backend-generated targets for preserved branch source modules.
+lean_lib OnlineBranchMerge_a1f2ae76fece where
+  srcDir := "."
+  globs := #[.one `BranchFrozenDefinitions, .one `BranchFrozenDefinitions.source0_group_13aec0ac35d4, .one `BranchFrozenDefinitions.source0_group_a2641257e4d8, .one `BranchFrozenDefinitions.source0_group_f62374bdc1fb, .one `BranchMergeRecovery, .one `MergeContentCheck]

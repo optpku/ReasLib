@@ -4,6 +4,7 @@ public import Mathlib.Data.EReal.Basic
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
 public import ReasLib.Analysis.Convex.Subgradient
+public import ReasLib.Analysis.Convex.Subdifferential.Predicate
 
 @[expose] public section
 

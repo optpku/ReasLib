@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.BasisPursuit
+public import ReasLib.Optimization.Applications.BasisPursuit
 
 universe u v
 

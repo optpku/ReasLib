@@ -713,7 +713,7 @@ theorem prox_scalar_log_barrier_penalty_eq_singleton
     simpa [r] using hy_eq_r
 
 /-- For a finite extended nonnegative endpoint η, the conditions `0 ≤ y` and `(y : EReal) ≤ η` are equivalent to membership in the real interval `[0, η.toReal]`. -/
-theorem nonnegative_interval_mem_iff_mem_Icc_toReal
+example
     (eta : ENNReal) (hfin : eta ≠ ⊤) (y : ℝ) :
     (0 ≤ y ∧ (y : EReal) ≤ (eta : EReal)) ↔ y ∈ Set.Icc 0 eta.toReal := by
   constructor

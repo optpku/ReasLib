@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.BlockProximalGradient
+import ReasLib.Optimization.Algorithms.ProximalGradient.Block
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5

@@ -5,6 +5,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 import ReasLib.Analysis.Convex.SubdifferentialAffine
+import ReasLib.Analysis.Convex.Subdifferential.Affine
 
 universe u v
 

@@ -2,6 +2,7 @@ module
 
 public import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
+public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
 
 universe u
 

@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.PolyakStepsize
+public import ReasLib.Optimization.Algorithms.Stepsize.Polyak
 
 universe u
 

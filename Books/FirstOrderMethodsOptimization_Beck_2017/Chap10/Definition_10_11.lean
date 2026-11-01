@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.ProximalGradientStepsize
+import ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 
 #check (ProximalGradientConstantStepsizeParameter : NNReal → Type)

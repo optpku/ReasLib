@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.DualProximalGradient
+import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 import Batteries.Tactic.Alias

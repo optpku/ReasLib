@@ -3,7 +3,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_16
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_17
-import ReasLib.Analysis.Optimization.BlockConditionalGradient
+import ReasLib.Optimization.Algorithms.ConditionalGradient.Block
 
 noncomputable section
 

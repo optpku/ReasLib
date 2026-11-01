@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_6
-public import ReasLib.Analysis.Optimization.CompositeModel
+public import ReasLib.Optimization.Problems.CompositeModel
 
 @[expose] public section
 

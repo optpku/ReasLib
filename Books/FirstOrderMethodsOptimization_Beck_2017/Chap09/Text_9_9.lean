@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Lemma_8_11
@@ -806,7 +807,7 @@ lemma simplexNegativeEntropyBestGapLeWithNormCorrection
     have hgap :
         (f (x k)).toReal - fOpt ≤ inner ℝ (g k) (x k - xStar) := by
       have hsub := h_traj.subgradient_mem k
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential,
         mem_subdifferential, is_subgradient_at_coe_iff] at hsub
       -- The selected Euclidean subgradient bounds the current optimality gap by the pairing
       -- toward the chosen optimal point `xStar`.

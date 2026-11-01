@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Wanli Ma. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma
+-/
+
 module
 
 public import Mathlib.NumberTheory.Transcendental.Liouville.Measure
@@ -123,7 +129,7 @@ lemma volume_setOf_liouvilleWith_eq_zero
     exact Set.mem_iUnion.2 ⟨p, Set.mem_iUnion.2 ⟨hp, hx⟩⟩
   exact MeasureTheory.measure_mono_null hsubset volume_iUnion_setOf_liouvilleWith
 
-/-- The points of the closed unit interval admitting infinitely many positive rational pairs
+/-- The points of the closed unit interval with infinitely many positive rational pairs
 with error at most a fixed positive constant divided by a power greater than two form a null set. -/
 theorem volume_infinite_rationalApproximation_pairs_eq_zero
     {p c : ℝ} (hp : 2 < p) (hc : 0 < c) :
@@ -205,7 +211,7 @@ lemma hasDiophantineExponent_iff_ne_zero
     intro p q hq
     exact hbound p q (Nat.ne_of_gt hq)
 
-/-- A uniform weak Diophantine lower bound admits a positive constant giving strict lower bounds. -/
+/-- A uniform weak Diophantine lower bound has a positive constant giving strict lower bounds. -/
 lemma HasDiophantineExponent.exists_strict_bound
     {τ x : ℝ} :
     HasDiophantineExponent τ x →

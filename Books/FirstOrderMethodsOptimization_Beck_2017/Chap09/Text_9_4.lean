@@ -894,7 +894,7 @@ lemma mirror_descent_step_isMinOn_iff_dual_mem_subdifferential_add_indicator
     (xNext ∈ C ∧
       IsMinOn (mirror_descent_update_objective (fun y ↦ (ω y).toReal) xk gradf t) C xNext) ↔
       toDualMap ℝ E (∇ (fun y ↦ (ω y).toReal) xk - t • gradf) ∈
-        ∂ₛ (ω + δ_ C)(xNext) :=
+        strongDualSubdifferential (ω + δ_ C) xNext :=
   by
     let fTilde : E → EReal := ω + δ_ C
     let g0 : E := ∇ (fun y ↦ (ω y).toReal) xk - t • gradf
@@ -932,7 +932,7 @@ lemma mirror_descent_step_isMinOn_iff_dual_mem_subdifferential_add_indicator
         intro y hy
         simpa using hsupport.2 y hy
       have hsub :
-          toDualMap ℝ E g0 ∈ ∂ₛ fTilde(xNext) := by
+          toDualMap ℝ E g0 ∈ strongDualSubdifferential fTilde xNext := by
         simpa [fTilde, g0] using
           (toDualMap_sub_mem_strongDualSubdifferential_iff_forall_inner_le
             fTilde hfTilde_proper (xNext + g0) xNext).2 hsupport_shift
@@ -1046,7 +1046,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
     constructor
     · intro hstep
       have hsub_strong :
-          toDualMap ℝ E g0 ∈ ∂ₛ fTilde(xNext) := by
+          toDualMap ℝ E g0 ∈ strongDualSubdifferential fTilde xNext := by
         -- First pass through the already-established mirror-step/subgradient bridge.
         simpa [fTilde, g0] using
           (mirror_descent_step_isMinOn_iff_dual_mem_subdifferential_add_indicator
@@ -1086,7 +1086,7 @@ theorem mirror_descent_step_isMinOn_iff_eq_gradient_conjugate_add_indicator
         mem_subdifferential_of_eval_mem_subdifferential_conjugate
           hfTilde_proper hfTilde_closed hfTilde_convex heval_conj
       have hsub_strong :
-          toDualMap ℝ E g0 ∈ ∂ₛ fTilde(xNext) := by
+          toDualMap ℝ E g0 ∈ strongDualSubdifferential fTilde xNext := by
         simpa [mem_strongDualSubdifferential] using hsub_owner
       -- Return to the source-facing mirror-step owner using the same bridge in reverse.
       exact

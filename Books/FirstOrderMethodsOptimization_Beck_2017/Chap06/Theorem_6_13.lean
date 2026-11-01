@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Optimization.Proximal
+public import ReasLib.Optimization.Proximal.Basic
 
 noncomputable section
 

@@ -6,6 +6,11 @@ public import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8
 public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2
 public import ReasLib.Analysis.Optimization.ScalarProximal
+public import ReasLib.Optimization.Proximal.Scalar.Linear
+public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValue
+public import ReasLib.Optimization.Proximal.Scalar.Cubic
+public import ReasLib.Optimization.Proximal.Scalar.LogBarrier
+public import ReasLib.Optimization.Proximal.Indicator
 
 /- Lemma 6.5: The scalar penalty `x ↦ μ x` on the nonnegative ray and `∞` on the negative ray. -/
 #check (_root_.nonnegative_linear_penalty :

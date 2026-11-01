@@ -1,0 +1,15 @@
+Optlib integration attribution
+
+This library includes mathematical formalizations adapted and integrated from
+https://github.com/optsuite/optlib at revision
+5da27c5f95aa6a8a45b8c14b968ade4c13ff18c3, distributed under Apache-2.0.
+
+Original copyright and author notices are retained in the source modules,
+including copyright (c) 2023 Chenyi Li and attribution to Chenyi Li,
+Ziyu Wang and Zaiwen Wen for the original gradient calculation rules.
+Integration and proof adaptation use the pinned Mathlib API; Optlib is not
+an additional build dependency. See OPTLIB_MERGE.md and
+docs/integration/optlib/source-map.json for integration scope and provenance.
+
+Complete original source contracts and detailed acceptance records are retained
+in the local development archive. They are separate from the published library.

@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.ConstrainedProblem
+public import ReasLib.Optimization.Problems.ConstrainedProblem
 
 @[expose] public section
 

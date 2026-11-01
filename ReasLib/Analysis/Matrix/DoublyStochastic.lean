@@ -43,7 +43,9 @@ lemma orthogonal_entrywise_sq_mem_doubly_stochastic
 
 /-- The trace pairing of two diagonal matrices in relative orthogonal coordinates equals the dot
 product against the entrywise square of the orthogonal matrix. -/
-lemma orthogonal_trace_reduction (x y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) :
+-- `orthogonal_trace_reduction` is already provided by the public import of
+-- `OrthogonalGroup`; check this proof against the same statement as well.
+example (x y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) :
     trace (diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) =
       dotProduct x ((fun i j : Fin n => (Q i j)^2 : Matrix (Fin n) (Fin n) ℝ) *ᵥ y) := by
   calc

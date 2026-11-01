@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.ADMM
+public import ReasLib.Optimization.Problems.ADMM
 public import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 
 @[expose] public section

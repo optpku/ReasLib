@@ -2,6 +2,8 @@
 
 [English](README.md) | 简体中文
 
+本版本已整合Optlib，范围见[合库说明](OPTLIB_MERGE.md)。正式库使用见[次微分接口指南](docs/subdifferential.md)，来源追溯见[来源记录](docs/integration/optlib/README.md)。开发证据保存在本地归档；下方三书300项表格为历史批次范围。
+
 教材形式化能够得到机器检查的证明，但其中的声明往往依赖局部记号、具体假设和表示方式。ReasLib 从这些已有成果中构建共同 Lean 定理库，形成可复用的数学接口，并保留它们与来源陈述及证明之间的对应关系。
 
 两个相关工具支撑这一方向：
@@ -19,7 +21,7 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 |---|---|
 | 统一版本 | Lean **4.30.0**；固定 mathlib 提交，见下方版本记录 |
 | 来源教材 | **3 本**；本批次每书选取 100 项 |
-| 公共内容 | `ReasLib/` 中 **22 个 Lean 模块** |
+| 公共内容 | `ReasLib/` 中 [按主题浏览正式模块](ReasLib/) |
 | 最近验收 | **300/300 项通过**；400 个依赖模块独立重编译通过 |
 | 验收代码 | [`63f46bf`](https://github.com/wl-ma/ReasLib/commit/63f46bf6bfbc403c800e1faa5a1839b23e7cb774)，2026-10-14 |
 
@@ -45,7 +47,7 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 |---|---|
 | 微积分 | [混合导数交换](ReasLib/Analysis/Calculus/Clairaut.lean) · [迭代导数](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [区间分割与 Darboux 和](ReasLib/Analysis/OneVariable/Darboux.lean) |
 | 凸分析 | [凸集](ReasLib/Analysis/Convex/Set.lean) · [线段](ReasLib/Analysis/Convex/Segment.lean) · [锥](ReasLib/Analysis/Convex/Cone.lean) · [相对内部与凸组合](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel 共轭](ReasLib/Analysis/Convex/Conjugate.lean) |
-| 矩阵与二次函数 | [广义对角矩阵](ReasLib/Analysis/Matrix/Diag.lean) · [正定矩阵诱导内积](ReasLib/Analysis/Matrix/PosDef.lean) · [二次仿射函数](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Analysis/Matrix/Spectahedron.lean) |
+| 矩阵与二次函数 | [广义对角矩阵](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [正定矩阵诱导内积](ReasLib/Analysis/Matrix/PosDef.lean) · [二次仿射函数](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
 | 度量与赋范空间 | [压缩映射](ReasLib/Analysis/MetricSpace/Contraction.lean) · [有限维 ℓp 范数](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [半空间](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
 | 序与实数列 | [非负正交象限](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [正正交象限](ReasLib/Analysis/Order/PositiveOrthant.lean) · [上极限与下极限](ReasLib/Analysis/Order/LiminfLimsup.lean) · [中位数集合](ReasLib/Order/Median.lean) |
 | 测度论 | [Lebesgue 测度](ReasLib/MeasureTheory/Lebesgue.lean) · [可测函数](ReasLib/MeasureTheory/MeasurableFunction.lean) |
@@ -71,11 +73,11 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 | Lean | [lean-toolchain](lean-toolchain)：`leanprover/lean4:v4.30.0` |
 | mathlib | `c5ea00351c28e24afc9f0f84379aa41082b1188f` |
 | 输入与证明证据 | [批次汇总及输入 SHA-256](docs/three-book-experiment/summary.json) · [来源文件校验值及编译记录](docs/three-book-experiment/audit.json) |
-| 来源许可 | [SOURCE_LICENSE](experiment/SOURCE_LICENSE)；保留上游署名及来源信息 |
+| 来源许可 | [SOURCE_LICENSE](LICENSES/ReasBook.LICENSE)；保留上游署名及来源信息 |
 
 感谢上游教材形式化贡献者；原项目贡献记录见对应的 ReasBook 来源。来源教材的形式化贡献与本批次的构库处理分别记录，不将导入内容记作新完成的形式化。
 
-早期 [provenance.json](experiment/provenance.json)记录初始两书试点；三书实验以 `docs/three-book-experiment/` 的固定记录为准。修复与整合后的库内源码可能不同于上游输入，二者通过来源索引和提交记录追溯。
+早期 [provenance.json](docs/provenance/pilot.json)记录初始两书试点；三书实验以 `docs/three-book-experiment/` 的固定记录为准。修复与整合后的库内源码可能不同于上游输入，二者通过来源索引和提交记录追溯。
 
 ## 参与贡献
 
@@ -88,4 +90,4 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 
 ## 许可证
 
-ReasLib 采用与 ReasBook 一致的 [Apache License 2.0](LICENSE)。导入的形式化内容保留上游署名及适用声明，原始来源许可证保存在 [experiment/SOURCE_LICENSE](experiment/SOURCE_LICENSE)。该许可适用于仓库材料，不授予原教材的版权使用权。来源致谢见 [NOTICE](NOTICE)。
+ReasLib 采用与 ReasBook 一致的 [Apache License 2.0](LICENSE)。导入的形式化内容保留上游署名及适用声明，原始来源许可证保存在 [LICENSES/ReasBook.LICENSE](LICENSES/ReasBook.LICENSE)。该许可适用于仓库材料，不授予原教材的版权使用权。来源致谢见 [NOTICE](NOTICE)。

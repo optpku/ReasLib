@@ -6,7 +6,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_44
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_10
-import ReasLib.Analysis.Optimization.TotalVariation
+import ReasLib.Optimization.Applications.TotalVariation
 
 open scoped BigOperators
 

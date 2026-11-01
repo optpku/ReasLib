@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import Mathlib.Analysis.Calculus.FDeriv.Norm
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_14
@@ -134,5 +135,17 @@ theorem euclidean_subdifferentialAt_l2_norm_eq_singleton_of_ne_zero
     {x : E} (hx : x ≠ 0) :
     euclideanSubdifferentialAt (fun y : E ↦ ‖y‖) x = {‖x‖⁻¹ • x} := by
   simpa [hx] using euclidean_subdifferentialAt_l2_norm_eq_piecewise x
+
+/-- The inner-product API companion of `euclidean_subdifferentialAt_l2_norm_eq_piecewise`.
+Both vector subdifferentials reduce to the same inverse image of the continuous-dual
+subdifferential, so the target theorem supplies the original source statement directly. -/
+theorem innerProduct_subdifferentialAt_l2_norm_eq_piecewise (x : E) :
+    innerProductSubdifferentialAt (fun y : E ↦ ‖y‖) x =
+      if x = 0 then
+        closedBall (0 : E) 1
+      else
+        {‖x‖⁻¹ • x} := by
+  exact euclidean_subdifferentialAt_l2_norm_eq_piecewise x
+
 
 end

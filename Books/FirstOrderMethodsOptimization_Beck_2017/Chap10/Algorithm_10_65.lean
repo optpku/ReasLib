@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.MaxRowResidualCoordinate
+public import ReasLib.Optimization.Algorithms.Feasibility.MaxRowResidualCoordinate
 
 /- Algorithm 10.65: the Algorithm G1 iterate sequence starts at the prescribed initial
 point `x^0 = x0`. -/

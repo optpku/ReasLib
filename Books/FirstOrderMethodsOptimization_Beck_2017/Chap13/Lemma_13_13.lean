@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.DiminishingStepRecurrence
+import ReasLib.Optimization.Algorithms.Stepsize.DiminishingRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_6
 
 noncomputable section

@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Proper
-public import ReasLib.Analysis.Optimization.Moreau
+public import ReasLib.Optimization.Proximal.Moreau
 
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Definition_4_1
 

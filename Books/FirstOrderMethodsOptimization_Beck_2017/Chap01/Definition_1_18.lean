@@ -1,5 +1,6 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_17
 import ReasLib.Analysis.Matrix.PosDef
+import ReasLib.LinearAlgebra.Matrix.PosDef
 import ReasLib.Analysis.InnerProductSpace.EuclideanSpace
 
 open Matrix

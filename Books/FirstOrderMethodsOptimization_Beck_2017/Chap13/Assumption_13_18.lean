@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.StrictVertexSublevel
+public import ReasLib.Optimization.Optimality.StrictVertexSublevel
 
 open scoped BigOperators
 

@@ -1,13 +1,21 @@
+/-
+Copyright (c) 2026 Wanli Ma. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma
+-/
+
 module
 
 public import ReasLib.Order.Rearrangement
 public import ReasLib.Analysis.Matrix.Diag
+public import ReasLib.LinearAlgebra.Matrix.Diag
 public import ReasLib.LinearAlgebra.Matrix.OrthogonalGroup
 public import ReasLib.Analysis.InnerProductSpace.Symmetric
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import Mathlib.Order.Monotone.Monovary
 
 public import ReasLib.Analysis.Matrix.Symmetric
+public import ReasLib.LinearAlgebra.Matrix.Symmetric
 public import Mathlib.Analysis.Matrix.Spectrum
 public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Ring

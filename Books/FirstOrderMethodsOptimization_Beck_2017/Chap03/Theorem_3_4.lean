@@ -3,6 +3,9 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_3
 import ReasLib.Analysis.Convex.StrongDualSubdifferential
 import ReasLib.Analysis.Convex.EuclideanSubdifferential
 import ReasLib.Analysis.Convex.SubdifferentialExistence
+import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
+import ReasLib.Analysis.Convex.Subdifferential.Existence
 
 universe u
 

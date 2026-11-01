@@ -10,7 +10,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap10.Algorithm_10_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_3
 
 import ReasLib.Analysis.Convex.EffectiveDomain
-import ReasLib.Analysis.Optimization.ProximalGradient
+import ReasLib.Optimization.Algorithms.ProximalGradient.Trajectory
 
 noncomputable section
 

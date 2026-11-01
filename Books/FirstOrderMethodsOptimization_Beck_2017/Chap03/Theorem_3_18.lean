@@ -30,7 +30,8 @@ variable {ι : Type v} [Fintype ι]
   (h_ne_bot : ∀ i, ∀ y : E, f i y ≠ ⊥)
   (hconvex : ∀ i, is_convex_function (f i))
   (hqual : (⋂ i, intrinsicInterior ℝ (effective_domain (f i))).Nonempty),
-  ∂ₛ (fun y ↦ ∑ i, f i y)(x) = ∑ i, ∂ₛ (f i)(x))
+  strongDualSubdifferential (fun y ↦ ∑ i, f i y) x =
+    ∑ i, strongDualSubdifferential (f i) x)
 
 /-- Theorem 3.18: the subdifferential of a finite sum of convex functions that avoid bottom
 and share an intrinsic-interior effective-domain point is the sum of their subdifferentials. -/

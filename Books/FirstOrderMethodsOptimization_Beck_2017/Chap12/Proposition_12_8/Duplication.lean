@@ -3,7 +3,7 @@ import Mathlib.Analysis.Normed.Operator.NormedSpace
 import FirstOrderMethodsOptimization_Beck_2017.Chap12.Algorithm_12_1
 
 import ReasLib.Analysis.Normed.Lp.PiLp
-import ReasLib.Analysis.Optimization.DualProximalGradient
+import ReasLib.Optimization.Algorithms.ProximalGradient.Dual
 
 open scoped ENNReal BigOperators
 

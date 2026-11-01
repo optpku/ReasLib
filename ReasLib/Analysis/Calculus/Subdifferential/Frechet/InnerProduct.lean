@@ -1,0 +1,24 @@
+/-
+Copyright (c) 2024 Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Anqing Shen, Yifan Bai, Chenyi Li, Zaiwen Wen
+-/
+/- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
+module
+public import ReasLib.Analysis.Calculus.Subdifferential.Frechet.Defs
+public import Mathlib.Analysis.InnerProductSpace.Dual
+
+@[expose] public section
+open Set Filter Topology InnerProductSpace
+
+/-- The vector representation of the Fréchet subdifferential is a Riesz-map preimage.
+No inverse Riesz map, and hence no completeness, is needed. -/
+@[expose] def innerProductFrechetSubdifferentialAt {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → ℝ) (x : E) : Set E :=
+  (toDualMap ℝ E) ⁻¹' frechetSubdifferentialAt f x
+
+@[simp]
+theorem mem_innerProductFrechetSubdifferentialAt_iff {E : Type*}
+    [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : E → ℝ} {x u : E} :
+    u ∈ innerProductFrechetSubdifferentialAt f x ↔
+      ∀ ε > 0, ∀ᶠ y in 𝓝 x, -ε * ‖y-x‖ ≤ f y-f x-inner ℝ u (y-x) := Iff.rfl

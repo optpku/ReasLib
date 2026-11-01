@@ -2,6 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Example_6_23
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_30
+import ReasLib.Optimization.Proximal.Indicator
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

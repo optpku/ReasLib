@@ -2,6 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_13
 import ReasLib.Analysis.Convex.SubdifferentialGradient
 import ReasLib.Analysis.Convex.EuclideanSubdifferentialGradient
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

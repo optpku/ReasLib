@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import Mathlib.Analysis.InnerProductSpace.Adjoint
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_24
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_19
@@ -78,7 +79,7 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
     constructor
     · intro hz
       -- Rewrite Euclidean membership to the owner subdifferential and pull the witness back.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose] at hz
       rcases hz with ⟨g', hg', hz'⟩
       let w : Em := (InnerProductSpace.toDual ℝ Em).symm (LinearMap.toContinuousLinearMap g')
@@ -89,7 +90,7 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
       have hw :
           w ∈ euclideanSubdifferentialAt (fun y : Em ↦ ‖ofLp y‖) (A.toEuclideanLin x + b) := by
         -- Transport the owner witness back to the Euclidean-side subdifferential.
-        rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
+        rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt, mem_strongDualSubdifferential]
         simpa [hw_dual] using hg'
       refine ⟨w, hw, ?_⟩
       -- Identify the pulled-back Riesz functional with the transpose image of `w`.
@@ -104,9 +105,9 @@ theorem euclidean_subdifferentialAt_affine_linf_eq_transpose_image_subdifferenti
         _ = (toDualMap ℝ En z : Module.Dual ℝ En) := hz'
     · rintro ⟨w, hw, rfl⟩
       -- Push the Euclidean residual witness to the owner side, then apply the affine chain rule.
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential, hprecompose]
-      rw [mem_euclideanSubdifferentialAt_iff, subdifferentialAt,
+      rw [mem_innerProductSubdifferentialAt_iff, subdifferentialAt,
         mem_strongDualSubdifferential] at hw
       refine ⟨(toDualMap ℝ Em w : Module.Dual ℝ Em), hw, ?_⟩
       simpa using dualMap_riesz_eq_riesz_transpose A w

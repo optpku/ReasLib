@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import Mathlib.Analysis.Calculus.Deriv.Abs
 import Mathlib.Data.Real.Sign
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_4
@@ -166,5 +167,18 @@ theorem mem_euclideanSubdifferentialAt_abs_iff_sign_or_bound
         exact (hx hzero).elim
     · rintro ⟨hz, _⟩
       exact hz hx
+
+/-- The inner-product API companion of `euclidean_subdifferentialAt_abs_eq_piecewise`.
+Both vector subdifferentials reduce to the same inverse image of the continuous-dual
+subdifferential, so the target theorem supplies the original source statement directly. -/
+theorem innerProduct_subdifferentialAt_abs_eq_piecewise
+    (x : ℝ) :
+    innerProductSubdifferentialAt (fun y : ℝ ↦ |y|) x =
+      if x = 0 then
+        Set.Icc (-1 : ℝ) 1
+      else
+        {Real.sign x} := by
+  exact euclidean_subdifferentialAt_abs_eq_piecewise x
+
 
 end

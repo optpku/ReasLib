@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
-import ReasLib.Analysis.Optimization.FiniteIntersectionProjection
+import ReasLib.Optimization.Algorithms.Feasibility.FiniteIntersectionProjection
 
 open scoped BigOperators
 

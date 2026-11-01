@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.EReal.Basic
 public import Mathlib.Algebra.Order.Group.Abs
 public import Mathlib.Order.Interval.Set.UnorderedInterval
 public import Mathlib.Order.Interval.Set.ProjIcc
@@ -165,3 +166,17 @@ lemma interval_subset_Ioo_of_abs_sub_lt {a b x0 x : ℝ}
   have hmin : a < min x x0 := lt_min hx_gt hx0_left
   have hmax : max x x0 < b := max_lt_iff.mpr ⟨hx_lt', hx0_right⟩
   refine ⟨lt_of_lt_of_le hmin hy.1, lt_of_le_of_lt hy.2 hmax⟩
+
+/-- For a finite extended nonnegative endpoint η, the conditions `0 ≤ y` and `(y : EReal) ≤ η` are equivalent to membership in the real interval `[0, η.toReal]`. -/
+theorem nonnegative_interval_mem_iff_mem_Icc_toReal
+    (eta : ENNReal) (hfin : eta ≠ ⊤) (y : ℝ) :
+    (0 ≤ y ∧ (y : EReal) ≤ (eta : EReal)) ↔ y ∈ Set.Icc 0 eta.toReal := by
+  constructor
+  · intro hy
+    refine ⟨hy.1, ?_⟩
+    rw [← EReal.coe_ennreal_toReal hfin] at hy
+    exact EReal.coe_le_coe_iff.mp hy.2
+  · intro hy
+    refine ⟨hy.1, ?_⟩
+    rw [← EReal.coe_ennreal_toReal hfin]
+    exact_mod_cast hy.2

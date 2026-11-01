@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import Mathlib
 import FirstOrderMethodsOptimization_Beck_2017.Chap01.Proposition_1_9
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_24
@@ -149,7 +150,7 @@ lemma mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdifferentialA
         euclideanSubdifferentialAt (fun y : E₂ ↦ ‖ofLp y‖) (toLp 2 (ofLp a)) := by
   constructor
   · intro hx
-    rw [mem_euclideanSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff]
     -- Extract the norming-vector data from the Chapter 10 owner condition.
     have hx' :
@@ -189,7 +190,7 @@ lemma mem_primalCounterparts_lpPairingDual_one_iff_mem_euclideanSubdifferentialA
         rw [hpair]
         ring
   · intro hx
-    rw [mem_euclideanSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
+    rw [mem_innerProductSubdifferentialAt_iff, mem_strongDualSubdifferential, mem_subdifferential,
       is_subgradient_at_coe_iff] at hx
     -- First recover the supporting equality `x · a = ‖a‖∞` from the Euclidean subgradient rule.
     have hzero := hx 0

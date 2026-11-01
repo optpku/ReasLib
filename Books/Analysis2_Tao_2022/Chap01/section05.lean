@@ -238,3 +238,51 @@ end Section05
 end Chap01
 
 end
+
+/- Source compactness interfaces, scoped to coexist with the recovery adapters. -/
+@[expose] public section
+
+namespace TaoCompactness
+
+def IsBoundedSubset {X : Type*} [MetricSpace X] (Y : Set X) : Prop :=
+  Y = ∅ ∨ ∃ x : X, ∃ r : ℝ, 0 ≤ r ∧ Y ⊆ Metric.ball x r
+
+lemma isBoundedSpace_iff_isBounded_univ (X : Type*) [MetricSpace X] :
+    BoundedSpace X ↔ IsBoundedSubset (X:=X) (Set.univ : Set X) :=
+  Bornology.isBounded_univ.symm.trans
+    (Metric.empty_or_subset_ball_iff_isBounded Set.univ).symm
+
+theorem compactSubset_closed_and_bounded_prop {X : Type*} [MetricSpace X] {Y : Set X}
+    (hY : IsSeqCompact Y) : IsClosed Y ∧ IsBoundedSubset (X := X) Y := by
+  obtain ⟨hc, hb⟩ := hY.isClosed_and_isBounded
+  exact ⟨hc, (Metric.empty_or_subset_ball_iff_isBounded Y).mpr hb⟩
+
+theorem compactSubset_finite_subcover {X : Type*} [MetricSpace X] {Y : Set X}
+    (hY : IsSeqCompact Y) {A : Type*} (V : A → Set X)
+    (hV : ∀ α, IsOpen (V α)) (hcover : Y ⊆ ⋃ α, V α) :
+    ∃ F : Finset A, Y ⊆ ⋃ α ∈ F, V α :=
+  hY.isCompact.elim_finite_subcover V hV hcover
+
+theorem nested_compact_inter_nonempty_from_one_prop {X : Type*} [MetricSpace X] (K : ℕ → Set X)
+    (hKcompact : ∀ n, IsCompact (K n)) (hKnonempty : ∀ n, (K n).Nonempty)
+    (hmono : ∀ n, K (n + 1) ⊆ K n) :
+    (⋂ n, K (n + 1)).Nonempty :=
+  IsCompact.nonempty_iInter_of_sequence_nonempty (fun n => K (n + 1))
+    (fun n => hKcompact (n + 1)) (fun n => hKnonempty (n + 1))
+    (fun n => hmono (n + 1))
+
+theorem int_discrete_closed_bounded_not_compact :
+    @IsClosed ℤ
+        (discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace Set.univ ∧
+      @IsBoundedSubset ℤ (discreteMetricSpace ℤ) Set.univ ∧
+      ¬ @IsCompact ℤ
+        (discreteMetricSpace ℤ).toPseudoMetricSpace.toUniformSpace.toTopologicalSpace
+        Set.univ := by
+  obtain ⟨hc, hb, hnc⟩ := discreteMetricSpace_closed_bounded_not_compact ℤ
+  exact ⟨hc,
+    (@Metric.empty_or_subset_ball_iff_isBounded ℤ
+      (discreteMetricSpace ℤ).toPseudoMetricSpace Set.univ).mpr hb, hnc⟩
+
+end TaoCompactness
+
+end

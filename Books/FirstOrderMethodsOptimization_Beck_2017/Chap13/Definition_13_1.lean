@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.ConditionalGradient
+public import ReasLib.Optimization.Algorithms.ConditionalGradient.Basic
 
 universe u
 

@@ -17,14 +17,9 @@ public import ReasLib.Analysis.Series.SquareTail
       ∑' n : ℕ, ENNReal.ofReal ((a (n + k)) ^ 2) <
         ENNReal.ofReal ((k : ℝ) ^ (-(1 + ε))))
 
-section
-
-variable (a : ℕ → ℝ) (k n : ℕ)
-
-/- Lemma 13.15: shifted_sq_nonneg, the nonnegativity of each shifted square. -/
-#check (sq_nonneg (a (n + k)) : 0 ≤ (a (n + k)) ^ 2)
-
-end
+/-- Every shifted square term is nonnegative. -/
+public lemma shifted_sq_nonneg {a : ℕ → ℝ} (k n : ℕ) : 0 ≤ (a (n + k)) ^ 2 :=
+  sq_nonneg _
 
 /- Lemma 13.15: real_tail_sq_lt_of_ennreal_tail_sq_lt. -/
 #check (_root_.real_tail_sq_lt_of_ennreal_tail_sq_lt :

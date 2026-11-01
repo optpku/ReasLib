@@ -1,0 +1,39 @@
+/-
+Copyright (c) 2026 Chenyi Li. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Chenyi Li
+-/
+
+/- Subdifferential API; see docs/subdifferential.md for representation and topology conventions. -/
+module
+public import ReasLib.Analysis.Convex.Subdifferential.Within.Defs
+public import ReasLib.Analysis.Convex.FirstOrder
+public import Mathlib.Analysis.Calculus.LocalExtr.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Linear
+
+@[expose] public section
+
+open Set
+open scoped Topology
+
+/-- At an interior differentiability point of a convex function, the support is its derivative. -/
+theorem subdifferentialWithinAt_eq_singleton {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {f : E → ℝ} {s : Set E} {x : E} {fx' : StrongDual ℝ E}
+    (hx : x ∈ interior s) (hf : ConvexOn ℝ s f) (hd : HasFDerivAt f fx' x) :
+    subdifferentialWithinAt f s x = {fx'} := by
+  ext p
+  constructor
+  · intro hp
+    have hmin : IsMinOn (fun y => f y - p y) s x := by
+      intro y hy
+      have h := hp y hy
+      rw [map_sub] at h
+      dsimp
+      linarith
+    have heq := (hmin.isLocalMin (mem_interior_iff_mem_nhds.mp hx)).hasFDerivAt_eq_zero
+      (hd.sub p.hasFDerivAt)
+    exact (sub_eq_zero.mp heq).symm
+  · rintro rfl
+    intro y hy
+    exact hf.firstOrder_of_hasFDerivAt hd (interior_subset hx) hy

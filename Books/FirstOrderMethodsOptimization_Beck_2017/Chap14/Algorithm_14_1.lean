@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.AlternatingMinimization
+public import ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_30
 public import ReasLib.Analysis.Matrix.PosDef
+public import ReasLib.LinearAlgebra.Matrix.PosDef
 
 /- Definition 1.31 (1): `positiveSemidefiniteMatrices n` is the set `𝕊_+^n` of real `n × n`
 positive semidefinite matrices. -/

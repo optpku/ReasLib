@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import ReasLib.Analysis.Matrix.Frobenius
+public import ReasLib.LinearAlgebra.Matrix.Trace
 
 @[expose] public section
 

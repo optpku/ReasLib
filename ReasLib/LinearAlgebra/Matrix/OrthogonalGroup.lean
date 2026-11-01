@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Real.Basic
 
+public import Mathlib.LinearAlgebra.Matrix.Trace
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 public import Mathlib.Tactic.Ring
@@ -141,5 +142,42 @@ lemma orthogonal_conjugate_diagonal_charpoly_eq
       simp [hQ]
 
 end
+
+end
+
+open Matrix
+open scoped BigOperators Matrix
+noncomputable section
+variable {n : ℕ}
+
+/-- The trace pairing of two diagonal matrices in relative orthogonal coordinates equals the dot
+product against the entrywise square of the orthogonal matrix. -/
+lemma orthogonal_trace_reduction (x y : Fin n → ℝ) (Q : Matrix.orthogonalGroup (Fin n) ℝ) :
+    trace (diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) =
+      dotProduct x ((fun i j : Fin n => (Q i j)^2 : Matrix (Fin n) (Fin n) ℝ) *ᵥ y) := by
+  calc
+    trace (diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ))
+      = ∑ i, x i * ∑ j, (Q i j)^2 * y j := by
+          rw [Matrix.trace]
+          apply Finset.sum_congr rfl
+          intro i hi
+          change ((diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) i i) = _
+          -- The left diagonal factor contributes the scalar `x i`.
+          have hmul : ((diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)).diag i) =
+              x i * (((Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) i i) := by
+            rw [show (diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)).diag i
+                = ((diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) i i) by rfl]
+            rw [mul_assoc]
+            simp [Matrix.diagonal, Matrix.mul_apply]
+            ring_nf
+            simpa [mul_assoc] using
+              (Finset.mul_sum Finset.univ (fun j : Fin n => (Q i j)^2 * y j) (x i)).symm
+          have hmul' : ((diagonal x * (Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) i i) =
+              x i * (((Q : Matrix (Fin n) (Fin n) ℝ) * diagonal y * ((Q : Matrix (Fin n) (Fin n) ℝ)ᵀ)) i i) := by
+            simpa [Matrix.diag] using hmul
+          rw [hmul', diagonal_conj_entry y Q i]
+    _ = dotProduct x ((fun i j : Fin n => (Q i j)^2 : Matrix (Fin n) (Fin n) ℝ) *ᵥ y) := by
+          simp [Matrix.mulVec, dotProduct]
+
 
 end

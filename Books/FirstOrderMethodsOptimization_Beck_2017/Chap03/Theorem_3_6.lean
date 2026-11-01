@@ -8,6 +8,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_2
 import ReasLib.Analysis.Convex.EffectiveDomainInterior
 import ReasLib.Analysis.Convex.Separation
 import ReasLib.Analysis.Convex.SubdifferentialExistence
+import ReasLib.Analysis.Convex.Subdifferential.Existence
 
 universe u
 

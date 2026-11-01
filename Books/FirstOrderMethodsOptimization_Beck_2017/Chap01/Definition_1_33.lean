@@ -2,6 +2,7 @@ module
 
 public import FirstOrderMethodsOptimization_Beck_2017.Chap01.Definition_1_29
 public import ReasLib.Analysis.Matrix.Frobenius
+public import ReasLib.LinearAlgebra.Matrix.Trace
 
 open scoped BigOperators Matrix Matrix.Norms.Frobenius
 

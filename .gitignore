@@ -9,3 +9,7 @@ __pycache__/
 auth.json
 config.local.toml
 runtime/
+
+# Local development records and acceptance evidence are archived, not published.
+/experiment/
+/logs/

@@ -7,6 +7,8 @@ public import Mathlib.Topology.Semicontinuity.Basic
 public import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
 public import ReasLib.Analysis.Convex.StrongDualSubdifferential
 public import ReasLib.Analysis.Convex.EuclideanSubdifferential
+public import ReasLib.Analysis.Convex.Subdifferential.ContinuousDual
+public import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 
 @[expose] public section
 

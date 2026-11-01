@@ -1,0 +1,67 @@
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
+import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
+import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
+import FirstOrderMethodsOptimization_Beck_2017.Chap12.Definition_12_15
+import Mathlib.Analysis.Convex.Intrinsic
+import Mathlib.Analysis.Convex.Strong
+import Mathlib.Analysis.Normed.Group.Defs
+import Mathlib.Analysis.Normed.Module.Basic
+import Mathlib.Data.EReal.Basic
+import Mathlib.Topology.Semicontinuity.Defs
+import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlock
+import ReasLib.MergeRecovery.PrivateAccess
+
+universe u
+
+section
+
+variable {E : Type u}
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
+
+/- This item is `source-facing`: it packages the standing assumptions for the finite-sum model
+`x ↦ f x + ∑ i, g i x` from the previous item. Domain sampling in the local convex-analysis API
+shows that the correct owner abstractions are already present:
+- `IsProperExtendedRealFunction` for properness,
+- `PosReal` from Chapter 6 for the primitive positive strong-convexity modulus,
+- `LowerSemicontinuous` for closedness,
+- `StrongConvexOn (effective_domain f) (σ : ℝ) (fun x ↦ (f x).toReal)` for strong convexity,
+- `is_convex_function` for convexity, and
+- `intrinsicInterior ℝ` for the relative-interior qualification.
+
+The new public API should therefore be the assumption package itself. Derived API should stay
+small: the qualification reformulation, not a surrogate conjunction or auxiliary wrapper around
+different owners. -/
+
+/- Definition 12.15: Assumption 12.14 for the dual block proximal-gradient model says that
+`f : E → (-∞, ∞]` is proper, closed, and `σ`-strongly convex for a positive parameter
+`σ : PosReal`; each `gᵢ : E → (-∞, ∞]` is proper, closed, and convex; and the qualification
+`ri (dom f) ∩ ⋂ i, ri (dom gᵢ) ≠ ∅` holds. -/
+theorem source0_qualification_nonempty_iff_exists_mem_intrinsicInterior
+    {p : ℕ} (f : E → EReal) (g : Fin p → E → EReal) :
+    (intrinsicInterior ℝ (effective_domain f) ∩
+      ⋂ i : Fin p, intrinsicInterior ℝ (effective_domain (g i))).Nonempty ↔
+      ∃ xHat,
+        xHat ∈ intrinsicInterior ℝ (effective_domain f) ∧
+        ∀ i : Fin p, xHat ∈ intrinsicInterior ℝ (effective_domain (g i)) := by
+  constructor
+  · rintro ⟨xHat, hxHat⟩
+    exact ⟨xHat, hxHat.1, by simpa [Set.mem_iInter] using hxHat.2⟩
+  · rintro ⟨xHat, hxHat, hxHatBlocks⟩
+    refine ⟨xHat, ?_⟩
+    exact ⟨hxHat, by simpa [Set.mem_iInter] using hxHatBlocks⟩
+
+namespace IsDualBlockProximalGradientProblem
+
+/- Assumption 12.14 canonically provides properness of the primal term `f`. -/
+instance instIsProperExtendedRealFunctionOfIsDualBlockProximalGradientProblem
+    {p : ℕ} {f : E → EReal} {g : Fin p → E → EReal} {σ : PosReal}
+    (h : IsDualBlockProximalGradientProblem f g σ) :
+    IsProperExtendedRealFunction f :=
+  h.toIsProperExtendedRealFunction
+
+/- Assumption 12.14 provides a point lying in `ri (dom f)` and in every block relative interior
+`ri (dom gᵢ)`. -/
+end IsDualBlockProximalGradientProblem
+
+end

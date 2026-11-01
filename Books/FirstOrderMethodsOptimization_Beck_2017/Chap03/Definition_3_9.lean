@@ -10,6 +10,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Lemma_3_2_1
 import Mathlib.Analysis.Convex.Cone.Extension
 
 import ReasLib.Analysis.Convex.SubgradientDirectionalDerivative
+import ReasLib.Analysis.Convex.Subdifferential.DirectionalDerivative
 
 universe u
 

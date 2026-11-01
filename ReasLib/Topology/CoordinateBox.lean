@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Wanli Ma. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma
+-/
+
 module
 
 public import Mathlib.Analysis.InnerProductSpace.PiL2
@@ -52,7 +58,7 @@ private lemma eq_iUnion_boxes_subset (n : ℕ)
     rcases Set.mem_iUnion.mp hx with ⟨k, hxk⟩
     exact k.2 hxk
 
-/-- An open set in a finite real product admits a countable subcover by coordinate open boxes
+/-- An open set in a finite real product has a countable subcover by coordinate open boxes
 contained in it. -/
 private lemma exists_countable_subcover (n : ℕ)
     (E : Set (Fin n → ℝ)) (hE : IsOpen E) :

@@ -3,7 +3,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
-import ReasLib.Analysis.Optimization.ProximalGradient
+import ReasLib.Optimization.Algorithms.ProximalGradient.Trajectory
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

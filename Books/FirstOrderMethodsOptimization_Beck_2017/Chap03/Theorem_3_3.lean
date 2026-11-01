@@ -7,6 +7,9 @@ import ReasLib.Analysis.Convex.Subdifferential
 import ReasLib.Analysis.Convex.SubdifferentialExistence
 import ReasLib.Analysis.Convex.SubdifferentialBounded
 import ReasLib.Analysis.MetricSpace.Lipschitz
+import ReasLib.Analysis.Convex.Subdifferential.Basic
+import ReasLib.Analysis.Convex.Subdifferential.Existence
+import ReasLib.Analysis.Convex.Subdifferential.Bounded
 
 universe u
 

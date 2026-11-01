@@ -3,6 +3,8 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_6
 import ReasLib.Analysis.Convex.SubdifferentialExistence
 import ReasLib.Analysis.Convex.SubdifferentialBounded
+import ReasLib.Analysis.Convex.Subdifferential.Existence
+import ReasLib.Analysis.Convex.Subdifferential.Bounded
 
 universe u
 

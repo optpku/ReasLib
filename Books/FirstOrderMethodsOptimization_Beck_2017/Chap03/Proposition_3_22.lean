@@ -1,3 +1,4 @@
+import ReasLib.Analysis.Convex.Subdifferential.InnerProduct
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Proposition_3_12
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Example_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_12
@@ -365,6 +366,42 @@ theorem euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem
       (mem_euclideanSubdifferentialAt_infDist_of_mem_iff
         C hC_nonempty hC_closed hC_convex hx).2
         ((mem_infDistNormalConeClosedBall_iff C hx).1 hv)
+
+
+include hC_nonempty
+
+/-- The inner-product API companion of `euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem`.
+Both vector subdifferentials reduce to the same inverse image of the continuous-dual
+subdifferential, so the target theorem supplies the original source statement directly. -/
+theorem innerProduct_subdifferentialAt_infDist_eq_singleton_of_not_mem
+    {x : E} (hx : x ∉ C) :
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
+      {((infDist x C)⁻¹ : ℝ) • (x - P x)} := by
+  exact euclidean_subdifferentialAt_infDist_eq_singleton_of_not_mem C hC_nonempty hC_closed hC_convex hx
+
+omit hC_nonempty
+
+/-- The inner-product API companion of `euclidean_subdifferentialAt_infDist_eq_feasible_of_mem`.
+Both vector subdifferentials reduce to the same inverse image of the continuous-dual
+subdifferential, so the target theorem supplies the original source statement directly. -/
+theorem innerProduct_subdifferentialAt_infDist_eq_feasible_of_mem
+    {x : E} (hx : x ∈ C) :
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
+      {v : E | ∀ z ∈ C, inner ℝ v (z - x) ≤ 0} ∩
+        closedBall (0 : E) 1 := by
+  exact euclidean_subdifferentialAt_infDist_eq_feasible_of_mem C hC_closed hC_convex hx
+
+/-- The inner-product API companion of `euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem`.
+Both vector subdifferentials reduce to the same inverse image of the continuous-dual
+subdifferential, so the target theorem supplies the original source statement directly. -/
+theorem innerProduct_subdifferentialAt_infDist_eq_normalCone_of_mem
+    {x : E} (hx : x ∈ C) :
+    innerProductSubdifferentialAt (fun y ↦ infDist y C) x =
+      (toDualMap ℝ E) ⁻¹'
+          ((LinearMap.toContinuousLinearMap : (Module.Dual ℝ E) ≃ₗ[ℝ] StrongDual ℝ E) ''
+            N[C](x)) ∩
+        closedBall (0 : E) 1 := by
+  exact euclidean_subdifferentialAt_infDist_eq_normalCone_of_mem C hC_closed hC_convex hx
 
 omit hC_closed hC_convex
 

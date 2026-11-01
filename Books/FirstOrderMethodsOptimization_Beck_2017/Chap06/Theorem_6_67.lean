@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.Moreau
+import ReasLib.Optimization.Proximal.Moreau
 import FirstOrderMethodsOptimization_Beck_2017.Chap04.Theorem_4_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_10

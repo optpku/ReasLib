@@ -6,10 +6,12 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_8
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_9
 import ReasLib.Analysis.Convex.Subdifferential
+import ReasLib.Analysis.Convex.Subdifferential.Basic
 import ReasLib.Analysis.Convex.FiniteDomain
 import ReasLib.Analysis.Convex.DirectionalDerivative
 import ReasLib.Analysis.Convex.Sublinear
 import ReasLib.Analysis.Convex.SubdifferentialSum
+import ReasLib.Analysis.Convex.Subdifferential.Sum
 
 open Filter
 open scoped Pointwise Topology

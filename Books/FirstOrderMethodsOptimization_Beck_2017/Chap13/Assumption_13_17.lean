@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.BoundarySolution
+public import ReasLib.Optimization.Optimality.BoundarySolution
 
 universe u v
 

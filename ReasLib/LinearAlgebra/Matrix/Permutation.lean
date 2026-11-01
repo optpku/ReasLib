@@ -1,5 +1,6 @@
 module
 
+public import ReasLib.Analysis.Matrix.DoublyStochastic
 public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Mathlib.Data.Real.Basic
 public import Mathlib.LinearAlgebra.UnitaryGroup
@@ -256,5 +257,22 @@ lemma permMatrix_conj_diagonal
   simp [Matrix.diagonal]
 
 end
+
+end
+
+open Matrix
+open scoped BigOperators Matrix
+noncomputable section
+variable {n : ℕ}
+
+/-- Simultaneously reindexing a permutation expansion and an orthostochastic matrix preserves
+their equality when the weights are conjugated by the same permutation. -/
+lemma source0_ordered_birkhoff_matrix_eq_orthostochastic_conjugate
+    (Q : Matrix.orthogonalGroup (Fin n) ℝ) (w : Equiv.Perm (Fin n) → ℝ) (σ₀ : Equiv.Perm (Fin n))
+    (hwP : ((∑ σ, w σ • σ.permMatrix ℝ : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) = fun i j : Fin n => (Q i j)^2) :
+    let wOrd : Equiv.Perm (Fin n) → ℝ := fun π ↦ w (σ₀.symm.permCongr π)
+    let QOrd : Matrix (Fin n) (Fin n) ℝ := fun i j ↦ Q (σ₀.symm i) (σ₀.symm j)
+    ((∑ π, wOrd π • π.permMatrix ℝ : Matrix (Fin n) (Fin n) ℝ) : Matrix (Fin n) (Fin n) ℝ) = fun i j => (QOrd i j)^2 := by
+  exact ordered_birkhoff_matrix_eq_orthostochastic_conjugate Q w σ₀ hwP
 
 end

@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.AffineGradientMethod
+import ReasLib.Optimization.Algorithms.GradientDescent.AffineGradientMethod
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 
 -- Declarations for this item will be appended below by the statement pipeline.

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Optimization.LineSearch
+public import ReasLib.Optimization.Algorithms.Stepsize.LineSearch
 
 @[expose] public section
 

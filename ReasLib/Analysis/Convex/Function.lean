@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Wanli Ma. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma
+-/
+
 module
 
 public import Mathlib.Analysis.Convex.Basic
@@ -675,3 +681,27 @@ theorem toEReal_isConvexFunction
 end
 
 end Function
+
+open scoped BigOperators
+open Set
+/-- A finite sum of concave functions is concave on a convex set, including the empty sum. -/
+theorem ConcaveOn.finset_sum
+    {𝕜 E β ι : Type*} [Semiring 𝕜] [PartialOrder 𝕜]
+    [AddCommMonoid E] [SMul 𝕜 E]
+    [AddCommMonoid β] [PartialOrder β] [IsOrderedAddMonoid β] [DistribMulAction 𝕜 β]
+    {d : Set E} (s : Finset ι) (f : ι → E → β)
+    (hd : Convex 𝕜 d) (h : ∀ i ∈ s, ConcaveOn 𝕜 d (f i)) :
+    ConcaveOn 𝕜 d (fun x ↦ ∑ i ∈ s, f i x) := by
+  classical
+  revert h
+  induction s using Finset.induction_on with
+  | empty =>
+      intro h
+      refine ⟨hd, ?_⟩
+      intro x hx y hy a b ha hb hab
+      simp
+  | @insert i s hi ih =>
+      intro h
+      have hiConc := h i (Finset.mem_insert_self i s)
+      have hsConc := ih (fun j hj => h j (Finset.mem_insert_of_mem hj))
+      simpa [Finset.sum_insert hi] using hiConc.add hsConc

@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Matrix.Frobenius
+public import ReasLib.LinearAlgebra.Matrix.Trace
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 

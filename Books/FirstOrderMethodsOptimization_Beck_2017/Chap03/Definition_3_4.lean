@@ -1,6 +1,7 @@
 module
 
 public import ReasLib.Analysis.Optimization.Lagrangian
+public import ReasLib.Optimization.Duality.Lagrangian
 
 universe u
 

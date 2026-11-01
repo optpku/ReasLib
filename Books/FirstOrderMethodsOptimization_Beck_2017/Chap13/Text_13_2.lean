@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.ConditionalGradient
+import ReasLib.Optimization.Algorithms.ConditionalGradient.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap13.Definition_13_4
 
 noncomputable section

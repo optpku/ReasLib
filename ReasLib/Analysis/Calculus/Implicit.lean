@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Wanli Ma. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Wanli Ma
+-/
+
 module
 
 public import ReasLib.Analysis.Calculus.PartialDeriv
@@ -94,6 +100,7 @@ private lemma implicitGraph_eqOn
   have hlastEq : g x0 = g2 x' := (Fin.snoc_injective2 hxEq').2
   simpa [hx0Eq] using hlastEq.symm
 
+/- ReasLib/Analysis/Calculus/Implicit.lean: implicit function theorem. -/
 /-- For a continuously differentiable real function on an open finite-coordinate domain,
 a zero with nonzero last partial has a neighborhood whose zero set is the graph of a unique
 continuously differentiable function. Its coordinate derivatives are the negative ratios of
@@ -873,5 +880,58 @@ theorem regularLevelSetAsLocalGraph
   refine ⟨j, hj, U, hUopen, W, hWopen, hx0W, g, hDiffOn, hGraphEq⟩
 
 end ReasLib
+
+end
+
+noncomputable section
+open Set Filter Topology
+/-- A strictly differentiable map with surjective derivative into a finite-dimensional real
+space admits a local curve through the base point with any prescribed tangent vector,
+whose image is the corresponding affine line. -/
+public theorem HasStrictFDerivAt.exists_curve_lift {E F : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] [CompleteSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [FiniteDimensional ℝ F] {f : E → F} {A : E →L[ℝ] F} {x : E}
+    (hf : HasStrictFDerivAt f A x) (hA : A.range = ⊤) (v : E) :
+    ∃ γ : ℝ → E, γ 0 = x ∧ HasDerivAt γ v 0 ∧
+      ∀ᶠ t : ℝ in 𝓝 0, f (γ t) = f x + t • A v := by
+  -- Finite dimensionality supplies the canonical completeness required by the inverse-function
+  -- construction; keeping this synthesis inside the proof preserves the public assumptions.
+  letI : CompleteSpace F := FiniteDimensional.complete ℝ F
+  let hker := A.ker_closedComplemented_of_finiteDimensional_range
+  let projection := Classical.choose hker
+  let φ : ImplicitFunctionData ℝ E F A.ker := {
+    leftFun := f, leftDeriv := A
+    rightFun := fun z => projection (z-x), rightDeriv := projection, pt := x
+    hasStrictFDerivAt_leftFun := hf
+    hasStrictFDerivAt_rightFun := projection.hasStrictFDerivAt.comp x
+      ((hasStrictFDerivAt_id x).sub_const x)
+    range_leftDeriv := hA
+    range_rightDeriv := LinearMap.range_eq_of_proj (Classical.choose_spec hker)
+    isCompl_ker := LinearMap.isCompl_of_proj (Classical.choose_spec hker) }
+  let e := φ.leftDeriv.equivProdOfSurjectiveOfIsCompl φ.rightDeriv
+    φ.range_leftDeriv φ.range_rightDeriv φ.isCompl_ker
+  have hφ : HasStrictFDerivAt φ.prodFun (e : E →L[ℝ] F × A.ker) x := φ.hasStrictFDerivAt
+  let inv := hφ.localInverse φ.prodFun e x
+  let γ : ℝ → E := fun t => inv (φ.prodFun x + t • e v)
+  have hinv : HasFDerivAt inv (e.symm : F × A.ker →L[ℝ] E) (φ.prodFun x) :=
+    hφ.to_localInverse.hasFDerivAt
+  have hγ0 : γ 0 = x := by simpa only [γ,zero_smul,add_zero] using hφ.localInverse_apply_image
+  have hγ : HasDerivAt γ v 0 := by
+    have ht : HasDerivAt (fun t : ℝ => φ.prodFun x + t • e v) (e v) 0 := by
+      simpa using ((ContinuousLinearMap.toSpanSingleton ℝ (e v)).hasFDerivAt
+        (x := (0:ℝ))).const_add (φ.prodFun x) |>.hasDerivAt
+    have hi : HasFDerivAt inv (e.symm : F × A.ker →L[ℝ] E)
+        ((fun t : ℝ => φ.prodFun x + t • e v) 0) := by simpa using hinv
+    simpa only [γ,Function.comp_def,ContinuousLinearEquiv.coe_coe,ContinuousLinearEquiv.symm_apply_apply] using hi.comp_hasDerivAt (0:ℝ) ht
+  refine ⟨γ,hγ0,hγ,?_⟩
+  have ht : Tendsto (fun t : ℝ => φ.prodFun x + t • e v) (𝓝 0) (𝓝 (φ.prodFun x)) := by
+    have hc : Continuous (fun t : ℝ => φ.prodFun x + t • e v) :=
+      continuous_const.add (continuous_id.smul continuous_const)
+    simpa only [zero_smul,add_zero] using hc.tendsto (0:ℝ)
+  filter_upwards [ht.eventually hφ.eventually_right_inverse] with t ht
+  have h := congrArg Prod.fst ht
+  simpa [ImplicitFunctionData.prodFun_apply,e,
+    ContinuousLinearMap.equivProdOfSurjectiveOfIsCompl_apply,φ,γ,inv] using h
+
 
 end

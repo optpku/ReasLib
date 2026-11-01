@@ -1,6 +1,6 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.EuclideanL1Norm
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_55
-import ReasLib.Analysis.Optimization.LeastSquares
+import ReasLib.Optimization.Applications.LeastSquares
 
 noncomputable section
 
