@@ -1,7 +1,7 @@
 module
 
-public import ReasLib.Analysis.Optimization.Proximal
 public import ReasLib.Optimization.Proximal.Basic
+public import ReasLib.Optimization.Proximal.Defs
 
 universe u
 

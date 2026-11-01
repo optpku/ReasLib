@@ -2,7 +2,6 @@ module
 
 public import ReasLib.Data.EReal.FiniteSum
 public import ReasLib.Analysis.Convex.SeparableSum
-public import ReasLib.Analysis.Optimization.SeparableProximal
 public import ReasLib.Optimization.Proximal.Separable
 
 @[expose] public section

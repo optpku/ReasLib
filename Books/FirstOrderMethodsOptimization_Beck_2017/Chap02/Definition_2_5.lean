@@ -3,7 +3,7 @@ module
 public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.Order.Real
 public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_1
-public import ReasLib.Analysis.Optimization.Coercive
+public import ReasLib.Analysis.Normed.Coercive
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_10
 public import FirstOrderMethodsOptimization_Beck_2017.Chap03.Definition_3_2
-public import ReasLib.Analysis.Optimization.StationaryPoint
 public import ReasLib.Optimization.Optimality.StationaryPoint
 
 @[expose] public section

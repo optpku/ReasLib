@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.PartialAveraging
+public import ReasLib.Optimization.Algorithms.Feasibility.PartialAveraging
 
 #check (dual_projected_subgradient_feasible_set :
   {E : Type _} → {m : ℕ} → Set E → (Fin m → E → ℝ) → Set E)

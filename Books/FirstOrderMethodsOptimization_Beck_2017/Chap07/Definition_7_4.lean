@@ -1,5 +1,5 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1
-import ReasLib.Analysis.Optimization.NormDependent
+import ReasLib.Analysis.FunctionSymmetry.NormDependent
 
 universe u
 

@@ -47,6 +47,7 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 |---|---|
 | 微积分 | [混合导数交换](ReasLib/Analysis/Calculus/Clairaut.lean) · [迭代导数](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [区间分割与 Darboux 和](ReasLib/Analysis/OneVariable/Darboux.lean) |
 | 凸分析 | [凸集](ReasLib/Analysis/Convex/Set.lean) · [线段](ReasLib/Analysis/Convex/Segment.lean) · [锥](ReasLib/Analysis/Convex/Cone.lean) · [相对内部与凸组合](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel 共轭](ReasLib/Analysis/Convex/Conjugate.lean) |
+| 优化 | [统一入口](ReasLib/Optimization.lean) · [问题模型](ReasLib/Optimization/Problems/) · [近端映射](ReasLib/Optimization/Proximal/) · [算法](ReasLib/Optimization/Algorithms/) · [应用](ReasLib/Optimization/Applications/) · [算法保证与导入说明](docs/algorithms.md) |
 | 矩阵与二次函数 | [广义对角矩阵](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [正定矩阵诱导内积](ReasLib/Analysis/Matrix/PosDef.lean) · [二次仿射函数](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
 | 度量与赋范空间 | [压缩映射](ReasLib/Analysis/MetricSpace/Contraction.lean) · [有限维 ℓp 范数](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [半空间](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
 | 序与实数列 | [非负正交象限](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [正正交象限](ReasLib/Analysis/Order/PositiveOrthant.lean) · [上极限与下极限](ReasLib/Analysis/Order/LiminfLimsup.lean) · [中位数集合](ReasLib/Order/Median.lean) |
@@ -54,6 +55,10 @@ ReasLib 保存持续扩充的共同库；独立教材补全项目保存在 [Reas
 | 拓扑 | [余可数拓扑](ReasLib/Topology/Cocountable.lean) |
 
 本批次条目与公共内容的对应关系见各教材索引及 [300 项完整记录](docs/three-book-experiment/items.json)。索引同时保留复用 Mathlib、保留教材声明等结果；尚未生成跨教材的完整定理依赖图。
+
+优化内容统一使用 `ReasLib.Optimization` 路径；`import ReasLib.Optimization` 汇总公共数学接口，也可直接导入具体模块；内部证明由相关模块引入。通用的凸分析、强制性、函数对称性、特殊函数与数列递推仍属于 `ReasLib.Analysis`。原 `Analysis/Optimization` 已迁移，不提供兼容入口；声明与证明保留，旧文件到现模块的对应关系见[目录迁移记录](docs/integration/optimization-layout.json)。
+
+优化目录内部按递推、下降估计、收敛率和极限结论组织，近端基础与ADMM证明也按职责拆分；详见[模块指南](docs/algorithms.md)和[内部组织记录](docs/integration/optimization-internal-layout.json)。这些调整保留实质声明数量、数学陈述与原证明。
 
 ## 实验结果
 

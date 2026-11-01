@@ -6,7 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 public import Mathlib.Data.Fintype.Card
 public import Mathlib.Order.Filter.Extr
 
-public import ReasLib.Analysis.Optimization.FixedIteration
+public import ReasLib.Optimization.Algorithms.Stepsize.FixedIteration
 
 open scoped BigOperators
 

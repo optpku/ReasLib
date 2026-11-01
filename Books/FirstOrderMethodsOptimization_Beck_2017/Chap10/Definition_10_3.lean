@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.CompositeProblem
+import ReasLib.Optimization.Problems.CompositeProblem
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_2
 
 universe u

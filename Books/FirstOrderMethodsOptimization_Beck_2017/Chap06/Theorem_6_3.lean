@@ -1,4 +1,6 @@
-import ReasLib.Analysis.Optimization.Proximal
+import ReasLib.Optimization.Proximal.Basic
+import ReasLib.Optimization.Proximal.Defs
+import ReasLib.Optimization.Proximal.Existence
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Tactic.FunProp

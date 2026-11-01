@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.AbsoluteSymmetry
+public import ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry
 
 @[expose] public section
 

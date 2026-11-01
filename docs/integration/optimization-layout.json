@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "revision": "optimization-layout-20261101",
+  "base_commit": "e9225c13860cd809650806f7f9e8affc9629d964",
+  "policy": "One implementation location per migrated module; no compatibility import modules at previous paths. General analysis remains under ReasLib.Analysis. Existing public declaration names, mathematical statements and proof bodies are preserved. Original input identities, historical source maps and prior acceptance evidence remain historical records; this layout change adds no textbook coverage.",
+  "optimization_entry": "ReasLib.Optimization",
+  "moves": [
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ADMM.lean",
+      "previous_sha256": "9b8eeaee1245fc44bd1885aa7ba093e3725b15fbe846b1dbbb428a3619396c31",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.ADMM"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/ADMM.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/AbsoluteSymmetry.lean",
+      "previous_sha256": "8618bf92221de6959bfcc98fa4f487ae50a1b9966096a7b714354e8bd83286aa",
+      "current_modules": [
+        "ReasLib.Analysis.FunctionSymmetry.AbsoluteSymmetry"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/FunctionSymmetry/AbsoluteSymmetry.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/AffineGradientMethod.lean",
+      "previous_sha256": "15ebd16b8b0d61abfc7f227fb4eee5d9d9a45e8be47a5171c4c13352b7ecad92",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.GradientDescent.AffineGradientMethod"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/GradientDescent/AffineGradientMethod.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/AffineProximal.lean",
+      "previous_sha256": "bb11ef9ea5d55b6a713c06bcce3f141a96270233a6c969c98479c39c74d3b97a",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Affine"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Affine.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/AlternatingMinimization.lean",
+      "previous_sha256": "bf3f9f019e64ce70eeab6c577fa7723b870346feedf37c8e4d84b37e7e69413a",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.AlternatingMinimization.Scheme"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/AlternatingMinimization/Scheme.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/BasisPursuit.lean",
+      "previous_sha256": "7b7f530c3bc827b3fa1cff90acd6baf36d3cb3d45a7a9dbdd2ace79d76dfecc4",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.BasisPursuit"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/BasisPursuit.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/BlockConditionalGradient.lean",
+      "previous_sha256": "0866140d96475c72b846c026d2baac3b81ef7e83869a56cc0ae0e0324b979784",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.ConditionalGradient.Block"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/ConditionalGradient/Block.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/BlockProximalGradient.lean",
+      "previous_sha256": "a30dc8035a1d46be3ac0c7ca649de27fda88bac4ce12d7fed6b4fb2a0b94fc3c",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.ProximalGradient.Block"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/ProximalGradient/Block.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/BoundarySolution.lean",
+      "previous_sha256": "4e6b29f5dd5e3962f3123b600f5e39317347cea361bdab2212649d58640f7b91",
+      "current_modules": [
+        "ReasLib.Optimization.Optimality.BoundarySolution"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Optimality/BoundarySolution.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Coercive.lean",
+      "previous_sha256": "f105ad56b315069e49c580ea98a42e75c18db0f613e02113842a3b386943c171",
+      "current_modules": [
+        "ReasLib.Analysis.Normed.Coercive"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/Normed/Coercive.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/CompositeModel.lean",
+      "previous_sha256": "2efa2c8ef1f4f270e3aa9137530430b8845b42fe420ae9789cf7c37afe7a3e24",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.AlternatingMinimization"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/AlternatingMinimization.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/CompositeProblem.lean",
+      "previous_sha256": "812047252067ede609014e405247717be034fb206c1f0a873bee708646c729a1",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.CompositeProblem"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/CompositeProblem.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ConditionalGradient.lean",
+      "previous_sha256": "805c865d5ba99ab07eba68f62f8d80a7743c4825fc41d7b60a9bb81fc99bd553",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.ConditionalGradient.Basic"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/ConditionalGradient/Basic.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ConstrainedProblem.lean",
+      "previous_sha256": "c5aa36005d234d511d53bd5a4c18bb8e1f338e7613115917895565301be41d82",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.ConstrainedProblem"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/ConstrainedProblem.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ConstraintBoundary.lean",
+      "previous_sha256": "e02a2a3baffc0d6c0b678f6075159a1c2722291d563f048e79a9359362265fe1",
+      "current_modules": [
+        "ReasLib.Optimization.Optimality.ConstraintBoundary"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Optimality/ConstraintBoundary.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ConvexProgram.lean",
+      "previous_sha256": "abb3e5e6353085a705f2c24ca8a2cd9f6b781197ab11d322554b4f19b7983281",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.ConvexProgram"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/ConvexProgram.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Denoising.lean",
+      "previous_sha256": "10b7f7cc7273f8f044f1327ed84a7cd936eb9b94c81477092138b427d0d4f906",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.Denoising"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/Denoising.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DescentDirection.lean",
+      "previous_sha256": "6b306d87df280a038604faa98c063a5ebf709f9b3feffe6d519675fec83186f0",
+      "current_modules": [
+        "ReasLib.Optimization.Optimality.DescentDirection"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Optimality/DescentDirection.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DiminishingStepRecurrence.lean",
+      "previous_sha256": "67eed44e1385e01d451a667e138ba274f5365101d38055125d78dc1776675cad",
+      "current_modules": [
+        "ReasLib.Analysis.SpecificLimits.DiminishingRecurrence"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/SpecificLimits/DiminishingRecurrence.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DualBlockProximalGradient.lean",
+      "previous_sha256": "639f8e415cb6f8835bfca82127f15f4e4618faf4ca7d0e541e5198b3157ddad8",
+      "current_modules": [
+        "ReasLib.Optimization.Problems.DualBlockProximalGradient"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Problems/DualBlockProximalGradient.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DualProjectedSubgradientLP.lean",
+      "previous_sha256": "4d51c2eea7dcd49a5c928b7c063bffaa0ed149b647c095e9905fd9c344055df0",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.DualProjectedSubgradientLP"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/DualProjectedSubgradientLP.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DualProximalGradient.lean",
+      "previous_sha256": "e69ec9d6b2a8c8b7b6d2988d3a10204e371eb529a7ba88c9fcd38215e3e09aa1",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.ProximalGradient.Dual"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/ProximalGradient/Dual.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/DualSuperlevelSet.lean",
+      "previous_sha256": "635db12af505db151e80f8dd9b57a9814ceaa4b29f23895a7295c4a0287de1e0",
+      "current_modules": [
+        "ReasLib.Optimization.Duality.DualSuperlevelSet"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Duality/DualSuperlevelSet.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/FeasibleSet.lean",
+      "previous_sha256": "47d12fbd057f71a8c7df6d1a84e012170e12559ae67bdd37487515a66413a51b",
+      "current_modules": [
+        "ReasLib.Optimization.Constraints.FeasibleSet"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Constraints/FeasibleSet.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/FermatWeber.lean",
+      "previous_sha256": "26b6649a2836aeb2cf012b49cdb7fbc9a64cdfb92f80e041d96233f05d4d3c82",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.FermatWeber"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/FermatWeber.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/FiniteIntersectionProjection.lean",
+      "previous_sha256": "73c0cf4eb9ca99883de4ae8bd2fb9a03edff8ab7e2865829bf6a61e6ee175455",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.FiniteIntersectionProjection"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/FiniteIntersectionProjection.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/FixedIteration.lean",
+      "previous_sha256": "070c50aa7c2496842d48ea9c9435fa7e03d4e9e7bff16ecd7961184bd3b25a90",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Stepsize.FixedIteration"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Stepsize/FixedIteration.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/GradientMethod.lean",
+      "previous_sha256": "80622d097a1a802d322325643e8d630cde53c713dcbe3eccc8558f50a998c2d8",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.GradientDescent.Iteration"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/GradientDescent/Iteration.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/GreedyLinearFeasibility.lean",
+      "previous_sha256": "b6425f317a5615dca4206acefc4b6a4d6f0429596c7556bed90ffbab151b744c",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.GreedyLinearFeasibility"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/GreedyLinearFeasibility.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/GreedyProjection.lean",
+      "previous_sha256": "e8c91e418338d2a57ce3f16e39abe110af829d4736482f66ad1a229cc31ab0a9",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.GreedyProjection"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/GreedyProjection.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/HardThresholding.lean",
+      "previous_sha256": "a68233c81f573bd78295908029ffaafbaa40cd9a3dce483b93d993ad0b547546",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Operators.HardThresholding"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Operators/HardThresholding.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Huber.lean",
+      "previous_sha256": "c84628f2fc10cc9c29d45340f85bc57e6f48ec58b1c540f70861e9dd507350a1",
+      "current_modules": [
+        "ReasLib.Analysis.SpecialFunctions.Huber"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/SpecialFunctions/Huber.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Lagrangian.lean",
+      "previous_sha256": "b7f38473472fecd500009c5983808170e67717f94c56ea6190516d7b77fae411",
+      "current_modules": [
+        "ReasLib.Optimization.Duality.Lagrangian"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Duality/Lagrangian.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/LeastSquares.lean",
+      "previous_sha256": "7ef006245dd1e109bf14b03097eb6454daf7c27cec4aee09927c61ad7fec813c",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.LeastSquares"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/LeastSquares.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/LineSearch.lean",
+      "previous_sha256": "bcc4c479248a82be056b9651decff0aeecdfd688787ebdb1cbcdca88aa198f50",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Stepsize.LineSearch"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Stepsize/LineSearch.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/MaxRowResidualCoordinate.lean",
+      "previous_sha256": "3ca68e5cba1ab67ff5d36c02d3853e2269fbfee458fc39e54d9024d2af237160",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.MaxRowResidualCoordinate"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/MaxRowResidualCoordinate.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/MirrorDescent.lean",
+      "previous_sha256": "5aa770058615bd83cbf03e48615e6b43bb53ccb17b49da29e32cb176d9aa740d",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.MirrorDescent.Iteration"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/MirrorDescent/Iteration.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/MirrorDescentStepsize.lean",
+      "previous_sha256": "33e1fec4ab802db38328cb6625c3c764e9c39f9dcb583722218f4905a07329c1",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/MirrorDescent/Stepsize.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Moreau.lean",
+      "previous_sha256": "0cae7686b989ff19b7ca5ec963007ab463a4b4972920246496618cd7d21635d8",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Moreau"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Moreau.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/NetworkUtility.lean",
+      "previous_sha256": "23a8c717b5b5e8134f60849655bb21877e34dded27e985409e63b57b1ffed189",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.NetworkUtility"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/NetworkUtility.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/NonEuclideanGradientMethod.lean",
+      "previous_sha256": "698e0819f1ab1eab43d565f3afbab042aa4ddbfd566721ee56a46973cf9706bf",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.NonEuclideanGradient.Iteration"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/NonEuclideanGradient/Iteration.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/NonnegativeAffineFeasibility.lean",
+      "previous_sha256": "cb12902b8a4a8002d581f0ff27617c47505f16c9163f735a22a805cdf044818d",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.NonnegativeAffineFeasibility"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/NonnegativeAffineFeasibility.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/NormDependent.lean",
+      "previous_sha256": "d460c369ab91bc70d676c66681b01070d343d1d30edd2119c6ffc95f8fd16dd8",
+      "current_modules": [
+        "ReasLib.Analysis.FunctionSymmetry.NormDependent"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/FunctionSymmetry/NormDependent.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/PartialAveraging.lean",
+      "previous_sha256": "d982ec78aee09f1414e3739e2063d242c872082408a3a28fbea038d7dc501f70",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Feasibility.PartialAveraging"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Feasibility/PartialAveraging.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/PermutationSymmetry.lean",
+      "previous_sha256": "dd717db658f0dabeb164f968745bf6c27f8f24bde34e0fee89cf135b1c08f4fb",
+      "current_modules": [
+        "ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/FunctionSymmetry/PermutationSymmetry.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/PolyakStepsize.lean",
+      "previous_sha256": "8379e75915b42207c487352069386d37793f7cc30e5350528853faeef0ac5c34",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Stepsize.Polyak"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Stepsize/Polyak.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/PolytopeQuadratic.lean",
+      "previous_sha256": "a17595368573df176c62b757eeec8fa64a53e9ed35fa151b4627c726522cf74f",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.PolytopeQuadratic"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/PolytopeQuadratic.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ProjectedSubgradientAssumptions.lean",
+      "previous_sha256": "00eb02212bc48a1db7457a6f39f5a4dca6c795c7943e78ac7adb54ed3532b950",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Subgradient.ProjectedAssumptions"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Subgradient/ProjectedAssumptions.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/Proximal.lean",
+      "previous_sha256": "440ec1c7898c0572063e908af13eb4cfedf6e0b2fb641de612ed382d38beb125",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Defs",
+        "ReasLib.Optimization.Proximal.Basic",
+        "ReasLib.Optimization.Proximal.Optimality",
+        "ReasLib.Optimization.Proximal.Nonexpansive",
+        "ReasLib.Optimization.Proximal.Existence",
+        "ReasLib.Optimization.Proximal.Affine",
+        "ReasLib.Optimization.Proximal.Quadratic",
+        "ReasLib.Optimization.Proximal.Indicator"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Defs.lean",
+        "ReasLib/Optimization/Proximal/Basic.lean",
+        "ReasLib/Optimization/Proximal/Optimality.lean",
+        "ReasLib/Optimization/Proximal/Nonexpansive.lean",
+        "ReasLib/Optimization/Proximal/Existence.lean",
+        "ReasLib/Optimization/Proximal/Affine.lean",
+        "ReasLib/Optimization/Proximal/Quadratic.lean",
+        "ReasLib/Optimization/Proximal/Indicator.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ProximalGradient.lean",
+      "previous_sha256": "e4edcc5c1bbf32dab1e1442858fd178c1498aa419554fbd0215b22430f7c7c3c",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.ProximalGradient.Iteration"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/ProximalGradient/Iteration.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ProximalGradientStepsize.lean",
+      "previous_sha256": "81a9e77c9ce4b2e09b341710f054651030fbfd5d1813b72bf803b9db3b9b0ad3",
+      "current_modules": [
+        "ReasLib.Optimization.Algorithms.Stepsize.ProximalGradient"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Algorithms/Stepsize/ProximalGradient.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/QuadraticProximal.lean",
+      "previous_sha256": "612d667c7522a21395e53c575b1b896546489d87bac557a9f1e39783e15a7d78",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Quadratic"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Quadratic.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/QuadraticStepRecurrence.lean",
+      "previous_sha256": "9a4f6d70b5f2151ef1d1c797bbdc69f255322bfe307dc5f2e4f8b4c4df7d17f2",
+      "current_modules": [
+        "ReasLib.Analysis.SpecificLimits.QuadraticRecurrence"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/SpecificLimits/QuadraticRecurrence.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/RadialProximal.lean",
+      "previous_sha256": "b962515d3b5f266959f9eb19c79321a04217528855ee184e64259a74e1a6b4ba",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Radial"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Radial.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/SeparableProximal.lean",
+      "previous_sha256": "99313f4cbf99a152e81cff4148714f60ba2903cf1a9c76cacccbf2e0d25bfd8a",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Separable"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Separable.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/SoftThresholding.lean",
+      "previous_sha256": "026d81fbe81e5530996935e53ac3d2f7963d45118c057f5cc49bd623fc870055",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Operators.SoftThresholding"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Operators/SoftThresholding.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/StationaryPoint.lean",
+      "previous_sha256": "e54ccc3a1b697f8af4d0967fca0a44d487eb18504a9b96f4bfb5e4e2e4b21f9f",
+      "current_modules": [
+        "ReasLib.Optimization.Optimality.StationaryPoint"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Optimality/StationaryPoint.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/StrictFeasibilityMargin.lean",
+      "previous_sha256": "16f1cab94f6c5279c4810103fb43ac9ef35ec56bb64acf0ce05c2a794c437630",
+      "current_modules": [
+        "ReasLib.Optimization.Constraints.StrictFeasibilityMargin"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Constraints/StrictFeasibilityMargin.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/StrictVertexSublevel.lean",
+      "previous_sha256": "b76ade87a0af3f71b72a127ec1585e9310b8713d8440ad4db8e9ff641be30ef0",
+      "current_modules": [
+        "ReasLib.Optimization.Optimality.StrictVertexSublevel"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Optimality/StrictVertexSublevel.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/SymmetricFunction.lean",
+      "previous_sha256": "199b70b4a9acff269eb1d68428171346d136a81af9c4a08770d785d2dfa650a4",
+      "current_modules": [
+        "ReasLib.Analysis.FunctionSymmetry.SymmetricFunction"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/FunctionSymmetry/SymmetricFunction.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/TotalVariation.lean",
+      "previous_sha256": "fe8d75a5ad751450f74ef49e28dd429ddb49132056f53ef69700a6bc454dcdbf",
+      "current_modules": [
+        "ReasLib.Optimization.Applications.TotalVariation"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Applications/TotalVariation.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ValueFunction.lean",
+      "previous_sha256": "f2c518da525d4510d2eec6158cc1afd803e41f58192b87cf74dcdcf4cc619c86",
+      "current_modules": [
+        "ReasLib.Optimization.Duality.ValueFunction"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Duality/ValueFunction.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Optimization/Algorithms/Stepsize/DiminishingRecurrence.lean",
+      "previous_sha256": "0fd06b87c3ec63cfc9e26ba252cfd32d83573d3e514c29bab8bf0301a939b0c7",
+      "current_modules": [
+        "ReasLib.Analysis.SpecificLimits.DiminishingRecurrence"
+      ],
+      "current_files": [
+        "ReasLib/Analysis/SpecificLimits/DiminishingRecurrence.lean"
+      ]
+    },
+    {
+      "previous_file": "ReasLib/Analysis/Optimization/ScalarProximal.lean",
+      "previous_sha256": "9def39e4bbadc2654f662fc794176d5d9e57675ebb65fe3e03cd30ac47742c1a",
+      "current_modules": [
+        "ReasLib.Optimization.Proximal.Scalar.Linear",
+        "ReasLib.Optimization.Proximal.Scalar.AbsoluteValue",
+        "ReasLib.Optimization.Proximal.Scalar.Cubic",
+        "ReasLib.Optimization.Proximal.Scalar.LogBarrier",
+        "ReasLib.Optimization.Proximal.Indicator"
+      ],
+      "current_files": [
+        "ReasLib/Optimization/Proximal/Scalar/Linear.lean",
+        "ReasLib/Optimization/Proximal/Scalar/AbsoluteValue.lean",
+        "ReasLib/Optimization/Proximal/Scalar/Cubic.lean",
+        "ReasLib/Optimization/Proximal/Scalar/LogBarrier.lean",
+        "ReasLib/Optimization/Proximal/Indicator.lean"
+      ]
+    }
+  ],
+  "internal_layout_record": "docs/integration/optimization-internal-layout.json"
+}

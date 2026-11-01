@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.Lagrangian
+public import ReasLib.Optimization.Duality.Lagrangian
 public import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
 
 universe u

@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.HardThresholding
+public import ReasLib.Optimization.Proximal.Operators.HardThresholding
 
 @[expose] public section
 

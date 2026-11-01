@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li
 -/
 module
-public import ReasLib.Optimization.Proximal.Nonconvex
+public import ReasLib.Optimization.Proximal.RealValued.Nonconvex
 public import ReasLib.Analysis.Calculus.NormalCone
 public import ReasLib.Optimization.Proximal.Indicator
 import Mathlib.Tactic
@@ -110,7 +110,7 @@ theorem sub_mem_frechetNormalCone_of_mem_projection {C : Set E} {a x : E}
   have hn : C.Nonempty := ⟨x,hx⟩
   apply sub_mem_frechetSubdifferential_of_mem_prox
     ⟨0,by simpa using extendedIndicator_of_mem hx⟩
-  rwa [source0_prox_extendedIndicator_eq_projection_mapping C hn a]
+  rwa [prox_extendedIndicator_eq_projection_mapping C hn a]
 
 /-- A forward-backward point gives a Fréchet residual using a supplied derivative.
 Only the smooth derivative at the new point is needed; no completeness, convexity,

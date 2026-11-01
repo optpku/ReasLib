@@ -45,6 +45,7 @@ The source trees contain material beyond the selected batch. The independent Leb
 |---|---|
 | Calculus | [Mixed derivatives](ReasLib/Analysis/Calculus/Clairaut.lean) · [Iterated derivatives](ReasLib/Analysis/Calculus/IteratedDeriv.lean) · [Interval partitions and Darboux sums](ReasLib/Analysis/OneVariable/Darboux.lean) |
 | Convex analysis | [Convex sets](ReasLib/Analysis/Convex/Set.lean) · [Segments](ReasLib/Analysis/Convex/Segment.lean) · [Cones](ReasLib/Analysis/Convex/Cone.lean) · [Intrinsic interiors](ReasLib/Analysis/Convex/IntrinsicInterior.lean) · [Fenchel conjugates](ReasLib/Analysis/Convex/Conjugate.lean) |
+| Optimization | [Topic entry](ReasLib/Optimization.lean) · [Problems](ReasLib/Optimization/Problems/) · [Proximal mappings](ReasLib/Optimization/Proximal/) · [Algorithms](ReasLib/Optimization/Algorithms/) · [Applications](ReasLib/Optimization/Applications/) · [Guarantees and imports](docs/algorithms.md) |
 | Matrices and quadratic functions | [Generalized diagonal matrices](ReasLib/LinearAlgebra/Matrix/Diag.lean) · [Positive-definite inner products](ReasLib/Analysis/Matrix/PosDef.lean) · [Quadratic-affine functions](ReasLib/Analysis/Matrix/QuadraticAffine.lean) · [Spectahedron](ReasLib/Geometry/Convex/Matrix/Spectahedron.lean) |
 | Metric and normed spaces | [Contractions](ReasLib/Analysis/MetricSpace/Contraction.lean) · [Finite-dimensional ℓp norms](ReasLib/Analysis/Normed/Lp/PiLp.lean) · [Half-spaces](ReasLib/Analysis/InnerProductSpace/Halfspace.lean) |
 | Order and real sequences | [Nonnegative orthant](ReasLib/Analysis/Order/NonnegativeOrthant.lean) · [Positive orthant](ReasLib/Analysis/Order/PositiveOrthant.lean) · [Liminf and limsup](ReasLib/Analysis/Order/LiminfLimsup.lean) · [Median sets](ReasLib/Order/Median.lean) |
@@ -52,6 +53,10 @@ The source trees contain material beyond the selected batch. The independent Leb
 | Topology | [Cocountable topology](ReasLib/Topology/Cocountable.lean) |
 
 The book indexes and [accepted item records](docs/three-book-experiment/items.json) connect source items to recorded integration decisions. Module counts describe files, not theorem counts or additions made by this batch.
+
+Optimization content uses the `ReasLib.Optimization` module path. `import ReasLib.Optimization` exports the public mathematical interfaces; individual modules support smaller imports. Internal proof dependencies are imported by the modules that use them. General convex analysis, coercivity, function symmetry, special functions and scalar recurrences remain under `ReasLib.Analysis`. The former `Analysis/Optimization` directory has been migrated without compatibility modules. Declarations and proofs are retained; the [layout migration record](docs/integration/optimization-layout.json) maps former files to their current modules.
+
+Optimization implementations distinguish iterations, descent estimates, rates and limit results. Proximal foundations and ADMM proofs are also split by role; see the [module guide](docs/algorithms.md) and [internal layout record](docs/integration/optimization-internal-layout.json). These changes preserve substantive declaration counts, mathematical statements and original proofs.
 
 ## Experiments
 

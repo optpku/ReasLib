@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.NetworkUtility
+public import ReasLib.Optimization.Applications.NetworkUtility
 
 open scoped BigOperators
 

@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.ConvexProgram
+public import ReasLib.Optimization.Problems.ConvexProgram
 
 open scoped BigOperators
 

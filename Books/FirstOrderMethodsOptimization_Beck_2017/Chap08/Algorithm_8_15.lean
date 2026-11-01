@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.DualProjectedSubgradientLP
+public import ReasLib.Optimization.Algorithms.Feasibility.DualProjectedSubgradientLP
 
 open Matrix
 

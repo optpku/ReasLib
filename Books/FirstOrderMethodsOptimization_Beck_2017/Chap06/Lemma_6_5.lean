@@ -5,7 +5,6 @@ public import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 public import FirstOrderMethodsOptimization_Beck_2017.Chap04.Proposition_4_8
 public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_1
 public import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2
-public import ReasLib.Analysis.Optimization.ScalarProximal
 public import ReasLib.Optimization.Proximal.Scalar.Linear
 public import ReasLib.Optimization.Proximal.Scalar.AbsoluteValue
 public import ReasLib.Optimization.Proximal.Scalar.Cubic

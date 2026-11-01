@@ -4,8 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Chenyi Li
 -/
 module
-public import ReasLib.Optimization.Algorithms.MirrorDescent.MirrorDescent
-public import ReasLib.Optimization.Algorithms.MirrorDescent.MirrorDescentStepsize
+public import ReasLib.Optimization.Algorithms.MirrorDescent.Iteration
+public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
 public import ReasLib.Analysis.Convex.Subdifferential.ContinuousSum
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Calculus
 public import ReasLib.Analysis.Convex.Subdifferential.Within.Basic

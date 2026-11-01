@@ -9,7 +9,7 @@ import Mathlib.Analysis.Normed.Group.Defs
 import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Data.EReal.Basic
 import Mathlib.Topology.Semicontinuity.Defs
-import ReasLib.Optimization.Algorithms.ProximalGradient.DualBlock
+import ReasLib.Optimization.Problems.DualBlockProximalGradient
 import ReasLib.MergeRecovery.PrivateAccess
 
 universe u

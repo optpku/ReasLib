@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.Coercive
+public import ReasLib.Analysis.Normed.Coercive
 
 universe u
 

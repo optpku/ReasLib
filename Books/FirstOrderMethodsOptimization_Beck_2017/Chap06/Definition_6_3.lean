@@ -1,5 +1,5 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_2
-import ReasLib.Analysis.Optimization.SoftThresholding
+import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 
 noncomputable section
 

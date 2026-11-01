@@ -9,7 +9,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_15
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_30
 import ReasLib.Analysis.Convex.ProperFunction
 import ReasLib.Analysis.Convex.SubdifferentialGradient
-import ReasLib.Analysis.Optimization.StationaryPoint
+import ReasLib.Optimization.Optimality.StationaryPoint
 
 open InnerProductSpace (toDual)
 open scoped Topology Gradient

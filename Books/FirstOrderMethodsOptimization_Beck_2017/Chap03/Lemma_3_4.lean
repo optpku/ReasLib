@@ -1,7 +1,7 @@
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_7
-import ReasLib.Analysis.Optimization.ValueFunction
+import ReasLib.Optimization.Duality.ValueFunction
 
 noncomputable section
 

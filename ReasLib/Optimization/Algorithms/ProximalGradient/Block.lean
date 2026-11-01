@@ -3,8 +3,8 @@ module
 public import ReasLib.Algebra.Group.BlockUpdate
 public import ReasLib.Analysis.Convex.SeparableSum
 public import ReasLib.Analysis.Convex.FunctionScaling
-public import ReasLib.Analysis.Optimization.CompositeProblem
-public import ReasLib.Optimization.Algorithms.ProximalGradient.Trajectory
+public import ReasLib.Optimization.Problems.CompositeProblem
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 @[expose] public section

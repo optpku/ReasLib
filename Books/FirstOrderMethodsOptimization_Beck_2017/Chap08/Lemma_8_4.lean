@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.ConstraintBoundary
+public import ReasLib.Optimization.Optimality.ConstraintBoundary
 
 @[expose] public section
 

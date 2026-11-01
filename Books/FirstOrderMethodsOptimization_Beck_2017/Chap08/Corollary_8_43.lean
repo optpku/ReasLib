@@ -2,7 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_41
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Definition_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_20
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Theorem_8_42
-import ReasLib.Analysis.Optimization.StrictFeasibilityMargin
+import ReasLib.Optimization.Constraints.StrictFeasibilityMargin
 
 -- Declarations for this item will be appended below by the statement pipeline.
 

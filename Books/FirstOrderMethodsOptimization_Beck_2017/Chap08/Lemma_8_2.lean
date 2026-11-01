@@ -1,7 +1,7 @@
 module
 
 public import ReasLib.Analysis.Convex.EffectiveDomain
-public import ReasLib.Analysis.Optimization.DescentDirection
+public import ReasLib.Optimization.Optimality.DescentDirection
 
 universe u
 

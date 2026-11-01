@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Normed.Group.Basic
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
-import ReasLib.Analysis.Optimization.Huber
+import ReasLib.Analysis.SpecialFunctions.Huber
 
 universe u
 

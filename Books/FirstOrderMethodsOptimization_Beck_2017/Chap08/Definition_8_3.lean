@@ -4,7 +4,7 @@ public import Mathlib.Data.EReal.Inv
 public import Mathlib.Algebra.Module.Defs
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.Order.Real
-public import ReasLib.Analysis.Optimization.DescentDirection
+public import ReasLib.Optimization.Optimality.DescentDirection
 
 @[expose] public section
 

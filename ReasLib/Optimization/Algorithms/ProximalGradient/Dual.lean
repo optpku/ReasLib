@@ -1,11 +1,11 @@
 module
 
 public import ReasLib.Analysis.Convex.Conjugate.Smooth
-public import ReasLib.Analysis.Optimization.AffineProximal
+public import ReasLib.Optimization.Proximal.Affine
 public import ReasLib.Optimization.Proximal.Moreau
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import Mathlib.Analysis.Calculus.FDeriv.Add
-public import ReasLib.Optimization.Algorithms.ProximalGradient.Trajectory
+public import ReasLib.Optimization.Algorithms.ProximalGradient.Iteration
 public import ReasLib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Order.Interval.Set.Defs

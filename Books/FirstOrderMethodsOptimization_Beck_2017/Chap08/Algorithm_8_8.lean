@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.NonnegativeAffineFeasibility
+public import ReasLib.Optimization.Algorithms.Feasibility.NonnegativeAffineFeasibility
 
 open Matrix
 open scoped Matrix

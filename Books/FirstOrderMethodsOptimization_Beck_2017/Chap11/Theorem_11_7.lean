@@ -1,4 +1,4 @@
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Algorithm_11_4
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Theorem_2_2
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_14

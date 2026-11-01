@@ -1,5 +1,5 @@
 module
-public import ReasLib.Analysis.Optimization.SoftThresholding
+public import ReasLib.Optimization.Proximal.Operators.SoftThresholding
 public import Mathlib.Analysis.Normed.Lp.PiLp
 
 @[expose] public section

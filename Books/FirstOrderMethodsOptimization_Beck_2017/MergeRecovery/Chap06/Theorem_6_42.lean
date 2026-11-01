@@ -1,7 +1,7 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_39
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Theorem_6_42
 import ReasLib.Analysis.Convex.EuclideanSubdifferential
-import ReasLib.Analysis.Optimization.Proximal
+import ReasLib.Optimization.Proximal.Basic
 import ReasLib.MergeRecovery.PrivateAccess
 
 universe u

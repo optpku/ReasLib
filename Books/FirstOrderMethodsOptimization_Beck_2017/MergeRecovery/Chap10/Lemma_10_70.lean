@@ -1,7 +1,7 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Lemma_10_70
 import Mathlib.Data.Real.Basic
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 import ReasLib.MergeRecovery.PrivateAccess
 
 noncomputable section

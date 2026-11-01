@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.GreedyLinearFeasibility
+public import ReasLib.Optimization.Algorithms.Feasibility.GreedyLinearFeasibility
 
 #check (GreedyLinearFeasibility.normalizedRowResidual :
   ∀ {m n : ℕ}, (Fin m → Fin n → ℝ) → (Fin m → ℝ) → (Fin n → ℝ) → Fin m → ℝ)

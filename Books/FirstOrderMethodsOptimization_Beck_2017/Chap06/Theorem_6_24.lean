@@ -2,7 +2,8 @@ module
 
 public import ReasLib.Analysis.Normed.Projection
 public import ReasLib.Analysis.InnerProductSpace.MetricProjection
-public import ReasLib.Analysis.Optimization.Proximal
+public import ReasLib.Optimization.Proximal.Basic
+public import ReasLib.Optimization.Proximal.Defs
 public import ReasLib.Optimization.Proximal.Indicator
 
 universe u

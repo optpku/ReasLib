@@ -50,12 +50,49 @@ q=1-\frac{2amL}{m+L}\in[0,1),\qquad
 `import ReasLib`或`import ReasLib.Optimization`均包含这些接口。较小的直接入口：
 
 - [GD收敛](../ReasLib/Optimization/Algorithms/GradientDescent/Convergence.lean)
-- [凸及加速PG收敛](../ReasLib/Optimization/Algorithms/ProximalGradient/ConvexConvergence.lean)
+- [凸PG收敛](../ReasLib/Optimization/Algorithms/ProximalGradient/ConvexConvergence.lean)
+- [加速PG](../ReasLib/Optimization/Algorithms/ProximalGradient/Accelerated.lean)与[平均型加速PG](../ReasLib/Optimization/Algorithms/ProximalGradient/AveragedAccelerated.lean)
+- [Nesterov光滑加速梯度](../ReasLib/Optimization/Algorithms/AcceleratedGradient/Nesterov.lean)
 - [镜像下降收敛](../ReasLib/Optimization/Algorithms/MirrorDescent/Convergence.lean)
-- [非欧梯度驻定性](../ReasLib/Optimization/Algorithms/MirrorDescent/NonEuclideanConvergence.lean)
+- [非欧梯度驻定性](../ReasLib/Optimization/Algorithms/NonEuclideanGradient/Convergence.lean)
 - [贪心投影收敛](../ReasLib/Optimization/Algorithms/Feasibility/GreedyProjectionConvergence.lean)
 - [欧氏线性可行性实现](../ReasLib/Optimization/Algorithms/Feasibility/EuclideanGreedyLinearFeasibility.lean)
 - [Lean调用示例](../test/AlgorithmConvergence.lean)
+
+优化模块统一位于 `ReasLib/Optimization/`，分为 `Problems`、`Constraints`、`Optimality`、`Duality`、`Proximal`、`Algorithms` 和 `Applications`。`ReasLib.Optimization` 汇总公共数学接口；内部证明由使用它们的算法模块引入，不在总入口单独列出。原 `ReasLib.Analysis.Optimization.*` 路径已移除，库内教材与恢复文件的导入已相应更新。
+
+通用分析内容继续放在 `Analysis`：强制性见 `Analysis.Normed.Coercive`，函数对称性见 `Analysis.FunctionSymmetry`，Huber 函数见 `Analysis.SpecialFunctions.Huber`，通用递推估计见 `Analysis.SpecificLimits.QuadraticRecurrence` 与 `Analysis.SpecificLimits.DiminishingRecurrence`。
+
+标量近端公式分别在 `Proximal.Scalar.Linear`、`AbsoluteValue`、`Cubic`、`LogBarrier` 中实现，区间指示函数的近端公式在 `Proximal.Indicator`。这里 `Scalar` 表示变量属于 `ℝ`；`Proximal.RealValued` 表示一般空间上实值目标函数的近端结果。目录迁移保留原公共声明名称、数学陈述、证明、署名和来源记录，文件对应关系见[迁移记录](integration/optimization-layout.json)。
+
+优化目录内部按数学职责组织，完整导入仍使用 `ReasLib.Optimization`。重命名后的旧路径不提供转发模块；声明名称、数学陈述和证明保留，模块拆分与声明归属见[内部组织记录](integration/optimization-internal-layout.json)。
+
+| 内容 | 直接模块（相对于 `ReasLib.Optimization`） |
+| --- | --- |
+| 近端定义、基本变换、存在唯一性、最优性、非扩张性 | `Proximal.Defs`、`Basic`、`Existence`、`Optimality`、`Nonexpansive` |
+| 梯度法的递推、下降、率、强凸结果、极限 | `Algorithms.GradientDescent.Iteration`、`Descent`、`Rate`、`StrongConvex`、`Convergence` |
+| 次梯度法的单步估计、有限步界与历史最佳值收敛 | `Algorithms.Subgradient.Bounds`、`Convergence`；`Bounds` 不定义递推序列 |
+| 凸PG的下降、率、极限 | `Algorithms.ProximalGradient.Descent`、`ConvexRate`、`ConvexConvergence` |
+| 非凸PG的下降、值极限、驻定性、KL收敛 | `Algorithms.ProximalGradient.NonconvexDescent`、`NonconvexConvergence`、`Stationarity`、`KLConvergence` |
+| 光滑加速梯度法 | `Algorithms.AcceleratedGradient.Nesterov`；公共加速权重在 `Algorithms.Acceleration` |
+| 镜像下降与非欧梯度法 | 分别位于 `Algorithms.MirrorDescent` 和 `Algorithms.NonEuclideanGradient` |
+| 分块坐标下降 | `Algorithms.BlockCoordinateDescent.Scheme`、`Convergence` |
+| 凸ADMM的实际轨道下降与收敛 | `Algorithms.ADMM.ConvexDescent`、`ConvexConvergence`；原私有证明按阶段保存在 `Algorithms.ADMM.Internal` |
+
+ADMM的通用势函数估计与能量判据分别在 `Algorithms.ADMM.PotentialDescent`、`EnergyConvergence`。交替最小化的问题模型位于 `Problems.AlternatingMinimization`；对偶分块近端梯度的问题模型位于 `Problems.DualBlockProximalGradient`，二者不充当算法收敛结论。
+
+## 指示函数近端映射的公共接口
+
+导入 `ReasLib.Optimization.Proximal.Indicator` 后，新代码使用
+`prox_extendedIndicator_eq_projection_mapping C hC x`，结论为
+`prox[extendedIndicator C] x = P[C] x`，其中 `hC : C.Nonempty`。
+
+| 声明 | 用途 |
+| --- | --- |
+| `prox_extendedIndicator_eq_projection_mapping` | 推荐的公共数学接口；库内近端与PG结果使用这个名称 |
+| `source0_prox_extendedIndicator_eq_projection_mapping` | 来源保留声明，具有相同结论，保留其独立原证明及来源对应关系 |
+
+两份声明和各自原证明均保留。来源保留声明不作为新代码的推荐名称，也不改成转发别名；本次调整不增删数学声明。
 
 ## 已核验的原公式问题
 

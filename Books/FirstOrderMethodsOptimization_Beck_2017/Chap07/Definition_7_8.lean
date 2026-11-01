@@ -1,7 +1,7 @@
 import FirstOrderMethodsOptimization_Beck_2017.Chap07.Definition_7_1
 import ReasLib.LinearAlgebra.Matrix.Permutation
 import ReasLib.Order.Rearrangement
-import ReasLib.Analysis.Optimization.PermutationSymmetry
+import ReasLib.Analysis.FunctionSymmetry.PermutationSymmetry
 
 notation "Λ[" n "]" => permutationOrthogonalFamily n
 postfix:max "↓" => descendingRearrangement

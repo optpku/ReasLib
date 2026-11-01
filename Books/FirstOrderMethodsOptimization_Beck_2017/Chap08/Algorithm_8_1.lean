@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.GradientMethod
+public import ReasLib.Optimization.Algorithms.GradientDescent.Iteration
 
 @[expose] public section
 

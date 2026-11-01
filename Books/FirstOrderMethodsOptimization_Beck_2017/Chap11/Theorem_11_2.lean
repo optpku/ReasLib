@@ -1,5 +1,8 @@
 import Mathlib.Analysis.Calculus.FDeriv.Add
-import ReasLib.Analysis.Optimization.Proximal
+import ReasLib.Optimization.Proximal.Basic
+import ReasLib.Optimization.Proximal.Defs
+import ReasLib.Optimization.Proximal.Optimality
+import ReasLib.Optimization.Proximal.Existence
 import FirstOrderMethodsOptimization_Beck_2017.Chap10.Definition_10_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap11.Definition_11_4
 

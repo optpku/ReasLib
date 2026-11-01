@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.FermatWeber
+public import ReasLib.Optimization.Applications.FermatWeber
 
 open scoped BigOperators
 

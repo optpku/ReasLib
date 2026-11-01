@@ -2,7 +2,7 @@ import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_6
 import FirstOrderMethodsOptimization_Beck_2017.Chap03.Theorem_3_1
 import FirstOrderMethodsOptimization_Beck_2017.Chap08.Assumption_8_12
-import ReasLib.Analysis.Optimization.CompositeProblem
+import ReasLib.Optimization.Problems.CompositeProblem
 
 universe u
 

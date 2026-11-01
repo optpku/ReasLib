@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.AffineProximal
+public import ReasLib.Optimization.Proximal.Affine
 
 noncomputable section
 

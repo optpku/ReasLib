@@ -5,7 +5,10 @@ Authors: Chenyi Li
 -/
 import ReasLib
 import ReasLib.Optimization.Algorithms.GradientDescent.Convergence
+import ReasLib.Optimization.Algorithms.GradientDescent.Rate
+import ReasLib.Optimization.Algorithms.GradientDescent.StrongConvex
 import ReasLib.Optimization.Algorithms.ProximalGradient.ConvexConvergence
+import ReasLib.Optimization.Algorithms.ProximalGradient.ConvexRate
 
 open Set
 noncomputable section

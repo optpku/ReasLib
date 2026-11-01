@@ -1,5 +1,5 @@
 import Mathlib.Data.Real.Basic
-import ReasLib.Analysis.Optimization.QuadraticStepRecurrence
+import ReasLib.Analysis.SpecificLimits.QuadraticRecurrence
 import FirstOrderMethodsOptimization_Beck_2017.Chap06.Definition_6_7
 
 #check (QuadraticStepRecurrence.reciprocal_step_of_quadratic_decrease :

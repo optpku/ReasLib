@@ -1,6 +1,5 @@
 module
 
-public import ReasLib.Analysis.Optimization.FeasibleSet
 public import ReasLib.Optimization.Constraints.FeasibleSet
 
 universe u v

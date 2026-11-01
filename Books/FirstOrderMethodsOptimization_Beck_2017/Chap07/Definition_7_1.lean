@@ -4,7 +4,7 @@ import Mathlib.Data.EReal.Basic
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import FirstOrderMethodsOptimization_Beck_2017.Chap02.Definition_2_5
-import ReasLib.Analysis.Optimization.SymmetricFunction
+import ReasLib.Analysis.FunctionSymmetry.SymmetricFunction
 
 universe u
 

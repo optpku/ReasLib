@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.DualSuperlevelSet
+public import ReasLib.Optimization.Duality.DualSuperlevelSet
 public import FirstOrderMethodsOptimization_Beck_2017.Chap08.DualConstraintVector
 
 open scoped BigOperators

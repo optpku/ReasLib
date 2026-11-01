@@ -8,7 +8,7 @@ import ReasLib.Optimization.Algorithms.GradientDescent.Convergence
 import ReasLib.Optimization.Algorithms.ProximalGradient.ConvexConvergence
 import ReasLib.Optimization.Algorithms.Feasibility.EuclideanGreedyLinearFeasibility
 import ReasLib.Optimization.Algorithms.MirrorDescent.Convergence
-import ReasLib.Optimization.Algorithms.MirrorDescent.NonEuclideanConvergence
+import ReasLib.Optimization.Algorithms.NonEuclideanGradient.Convergence
 
 open Set Filter Topology
 noncomputable section

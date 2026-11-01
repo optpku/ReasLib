@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import ReasLib.Analysis.Optimization.MirrorDescentStepsize
+public import ReasLib.Optimization.Algorithms.MirrorDescent.Stepsize
 
 @[expose] public section
 

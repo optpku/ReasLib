@@ -1,6 +1,6 @@
 module
 
-public import ReasLib.Analysis.Optimization.GreedyProjection
+public import ReasLib.Optimization.Algorithms.Feasibility.GreedyProjection
 
 universe u
 
