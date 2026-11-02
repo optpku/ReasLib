@@ -52,13 +52,13 @@ abbrev modulesPullbackTensorBicomplexMap {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (((Modules.pullback f).mapHomologicalComplex (up ℤ)).obj L)
 
 /-- Termwise pullback of a tensor bicomplex admits a total complex. -/
-instance modulesPullbackMappedTensorBicomplex_hasTotal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+instance modulesPullbackMappedTensorBicomplex_hasTotal_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
     (modulesPullbackMappedTensorBicomplex f K L).HasTotal (up ℤ) :=
   sorry
 
 /-- The pointwise pullback tensor comparison commutes with the first bicomplex differential. -/
-theorem modulesPullback_tensorBicomplex_comm₁ {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+theorem modulesPullback_tensorBicomplex_comm₁_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) (i₁ i₁' i₂ : ℤ) (differentialRelation : (up ℤ).Rel i₁ i₁') :
     Modules.DirectTensorComparison.pullbackTensor f (K.X i₁) (L.X i₂) ≫
         ((modulesPullbackTensorBicomplexMap f K L).d i₁ i₁').f i₂ =
@@ -67,7 +67,7 @@ theorem modulesPullback_tensorBicomplex_comm₁ {X Y : AlgebraicSpace S} (f : X 
   sorry
 
 /-- The pointwise pullback tensor comparison commutes with the second bicomplex differential. -/
-theorem modulesPullback_tensorBicomplex_comm₂ {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+theorem modulesPullback_tensorBicomplex_comm₂_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) (i₁ i₂ i₂' : ℤ) (differentialRelation : (up ℤ).Rel i₂ i₂') :
     Modules.DirectTensorComparison.pullbackTensor f (K.X i₁) (L.X i₂) ≫
         ((modulesPullbackTensorBicomplexMap f K L).X i₁).d i₂ i₂' =
@@ -77,16 +77,16 @@ theorem modulesPullback_tensorBicomplex_comm₂ {X Y : AlgebraicSpace S} (f : X 
 
 set_option maxRecDepth 4096 in
 /-- Pointwise `f^*(M ⊗ N) ⟶ f^* M ⊗ f^* N` as a morphism of tensor bicomplexes. -/
-noncomputable def modulesPullback_tensorBicomplexHom {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+noncomputable def modulesPullback_tensorBicomplexHom_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
     modulesPullbackMappedTensorBicomplex f K L ⟶ modulesPullbackTensorBicomplexMap f K L :=
   HomologicalComplex₂.homMk
     (fun pq ↦ Modules.DirectTensorComparison.pullbackTensor f (K.X pq.1) (L.X pq.2))
-    (modulesPullback_tensorBicomplex_comm₁ f K L)
-    (modulesPullback_tensorBicomplex_comm₂ f K L)
+    (modulesPullback_tensorBicomplex_comm₁_monoidal f K L)
+    (modulesPullback_tensorBicomplex_comm₂_monoidal f K L)
 
 /-- Additive-functor/total comparison for pullback of a tensor bicomplex is invertible. -/
-instance isIso_modulesPullback_totalComparison {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+instance isIso_modulesPullback_totalComparison_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
     IsIso
       (HomologicalComplex₂.Total.Map.Comparison.hom (Modules.pullback f)
@@ -94,7 +94,7 @@ instance isIso_modulesPullback_totalComparison {X Y : AlgebraicSpace S} (f : X �
   sorry
 
 /-- Cochain-level oplax comparison `f^*(K ⊗ L) ⟶ f^* K ⊗ f^* L`. -/
-noncomputable def modulesPullback_cochainTensorComparison {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+noncomputable def modulesPullback_cochainTensorComparison_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
     ((Modules.pullback f).mapHomologicalComplex (up ℤ)).obj (K ⊗ L) ⟶
       ((Modules.pullback f).mapHomologicalComplex (up ℤ)).obj K ⊗
@@ -102,22 +102,22 @@ noncomputable def modulesPullback_cochainTensorComparison {X Y : AlgebraicSpace 
   (asIso
       (HomologicalComplex₂.Total.Map.Comparison.hom (Modules.pullback f)
         (modulesTensorBicomplex K L) (up ℤ))).inv ≫
-    HomologicalComplex₂.total.map (modulesPullback_tensorBicomplexHom f K L) (up ℤ)
+    HomologicalComplex₂.total.map (modulesPullback_tensorBicomplexHom_monoidal f K L) (up ℤ)
 
-/-- `modulesPullback_cochainTensorComparison` is the inverted total comparison followed by the
+/-- `modulesPullback_cochainTensorComparison_monoidal` is the inverted total comparison followed by the
 totalization of the pointwise pullback tensorator. -/
-theorem modulesPullback_cochainTensorComparison_eq {X Y : AlgebraicSpace S} (f : X ⟶ Y)
+theorem modulesPullback_cochainTensorComparison_eq_monoidal {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
-    modulesPullback_cochainTensorComparison f K L =
+    modulesPullback_cochainTensorComparison_monoidal f K L =
       (asIso
           (HomologicalComplex₂.Total.Map.Comparison.hom (Modules.pullback f)
             (modulesTensorBicomplex K L) (up ℤ))).inv ≫
-        HomologicalComplex₂.total.map (modulesPullback_tensorBicomplexHom f K L) (up ℤ) :=
+        HomologicalComplex₂.total.map (modulesPullback_tensorBicomplexHom_monoidal f K L) (up ℤ) :=
   sorry
 
 
 /-- Underived cochain-level source `Q(f^*K ⊗ f^*L)` of the derived pullback tensor comparison. -/
-noncomputable abbrev modulePullbackCochainTensorSource
+noncomputable abbrev modulePullbackCochainTensorSource_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
     CochainComplex (Modules Y) ℤ × CochainComplex (Modules Y) ℤ ⥤ ModuleDerived X :=
   ((Modules.pullback f).mapHomologicalComplex (up ℤ)).prod
@@ -126,25 +126,25 @@ noncomputable abbrev modulePullbackCochainTensorSource
     (DerivedCategory.Q : CochainComplex (Modules X) ℤ ⥤ ModuleDerived X)
 
 /-- Derived functor `Lf^*(A ⊗^L B)` in two variables. -/
-noncomputable abbrev moduleDerivedTensorThenPullback
+noncomputable abbrev moduleDerivedTensorThenPullback_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
     ModuleDerived Y × ModuleDerived Y ⥤ ModuleDerived X :=
   DerivedTensor.Bifunctor.functor (C := Modules Y) ⋙ ModuleDerived.pullback f
 
 /-- Derived functor `Lf^*A ⊗^L Lf^*B` in two variables. -/
-noncomputable abbrev moduleDerivedPullbackThenTensor
+noncomputable abbrev moduleDerivedPullbackThenTensor_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
     ModuleDerived Y × ModuleDerived Y ⥤ ModuleDerived X :=
   (ModuleDerived.pullback f).prod (ModuleDerived.pullback f) ⋙
     DerivedTensor.Bifunctor.functor (C := Modules X)
 
 /-- Counit of `Lf^*A ⊗^L Lf^*B` against the cochain-level source `Q(f^*K ⊗ f^*L)`. -/
-noncomputable def moduleDerivedPullbackThenTensorCounit
+noncomputable def moduleDerivedPullbackThenTensorCounit_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
     (DerivedCategory.Q : CochainComplex (Modules Y) ℤ ⥤ ModuleDerived Y).prod
         (DerivedCategory.Q : CochainComplex (Modules Y) ℤ ⥤ ModuleDerived Y) ⋙
-      moduleDerivedPullbackThenTensor f ⟶
-    modulePullbackCochainTensorSource f where
+      moduleDerivedPullbackThenTensor_monoidal f ⟶
+    modulePullbackCochainTensorSource_monoidal f where
   app KL :=
     (DerivedTensor.Bifunctor.functor (C := Modules X)).map
         (Prod.mkHom
@@ -155,12 +155,12 @@ noncomputable def moduleDerivedPullbackThenTensorCounit
         (((Modules.pullback f).mapHomologicalComplex (up ℤ)).obj KL.2)
   naturality _ _ _ := sorry
 
-/-- The component of `moduleDerivedPullbackThenTensorCounit` is the pair of cochain counits
+/-- The component of `moduleDerivedPullbackThenTensorCounit_monoidal` is the pair of cochain counits
 followed by the two-variable derived-tensor counit. -/
-theorem moduleDerivedPullbackThenTensorCounit_app
+theorem moduleDerivedPullbackThenTensorCounit_app_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
-    (moduleDerivedPullbackThenTensorCounit f).app (K, L) =
+    (moduleDerivedPullbackThenTensorCounit_monoidal f).app (K, L) =
       (DerivedTensor.Bifunctor.functor (C := Modules X)).map
           (Prod.mkHom
             ((ModuleDerived.pullbackCochainCounit f).app K)
@@ -171,78 +171,78 @@ theorem moduleDerivedPullbackThenTensorCounit_app
   sorry
 
 /-- Counit of `Lf^*(A ⊗^L B)` against the cochain-level source `Q(f^*K ⊗ f^*L)`. -/
-noncomputable def moduleDerivedTensorThenPullbackCounit
+noncomputable def moduleDerivedTensorThenPullbackCounit_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
     (DerivedCategory.Q : CochainComplex (Modules Y) ℤ ⥤ ModuleDerived Y).prod
         (DerivedCategory.Q : CochainComplex (Modules Y) ℤ ⥤ ModuleDerived Y) ⋙
-      moduleDerivedTensorThenPullback f ⟶
-    modulePullbackCochainTensorSource f where
+      moduleDerivedTensorThenPullback_monoidal f ⟶
+    modulePullbackCochainTensorSource_monoidal f where
   app KL :=
     (ModuleDerived.pullback f).map (DerivedTensor.Bifunctor.counitAppOfQ KL.1 KL.2) ≫
       (ModuleDerived.pullbackCochainCounit f).app (KL.1 ⊗ KL.2) ≫
-      DerivedCategory.Q.map (modulesPullback_cochainTensorComparison f KL.1 KL.2)
+      DerivedCategory.Q.map (modulesPullback_cochainTensorComparison_monoidal f KL.1 KL.2)
   naturality _ _ _ := sorry
 
-/-- The component of `moduleDerivedTensorThenPullbackCounit` is derived pullback of the tensor
+/-- The component of `moduleDerivedTensorThenPullbackCounit_monoidal` is derived pullback of the tensor
 counit, followed by the cochain counit and the cochain-level pullback tensorator. -/
-theorem moduleDerivedTensorThenPullbackCounit_app
+theorem moduleDerivedTensorThenPullbackCounit_app_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y)
     (K L : CochainComplex (Modules Y) ℤ) :
-    (moduleDerivedTensorThenPullbackCounit f).app (K, L) =
+    (moduleDerivedTensorThenPullbackCounit_monoidal f).app (K, L) =
       (ModuleDerived.pullback f).map (DerivedTensor.Bifunctor.counitAppOfQ K L) ≫
         (ModuleDerived.pullbackCochainCounit f).app (K ⊗ L) ≫
-        DerivedCategory.Q.map (modulesPullback_cochainTensorComparison f K L) :=
+        DerivedCategory.Q.map (modulesPullback_cochainTensorComparison_monoidal f K L) :=
   sorry
 
 /-- `Lf^*A ⊗^L Lf^*B` is a left derived functor of the cochain-level source
 `Q(f^*K ⊗ f^*L)`. -/
-instance moduleDerivedPullbackThenTensor_isLeftDerived
+instance moduleDerivedPullbackThenTensor_isLeftDerived_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    (moduleDerivedPullbackThenTensor f).IsLeftDerivedFunctor
-      (moduleDerivedPullbackThenTensorCounit f)
+    (moduleDerivedPullbackThenTensor_monoidal f).IsLeftDerivedFunctor
+      (moduleDerivedPullbackThenTensorCounit_monoidal f)
       ((HomologicalComplex.quasiIso (Modules Y) (up ℤ)).prod
         (HomologicalComplex.quasiIso (Modules Y) (up ℤ))) :=
   sorry
 
 /-- The derived comparison `Lf^*(A ⊗^L B) ⟶ Lf^*A ⊗^L Lf^*B` as a natural transformation. -/
-noncomputable def moduleDerivedPullbackTensorComparisonNatTrans
+noncomputable def moduleDerivedPullbackTensorComparisonNatTrans_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    moduleDerivedTensorThenPullback f ⟶ moduleDerivedPullbackThenTensor f :=
-  (moduleDerivedPullbackThenTensor f).leftDerivedLift
-    (moduleDerivedPullbackThenTensorCounit f)
+    moduleDerivedTensorThenPullback_monoidal f ⟶ moduleDerivedPullbackThenTensor_monoidal f :=
+  (moduleDerivedPullbackThenTensor_monoidal f).leftDerivedLift
+    (moduleDerivedPullbackThenTensorCounit_monoidal f)
     ((HomologicalComplex.quasiIso (Modules Y) (up ℤ)).prod
       (HomologicalComplex.quasiIso (Modules Y) (up ℤ)))
-    (moduleDerivedTensorThenPullback f)
-    (moduleDerivedTensorThenPullbackCounit f)
+    (moduleDerivedTensorThenPullback_monoidal f)
+    (moduleDerivedTensorThenPullbackCounit_monoidal f)
 
-/-- `moduleDerivedPullbackTensorComparisonNatTrans` is the left-derived lift of the
+/-- `moduleDerivedPullbackTensorComparisonNatTrans_monoidal` is the left-derived lift of the
 tensor-then-pullback counit against the pullback-then-tensor model. -/
-theorem moduleDerivedPullbackTensorComparisonNatTrans_eq
+theorem moduleDerivedPullbackTensorComparisonNatTrans_eq_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) :
-    moduleDerivedPullbackTensorComparisonNatTrans f =
-      (moduleDerivedPullbackThenTensor f).leftDerivedLift
-        (moduleDerivedPullbackThenTensorCounit f)
+    moduleDerivedPullbackTensorComparisonNatTrans_monoidal f =
+      (moduleDerivedPullbackThenTensor_monoidal f).leftDerivedLift
+        (moduleDerivedPullbackThenTensorCounit_monoidal f)
         ((HomologicalComplex.quasiIso (Modules Y) (up ℤ)).prod
           (HomologicalComplex.quasiIso (Modules Y) (up ℤ)))
-        (moduleDerivedTensorThenPullback f)
-        (moduleDerivedTensorThenPullbackCounit f) :=
+        (moduleDerivedTensorThenPullback_monoidal f)
+        (moduleDerivedTensorThenPullbackCounit_monoidal f) :=
   sorry
 
 /-- Ambient derived comparison `Lf^*(A ⊗^L B) ⟶ Lf^*A ⊗^L Lf^*B`. -/
-noncomputable def moduleDerivedPullbackTensorComparison
+noncomputable def moduleDerivedPullbackTensorComparison_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) (A B : ModuleDerived Y) :
     (ModuleDerived.pullback f).obj
         ((DerivedTensor.Bifunctor.functor (C := Modules Y)).obj (A, B)) ⟶
       (DerivedTensor.Bifunctor.functor (C := Modules X)).obj
         ((ModuleDerived.pullback f).obj A, (ModuleDerived.pullback f).obj B) :=
-  (moduleDerivedPullbackTensorComparisonNatTrans f).app (A, B)
+  (moduleDerivedPullbackTensorComparisonNatTrans_monoidal f).app (A, B)
 
-/-- `moduleDerivedPullbackTensorComparison` is the component of the derived comparison
+/-- `moduleDerivedPullbackTensorComparison_monoidal` is the component of the derived comparison
 natural transformation. -/
-theorem moduleDerivedPullbackTensorComparison_eq
+theorem moduleDerivedPullbackTensorComparison_eq_monoidal
     {X Y : AlgebraicSpace S} (f : X ⟶ Y) (A B : ModuleDerived Y) :
-    moduleDerivedPullbackTensorComparison f A B =
-      (moduleDerivedPullbackTensorComparisonNatTrans f).app (A, B) :=
+    moduleDerivedPullbackTensorComparison_monoidal f A B =
+      (moduleDerivedPullbackTensorComparisonNatTrans_monoidal f).app (A, B) :=
   sorry
 
 end AlgebraicGeometry.AlgebraicSpace.DerivedQCoh

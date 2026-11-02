@@ -20,13 +20,13 @@ ReasLib 是一个 Lean 数学库，从已有形式化成果中构建可复用的
 import ReasLib.Optimization
 ```
 
-现有 Stacks 整合入口导入已注册的公共主题模块：
+统一入口导入 ReasLib 的公共模块：
 
 ```lean
-import ReasLibStacks
+import ReasLib
 ```
 
-可从 [ReasLib/](ReasLib/) 浏览数学模块，包括[优化](ReasLib/Optimization/)和[分析](ReasLib/Analysis/)。[优化模块指南](docs/algorithms.md)和[次微分指南](docs/subdifferential.md)介绍部分接口。[ReasLib.lean](ReasLib.lean) 提供现有 ReasLib 入口。
+可从 [ReasLib/](ReasLib/) 浏览数学模块，包括[优化](ReasLib/Optimization/)和[分析](ReasLib/Analysis/)。[优化模块指南](docs/algorithms.md)和[次微分指南](docs/subdifferential.md)介绍部分接口。[ReasLibStacks.lean](ReasLibStacks.lean) 继续保留为兼容入口。
 
 ## 来源
 

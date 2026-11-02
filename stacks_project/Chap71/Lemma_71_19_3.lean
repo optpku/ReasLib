@@ -25,7 +25,7 @@ restriction to `V` is `V'`. -/
     ∀ {S : Scheme.{u}} {X V' : AlgebraicSpace S} [IsQuasiCompact X]
       [IsAbsolutelyQuasiSeparated X] (U V : OpenSubspace X)
       [QuasiCompact U.ι] [QuasiCompact V.ι] (b : V' ⟶ V.X),
-      IsAdmissibleBlowup (U.preimage V) b →
+      IsAdmissibleBlowup (U.intersectionPreimage V) b →
         ∃ (X' : AlgebraicSpace S) (π : X' ⟶ X),
           IsAdmissibleBlowup U π ∧
             Nonempty (Over.mk (pullback.snd π V.ι) ≅ Over.mk b))

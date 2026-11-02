@@ -29,7 +29,7 @@ namespace AlgebraicGeometry.AlgebraicSpace
 
 /-- The intersection of two open subspaces, viewed as an open subspace of the
 second, is the pullback of their inclusions. -/
-def OpenSubspace.preimage {S : Scheme.{u}} {X : AlgebraicSpace S}
+def OpenSubspace.intersectionPreimage {S : Scheme.{u}} {X : AlgebraicSpace S}
     (U V : OpenSubspace X) : OpenSubspace V.X where
   X := pullback U.ι V.ι
   ι := pullback.snd U.ι V.ι
@@ -37,21 +37,21 @@ def OpenSubspace.preimage {S : Scheme.{u}} {X : AlgebraicSpace S}
 
 /-- The underlying space of the intersection is the fibre product of the inclusions. -/
 theorem OpenSubspace.preimage_X {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (U V : OpenSubspace X) : (U.preimage V).X = pullback U.ι V.ι :=
+    (U V : OpenSubspace X) : (U.intersectionPreimage V).X = pullback U.ι V.ι :=
   rfl
 
 /-- The inclusion of the intersection is the second fibre-product projection. -/
 theorem OpenSubspace.preimage_ι {S : Scheme.{u}} {X : AlgebraicSpace S}
-    (U V : OpenSubspace X) : (U.preimage V).ι = pullback.snd U.ι V.ι :=
+    (U V : OpenSubspace X) : (U.intersectionPreimage V).ι = pullback.snd U.ι V.ι :=
   rfl
 
 /-- The intersection is the fibre product, included into the second open subspace
 by its second projection, which is an open immersion. -/
 theorem OpenSubspace.preimage_spec {S : Scheme.{u}} {X : AlgebraicSpace S}
     (U V : OpenSubspace X) :
-    (U.preimage V).X = pullback U.ι V.ι ∧
-      (U.preimage V).ι = pullback.snd U.ι V.ι ∧
-        IsOpenImmersion (U.preimage V).ι :=
-  ⟨rfl, rfl, (U.preimage V).isOpenImmersion⟩
+    (U.intersectionPreimage V).X = pullback U.ι V.ι ∧
+      (U.intersectionPreimage V).ι = pullback.snd U.ι V.ι ∧
+        IsOpenImmersion (U.intersectionPreimage V).ι :=
+  ⟨rfl, rfl, (U.intersectionPreimage V).isOpenImmersion⟩
 
 end AlgebraicGeometry.AlgebraicSpace

@@ -20,13 +20,13 @@ Import a specific module to keep dependencies narrow, for example:
 import ReasLib.Optimization
 ```
 
-The existing Stacks integration entry point imports the registered public subject modules:
+The unified entry point imports the public ReasLib modules:
 
 ```lean
-import ReasLibStacks
+import ReasLib
 ```
 
-Browse [ReasLib/](ReasLib/) for mathematical modules, including [optimization](ReasLib/Optimization/) and [analysis](ReasLib/Analysis/). The [optimization guide](docs/algorithms.md) and [subdifferential guide](docs/subdifferential.md) describe selected interfaces. [ReasLib.lean](ReasLib.lean) provides the existing ReasLib entry point.
+Browse [ReasLib/](ReasLib/) for mathematical modules, including [optimization](ReasLib/Optimization/) and [analysis](ReasLib/Analysis/). The [optimization guide](docs/algorithms.md) and [subdifferential guide](docs/subdifferential.md) describe selected interfaces. [ReasLibStacks.lean](ReasLibStacks.lean) remains available as a compatibility entry point.
 
 ## Source material
 

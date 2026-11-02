@@ -12,14 +12,18 @@ Authors: Zichen Wang, Zaiwen Wen
   and morphism construction.
 -/
 
-import Mathlib.Algebra.Category.Ring.FilteredColimits
-import Mathlib.Condensed.Module
-import Mathlib.CategoryTheory.Sites.ConstantSheaf
-import Mathlib.CategoryTheory.Sites.LocallyBijective
-import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
-import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafify
-import ReasLib.AlgebraicGeometry.RingedSite.Basic
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections
+module
+
+public import Mathlib.Algebra.Category.Ring.FilteredColimits
+public import Mathlib.Condensed.Module
+public import Mathlib.CategoryTheory.Sites.ConstantSheaf
+public import Mathlib.CategoryTheory.Sites.LocallyBijective
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.ChangeOfRings
+public import Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafify
+public import ReasLib.AlgebraicGeometry.RingedSite.Basic
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.RingedSite.Sections
+
+@[expose] public section
 
 open CategoryTheory
 open CategoryTheory.Functor

@@ -66,7 +66,7 @@ noncomputable def coherentDuality :
 theorem coherentDuality_obj_obj
     (L : (D[SheafOfModules.isCoherent (structureSheaf X)])ᵒᵖ) :
     ((coherentDuality K hK).obj L).obj =
-      ModuleDerived.InternalHom.obj (Opposite.unop L).obj K.obj := sorry
+      ModuleDerived.InternalHom.atlasObj (Opposite.unop L).obj K.obj := sorry
 
 /-- Derived internal Hom into a dualizing complex is an anti-equivalence of complexes with coherent cohomology. -/
 instance coherentDualityIsEquivalence :
@@ -132,7 +132,7 @@ noncomputable def plusDuality :
 theorem plusDuality_obj_obj_obj
     (L : (D⁺[SheafOfModules.isCoherent (structureSheaf X)])ᵒᵖ) :
     ((plusDuality K hK).obj L).obj.obj =
-      ModuleDerived.InternalHom.obj (Opposite.unop L).obj.obj K.obj := sorry
+      ModuleDerived.InternalHom.atlasObj (Opposite.unop L).obj.obj K.obj := sorry
 
 /-- On a quasi-compact algebraic space, this duality exchanges bounded-below and bounded-above coherent complexes. -/
 instance plusDualityIsEquivalence :
@@ -176,7 +176,7 @@ noncomputable def boundedDuality :
 theorem boundedDuality_obj_obj_obj
     (L : (Dᵇ[SheafOfModules.isCoherent (structureSheaf X)])ᵒᵖ) :
     ((boundedDuality K hK).obj L).obj.obj =
-      ModuleDerived.InternalHom.obj (Opposite.unop L).obj.obj K.obj := sorry
+      ModuleDerived.InternalHom.atlasObj (Opposite.unop L).obj.obj K.obj := sorry
 
 /-- On a quasi-compact algebraic space, this duality is an anti-equivalence on bounded coherent complexes. -/
 instance boundedDualityIsEquivalence :

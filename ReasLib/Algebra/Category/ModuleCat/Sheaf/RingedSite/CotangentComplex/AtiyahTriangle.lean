@@ -139,16 +139,16 @@ instance totalFunctor_commShift :
 /-- Degreewise underived extension of scalars along the augmentations `P_n → B`. -/
 private def extensionMap (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ))
     {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) :
-    (extendAlong ((augmentation φ).app n)).obj (evalAtDegree X n) ⟶
-      (extendAlong ((augmentation φ).app m)).obj (evalAtDegree X m) :=
-  ((extendRestrictAdj ((augmentation φ).app n)).homEquiv _ _).symm
+    (extendAlong ((atiyahAugmentation φ).app n)).obj (evalAtDegree X n) ⟶
+      (extendAlong ((atiyahAugmentation φ).app m)).obj (evalAtDegree X m) :=
+  ((extendRestrictAdj ((atiyahAugmentation φ).app n)).homEquiv _ _).symm
     (evalAtDegreeMap X f ≫
       (restrictionAlong ((standardSimplicial φ).map f)).map
-        ((extendRestrictAdj ((augmentation φ).app m)).unit.app (evalAtDegree X m)) ≫
+        ((extendRestrictAdj ((atiyahAugmentation φ).app m)).unit.app (evalAtDegree X m)) ≫
       (SheafOfModules.Restriction.compIso'
           (ringSheafMap ((standardSimplicial φ).map f))
-          (ringSheafMap ((augmentation φ).app m))
-          (ringSheafMap ((augmentation φ).app n))
+          (ringSheafMap ((atiyahAugmentation φ).app m))
+          (ringSheafMap ((atiyahAugmentation φ).app n))
           (standardMap_comp_augmentation_ringSheaf A (Under.mk φ) f)).hom.app _)
 
 /-- Degreewise scalar extension respects identities, composition, and module morphisms. -/
@@ -162,8 +162,8 @@ private theorem extensionDegreewise_laws :
     (∀ {X Y : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)}
       (α : X ⟶ Y) {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m),
       extensionMap φ X (n := n) (m := m) f ≫
-          (extendAlong ((augmentation φ).app m)).map (evalAtDegreeHom α m) =
-        (extendAlong ((augmentation φ).app n)).map (evalAtDegreeHom α n) ≫
+          (extendAlong ((atiyahAugmentation φ).app m)).map (evalAtDegreeHom α m) =
+        (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeHom α n) ≫
           extensionMap φ Y (n := n) (m := m) f) := sorry
 
 /-- Scalar extension in every simplicial degree, with transitions induced by the augmentation. -/
@@ -171,27 +171,27 @@ def extensionDegreewise :
     SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ) ⥤
       (SimplexCategoryᵒᵖ ⥤ ringedSiteModuleCategory.{u, u, u, u} J B) where
   obj X :=
-    { obj := fun n ↦ (extendAlong ((augmentation φ).app n)).obj (evalAtDegree X n)
+    { obj := fun n ↦ (extendAlong ((atiyahAugmentation φ).app n)).obj (evalAtDegree X n)
       map := fun {n m} f ↦ extensionMap φ X f
       map_id := (extensionDegreewise_laws φ).1 X
       map_comp := fun f g => (extensionDegreewise_laws φ).2.1 X f g }
   map {X Y} α :=
-    { app := fun n ↦ (extendAlong ((augmentation φ).app n)).map (evalAtDegreeHom α n)
+    { app := fun n ↦ (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeHom α n)
       naturality := fun {U V} f => (extensionDegreewise_laws φ).2.2 α f }
   map_id X := by
     apply NatTrans.ext
     funext n
-    change (extendAlong ((augmentation φ).app n)).map
+    change (extendAlong ((atiyahAugmentation φ).app n)).map
       (evalAtDegreeHom (𝟙 X) n) = 𝟙 _
     have h : evalAtDegreeHom (𝟙 X) n = 𝟙 (evalAtDegree X n) := rfl
     rw [h, CategoryTheory.Functor.map_id]
   map_comp {X Y Z} α β := by
     apply NatTrans.ext
     funext n
-    change (extendAlong ((augmentation φ).app n)).map
+    change (extendAlong ((atiyahAugmentation φ).app n)).map
       (evalAtDegreeHom (α ≫ β) n) =
-        (extendAlong ((augmentation φ).app n)).map (evalAtDegreeHom α n) ≫
-          (extendAlong ((augmentation φ).app n)).map (evalAtDegreeHom β n)
+        (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeHom α n) ≫
+          (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeHom β n)
     have h : evalAtDegreeHom (α ≫ β) n = evalAtDegreeHom α n ≫ evalAtDegreeHom β n := rfl
     rw [h, CategoryTheory.Functor.map_comp]
 
@@ -199,7 +199,7 @@ def extensionDegreewise :
 theorem extensionDegreewise_obj_obj
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) (n : SimplexCategoryᵒᵖ) :
     ((extensionDegreewise φ).obj X).obj n =
-      (extendAlong ((augmentation φ).app n)).obj (evalAtDegree X n) :=
+      (extendAlong ((atiyahAugmentation φ).app n)).obj (evalAtDegree X n) :=
   rfl
 
 /-- Degreewise extension of scalars is additive. -/
@@ -243,9 +243,9 @@ private def extensionUnitComponent (h : constantAssemblyCoherence (J := J) (B :=
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ))
     (U : (SimplexCategory × C)ᵒᵖ) :
     X.val.obj U ⟶
-      ((restrictionAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj
+      ((restrictionAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj
         (assembledConstant h ((extensionDegreewise φ).obj X))).val.obj U :=
-  (((extendRestrictAdj ((augmentation φ).app (op U.unop.1))).unit.app
+  (((extendRestrictAdj ((atiyahAugmentation φ).app (op U.unop.1))).unit.app
     (evalAtDegree X (op U.unop.1))).val.app (op U.unop.2))
 
 private def extensionAssemblyNaturality
@@ -264,7 +264,7 @@ private def extensionAssemblyNaturality
       {U V : (SimplexCategory × C)ᵒᵖ} (f : U ⟶ V),
       X.val.map f ≫ (_root_.ModuleCat.restrictScalars _).map (extensionUnitComponent φ h X V) =
         extensionUnitComponent φ h X U ≫
-          ((restrictionAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj
+          ((restrictionAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj
             (assembledConstant h ((extensionDegreewise φ).obj X))).val.map f)
 
 private def assembledEvalHom (h : constantAssemblyCoherence (J := J) (B := B))
@@ -277,7 +277,7 @@ private def assembledEvalHom (h : constantAssemblyCoherence (J := J) (B := B))
 private def extensionUnitAssembly (h : constantAssemblyCoherence (J := J) (B := B))
     (k : extensionAssemblyNaturality φ h)
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) :
-    X ⟶ (restrictionAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj
+    X ⟶ (restrictionAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj
       (assembledConstant h ((extensionDegreewise φ).obj X)) where
   val := { app := extensionUnitComponent φ h X
            naturality := fun {U V} f => k.2.2 X f }
@@ -285,15 +285,15 @@ private def extensionUnitAssembly (h : constantAssemblyCoherence (J := J) (B := 
 private def extensionProductToAssembly (h : constantAssemblyCoherence (J := J) (B := B))
     (k : extensionAssemblyNaturality φ h)
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) :
-    (extendAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj X ⟶
+    (extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj X ⟶
       assembledConstant h ((extensionDegreewise φ).obj X) :=
-  ((extendRestrictAdj (SimplicialSite.ringSheafMap (augmentation φ))).homEquiv _ _).symm
+  ((extendRestrictAdj (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).homEquiv _ _).symm
     (extensionUnitAssembly φ h k X)
 
 private def extensionDegreewiseIsoHomComponent
     (h : constantAssemblyCoherence (J := J) (B := B)) (k : extensionAssemblyNaturality φ h)
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) (n : SimplexCategoryᵒᵖ) :
-    ((extendAlong (SimplicialSite.ringSheafMap (augmentation φ)) ⋙
+    ((extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ)) ⋙
       constantModuleDiagram B).obj X).obj n ⟶ ((extensionDegreewise φ).obj X).obj n :=
   evalAtDegreeHom (extensionProductToAssembly φ h k X) n ≫
     assembledEvalHom φ h k ((extensionDegreewise φ).obj X) n
@@ -301,15 +301,15 @@ private def extensionDegreewiseIsoHomComponent
 private def extensionDegreewiseIsoInvComponent
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) (n : SimplexCategoryᵒᵖ) :
     ((extensionDegreewise φ).obj X).obj n ⟶
-      ((extendAlong (SimplicialSite.ringSheafMap (augmentation φ)) ⋙
+      ((extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ)) ⋙
         constantModuleDiagram B).obj X).obj n :=
-  ((extendRestrictAdj ((augmentation φ).app n)).homEquiv _ _).symm
+  ((extendRestrictAdj ((atiyahAugmentation φ).app n)).homEquiv _ _).symm
     (evalAtDegreeHom
-      ((extendRestrictAdj (SimplicialSite.ringSheafMap (augmentation φ))).unit.app X) n)
+      ((extendRestrictAdj (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).unit.app X) n)
 
 private def extensionDegreewiseIsoCoherence
     (h : constantAssemblyCoherence (J := J) (B := B)) (k : extensionAssemblyNaturality φ h) : Prop :=
-  let E := extendAlong (SimplicialSite.ringSheafMap (augmentation φ)) ⋙ constantModuleDiagram B
+  let E := extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ)) ⋙ constantModuleDiagram B
   (∀ (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ))
     {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m),
     (E.obj X).map f ≫ extensionDegreewiseIsoHomComponent φ h k X m =
@@ -335,7 +335,7 @@ private theorem extensionDegreewiseIso_laws :
 
 /-- Scalar extension on the simplicial site agrees with scalar extension in every degree. -/
 def extensionDegreewiseIso :
-    extendAlong (SimplicialSite.ringSheafMap (augmentation φ)) ⋙ constantModuleDiagram B ≅
+    extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ)) ⋙ constantModuleDiagram B ≅
       extensionDegreewise φ :=
   let h := (extensionDegreewiseIso_laws φ).1
   let k := ((extensionDegreewiseIso_laws φ).2 h).1
@@ -356,13 +356,13 @@ def derivedExtension :
         (RingedSite.ofCommRingSheaf (SimplicialSite.topology J)
           (SimplicialSite.ringSheaf (standardSimplicial φ))) ⥤
       DerivedCategory (SimplexCategoryᵒᵖ ⥤ ringedSiteModuleCategory.{u, u, u, u} J B) :=
-  SameSite.pullbackDerived (SimplicialSite.ringSheafMap (augmentation φ)) ⋙
+  SameSite.pullbackDerived (SimplicialSite.ringSheafMap (atiyahAugmentation φ)) ⋙
     constantModuleDiagramDerived B
 
 /-- Derived scalar extension commutes with integer shifts. -/
 instance derivedExtension_commShift : (derivedExtension φ).CommShift ℤ :=
   Functor.CommShift.comp
-    (SameSite.pullbackDerived (SimplicialSite.ringSheafMap (augmentation φ)))
+    (SameSite.pullbackDerived (SimplicialSite.ringSheafMap (atiyahAugmentation φ)))
     ((constantModuleDiagram B).mapDerivedCategory)
 
 /-- The Moore cochain complex of a simplicial `B`-module sheaf. -/
@@ -565,7 +565,7 @@ theorem atiyahLowerShriek_isomorphic
           (J := SimplicialSite.topology J) (K := J) SimplicialSite.projection
           (ringSheaf J B)))] :
     IsIsomorphic (atiyahLowerShriek φ)
-      (SimplicialSite.Derived.augmentationLowerShriek (augmentation φ)) := sorry
+      (SimplicialSite.Derived.augmentationLowerShriek (atiyahAugmentation φ)) := sorry
 
 /-- Derived lower shriek commutes with integer shifts. -/
 instance computationalLowerShriek_commShift : (computationalLowerShriek φ).CommShift ℤ :=
@@ -573,15 +573,15 @@ instance computationalLowerShriek_commShift : (computationalLowerShriek φ).Comm
 
 private def simplicialPullbackSingle
     (X : SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) :
-    (SameSite.pullbackDerived (SimplicialSite.ringSheafMap (augmentation φ))).obj
+    (SameSite.pullbackDerived (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj
       ((DerivedCategory.singleFunctor
         (SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) 0).obj X) ⟶
     (DerivedCategory.singleFunctor
       (SimplicialSite.ModuleCat.{u, u, u, u} (J := J)
         ((SimplicialObject.const (Sheaf J CommRingCat.{u})).obj B)) 0).obj
-      ((extendAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj X) :=
+      ((extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj X) :=
   ((RingedSite.Hom.modulePullbackToDerived
-      (sameSiteHom (SimplicialSite.ringSheafMap (augmentation φ)))).totalLeftDerivedCounit
+      (sameSiteHom (SimplicialSite.ringSheafMap (atiyahAugmentation φ)))).totalLeftDerivedCounit
     (RingedSite.Hom.moduleLocalization
       (RingedSite.ofCommRingSheaf (SimplicialSite.topology J)
         (SimplicialSite.ringSheaf (standardSimplicial φ))))
@@ -592,11 +592,11 @@ private def simplicialPullbackSingle
       (SimplicialSite.ModuleCat.{u, u, u, u} (J := J) (standardSimplicial φ)) 0).obj X) ≫
   (Functor.Homotopy.singleIso
     (RingedSite.Hom.modulePullback
-      (sameSiteHom (SimplicialSite.ringSheafMap (augmentation φ)))) 0).hom.app X ≫
+      (sameSiteHom (SimplicialSite.ringSheafMap (atiyahAugmentation φ)))) 0).hom.app X ≫
   (DerivedCategory.singleFunctor
     (SimplicialSite.ModuleCat.{u, u, u, u} (J := J)
       ((SimplicialObject.const (Sheaf J CommRingCat.{u})).obj B)) 0).map
-    ((pullbackExtendIso (SimplicialSite.ringSheafMap (augmentation φ))).hom.app X)
+    ((pullbackExtendIso (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).hom.app X)
 
 /-- The derived scalar-extension counit on a single module, transported to degreewise extension. -/
 def derivedExtensionSingle
@@ -609,7 +609,7 @@ def derivedExtensionSingle
         ((extensionDegreewise φ).obj X) :=
   (constantModuleDiagramDerived B).map (simplicialPullbackSingle φ X) ≫
     (constantModuleDiagramSingleIso B).hom.app
-      ((extendAlong (SimplicialSite.ringSheafMap (augmentation φ))).obj X) ≫
+      ((extendAlong (SimplicialSite.ringSheafMap (atiyahAugmentation φ))).obj X) ≫
     (DerivedCategory.singleFunctor
       (SimplexCategoryᵒᵖ ⥤ ringedSiteModuleCategory.{u, u, u, u} J B) 0).map
       ((extensionDegreewiseIso φ).hom.app X)
@@ -725,7 +725,7 @@ def tensorModuleCochain : CochainComplex (ringedSiteModuleCategory.{u, u, u, u} 
   (mooreExtend (B := B)).obj (simplicialCotangent φ F)
 
 private def evalAtDegreeToRestrictedComponent (n : SimplexCategoryᵒᵖ) (U : Cᵒᵖ) :
-    (evalAtDegree (restrictedModule φ F) n).val.obj U ⟶ ((restrictionAlong ((augmentation φ).app n)).obj F).val.obj U :=
+    (evalAtDegree (restrictedModule φ F) n).val.obj U ⟶ ((restrictionAlong ((atiyahAugmentation φ).app n)).obj F).val.obj U :=
   _root_.ModuleCat.homMk (𝟙 _) (by intro r; ext t; rfl)
 
 /-- The identity on sections commutes with the site restriction maps. -/
@@ -733,18 +733,18 @@ private theorem evalAtDegreeToRestricted_laws (n : SimplexCategoryᵒᵖ)
     {U V : Cᵒᵖ} (f : U ⟶ V) :
     (evalAtDegree (restrictedModule φ F) n).val.map f ≫
         (_root_.ModuleCat.restrictScalars _).map (evalAtDegreeToRestrictedComponent φ F n V) =
-      evalAtDegreeToRestrictedComponent φ F n U ≫ ((restrictionAlong ((augmentation φ).app n)).obj F).val.map f := sorry
+      evalAtDegreeToRestrictedComponent φ F n U ≫ ((restrictionAlong ((atiyahAugmentation φ).app n)).obj F).val.map f := sorry
 
 /-- The identity on sections identifies degree evaluation with its specified coefficient module. -/
 private def evalAtDegreeToRestricted (n : SimplexCategoryᵒᵖ) :
-    evalAtDegree (restrictedModule φ F) n ⟶ (restrictionAlong ((augmentation φ).app n)).obj F where
+    evalAtDegree (restrictedModule φ F) n ⟶ (restrictionAlong ((atiyahAugmentation φ).app n)).obj F where
   val :=
     { app := evalAtDegreeToRestrictedComponent φ F n
       naturality := fun {U V} f => evalAtDegreeToRestricted_laws φ F n f }
 
 private def restrictedExtendCounitComponent (n : SimplexCategoryᵒᵖ) :
     ((extensionDegreewise φ).obj (restrictedModule φ F)).obj n ⟶ (simplicialConstant F).obj n :=
-  ((extendRestrictAdj ((augmentation φ).app n)).homEquiv
+  ((extendRestrictAdj ((atiyahAugmentation φ).app n)).homEquiv
         (evalAtDegree (restrictedModule φ F) n) F).symm
       (evalAtDegreeToRestricted φ F n)
 
@@ -760,45 +760,45 @@ def restrictedExtendCounit :
   naturality := fun {U V} f => restrictedExtendCounit_naturality φ F f
 
 private def evalAtDegreeFromRestrictedComponent (n : SimplexCategoryᵒᵖ) (U : Cᵒᵖ) :
-    ((restrictionAlong ((augmentation φ).app n)).obj F).val.obj U ⟶ (evalAtDegree (restrictedModule φ F) n).val.obj U :=
+    ((restrictionAlong ((atiyahAugmentation φ).app n)).obj F).val.obj U ⟶ (evalAtDegree (restrictedModule φ F) n).val.obj U :=
   _root_.ModuleCat.homMk (𝟙 _) (by intro r; ext t; rfl)
 
 /-- The identity on sections commutes with the site restriction maps. -/
 private theorem evalAtDegreeFromRestricted_laws (n : SimplexCategoryᵒᵖ)
     {U V : Cᵒᵖ} (f : U ⟶ V) :
-    ((restrictionAlong ((augmentation φ).app n)).obj F).val.map f ≫
+    ((restrictionAlong ((atiyahAugmentation φ).app n)).obj F).val.map f ≫
         (_root_.ModuleCat.restrictScalars _).map (evalAtDegreeFromRestrictedComponent φ F n V) =
       evalAtDegreeFromRestrictedComponent φ F n U ≫ (evalAtDegree (restrictedModule φ F) n).val.map f := sorry
 
 /-- The identity on sections identifies degree evaluation with its specified coefficient module. -/
 private def evalAtDegreeFromRestricted (n : SimplexCategoryᵒᵖ) :
-    (restrictionAlong ((augmentation φ).app n)).obj F ⟶ evalAtDegree (restrictedModule φ F) n where
+    (restrictionAlong ((atiyahAugmentation φ).app n)).obj F ⟶ evalAtDegree (restrictedModule φ F) n where
   val :=
     { app := evalAtDegreeFromRestrictedComponent φ F n
       naturality := fun {U V} f => evalAtDegreeFromRestricted_laws φ F n f }
 
 /-- The target-linear unit along a standard augmentation sends a section to its tensor with one. -/
 private def extendRestrictUnit (n : SimplexCategoryᵒᵖ) (G : ringedSiteModuleCategory.{u, u, u, u} J B) :
-    G ⟶ (extendAlong ((augmentation φ).app n)).obj
-      ((restrictionAlong ((augmentation φ).app n)).obj G) where
+    G ⟶ (extendAlong ((atiyahAugmentation φ).app n)).obj
+      ((restrictionAlong ((atiyahAugmentation φ).app n)).obj G) where
   val := (PresheafOfModules.restrictHomEquivOfIsLocallySurjective
-      (J := J) (ringSheafMap ((augmentation φ).app n)).hom
-      ((extendAlong ((augmentation φ).app n)).obj
-        ((restrictionAlong ((augmentation φ).app n)).obj G)).isSheaf).symm
-    (((extendRestrictAdj ((augmentation φ).app n)).unit.app
-      ((restrictionAlong ((augmentation φ).app n)).obj G)).val)
+      (J := J) (ringSheafMap ((atiyahAugmentation φ).app n)).hom
+      ((extendAlong ((atiyahAugmentation φ).app n)).obj
+        ((restrictionAlong ((atiyahAugmentation φ).app n)).obj G)).isSheaf).symm
+    (((extendRestrictAdj ((atiyahAugmentation φ).app n)).unit.app
+      ((restrictionAlong ((atiyahAugmentation φ).app n)).obj G)).val)
 
 /-- The target-linear unit has the same section map as the scalar adjunction unit. -/
 private theorem extendRestrictUnit_apply (n : SimplexCategoryᵒᵖ)
     (G : ringedSiteModuleCategory.{u, u, u, u} J B) (U : Cᵒᵖ) (t : G.val.obj U) :
     ((extendRestrictUnit φ n G).val.app U).hom t =
-      (((extendRestrictAdj ((augmentation φ).app n)).unit.app
-        ((restrictionAlong ((augmentation φ).app n)).obj G)).val.app U).hom t := rfl
+      (((extendRestrictAdj ((atiyahAugmentation φ).app n)).unit.app
+        ((restrictionAlong ((atiyahAugmentation φ).app n)).obj G)).val.app U).hom t := rfl
 
 private def restrictedExtendUnitComponent (n : SimplexCategoryᵒᵖ) :
     (simplicialConstant F).obj n ⟶ ((extensionDegreewise φ).obj (restrictedModule φ F)).obj n :=
   extendRestrictUnit φ n F ≫
-      (extendAlong ((augmentation φ).app n)).map (evalAtDegreeFromRestricted φ F n)
+      (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeFromRestricted φ F n)
 
 /-- The degreewise scalar comparison commutes with simplicial operators. -/
 private theorem restrictedExtendUnit_naturality {n m : SimplexCategoryᵒᵖ} (f : n ⟶ m) :
@@ -840,15 +840,15 @@ private theorem evalAtDegree_cotangentModule_apply (n : SimplexCategoryᵒᵖ) (
 def cotangentExtendDegree (n : SimplexCategoryᵒᵖ) :
     ((extensionDegreewise φ).obj (cotangentModule φ F)).obj n ⟶
       (simplicialCotangent φ F).obj n :=
-  (extendAlong ((augmentation φ).app n)).map (evalAtDegree_cotangentModule φ F n) ≫
-    ((extendRestrictAdj ((augmentation φ).app n)).homEquiv
+  (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegree_cotangentModule φ F n) ≫
+    ((extendRestrictAdj ((atiyahAugmentation φ).app n)).homEquiv
         (degreeSequence φ F n).X₁
         (moduleTensor ((simplicialModule A (Under.mk φ)).obj n) F)).symm
       (moduleTensorMap
-          ((extendRestrictAdj ((augmentation φ).app n)).unit.app
+          ((extendRestrictAdj ((atiyahAugmentation φ).app n)).unit.app
             (relativeDifferentials (standardTerm A (Under.mk φ) n).hom))
           (𝟙 (restrictedDegree φ F n)) ≫
-        Restriction.tensorComparison ((augmentation φ).app n)
+        Restriction.tensorComparison ((atiyahAugmentation φ).app n)
           ((simplicialModule A (Under.mk φ)).obj n) F)
 
 private def cotangentExtendComponent (n : SimplexCategoryᵒᵖ) :
@@ -906,10 +906,10 @@ def cotangentExtendInvDegree (n : SimplexCategoryᵒᵖ) :
       ((extensionDegreewise φ).obj (cotangentModule φ F)).obj n :=
   moduleTensorMap (𝟙 ((simplicialModule A (Under.mk φ)).obj n))
       (extendRestrictUnit φ n F) ≫
-    extendTensorInv ((augmentation φ).app n)
+    extendTensorInv ((atiyahAugmentation φ).app n)
       (relativeDifferentials (standardTerm A (Under.mk φ) n).hom)
       (restrictedDegree φ F n) ≫
-    (extendAlong ((augmentation φ).app n)).map (evalAtDegreeFrom_cotangentModule φ F n)
+    (extendAlong ((atiyahAugmentation φ).app n)).map (evalAtDegreeFrom_cotangentModule φ F n)
 
 private def cotangentExtendInvComponent (n : SimplexCategoryᵒᵖ) :
     (simplicialCotangent φ F).obj n ⟶ ((extensionDegreewise φ).obj (cotangentModule φ F)).obj n :=

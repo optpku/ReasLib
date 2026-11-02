@@ -35,7 +35,7 @@ noncomputable def pullbackTensorComparison (K L : DerivedQCoh Y) :
   ObjectProperty.homMk <|
     ((pullback.cellModelInclusionIso f).app (tensorObj K L)).hom ≫
       (ModuleDerived.pullback f).map (tensorObjIsoBifunctor K L).hom ≫
-        moduleDerivedPullbackTensorComparison f K.obj L.obj ≫
+        moduleDerivedPullbackTensorComparison_monoidal f K.obj L.obj ≫
           (DerivedTensor.Bifunctor.functor (C := Modules X)).map
               (Prod.mkHom
                 ((pullback.cellModelInclusionIso f).inv.app K)
@@ -49,7 +49,7 @@ theorem pullbackTensorComparison_eq (K L : DerivedQCoh Y) :
     (pullbackTensorComparison f K L).hom =
       ((pullback.cellModelInclusionIso f).app (tensorObj K L)).hom ≫
         (ModuleDerived.pullback f).map (tensorObjIsoBifunctor K L).hom ≫
-          moduleDerivedPullbackTensorComparison f K.obj L.obj ≫
+          moduleDerivedPullbackTensorComparison_monoidal f K.obj L.obj ≫
             (DerivedTensor.Bifunctor.functor (C := Modules X)).map
                 (Prod.mkHom
                   ((pullback.cellModelInclusionIso f).inv.app K)

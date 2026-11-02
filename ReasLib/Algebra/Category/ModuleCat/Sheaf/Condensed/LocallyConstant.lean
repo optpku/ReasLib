@@ -8,8 +8,12 @@ Authors: Zichen Wang, Zaiwen Wen
   Concrete finite CompHaus consumers of the condensed-module adapter.
 -/
 
-import Mathlib.Condensed.Discrete.Module
-import ReasLib.Algebra.Category.ModuleCat.Sheaf.Condensed
+module
+
+public import Mathlib.Condensed.Discrete.Module
+public import ReasLib.Algebra.Category.ModuleCat.Sheaf.Condensed
+
+@[expose] public section
 
 open CategoryTheory
 open CategoryTheory.Functor
